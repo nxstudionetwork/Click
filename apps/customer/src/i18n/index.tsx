@@ -15,7 +15,11 @@ import { te } from './te';
  */
 export const DICTIONARIES = { en, hi, te } as const;
 export type Lang = keyof typeof DICTIONARIES;
-export const LANGUAGES: { code: Lang; label: string }[] = [{ code: 'en', label: 'English' }, { code: 'hi', label: 'हिन्दी' }, { code: 'te', label: 'తెలుగు' }];
+export const LANGUAGES: { code: Lang; label: string; native: string; english: string }[] = [
+  { code: 'en', label: 'English', native: 'English', english: 'English' },
+  { code: 'hi', label: 'हिन्दी', native: 'हिन्दी', english: 'Hindi' },
+  { code: 'te', label: 'తెలుగు', native: 'తెలుగు', english: 'Telugu' },
+];
 const KEY = 'click.lang';
 
 type Vars = Record<string, string | number>;

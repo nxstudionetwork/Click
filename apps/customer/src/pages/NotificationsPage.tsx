@@ -1,30 +1,41 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type InboxNotification, type NotificationGroup } from '@click/api';
-import { Button, EmptyState, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
+import { BackBar } from '../components/layout/BackBar';
+import { Button, ErrorState, Icon, Skeleton, useToast } from '../components/ui';
 import { notificationKeys } from '../features/notifications/hooks';
-import { MoneyHead, groupByDay, iconFor, timeOf } from '../features/money/parts';
+import { groupByDay, iconFor, timeOf } from '../features/money/parts';
+import { useI18n } from '../i18n';
+import type { Key } from '../i18n/en';
 import { api } from '../lib/api';
 
-const GROUPS: { id: '' | NotificationGroup; label: string }[] = [
-  { id: '', label: 'All' }, { id: 'orders', label: 'Orders' }, { id: 'rides', label: 'Rides' }, { id: 'bookings', label: 'Bookings' },
-  { id: 'payments', label: 'Payments' }, { id: 'wallet', label: 'Wallet' }, { id: 'offers', label: 'Offers' }, { id: 'rewards', label: 'Rewards' }, { id: 'account', label: 'Account' },
+const GROUPS: { id: '' | NotificationGroup; key: Key }[] = [
+  { id: '', key: 'notif.all' }, { id: 'orders', key: 'notif.g.orders' }, { id: 'rides', key: 'notif.g.rides' }, { id: 'bookings', key: 'notif.g.bookings' },
+  { id: 'payments', key: 'notif.g.payments' }, { id: 'wallet', key: 'notif.g.wallet' }, { id: 'offers', key: 'notif.g.offers' },
+  { id: 'rewards', key: 'notif.g.rewards' }, { id: 'account', key: 'notif.g.account' },
 ];
+/** Service colour per category, so a glance tells you what each notification is about. */
+const THEME: Record<string, string> = {
+  orders: 'food', deliveries: 'parcel', rides: 'ride', bookings: 'bookings', payments: 'wallet', wallet: 'wallet',
+  offers: 'offers', rewards: 'rewards', support: 'services', system: 'default',
+};
 
-/** Notifications: things Click. told you (separate from Activity, which is what you did). Opening one marks it read
- *  and goes to the record it’s about. */
+/**
+ * Notifications: what Click. told you (Activity is what you did). Filter by type, search, open one to go straight to
+ * the order / ride / booking it is about (opening marks it read). Choosing which types you get is in Settings.
+ */
 export function NotificationsPage() {
   const qc = useQueryClient();
   const toast = useToast();
   const nav = useNavigate();
+  const { t } = useI18n();
   const [params, setParams] = useSearchParams();
   const group = (params.get('group') ?? '') as '' | NotificationGroup;
   const [unreadOnly, setUnreadOnly] = useState(false);
-  const [prefs, setPrefs] = useState(false);
   const [q, setQ] = useState('');
   const [term, setTerm] = useState('');
-  useEffect(() => { const t = setTimeout(() => setTerm(q.trim()), 300); return () => clearTimeout(t); }, [q]);
+  useEffect(() => { const id = setTimeout(() => setTerm(q.trim()), 300); return () => clearTimeout(id); }, [q]);
   // New notifications appear on their own while the page is open (and when you come back to it).
   const summary = useQuery({ queryKey: notificationKeys.summary, queryFn: api.money.notifications.summary, refetchInterval: 60_000, refetchOnWindowFocus: true });
   const list = useInfiniteQuery({
@@ -38,8 +49,8 @@ export function NotificationsPage() {
   const unread = useMutation({ mutationFn: api.money.notifications.unread, onSuccess: refresh });
   const readAll = useMutation({
     mutationFn: () => api.money.notifications.readAll(group || undefined),
-    onSuccess: (r) => { refresh(); toast(r.updated ? `Marked ${r.updated} as read` : 'Nothing unread'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onSuccess: (r) => { void refresh(); toast(r.updated ? t('notif.marked', { n: r.updated }) : t('notif.caughtUp')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : t('common.error'), 'error'),
   });
   const open = (n: InboxNotification) => {
     if (!n.isRead) read.mutate(n.id);
@@ -49,88 +60,78 @@ export function NotificationsPage() {
   const groupUnread = group ? s?.byGroup[group] ?? 0 : s?.unread ?? 0;
 
   return (
-    <div className="mn-page">
-      <MoneyHead title="Notifications" sub={s ? (s.unread ? `${s.unread > 99 ? '99+' : s.unread} unread` : 'All caught up') : undefined}
-        action={<button type="button" className="mn-head__home" onClick={() => setPrefs(true)} aria-label="Notification settings"><Icon name="settings" size={20} /></button>} />
-      <div className="mn-chips" role="tablist" aria-label="Notification types">
-        {GROUPS.map((g) => {
-          const n = g.id ? s?.byGroup[g.id] ?? 0 : s?.unread ?? 0;
-          return (
-            <button key={g.id || 'all'} type="button" role="tab" className="mn-chip" aria-selected={group === g.id} aria-pressed={group === g.id}
-              onClick={() => setParams(g.id ? { group: g.id } : {}, { replace: true })}>
-              {g.id && <Icon name={iconFor(g.id)} size={15} />}{g.label}{n > 0 && <span className="mn-chip__count">{n > 99 ? '99+' : n}</span>}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mn-search" role="search">
-        <Icon name="search" size={18} />
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search notifications" aria-label="Search notifications" />
-        {q && <button type="button" className="gsearch__tool" aria-label="Clear search" onClick={() => setQ('')}><Icon name="close" size={16} /></button>}
-      </div>
-      <div className="mn-toolbar">
-        <label className="mn-toggle"><input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> Unread only</label>
-        <button type="button" className="mn-link small" disabled={!groupUnread || readAll.isPending} onClick={() => readAll.mutate()}>Mark all as read</button>
+    <div className="nt-page">
+      <BackBar fallback="/" />
+      <header className="nt-head">
+        <div>
+          <h1>{t('notif.title')}</h1>
+          <p className="small muted" aria-live="polite">{s ? (s.unread ? t('notif.unread', { n: s.unread > 99 ? '99+' : s.unread }) : t('notif.caughtUp')) : ' '}</p>
+        </div>
+        <div className="nt-head__actions">
+          <button type="button" className="nt-head__btn" disabled={!groupUnread || readAll.isPending} onClick={() => readAll.mutate()}>
+            <Icon name="check" size={16} /><span>{t('notif.markAll')}</span>
+          </button>
+          <Link to="/settings#notifications" className="nt-head__btn nt-head__btn--icon" aria-label={t('notif.settings')} title={t('notif.settings')}><Icon name="settings" size={18} /></Link>
+        </div>
+      </header>
+
+      <div className="nt-tools">
+        <div className="mn-search" role="search">
+          <Icon name="search" size={18} />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('notif.search')} aria-label={t('notif.search')} />
+          {q && <button type="button" className="gsearch__tool" aria-label={t('common.close')} onClick={() => setQ('')}><Icon name="close" size={16} /></button>}
+        </div>
+        <div className="nt-chips" role="tablist" aria-label={t('notif.title')}>
+          {GROUPS.map((g) => {
+            const n = g.id ? s?.byGroup[g.id] ?? 0 : s?.unread ?? 0;
+            return (
+              <button key={g.id || 'all'} type="button" role="tab" className="mn-chip" aria-selected={group === g.id}
+                onClick={() => setParams(g.id ? { group: g.id } : {}, { replace: true })}>
+                {g.id && <Icon name={iconFor(g.id)} size={15} />}{t(g.key)}{n > 0 && <span className="mn-chip__count">{n > 99 ? '99+' : n}</span>}
+              </button>
+            );
+          })}
+          <label className="mn-toggle nt-unread"><input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} /> {t('notif.unreadOnly')}</label>
+        </div>
       </div>
 
-      {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={260} /> : rows.length === 0 ? (
-        <EmptyState icon="bell" title={term ? `Nothing matches “${term}”` : unreadOnly ? 'No unread notifications' : 'No notifications yet'}
-          message={term ? 'Try another word, or clear the search.' : 'Updates about your orders, rides, bookings, payments and offers appear here.'} />
+      {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? (
+        <div className="nt-list">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} height={76} radius={18} />)}</div>
+      ) : rows.length === 0 ? (
+        <div className="nt-empty">
+          <span className="nt-empty__icon"><Icon name="bell" size={26} /></span>
+          <h2>{term ? t('notif.noMatch', { q: term }) : t('notif.caughtUp')}</h2>
+          <p className="small muted">{t('notif.empty')}</p>
+          {(term || unreadOnly || group) && <Button variant="outline" size="sm" onClick={() => { setQ(''); setUnreadOnly(false); setParams({}, { replace: true }); }}>{t('notif.all')}</Button>}
+        </div>
       ) : (
         <>
           {groupByDay(rows, (n) => n.createdAt).map((g) => (
-            <div key={g.label} className="mn-group"><h3 className="mn-group__label">{g.label}</h3>
-              <ul className="mn-list">{g.rows.map((n) => (
-                <li key={n.id} className={`mn-note ${n.isRead ? '' : 'is-unread'} ${n.priority === 'urgent' || n.priority === 'important' ? 'is-important' : ''}`}>
-                  <button type="button" className="mn-row" onClick={() => open(n)}>
-                    <span className="mn-row__icon"><Icon name={iconFor(n.category)} size={18} /></span>
-                    <span className="mn-row__text"><strong>{n.title}</strong>{n.body && <span className="small mn-muted">{n.body}</span>}
-                      <span className="small mn-muted">{timeOf(n.createdAt)}</span></span>
-                    {!n.isRead && <span className="mn-unread-dot" aria-label="Unread" />}
+            <section key={g.label} className="nt-day" aria-label={g.label}>
+              <h2 className="nt-day__h">{g.label}</h2>
+              <ul className="nt-list">{g.rows.map((n) => (
+                <li key={n.id} className={`nt-item ${n.isRead ? '' : 'is-unread'} ${n.priority === 'urgent' || n.priority === 'important' ? 'is-important' : ''}`} data-theme={THEME[n.category] ?? 'default'}>
+                  <button type="button" className="nt-item__main" onClick={() => open(n)}>
+                    <span className="nt-item__icon"><Icon name={iconFor(n.category)} size={18} /></span>
+                    <span className="nt-item__text">
+                      <strong>{n.title}</strong>
+                      {n.body && <span className="nt-item__body">{n.body}</span>}
+                      <span className="nt-item__time">{timeOf(n.createdAt)}</span>
+                    </span>
+                    {!n.isRead && <span className="nt-item__dot" aria-label="Unread" />}
+                    {n.linkPath && <Icon name="right" size={16} className="nt-item__chev" />}
                   </button>
-                  {n.isRead && <button type="button" className="mn-note__mark small" onClick={() => unread.mutate(n.id)} aria-label={`Mark “${n.title}” as unread`}>Mark unread</button>}
+                  <button type="button" className="nt-item__toggle" onClick={() => (n.isRead ? unread.mutate(n.id) : read.mutate(n.id))}
+                    aria-label={`${n.isRead ? t('notif.markUnread') : t('notif.markRead')}: ${n.title}`}>
+                    {n.isRead ? t('notif.markUnread') : t('notif.markRead')}
+                  </button>
                 </li>
               ))}</ul>
-            </div>
+            </section>
           ))}
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{t('notif.loadMore')}</Button>}
         </>
       )}
-      {prefs && <Preferences onClose={() => setPrefs(false)} />}
     </div>
-  );
-}
-
-function Preferences({ onClose }: { onClose: () => void }) {
-  const qc = useQueryClient();
-  const toast = useToast();
-  const p = useQuery({ queryKey: ['notifications', 'prefs'], queryFn: api.money.notifications.prefs });
-  const save = useMutation({
-    mutationFn: api.money.notifications.setPrefs,
-    onSuccess: (d) => { qc.setQueryData(['notifications', 'prefs'], d); toast('Saved'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save.', 'error'),
-  });
-  return (
-    <Sheet open onClose={onClose} label="Notification settings">
-      <div className="mn-sheet mn-form">
-        <h2>Notification settings</h2>
-        {!p.data ? <Skeleton height={200} /> : (
-          <>
-            <ul className="mn-list">{p.data.categories.map((c) => {
-              const on = !p.data.muted.includes(c.code);
-              return (
-                <li key={c.code} className="mn-row mn-row--static">
-                  <span className="mn-row__icon"><Icon name={iconFor(c.code)} size={18} /></span>
-                  <span className="mn-row__text"><strong>{c.label}</strong>{!c.mutable && <span className="small mn-muted">Always on</span>}</span>
-                  <input type="checkbox" role="switch" aria-label={c.label} checked={on} disabled={!c.mutable || save.isPending}
-                    onChange={() => save.mutate(on ? [...p.data.muted, c.code] : p.data.muted.filter((m) => m !== c.code))} />
-                </li>
-              );
-            })}</ul>
-            <p className="small mn-muted">{p.data.note}</p>
-          </>
-        )}
-      </div>
-    </Sheet>
   );
 }

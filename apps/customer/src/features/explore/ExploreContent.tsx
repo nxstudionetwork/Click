@@ -3,21 +3,18 @@ import { useAuth } from '../../auth/AuthProvider';
 import { Icon, type IconName } from '../../components/ui';
 import { CLICK_FEATURES } from '../../config/services';
 import { ExploreBanner } from './ExploreBanner';
-import { YourClickBadges } from './YourClickBadges';
 import { useT } from '../../i18n';
 import type { Key } from '../../i18n/en';
 
+/** Your own records (not features): where the things you ordered, booked and saved are. */
 const QUICK: { to: string; key: Key; icon: IconName }[] = [
   { to: '/orders', key: 'quick.orders', icon: 'bag' }, { to: '/bookings/mine', key: 'quick.bookings', icon: 'ticket' },
-  { to: '/parcels/history', key: 'quick.parcels', icon: 'parcel' }, { to: '/wishlist', key: 'quick.wishlist', icon: 'heart' },
-  { to: '/cart', key: 'quick.cart', icon: 'bag' }, { to: '/account/invoices', key: 'quick.invoices', icon: 'receipt' },
-  { to: '/account/reviews', key: 'quick.reviews', icon: 'star' }, { to: '/help', key: 'quick.help', icon: 'help' },
+  { to: '/activity?category=ride', key: 'quick.myRides', icon: 'ride' }, { to: '/parcels/history', key: 'quick.parcels', icon: 'parcel' },
+  { to: '/wishlist', key: 'quick.wishlist', icon: 'heart' }, { to: '/help', key: 'quick.help', icon: 'help' },
 ];
-/** Shown as live badges in "Your Click.", so the feature grid doesn't repeat them. */
-const IN_BADGES = new Set(['wallet', 'rewards', 'activity', 'offers']);
-/** Reachable from Quick actions, Account or the header. */
-const ELSEWHERE = new Set(['cart', 'invoices', 'reviews', 'safety', 'search']);
-const FEATURES = CLICK_FEATURES.filter((f) => !IN_BADGES.has(f.id) && !ELSEWHERE.has(f.id));
+/** Every Click. feature and service, Activity included. Cart and Search live in the header; Safety Center in Account. */
+const ELSEWHERE = new Set(['cart', 'search', 'safety']);
+const FEATURES = CLICK_FEATURES.filter((f) => !ELSEWHERE.has(f.id));
 const ACCOUNT: { to: string; title: Key; hint?: Key; icon: IconName }[] = [
   { to: '/account', title: 'account.profile', hint: 'account.profileHint', icon: 'user' },
   { to: '/account/addresses', title: 'account.addresses', hint: 'account.addressesHint', icon: 'pin' },
@@ -70,10 +67,6 @@ export function ExploreContent({ titleId = 'explore-h', onNavigate }: { titleId?
         </ul>
       </section>
 
-      <section className="explore__sec" aria-labelledby={`${titleId}-yours`}>
-        <h2 id={`${titleId}-yours`} className="explore__h">{t('explore.yours')}</h2>
-        <YourClickBadges />
-      </section>
 
       <section className="explore__sec" aria-labelledby={`${titleId}-account`}>
         <h2 id={`${titleId}-account`} className="explore__h">{t('explore.account')}</h2>

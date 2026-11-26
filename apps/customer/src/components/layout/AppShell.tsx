@@ -49,9 +49,9 @@ export function AppShell() {
   const openExplore = () => (status === 'authenticated' ? setExploreOpen(true) : navigate('/login?next=/explore'));
   const count = cart?.itemCount ?? 0;
   const theme = override ?? themeForPath(pathname);
-  // The global search belongs to Home (and its results page) only; service pages have their own search,
-  // and other pages have none. The header itself stays fixed on every page.
-  const showSearch = pathname === '/' || pathname === '/search';
+  // The global search lives in the header on Home only. The results page (/search) has its own full search bar, and
+  // service pages have their own search, so it never appears twice on one screen.
+  const showSearch = pathname === '/';
   // The active location is app-wide state (LocationProvider); only Home shows and changes it in the header.
   const showLocation = pathname === '/';
   const headerRef = useRef<HTMLElement>(null);
@@ -82,12 +82,10 @@ export function AppShell() {
                 <Icon name="bell" />
                 {status === 'authenticated' && unread > 0 && <span className="icon-btn__count">{unread > 99 ? '99+' : unread}</span>}
               </Link>
-              {count > 0 && (
-                <Link to="/cart" className="icon-btn" aria-label={`Cart, ${count} items`}>
-                  <Icon name="bag" />
-                  <span key={count} className="icon-btn__count icon-btn__count--pop">{count}</span>
-                </Link>
-              )}
+              <Link to="/cart" className="icon-btn" aria-label={count > 0 ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart, empty'}>
+                <Icon name="bag" />
+                {count > 0 && <span key={count} className="icon-btn__count icon-btn__count--pop">{count > 99 ? '99+' : count}</span>}
+              </Link>
               <ProfileButton />
             </div>
           </div>

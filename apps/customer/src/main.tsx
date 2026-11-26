@@ -19,6 +19,7 @@ import './styles/onboarding.css';
 import './styles/home.css';
 import './styles/explore.css';
 import './styles/profile.css';
+import './styles/settings.css';
 import './styles/service.css';
 import './styles/ride.css';
 import './styles/shop.css';
