@@ -72,7 +72,7 @@ def test_preferences_and_analytics_are_allow_listed(auth_api, customer):
     from apps.analytics.models import AnalyticsEvent
 
     r = auth_api.patch("/api/v1/customer/preferences", {"language": "te", "personalized": False}, format="json").json()
-    assert r["language"] == "te" and r["personalized"] is False and {"en", "hi", "te"} == {x["code"] for x in r["languages"]}
+    assert r["language"] == "te" and r["personalized"] is False and {"en", "hi", "te", "ta", "kn", "mr", "bn", "gu"} == {x["code"] for x in r["languages"]}
     assert auth_api.patch("/api/v1/customer/preferences", {"language": "xx"}, format="json").status_code == 400
     auth_api.get("/api/v1/search/global", {"q": "paneer"})
     assert customer.customer_profile.search_history.count() == 0  # not personalised: searches aren't kept

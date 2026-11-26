@@ -29,8 +29,11 @@ export function NotificationsPage() {
   const qc = useQueryClient();
   const toast = useToast();
   const nav = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [params, setParams] = useSearchParams();
+  // Day headings in the chosen language: Today / Yesterday / This week, then the month in that language.
+  const dayText = (label: string, firstAt: string) => ({ Today: t('day.today'), Yesterday: t('day.yesterday'), 'This week': t('day.thisWeek') } as Record<string, string>)[label]
+    ?? new Date(firstAt).toLocaleDateString(`${lang}-IN`, { timeZone: 'Asia/Kolkata', month: 'long', year: 'numeric' });
   const group = (params.get('group') ?? '') as '' | NotificationGroup;
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [q, setQ] = useState('');
@@ -107,8 +110,8 @@ export function NotificationsPage() {
       ) : (
         <>
           {groupByDay(rows, (n) => n.createdAt).map((g) => (
-            <section key={g.label} className="nt-day" aria-label={g.label}>
-              <h2 className="nt-day__h">{g.label}</h2>
+            <section key={g.label} className="nt-day" aria-label={dayText(g.label, g.rows[0]!.createdAt)}>
+              <h2 className="nt-day__h">{dayText(g.label, g.rows[0]!.createdAt)}</h2>
               <ul className="nt-list">{g.rows.map((n) => (
                 <li key={n.id} className={`nt-item ${n.isRead ? '' : 'is-unread'} ${n.priority === 'urgent' || n.priority === 'important' ? 'is-important' : ''}`} data-theme={THEME[n.category] ?? 'default'}>
                   <button type="button" className="nt-item__main" onClick={() => open(n)}>

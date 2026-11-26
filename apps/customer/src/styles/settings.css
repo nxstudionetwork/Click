@@ -75,3 +75,10 @@ button.set-row:hover, a.set-row:hover { background: var(--c-surface-2); }
 .nt-item__toggle { align-self: flex-end; margin: -6px 10px 8px 0; padding: 4px 8px; border: 0; background: none; color: var(--c-ink-3); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .nt-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: var(--s-8) var(--s-4); text-align: center; }
 .nt-empty__icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--c-brand); background: var(--c-brand-soft); }
+
+/* Narrow phones: keep the profile text column wide (avatar top-aligned and a little smaller). */
+@media (max-width: 420px) {
+  .set-profile { align-items: flex-start; padding: 14px; gap: 12px; }
+  .set-profile__avatar { width: 48px; height: 48px; font-size: 1.15rem; }
+  .set-profile__go { display: none; }
+}

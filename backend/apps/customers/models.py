@@ -24,7 +24,8 @@ class CustomerProfile(BaseModel):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="customer_profile")
     customer_code = models.CharField(max_length=16, unique=True, default=generate_customer_code, editable=False)
     avatar = models.ImageField(upload_to="avatars/%Y/%m/", blank=True, help_text="Re-encoded WebP, EXIF stripped.")
-    language = models.CharField(max_length=5, default="en", choices=[("en", "English"), ("hi", "हिन्दी"), ("te", "తెలుగు")],
+    language = models.CharField(max_length=5, default="en", choices=[("en", "English"), ("hi", "हिन्दी"), ("te", "తెలుగు"), ("ta", "தமிழ்"), ("kn", "ಕನ್ನಡ"),
+                                                                    ("mr", "मराठी"), ("bn", "বাংলা"), ("gu", "ગુજરાતી")],
                                 help_text="App language (only languages with translations are offered).")
     personalized = models.BooleanField(default=True, help_text="Use my orders and searches to personalise Discover, Home and recent searches.")
 

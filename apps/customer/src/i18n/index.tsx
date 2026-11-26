@@ -5,6 +5,11 @@ import { api } from '../lib/api';
 import { en, type Key } from './en';
 import { hi } from './hi';
 import { te } from './te';
+import { ta } from './ta';
+import { kn } from './kn';
+import { mr } from './mr';
+import { bn } from './bn';
+import { gu } from './gu';
 
 /**
  * Click. internationalisation. Strings live in per-language dictionaries (en is the source of truth and complete;
@@ -13,12 +18,17 @@ import { te } from './te';
  * dictionary here and its code to the backend's CustomerProfile.language choices; only languages with a dictionary
  * are offered.
  */
-export const DICTIONARIES = { en, hi, te } as const;
+export const DICTIONARIES = { en, hi, te, ta, kn, mr, bn, gu } as const;
 export type Lang = keyof typeof DICTIONARIES;
 export const LANGUAGES: { code: Lang; label: string; native: string; english: string }[] = [
   { code: 'en', label: 'English', native: 'English', english: 'English' },
   { code: 'hi', label: 'हिन्दी', native: 'हिन्दी', english: 'Hindi' },
   { code: 'te', label: 'తెలుగు', native: 'తెలుగు', english: 'Telugu' },
+  { code: 'ta', label: 'தமிழ்', native: 'தமிழ்', english: 'Tamil' },
+  { code: 'kn', label: 'ಕನ್ನಡ', native: 'ಕನ್ನಡ', english: 'Kannada' },
+  { code: 'mr', label: 'मराठी', native: 'मराठी', english: 'Marathi' },
+  { code: 'bn', label: 'বাংলা', native: 'বাংলা', english: 'Bengali' },
+  { code: 'gu', label: 'ગુજરાતી', native: 'ગુજરાતી', english: 'Gujarati' },
 ];
 const KEY = 'click.lang';
 
@@ -35,7 +45,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const { status } = useAuth();
   const [lang, setLangState] = useState<Lang>(readLocal);
   const prefs = useQuery({ queryKey: ['customer', 'preferences'], queryFn: api.money.preferences.get, enabled: status === 'authenticated', staleTime: 5 * 60_000 });
-  useEffect(() => { const server = prefs.data?.language; if (server && server in DICTIONARIES && server !== lang) setLangState(server as Lang); }, [prefs.data?.language]); // eslint-disable-line react-hooks/exhaustive-deps
+  // After sign-in the account's language wins, except when the account still has the default and the customer already
+  // chose a language on this device (e.g. before signing in): then that choice is saved to the account instead.
+  useEffect(() => {
+    const server = prefs.data?.language;
+    if (!server || server === lang) return;
+    if (server === 'en' && lang !== 'en') { void api.money.preferences.set({ language: lang }).catch(() => undefined); return; }
+    if (server in DICTIONARIES) setLangState(server as Lang);
+  }, [prefs.data?.language]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     document.documentElement.lang = lang;
     try { localStorage.setItem(KEY, lang); } catch { /* private mode */ }

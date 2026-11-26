@@ -35,6 +35,7 @@ export const en = {
   'refer.title': 'Refer a friend', 'refer.lead': 'Invite friends to Click.', 'refer.share': 'Share invite', 'refer.copy': 'Copy code', 'refer.copied': 'Code copied',
   'refer.how': 'How it works', 'refer.yours': 'Your invites', 'refer.none': 'No one has joined with your code yet.',
   'refer.reward': 'You get {referrer} points and your friend gets {referee} points when their first order is delivered.',
+  'day.today': 'Today', 'day.yesterday': 'Yesterday', 'day.thisWeek': 'This week',
 } as const;
 
 export type Key = keyof typeof en;
