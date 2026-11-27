@@ -54,7 +54,12 @@
   --c-toast-ink: #ffffff;
 
   /* Type */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Click. typeface: Inter (bundled with the app, no font CDN). Indian scripts fall back to the best installed Noto /
+     system font for that script, so Hindi, Telugu, Tamil, Kannada, Marathi, Bengali and Gujarati render correctly. */
+  --font-sans: 'Inter Variable', 'Inter', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada',
+    'Noto Sans Bengali', 'Noto Sans Gujarati', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;

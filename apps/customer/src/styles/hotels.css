@@ -13,7 +13,7 @@
   --ht-amber: #b88400;
   --ht-rose: #b7011b;
   --ht-accent: #8c6c2b;
-  --ht-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --ht-serif: var(--font-display);
   --ht-glass: linear-gradient(160deg, var(--c-surface), var(--c-surface));
   color: var(--c-ink);
   display: flex;
@@ -43,7 +43,7 @@
   --ht-amber: #fbbf24;
   --ht-rose: #fb7185;
   --ht-accent: #d9bf8c;
-  --ht-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --ht-serif: var(--font-display);
   --ht-glass: linear-gradient(160deg, rgb(255 255 255 / 4.5%), rgb(255 255 255 / 1%));
 }
 .ht-scope { padding: var(--s-4); border-radius: 24px; background: var(--c-bg); gap: var(--s-3); }
@@ -64,7 +64,7 @@
 .ht-error { color: var(--ht-rose); }
 .ht-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ht-gold); }
 .ht-title { font-family: var(--ht-serif); font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
-.ht-title .small { font-family: inherit; display: block; font-weight: 400; margin-top: 4px; font-family: system-ui, sans-serif; letter-spacing: 0; }
+.ht-title .small { font-family: inherit; display: block; font-weight: 400; margin-top: 4px; font-family: var(--font-sans); letter-spacing: 0; }
 .ht-h2 { font-family: var(--ht-serif); font-size: 1.35rem; font-weight: 600; margin-bottom: var(--s-3); }
 .ht-back { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--c-ink-2) !important; align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .ht-more { color: var(--ht-gold-2) !important; font-weight: 700; font-size: var(--fs-sm); white-space: nowrap; }

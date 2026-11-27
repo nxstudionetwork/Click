@@ -53,7 +53,10 @@ def request_code(phone: str, ip: str | None) -> OtpChallenge:
         ch.code_hash = _hash(ch.id, code)
         ch.save(update_fields=["code_hash"])
     try:
-        sender.send(phone, f"{code} is your Click. verification code. It expires in {settings.CLICK_OTP_TTL_SECONDS // 60} minutes. Never share it.")
+        text = f"{code} is your Click. verification code. It expires in {settings.CLICK_OTP_TTL_SECONDS // 60} minutes. Never share it."
+        if settings.CLICK_WEBOTP_DOMAIN:  # Web OTP format: last line "@domain #code"
+            text += f"\n\n@{settings.CLICK_WEBOTP_DOMAIN} #{code}"
+        sender.send(phone, text)
     except Exception:  # noqa: BLE001 — a failed send must not leave a usable code behind
         OtpChallenge.objects.filter(pk=ch.pk).update(used_at=timezone.now())
         raise DomainError("We couldn’t send the code. Please try again.", code="otp_send_failed", status_code=503)

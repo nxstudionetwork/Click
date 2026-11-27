@@ -276,6 +276,9 @@ CLICK_SMS_PROVIDER = os.environ.get("CLICK_SMS_PROVIDER", "console" if (DEBUG or
 CLICK_ONLINE_PAYMENT_TTL_MINUTES = int(os.environ.get("CLICK_ONLINE_PAYMENT_TTL_MINUTES", "15"))
 CLICK_OTP_TTL_SECONDS = int(os.environ.get("CLICK_OTP_TTL_SECONDS", "300"))
 CLICK_OTP_RESEND_SECONDS = int(os.environ.get("CLICK_OTP_RESEND_SECONDS", "30"))
+# Web OTP: with the app's public domain set (e.g. "click.in"), the SMS ends with "@click.in #123456" so Chrome on
+# Android can fill the code itself after the customer taps Allow. Leave empty while DLT templates do not include it.
+CLICK_WEBOTP_DOMAIN = os.environ.get("CLICK_WEBOTP_DOMAIN", "").strip().lstrip("@")
 CLICK_OTP_MAX_ATTEMPTS = int(os.environ.get("CLICK_OTP_MAX_ATTEMPTS", "5"))
 CLICK_OTP_MAX_PER_HOUR = int(os.environ.get("CLICK_OTP_MAX_PER_HOUR", "5"))
 CLICK_OTP_MAX_PER_IP_HOUR = int(os.environ.get("CLICK_OTP_MAX_PER_IP_HOUR", "30"))

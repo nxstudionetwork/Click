@@ -104,7 +104,7 @@
 .ev-hero__text { padding: var(--s-6) var(--s-5) var(--s-5); max-width: 640px; }
 .ev-hero h1 { font-size: clamp(2.6rem, 10vw, 4.2rem); letter-spacing: -0.045em; line-height: .92; margin-top: 8px; }
 .ev-hero h1 span { background: linear-gradient(135deg, #fde68a, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ev-hero__tag { font-size: clamp(1.1rem, 3.6vw, 1.45rem); font-weight: 700; margin-top: 10px; color: var(--c-ink); font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.ev-hero__tag { font-size: clamp(1.1rem, 3.6vw, 1.45rem); font-weight: 700; margin-top: 10px; color: var(--c-ink); font-family: var(--font-display); font-style: italic; }
 .ev-hero__sub { color: var(--c-ink-2); margin-top: 4px; }
 .ev-hero__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s-4); }
 @media (min-width: 860px) { .ev-hero { min-height: 420px; } .ev-hero__text { padding: var(--s-8); } }

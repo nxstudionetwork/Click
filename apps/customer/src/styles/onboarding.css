@@ -110,7 +110,7 @@
 .ccard__verified { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; background: #fff; color: var(--c-success); }
 .ccard__id { display: flex; flex-direction: column; }
 .ccard__id span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
-.ccard__id strong { font-family: ui-monospace, Menlo, monospace; font-size: clamp(1rem, 4.6vw, 1.25rem); letter-spacing: 0.06em; }
+.ccard__id strong { font-family: var(--font-mono); font-size: clamp(1rem, 4.6vw, 1.25rem); letter-spacing: 0.06em; }
 .ccard__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); position: relative; }
 .ccard__meta { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-xs); opacity: 0.9; min-width: 0; }
 .ccard__meta span { display: inline-flex; align-items: center; gap: 4px; overflow-wrap: anywhere; }
@@ -145,3 +145,15 @@
 /* India flag drawn in CSS (emoji flags show as "IN" on Windows). */
 .flag-in { width: 20px; height: 14px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgb(0 0 0 / 10%);
   background: radial-gradient(circle at 50% 50%, #0b3d91 0 1.6px, transparent 2px), linear-gradient(#ff9933 0 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+
+/* Splash uses the official Click. icon and wordmark (no redrawn marks). */
+.splash__mark img { display: block; width: 96px; height: 96px; border-radius: 24%; filter: drop-shadow(0 12px 30px rgb(47 60 255 / 45%)); }
+.splash__word span { color: var(--c-accent); }
+
+/* Sign-in comfort: the brand dot, quiet trust cues and legal links under Continue. */
+.brand-dot { color: var(--c-brand); }
+.auth-trust { list-style: none; margin: 4px 0 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border-radius: 14px; background: var(--c-surface-2); }
+.auth-trust li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--c-ink-2); }
+.auth-trust svg { flex: none; color: var(--c-brand); }
+.auth-legal { text-align: center; }
+.auth-legal a { color: var(--c-brand); font-weight: 600; }

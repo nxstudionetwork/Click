@@ -9,6 +9,7 @@ import { App } from './App';
 import { AuthProvider } from './auth/AuthProvider';
 import { ConfirmProvider, ToastProvider } from './components/ui';
 import { LocationProvider } from './location/LocationProvider';
+import '@fontsource-variable/inter';
 import './styles/tokens.css';
 import './styles/base.css';
 import '@click/ui/ui.css';

@@ -127,7 +127,25 @@ class ClickBasicBuddy:
                               "I never add to your cart or pay without you.", actions=[{"label": "Open Shopping", "path": "/shopping"}])
         if shopping := self._shopping(messages[-1].content):
             return shopping
-        return self._search(text)
+        return self._understand(messages, context, text)
+
+    def _understand(self, messages, context, text):
+        """The rules didn't recognise the request: ask Buddy's own intent model (apps.ai.intent_model, trained in this
+        repo, no external AI). Real Click results come first: the model's guess is used only when searching Click for the
+        words finds nothing, and it is answered as its canonical request. Rerouting happens once, so it can never loop."""
+        from .intent_model import guess
+
+        found = self._search(text)
+        if found.cards or getattr(self, "_rerouted", False):
+            return found
+        g = guess(text)
+        if g and g.canonical:
+            self._rerouted = True
+            try:
+                return self.reply([*messages[:-1], AIMessage("user", g.canonical)], context)
+            finally:
+                self._rerouted = False
+        return found
 
     # --- intents ---------------------------------------------------------
     NAV = [("wishlist", "/wishlist", "Wishlist"), ("payments?|payment methods?", "/account/payments", "Payments"), ("wallet", "/wallet", "Wallet"),

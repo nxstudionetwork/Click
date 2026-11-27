@@ -1,0 +1,20 @@
+{
+  "name": "Click.",
+  "short_name": "Click.",
+  "description": "Everything you need. One Click. away. Food, rides, groceries, shopping, movies and more.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#2F3CFF",
+  "lang": "en-IN",
+  "categories": ["shopping", "food", "travel", "lifestyle"],
+  "icons": [
+    { "src": "/brand/click-icon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/brand/click-icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/brand/click-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/click-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

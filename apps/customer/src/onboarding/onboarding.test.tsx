@@ -48,6 +48,16 @@ describe('OtpInput', () => {
     expect(onComplete).toHaveBeenCalledWith('123456');
     rerender(<OtpInput value="12" onChange={(v) => { value = v; }} />);
   });
+
+  it('a code pasted into any box (with spaces or text around it) fills all six', async () => {
+    let value = '';
+    const onComplete = vi.fn();
+    renderWithProviders(<OtpInput value={value} onChange={(v) => { value = v; }} onComplete={onComplete} />);
+    await userEvent.click(screen.getAllByRole('textbox')[3]!);
+    await userEvent.paste('Code: 654 321');
+    expect(value).toBe('654321');
+    expect(onComplete).toHaveBeenCalledWith('654321');
+  });
 });
 
 describe('Login', () => {
@@ -160,7 +170,7 @@ describe('Signup', () => {
 
   it('without a verified-phone session, signup redirects to login', async () => {
     flow('/signup');
-    expect(await screen.findByRole('heading', { name: 'Welcome to Click' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Welcome to Click.' })).toBeInTheDocument();
     expect(screen.getByLabelText('Mobile number')).toBeInTheDocument();
   });
 });

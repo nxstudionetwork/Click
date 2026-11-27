@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ApiError } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { onboarding } from '../auth/onboarding';
 import { formatIndianMobile, INDIA, nationalDigits, phoneAuth, PhoneAuthError, toE164 } from '@click/phone-auth';
-import { Button } from '../components/ui';
+import { Button, Icon } from '../components/ui';
 import { AuthLayout } from './AuthLayout';
 
 export function safeNext(next: string | null) {
@@ -11,13 +12,18 @@ export function safeNext(next: string | null) {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
 }
 
+/** The last number that signed in on this device (like Amazon / Zepto), so a returning customer just taps Continue. */
+const LAST = 'click.lastPhone';
+export const rememberPhone = (digits: string) => { try { localStorage.setItem(LAST, digits); } catch { /* storage off */ } };
+const lastPhone = () => { try { return localStorage.getItem(LAST) ?? ''; } catch { return ''; } };
+
 export function LoginPage() {
   const { status } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const prefill = (useLocation().state as { phone?: string; iso?: string } | null) ?? {};
   const next = safeNext(params.get('next'));
-  const [number, setNumber] = useState(nationalDigits(prefill.phone ?? ''));
+  const [number, setNumber] = useState(nationalDigits(prefill.phone ?? lastPhone()));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
 
@@ -34,7 +40,9 @@ export function LoginPage() {
       onboarding.setPending(pending);
       navigate(`/login/verify${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`, { state: { iso: 'IN', phone: digits } });
     } catch (err) {
-      setError(err instanceof PhoneAuthError ? err.message : 'Something went wrong. Please try again.');
+      setError(err instanceof PhoneAuthError ? err.message
+        : err instanceof ApiError && err.code === 'network_error' ? 'We couldn’t reach Click. Check your connection and try again.'
+          : err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setSending(false);
     }
@@ -43,8 +51,8 @@ export function LoginPage() {
   return (
     <AuthLayout>
       <div className="auth-intro">
-        <h1>Welcome to Click</h1>
-        <p>Everything you need. One Click away.</p>
+        <h1>Welcome to Click<span className="brand-dot">.</span></h1>
+        <p>Everything you need. One Click. away.</p>
       </div>
       <form className="stack" onSubmit={submit} noValidate>
         <div className="field">
@@ -59,9 +67,14 @@ export function LoginPage() {
             : <span id="phone-help" className="small muted">We’ll text you a 6-digit code to verify it’s you.</span>}
         </div>
         <Button type="submit" block loading={sending} className="btn--lg">{sending ? 'Sending code…' : 'Continue'}</Button>
-        <p className="small muted" style={{ textAlign: 'center' }}>New or returning, it’s the same: verify your number and you’re in. By continuing you agree to Click’s Terms and Privacy Policy.</p>
+        <ul className="auth-trust" aria-label="Why sign in with your number">
+          <li><Icon name="lock" size={16} /> No password to remember</li>
+          <li><Icon name="shield" size={16} /> Your number is never shown to shops or drivers</li>
+          <li><Icon name="check" size={16} /> New or returning, the same quick step</li>
+        </ul>
+        <p className="small muted auth-legal">By continuing you agree to Click.’s <Link to="/terms">Terms of use</Link> and <Link to="/privacy">Privacy policy</Link>.</p>
       </form>
-      <Link to="/?guest=1" className="auth-skip">Explore Click first</Link>
+      <Link to="/?guest=1" className="auth-skip">Explore Click. first</Link>
     </AuthLayout>
   );
 }

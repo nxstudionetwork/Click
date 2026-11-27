@@ -29,7 +29,7 @@
 .pid__name-edit { width: 34px; height: 34px; color: var(--c-ink-3); }
 .pid__id { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 999px; background: var(--c-brand-soft); max-width: 100%; }
 .pid__id-label { font-size: 11px; font-weight: 700; color: var(--c-ink-3); }
-.pid__id code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.04em; color: var(--c-brand-strong); }
+.pid__id code { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.04em; color: var(--c-brand-strong); }
 .pid__copy { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 0; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--c-brand-strong); background: var(--c-surface); transition: transform 0.1s; }
 .pid__copy:active { transform: scale(0.95); }
 .pid__facts { display: grid; gap: 6px; margin: 6px 0 0; width: 100%; max-width: 360px; }

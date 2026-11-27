@@ -7,7 +7,7 @@
 .mn-ok { color: var(--c-success); }
 .mn-bad, .mn-error { color: var(--c-danger); }
 .mn-warn { color: var(--c-warning); }
-.mn-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; letter-spacing: .02em; word-break: break-all; }
+.mn-mono { font-family: var(--font-mono); font-size: .92em; letter-spacing: .02em; word-break: break-all; }
 .mn-link { color: var(--c-brand); font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
 .mn-link:disabled { color: var(--c-ink-3); cursor: default; }
 .mn-h3 { font-size: var(--fs-md); font-weight: 700; margin-top: var(--s-2); }
@@ -190,7 +190,7 @@
 .mn-tag--ending_soon { background: var(--c-danger-soft); color: var(--c-danger); }
 .mn-tag--click_offer { background: var(--c-brand-soft); color: var(--c-brand-strong); }
 .mn-tag--new, .mn-tag--new_user { background: color-mix(in srgb, var(--c-success) 14%, transparent); color: var(--c-success); }
-.mn-code { align-self: flex-start; padding: 3px 8px; border-radius: 6px; border: 1px dashed var(--c-line-strong); font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: var(--fs-xs); letter-spacing: .06em; }
+.mn-code { align-self: flex-start; padding: 3px 8px; border-radius: 6px; border: 1px dashed var(--c-line-strong); font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-xs); letter-spacing: .06em; }
 .mn-code--lg { font-size: var(--fs-lg); padding: 6px 12px; }
 .mn-code-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--c-surface-2); }
 
@@ -244,7 +244,7 @@
 .pay-online--ok, .pay-online--bad { flex-direction: row; align-items: flex-start; }
 .pay-online--ok { border-color: var(--c-success); } .pay-online--ok > svg { color: var(--c-success); }
 .pay-online--bad { border-color: var(--c-danger); } .pay-online--bad > svg { color: var(--c-danger); }
-.pay-online .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.pay-online .mono { font-family: var(--font-mono); }
 
 /* Global Search */
 .gs-page { display: flex; flex-direction: column; gap: var(--s-4); max-width: 760px; width: 100%; margin: 0 auto; padding-bottom: calc(var(--s-6) + 72px); position: relative; }
@@ -326,7 +326,7 @@
 .gc-art__title { font-weight: 700; opacity: .95; }
 .gc-art__amt { font-size: 1.6rem; font-weight: 800; }
 .gc-art__chip { position: absolute; right: 16px; top: 16px; width: 34px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #f5d38a, #b8892e); opacity: .9; }
-.gc-redeem .mn-field input { letter-spacing: .12em; font-family: ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase; }
+.gc-redeem .mn-field input { letter-spacing: .12em; font-family: var(--font-mono); text-transform: uppercase; }
 .gc-msg { font-style: italic; color: var(--c-ink-2); }
 
 /* Safety Center */

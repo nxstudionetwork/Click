@@ -230,7 +230,7 @@ details.faq p { margin-top: var(--s-2); color: var(--c-ink-2); font-size: var(--
 .ticket { border-radius: var(--r-xl); overflow: hidden; background: var(--c-surface); border: 1px solid var(--c-line); box-shadow: var(--shadow-2); }
 .ticket__top { display: flex; flex-direction: column; gap: 4px; padding: var(--s-6); color: #fff; background: var(--hero-bg); }
 .ticket__body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); align-items: end; padding: var(--s-5) var(--s-6); border-top: 2px dashed var(--c-line); }
-.ticket__ref { display: block; font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-lg); letter-spacing: 0.06em; }
+.ticket__ref { display: block; font-family: var(--font-mono); font-size: var(--fs-lg); letter-spacing: 0.06em; }
 .ticket--cancelled { opacity: 0.7; filter: grayscale(0.6); }
 .success-pop { animation: success 0.45s var(--ease); }
 @keyframes success { 0% { transform: scale(0.96); opacity: 0; } 60% { transform: scale(1.01); } 100% { transform: scale(1); opacity: 1; } }

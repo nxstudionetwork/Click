@@ -29,6 +29,15 @@ def test_code_is_sent_hashed_single_use_and_expires(api, settings):
     assert exchange(api, late).json()["error"]["code"] == "code_expired"
 
 
+def test_web_otp_line_is_added_only_when_the_domain_is_set(api, settings):
+    api.post("/api/v1/auth/otp/request", {"phone": PHONE})
+    assert "@" not in SMS_OUTBOX[-1][1]  # off by default (DLT templates must include it first)
+    settings.CLICK_WEBOTP_DOMAIN = "click.example"
+    api.post("/api/v1/auth/otp/request", {"phone": "+919000033333"})
+    text = SMS_OUTBOX[-1][1]
+    assert text.splitlines()[-1] == f"@click.example #{text[:6]}"  # the format Chrome's Web OTP API reads
+
+
 def test_wrong_codes_are_limited_and_requests_rate_limited(api, settings):
     settings.CLICK_OTP_MAX_ATTEMPTS, settings.CLICK_OTP_RESEND_SECONDS = 3, 30
     cred = otp_credential(api, PHONE, wrong=True)
