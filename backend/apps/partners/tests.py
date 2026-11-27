@@ -119,11 +119,12 @@ def test_catalog_is_public_and_carries_resolved_configuration(api):
     r = api.get("/api/v1/partner/categories")
     assert r.status_code == 200
     types = {t["slug"]: t for t in r.data["types"]}
-    # Only the partner types behind customer-facing Click services, named as the Customer App names them.
-    assert list(types) == ["transport", "food", "groceries", "retail", "pharmacy", "logistics", "services", "events",
-                           "entertainment", "hospitality", "experiences", "travel"]
-    assert types["food"]["name"] == "Restaurants" and types["transport"]["name"] == "Rides" and types["retail"]["name"] == "Shops"
-    assert "local" not in types  # retired: not a customer-facing service
+    # The 12 partner types partners choose from, in sign-up order.
+    assert list(types) == ["food", "retail", "transport", "services", "hospitality", "entertainment", "travel", "pharmacy",
+                           "logistics", "groceries", "events", "local"]
+    assert [types[k]["name"] for k in ("food", "retail", "transport", "groceries", "events", "local")] == [
+        "Restaurant / Food", "Shop / Retail", "Driver / Ride", "Groceries", "Event", "Other Business"]
+    assert "experiences" not in types  # its categories moved under Event and Travel
     auto = next(c for c in types["transport"]["categories"] if c["slug"] == "auto-driver")
     cfg = auto["configuration"]
     assert cfg["identity"]["individual"] is True
@@ -134,8 +135,16 @@ def test_catalog_is_public_and_carries_resolved_configuration(api):
     assert [(c["key"], c["default"]) for c in cfg["capabilities"]] == [("rides", True), ("parcel_delivery", False)]
     assert "drivingLicence" not in [d["key"] for d in cfg["documents"]] and "driving_licence" in [d["key"] for d in cfg["documents"]]
     assert "fleet-operator" not in [c["slug"] for c in types["transport"]["categories"]]  # retired, hidden
-    rider = next(c for c in types["transport"]["categories"] if c["slug"] == "delivery-rider")
+    # Regrouped categories keep the configuration of the Click service they use.
+    rider = next(c for c in types["logistics"]["categories"] if c["slug"] == "delivery-rider")
     assert [c["key"] for c in rider["configuration"]["capabilities"] if c["default"]] == ["parcel_delivery"]
+    assert "vehicleNumber" in [f["key"] for f in rider["configuration"]["fields"]]
+    assert rider["configuration"]["home"]["mode"] == "parcel"
+    temple = next(c for c in types["events"]["categories"] if c["slug"] == "temple")
+    assert temple["configuration"]["home"]["mode"] == "experiences"
+    assert "dailyCapacity" in [f["key"] for f in temple["configuration"]["fields"]]
+    assert "baseConfiguration" not in temple["configuration"]
+    assert {"fresh-produce", "natural-products", "snacks-store"} <= {c["slug"] for c in types["groceries"]["categories"]}
 
 
 def test_inactive_category_is_hidden_and_cannot_be_chosen(api):
@@ -163,7 +172,7 @@ PROFILES = {
                                            "pharmacistRegistration": "KSPC 45678", "opensAt": "08:00", "closesAt": "22:00",
                                            "fulfilment": ["delivery", "pickup"]}},
     ("events", "event-planner"): {"businessName": "Shubh Events", "contactName": "Kiran", "details": {"workforceSize": 12}},
-    ("experiences", "temple"): {"businessName": "Sri Lakshmi Temple Trust", "contactName": "Trustee",
+    ("events", "temple"): {"businessName": "Sri Lakshmi Temple Trust", "contactName": "Trustee",
                                 "details": {"dailyCapacity": 4000, "opensAt": "05:00", "closesAt": "21:00"}},
     ("travel", "bus-operator"): {"businessName": "Ridgeway Coaches", "contactName": "Manoj",
                                  "details": {"travelServices": ["bus"], "fleetSize": 18}},
@@ -414,5 +423,21 @@ def test_partner_type_is_locked_once_the_partner_id_exists(api):
 
 def test_retired_types_cannot_be_chosen_but_existing_partners_still_resolve(api):
     authed(api)
-    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "local", "category": "local-business"})
+    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "transport", "category": "fleet-operator"})
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_category"
+    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "experiences", "category": "temple"})
+    assert r.status_code == 400  # temple is chosen under Event now
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "local", "category": "other"}).status_code == 200
+
+
+def test_caterers_work_in_events_mode_not_restaurant_mode(db):
+    """Caterers are booked through Click. Events (packages, quotes), so their Home and tools are Events, not food orders."""
+    from apps.partners.catalog import apply_catalog, categories_with_workspace
+    from apps.partners.models import Partner, PartnerCategory, PartnerType
+    from apps.partners.services import configuration_for
+
+    apply_catalog(PartnerType, PartnerCategory, Partner)
+    home = configuration_for(PartnerCategory.objects.get(slug="catering"))["home"]
+    assert (home["workspace"], home["mode"], home["work_noun"]) == ("events", "events", "event")
+    assert "catering" in categories_with_workspace("events") and "catering" not in categories_with_workspace("orders")
+    assert configuration_for(PartnerCategory.objects.get(slug="restaurant"))["home"]["mode"] == "restaurant"

@@ -18,8 +18,16 @@ C = PartnerNotification.Category
 def notify_partner(partner: Partner, category: str, title: str, body: str = "", link_path: str = "") -> PartnerNotification:
     if link_path and not link_path.startswith("/"):
         raise ValueError("link_path must be an in-app path")
+    # The partner's Settings: a muted category is kept in history but arrives already read (no badge). Account and
+    # payment alerts can't be muted.
+    muted = False
+    if category not in ("account", "payment"):
+        from .models import PartnerSettings
+
+        prefs = PartnerSettings.objects.filter(partner=partner).values_list("notify", flat=True).first() or {}
+        muted = prefs.get(category) is False
     return PartnerNotification.objects.create(partner=partner, category=category, title=title[:120], body=body[:300],
-                                              link_path=link_path[:200])
+                                              link_path=link_path[:200], read_at=timezone.now() if muted else None)
 
 
 def unread_count(partner: Partner) -> int:
@@ -122,7 +130,7 @@ def _on_booking(sender, instance, created, **kwargs):
 
             when = timezone.localtime(b.show.starts_at, BUSINESS_TZ).strftime("%d %b, %I:%M %p")
             notify_partner(link.partner, C.WORK, f"New booking {b.reference}",
-                           f"{b.show.event.title} · {seats} seat{'s' if seats != 1 else ''} · {when}", "/work?view=bookings")
+                           f"{b.show.event.title} · {seats} seat{'s' if seats != 1 else ''} · {when}", "/cinema/bookings")
 
     transaction.on_commit(send)
 

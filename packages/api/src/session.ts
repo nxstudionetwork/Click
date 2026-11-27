@@ -85,8 +85,10 @@ export function createClickClient(options: ClickClientOptions): ClickClient {
           session.set(s.access);
           return s;
         },
-        () => {
-          session.set(null);
+        (err: unknown) => {
+          // Only a rejected session signs the user out; a network blip or server restart keeps it for the next try.
+          const status = (err as { status?: number } | null)?.status ?? 0;
+          if (status >= 400 && status < 500) session.set(null);
           return null;
         },
       )

@@ -250,6 +250,46 @@ def resubmit(request, req: ApprovalRequest, *, title: str | None = None, descrip
     return req
 
 
+def submit_external(organization, policy_key: str, *, requested_by, title: str, description: str = "", resource_type: str = "",
+                    resource_id: str = "", metadata: dict | None = None, priority: str = "normal") -> ApprovalRequest:
+    """
+    A request raised from outside the Business OS by someone who isn't an employee (e.g. a partner editing their
+    profile in the Partner App). The calling app has already authorized the action; the policy, levels, approvers,
+    escalation, hooks and audit are the same as for submit().
+    """
+    policy = ApprovalPolicy.objects.filter(organization=organization, key=policy_key, is_active=True).prefetch_related("levels").first()
+    if policy is None:
+        raise DomainError("This approval type isn’t available.", code="policy_not_found", status_code=404)
+    levels = list(policy.levels.all())
+    if not levels:
+        raise DomainError("This approval type has no approval levels configured.", code="policy_incomplete", status_code=409)
+    with transaction.atomic():
+        req = ApprovalRequest.objects.create(
+            organization=organization, policy=policy, reference=f"APR-{secrets.token_hex(4).upper()}", title=title.strip()[:160],
+            description=description[:4000], currency=policy.currency, requested_by=requested_by, resource_type=resource_type,
+            resource_id=str(resource_id), metadata=metadata or {}, priority=priority if priority in ApprovalRequest.Priority.values else "normal",
+        )
+        steps = [ApprovalStep.objects.create(request=req, sequence=lv.sequence, name=lv.name, approver_permission=lv.approver_permission,
+                                             enforce_limit=lv.enforce_limit) for lv in levels]
+        ApprovalComment.objects.create(request=req, author=requested_by, kind="submitted", body=description[:2000])
+        _activate(req, steps[0])
+    record(None, "approval.submitted", category="approval", actor=requested_by, organization=organization, module=policy.module,
+           resource=req, new={"title": req.title, "policy": policy.key, "external": True})
+    return req
+
+
+def withdraw_external(req: ApprovalRequest, *, by, reason: str = "") -> None:
+    """The external requester withdrew (e.g. the partner cancelled their pending change)."""
+    if req.status not in (ApprovalRequest.Status.PENDING, ApprovalRequest.Status.CHANGES_REQUESTED):
+        return
+    req.status, req.decided_at, req.current_sequence = ApprovalRequest.Status.CANCELLED, timezone.now(), None
+    req.save(update_fields=["status", "decided_at", "current_sequence", "updated_at"])
+    req.steps.filter(status__in=[ApprovalStep.Status.WAITING, ApprovalStep.Status.PENDING]).update(status=ApprovalStep.Status.SKIPPED)
+    ApprovalComment.objects.create(request=req, author=by, kind="cancelled", body=reason[:2000])
+    record(None, "approval.cancelled", category="approval", actor=by, organization=req.organization, module=req.policy.module,
+           resource=req, new={"reason": reason, "external": True})
+
+
 def cancel(request, req: ApprovalRequest, *, reason: str = "") -> ApprovalRequest:
     ctx = context_for(request)
     if req.requested_by_id != ctx.user.pk:

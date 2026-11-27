@@ -5,7 +5,7 @@ from django.contrib import admin
 
 from . import booking
 from .models import (
-    Amenity, Destination, HotelBooking, HotelImage, HotelOffer, HotelProperty, HotelReview, Landmark, RatePlan, RoomInventory, RoomType, StatusEvent,
+    Amenity, Destination, HotelBooking, HotelImage, HotelOffer, HotelProperty, HotelReview, HotelRoom, Landmark, RatePlan, RoomInventory, RoomType, StatusEvent,
 )
 
 
@@ -73,8 +73,34 @@ class InventoryAdmin(admin.ModelAdmin):
 
 @admin.register(HotelOffer)
 class OfferAdmin(admin.ModelAdmin):
-    list_display = ["title", "kind", "percent", "property", "starts_at", "ends_at", "is_active"]
-    list_filter = ["kind", "is_active"]
+    """Click review of partner-created hotel offers: guests see an offer only after approval."""
+
+    list_display = ["title", "kind", "percent", "property", "starts_at", "ends_at", "review_status", "is_active"]
+    list_filter = ["kind", "review_status", "is_active", "created_by_partner"]
+    actions = ["approve", "reject"]
+
+    @admin.action(description="Approve (guests can use it)")
+    def approve(self, request, queryset):
+        from .partner_hotel import review_offer
+
+        for o in queryset.select_related("property__partner"):
+            review_offer(o, True)
+        self.message_user(request, "Offers approved.")
+
+    @admin.action(description="Reject")
+    def reject(self, request, queryset):
+        from .partner_hotel import review_offer
+
+        for o in queryset.select_related("property__partner"):
+            review_offer(o, False, "Click couldn’t approve these terms. Edit and create the offer again.")
+        self.message_user(request, "Offers rejected.")
+
+
+@admin.register(HotelRoom)
+class HotelRoomAdmin(admin.ModelAdmin):
+    list_display = ["number", "room_type", "property", "status", "is_active"]
+    list_filter = ["status", "is_active"]
+    search_fields = ["number", "property__partner__business_name"]
 
 
 class EventInline(admin.TabularInline):

@@ -25,14 +25,57 @@ const OrdersPage = lazy(() => import('./pages/restaurant/OrdersPage').then((m) =
 const MenuPage = lazy(() => import('./pages/restaurant/MenuPage').then((m) => ({ default: m.MenuPage })));
 const OffersPage = lazy(() => import('./pages/restaurant/OffersPage').then((m) => ({ default: m.OffersPage })));
 const InsightsPage = lazy(() => import('./pages/restaurant/InsightsPage').then((m) => ({ default: m.InsightsPage })));
-const MorePage = lazy(() => import('./pages/restaurant/MorePage').then((m) => ({ default: m.MorePage })));
 const RidesPage = lazy(() => import('./pages/driver/RidesPage').then((m) => ({ default: m.RidesPage })));
 const DriverEarningsPage = lazy(() => import('./pages/driver/DriverEarningsPage').then((m) => ({ default: m.DriverEarningsPage })));
 const DriverProfilePage = lazy(() => import('./pages/driver/DriverProfilePage').then((m) => ({ default: m.DriverProfilePage })));
-const DriverMenuPage = lazy(() => import('./pages/driver/DriverMenuPage').then((m) => ({ default: m.DriverMenuPage })));
-const DriverSafetyPage = lazy(() => import('./pages/driver/DriverMenuPage').then((m) => ({ default: m.DriverSafetyPage })));
+const DriverSafetyPage = lazy(() => import('./pages/driver/DriverSafetyPage').then((m) => ({ default: m.DriverSafetyPage })));
 const DocumentsPage = lazy(() => import('./pages/DocumentsPage').then((m) => ({ default: m.DocumentsPage })));
 const BuzzPage = lazy(() => import('./pages/BuzzPage').then((m) => ({ default: m.BuzzPage })));
+const ReservationsPage = lazy(() => import('./pages/hotel/ReservationsPage').then((m) => ({ default: m.ReservationsPage })));
+const CalendarPage = lazy(() => import('./pages/hotel/CalendarPage').then((m) => ({ default: m.CalendarPage })));
+const RoomsPage = lazy(() => import('./pages/hotel/RoomsPage').then((m) => ({ default: m.RoomsPage })));
+const HousekeepingPage = lazy(() => import('./pages/hotel/HotelOpsPages').then((m) => ({ default: m.HousekeepingPage })));
+const HotelOffersPage = lazy(() => import('./pages/hotel/HotelOpsPages').then((m) => ({ default: m.HotelOffersPage })));
+const HotelInsightsPage = lazy(() => import('./pages/hotel/HotelOpsPages').then((m) => ({ default: m.HotelInsightsPage })));
+const DeliveriesPage = lazy(() => import('./pages/parcel/DeliveriesPage').then((m) => ({ default: m.DeliveriesPage })));
+const ParcelPrefsPage = lazy(() => import('./pages/parcel/ParcelPages').then((m) => ({ default: m.ParcelPrefsPage })));
+const ParcelPerformancePage = lazy(() => import('./pages/parcel/ParcelPages').then((m) => ({ default: m.ParcelPerformancePage })));
+const PrescriptionsPage = lazy(() => import('./pages/pharmacy/PrescriptionsPage').then((m) => ({ default: m.PrescriptionsPage })));
+const MedicinesPage = lazy(() => import('./pages/pharmacy/PharmacyPages').then((m) => ({ default: m.MedicinesPage })));
+const PharmacyCompliancePage = lazy(() => import('./pages/pharmacy/PharmacyPages').then((m) => ({ default: m.PharmacyCompliancePage })));
+const PharmacyInsightsPage = lazy(() => import('./pages/pharmacy/PharmacyPages').then((m) => ({ default: m.PharmacyInsightsPage })));
+const ServiceJobsPage = lazy(() => import('./pages/services/JobsPage').then((m) => ({ default: m.ServiceJobsPage })));
+const ServicesCatalogPage = lazy(() => import('./pages/services/ServicesPages').then((m) => ({ default: m.ServicesCatalogPage })));
+const ServicesSchedulePage = lazy(() => import('./pages/services/ServicesPages').then((m) => ({ default: m.ServicesSchedulePage })));
+const ServicesPortfolioPage = lazy(() => import('./pages/services/ServicesPages').then((m) => ({ default: m.ServicesPortfolioPage })));
+const ProductsPage = lazy(() => import('./pages/shop/ProductsPage').then((m) => ({ default: m.ProductsPage })));
+const ShopHoursPage = lazy(() => import('./pages/shop/ShopPages').then((m) => ({ default: m.ShopHoursPage })));
+const ShopStockHistoryPage = lazy(() => import('./pages/shop/ShopPages').then((m) => ({ default: m.ShopStockHistoryPage })));
+const ShopInsightsPage = lazy(() => import('./pages/shop/ShopPages').then((m) => ({ default: m.ShopInsightsPage })));
+const SchedulePage = lazy(() => import('./pages/cinema/SchedulePage').then((m) => ({ default: m.SchedulePage })));
+const CinemaBookingsPage = lazy(() => import('./pages/cinema/BookingsPage').then((m) => ({ default: m.CinemaBookingsPage })));
+const EntryPage = lazy(() => import('./pages/cinema/BookingsPage').then((m) => ({ default: m.EntryPage })));
+const ScreensPage = lazy(() => import('./pages/cinema/CinemaPages').then((m) => ({ default: m.ScreensPage })));
+const CinemaTitlesPage = lazy(() => import('./pages/cinema/CinemaPages').then((m) => ({ default: m.CinemaTitlesPage })));
+const CinemaFoodPage = lazy(() => import('./pages/cinema/CinemaPages').then((m) => ({ default: m.CinemaFoodPage })));
+const CinemaOffersPage = lazy(() => import('./pages/cinema/CinemaPages').then((m) => ({ default: m.CinemaOffersPage })));
+const CinemaInsightsPage = lazy(() => import('./pages/cinema/CinemaPages').then((m) => ({ default: m.CinemaInsightsPage })));
+const TripsPage = lazy(() => import('./pages/travel/TripsPage').then((m) => ({ default: m.TripsPage })));
+const TripBookingsPage = lazy(() => import('./pages/travel/TripsPage').then((m) => ({ default: m.TripBookingsPage })));
+const TripCheckInPage = lazy(() => import('./pages/travel/TripsPage').then((m) => ({ default: m.TripCheckInPage })));
+const PackagesPage = lazy(() => import('./pages/travel/PackagesPage').then((m) => ({ default: m.PackagesPage })));
+const TripPhotosPage = lazy(() => import('./pages/travel/TravelPages').then((m) => ({ default: m.TripPhotosPage })));
+const TripOffersPage = lazy(() => import('./pages/travel/TravelPages').then((m) => ({ default: m.TripOffersPage })));
+const TripReviewsPage = lazy(() => import('./pages/travel/TravelPages').then((m) => ({ default: m.TripReviewsPage })));
+const TripInsightsPage = lazy(() => import('./pages/travel/TravelPages').then((m) => ({ default: m.TripInsightsPage })));
+const ServicesPerformancePage = lazy(() => import('./pages/services/ServicesPages').then((m) => ({ default: m.ServicesPerformancePage })));
+const AppMenuPage = lazy(() => import('./pages/MenuPage').then((m) => ({ default: m.MenuPage })));
+const AccountProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const ProfileEditPage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfileEditPage })));
+const PaymentsPage = lazy(() => import('./pages/PaymentsPage').then((m) => ({ default: m.PaymentsPage })));
+const WalletPage = lazy(() => import('./pages/WalletPage').then((m) => ({ default: m.WalletPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const HelpPage = lazy(() => import('./pages/HelpPage').then((m) => ({ default: m.HelpPage })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 
 const SPLASH_MIN_MS = 1800;
@@ -75,6 +118,16 @@ function RestaurantOnly({ element }: { element: ReactNode }) {
 function RestaurantGate({ children }: { children: ReactNode }) {
   const { partner } = usePartnerSession();
   return partner.state?.partner?.mode === 'restaurant' ? <>{children}</> : <Navigate to="/home" replace />;
+}
+
+/** Hotel tools only for hotel and stay partners (the API refuses everyone else too). */
+function HotelOnly({ element }: { element: ReactNode }) {
+  return <Onboarded element={<ModeGate mode="hotel">{element}</ModeGate>} />;
+}
+
+function ModeGate({ mode, children }: { mode: string; children: ReactNode }) {
+  const { partner } = usePartnerSession();
+  return partner.state?.partner?.mode === mode ? <>{children}</> : <Navigate to="/home" replace />;
 }
 
 /** Driver tools only for ride partners (the API refuses everyone else too). */
@@ -139,14 +192,59 @@ export function App() {
             <Route path="restaurant/menu" element={<RestaurantOnly element={<MenuPage />} />} />
             <Route path="restaurant/offers" element={<RestaurantOnly element={<OffersPage />} />} />
             <Route path="restaurant/insights" element={<RestaurantOnly element={<InsightsPage />} />} />
-            <Route path="more" element={<RestaurantOnly element={<MorePage />} />} />
+            <Route path="more" element={<Navigate to="/menu" replace />} />
             <Route path="driver/rides" element={<DriverOnly element={<RidesPage />} />} />
             <Route path="driver/earnings" element={<DriverOnly element={<DriverEarningsPage />} />} />
             <Route path="driver/profile" element={<DriverOnly element={<DriverProfilePage />} />} />
-            <Route path="driver/menu" element={<DriverOnly element={<DriverMenuPage />} />} />
+            <Route path="driver/menu" element={<Navigate to="/menu" replace />} />
             <Route path="driver/safety" element={<DriverOnly element={<DriverSafetyPage />} />} />
             <Route path="buzz" element={<Onboarded element={<BuzzPage />} />} />
             <Route path="documents" element={<Onboarded element={<DocumentsPage />} />} />
+            <Route path="hotel/reservations" element={<HotelOnly element={<ReservationsPage />} />} />
+            <Route path="hotel/calendar" element={<HotelOnly element={<CalendarPage />} />} />
+            <Route path="hotel/rooms" element={<HotelOnly element={<RoomsPage />} />} />
+            <Route path="hotel/housekeeping" element={<HotelOnly element={<HousekeepingPage />} />} />
+            <Route path="hotel/offers" element={<HotelOnly element={<HotelOffersPage />} />} />
+            <Route path="hotel/insights" element={<HotelOnly element={<HotelInsightsPage />} />} />
+            <Route path="parcel/deliveries" element={<Onboarded element={<ModeGate mode="parcel"><DeliveriesPage /></ModeGate>} />} />
+            <Route path="parcel/preferences" element={<Onboarded element={<ModeGate mode="parcel"><ParcelPrefsPage /></ModeGate>} />} />
+            <Route path="parcel/earnings" element={<Onboarded element={<ModeGate mode="parcel"><ParcelPerformancePage /></ModeGate>} />} />
+            <Route path="pharmacy/prescriptions" element={<Onboarded element={<ModeGate mode="pharmacy"><PrescriptionsPage /></ModeGate>} />} />
+            <Route path="pharmacy/medicines" element={<Onboarded element={<ModeGate mode="pharmacy"><MedicinesPage /></ModeGate>} />} />
+            <Route path="pharmacy/compliance" element={<Onboarded element={<ModeGate mode="pharmacy"><PharmacyCompliancePage /></ModeGate>} />} />
+            <Route path="pharmacy/insights" element={<Onboarded element={<ModeGate mode="pharmacy"><PharmacyInsightsPage /></ModeGate>} />} />
+            <Route path="services/jobs" element={<Onboarded element={<ModeGate mode="services"><ServiceJobsPage /></ModeGate>} />} />
+            <Route path="services/catalog" element={<Onboarded element={<ModeGate mode="services"><ServicesCatalogPage /></ModeGate>} />} />
+            <Route path="services/schedule" element={<Onboarded element={<ModeGate mode="services"><ServicesSchedulePage /></ModeGate>} />} />
+            <Route path="services/portfolio" element={<Onboarded element={<ModeGate mode="services"><ServicesPortfolioPage /></ModeGate>} />} />
+            <Route path="services/earnings" element={<Onboarded element={<ModeGate mode="services"><ServicesPerformancePage /></ModeGate>} />} />
+            <Route path="shop/products" element={<Onboarded element={<ModeGate mode="store"><ProductsPage /></ModeGate>} />} />
+            <Route path="shop/hours" element={<Onboarded element={<ModeGate mode="store"><ShopHoursPage /></ModeGate>} />} />
+            <Route path="shop/stock-history" element={<Onboarded element={<ModeGate mode="store"><ShopStockHistoryPage /></ModeGate>} />} />
+            <Route path="shop/insights" element={<Onboarded element={<ModeGate mode="store"><ShopInsightsPage /></ModeGate>} />} />
+            <Route path="cinema/schedule" element={<Onboarded element={<ModeGate mode="cinema"><SchedulePage /></ModeGate>} />} />
+            <Route path="cinema/bookings" element={<Onboarded element={<ModeGate mode="cinema"><CinemaBookingsPage /></ModeGate>} />} />
+            <Route path="cinema/entry" element={<Onboarded element={<ModeGate mode="cinema"><EntryPage /></ModeGate>} />} />
+            <Route path="cinema/screens" element={<Onboarded element={<ModeGate mode="cinema"><ScreensPage /></ModeGate>} />} />
+            <Route path="cinema/titles" element={<Onboarded element={<ModeGate mode="cinema"><CinemaTitlesPage /></ModeGate>} />} />
+            <Route path="cinema/food" element={<Onboarded element={<ModeGate mode="cinema"><CinemaFoodPage /></ModeGate>} />} />
+            <Route path="cinema/offers" element={<Onboarded element={<ModeGate mode="cinema"><CinemaOffersPage /></ModeGate>} />} />
+            <Route path="cinema/insights" element={<Onboarded element={<ModeGate mode="cinema"><CinemaInsightsPage /></ModeGate>} />} />
+            <Route path="trips/day" element={<Onboarded element={<ModeGate mode="experiences"><TripsPage /></ModeGate>} />} />
+            <Route path="trips/bookings" element={<Onboarded element={<ModeGate mode="experiences"><TripBookingsPage /></ModeGate>} />} />
+            <Route path="trips/check-in" element={<Onboarded element={<ModeGate mode="experiences"><TripCheckInPage /></ModeGate>} />} />
+            <Route path="trips/packages" element={<Onboarded element={<ModeGate mode="experiences"><PackagesPage /></ModeGate>} />} />
+            <Route path="trips/photos" element={<Onboarded element={<ModeGate mode="experiences"><TripPhotosPage /></ModeGate>} />} />
+            <Route path="trips/offers" element={<Onboarded element={<ModeGate mode="experiences"><TripOffersPage /></ModeGate>} />} />
+            <Route path="trips/reviews" element={<Onboarded element={<ModeGate mode="experiences"><TripReviewsPage /></ModeGate>} />} />
+            <Route path="trips/insights" element={<Onboarded element={<ModeGate mode="experiences"><TripInsightsPage /></ModeGate>} />} />
+            <Route path="menu" element={<Onboarded element={<AppMenuPage />} />} />
+            <Route path="profile" element={<Onboarded element={<AccountProfilePage />} />} />
+            <Route path="profile/edit" element={<Onboarded element={<ProfileEditPage />} />} />
+            <Route path="payments" element={<Onboarded element={<PaymentsPage />} />} />
+            <Route path="wallet" element={<Onboarded element={<WalletPage />} />} />
+            <Route path="settings" element={<Onboarded element={<SettingsPage />} />} />
+            <Route path="help" element={<Onboarded element={<HelpPage />} />} />
             <Route path="notifications" element={<Onboarded element={<NotificationsPage />} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

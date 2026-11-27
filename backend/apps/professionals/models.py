@@ -383,3 +383,16 @@ class ServiceNeed(BaseModel):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class ProviderTimeOff(BaseModel):
+    """Days the professional isn't working (leave, festival, training). No instant or scheduled jobs are offered then."""
+
+    provider = models.ForeignKey(ProviderProfile, on_delete=models.CASCADE, related_name="time_off")
+    starts_on = models.DateField()
+    ends_on = models.DateField()
+    reason = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        ordering = ["starts_on"]
+        constraints = [models.CheckConstraint(condition=Q(ends_on__gte=models.F("starts_on")), name="pro_time_off_dates")]

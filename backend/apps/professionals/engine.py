@@ -75,8 +75,12 @@ def verified(p: ProviderProfile) -> bool:
 
 def _windows(p: ProviderProfile, start: datetime, days: int):
     out = []
+    first, last = start.date(), (start + timedelta(days=days)).date()
+    off = [(t.starts_on, t.ends_on) for t in p.time_off.filter(starts_on__lte=last, ends_on__gte=first)]  # days off
     for d in range(days + 1):
         day = (start + timedelta(days=d)).date()
+        if any(a <= day <= b for a, b in off):
+            continue
         for h in p.hours.all():
             if h.weekday == day.weekday():
                 out.append((datetime.combine(day, h.starts_at, tz()), datetime.combine(day, h.ends_at, tz())))

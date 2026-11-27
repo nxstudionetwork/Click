@@ -18,7 +18,7 @@ from apps.core.api.permissions import IsCustomer
 
 from . import engine, lifecycle, media
 from .models import (
-    ACTIVE, BookingStatus, ProviderAvailability, ProviderJobPrice, ProviderPortfolio, ProviderProfile, ServiceAttachment, ServiceBooking,
+    ACTIVE, BookingStatus, ProviderProfile, ServiceAttachment, ServiceBooking,
     ServiceCategory, ServiceJob, ServiceNeed, ServiceReview,
 )
 
@@ -503,60 +503,3 @@ class ProProfileView(APIView):
         return self.get(request)
 
 
-class ProPortfolioView(APIView):
-    """POST /partner/services/portfolio (multipart `file`, `caption`) ; DELETE /partner/services/portfolio/<id>"""
-
-    permission_classes = [permissions.IsAuthenticated]
-    parser_classes = [MultiPartParser, FormParser]
-
-    def post(self, request):
-        p = _own_pro(request)
-        upload = request.FILES.get("file")
-        if upload is None:
-            raise DomainError("Choose a photo.", code="file_required")
-        if p.portfolio.count() >= 24:
-            raise DomainError("You can show up to 24 work photos.", code="limit_reached")
-        x = ProviderPortfolio(provider=p, caption=str(request.data.get("caption", ""))[:160], category=p.category)
-        media.store(x, upload, f"portfolio/{p.id.hex[:8]}")
-        x.save()
-        return Response({"id": str(x.id), "caption": x.caption, **media.urls(x, request)}, status=status.HTTP_201_CREATED)
-
-    def delete(self, request, pk):
-        x = get_object_or_404(ProviderPortfolio, pk=pk, provider=_own_pro(request))
-        media.delete(x)
-        x.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
-
-
-class ProHoursView(APIView):
-    """PUT /partner/services/hours [{weekday, starts, ends}] ; PUT /partner/services/prices [{jobId, price}]"""
-
-    permission_classes = [permissions.IsAuthenticated]
-
-    def put(self, request, what):
-        from datetime import time
-
-        p = _own_pro(request)
-        rows = request.data if isinstance(request.data, list) else []
-        if what == "hours":
-            new = []
-            for r in rows[:21]:
-                try:
-                    wd, a, b = int(r["weekday"]), time.fromisoformat(r["starts"]), time.fromisoformat(r["ends"])
-                except (KeyError, ValueError, TypeError):
-                    raise DomainError("Each entry needs weekday, starts and ends.", code="validation_error")
-                if not (0 <= wd <= 6 and b > a):
-                    raise DomainError("Check the days and times.", code="validation_error")
-                new.append(ProviderAvailability(provider=p, weekday=wd, starts_at=a, ends_at=b))
-            p.hours.all().delete()
-            ProviderAvailability.objects.bulk_create(new)
-        elif what == "prices":
-            jobs = {str(j.id): j for j in ServiceJob.objects.filter(category__in=[s.category for s in p.services.all()])}
-            for r in rows[:100]:
-                j = jobs.get(str(r.get("job_id")))
-                if j is None or j.pricing == ServiceJob.Pricing.QUOTE:
-                    raise DomainError("You can price only your own services' fixed, starting or hourly jobs.", code="validation_error")
-                ProviderJobPrice.objects.update_or_create(provider=p, job=j, defaults={"price": r["price"]})
-        else:
-            raise DomainError("Unknown setting.", code="not_found", status_code=404)
-        return Response({"ok": True})

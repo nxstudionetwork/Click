@@ -130,7 +130,10 @@ class PartnerProfile(BaseModel):
     email = models.EmailField(max_length=254, blank=True)
     description = models.CharField(max_length=500, blank=True)
     details = models.JSONField(default=dict, blank=True, help_text="Category-specific fields, validated against the category schema.")
-    logo_url = models.URLField(blank=True)
+    logo_url = models.CharField(max_length=300, blank=True, help_text="Uploaded logo (media path URL) or an https link.")
+    cover_url = models.CharField(max_length=300, blank=True, help_text="Cover photo shown on the partner's public page.")
+    business_phone = models.CharField(max_length=20, blank=True, help_text="Public business phone (optional).")
+    website = models.URLField(blank=True)
 
 
 class PartnerAddress(BaseModel):
@@ -289,3 +292,75 @@ class PartnerDocument(BaseModel):
 
     def __str__(self) -> str:
         return f"{self.partner} · {self.key}"
+
+
+# --- Account: changes Click inspects, payouts, settings -----------------------------------------------------------
+
+class PartnerChangeRequest(BaseModel):
+    """
+    An edit of something customers rely on (profile, address, category details, payout account). The live record
+    doesn't change until Click inspects and approves it in the Business OS (Approvals, policy partners.profile_change
+    or partners.payout_change); then it's applied in one transaction.
+    """
+
+    class Kind(models.TextChoices):
+        PROFILE = "profile", "Business profile"
+        PAYOUT = "payout", "Payout account"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "In inspection"
+        APPROVED = "approved", "Approved"
+        REJECTED = "rejected", "Not approved"
+        CHANGES_REQUESTED = "changes_requested", "Changes requested"
+        WITHDRAWN = "withdrawn", "Withdrawn"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="change_requests")
+    kind = models.CharField(max_length=8, choices=Kind.choices)
+    changes = models.JSONField(default=dict, help_text="{field: {old, new}}; sensitive values are stored masked here.")
+    payload = models.JSONField(default=dict, help_text="What gets applied on approval (sensitive values encrypted).")
+    status = models.CharField(max_length=18, choices=Status.choices, default=Status.PENDING)
+    approval = models.ForeignKey("workflows.ApprovalRequest", on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    submitted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    review_note = models.CharField(max_length=500, blank=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["partner", "kind"], condition=Q(status="pending"),
+                                               name="partners_one_pending_change_per_kind")]
+
+
+class PartnerPayoutAccount(BaseModel):
+    """Where Click pays the partner's settlements. The account number is encrypted at rest and only shown masked."""
+
+    class Method(models.TextChoices):
+        BANK = "bank", "Bank account"
+        UPI = "upi", "UPI"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="payout_accounts")
+    method = models.CharField(max_length=4, choices=Method.choices)
+    holder_name = models.CharField(max_length=120)
+    bank_name = models.CharField(max_length=120, blank=True)
+    account_number_enc = models.TextField(blank=True)
+    last4 = models.CharField(max_length=4, blank=True)
+    ifsc = models.CharField(max_length=11, blank=True)
+    upi_id = models.CharField(max_length=80, blank=True)
+    is_active = models.BooleanField(default=True, help_text="The account Click pays into. Replaced ones stay for history.")
+    verified_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["partner"], condition=Q(is_active=True), name="partners_one_active_payout_account")]
+
+    def masked(self) -> str:
+        return f"{self.bank_name or 'Bank'} ····{self.last4}" if self.method == self.Method.BANK else self.upi_id
+
+
+class PartnerSettings(BaseModel):
+    """The partner's own preferences (never business rules: those are Click's)."""
+
+    partner = models.OneToOneField(Partner, on_delete=models.CASCADE, related_name="settings")
+    notify = models.JSONField(default=dict, blank=True, help_text="{category: bool} for in-app notification categories.")
+    email_summary = models.BooleanField(default=False, help_text="Weekly summary email to the business email.")
+    sound = models.BooleanField(default=True, help_text="Play a sound for new work while the app is open.")
+    language = models.CharField(max_length=8, default="en")

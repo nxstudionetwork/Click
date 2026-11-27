@@ -56,14 +56,21 @@ export function PartnerSessionProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       setBootError(null);
-      try {
-        const restored = await restoreSession(); // shared with the API client's own refresh (one request at a time)
-        if (!cancelled) apply(restored);
-      } catch (err) {
+      // A server restart or a network blip isn't a sign-out: retry for ~15 s before showing the sign-in screen.
+      for (const wait of [0, 1000, 2000, 4000, 8000]) {
+        if (wait) await new Promise((r) => setTimeout(r, wait));
         if (cancelled) return;
-        if (isUnreachable(err)) setBootError(OFFLINE);
-        apply(null);
+        try {
+          const restored = await restoreSession(); // shared with the API client's own refresh (one request at a time)
+          if (!cancelled) apply(restored);
+          return;
+        } catch (err) {
+          if (cancelled) return;
+          if (!isUnreachable(err)) { apply(null); return; } // no or expired session: sign in
+        }
       }
+      setBootError(OFFLINE);
+      apply(null);
     })();
     return () => { cancelled = true; };
   }, [apply, bootAttempt]);

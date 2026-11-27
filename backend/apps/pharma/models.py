@@ -63,3 +63,37 @@ class RefillReminder(BaseModel):
     class Meta:
         ordering = ["next_on"]
         constraints = [models.UniqueConstraint(fields=["customer", "product"], name="refill_once_per_product")]
+
+
+class PharmacySettings(BaseModel):
+    """The pharmacy's compliance record and stock rules (Partner App → Pharmacy → Compliance)."""
+
+    store = models.OneToOneField("stores.Store", on_delete=models.CASCADE, related_name="pharmacy_settings")
+    pharmacist_name = models.CharField(max_length=120, blank=True, help_text="Registered pharmacist responsible for dispensing.")
+    pharmacist_registration = models.CharField(max_length=40, blank=True, help_text="State pharmacy council registration number.")
+    low_stock_threshold = models.PositiveSmallIntegerField(default=10)
+    rx_valid_days = models.PositiveSmallIntegerField(default=30, help_text="Default validity of a verified prescription.")
+
+
+class StockMove(BaseModel):
+    """Every manual stock change, with who and why (orders deduct stock themselves at checkout)."""
+
+    class Reason(models.TextChoices):
+        RECEIVED = "received", "Stock received"
+        COUNT = "count", "Stock count correction"
+        DAMAGED = "damaged", "Damaged"
+        EXPIRED = "expired", "Expired"
+        RETURNED = "returned", "Customer return"
+        OTHER = "other", "Other"
+
+    product = models.ForeignKey("catalog.Product", on_delete=models.CASCADE, related_name="stock_moves")
+    change = models.IntegerField()
+    stock_after = models.PositiveIntegerField()
+    reason = models.CharField(max_length=10, choices=Reason.choices)
+    note = models.CharField(max_length=200, blank=True)
+    batch = models.CharField(max_length=40, blank=True, help_text="Batch / lot number (received stock).")
+    expires_on = models.DateField(null=True, blank=True, help_text="Expiry of the received batch.")
+    by = models.ForeignKey("users.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+
+    class Meta:
+        ordering = ["-created_at"]

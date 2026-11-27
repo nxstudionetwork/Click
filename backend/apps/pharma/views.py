@@ -247,28 +247,13 @@ class PartnerReviewView(APIView):
 
     permission_classes = [permissions.IsAuthenticated]
 
-    @transaction.atomic
     def post(self, request, pk):
-        r = get_object_or_404(Prescription.objects.select_for_update(), pk=pk)
+        from .partner_pharmacy import review
+
+        r = get_object_or_404(Prescription.objects.select_related("pharmacy"), pk=pk)
         if not _is_pharmacy_member(request.user, r.pharmacy_id):
             raise DomainError("Not found.", code="not_found", status_code=404)
-        if r.status not in (Prescription.Status.UNDER_REVIEW, Prescription.Status.CLARIFICATION):
-            raise ConflictError("This prescription has already been reviewed.", code="rx_reviewed")
-        s = ReviewInput(data=request.data)
-        s.is_valid(raise_exception=True)
-        d = s.validated_data
-        r.status, r.pharmacist_note, r.alternative_note = d["outcome"], d["note"], d["alternative_note"]
-        r.reviewed_at, r.reviewed_by = timezone.now(), request.user
-        if d["outcome"] in ("verified", "partial"):
-            r.valid_until = timezone.localdate() + timedelta(days=d["valid_days"])
-        r.save()
-        if d["approved_product_ids"]:
-            r.approved_items.set(_products().filter(store_id=r.pharmacy_id, pk__in=d["approved_product_ids"]))
-        msg = {"verified": "Verified — you can order the prescribed items now.", "partial": "Partly accepted — see which items you can order.",
-               "clarification": "The pharmacist needs more information.", "rejected": "The pharmacist couldn’t accept it."}[d["outcome"]]
-        notify(r.customer, NotificationCategory.ORDERS, f"Prescription {r.reference}: {r.get_status_display()}",
-               f"{msg}{' ' + d['note'] if d['note'] else ''}", "/pharma/prescriptions")
-        return Response(rx_out(r))
+        return Response(review(r.pharmacy, request.user, pk, request.data if isinstance(request.data, dict) else {}))
 
 
 class RefillsView(APIView):

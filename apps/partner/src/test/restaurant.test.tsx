@@ -43,9 +43,9 @@ beforeEach(() => {
 
 test('restaurant navigation is Home | Orders | Kitchen | Menu | More on the phone, and only for restaurants', () => {
   expect(navItems(liveHome, 'restaurant').filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Orders', 'Kitchen', 'Menu', 'More']);
-  expect(navItems(liveHome, 'store').map((i) => i.label)).toEqual(['Home', 'Orders', 'Buzz', 'Earnings', 'Alerts']);
+  expect(navItems(liveHome, 'events').map((i) => i.label)).toEqual(['Home', 'Orders', 'Buzz', 'Earnings', 'Menu']);
   const notConnected = { ...liveHome, workspace: { ...liveHome.workspace, state: 'not_connected' } } as PartnerHome;
-  expect(navItems(notConnected, 'restaurant').map((i) => i.label)).toEqual(['Home', 'Alerts']);
+  expect(navItems(notConnected, 'restaurant').map((i) => i.label)).toEqual(['Home', 'Menu']);
 });
 
 test('kitchen tickets show items, notes and the next step, and the step goes to the server', async () => {
@@ -105,4 +105,48 @@ test('a ride request counts down to its deadline', async () => {
     deadline: new Date(Date.now() + 30_000).toISOString(),
   }} />);
   expect(screen.getByRole('timer')).toHaveTextContent(/Respond in (29|30)s/);
+});
+
+test('hotel navigation is Home | Reservations | Calendar | Rooms | Menu on the phone, with operations on the rail', () => {
+  const nav = navItems(liveHome, 'hotel');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Reservations', 'Calendar', 'Rooms', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Housekeeping', 'Offers', 'Insights', 'Buzz', 'Earnings']));
+});
+
+test('parcel navigation is Home | Deliveries | Earnings | Buzz | Menu with preferences on the rail', () => {
+  const nav = navItems(liveHome, 'parcel');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Deliveries', 'Earnings', 'Buzz', 'Menu']);
+  expect(nav.map((i) => i.label)).toContain('Preferences');
+});
+
+test('pharmacy navigation is Home | Orders | Prescriptions | Medicines | Menu with compliance on the rail', () => {
+  const nav = navItems(liveHome, 'pharmacy');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Orders', 'Prescriptions', 'Medicines', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Compliance', 'Insights']));
+});
+
+test('services navigation is Home | Jobs | Schedule | Services | Menu with portfolio and earnings on the rail', () => {
+  const nav = navItems(liveHome, 'services');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Jobs', 'Schedule', 'Services', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Portfolio', 'Earnings']));
+});
+
+test('shop navigation is Home | Orders | Products | Insights | Menu with hours and stock history on the rail', () => {
+  const nav = navItems(liveHome, 'store');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Orders', 'Products', 'Insights', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Hours', 'Stock history', 'Earnings']));
+});
+
+test('cinema navigation is Home | Shows | Bookings | Entry | Menu with screens, food, offers and insights on the rail', () => {
+  const nav = navItems(liveHome, 'cinema');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Shows', 'Bookings', 'Entry', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Screens', 'Titles', 'Food & drinks', 'Offers', 'Insights']));
+});
+
+test('travel navigation is Home | Trips | Bookings | Check-in | Menu, and temples read Visits / Tickets & slots', () => {
+  const nav = navItems(liveHome, 'experiences', 'travel');
+  expect(nav.filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Trips', 'Bookings', 'Check-in', 'Menu']);
+  expect(nav.map((i) => i.label)).toEqual(expect.arrayContaining(['Packages', 'Photos', 'Offers', 'Reviews', 'Insights']));
+  const temple = navItems(liveHome, 'experiences', 'events');
+  expect(temple.map((i) => i.label)).toEqual(expect.arrayContaining(['Visits', 'Tickets & slots']));
 });

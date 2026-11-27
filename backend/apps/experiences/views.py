@@ -249,7 +249,7 @@ class SearchView(APIView):
 
 def offering_out(o: Offering, d: date | None = None) -> dict:
     return {"id": str(o.id), "kind": o.kind, "kind_label": o.get_kind_display(), "booking_model": o.booking_model, "name": o.name,
-            "description": o.description, "includes": o.includes, "duration_minutes": o.duration_minutes, "days": o.days, "slot_times": o.slot_times,
+            "description": o.description, "includes": o.includes, "excludes": o.excludes, "itinerary": o.itinerary, "duration_minutes": o.duration_minutes, "days": o.days, "slot_times": o.slot_times,
             "max_per_booking": o.max_per_booking, "min_age": o.min_age, "pickup_points": o.pickup_points, "requirements": o.requirements,
             "tax_percent": f"{o.tax_percent:.1f}", "book_ahead_days": o.book_ahead_days,
             "prices": [{"visitor": p.visitor, "label": p.label or p.get_visitor_display(), "note": p.note, "amount": f"{p.amount:.2f}", "units": p.units}

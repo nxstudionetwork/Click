@@ -480,22 +480,13 @@ class PartnerInventoryView(APIView):
         return Response({"property": p.partner.business_name, "rooms": out})
 
     def put(self, request):
+        from .partner_hotel import set_calendar
+
         p = own_property(request)
         s = InventoryInput(data=request.data)
         s.is_valid(raise_exception=True)
         d = s.validated_data
-        room = get_object_or_404(RoomType, pk=d["room_id"], property=p)
-        if d["end"] < d["start"] or (d["end"] - d["start"]).days > 366:
-            raise DomainError("Choose a date range up to a year.", code="validation_error")
-        day = d["start"]
-        while day <= d["end"]:
-            inv, _ = RoomInventory.objects.get_or_create(room_type=room, date=day)
-            if "units" in d:
-                inv.units = d["units"]
-            if "closed" in d:
-                inv.closed = d["closed"]
-            if "price" in d:
-                inv.price_override = d["price"]
-            inv.save()
-            day += timedelta(days=1)
+        set_calendar(p, {"room_id": d["room_id"], "start": d["start"].isoformat(), "end": d["end"].isoformat(),
+                         **({"units": d["units"]} if "units" in d else {}), **({"closed": d["closed"]} if "closed" in d else {}),
+                         **({"price": d["price"]} if "price" in d else {})})  # never below what's already booked
         return self.get(request)

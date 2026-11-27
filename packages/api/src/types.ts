@@ -854,7 +854,11 @@ export interface Partner {
   businessName: string;
   isAvailable: boolean;
   verifiedPhone: string;
-  profile: { contactName: string; email: string; description: string; details: PartnerDetails };
+  profile: {
+    contactName: string; email: string; description: string; details: PartnerDetails; logoUrl: string; coverUrl: string;
+    /** What's still missing for a complete public profile (onboarded partners only). */
+    completion: { percent: number; missing: { key: string; label: string }[] } | null;
+  };
   address: PartnerAddress | null;
   profileCompletedAt: ISODateTime | null;
   createdAt: ISODateTime;

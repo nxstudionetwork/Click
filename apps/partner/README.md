@@ -153,3 +153,28 @@ item (customers see its live availability) and one of the partner’s live offer
 - **Partner community** tab: approved posts from other partners, with like and report.
 
 Not built yet: comments on posts, video transcoding (videos are validated, not re-encoded) and paid Buzz promotion.
+
+## Partner types (sign-up)
+
+Partners choose one of 12 types: Restaurant / Food, Shop / Retail, Driver / Ride, Service, Hotel / Stay, Show / Cinema,
+Travel, Pharmacy, Parcel / Delivery, Groceries, Event, Other Business (`backend/apps/partners/catalog.py`,
+`TYPE_ORDER` and `REGROUP`). Type slugs never change (the Business OS and matching use them). A category listed under
+another type keeps the configuration of the Click service it uses (`base`), e.g. a delivery rider is a Parcel / Delivery
+partner with a driver's vehicle fields; temples and attractions are Event partners that sell entry tickets.
+
+## Header, menu and account
+
+- **Header**: Click logo and "Partner", then Status & activity (work status first: availability, waiting / in
+  progress, verification, anything in inspection; then recent activity), notifications, and the profile menu.
+- **Menu** (`/menu`, one page for every partner type; `/more` and `/driver/menu` redirect to it): work tools for the
+  mode, business, money and account.
+- **Business profile** (`/profile`, `/profile/edit`): logo and cover upload, details, address. Edits go to **Click
+  inspection**: an approval request in the Business OS (policy `partners.profile_change`, Partner Managers). Customers
+  keep seeing the current profile until it's approved; the approved name and cover also update the partner's single
+  storefront. Partners with an incomplete profile are asked to set it up once per sign-in and see a card on Home.
+- **Payments & payouts** (`/payments`): bank account or UPI (encrypted, shown masked; partner team then finance
+  approve it in the OS, policy `partners.payout_change`), Click's commercial terms from the OS Finance agreement
+  (never hard-coded), settlements.
+- **Wallet** (`/wallet`): balance Click holds until the next settlement, adjustments, payouts and transactions, from
+  the OS Finance records. **Settings** (`/settings`): notification categories (account and payment alerts always on),
+  sound, weekly email, language. **Help** (`/help`): partner FAQs and Click partner support contacts.

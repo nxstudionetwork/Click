@@ -352,3 +352,14 @@ class ParcelJobOffer(BaseModel):
     class Meta:
         ordering = ["created_at"]
         constraints = [models.UniqueConstraint(fields=["parcel", "partner"], name="parcels_offer_unique")]
+
+
+class ParcelPartnerPrefs(BaseModel):
+    """What a delivery partner takes on. Matching respects it; Click's own limits (vehicle class, service range) still apply."""
+
+    partner = models.OneToOneField(Partner, on_delete=models.CASCADE, related_name="parcel_prefs")
+    radius_km = models.DecimalField(max_digits=4, decimal_places=1, default=Decimal("8.0"), help_text="How far to travel to a pickup.")
+    services = models.JSONField(default=list, blank=True, help_text="Service codes accepted; empty = all.")
+    max_weight_kg = models.DecimalField(max_digits=7, decimal_places=1, null=True, blank=True, help_text="Empty = what the vehicle class allows.")
+    accept_cash = models.BooleanField(default=True, help_text="Take jobs where the sender pays cash at pickup.")
+    accept_stops = models.BooleanField(default=True, help_text="Take jobs with extra stops.")

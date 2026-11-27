@@ -270,7 +270,8 @@ def cancel_booking(booking: Booking) -> Booking:
         raise ConflictError("Bookings can be cancelled up to 2 hours before the show.", code="booking_not_cancellable")
     booking.status = Booking.Status.CANCELLED
     booking.cancelled_at = timezone.now()
-    booking.save(update_fields=["status", "cancelled_at", "updated_at"])
+    booking.cancelled_by = "customer"
+    booking.save(update_fields=["status", "cancelled_at", "cancelled_by", "updated_at"])
     booking.seats.update(is_active=False)
     settle_on_cancel(booking.payments.all(), booking.customer, f"booking {booking.reference}")
     notify(booking.customer, NotificationCategory.BOOKINGS, f"Booking cancelled: {booking.show.event.title}",

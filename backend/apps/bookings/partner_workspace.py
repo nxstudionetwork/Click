@@ -39,14 +39,14 @@ class VenueProvider(Provider):
 
     def _shows(self):
         return (Show.objects.filter(venue_id__in=self._venue_ids(), status=Show.Status.SCHEDULED)
-                .select_related("event", "venue")
+                .select_related("event", "venue", "screen_ref")
                 .annotate(sold=Count("booked_seats", filter=Q(booked_seats__is_active=True))))
 
     def _bookings(self):
         return Booking.objects.filter(show__venue_id__in=self._venue_ids()).select_related("show__event", "customer__user")
 
     def _show_item(self, s: Show, tone: str, label: str) -> WorkItem:
-        cap = s.rows * s.seats_per_row
+        cap = s.capacity
         occ = pct(s.sold, cap) or 0
         multi = len(self._venue_ids()) > 1
         return WorkItem(
@@ -83,7 +83,7 @@ class VenueProvider(Provider):
         start, end = day_bounds(day)
         shows = list(self._shows().filter(starts_at__gte=start, starts_at__lt=end))
         tickets = sum(s.sold for s in shows)
-        capacity = sum(s.rows * s.seats_per_row for s in shows)
+        capacity = sum(s.capacity for s in shows)
         occ = pct(tickets, capacity)
         revenue, _ = self.earnings(start, end)
         return {
@@ -112,7 +112,7 @@ class VenueProvider(Provider):
     def performance(self):
         now = timezone.now()
         past = list(self._shows().filter(starts_at__gte=now - timedelta(days=7), starts_at__lt=now))
-        occ = pct(sum(s.sold for s in past), sum(s.rows * s.seats_per_row for s in past))
+        occ = pct(sum(s.sold for s in past), sum(s.capacity for s in past))
         b = self._bookings().filter(created_at__gte=now - timedelta(days=30)).aggregate(
             n=Count("id"), c=Count("id", filter=Q(status=Booking.Status.CANCELLED)))
         canc = pct(b["c"], b["n"])
@@ -132,9 +132,9 @@ class VenueProvider(Provider):
     def quick_actions(self):
         start, end = day_bounds(local_today())
         return {
-            "shows": QuickAction("shows", "Shows", "film", "/work?view=shows",
+            "shows": QuickAction("shows", "Shows", "film", "/cinema/schedule",
                                  self._shows().filter(starts_at__gte=timezone.now(), starts_at__lt=end).count()),
-            "bookings": QuickAction("bookings", "Bookings", "ticket", "/work?view=bookings"),
+            "bookings": QuickAction("bookings", "Bookings", "ticket", "/cinema/bookings"),
             "earnings": QuickAction("earnings", "Revenue", "chart", "/earnings"),
         }
 

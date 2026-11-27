@@ -28,7 +28,7 @@ export interface BookingsSearchResult {
 }
 export interface SlotState { time: string | null; left: number; status: 'available' | 'sold_out' | 'expired'; label: string }
 export interface Offering {
-  id: UUID; kind: string; kindLabel: string; bookingModel: 'ticket' | 'slot'; name: string; description: string; includes: string[]; durationMinutes: number | null;
+  id: UUID; kind: string; kindLabel: string; bookingModel: 'ticket' | 'slot'; name: string; description: string; includes: string[]; excludes: string[]; itinerary: { title: string; detail: string }[]; durationMinutes: number | null;
   days: number[]; slotTimes: string[]; maxPerBooking: number; minAge: number | null; pickupPoints: string[]; requirements: string; taxPercent: string; bookAheadDays: number;
   prices: { visitor: string; label: string; note: string; amount: Money; units: number }[];
   calendar: { date: string; status: 'available' | 'sold_out' | 'expired' | 'closed' | 'not_running' | 'too_far' | 'past'; left: number }[];

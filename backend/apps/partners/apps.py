@@ -7,6 +7,7 @@ class PartnersConfig(AppConfig):
     verbose_name = "Click Partners"
 
     def ready(self):
-        from . import notifications
+        from . import notifications, os_link
 
         notifications.connect()
+        os_link.connect()  # profile / payout edits → Business OS approvals

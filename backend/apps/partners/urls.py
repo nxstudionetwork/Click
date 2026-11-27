@@ -1,7 +1,13 @@
 from django.urls import path
 
 from apps.buzz import views as BuzzViews
+from apps.bookings import partner_views as cv
+from apps.experiences import partner_views as tv
+from apps.hotels import partner_views as hv
 from apps.orders import restaurant_views as rv
+from apps.parcels import partner_views as pv
+from apps.pharma import partner_views as phv
+from apps.stores import partner_views as shv
 from apps.rides import driver_views as dv
 
 from . import views
@@ -49,6 +55,88 @@ urlpatterns = [
     path("buzz/community", BuzzViews.PartnerBuzzCommunityView.as_view(), name="partner-buzz-community"),
     path("buzz/<uuid:pk>", BuzzViews.PartnerBuzzPostView.as_view(), name="partner-buzz-post"),
     path("buzz/<uuid:pk>/<slug:action>", BuzzViews.PartnerBuzzActionView.as_view(), name="partner-buzz-action"),
+    # Hotel mode (hotels, resorts, homestays, lodges, serviced apartments)
+    path("hotel/room-types", hv.RoomsView.as_view(), name="partner-hotel-rooms"),
+    path("hotel/room-types/<uuid:pk>", hv.RoomView.as_view(), name="partner-hotel-room"),
+    path("hotel/room-types/<uuid:pk>/rates", hv.RatesView.as_view(), name="partner-hotel-rates"),
+    path("hotel/rates/<uuid:pk>", hv.RatesView.as_view(), name="partner-hotel-rate"),
+    path("hotel/calendar", hv.CalendarView.as_view(), name="partner-hotel-calendar"),
+    path("hotel/reservations", hv.ReservationsView.as_view(), name="partner-hotel-reservations"),
+    path("hotel/reservations/<uuid:pk>", hv.ReservationView.as_view(), name="partner-hotel-reservation"),
+    path("hotel/reservations/<uuid:pk>/<slug:action>", hv.ReservationActionView.as_view(), name="partner-hotel-reservation-action"),
+    path("hotel/housekeeping", hv.HousekeepingView.as_view(), name="partner-hotel-housekeeping"),
+    path("hotel/housekeeping/<uuid:pk>", hv.HousekeepingRoomView.as_view(), name="partner-hotel-housekeeping-room"),
+    path("hotel/offers", hv.OffersView.as_view(), name="partner-hotel-offers"),
+    path("hotel/offers/<uuid:pk>/<slug:action>", hv.OfferActionView.as_view(), name="partner-hotel-offer-action"),
+    path("hotel/insights", hv.InsightsView.as_view(), name="partner-hotel-insights"),
+    # Parcel mode (parcel partners, couriers, delivery agencies, delivery riders)
+    path("parcel/deliveries", pv.DeliveriesView.as_view(), name="partner-parcel-deliveries"),
+    path("parcel/deliveries/<uuid:pk>", pv.DeliveryView.as_view(), name="partner-parcel-delivery"),
+    path("parcel/deliveries/<uuid:pk>/<slug:action>", pv.DeliveryActionView.as_view(), name="partner-parcel-delivery-action"),
+    path("parcel/preferences", pv.PrefsView.as_view(), name="partner-parcel-prefs"),
+    path("parcel/performance", pv.PerformanceView.as_view(), name="partner-parcel-performance"),
+    # Pharmacy mode
+    path("pharmacy/prescriptions", phv.PrescriptionsView.as_view(), name="partner-pharmacy-rx"),
+    path("pharmacy/prescriptions/<uuid:pk>/review", phv.ReviewView.as_view(), name="partner-pharmacy-rx-review"),
+    path("pharmacy/medicines", phv.MedicinesView.as_view(), name="partner-pharmacy-medicines"),
+    path("pharmacy/medicines/<uuid:pk>", phv.MedicineView.as_view(), name="partner-pharmacy-medicine"),
+    path("pharmacy/medicines/<uuid:pk>/stock", phv.StockView.as_view(), name="partner-pharmacy-stock"),
+    path("pharmacy/stock-history", phv.StockHistoryView.as_view(), name="partner-pharmacy-stock-history"),
+    path("pharmacy/compliance", phv.ComplianceView.as_view(), name="partner-pharmacy-compliance"),
+    path("pharmacy/insights", phv.InsightsView.as_view(), name="partner-pharmacy-insights"),
+    # Shop mode (retail shops, supermarkets, general and grocery stores)
+    path("shop/products", shv.ProductsView.as_view(), name="partner-shop-products"),
+    path("shop/products/<uuid:pk>", shv.ProductView.as_view(), name="partner-shop-product"),
+    path("shop/products/<uuid:pk>/stock", shv.StockView.as_view(), name="partner-shop-stock"),
+    path("shop/products/<uuid:pk>/variants", shv.VariantsView.as_view(), name="partner-shop-variants"),
+    path("shop/products/<uuid:pk>/variants/<uuid:vid>", shv.VariantView.as_view(), name="partner-shop-variant"),
+    path("shop/products/<uuid:pk>/photos", shv.PhotosView.as_view(), name="partner-shop-photos"),
+    path("shop/products/<uuid:pk>/photos/<uuid:image_id>", shv.PhotosView.as_view(), name="partner-shop-photo"),
+    path("shop/products/<uuid:pk>/deals", shv.DealsView.as_view(), name="partner-shop-deals"),
+    path("shop/stock-history", shv.StockHistoryView.as_view(), name="partner-shop-stock-history"),
+    path("shop/hours", shv.HoursView.as_view(), name="partner-shop-hours"),
+    path("shop/insights", shv.InsightsView.as_view(), name="partner-shop-insights"),
+    path("cinema/schedule", cv.ScheduleView.as_view(), name="partner-cinema-schedule"),
+    path("cinema/shows", cv.ShowsView.as_view(), name="partner-cinema-shows"),
+    path("cinema/shows/<uuid:pk>", cv.ShowView.as_view(), name="partner-cinema-show"),
+    path("cinema/shows/<uuid:pk>/cancel", cv.ShowCancelView.as_view(), name="partner-cinema-show-cancel"),
+    path("cinema/bookings", cv.BookingsView.as_view(), name="partner-cinema-bookings"),
+    path("cinema/bookings/<uuid:pk>", cv.BookingView.as_view(), name="partner-cinema-booking"),
+    path("cinema/bookings/<uuid:pk>/cancel", cv.BookingCancelView.as_view(), name="partner-cinema-booking-cancel"),
+    path("cinema/check-in", cv.CheckInView.as_view(), name="partner-cinema-check-in"),
+    path("cinema/screens", cv.ScreensView.as_view(), name="partner-cinema-screens"),
+    path("cinema/screens/<uuid:pk>", cv.ScreenView.as_view(), name="partner-cinema-screen"),
+    path("cinema/titles", cv.TitlesView.as_view(), name="partner-cinema-titles"),
+    path("cinema/food", cv.FoodView.as_view(), name="partner-cinema-food"),
+    path("cinema/food/<uuid:pk>", cv.FoodItemView.as_view(), name="partner-cinema-food-item"),
+    path("cinema/offers", cv.OffersView.as_view(), name="partner-cinema-offers"),
+    path("cinema/offers/<uuid:pk>", cv.OfferView.as_view(), name="partner-cinema-offer"),
+    path("cinema/insights", cv.InsightsView.as_view(), name="partner-cinema-insights"),
+    path("travel/listings", tv.ListingsView.as_view(), name="partner-travel-listings"),
+    path("travel/listings/<uuid:pk>", tv.ListingView.as_view(), name="partner-travel-listing"),
+    path("travel/closures", tv.ClosuresView.as_view(), name="partner-travel-closures"),
+    path("travel/closures/<uuid:pk>", tv.ClosureView.as_view(), name="partner-travel-closure"),
+    path("travel/trips", tv.TripsView.as_view(), name="partner-travel-trips"),
+    path("travel/bookings", tv.BookingsView.as_view(), name="partner-travel-bookings"),
+    path("travel/bookings/<uuid:pk>", tv.BookingView.as_view(), name="partner-travel-booking"),
+    path("travel/bookings/<uuid:pk>/cancel", tv.BookingCancelView.as_view(), name="partner-travel-booking-cancel"),
+    path("travel/check-in", tv.CheckInView.as_view(), name="partner-travel-check-in"),
+    path("travel/photos", tv.PhotosView.as_view(), name="partner-travel-photos"),
+    path("travel/photos/<uuid:pk>", tv.PhotoView.as_view(), name="partner-travel-photo"),
+    path("travel/offers", tv.OffersView.as_view(), name="partner-travel-offers"),
+    path("travel/offers/<uuid:pk>", tv.OfferView.as_view(), name="partner-travel-offer"),
+    path("travel/policy", tv.PolicyView.as_view(), name="partner-travel-policy"),
+    path("travel/reviews", tv.ReviewsView.as_view(), name="partner-travel-reviews"),
+    path("travel/insights", tv.InsightsView.as_view(), name="partner-travel-insights"),
+    # Account: profile edits (Click inspects them in the Business OS), payments, wallet, settings, status & activity
+    path("profile", views.ProfileAccountView.as_view(), name="partner-profile"),
+    path("profile/media", views.ProfileMediaView.as_view(), name="partner-profile-media"),
+    path("changes/<uuid:pk>", views.ChangeWithdrawView.as_view(), name="partner-change"),
+    path("payments", views.PaymentsView.as_view(), name="partner-payments"),
+    path("payments/payout-account", views.PayoutAccountView.as_view(), name="partner-payout-account"),
+    path("wallet", views.WalletView.as_view(), name="partner-wallet"),
+    path("settings", views.SettingsView.as_view(), name="partner-settings"),
+    path("activity", views.ActivityView.as_view(), name="partner-activity"),
     # Verification documents (every partner type)
     path("documents", views.DocumentsView.as_view(), name="partner-documents"),
     path("dev-login", views.DevPartnerLoginView.as_view(), name="partner-dev-login"),  # 404 unless DEBUG

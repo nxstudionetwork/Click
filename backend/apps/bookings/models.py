@@ -165,6 +165,8 @@ class Show(BaseModel):
     premium_price = models.DecimalField(max_digits=10, decimal_places=2)
     tier_prices = models.JSONField(default=dict, blank=True, help_text='Screen tiers -> price, e.g. {"classic": "180.00"}.')
     currency = models.CharField(max_length=3, default=settings.CLICK_DEFAULT_CURRENCY)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancel_reason = models.CharField(max_length=200, blank=True, help_text="Why the venue cancelled the show (shown to customers).")
 
     class Meta:
         ordering = ["starts_at"]
@@ -266,6 +268,8 @@ class Booking(BaseModel):
     currency = models.CharField(max_length=3, default=settings.CLICK_DEFAULT_CURRENCY)
     idempotency_key = models.UUIDField()
     cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancelled_by = models.CharField(max_length=10, blank=True, choices=[("customer", "Customer"), ("venue", "Venue"), ("click", "Click")])
+    cancel_reason = models.CharField(max_length=200, blank=True)
     checked_in_at = models.DateTimeField(null=True, blank=True, help_text="Set when the venue scans the ticket.")
 
     class Meta:

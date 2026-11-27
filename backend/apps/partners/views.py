@@ -230,3 +230,109 @@ class DocumentsView(PartnerView):
         partner = services.require_owned_partner(request.user)
         submit(partner, request.data if isinstance(request.data, dict) else {})
         return Response({"documents": documents_state(partner), "blocked_reason": blocking_reason(partner)}, status=201)
+
+
+# --- Account: profile (inspected edits), payments, wallet, settings, status & activity -----------------------------
+
+class AccountView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+    throttle_scope = "partner_onboarding"
+
+    @staticmethod
+    def body(request) -> dict:
+        return request.data if isinstance(request.data, dict) else {}
+
+
+class ProfileAccountView(AccountView):
+    """GET /partner/profile: live profile, pending inspection, completion. POST: submit an edit for Click inspection."""
+
+    def get(self, request):
+        from .account import profile_view
+
+        return Response(profile_view(_onboarded_partner(request)))
+
+    def post(self, request):
+        from .account import profile_view, submit_profile_change
+
+        partner = _onboarded_partner(request)
+        submit_profile_change(partner, request.user, self.body(request))
+        return Response(profile_view(partner), status=201)
+
+
+class ChangeWithdrawView(AccountView):
+    """DELETE /partner/changes/<id>: withdraw a change that is still in inspection."""
+
+    def delete(self, request, pk):
+        from .account import withdraw
+
+        withdraw(_onboarded_partner(request), request.user, pk)
+        return Response(status=204)
+
+
+class ProfileMediaView(AccountView):
+    """POST /partner/profile/media (multipart `file`, `kind` logo|cover) → {url}. Used in a profile edit."""
+
+    throttle_scope = "uploads"
+
+    def get_parsers(self):
+        from rest_framework.parsers import FormParser, MultiPartParser
+
+        return [MultiPartParser(), FormParser()]
+
+    def post(self, request):
+        from .account import upload_image
+
+        kind = request.data.get("kind") if request.data.get("kind") in ("logo", "cover") else "logo"
+        return Response({"url": upload_image(_onboarded_partner(request), request.FILES.get("file"), kind)}, status=201)
+
+
+class PaymentsView(AccountView):
+    """GET /partner/payments: payout account, Click's commercial terms, settlements. POST /partner/payments/payout-account."""
+
+    def get(self, request):
+        from .account import payments_view
+
+        return Response(payments_view(_onboarded_partner(request)))
+
+
+class PayoutAccountView(AccountView):
+    def post(self, request):
+        from .account import payments_view, submit_payout_account
+
+        partner = _onboarded_partner(request)
+        submit_payout_account(partner, request.user, self.body(request))
+        return Response(payments_view(partner), status=201)
+
+
+class WalletView(AccountView):
+    """GET /partner/wallet?page= — balance Click holds for you, adjustments, payouts and transactions."""
+
+    def get(self, request):
+        from .account import wallet_view
+
+        try:
+            page = max(int(request.query_params.get("page", 1)), 1)
+        except ValueError:
+            page = 1
+        return Response(wallet_view(_onboarded_partner(request), page))
+
+
+class SettingsView(AccountView):
+    def get(self, request):
+        from .account import settings_view
+
+        return Response(settings_view(_onboarded_partner(request)))
+
+    def patch(self, request):
+        from .account import update_settings
+
+        return Response(update_settings(_onboarded_partner(request), self.body(request)))
+
+
+class ActivityView(AccountView):
+    """GET /partner/activity — header panel: status of the work first, then recent activity."""
+
+    def get(self, request):
+        from .account import activity
+
+        return Response(activity(_onboarded_partner(request)))

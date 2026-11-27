@@ -247,6 +247,12 @@ class HotelOffer(BaseModel):
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
     is_active = models.BooleanField(default=True)
+    # Partner-created offers stay off until Click approves them (Business OS / admin), like restaurant offers.
+    review_status = models.CharField(max_length=10, choices=[("approved", "Approved"), ("pending", "Waiting for Click review"),
+                                                             ("rejected", "Not approved")], default="approved")
+    review_note = models.CharField(max_length=200, blank=True)
+    created_by_partner = models.BooleanField(default=False)
+    paused_by_partner = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-percent"]
@@ -312,6 +318,8 @@ class HotelBooking(BaseModel):
     idempotency_key = models.CharField(max_length=64)
     confirmed_at = models.DateTimeField(null=True, blank=True)
     checked_in_at = models.DateTimeField(null=True, blank=True)
+    hotel_room = models.ForeignKey("HotelRoom", on_delete=models.SET_NULL, null=True, blank=True, related_name="bookings",
+                                   help_text="The room the property assigned (at check-in or before).")
     cancelled_at = models.DateTimeField(null=True, blank=True)
     cancel_reason = models.CharField(max_length=200, blank=True)
 
@@ -360,3 +368,28 @@ class HotelReview(BaseModel):
     class Meta:
         ordering = ["-created_at"]
         constraints = [models.CheckConstraint(condition=Q(overall__gte=1, overall__lte=10), name="hotels_review_range")]
+
+
+class HotelRoom(BaseModel):
+    """A physical room (number) of a room type: assigned to guests at check-in, tracked by housekeeping and maintenance."""
+
+    class Status(models.TextChoices):
+        CLEAN = "clean", "Clean"
+        DIRTY = "dirty", "Needs cleaning"
+        INSPECTED = "inspected", "Inspected"
+        OUT_OF_ORDER = "out_of_order", "Out of order"
+
+    property = models.ForeignKey(HotelProperty, on_delete=models.CASCADE, related_name="physical_rooms")
+    room_type = models.ForeignKey(RoomType, on_delete=models.CASCADE, related_name="physical_rooms")
+    number = models.CharField(max_length=10)
+    floor = models.CharField(max_length=10, blank=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.CLEAN)
+    note = models.CharField(max_length=200, blank=True, help_text="Housekeeping or maintenance note.")
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["number"]
+        constraints = [models.UniqueConstraint(fields=["property", "number"], name="hotels_room_number_unique")]
+
+    def __str__(self) -> str:
+        return f"{self.number} ({self.room_type.name})"

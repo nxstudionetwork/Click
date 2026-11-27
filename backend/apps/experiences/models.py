@@ -128,7 +128,8 @@ class AttractionImage(BaseModel):
     """Photos the provider uploaded (none are seeded: no generated imagery)."""
 
     attraction = models.ForeignKey(Attraction, on_delete=models.CASCADE, related_name="images")
-    url = models.URLField()
+    url = models.URLField(max_length=400)
+    renditions = models.JSONField(default=dict, blank=True, editable=False, help_text="WebP renditions of a photo uploaded in Click Partner.")
     caption = models.CharField(max_length=140, blank=True)
     credit = models.CharField(max_length=140, blank=True)
     position = models.PositiveSmallIntegerField(default=0)
@@ -157,6 +158,8 @@ class Offering(BaseModel):
     name = models.CharField(max_length=120)
     description = models.CharField(max_length=400, blank=True)
     includes = models.JSONField(default=list, blank=True)
+    excludes = models.JSONField(default=list, blank=True, help_text="What the price doesn't cover (tours and packages).")
+    itinerary = models.JSONField(default=list, blank=True, help_text='Day by day: [{"title": "Day 1 · Arrival", "detail": "..."}].')
     duration_minutes = models.PositiveSmallIntegerField(null=True, blank=True)
     days = models.JSONField(default=list, help_text="Weekdays it runs, 0 = Monday.")
     slot_times = models.JSONField(default=list, blank=True, help_text='Slot model: ["06:00", "09:30"].')

@@ -13,6 +13,7 @@ import './styles/partner.css';
 import './styles/home.css';
 import './styles/restaurant.css';
 import './styles/buzz.css';
+import './styles/account.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

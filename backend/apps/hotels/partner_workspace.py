@@ -116,28 +116,10 @@ class HotelsProvider(Provider):
     def perform(self, kind, item_id, action, payload, actor):
         if kind != "hotel_booking" or self._p() is None:
             raise DomainError("Unknown work item.", code="unknown_item", status_code=404)
-        b = get_object_or_404(HotelBooking, pk=item_id, property=self._p())
-        if action == "check_in":
-            if b.status != S.CONFIRMED or b.checked_in_at or not (b.check_in <= engine.today() < b.check_out):
-                raise ConflictError("This guest can’t be checked in now.", code="invalid_transition")
-            b.checked_in_at = timezone.now()
-            b.save(update_fields=["checked_in_at", "updated_at"])
-            StatusEvent.objects.create(booking=b, to=S.CONFIRMED, note="Checked in")
-        elif action == "paid_at_property":
-            from apps.payments.models import Payment, PaymentMethod
+        from .partner_hotel import act
 
-            if b.payment_status != HotelBooking.PaymentStatus.AT_PROPERTY:
-                raise ConflictError("Nothing is due at the property.", code="not_payable")
-            Payment.objects.create(hotel_booking=b, method=PaymentMethod.PAY_AT_VENUE, amount=b.total, currency=b.currency, status=Payment.Status.CAPTURED)
-            b.payment_status = HotelBooking.PaymentStatus.PAID
-            b.save(update_fields=["payment_status", "updated_at"])
-            StatusEvent.objects.create(booking=b, to=S.CONFIRMED, note="Paid at the property")
-        elif action == "check_out":
-            if not b.checked_in_at:
-                raise ConflictError("Check the guest in first.", code="invalid_transition")
-            if b.payment_status == HotelBooking.PaymentStatus.AT_PROPERTY:
-                raise ConflictError("Record the payment first.", code="not_paid")
-            booking.check_out(b)
-        else:
+        b = get_object_or_404(HotelBooking, pk=item_id, property=self._p())
+        if action not in ("check_in", "paid_at_property", "check_out"):
             raise DomainError("Unknown action.", code="unknown_action")
+        act(self._p(), b.pk, action, payload or {}, actor)  # same rules as the Reservations screen (rooms, housekeeping)
         return self._item(HotelBooking.objects.get(pk=b.pk))

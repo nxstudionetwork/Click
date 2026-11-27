@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Icon, Logo, type IconName } from '@click/ui';
+import { useQuery } from '@tanstack/react-query';
+import { ClickMark, Icon, type IconName } from '@click/ui';
 import type { Partner, PartnerHome, PartnerMode } from '@click/api';
-import { iconFor } from '../config/visuals';
 import { useHome } from '../features/home/queries';
+import { useNewWorkChime } from '../features/account/useNewWorkChime';
+import { api } from '../lib/api';
 import { usePartnerSession } from '../session/PartnerSession';
 import { initials } from './PartnerCard';
 
@@ -22,7 +24,7 @@ export const WORK_LABEL: Record<string, { label: string; title: string; icon: Ic
 
 type NavItem = { to: string; label: string; icon: IconName; tab: boolean };
 
-/** Restaurant mode: Home | Orders | Kitchen | Menu | More on the phone bar; the desktop rail lists every tool. */
+/** Restaurant mode: Home | Orders | Kitchen | Menu (food) | More on the phone bar; the desktop rail lists every tool. */
 const RESTAURANT_NAV: NavItem[] = [
   { to: '/home', label: 'Home', icon: 'home', tab: true },
   { to: '/restaurant/orders', label: 'Orders', icon: 'receipt', tab: true },
@@ -32,8 +34,7 @@ const RESTAURANT_NAV: NavItem[] = [
   { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
   { to: '/restaurant/insights', label: 'Insights', icon: 'chart', tab: false },
   { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
-  { to: '/notifications', label: 'Alerts', icon: 'bell', tab: false },
-  { to: '/more', label: 'More', icon: 'menu', tab: true },
+  { to: '/menu', label: 'More', icon: 'menu', tab: true },
 ];
 
 /** Driver mode: Home | Rides | Buzz | Earnings | Menu. */
@@ -42,62 +43,239 @@ const DRIVER_NAV: NavItem[] = [
   { to: '/driver/rides', label: 'Rides', icon: 'ride', tab: true },
   { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: true },
   { to: '/driver/earnings', label: 'Earnings', icon: 'wallet', tab: true },
-  { to: '/notifications', label: 'Alerts', icon: 'bell', tab: false },
-  { to: '/driver/menu', label: 'Menu', icon: 'menu', tab: true },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
 ];
 
+/** Hotel mode: Home | Reservations | Calendar | Rooms | Menu on the phone; the rail adds housekeeping, offers, insights. */
+const HOTEL_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/hotel/reservations', label: 'Reservations', icon: 'ticket', tab: true },
+  { to: '/hotel/calendar', label: 'Calendar', icon: 'history', tab: true },
+  { to: '/hotel/rooms', label: 'Rooms', icon: 'hotel', tab: true },
+  { to: '/hotel/housekeeping', label: 'Housekeeping', icon: 'sparkle', tab: false },
+  { to: '/hotel/offers', label: 'Offers', icon: 'tag', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'heart', tab: false },
+  { to: '/hotel/insights', label: 'Insights', icon: 'chart', tab: false },
+  { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Parcel mode: Home | Deliveries | Earnings | Buzz | Menu; preferences on the rail. */
+const PARCEL_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/parcel/deliveries', label: 'Deliveries', icon: 'parcel', tab: true },
+  { to: '/parcel/earnings', label: 'Earnings', icon: 'wallet', tab: true },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: true },
+  { to: '/parcel/preferences', label: 'Preferences', icon: 'settings', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Pharmacy mode: Home | Orders | Prescriptions | Medicines | Menu; compliance, insights, Buzz and earnings on the rail. */
+const PHARMACY_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/work', label: 'Orders', icon: 'receipt', tab: true },
+  { to: '/pharmacy/prescriptions', label: 'Prescriptions', icon: 'card', tab: true },
+  { to: '/pharmacy/medicines', label: 'Medicines', icon: 'plus', tab: true },
+  { to: '/pharmacy/compliance', label: 'Compliance', icon: 'shield', tab: false },
+  { to: '/pharmacy/insights', label: 'Insights', icon: 'chart', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+  { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Services mode: Home | Jobs | Schedule | Services | Menu; portfolio, earnings and Buzz on the rail. */
+const SERVICES_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/services/jobs', label: 'Jobs', icon: 'wrench', tab: true },
+  { to: '/services/schedule', label: 'Schedule', icon: 'clock', tab: true },
+  { to: '/services/catalog', label: 'Services', icon: 'tag', tab: true },
+  { to: '/services/portfolio', label: 'Portfolio', icon: 'camera', tab: false },
+  { to: '/services/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Shop mode (retail, grocery): Home | Orders | Products | Insights | Menu; hours, stock history, Buzz and earnings on the rail. */
+const SHOP_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/work', label: 'Orders', icon: 'receipt', tab: true },
+  { to: '/shop/products', label: 'Products', icon: 'bag', tab: true },
+  { to: '/shop/insights', label: 'Insights', icon: 'chart', tab: true },
+  { to: '/shop/hours', label: 'Hours', icon: 'clock', tab: false },
+  { to: '/shop/stock-history', label: 'Stock history', icon: 'history', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+  { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Cinema mode: Home | Shows | Bookings | Entry | Menu; screens, titles, food, offers, insights, Buzz and earnings on the rail. */
+const CINEMA_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/cinema/schedule', label: 'Shows', icon: 'film', tab: true },
+  { to: '/cinema/bookings', label: 'Bookings', icon: 'ticket', tab: true },
+  { to: '/cinema/entry', label: 'Entry', icon: 'scan', tab: true },
+  { to: '/cinema/screens', label: 'Screens', icon: 'grid', tab: false },
+  { to: '/cinema/titles', label: 'Titles', icon: 'play', tab: false },
+  { to: '/cinema/food', label: 'Food & drinks', icon: 'food', tab: false },
+  { to: '/cinema/offers', label: 'Offers', icon: 'tag', tab: false },
+  { to: '/cinema/insights', label: 'Insights', icon: 'chart', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+  { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
+/** Travel mode (tours, packages, activities, ticketed places): Home | Trips | Bookings | Check-in | Menu; listings, photos,
+ * offers, reviews and insights on the rail. Temples and attractions share the mode and read Visits / Tickets & slots. */
+function travelNav(travel: boolean): NavItem[] {
+  return [
+    { to: '/home', label: 'Home', icon: 'home', tab: true },
+    { to: '/trips/day', label: travel ? 'Trips' : 'Visits', icon: 'compass', tab: true },
+    { to: '/trips/bookings', label: 'Bookings', icon: 'ticket', tab: true },
+    { to: '/trips/check-in', label: 'Check-in', icon: 'scan', tab: true },
+    { to: '/trips/packages', label: travel ? 'Packages' : 'Tickets & slots', icon: 'list', tab: false },
+    { to: '/trips/photos', label: 'Photos', icon: 'camera', tab: false },
+    { to: '/trips/offers', label: 'Offers', icon: 'tag', tab: false },
+    { to: '/trips/reviews', label: 'Reviews', icon: 'star', tab: false },
+    { to: '/trips/insights', label: 'Insights', icon: 'chart', tab: false },
+    { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+    { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+    { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+  ];
+}
+
+const MENU: NavItem = { to: '/menu', label: 'Menu', icon: 'menu', tab: true };
+
 /**
- * Navigation follows the partner's server-derived mode. Home is common; Work and Earnings appear only when the
- * partner's workspace is live (never as dead links). `tab` items fit the phone bar; the rail shows the rest too.
+ * Navigation follows the partner's server-derived mode. Home and Menu are common; Work, Buzz and Earnings appear only
+ * when the partner's workspace is live (never as dead links). `tab` items fit the phone bar; the rail shows them all.
+ * Notifications live in the header bell.
  */
-export function navItems(home: PartnerHome | undefined, mode?: PartnerMode): NavItem[] {
-  // Restaurant tools stay in place while Home loads; they hide only when the restaurant isn't connected yet.
+export function navItems(home: PartnerHome | undefined, mode?: PartnerMode, typeSlug?: string): NavItem[] {
+  // Mode tools stay in place while Home loads; they hide only when the business isn't connected yet.
   if (mode === 'restaurant' && (!home || home.workspace.state === 'live')) return RESTAURANT_NAV;
   if (mode === 'driver' && (!home || home.workspace.state === 'live')) return DRIVER_NAV;
+  if (mode === 'hotel' && (!home || home.workspace.state === 'live')) return HOTEL_NAV;
+  if (mode === 'parcel' && (!home || home.workspace.state === 'live')) return PARCEL_NAV;
+  if (mode === 'pharmacy' && (!home || home.workspace.state === 'live')) return PHARMACY_NAV;
+  if (mode === 'services' && (!home || home.workspace.state === 'live')) return SERVICES_NAV;
+  if (mode === 'store' && (!home || home.workspace.state === 'live')) return SHOP_NAV;
+  if (mode === 'cinema' && (!home || home.workspace.state === 'live')) return CINEMA_NAV;
+  if (mode === 'experiences' && (!home || home.workspace.state === 'live')) return travelNav(typeSlug === 'travel');
   const items: NavItem[] = [{ to: '/home', label: 'Home', icon: 'home', tab: true }];
   if (home?.workspace.state === 'live') {
     const work = WORK_LABEL[home.workspace.workNoun] ?? { label: 'Work', icon: 'briefcase' as IconName };
     items.push({ to: '/work', label: work.label, icon: work.icon, tab: true }, { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: true },
       { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: true });
   }
-  items.push({ to: '/notifications', label: 'Alerts', icon: 'bell', tab: true });
+  items.push(MENU);
   return items;
 }
 
-function Verified({ partner }: { partner: Partner }) {
-  if (partner.isVerified) return <span className="pid__verified"><Icon name="shield" size={13} /> Verified</span>;
-  return <span className="pid__pending"><Icon name="clock" size={13} /> {partner.statusLabel}</span>;
-}
-
-function AccountMenu({ partner }: { partner: Partner }) {
-  const { logout } = usePartnerSession();
+/** Closes a popover on outside click, Escape and route change. */
+function usePopover() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', close);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); };
+    const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
   }, [open]);
+  return { open, setOpen, ref };
+}
+
+const ago = (iso: string) => {
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} h ago`;
+  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+};
+
+/** Status of the work at the top, then everything that happened: one place to see where things stand. */
+function StatusActivity() {
+  const { open, setOpen, ref } = usePopover();
+  const q = useQuery({ queryKey: ['partner', 'activity'], queryFn: () => api.account.activity(), staleTime: 10_000, refetchInterval: open ? 15_000 : 60_000 });
+  const s = q.data?.status;
+  const tone = !s ? 'muted' : s.availability?.blockedReason ? 'danger' : s.actionRequired > 0 ? 'warn' : s.availability?.on ? 'ok' : 'muted';
   return (
-    <div className="menu" ref={ref}>
-      <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        aria-label="Account and settings">
-        {initials(partner.businessName)}
+    <div className="pop" ref={ref}>
+      <button type="button" className="icon-btn pbar__status" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        aria-label={s ? `Status and activity${s.actionRequired ? `, ${s.actionRequired} need action` : ''}` : 'Status and activity'}>
+        <Icon name="history" size={20} />
+        <span className={`pbar__dot pbar__dot--${tone}`} aria-hidden="true" />
       </button>
       {open && (
-        <div className="menu__list" role="menu">
+        <div className="pop__panel sa" role="dialog" aria-label="Status and activity">
+          <h2 className="sa__title">Status</h2>
+          {q.isPending ? <p className="small muted">Loading…</p> : q.isError || !s ? <p className="small muted">Couldn’t load your status.</p> : (
+            <ul className="sa__status">
+              {s.availability && (
+                <li><span className={`tag tag--${s.availability.on ? 'success' : 'muted'}`}>{s.availability.label}</span>
+                  <span className="small muted">{s.availability.blockedReason || s.availability.hint}</span></li>
+              )}
+              <li><Link to="/home"><strong>{s.actionRequired}</strong> waiting for you · <strong>{s.active}</strong> in progress</Link></li>
+              <li><Icon name="shield" size={14} /> {s.verification.verified ? 'Verified by Click' : s.verification.label}</li>
+              {s.profileInInspection && <li><Link to="/profile"><Icon name="eye" size={14} /> Profile changes in inspection</Link></li>}
+              {s.payoutInInspection && <li><Link to="/payments"><Icon name="eye" size={14} /> Payout account in inspection</Link></li>}
+              {s.profilePercent < 100 && <li><Link to="/profile/edit"><Icon name="edit" size={14} /> Profile {s.profilePercent}% complete — finish it</Link></li>}
+            </ul>
+          )}
+          <h2 className="sa__title">Activity</h2>
+          {q.data && q.data.activity.length === 0 && <p className="small muted">Nothing yet. New work and account updates appear here.</p>}
+          <ol className="sa__feed">
+            {q.data?.activity.map((a, i) => (
+              <li key={`${a.at}-${i}`}>
+                <Link to={a.link || '/home'} className="sa__item">
+                  <span className="sa__icon" aria-hidden="true"><Icon name={(a.icon as IconName) || 'history'} size={14} /></span>
+                  <span className="sa__text"><strong>{a.title}</strong>{a.body && <span className="small muted">{a.body}</span>}</span>
+                  <time className="small muted" dateTime={a.at}>{ago(a.at)}</time>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AccountMenu({ partner }: { partner: Partner }) {
+  const { logout } = usePartnerSession();
+  const { open, setOpen, ref } = usePopover();
+  const completion = partner.profile?.completion;
+  const missing = !!completion && completion.percent < 100;
+  const items: { to: string; label: string; icon: IconName }[] = [
+    { to: '/profile', label: 'Business profile', icon: 'store' },
+    { to: '/payments', label: 'Payments & payouts', icon: 'card' },
+    { to: '/wallet', label: 'Wallet', icon: 'wallet' },
+    { to: '/card', label: 'Partner card', icon: 'key' },
+    { to: '/settings', label: 'Settings', icon: 'settings' },
+    { to: '/help', label: 'Help & support', icon: 'help' },
+  ];
+  return (
+    <div className="pop" ref={ref}>
+      <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
+        aria-label="Profile and account">
+        {partner.profile?.logoUrl ? <img src={partner.profile.logoUrl} alt="" /> : initials(partner.businessName)}
+        {missing && <span className="pbar__dot pbar__dot--warn" aria-hidden="true" />}
+      </button>
+      {open && (
+        <div className="pop__panel menu__list" role="menu">
           <div className="menu__who">
             <strong>{partner.businessName}</strong>
-            <span className="mono small">{partner.partnerCode}</span>
+            <span className="small muted">{partner.category.name}</span>
+            <span className="mono small">{partner.partnerCode} · {partner.isVerified ? 'Verified' : partner.statusLabel}</span>
           </div>
-          <Link role="menuitem" to="/card" className="menu__item"><Icon name="card" size={18} /> Partner card</Link>
-          <Link role="menuitem" to="/notifications" className="menu__item"><Icon name="bell" size={18} /> Notifications</Link>
+          {missing && (
+            <Link role="menuitem" to="/profile/edit" className="menu__item menu__item--cta"><Icon name="edit" size={18} /> Finish your profile ({completion?.percent}%)</Link>
+          )}
+          {items.map((i) => <Link key={i.to} role="menuitem" to={i.to} className="menu__item"><Icon name={i.icon} size={18} /> {i.label}</Link>)}
           <button role="menuitem" type="button" className="menu__item" onClick={() => void logout()}><Icon name="logout" size={18} /> Sign out</button>
         </div>
       )}
@@ -105,77 +283,50 @@ function AccountMenu({ partner }: { partner: Partner }) {
   );
 }
 
-function HelpDialog({ open, onClose, home, partner }: { open: boolean; onClose: () => void; home?: PartnerHome; partner: Partner }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current;
-    if (open && d && !d.open) d.showModal?.();
-    if (!open && d?.open) d.close();
-  }, [open]);
-  const a = home?.availability;
-  return (
-    <dialog ref={ref} className="dialog" aria-labelledby="help-t" onCancel={(e) => { e.preventDefault(); onClose(); }}
-      onClick={(e) => { if (e.target === ref.current) onClose(); }}>
-      {open && (
-        <div className="dialog__body">
-          <h2 id="help-t">How Partner Home works</h2>
-          <ul className="help">
-            {a && <li><strong>Status: {a.onLabel} / {a.offLabel}.</strong> {a.blockedReason || 'Switch it from Home. Click saves it immediately and customers see the change.'}</li>}
-            <li><strong>Action required</strong> lists work waiting for your decision. Accept, reject or update it there; nothing changes until Click confirms it.</li>
-            <li><strong>Today’s overview</strong> and earnings come from your completed work on Click, counted in India time.</li>
-            <li>Home refreshes every few seconds while it’s open. Notifications collect new work and account updates.</li>
-            <li>Your Partner ID <span className="mono">{partner.partnerCode}</span> identifies you to Click support. Keep your Partner card handy.</li>
-          </ul>
-          <div className="dialog__actions"><button type="button" className="btn btn--primary" onClick={onClose}>Got it</button></div>
-        </div>
-      )}
-    </dialog>
-  );
-}
-
 export function AppShell({ children }: { children: ReactNode }) {
   const { partner: state } = usePartnerSession();
   const partner = state.state?.partner;
   const home = useHome();
-  const [help, setHelp] = useState(false);
+  useNewWorkChime(home.data);
   if (!partner) return null;
-  const items = navItems(home.data, partner.mode);
+  const items = navItems(home.data, partner.mode, partner.partnerType.slug);
   const unread = home.data?.notifications.unread ?? 0;
 
   return (
     <div className="shell">
       <header className="pbar">
-        <Link to="/home" className="pid" aria-label={`${partner.businessName}, Partner Home`}>
-          <span className="pid__logo" aria-hidden="true">
-            <Icon name={iconFor(partner.category.icon)} size={22} />
-          </span>
-          <span className="pid__text">
-            <span className="pid__name">{partner.businessName}</span>
-            <span className="pid__meta">
-              <span className="mono">{partner.partnerCode}</span><span className="pid__cat"><span aria-hidden="true"> · </span>{partner.category.name}</span>
-              <span aria-hidden="true"> · </span><Verified partner={partner} />
-            </span>
+        <Link to="/home" className="pbrand" aria-label="Click Partner, Home">
+          <ClickMark size={32} />
+          <span className="pbrand__text" aria-hidden="true">
+            <span className="pbrand__word">click</span>
+            <span className="pbrand__product">Partner</span>
           </span>
         </Link>
         <div className="pbar__actions">
+          <StatusActivity />
           <Link to="/notifications" className="icon-btn pbar__bell" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
             <Icon name="bell" size={20} />
             {unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>}
           </Link>
-          <button type="button" className="icon-btn" aria-label="Help" onClick={() => setHelp(true)}><Icon name="help" size={20} /></button>
           <AccountMenu partner={partner} />
         </div>
       </header>
 
       <div className="shell__body">
         <nav className="rail" aria-label="Partner navigation">
-          <div className="rail__brand"><Logo product="Partner" size={24} /></div>
+          <div className="rail__who">
+            <strong>{partner.businessName}</strong>
+            <span className="small muted">{partner.category.name} · <span className="mono">{partner.partnerCode}</span></span>
+          </div>
           {items.map((i) => (
             <NavLink key={i.to} to={i.to} className="rail__item">
               <Icon name={i.icon} size={20} /><span>{i.label}</span>
-              {i.to === '/notifications' && unread > 0 && <span className="badge badge--inline" aria-label={`${unread} unread`}>{unread}</span>}
             </NavLink>
           ))}
+          <NavLink to="/notifications" className="rail__item">
+            <Icon name="bell" size={20} /><span>Alerts</span>
+            {unread > 0 && <span className="badge badge--inline" aria-label={`${unread} unread`}>{unread}</span>}
+          </NavLink>
         </nav>
         <main id="main" className="shell__main">{children}</main>
       </div>
@@ -183,14 +334,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="tabbar" aria-label="Partner navigation">
         {items.filter((i) => i.tab).map((i) => (
           <NavLink key={i.to} to={i.to} className="tabbar__item">
-            <span className="tabbar__icon"><Icon name={i.icon} size={22} />
-              {i.to === '/notifications' && unread > 0 && <span className="badge" aria-hidden="true">{unread > 9 ? '9+' : unread}</span>}
-            </span>
+            <span className="tabbar__icon"><Icon name={i.icon} size={22} /></span>
             <span>{i.label}</span>
           </NavLink>
         ))}
       </nav>
-      <HelpDialog open={help} onClose={() => setHelp(false)} home={home.data} partner={partner} />
     </div>
   );
 }

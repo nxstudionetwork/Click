@@ -83,6 +83,11 @@ export function AttractionPage() {
               <button key={x.id} type="button" role="tab" aria-selected={x.id === o.id} className={x.id === o.id ? 'is-on' : ''} onClick={() => setOid(x.id)}>{x.name}</button>))}</div>
           )}
           <p className="small bk-muted">{o.kindLabel} · {o.description}{o.durationMinutes ? ` · about ${o.durationMinutes} min` : ''}{o.includes.length ? ` · includes ${o.includes.join(', ')}` : ''}</p>
+          {(o.excludes ?? []).length > 0 && <p className="small bk-muted">Not included: {o.excludes.join(', ')}</p>}
+          {(o.itinerary ?? []).length > 0 && (
+            <details className="bk-itin"><summary className="bk-h3">Itinerary · {o.itinerary.length} {o.itinerary.length === 1 ? 'step' : 'steps'}</summary>
+              <ol>{o.itinerary.map((s, i) => <li key={i}><strong>{s.title}</strong>{s.detail && <p className="small bk-muted">{s.detail}</p>}</li>)}</ol></details>
+          )}
           <h3 className="bk-h3">1. Date</h3>
           <div className="bk-cal" role="radiogroup" aria-label="Visit date">{o.calendar.map((d) => (
             <button key={d.date} type="button" role="radio" aria-checked={date === d.date} disabled={d.status !== 'available'} className={date === d.date ? 'is-on' : ''}

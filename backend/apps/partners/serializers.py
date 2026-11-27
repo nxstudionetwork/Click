@@ -92,8 +92,14 @@ class PartnerSerializer(serializers.ModelSerializer):
     def get_profile(self, partner) -> dict:
         p = getattr(partner, "profile", None)  # partners created by Click staff may not have a profile row yet
         if p is None:
-            return {"contact_name": "", "email": "", "description": "", "details": {}}
-        return {"contact_name": p.contact_name, "email": p.email, "description": p.description, "details": p.details}
+            return {"contact_name": "", "email": "", "description": "", "details": {}, "logo_url": "", "cover_url": "", "completion": None}
+        completion = None
+        if partner.is_onboarded:
+            from .account import completion as profile_completion
+
+            completion = profile_completion(partner)
+        return {"contact_name": p.contact_name, "email": p.email, "description": p.description, "details": p.details,
+                "logo_url": p.logo_url, "cover_url": p.cover_url, "completion": completion}
 
     def get_address(self, partner):
         address = services.primary_address(partner)

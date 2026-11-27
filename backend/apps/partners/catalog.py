@@ -57,8 +57,8 @@ STORE_FULFILMENT = {
 TYPES: list[dict] = [
     {
         "slug": "transport",
-        "name": "Rides",
-        "description": "Provide rides and transport services to Click customers.",
+        "name": "Driver / Ride",
+        "description": "Cab, auto, bike, driver and vehicle partners.",
         "icon": "car",
         "configuration": {
             "tagline": "Accept rides and earn on your schedule.",
@@ -129,8 +129,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "food",
-        "name": "Restaurants",
-        "description": "Accept and manage customer food orders.",
+        "name": "Restaurant / Food",
+        "description": "Restaurants, cafes, bakeries, cloud kitchens and food outlets.",
         "icon": "food",
         "configuration": {
             "tagline": "Receive orders and serve more customers.",
@@ -169,14 +169,14 @@ TYPES: list[dict] = [
              "configuration": {"defaults": {"cuisines": ["bakery", "desserts"]}, "field_labels": {"business_name": "Bakery name"}}},
             {"slug": "catering", "name": "Catering", "description": "Event and bulk catering.", "icon": "food",
              "configuration": {"field_labels": {"business_name": "Catering business name"}}},
-            {"slug": "food-vendor", "name": "Food Vendor", "description": "Food stalls, carts and street food.", "icon": "food",
+            {"slug": "food-vendor", "name": "Food Outlet / Stall", "description": "Food outlets, stalls, carts and street food.", "icon": "food",
              "configuration": {"defaults": {"cuisines": ["street_food"]}, "field_labels": {"business_name": "Stall / vendor name"}}},
         ],
     },
     {
         "slug": "groceries",
         "name": "Groceries",
-        "description": "Sell daily essentials to customers nearby.",
+        "description": "Vegetables, fruits, honey, snacks and other groceries.",
         "icon": "grocery",
         "configuration": {
             "tagline": "Sell to customers nearby with fast delivery.",
@@ -197,12 +197,15 @@ TYPES: list[dict] = [
             {"slug": "grocery-store", "name": "Grocery Store", "description": "Daily groceries and essentials.", "icon": "grocery"},
             {"slug": "supermarket", "name": "Supermarket", "description": "Large-format grocery and household.", "icon": "grocery"},
             {"slug": "general-store", "name": "General Store", "description": "Neighbourhood kirana and general stores.", "icon": "shop"},
+            {"slug": "fresh-produce", "name": "Vegetables & Fruits", "description": "Fresh vegetables, fruits and greens.", "icon": "leaf"},
+            {"slug": "natural-products", "name": "Honey & Natural Products", "description": "Honey, ghee, oils and natural foods.", "icon": "drop"},
+            {"slug": "snacks-store", "name": "Snacks & Sweets", "description": "Snacks, namkeen, sweets and dry fruits.", "icon": "cookie"},
         ],
     },
     {
         "slug": "retail",
-        "name": "Shops",
-        "description": "Sell products and manage customer orders.",
+        "name": "Shop / Retail",
+        "description": "Grocery, supermarkets, clothing, electronics and general shops.",
         "icon": "shop",
         "configuration": {
             "tagline": "Sell your products to Click. Shopping customers.",
@@ -229,7 +232,7 @@ TYPES: list[dict] = [
     {
         "slug": "pharmacy",
         "name": "Pharmacy",
-        "description": "Sell medicines and health essentials, with prescription checks.",
+        "description": "Pharmacies and permitted health-product stores.",
         "icon": "plus",
         "configuration": {
             "tagline": "Serve Click. Pharma customers from your licensed pharmacy.",
@@ -256,8 +259,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "logistics",
-        "name": "Parcel",
-        "description": "Provide parcel pickup, delivery and logistics services.",
+        "name": "Parcel / Delivery",
+        "description": "Courier, parcel, delivery and logistics providers.",
         "icon": "parcel",
         "configuration": {
             "tagline": "Pick up, move and deliver parcels with Click.",
@@ -292,8 +295,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "services",
-        "name": "Services",
-        "description": "Provide customer-requested services through Click.",
+        "name": "Service",
+        "description": "Home services, repairs, cleaning, beauty and professionals.",
         "icon": "wrench",
         "configuration": {
             "tagline": "Get service requests and grow your work.",
@@ -344,6 +347,7 @@ TYPES: list[dict] = [
                     ("technician", "Technician", "Appliance and equipment repair.", "appliance_repair"),
                 ]
             ],
+            {"slug": "beauty-wellness", "name": "Beauty & Wellness", "description": "Salon, spa and grooming at home or in store.", "icon": "beauty"},
             {"slug": "home-service", "name": "Home Service", "description": "Other services at customers' homes.", "icon": "home"},
             {"slug": "professional-service", "name": "Professional Service", "description": "Consultants and professionals.",
              "icon": "briefcase", "configuration": {"defaults": {"service_types": ["professional"]}}},
@@ -351,8 +355,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "events",
-        "name": "Events",
-        "description": "Plan, decorate, photograph and host events for customers.",
+        "name": "Event",
+        "description": "Events, venues, tickets, experiences and bookings.",
         "icon": "gift",
         "configuration": {
             "tagline": "Get quote requests from customers planning events.",
@@ -387,8 +391,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "entertainment",
-        "name": "Cinema & Shows",
-        "description": "Manage shows, bookings and customer check-ins.",
+        "name": "Show / Cinema",
+        "description": "Cinemas, theatres and entertainment venues.",
         "icon": "film",
         "configuration": {
             "tagline": "Sell tickets and fill every show.",
@@ -420,8 +424,8 @@ TYPES: list[dict] = [
     },
     {
         "slug": "hospitality",
-        "name": "Hotels",
-        "description": "Manage stays, rooms and customer bookings.",
+        "name": "Hotel / Stay",
+        "description": "Hotels, resorts, lodges and homestays.",
         "icon": "hotel",
         "configuration": {
             "tagline": "Take bookings and welcome more guests.",
@@ -450,6 +454,7 @@ TYPES: list[dict] = [
              "configuration": {"defaults": {"property_type": "resort"}}},
             {"slug": "homestay", "name": "Homestay", "description": "Homestays and guest houses.", "icon": "home",
              "configuration": {"defaults": {"property_type": "guest_house"}}},
+            {"slug": "lodge", "name": "Lodge", "description": "Lodges and budget stays.", "icon": "hotel"},
             {"slug": "serviced-apartment", "name": "Serviced Apartment", "description": "Serviced apartments and villas.", "icon": "hotel",
              "configuration": {"defaults": {"property_type": "apartment"}, "field_labels": {"capacity": "Units"}}},
         ],
@@ -481,7 +486,7 @@ TYPES: list[dict] = [
     {
         "slug": "travel",
         "name": "Travel",
-        "description": "Offer bus trips, tours and travel bookings.",
+        "description": "Travel agencies, tour operators, packages and activities.",
         "icon": "bus",
         "configuration": {
             "tagline": "Run trips Click. Travel customers book.",
@@ -510,11 +515,10 @@ TYPES: list[dict] = [
         ],
     },
     {
-        # Retired: "local business" is not a customer-facing Click service. Existing partners keep working.
+        # Businesses that don't fit another type yet. Click connects their listing when a matching service exists.
         "slug": "local",
-        "retired": True,
-        "name": "Local Business",
-        "description": "Independent sellers and local service providers.",
+        "name": "Other Business",
+        "description": "Any business that doesn't fit the types above.",
         "icon": "store",
         "configuration": {
             "tagline": "Bring your local business online with Click.",
@@ -689,6 +693,8 @@ HOME: dict[str, dict] = {
 CATEGORY_HOME: dict[str, dict] = {
     # Delivery riders are transport partners who carry Click. Parcel jobs rather than ride trips.
     "delivery-rider": _PARCEL_HOME,
+    # Caterers are listed and booked through Click. Events (packages, quotes, event bookings), not food delivery.
+    "catering": HOME["events"],
     **{slug: {"workspace": "upcoming", "mode": "upcoming", "location": "business", "upcoming": {
         "service": "Click. Fleet", "what": "your vehicles, drivers, trips and fleet earnings"}}
        for slug in ("fleet-operator", "rental-vehicle", "transport-provider")},
@@ -696,15 +702,41 @@ CATEGORY_HOME: dict[str, dict] = {
         "service": "Click. Fun zones", "what": "your bookings and visitors"}},
 }
 
+# --- The 12 partner types partners choose from, in sign-up order -----------------------------------------------
+# Some categories are listed under the type partners look for but keep the configuration (fields, documents,
+# capabilities, Home) of the type whose Click service they use: `base`. E.g. a delivery rider is a Parcel / Delivery
+# partner with a driver's vehicle fields and documents; a temple is an Event partner selling darshan tickets.
+TYPE_ORDER = ["food", "retail", "transport", "services", "hospitality", "entertainment", "travel", "pharmacy",
+              "logistics", "groceries", "events", "local", "experiences"]
+REGROUP = {"catering": "events", "supermarket": "retail", "general-store": "retail", "delivery-rider": "logistics",
+           "activity-provider": "travel", "attraction": "events", "temple": "events", "sports-venue": "events"}
+
+_by_slug = {t["slug"]: t for t in TYPES}
+for _slug, _target in REGROUP.items():
+    _source = next(t for t in TYPES if any(c["slug"] == _slug for c in t["categories"]))
+    if _source["slug"] == _target:
+        continue
+    _cat = next(c for c in _source["categories"] if c["slug"] == _slug)
+    _source["categories"].remove(_cat)
+    _cat["base"] = _source["slug"]
+    _by_slug[_target]["categories"].append(_cat)
+# Attractions & Experiences now sit under Event and Travel; the empty type stays for the Business OS and history.
+_by_slug["experiences"]["retired"] = True
+TYPES.sort(key=lambda t: TYPE_ORDER.index(t["slug"]))
+
 for _t in TYPES:
     _t["configuration"]["home"] = {**_t["configuration"]["home"], **HOME[_t["slug"]]}
+for _t in TYPES:
     for _c in _t["categories"]:
+        if "base" in _c:
+            _c["configuration"] = {**(_c.get("configuration") or {}),
+                                   "base_configuration": copy.deepcopy(_by_slug[_c["base"]]["configuration"])}
         if _c["slug"] in CATEGORY_HOME:
             _c["configuration"] = {**(_c.get("configuration") or {}), "home": CATEGORY_HOME[_c["slug"]]}
 
 
 def _resolved_home(t: dict, c: dict) -> dict:
-    return {**HOME[t["slug"]], **CATEGORY_HOME.get(c["slug"], {})}
+    return {**HOME[c.get("base") or t["slug"]], **CATEGORY_HOME.get(c["slug"], {})}
 
 
 def categories_with_workspace(workspace: str) -> list[str]:
@@ -720,8 +752,9 @@ IDENTITY_LABELS = {
 
 def resolve_configuration(type_config: dict, category_config: dict) -> dict:
     """Merge a type's configuration with a category's overrides into what apps consume."""
-    type_config = copy.deepcopy(type_config or {})
     category_config = category_config or {}
+    # A regrouped category keeps the configuration of the type it comes from (see REGROUP).
+    type_config = copy.deepcopy(category_config.get("base_configuration") or type_config or {})
 
     identity = dict(type_config.get("identity") or {})
     if "individual" in category_config:

@@ -2,6 +2,7 @@
 
 from django.urls import path
 
+from . import partner_views as sv
 from . import views
 
 public = [
@@ -26,7 +27,17 @@ customer = [
 
 partner = [
     path("profile", views.ProProfileView.as_view(), name="services-pro-profile"),
-    path("portfolio", views.ProPortfolioView.as_view(), name="services-pro-portfolio"),
-    path("portfolio/<uuid:pk>", views.ProPortfolioView.as_view(), name="services-pro-portfolio-item"),
-    path("<slug:what>", views.ProHoursView.as_view(), name="services-pro-settings"),
+    # Services mode of Click Partner (apps/professionals/partner_services.py)
+    path("jobs", sv.JobsView.as_view(), name="partner-services-jobs"),
+    path("jobs/<uuid:pk>", sv.JobView.as_view(), name="partner-services-job"),
+    path("jobs/<uuid:pk>/<slug:action>", sv.JobActionView.as_view(), name="partner-services-job-action"),
+    path("catalog", sv.CatalogView.as_view(), name="partner-services-catalog"),
+    path("catalog/categories/<uuid:pk>", sv.CategoryView.as_view(), name="partner-services-category"),
+    path("catalog/jobs/<uuid:pk>/price", sv.PriceView.as_view(), name="partner-services-price"),
+    path("schedule", sv.ScheduleView.as_view(), name="partner-services-schedule"),
+    path("time-off", sv.TimeOffView.as_view(), name="partner-services-time-off"),
+    path("time-off/<uuid:pk>", sv.TimeOffView.as_view(), name="partner-services-time-off-item"),
+    path("portfolio", sv.PortfolioView.as_view(), name="services-pro-portfolio"),
+    path("portfolio/<uuid:pk>", sv.PortfolioView.as_view(), name="services-pro-portfolio-item"),
+    path("performance", sv.PerformanceView.as_view(), name="partner-services-performance"),
 ]

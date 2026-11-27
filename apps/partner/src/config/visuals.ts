@@ -141,6 +141,7 @@ const ICONS: Record<string, IconName> = {
   warehouse: 'warehouse', wrench: 'wrench', team: 'team', sparkle: 'sparkle', home: 'home', briefcase: 'briefcase',
   ticket: 'ticket', film: 'film', hotel: 'hotel', ball: 'ball', compass: 'compass', store: 'store', bag: 'bag', plus: 'plus', temple: 'temple', gift: 'gift',
   camera: 'camera', headphones: 'headphones', beauty: 'beauty', plane: 'plane', train: 'train', heart: 'heart',
+  leaf: 'leaf', drop: 'drop', cookie: 'cookie',
 };
 
 export const iconFor = (key: string | undefined): IconName => (key && ICONS[key]) || 'store';
