@@ -112,6 +112,26 @@ const InvValuation = lazyPage(pInvCtl, 'Valuation');
 const InvAnalytics = lazyPage(pInvCtl, 'Analytics');
 const InvExceptions = lazyPage(pInvCtl, 'Exceptions');
 const InvSettings = lazyPage(pInvCtl, 'Settings');
+const pSc = () => import('./pages/supply-chain');
+const pScMore = () => import('./pages/supply-chain/more');
+const SupplyChainLayout = lazyPage(pSc, 'SupplyChainLayout');
+const SupplyChainHome = lazyPage(pSc, 'SupplyChainHome');
+const ScControlTower = lazyPage(pSc, 'ControlTower');
+const ScNetwork = lazyPage(pSc, 'Network');
+const ScShipments = lazyPage(pSc, 'Shipments');
+const ScDelivery = lazyPage(pSc, 'Delivery');
+const ScMobileDelivery = lazyPage(pSc, 'MobileDelivery');
+const ScInbound = lazyPage(pScMore, 'Inbound');
+const ScRoutes = lazyPage(pScMore, 'Routes');
+const ScReturns = lazyPage(pScMore, 'Returns');
+const ScCarriers = lazyPage(pScMore, 'Carriers');
+const ScCost = lazyPage(pScMore, 'Cost');
+const ScPlanning = lazyPage(pScMore, 'Planning');
+const ScScenarios = lazyPage(pScMore, 'Scenarios');
+const ScRisk = lazyPage(pScMore, 'Risk');
+const ScExceptions = lazyPage(pScMore, 'Exceptions');
+const ScAnalytics = lazyPage(pScMore, 'Analytics');
+const ScSettings = lazyPage(pScMore, 'Settings');
 const HRHome = lazyPage(pCore, 'HRHome');
 const Directory = lazyPage(pCore, 'Directory');
 const Profile360 = lazyPage(pCore, 'Profile');
@@ -250,6 +270,25 @@ export function App() {
           <Route path="reports" element={<RequirePerm any={['finance.report.view']}><FinReports /></RequirePerm>} />
           <Route path="controls" element={<RequirePerm any={['finance.report.view']}><FinControls /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['finance.settings.view']}><FinSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/supply-chain" element={<InShell><SupplyChainLayout /></InShell>}>
+          <Route index element={<SupplyChainHome />} />
+          <Route path="control-tower" element={<RequirePerm any={['supply_chain.overview.view']}><ScControlTower /></RequirePerm>} />
+          <Route path="network" element={<RequirePerm any={['supply_chain.overview.view']}><ScNetwork /></RequirePerm>} />
+          <Route path="shipments" element={<RequirePerm any={['supply_chain.shipment.view']}><ScShipments /></RequirePerm>} />
+          <Route path="delivery" element={<RequirePerm any={['supply_chain.delivery.view']}><ScDelivery /></RequirePerm>} />
+          <Route path="mobile" element={<RequirePerm any={['supply_chain.delivery.confirm']}><ScMobileDelivery /></RequirePerm>} />
+          <Route path="inbound" element={<RequirePerm any={['supply_chain.inbound.view']}><ScInbound /></RequirePerm>} />
+          <Route path="routes" element={<RequirePerm any={['supply_chain.route.view']}><ScRoutes /></RequirePerm>} />
+          <Route path="returns" element={<RequirePerm any={['supply_chain.returns.view', 'supply_chain.shipment.view']}><ScReturns /></RequirePerm>} />
+          <Route path="carriers" element={<RequirePerm any={['supply_chain.carrier.view']}><ScCarriers /></RequirePerm>} />
+          <Route path="cost" element={<RequirePerm any={['supply_chain.cost.view']}><ScCost /></RequirePerm>} />
+          <Route path="planning" element={<RequirePerm any={['supply_chain.plan.view']}><ScPlanning /></RequirePerm>} />
+          <Route path="scenarios" element={<RequirePerm any={['supply_chain.plan.view']}><ScScenarios /></RequirePerm>} />
+          <Route path="risk" element={<RequirePerm any={['supply_chain.risk.view']}><ScRisk /></RequirePerm>} />
+          <Route path="exceptions" element={<RequirePerm any={['supply_chain.exception.view']}><ScExceptions /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['supply_chain.analytics.view']}><ScAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['supply_chain.settings.view']}><ScSettings /></RequirePerm>} />
         </Route>
         <Route path="/inventory" element={<InShell><InventoryLayout /></InShell>}>
           <Route index element={<InventoryHome />} />

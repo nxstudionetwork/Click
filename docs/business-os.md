@@ -126,6 +126,7 @@ steps. All amounts are data, none are hard-coded.
 | Finance documents | `JV-`, `INV-`, `BILL-`, `CN-`, `DN-`, `PAY-`, `RCPT-`, `STL-`, `EXP-`, `BUD-`, `FA-`, `DSP-`, `AGR-` | Business OS (gap-free `NumberSeries`) |
 | Procurement documents | `PR-`, `RFQ-`, `RFP-`, `RFI-`, `QT-`, `AWD-`, `PO-`, `GRN-`, `SRN-`, `CT-`, `SUP-`, `PEX-`, `RP-` | Business OS (same series) |
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
+| Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 
 Employee IDs come from `people.models.next_id`, which skips values already taken, so explicit or imported IDs never
 collide. Old `CLK-E-` employee numbers were migrated to `EMP-`. An OS session is also separate from customer and
@@ -293,6 +294,45 @@ physical stock: what item, where, whose, in what state and how it got there.
   Values only with `inventory.valuation.view`. Operator screen (`/inventory/operator`) is scan-first for staff.
 - Job: `python manage.py os_inventory_jobs` daily (expire batches, sync Click-held store orders, ABC, exceptions).
 
+## Supply Chain & Logistics (module 7)
+
+`backend/apps/supplychain/` (API `/api/v1/os/supply-chain/*`), UI at `/supply-chain`. The orchestration layer for
+movement; Procurement (POs), Inventory (stock), Orders, partners and Finance stay the sources of truth.
+
+- **Nothing is assumed.** Every shipment records the goods owner, who moves it (operator) and the carrier
+  separately. Click is never assumed to own the goods or to be the carrier; a driver can be an employee, a
+  contractor, a partner or a carrier's worker; a carrier is linked to a Procurement supplier when Click buys the
+  service and to the partners app when it is a partner network.
+- **Network:** nodes reference Inventory warehouses, suppliers and partners (never copies), with owner, operator and
+  capacity. Lanes show open flows.
+- **Shipments** (`SHP-`) are created from Inventory dispatches and transfers (`inventory.operations.DISPATCH_LISTENERS`),
+  from approved purchase orders (inbound — goods stay the supplier's until delivered) and supplier ASNs, or manually.
+  Status changes follow a fixed flow; tracking events are immutable and idempotent per event id (scans, retries and
+  carrier webhooks at `POST /supply-chain/events`). Outbound delivery happens only through a delivery attempt with
+  proof (OTP — sent to the customer for order shipments — signature or photo per service level and value). Failed
+  deliveries need a structured reason and a next step (reattempt with an attempt limit, return to origin, cancel);
+  reattempts reuse the same shipment.
+- **ETA:** every change is recorded with a reason and flagged when it is an estimate; slips beyond the policy raise an
+  exception. No live GPS, traffic or routing intelligence is claimed — positions come from recorded events only.
+  Sensor readings (temperature / GPS) are accepted only from an integration.
+- **Routes** with stops, vehicle (capacity checked) and driver type; planner-entered distance.
+- **Cost:** rate cards (base, per km / kg / package, minimum, fuel surcharge) give labelled estimates; actual and
+  invoice costs are recorded per shipment with who pays. A carrier invoice is checked against recorded costs,
+  approved (`supply_chain.freight`) and becomes a draft vendor bill in Finance (new account 6450, freight).
+- **Exceptions & risk:** SLA breach, supplier late, missing tracking, ETA slip, repeated failed delivery, damage /
+  loss, temperature, vehicle compliance and Inventory's stockout risk. The responsible party is set by a person from
+  evidence — never blamed automatically. Risk register (probability × impact) with detected suggestions (carrier
+  dependency, single-source items, warehouse near capacity, carrier insurance expiry).
+- **Planning:** supply plan (actual demand vs estimate, available, inbound, safety stock → gap and recommended
+  source); scenarios (demand change, supplier unavailable, warehouse capacity, cost change, carrier failure) are
+  labelled simulations. People act through Inventory replenishment / Procurement — nothing is bought automatically.
+- **KPIs** with formulas: on-time, OTIF, first-attempt success, failed delivery rate, supplier on-time and fill
+  rate, delivery time, ETA variance, SLA breach rate, cost per shipment, return rate, perfect order.
+- **Scope:** shipments follow the origin node's branch / region; customer addresses are masked for people without
+  delivery access. Mobile delivery screen at `/supply-chain/mobile`.
+- Job: `python manage.py os_supply_chain_jobs` every 15 minutes (sync with POs / transfers / dispatches, exception
+  and risk detection).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
@@ -314,7 +354,7 @@ password printed by the seed. Personas: CEO, System Administrator, Finance Head,
 HR Manager, Operations Manager, Partner Manager, Branch Manager (Hyderabad), Recruiter, HR Business Partner
 (South), employees (one on probation), Internal Auditor, Accountant, Treasury & Controller, Procurement Manager,
 Buyer & Category Manager, Receiving & Quality (Hyderabad), Inventory Controller, Warehouse Manager
-(Hyderabad), Warehouse Supervisor (Delhi). Employee numbers run
+(Hyderabad), Warehouse Supervisor (Delhi), Supply Chain Manager, Dispatcher (Hyderabad). Employee numbers run
 EMP-000001 upwards.
 
 Production bootstrap (no default passwords):
@@ -327,7 +367,7 @@ It installs the role templates and policies and prints a one-time invitation lin
 
 ## Not built yet (by design)
 
-Business module screens other than People & HR, Identity & Access, Finance, Procurement and Inventory (Inventory, Sales, Operations, …) show an honest
+Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory and Supply Chain (Inventory, Sales, Operations, …) show an honest
 "coming in a later phase" page listing their planned areas and the permissions the person already holds. Email /
 SMS / push delivery, SSO, phone-OTP sign-in for staff, meeting calendars and the payroll provider
 (`CLICK_PAYROLL_PROVIDER`) are extension points with no provider configured.

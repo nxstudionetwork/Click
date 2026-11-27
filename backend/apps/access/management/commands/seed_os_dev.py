@@ -51,7 +51,8 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
     ("sneha.iyer@click.dev", "Sneha Iyer", "EMP-000005", "HEAD", "HR", "CORP", [("hr-manager", None)], "ananya.rao@click.dev", "HR Manager"),
-    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None)], "ananya.rao@click.dev", "Operations Manager"),
+    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None)], "ananya.rao@click.dev",
+     "Operations Manager"),
     ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
     ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
     ("divya.patel@click.dev", "Divya Patel", "EMP-000009", "EXEC", "OPS", "HYD-BR", [], "arjun.kumar@click.dev", "Employee - Hyderabad"),
@@ -77,6 +78,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "arjun.kumar@click.dev", "Warehouse Manager - Hyderabad"),
     ("nisha.verma@click.dev", "Nisha Verma", "EMP-000022", "EXEC", "OPS", "DEL-BR", [("warehouse-supervisor", None)], "rahul.verma@click.dev",
      "Warehouse Supervisor - Delhi"),
+    ("deepa.menon@click.dev", "Deepa Menon", "EMP-000023", "HEAD", "OPS", "CORP", [("supply-chain-manager", None)], "rahul.verma@click.dev",
+     "Supply Chain Manager"),
+    ("kiran.rao@click.dev", "Kiran Rao", "EMP-000024", "EXEC", "OPS", "HYD-BR", [("dispatcher", None), ("delivery-operator", None)], "manoj.yadav@click.dev",
+     "Dispatcher - Hyderabad"),
 ]
 
 
@@ -143,7 +148,40 @@ class Command(BaseCommand):
         self._finance(org, people, depts)
         self._procurement(org, people)
         self._inventory(org, people, units)
+        self._supply_chain(org, people)
         return org
+
+    def _supply_chain(self, org, people):
+        """DEVELOPMENT logistics: Click's own fleet and a partner rider network (no external carrier is pretended),
+        a vehicle, rate cards, and inbound shipments for open purchase orders."""
+        from apps.inventory.models import Warehouse
+        from apps.supplychain import network, shipments
+        from apps.supplychain.models import Carrier, RateCard, Vehicle
+
+        if Carrier.objects.filter(organization=org).exists():
+            return
+        today = timezone.localdate()
+        fleet = Carrier.objects.create(organization=org, code="CAR-FLEET", name="Click Fleet", kind="own_fleet", status="active", modes=["van", "bike"],
+                                       service_areas=["Hyderabad"], contact_name="Manoj Yadav", daily_capacity=120)
+        riders = Carrier.objects.create(organization=org, code="CAR-RIDERS", name="Click partner riders", kind="partner_network", status="active",
+                                        modes=["bike"], service_areas=["Hyderabad", "New Delhi"], daily_capacity=400)
+        for c, base, km, pkg in ((fleet, "60", "8", "5"), (riders, "35", "6", "0")):
+            RateCard.objects.create(carrier=c, name="Standard city", base=Decimal(base), per_km=Decimal(km), per_package=Decimal(pkg), minimum=Decimal("40"),
+                                    fuel_surcharge_pct=Decimal("0"), valid_from=today - timedelta(days=30))
+        Vehicle.objects.create(organization=org, registration="TS09EX4521", kind="van", capacity_kg=Decimal("800"), capacity_packages=80, owner_kind="click",
+                               carrier=fleet, insurance_expiry=today + timedelta(days=200))
+        for w in Warehouse.objects.filter(organization=org):
+            network.warehouse_node(w)
+        shipments.sync(org)
+        hyd = Warehouse.objects.filter(organization=org, code="HYD-CWH").first()
+        if hyd:  # one sample delivery on Click's own fleet, planned for this afternoon (development data)
+            src = network.warehouse_node(hyd)
+            from apps.supplychain.models import ServiceLevel
+
+            shipments._new(org, direction="outbound", source=src, destination_text="Click Hitech City office, Hyderabad", reference=("dev.seed", "sample-1", "Sample delivery"),
+                           goods_owner=("click", "Click"), operator="click", carrier=fleet, lines=[("Corrugated shipping boxes", Decimal("20"), None, "")],
+                           service_level=ServiceLevel.objects.filter(organization=org, code="SAME_DAY").first(), user=people["kiran.rao@click.dev"],
+                           package_count=2, mode="van")
 
     def _inventory(self, org, people, units):
         """DEVELOPMENT inventory: two warehouses with bins, three SKUs (plain, batch + expiry / FEFO, serial), reorder rules,
