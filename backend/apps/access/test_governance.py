@@ -140,7 +140,10 @@ def test_access_review_remove_and_self_certification_denied(os_seed):
     assert arjun.post(f"{A}/review-items/{item['id']}/decide", {"decision": "keep"}, format="json").status_code == 403
     assert rahul.post(f"{A}/review-items/{item['id']}/decide", {"decision": "remove"}, format="json").status_code == 400  # reason needed
     assert rahul.post(f"{A}/review-items/{item['id']}/decide", {"decision": "remove", "comment": "Moving to Delhi"}, format="json").status_code == 200
-    assert not load_context(User.objects.get(email="arjun.kumar@click.dev")).has("procurement.request.approve")
+    ctx = load_context(User.objects.get(email="arjun.kumar@click.dev"))
+    assert not ctx.has("operations.incident.view")  # branch-manager-only permission is gone
+    # he keeps approving his own reports' requests through the automatic people-manager role, but no longer branch-wide
+    assert not ctx.scope("procurement.request.approve").unit_paths
 
 
 def test_emergency_access_lifecycle(os_seed):
