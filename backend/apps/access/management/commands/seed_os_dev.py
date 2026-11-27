@@ -82,6 +82,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Supply Chain Manager"),
     ("kiran.rao@click.dev", "Kiran Rao", "EMP-000024", "EXEC", "OPS", "HYD-BR", [("dispatcher", None), ("delivery-operator", None)], "manoj.yadav@click.dev",
      "Dispatcher - Hyderabad"),
+    ("omar.siddiqui@click.dev", "Omar Siddiqui", "EMP-000025", "EXEC", "PTN", "CORP", [("onboarding-officer", None)], "meera.nair@click.dev",
+     "Partner Onboarding Officer"),
+    ("tanvi.joshi@click.dev", "Tanvi Joshi", "EMP-000026", "MGR", "PROC", "CORP", [("supplier-relationship-manager", None)], "kabir.malhotra@click.dev",
+     "Supplier Relationship Manager"),
 ]
 
 
@@ -149,7 +153,38 @@ class Command(BaseCommand):
         self._procurement(org, people)
         self._inventory(org, people, units)
         self._supply_chain(org, people)
+        self._relationships(org, people)
         return org
+
+    def _relationships(self, org, people):
+        """DEVELOPMENT relationships: existing suppliers / partners / carriers under the organization master, one partner
+        application in onboarding, and a supplier portal account (external) linked to Kalpana Office Supplies."""
+        from apps.relationships import core
+        from apps.relationships.models import ExternalOrganization, ExternalUser, OnboardingCase, OnboardingTemplate, Relationship
+
+        core.link_existing(org)
+        meera = people["meera.nair@click.dev"]
+        if not ExternalOrganization.objects.filter(organization=org, legal_name="GreenLeaf Organics LLP").exists():
+            o = ExternalOrganization.objects.create(organization=org, code=core.num(org, "ext_org"), legal_name="GreenLeaf Organics LLP", trading_name="GreenLeaf",
+                                                    org_type="llp", industry="Food & grocery", city="Hyderabad", state="Telangana", email="hello@greenleaf.example",
+                                                    owner=meera, created_by=meera)
+            r = Relationship.objects.create(organization=org, number=core.num(org, "relationship"), external=o, kind="merchant_partner", category="Organic food",
+                                            status="onboarding", stage="verification", owner=meera, commercial_model="marketplace", territory=["Hyderabad"])
+            tpl = OnboardingTemplate.objects.get(organization=org, code="partner")
+            items = [{**i, "status": "done" if i["section"] == "Business" else "pending"} for i in tpl.items]
+            OnboardingCase.objects.create(organization=org, number=core.num(org, "onboarding"), relationship=r, template=tpl, items=items,
+                                          started_by=people["omar.siddiqui@click.dev"])
+        kal = Relationship.objects.filter(organization=org, supplier__legal_name__startswith="Kalpana").first()
+        if kal:
+            user = User.objects.filter(email__iexact="orders@kalpana.example").first() or User.objects.create_user("orders@kalpana.example", DEV_PASSWORD,
+                                                                                                                full_name="Kalpana order desk")
+            acct, _ = OSAccount.objects.get_or_create(user=user, defaults={"organization": org, "kind": AccountKind.EXTERNAL, "status": OSAccount.Status.ACTIVE,
+                                                                          "onboarding_completed_at": timezone.now()})
+            acct.preferences = {**(acct.preferences or {}), "dev_persona": "Supplier portal (Kalpana)"}
+            acct.save()
+            RoleAssignment.objects.get_or_create(user=user, role=Role.objects.get(organization=org, key="supplier-portal-user"), is_active=True,
+                                                 defaults={"note": "Development seed"})
+            ExternalUser.objects.get_or_create(relationship=kal, user=user, defaults={"external": kal.external, "role": "sales"})
 
     def _supply_chain(self, org, people):
         """DEVELOPMENT logistics: Click's own fleet and a partner rider network (no external carrier is pretended),

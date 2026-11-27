@@ -115,7 +115,7 @@ ROLES = [
     {
         "key": "partner-manager", "name": "Partner Manager", "priority": 40, "audience": "employee",
         "description": "Partner applications, verification, performance and suspensions.",
-        "grants": [(c, "organization") for c in _all_actions("partners")],
+        "grants": [(c, "organization") for c in _all_actions("partners") if not c.startswith("partners.portal.")],  # portal is for external users
         "widgets": ["partner_snapshot", "business_pulse", "alerts", "risk_watch", "approvals", "my_work"], "pulse": ["partners", "partner_apps"],
     },
     {

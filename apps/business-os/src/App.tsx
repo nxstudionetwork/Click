@@ -132,6 +132,22 @@ const ScRisk = lazyPage(pScMore, 'Risk');
 const ScExceptions = lazyPage(pScMore, 'Exceptions');
 const ScAnalytics = lazyPage(pScMore, 'Analytics');
 const ScSettings = lazyPage(pScMore, 'Settings');
+const pRel = () => import('./pages/partners');
+const pRelMore = () => import('./pages/partners/more');
+const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
+const PartnersHome = lazyPage(pRel, 'PartnersHome');
+const RelOrganizations = lazyPage(pRel, 'Organizations');
+const RelRelationships = lazyPage(pRel, 'Relationships');
+const RelPortal = lazyPage(pRel, 'Portal');
+const RelOnboarding = lazyPage(pRelMore, 'Onboarding');
+const RelCompliance = lazyPage(pRelMore, 'Compliance');
+const RelLifecycle = lazyPage(pRelMore, 'Lifecycle');
+const RelPerformance = lazyPage(pRelMore, 'Performance');
+const RelCases = lazyPage(pRelMore, 'Cases');
+const RelTerms = lazyPage(pRelMore, 'Terms');
+const RelRiskFlags = lazyPage(pRelMore, 'RiskFlags');
+const RelAnalytics = lazyPage(pRelMore, 'Analytics');
+const RelSettings = lazyPage(pRelMore, 'Settings');
 const HRHome = lazyPage(pCore, 'HRHome');
 const Directory = lazyPage(pCore, 'Directory');
 const Profile360 = lazyPage(pCore, 'Profile');
@@ -270,6 +286,21 @@ export function App() {
           <Route path="reports" element={<RequirePerm any={['finance.report.view']}><FinReports /></RequirePerm>} />
           <Route path="controls" element={<RequirePerm any={['finance.report.view']}><FinControls /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['finance.settings.view']}><FinSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />
+          <Route path="organizations" element={<RequirePerm any={['partners.organization.view']}><RelOrganizations /></RequirePerm>} />
+          <Route path="relationships" element={<RequirePerm any={['partners.organization.view']}><RelRelationships /></RequirePerm>} />
+          <Route path="onboarding" element={<RequirePerm any={['partners.onboarding.view']}><RelOnboarding /></RequirePerm>} />
+          <Route path="compliance" element={<RequirePerm any={['partners.compliance.view']}><RelCompliance /></RequirePerm>} />
+          <Route path="lifecycle" element={<RequirePerm any={['partners.lifecycle.request', 'partners.lifecycle.approve']}><RelLifecycle /></RequirePerm>} />
+          <Route path="performance" element={<RequirePerm any={['partners.performance.view']}><RelPerformance /></RequirePerm>} />
+          <Route path="cases" element={<RequirePerm any={['partners.case.view']}><RelCases /></RequirePerm>} />
+          <Route path="terms" element={<RequirePerm any={['partners.terms.view']}><RelTerms /></RequirePerm>} />
+          <Route path="risk" element={<RequirePerm any={['partners.risk.view']}><RelRiskFlags /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['partners.analytics.view']}><RelAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['partners.settings.view']}><RelSettings /></RequirePerm>} />
+          <Route path="portal" element={<RequirePerm any={['partners.portal.use']}><RelPortal /></RequirePerm>} />
         </Route>
         <Route path="/supply-chain" element={<InShell><SupplyChainLayout /></InShell>}>
           <Route index element={<SupplyChainHome />} />

@@ -127,6 +127,7 @@ steps. All amounts are data, none are hard-coded.
 | Procurement documents | `PR-`, `RFQ-`, `RFP-`, `RFI-`, `QT-`, `AWD-`, `PO-`, `GRN-`, `SRN-`, `CT-`, `SUP-`, `PEX-`, `RP-` | Business OS (same series) |
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
+| Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
 
 Employee IDs come from `people.models.next_id`, which skips values already taken, so explicit or imported IDs never
 collide. Old `CLK-E-` employee numbers were migrated to `EMP-`. An OS session is also separate from customer and
@@ -333,6 +334,43 @@ movement; Procurement (POs), Inventory (stock), Orders, partners and Finance sta
 - Job: `python manage.py os_supply_chain_jobs` every 15 minutes (sync with POs / transfers / dispatches, exception
   and risk detection).
 
+## Partners & Suppliers (module 8)
+
+`backend/apps/relationships/` (API `/api/v1/os/partners/*`), UI at `/partners`. It extends the existing `partners`
+permission module (existing `partners.partner.*`, `partners.verification.*`, `partners.commission.*` codes keep working).
+
+- **One organization, many explicit relationships.** `ExternalOrganization` (`ORG-`) is the legal entity; each
+  `Relationship` (`REL-`) is one kind of relationship and points at the record that already runs it — the partner app's
+  `Partner`, Procurement's `Supplier` or Supply Chain's `Carrier`. A partner relationship can't point at a supplier record
+  and vice versa; the same organization can hold both, independently. Existing partners, suppliers and carriers are
+  linked with `link_existing` (settings button / nightly job). Possible duplicate organizations (name, GSTIN, PAN,
+  registration, phone, email, domain) are shown for review and never merged automatically.
+- **Onboarding** from configurable templates (restaurant, partner, supplier, carrier); **verification** checks are
+  recorded by a person with the evidence (provider results only from a real integration — none is invented);
+  **compliance rules** (by kind, country, category, risk) decide which checks and documents are required; documents
+  live in the central store, are verified by someone other than the uploader, and expire with 90 / 60 / 30 / 7-day
+  alerts (not every document expires). Activation needs a complete case and approval by someone else
+  (`partners.activation`); it moves the partner (through the partner app's own status rules), the supplier or the carrier.
+- **Lifecycle:** suspend, restrict (no new orders / POs, blocked cities), investigate, reinstate (needs closed corrective
+  actions), terminate (starts the offboarding checklist), expand — requested with reason and effective date, approved
+  by someone else (`partners.lifecycle`), applied to the operational record and kept forever. `core.restrictions_for()`
+  is the integration point for order intake and purchasing.
+- **Risk** assessments are explainable (each factor has a level, reason and data source) and trigger review, not
+  punishment. **Anomaly flags** (duplicate organizations / bank accounts, commission or price jumps, order spikes,
+  cancellations, repeated complaints) start an investigation and never declare fraud.
+- **Performance:** configurable scorecard weights; scores come from recorded data (orders, Finance breakdowns, goods
+  receipts, tracking, documents) and are blank when there is no data. SLAs (approved via `partners.commercial`), breaches,
+  corrective actions (issue → investigation → root cause → action → verification → closure; someone other than the
+  owner closes) and disputes (Finance owns money effects). Customer complaints are read from Customer Support.
+- **Commercial:** partner commission and settlement stay in Finance (`PartnerAgreement`); supplier terms (payment,
+  credit, lead time, MOQ, delivery, discounts, rebates) are approved by commercial + Finance, then update the supplier
+  for Procurement. Bank details stay with the partner app's payout approval and Procurement's bank-change approval.
+- **Supplier portal** (`/partners/portal`): an external account (Identity & Access) linked through `ExternalUser` sees
+  only its own organization's purchase orders, documents and performance, and can confirm or propose changes to its
+  own POs (changes go back to Procurement). Partner app users remain `PartnerMembership` in the partner app.
+- Job: `python manage.py os_relationship_jobs` daily (link new records, expire documents, refresh scorecards, detect
+  anomalies).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
@@ -354,7 +392,8 @@ password printed by the seed. Personas: CEO, System Administrator, Finance Head,
 HR Manager, Operations Manager, Partner Manager, Branch Manager (Hyderabad), Recruiter, HR Business Partner
 (South), employees (one on probation), Internal Auditor, Accountant, Treasury & Controller, Procurement Manager,
 Buyer & Category Manager, Receiving & Quality (Hyderabad), Inventory Controller, Warehouse Manager
-(Hyderabad), Warehouse Supervisor (Delhi), Supply Chain Manager, Dispatcher (Hyderabad). Employee numbers run
+(Hyderabad), Warehouse Supervisor (Delhi), Supply Chain Manager, Dispatcher (Hyderabad), Partner Onboarding
+Officer, Supplier Relationship Manager, and the supplier portal account `orders@kalpana.example` (sign in as “Other authorized account”). Employee numbers run
 EMP-000001 upwards.
 
 Production bootstrap (no default passwords):
@@ -367,7 +406,7 @@ It installs the role templates and policies and prints a one-time invitation lin
 
 ## Not built yet (by design)
 
-Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory and Supply Chain (Inventory, Sales, Operations, …) show an honest
+Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory, Supply Chain and Partners & Suppliers (Inventory, Sales, Operations, …) show an honest
 "coming in a later phase" page listing their planned areas and the permissions the person already holds. Email /
 SMS / push delivery, SSO, phone-OTP sign-in for staff, meeting calendars and the payroll provider
 (`CLICK_PAYROLL_PROVIDER`) are extension points with no provider configured.

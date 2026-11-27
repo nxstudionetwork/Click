@@ -19,6 +19,7 @@ export const finance = osModuleApi(http, '/os/finance');
 export const procurement = osModuleApi(http, '/os/procurement');
 export const inventory = osModuleApi(http, '/os/inventory');
 export const supplyChain = osModuleApi(http, '/os/supply-chain');
+export const partnersOs = osModuleApi(http, '/os/partners');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
