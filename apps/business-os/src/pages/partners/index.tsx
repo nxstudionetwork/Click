@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Module 8 — Partners & Suppliers: command center, organizations, relationships (Partner / Supplier 360), supplier portal. */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Icon } from '@click/ui';
-import { partnersOs } from '../../lib/api';
+import { apiMessage, partnersOs } from '../../lib/api';
 import { fmtDate, fmtDateTime, humanize } from '../../lib/format';
 import { DataTable, FormDialog } from '../../components/forms';
 import { DownloadButton, Kpis, ModuleShell, ModuleTitle, money, useAction } from '../../components/ModuleShell';
@@ -50,7 +50,7 @@ export function Organizations() {
   const [dups, setDups] = useState<any[] | null>(null);
   const open = params.get('open');
   return <>{RT('Organizations', 'One record per legal entity, holding all of its relationships with Click. Possible duplicates are shown for review — never merged automatically.',
-    <><DownloadButton api={partnersOs} path="organizations" filename="organizations.csv" /><Button onClick={() => setParams({ new: '1' })}><Icon name="plus" size={16} />New organization</Button></>)}
+    <><DownloadButton api={partnersOs} path="organizations" filename="organizations.csv" /><Button variant="outline" onClick={() => setParams({ import: '1' })}>Import CSV</Button><Button onClick={() => setParams({ new: '1' })}><Icon name="plus" size={16} />New organization</Button></>)}
     <Card flush><div className="toolbar"><div className="search-input"><Icon name="search" size={16} /><input value={f.q} onChange={(e) => setF({ q: e.target.value, page: 1 })} placeholder="Name, ORG- code, GSTIN or PAN" aria-label="Search organizations" /></div></div>
       <Load q={q}>{() => <><DataTable rows={q.data.results} onRow={(o: any) => setParams({ open: o.id })} empty="No organizations" columns={[
         { key: 'n', label: 'Organization', render: (o: any) => <><strong>{o.name}</strong><div className="xs muted mono">{o.code} · {o.type}{o.city ? ` · ${o.city}` : ''}</div></> },
@@ -59,6 +59,7 @@ export function Organizations() {
         { key: 'k', label: 'Risk', render: (o: any) => <Risk level={o.riskLevel} /> }, { key: 's', label: 'Status', render: (o: any) => <Status value={tone(o.status)} label={humanize(o.status)} /> }]} />
         <Pager page={q.data.page} hasNext={q.data.hasNext} count={q.data.count} onPage={(p) => setF({ ...f, page: p })} /></>}</Load></Card>
     {open && <OrgDrawer id={open} onClose={() => setParams({})} />}
+    {params.get('import') === '1' && <ImportOrgs onClose={() => { setParams({}); void q.refetch(); }} />}
     {params.get('new') === '1' && <FormDialog title="New organization" wide onClose={() => { setParams({}); setDups(null); }} submitLabel="Create" initial={{ org_type: 'company', country: 'IN' }}
       intro={dups && <Alert tone="warning">Possible matches: {dups.map((x) => `${x.name} (${x.code}: ${x.why.join(', ')})`).join('; ')}. If this is the same business, add a relationship to it instead.</Alert>}
       fields={[{ name: 'legal_name', label: 'Legal name', required: true }, { name: 'trading_name', label: 'Trading name', half: true },
@@ -70,6 +71,44 @@ export function Organizations() {
         { name: 'confirm_not_duplicate', label: 'I reviewed the possible matches — this is a different business', type: 'checkbox' }]}
       onSubmit={async (v) => { try { return await partnersOs.post('organizations', v); } catch (e: any) { if (e.code === 'possible_duplicate') setDups(e.details?.duplicates ?? []); throw e; } }}
       onDone={(r: any) => setParams({ open: r.id })} />}</>;
+}
+
+/** Controlled import: check the file first (nothing is written), then import. Possible duplicates are skipped, never merged. */
+function ImportOrgs({ onClose }: { onClose: () => void }) {
+  const file = useRef<HTMLInputElement>(null);
+  const [res, setRes] = useState<any>(null);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const run = async (dry: boolean) => {
+    const f = file.current?.files?.[0];
+    if (!f) { setErr('Choose a CSV file.'); return; }
+    const fd = new FormData();
+    fd.append('file', f);
+    fd.append('dry_run', dry ? 'true' : 'false');
+    setBusy(true); setErr('');
+    try { setRes(await partnersOs.post('organizations', fd)); } catch (e) { setErr(apiMessage(e)); } finally { setBusy(false); }
+  };
+  return <Dialog title="Import organizations" onClose={onClose}><div className="stack">
+    <p className="small muted">CSV columns: legal_name (required), trading_name, org_type, industry, business_category, registration_number, tax_id, pan, country, state, city, address,
+      postal_code, website, domain, phone, email. Check the file first — nothing is saved until you import. Possible duplicates are listed and skipped.</p>
+    <input ref={file} type="file" accept=".csv,text/csv" aria-label="CSV file" onChange={() => setRes(null)} />
+    {err && <Alert tone="error">{err}</Alert>}
+    {res && <Alert tone={res.errors.length || res.duplicates.length ? 'warning' : 'success'}>
+      {res.dryRun ? `${res.valid} of ${res.rows} rows can be imported.` : `${res.created} organizations created from ${res.rows} rows.`}
+      {res.duplicates.length > 0 && <div className="xs">Possible duplicates skipped: {res.duplicates.map((d: any) => `row ${d.row} ${d.name} (${d.matches.join(', ')})`).join('; ')}</div>}
+      {res.errors.length > 0 && <div className="xs">Errors: {res.errors.map((e: any) => `row ${e.row}: ${e.error}`).join('; ')}</div>}
+      {res.ignoredColumns.length > 0 && <div className="xs">Ignored columns: {res.ignoredColumns.join(', ')}</div>}</Alert>}
+    <div className="row"><Button variant="outline" loading={busy} onClick={() => void run(true)}>Check file</Button>
+      <Button disabled={!res?.dryRun || !res.valid} loading={busy} onClick={() => void run(false)}>Import {res?.dryRun ? res.valid : ''} rows</Button></div>
+  </div></Dialog>;
+}
+
+function OrgGraph({ id }: { id: string }) {
+  const q = useR(`organizations/${id}/graph`);
+  return <Card title="Linked records" flush><Load q={q}>{() => <DataTable rows={q.data.relationships} empty="No relationships yet" columns={[
+    { key: 'r', label: 'Relationship', render: (r: any) => <><strong>{humanize(r.kind)}</strong><div className="xs muted mono">{r.relationship} · {humanize(r.status)}</div></> },
+    { key: 'l', label: 'Records in other modules', render: (r: any) => <span className="xs">{r.links.map((l: any) => l.count !== undefined ? `${l.label}: ${l.count}${Number(l.value) ? ` (${money(l.value)})` : ''}` : `${humanize(l.type)}: ${l.label}`).join(' · ') || '—'}</span> },
+    { key: 'd', label: 'Documents', num: true, render: (r: any) => r.documents }, { key: 'c', label: 'Open cases', num: true, render: (r: any) => r.openCases }]} />}</Load></Card>;
 }
 
 function OrgDrawer({ id, onClose }: { id: string; onClose: () => void }) {
@@ -85,6 +124,7 @@ function OrgDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <Card title="Relationships with Click" actions={<Button size="sm" onClick={() => setDlg('rel')}>Add relationship</Button>} flush><DataTable rows={d.relationshipsFull} empty="No relationship yet" columns={[
       { key: 'k', label: 'Relationship', render: (r: any) => <Link to={`/partners/relationships?open=${r.id}`}>{r.kindLabel}</Link> }, { key: 'n', label: 'Number', render: (r: any) => <span className="mono xs">{r.number}</span> },
       { key: 'l', label: 'Linked record', render: (r: any) => <span className="mono xs">{r.linked ?? '—'}</span> }, { key: 's', label: 'Status', render: (r: any) => <Status value={tone(r.status)} label={r.statusLabel} /> }]} /></Card>
+    <OrgGraph id={id} />
     <div className="grid grid--2">
       <Card title="Contacts" actions={<Button size="sm" variant="ghost" onClick={() => setDlg('contact')}>Add</Button>} flush><DataTable rows={d.contacts} empty="No contacts" columns={[
         { key: 'n', label: 'Name', render: (c: any) => <>{c.name}<div className="xs muted">{c.designation}</div></> }, { key: 'r', label: 'Responsible for', render: (c: any) => <span className="xs">{c.responsibilities.join(', ')}</span> },

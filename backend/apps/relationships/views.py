@@ -9,13 +9,15 @@ from datetime import timedelta
 from django.db.models import Count, Q
 from django.utils import timezone
 from rest_framework import status
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.response import Response
 
 from apps.audit.services import record
+from apps.core.api.parsers import CamelCaseJSONParser
 from apps.core.api.exceptions import DomainError
 from apps.finance.views import FinView, _csv, _page
 
-from . import core, quality
+from . import core, extras, quality
 from .models import (ComplianceDocument, ComplianceRule, Contact, CorrectiveAction, Dispute, ExternalOrganization, ExternalUser, LifecycleAction, Location,
                      Offboarding, OnboardingCase, OnboardingTemplate, Relationship, RelationshipFlag, ScorecardTemplate, Sla, SlaBreach, SupplierTerms,
                      VerificationCheck)
@@ -102,6 +104,8 @@ VerificationChecks = [{"value": c, "label": c.replace("_", " ").capitalize()} fo
 
 
 class OrganizationsView(FinView):
+    parser_classes = [CamelCaseJSONParser, MultiPartParser, FormParser]
+
     def get(self, request):
         ctx = self.authz
         ctx.require("partners.organization.view")
@@ -117,6 +121,9 @@ class OrganizationsView(FinView):
         return _page(self, qs, org_row)
 
     def post(self, request):
+        if "file" in request.FILES or request.data.get("import"):
+            return Response(extras.import_organizations(request, self.authz, request.FILES.get("file"),
+                                                        dry_run=str(request.data.get("dry_run", "true")).lower() != "false"))
         if request.data.get("check_duplicates"):
             self.authz.require("partners.organization.create")
             return Response({"duplicates": core.duplicates(self.authz.organization, request.data)})
@@ -127,10 +134,14 @@ class OrganizationsView(FinView):
 
 
 class OrganizationDetailView(FinView):
-    def get(self, request, pk):
+    def get(self, request, pk, action=None):
         ctx = self.authz
         ctx.require("partners.organization.view")
         o = core.get(ExternalOrganization.objects.filter(organization=ctx.organization), pk)
+        if action == "graph":
+            return Response(extras.graph(ctx, o))
+        if action:
+            raise DomainError("Unknown view.", code="not_found", status_code=404)
         return Response({**org_row(o), "trading_name": o.trading_name, "org_type": o.org_type, "industry": o.industry, "business_category": o.business_category,
                          "registration_number": o.registration_number, "pan": o.pan, "country": o.country, "state": o.state, "address": o.address,
                          "postal_code": o.postal_code, "website": o.website, "domain": o.domain, "phone": o.phone, "email": o.email,
@@ -194,9 +205,11 @@ class RelationshipsView(FinView):
 
 
 class RelationshipDetailView(FinView):
-    def get(self, request, pk):
+    def get(self, request, pk, action=None):
         """Partner 360 / Supplier 360 — sections shown depend on the relationship type and the viewer's permissions."""
         ctx = self.authz
+        if action:
+            raise DomainError("Unknown view.", code="not_found", status_code=404)
         r = core.get(_rels(ctx).select_related("external", "partner", "supplier", "carrier", "owner"), pk)
         out = {**rel_row(r), "commercial_model": r.commercial_model, "territory": r.territory, "capabilities": r.capabilities, "effective_from": r.effective_from,
                "effective_to": r.effective_to, "responsibilities": r.responsibilities, "readiness": core.readiness(r)}
@@ -332,7 +345,7 @@ class ListsView(FinView):
                              "applications": [rel_row(r) for r in rels.filter(status__in=["application", "under_review"]).select_related("external", "partner", "supplier", "carrier", "owner")[:200]]})
         if kind == "compliance":
             ctx.require("partners.compliance.view")
-            return Response({"results": core.document_expiry(org)})
+            return Response({"results": core.document_expiry(org), "missing": extras.missing_documents(org)})
         if kind == "lifecycle":
             if not (ctx.has("partners.lifecycle.request") or ctx.has("partners.lifecycle.approve")):
                 raise DomainError("You don't have access to this.", code="forbidden", status_code=403)

@@ -179,3 +179,31 @@ def test_risk_is_explainable_and_flags_are_not_findings(os_seed):
     assert r.status_code == 400  # resolution must say what was found
     assert meera.post(f"{R}/records/flags/{f.pk}", {"status": "dismissed", "resolution": "Group companies sharing a treasury account — confirmed."},
                       format="json").status_code == 200
+
+
+def test_graph_import_dry_run_and_missing_document_alert(os_seed):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    meera = signed_in("meera.nair@click.dev")
+    org = ExternalOrganization.objects.filter(organization__isnull=False).first()
+    g = meera.get(f"{R}/organizations/{org.pk}/graph")
+    assert g.status_code == 200, g.content
+    assert g.json()["organization"]["code"] == org.code
+    assert meera.get(f"{R}/organizations/{org.pk}/nope").status_code == 404
+    csv_text = "legal_name,tax_id,city,unknown_col\nNorthwind Traders Pvt Ltd,,Pune,x\n,,Delhi,\nBad Gst Co,12345,Pune,\nNorthwind Traders Pvt Ltd,,Pune,\n"
+    before = ExternalOrganization.objects.count()
+    dry = meera.post(f"{R}/organizations", {"file": SimpleUploadedFile("o.csv", csv_text.encode()), "dry_run": "true"}, format="multipart")
+    assert dry.status_code == 200, dry.content
+    j = dry.json()
+    assert j["dryRun"] and j["valid"] == 1 and j["ignoredColumns"] == ["unknown_col"]
+    assert {e["row"] for e in j["errors"]} == {3, 4, 5}
+    assert ExternalOrganization.objects.count() == before  # nothing written on a dry run
+    real = meera.post(f"{R}/organizations", {"file": SimpleUploadedFile("o.csv", csv_text.encode()), "dry_run": "false"}, format="multipart")
+    assert real.json()["created"] == 1 and ExternalOrganization.objects.count() == before + 1
+    again = meera.post(f"{R}/organizations", {"file": SimpleUploadedFile("o.csv", b"legal_name\nNorthwind Traders Pvt Ltd\n"), "dry_run": "false"}, format="multipart")
+    assert again.json()["created"] == 0 and again.json()["duplicates"]  # possible duplicate skipped, never merged
+    # importing needs create permission
+    assert signed_in("orders@kalpana.example", access_type="other").post(f"{R}/organizations", {"file": SimpleUploadedFile("o.csv", b"legal_name\nX\n")},
+                                                                         format="multipart").status_code == 403
+    comp = meera.get(f"{R}/lists/compliance")
+    assert comp.status_code == 200 and "missing" in comp.json()

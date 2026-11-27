@@ -43,7 +43,10 @@ export function Compliance() {
       <Card flush><DataTable rows={rows} onRow={(r: any) => o.show(r.relationshipId)} empty="Nothing expiring in the next 90 days" columns={[
         { key: 'o', label: 'Organization', render: (r: any) => r.organization }, { key: 't', label: 'Document', render: (r: any) => <>{humanize(r.type)}<div className="xs muted mono">{r.number}</div></> },
         { key: 'e', label: 'Expires', render: (r: any) => <span style={{ color: r.daysLeft < 0 ? 'var(--c-danger)' : r.daysLeft <= 30 ? 'var(--c-warning)' : undefined }}>{fmtDate(r.expires)} ({r.daysLeft} d)</span> },
-        { key: 'b', label: 'Bucket', render: (r: any) => r.bucket }]} /></Card></div>; }}</Load>
+        { key: 'b', label: 'Bucket', render: (r: any) => r.bucket }]} /></Card>
+      {q.data.missing?.length > 0 && <Card title="Active relationships missing a required document" flush><DataTable rows={q.data.missing} onRow={(r: any) => o.show(r.id)} columns={[
+        { key: 'o', label: 'Organization', render: (r: any) => <><strong>{r.name}</strong><div className="xs muted mono">{r.relationship}</div></> },
+        { key: 'm', label: 'Missing', render: (r: any) => <span className="xs">{r.missing.map(humanize).join(', ')}</span> }]} /></Card>}</div>; }}</Load>
     {o.open && <Relationship360 id={o.open} onClose={o.close} />}</>;
 }
 

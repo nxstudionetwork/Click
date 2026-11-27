@@ -118,3 +118,14 @@ def _flags(org):
     return [alerts_mod.Found("flags", "medium", f"{n} relationship anomalies to review", link="/partners/risk", action="Investigate; flags are patterns, not findings.",
                              metric=Decimal(n), risk=True)]
 
+
+
+@alerts_mod.detector("partners.missing_documents", category="risk", source="Partners & Suppliers", permission="partners.compliance.view")
+def _missing_docs(org):
+    from . import extras
+    rows = extras.missing_documents(org)
+    if not rows:
+        return []
+    return [alerts_mod.Found("missing", "high", f"{len(rows)} active relationships are missing a required document",
+                             detail=", ".join(r["relationship"] for r in rows[:5]), link="/partners/compliance",
+                             action="Collect and verify the documents; restrict the relationship if the rule requires it.", metric=Decimal(len(rows)))]
