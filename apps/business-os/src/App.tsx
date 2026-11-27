@@ -88,6 +88,30 @@ const ProcConflicts = lazyPage(pProcMore, 'Conflicts');
 const ProcPolicies = lazyPage(pProcMore, 'Policies');
 const ProcAnalytics = lazyPage(pProcMore, 'Analytics');
 const ProcSettings = lazyPage(pProcMore, 'Settings');
+const pInv = () => import('./pages/inventory');
+const pInvOps = () => import('./pages/inventory/ops');
+const pInvCtl = () => import('./pages/inventory/control');
+const InventoryLayout = lazyPage(pInv, 'InventoryLayout');
+const InventoryHome = lazyPage(pInv, 'InventoryHome');
+const InvItems = lazyPage(pInv, 'Items');
+const InvStock = lazyPage(pInv, 'Stock');
+const InvLedger = lazyPage(pInv, 'Ledger');
+const InvPartnerStock = lazyPage(pInv, 'PartnerStock');
+const InvWarehouses = lazyPage(pInv, 'Warehouses');
+const InvReceiving = lazyPage(pInvOps, 'Receiving');
+const InvFulfillment = lazyPage(pInvOps, 'Fulfillment');
+const InvTransfers = lazyPage(pInvOps, 'Transfers');
+const InvOperator = lazyPage(pInvOps, 'Operator');
+const InvCounts = lazyPage(pInvCtl, 'Counts');
+const InvAdjustments = lazyPage(pInvCtl, 'Adjustments');
+const InvQuality = lazyPage(pInvCtl, 'Quality');
+const InvExpiry = lazyPage(pInvCtl, 'Expiry');
+const InvReturns = lazyPage(pInvCtl, 'Returns');
+const InvReplenishment = lazyPage(pInvCtl, 'Replenishment');
+const InvValuation = lazyPage(pInvCtl, 'Valuation');
+const InvAnalytics = lazyPage(pInvCtl, 'Analytics');
+const InvExceptions = lazyPage(pInvCtl, 'Exceptions');
+const InvSettings = lazyPage(pInvCtl, 'Settings');
 const HRHome = lazyPage(pCore, 'HRHome');
 const Directory = lazyPage(pCore, 'Directory');
 const Profile360 = lazyPage(pCore, 'Profile');
@@ -226,6 +250,28 @@ export function App() {
           <Route path="reports" element={<RequirePerm any={['finance.report.view']}><FinReports /></RequirePerm>} />
           <Route path="controls" element={<RequirePerm any={['finance.report.view']}><FinControls /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['finance.settings.view']}><FinSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/inventory" element={<InShell><InventoryLayout /></InShell>}>
+          <Route index element={<InventoryHome />} />
+          <Route path="items" element={<RequirePerm any={['inventory.item.view']}><InvItems /></RequirePerm>} />
+          <Route path="stock" element={<RequirePerm any={['inventory.stock.view']}><InvStock /></RequirePerm>} />
+          <Route path="ledger" element={<RequirePerm any={['inventory.stock.view']}><InvLedger /></RequirePerm>} />
+          <Route path="partner-stock" element={<RequirePerm any={['inventory.partner_stock.view']}><InvPartnerStock /></RequirePerm>} />
+          <Route path="warehouses" element={<RequirePerm any={['inventory.warehouse.view']}><InvWarehouses /></RequirePerm>} />
+          <Route path="receiving" element={<RequirePerm any={['inventory.receipt.view']}><InvReceiving /></RequirePerm>} />
+          <Route path="fulfillment" element={<RequirePerm any={['inventory.fulfillment.view']}><InvFulfillment /></RequirePerm>} />
+          <Route path="transfers" element={<RequirePerm any={['inventory.transfer.view']}><InvTransfers /></RequirePerm>} />
+          <Route path="operator" element={<RequirePerm any={['inventory.receipt.putaway', 'inventory.fulfillment.pick', 'inventory.count.count']}><InvOperator /></RequirePerm>} />
+          <Route path="counts" element={<RequirePerm any={['inventory.count.view']}><InvCounts /></RequirePerm>} />
+          <Route path="adjustments" element={<RequirePerm any={['inventory.adjustment.view']}><InvAdjustments /></RequirePerm>} />
+          <Route path="quality" element={<RequirePerm any={['inventory.quality.view']}><InvQuality /></RequirePerm>} />
+          <Route path="expiry" element={<RequirePerm any={['inventory.quality.view']}><InvExpiry /></RequirePerm>} />
+          <Route path="returns" element={<RequirePerm any={['inventory.return.view']}><InvReturns /></RequirePerm>} />
+          <Route path="replenishment" element={<RequirePerm any={['inventory.planning.view']}><InvReplenishment /></RequirePerm>} />
+          <Route path="valuation" element={<RequirePerm any={['inventory.valuation.view']}><InvValuation /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['inventory.analytics.view']}><InvAnalytics /></RequirePerm>} />
+          <Route path="exceptions" element={<RequirePerm any={['inventory.exception.view']}><InvExceptions /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['inventory.settings.view']}><InvSettings /></RequirePerm>} />
         </Route>
         <Route path="/procurement" element={<InShell><ProcurementLayout /></InShell>}>
           <Route index element={<ProcurementHome />} />

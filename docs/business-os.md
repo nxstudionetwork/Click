@@ -125,6 +125,7 @@ steps. All amounts are data, none are hard-coded.
 | Order | `CLK-…` | Customer & partner apps |
 | Finance documents | `JV-`, `INV-`, `BILL-`, `CN-`, `DN-`, `PAY-`, `RCPT-`, `STL-`, `EXP-`, `BUD-`, `FA-`, `DSP-`, `AGR-` | Business OS (gap-free `NumberSeries`) |
 | Procurement documents | `PR-`, `RFQ-`, `RFP-`, `RFI-`, `QT-`, `AWD-`, `PO-`, `GRN-`, `SRN-`, `CT-`, `SUP-`, `PEX-`, `RP-` | Business OS (same series) |
+| Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 
 Employee IDs come from `people.models.next_id`, which skips values already taken, so explicit or imported IDs never
 collide. Old `CLK-E-` employee numbers were migrated to `EMP-`. An OS session is also separate from customer and
@@ -251,6 +252,47 @@ purchase order → goods / service receipt → supplier invoice (a Finance vendo
   Contract expiry (90 / 60 / 30 / 7 days) is raised by the central alert detectors.
 - Not yet: GRNI (goods received not invoiced) accrual at period end, and supplier self-service portal.
 
+## Inventory & Warehouse (module 6)
+
+`backend/apps/inventory/` (API `/api/v1/os/inventory/*`), UI at `/inventory`. Inventory is the source of truth for
+physical stock: what item, where, whose, in what state and how it got there.
+
+- **Ownership is explicit.** Every quantity belongs to a `StockOwner`: Click, a partner, a consignor or a third party.
+  Only Click-owned stock carries value or posts to Finance. Marketplace products stay in the catalog with the
+  partner's own stock figure and are shown read-only as partner-owned (`/inventory/partner-stock`) — never Click
+  inventory. Warehouses record ownership (Click-owned / leased / partner / 3PL) and operator separately.
+- **One ledger.** Balances (item × location × owner × batch × state) change only through `stock.move()`, which writes
+  an immutable `StockMove`, locks the rows it touches, refuses negative stock, and is idempotent per key (repeated
+  scans and retries never move stock twice). States: available, inspection, quarantine, damaged, expired, blocked,
+  returned, in transit, missing. **Available = on hand (available) − active reservations.**
+- **Items** link to the central catalog (product / variant) instead of copying it; operational items (packaging,
+  spares, consumables) have their own SKU. Batch, expiry (FEFO) and serial control; duplicate serials are refused;
+  whole-unit UOMs refuse fractions; unit conversions keep history.
+- **Receiving:** Procurement goods receipts arrive through `procurement.services.INVENTORY_RECEIVERS` (purchase
+  request and order lines now carry a soft `sku`). Lines without a mapped SKU, batch, expiry or serials wait — nothing
+  is posted until they're complete. Put-away suggests a location (consolidate, temperature, hazardous rules);
+  choosing another needs a reason.
+- **Fulfillment:** reserve → pick (FEFO / FIFO, scan-checked location and item) → pack → dispatch. Never oversold
+  (partial reservation = backorder). Orders sync only for stores mapped to Click-held stock (`StoreFulfillment`);
+  marketplace partners keep fulfilling their own orders. COGS posts only for Click-owned goods sold to a customer.
+  `operations.DISPATCH_LISTENERS` lets Supply Chain follow goods out of the warehouse.
+- **Transfers:** approval above the policy value → reserved at source → shipped into the destination's transit area
+  (not available anywhere) → received to the dock with put-away tasks; shortages become "missing" + exception.
+- **Control:** blind cycle counts (recount above the variance threshold; the counter can't approve), adjustments with
+  reason codes and evidence (approval by value / quantity, always for non-Click stock), quarantine / damage / expiry
+  cases with decisions (release, supplier return, repair, rework, dispose, write-off — the last two approved).
+  Expired stock leaves "available" automatically and can never be released to sale. Returns land as "awaiting
+  inspection". Opening balances and ownership changes are approved (Inventory + Finance).
+- **Finance:** losses (shrinkage, damage, expiry, write-off) → `inventory_loss` (new account 5450); count surpluses
+  reverse it; COGS for Click-owned sales. Receipts are valued by Finance from the supplier bill. Valuation (moving
+  weighted average, Click-owned only) reconciles to the ledger's inventory account on `/inventory/valuation`.
+- **Planning & analytics:** reorder rules per item / warehouse, replenishment suggestions (purchase request through
+  Procurement approval, or a transfer from spare stock — never automatic), forecasts labelled as estimates, ABC,
+  aging, slow / dead stock, turnover, stock accuracy, shrinkage, utilization — formulas shown in the UI.
+- **Scope:** warehouse access follows the branch / region the warehouse belongs to (branch-scoped warehouse roles).
+  Values only with `inventory.valuation.view`. Operator screen (`/inventory/operator`) is scan-first for staff.
+- Job: `python manage.py os_inventory_jobs` daily (expire batches, sync Click-held store orders, ABC, exceptions).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
@@ -271,7 +313,8 @@ Sign in with **Development personas** on the login screen (DEBUG only) or any pe
 password printed by the seed. Personas: CEO, System Administrator, Finance Head, Finance Manager (South region),
 HR Manager, Operations Manager, Partner Manager, Branch Manager (Hyderabad), Recruiter, HR Business Partner
 (South), employees (one on probation), Internal Auditor, Accountant, Treasury & Controller, Procurement Manager,
-Buyer & Category Manager, Receiving & Quality (Hyderabad). Employee numbers run
+Buyer & Category Manager, Receiving & Quality (Hyderabad), Inventory Controller, Warehouse Manager
+(Hyderabad), Warehouse Supervisor (Delhi). Employee numbers run
 EMP-000001 upwards.
 
 Production bootstrap (no default passwords):
@@ -284,7 +327,7 @@ It installs the role templates and policies and prints a one-time invitation lin
 
 ## Not built yet (by design)
 
-Business module screens other than People & HR, Identity & Access, Finance and Procurement (Inventory, Sales, Operations, …) show an honest
+Business module screens other than People & HR, Identity & Access, Finance, Procurement and Inventory (Inventory, Sales, Operations, …) show an honest
 "coming in a later phase" page listing their planned areas and the permissions the person already holds. Email /
 SMS / push delivery, SSO, phone-OTP sign-in for staff, meeting calendars and the payroll provider
 (`CLICK_PAYROLL_PROVIDER`) are extension points with no provider configured.

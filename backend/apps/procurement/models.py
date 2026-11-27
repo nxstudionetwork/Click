@@ -285,6 +285,7 @@ class PurchaseRequest(BaseModel):
 class PurchaseRequestLine(BaseModel):
     request = models.ForeignKey(PurchaseRequest, on_delete=models.CASCADE, related_name="lines")
     description = models.CharField(max_length=300)
+    sku = models.CharField(max_length=60, blank=True, help_text="Inventory SKU (soft reference; Inventory resolves it on receipt).")
     specification = models.TextField(blank=True)
     quantity = models.DecimalField(max_digits=14, decimal_places=3, default=Decimal("1"))
     uom = models.CharField(max_length=12, default="each")
@@ -338,6 +339,7 @@ class SourcingEvent(BaseModel):
 class SourcingLine(BaseModel):
     event = models.ForeignKey(SourcingEvent, on_delete=models.CASCADE, related_name="lines")
     description = models.CharField(max_length=300)
+    sku = models.CharField(max_length=60, blank=True, help_text="Inventory SKU (soft reference; Inventory resolves it on receipt).")
     specification = models.TextField(blank=True)
     quantity = models.DecimalField(max_digits=14, decimal_places=3, default=Decimal("1"))
     uom = models.CharField(max_length=12, default="each")
@@ -596,6 +598,7 @@ class PurchaseOrderLine(BaseModel):
     order = models.ForeignKey(PurchaseOrder, on_delete=models.CASCADE, related_name="lines")
     line_no = models.PositiveSmallIntegerField()
     description = models.CharField(max_length=300)
+    sku = models.CharField(max_length=60, blank=True, help_text="Inventory SKU (soft reference; Inventory resolves it on receipt).")
     quantity = models.DecimalField(max_digits=14, decimal_places=3)
     uom = models.CharField(max_length=12, default="each")
     unit_price = models.DecimalField(max_digits=16, decimal_places=2)

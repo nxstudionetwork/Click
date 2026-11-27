@@ -17,6 +17,7 @@ export const people = peopleApi(http);
 export const access = osModuleApi(http, '/os/access');
 export const finance = osModuleApi(http, '/os/finance');
 export const procurement = osModuleApi(http, '/os/procurement');
+export const inventory = osModuleApi(http, '/os/inventory');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;

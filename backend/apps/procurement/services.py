@@ -300,7 +300,7 @@ def create_pr(request, ctx, data: dict) -> PurchaseRequest:
             q, p = qty(ln.get("quantity") or 1), dec(ln.get("estimated_unit_cost"), "estimatedUnitCost")
             t = q2(q * p)
             PurchaseRequestLine.objects.create(request=pr, description=str(ln.get("description") or "Item")[:300], specification=str(ln.get("specification", ""))[:2000],
-                                               quantity=q, uom=str(ln.get("uom") or "each")[:12], estimated_unit_cost=p, line_total=t)
+                                               sku=str(ln.get("sku") or "")[:60].strip(), quantity=q, uom=str(ln.get("uom") or "each")[:12], estimated_unit_cost=p, line_total=t)
             total += t
         pr.estimated_total = total
         pr.save(update_fields=["estimated_total", "updated_at"])
@@ -448,11 +448,11 @@ def create_event(request, ctx, data: dict) -> SourcingEvent:
             delivery_location=str(data.get("delivery_location", ""))[:200], required_delivery=_date(data.get("required_delivery"), required=False) or (pr.required_by if pr else None),
             commercial_terms=str(data.get("commercial_terms", ""))[:4000], contract_requirements=str(data.get("contract_requirements", ""))[:4000],
             response_deadline=parse_datetime(str(data.get("response_deadline") or "")) or None, criteria=criteria, owner=ctx.user)
-        src_lines = data.get("lines") or ([{"description": ln.description, "specification": ln.specification, "quantity": ln.quantity, "uom": ln.uom}
+        src_lines = data.get("lines") or ([{"description": ln.description, "specification": ln.specification, "quantity": ln.quantity, "uom": ln.uom, "sku": ln.sku}
                                            for ln in pr.lines.all()] if pr else [])
         for ln in src_lines:
             SourcingLine.objects.create(event=ev, description=str(ln.get("description") or "Item")[:300], specification=str(ln.get("specification", ""))[:2000],
-                                        quantity=qty(ln.get("quantity") or 1), uom=str(ln.get("uom") or "each")[:12])
+                                        sku=str(ln.get("sku") or "")[:60].strip(), quantity=qty(ln.get("quantity") or 1), uom=str(ln.get("uom") or "each")[:12])
         if pr and pr.status == "approved":
             pr.status = "sourcing"
             pr.save(update_fields=["status", "updated_at"])
@@ -721,7 +721,7 @@ def tax_rule_for(org, rate, on=None):
 
 
 def _po_lines_from(lines, category):
-    return [dict(description=ln["description"], quantity=ln["quantity"], uom=ln.get("uom", "each"), unit_price=ln["unit_price"], discount=ln.get("discount", ZERO),
+    return [dict(description=ln["description"], sku=str(ln.get("sku") or "")[:60], quantity=ln["quantity"], uom=ln.get("uom", "each"), unit_price=ln["unit_price"], discount=ln.get("discount", ZERO),
                  tax_rate=ln.get("tax_rate", ZERO), tax_rule=ln.get("tax_rule") or tax_rule_for(category.organization, ln.get("tax_rate")),
                  is_service=category.is_service, is_capex=category.expenditure == "capex", is_inventory=category.is_inventory) for ln in lines]
 
@@ -753,8 +753,8 @@ def recalc_po(po: PurchaseOrder):
 
 
 def po_from_quote(q: Quotation, user, *, pr=None, award=None) -> PurchaseOrder:
-    lines = [{"description": ln.description, "quantity": ln.quantity, "unit_price": ln.unit_price, "discount": ln.discount, "tax_rate": ln.tax_rate}
-             for ln in q.lines.all()]
+    lines = [{"description": ln.description, "quantity": ln.quantity, "unit_price": ln.unit_price, "discount": ln.discount, "tax_rate": ln.tax_rate,
+              "sku": ln.sourcing_line.sku if ln.sourcing_line_id else ""} for ln in q.lines.select_related("sourcing_line")]
     po = _create_po(q.organization, supplier=q.supplier, category=q.event.category, created_by=user, lines=_po_lines_from(lines, q.event.category), pr=pr,
                     event=q.event, award=award, shipping=q.shipping + q.other_charges, discount=q.discount, warranty=f"{q.warranty_months} months" if q.warranty_months else "")
     po.payment_terms_days = q.payment_terms_days
@@ -788,7 +788,7 @@ def create_po(request, ctx, data: dict) -> PurchaseOrder:
     from apps.finance.models import TaxRule
 
     rule = TaxRule.objects.filter(organization=org, pk=data.get("tax_rule_id")).first() if data.get("tax_rule_id") else None
-    lines = [{"description": ln.description, "quantity": ln.quantity, "uom": ln.uom, "unit_price": dec(
+    lines = [{"description": ln.description, "quantity": ln.quantity, "uom": ln.uom, "sku": ln.sku, "unit_price": dec(
         next((x.get("unit_price") for x in data.get("lines") or [] if str(x.get("line_id")) == str(ln.pk)), None) or ln.estimated_unit_cost),
         "tax_rate": rule.rate if rule else ZERO, "tax_rule": rule} for ln in pr.lines.all()]
     with transaction.atomic():

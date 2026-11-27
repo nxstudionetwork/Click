@@ -51,7 +51,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
     ("sneha.iyer@click.dev", "Sneha Iyer", "EMP-000005", "HEAD", "HR", "CORP", [("hr-manager", None)], "ananya.rao@click.dev", "HR Manager"),
-    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None)], "ananya.rao@click.dev", "Operations Manager"),
+    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None)], "ananya.rao@click.dev", "Operations Manager"),
     ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
     ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
     ("divya.patel@click.dev", "Divya Patel", "EMP-000009", "EXEC", "OPS", "HYD-BR", [], "arjun.kumar@click.dev", "Employee - Hyderabad"),
@@ -68,8 +68,15 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Procurement Manager"),
     ("pooja.shah@click.dev", "Pooja Shah", "EMP-000018", "EXEC", "PROC", "CORP", [("buyer", None), ("category-manager", None)], "kabir.malhotra@click.dev",
      "Buyer & Category Manager"),
-    ("ravi.kumar@click.dev", "Ravi Kumar", "EMP-000019", "EXEC", "OPS", "HYD-BR", [("receiving-officer", None), ("quality-inspector", None)],
+    ("ravi.kumar@click.dev", "Ravi Kumar", "EMP-000019", "EXEC", "OPS", "HYD-BR", [("receiving-officer", None), ("quality-inspector", None),
+                                                                              ("receiving-operator", None), ("picker-packer", None)],
      "arjun.kumar@click.dev", "Receiving & Quality"),
+    ("sana.qureshi@click.dev", "Sana Qureshi", "EMP-000020", "MGR", "OPS", "CORP", [("inventory-controller", None)], "rahul.verma@click.dev",
+     "Inventory Controller"),
+    ("manoj.yadav@click.dev", "Manoj Yadav", "EMP-000021", "MGR", "OPS", "HYD-BR", [("warehouse-manager", None), ("dispatch-operator", None)],
+     "arjun.kumar@click.dev", "Warehouse Manager - Hyderabad"),
+    ("nisha.verma@click.dev", "Nisha Verma", "EMP-000022", "EXEC", "OPS", "DEL-BR", [("warehouse-supervisor", None)], "rahul.verma@click.dev",
+     "Warehouse Supervisor - Delhi"),
 ]
 
 
@@ -135,7 +142,66 @@ class Command(BaseCommand):
         install(org)  # second pass links module data (e.g. finance cost centers) to the departments created above
         self._finance(org, people, depts)
         self._procurement(org, people)
+        self._inventory(org, people, units)
         return org
+
+    def _inventory(self, org, people, units):
+        """DEVELOPMENT inventory: two warehouses with bins, three SKUs (plain, batch + expiry / FEFO, serial), reorder rules,
+        opening stock (dev shortcut — production opening balances go through approval) and a consignment owner."""
+        from apps.inventory import stock
+        from apps.inventory.models import InventoryItem, Location, StockOwner, StockPolicy, UnitOfMeasure, Warehouse, WarehouseType
+        from apps.procurement.models import ProcurementCategory, Supplier
+
+        if Warehouse.objects.filter(organization=org).exists():
+            return
+        rf = RequestFactory().post("/")
+        rf.user = people["rahul.verma@click.dev"]
+        from apps.access.authz import load_context
+        from apps.inventory import setup as inv
+
+        ctx = load_context(people["rahul.verma@click.dev"])
+        wt = {t.code: t for t in WarehouseType.objects.filter(organization=org)}
+        hyd = inv.create_warehouse(rf, ctx, {"code": "HYD-CWH", "name": "Hyderabad Central Warehouse", "type_id": wt["central"].pk, "org_unit_id": units["HYD-BR"].pk,
+                                             "city": "Hyderabad", "state": "Telangana", "manager_id": people["manoj.yadav@click.dev"].pk, "capacity_units": 20000,
+                                             "operating_hours": "Mon–Sat 7:00–22:00"})
+        dl = inv.create_warehouse(rf, ctx, {"code": "DEL-DS1", "name": "Delhi Dark Store 1", "type_id": wt["dark_store"].pk, "org_unit_id": units["DEL-BR"].pk,
+                                            "city": "New Delhi", "state": "Delhi", "capacity_units": 4000})
+        for w in (hyd, dl):
+            zone = Location.objects.create(warehouse=w, kind="zone", code="A", name="Ambient zone")
+            for n in range(1, 5):
+                Location.objects.create(warehouse=w, parent=zone, kind="bin", code=f"A-01-0{n}", barcode=f"{w.code}-A-01-0{n}", temperature="ambient")
+            Location.objects.create(warehouse=w, kind="bin", code="C-01-01", barcode=f"{w.code}-C-01-01", temperature="chilled")
+        pol = stock.policy(org)
+        pol.default_receiving_warehouse = hyd
+        pol.save(update_fields=["default_receiving_warehouse"])
+        u = {x.code: x for x in UnitOfMeasure.objects.filter(organization=org)}
+        cat = ProcurementCategory.objects.filter(organization=org, code="OPS-INV").first()
+        box = InventoryItem.objects.create(organization=org, sku="PKG-BOX-M", name="Corrugated shipping box (medium)", item_type="packaging", category="Packaging",
+                                           uom=u["EA"], barcode="8900000000011", avg_cost=Decimal("18.50"), procurement_category=cat)
+        rice = InventoryItem.objects.create(organization=org, sku="ORG-RICE-5KG", name="Organic sona masoori rice 5 kg", item_type="produce", category="Organic",
+                                            uom=u["EA"], barcode="8900000000028", track_batch=True, track_expiry=True, shelf_life_days=270,
+                                            avg_cost=Decimal("410.00"), procurement_category=cat)
+        scan = InventoryItem.objects.create(organization=org, sku="EQP-SCAN-ZB", name="Handheld barcode scanner", item_type="equipment", category="Equipment",
+                                            uom=u["EA"], track_serial=True, avg_cost=Decimal("8200.00"), procurement_category=cat)
+        StockPolicy.objects.create(item=box, warehouse=hyd, min_qty=200, max_qty=1500, reorder_point=400, safety_stock=150, lead_time_days=5)
+        StockPolicy.objects.create(item=rice, warehouse=hyd, min_qty=40, max_qty=300, reorder_point=80, safety_stock=30, lead_time_days=7)
+        StockPolicy.objects.create(item=rice, warehouse=dl, min_qty=20, max_qty=120, reorder_point=40, safety_stock=15, lead_time_days=7)
+        click = stock.click_owner(org)
+        bins = {w.code: {loc.code: loc for loc in w.locations.all()} for w in (hyd, dl)}
+        today = timezone.localdate()
+        seed = [(box, hyd, "A-01-01", 350, "", None, [], "18.50"), (rice, hyd, "A-01-02", 60, "RICE-B1", today + timedelta(days=12), [], "400.00"),
+                (rice, hyd, "A-01-03", 90, "RICE-B2", today + timedelta(days=200), [], "415.00"), (rice, dl, "A-01-01", 25, "RICE-B2", None, [], "415.00"),
+                (scan, hyd, "A-01-04", 3, "", None, ["ZB100-0001", "ZB100-0002", "ZB100-0003"], "8200.00")]
+        for item, w, code, q, batch, exp, serials, cost in seed:
+            stock.move(org, kind="opening", item=item, quantity=q, owner=click, to_location=bins[w.code][code], batch_no=batch, expiry_date=exp, serials=serials,
+                       unit_cost=cost, reason_code="opening_balance", note="Development seed", reference=("inventory.opening", "dev-seed", "Dev opening"),
+                       idempotency_key=f"dev-open-{item.sku}-{w.code}-{code}")
+        kal = Supplier.objects.filter(organization=org, legal_name__startswith="Kalpana").first()
+        if kal:
+            cons = StockOwner.objects.create(organization=org, kind="consignment", name=f"{kal} (consignment)", supplier=kal,
+                                             agreement_reference="Consignment letter KOS-2026-01", ownership_transfer_rule="Ownership passes to Click when issued from stock")
+            stock.move(org, kind="opening", item=box, quantity=100, owner=cons, to_location=bins["HYD-CWH"]["A-01-01"], unit_cost="0", note="Consignment stock (dev seed)",
+                       reference=("inventory.opening", "dev-seed", "Dev opening"), idempotency_key="dev-open-cons-box")
 
     def _procurement(self, org, people):
         """DEVELOPMENT procurement data: suppliers, a contract, a recurring purchase, an approved request and an open RFQ."""
