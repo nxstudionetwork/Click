@@ -46,3 +46,27 @@ class NotificationPreference(BaseModel):
 
     customer = models.OneToOneField(CustomerProfile, on_delete=models.CASCADE, related_name="notification_preference")
     muted = models.JSONField(default=list, blank=True)
+    # WhatsApp is opt-in (WhatsApp's own rule for business messages); the time of consent is kept.
+    whatsapp_updates = models.BooleanField(default=False, help_text="Order, ride, booking and payment updates on WhatsApp.")
+    whatsapp_offers = models.BooleanField(default=False, help_text="Offers and at most one recommendation a week on WhatsApp.")
+    whatsapp_consent_at = models.DateTimeField(null=True, blank=True)
+
+
+class WhatsAppMessage(BaseModel):
+    """A queued WhatsApp template message (update or offer). Delivered by `click_jobs --messages`."""
+
+    customer = models.ForeignKey(CustomerProfile, on_delete=models.CASCADE, related_name="whatsapp_messages")
+    phone = models.CharField(max_length=20)
+    kind = models.CharField(max_length=10, choices=[("update", "Update"), ("offer", "Offer")])
+    params = models.JSONField(default=list)
+    link_path = models.CharField(max_length=200, blank=True)
+    status = models.CharField(max_length=10, choices=[("queued", "Queued"), ("sent", "Sent"), ("failed", "Failed")], default="queued")
+    attempts = models.PositiveSmallIntegerField(default=0)
+    error = models.CharField(max_length=200, blank=True)
+    provider_message_id = models.CharField(max_length=100, blank=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["created_at"]
+        indexes = [models.Index(fields=["status", "created_at"], name="wa_status_created_idx"),
+                   models.Index(fields=["customer", "kind", "-created_at"], name="wa_customer_kind_idx")]

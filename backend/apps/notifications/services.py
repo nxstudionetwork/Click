@@ -13,5 +13,9 @@ def notify(customer, category: str, title: str, body: str = "", link_path: str =
         if pref and category in pref.muted:
             return None
     priority = priority or ("important" if category in IMPORTANT and any(w in title.lower() for w in ("fail", "didn", "suspicious", "restricted")) else "normal")
-    return Notification.objects.create(customer=customer, category=category, title=title[:120], body=body[:300], link_path=link_path,
-                                       priority=priority)
+    n = Notification.objects.create(customer=customer, category=category, title=title[:120], body=body[:300], link_path=link_path,
+                                    priority=priority)
+    from .whatsapp import queue_for
+
+    queue_for(n)  # a WhatsApp copy, only if the customer opted in
+    return n

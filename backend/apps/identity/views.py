@@ -34,6 +34,16 @@ OTP_MESSAGES = {"invalid_code": "That code isn’t correct. Please try again.",
 
 class OtpRequestSerializer(serializers.Serializer):
     phone = serializers.CharField(max_length=20)
+    channel = serializers.ChoiceField(choices=["auto", "whatsapp", "sms"], default="auto", required=False)
+
+
+class OtpChannelsView(AuthView):
+    """GET /auth/otp/channels — where a code can be sent right now ({whatsapp, sms}), so the app can say so up front."""
+
+    def get(self, request):
+        from . import otp
+
+        return Response(otp.channels())
 
 
 class OtpRequestView(AuthView):
@@ -46,10 +56,11 @@ class OtpRequestView(AuthView):
 
         s = OtpRequestSerializer(data=request.data)
         s.is_valid(raise_exception=True)
-        ch = otp.request_code(s.validated_data["phone"], request.META.get("REMOTE_ADDR"))
+        ch = otp.request_code(s.validated_data["phone"], signins.client_ip(request), s.validated_data.get("channel", "auto"))
         signins.record(request, "code_requested", phone=ch.phone)
         return Response({"challenge_id": str(ch.id), "phone_number": ch.phone, "expires_in": settings.CLICK_OTP_TTL_SECONDS,
-                         "resend_in": settings.CLICK_OTP_RESEND_SECONDS, "length": 6}, status=status.HTTP_201_CREATED)
+                         "resend_in": settings.CLICK_OTP_RESEND_SECONDS, "length": 6,
+                         "channel": ch.channel, "channels": otp.channels()}, status=status.HTTP_201_CREATED)
 
 
 def _challenge_phone(token: str) -> str:

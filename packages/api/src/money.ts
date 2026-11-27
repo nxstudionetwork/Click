@@ -132,7 +132,11 @@ export interface InboxNotification {
   id: UUID; category: string; title: string; body: string; linkPath: string; priority: '' | 'normal' | 'important' | 'urgent' | string; isRead: boolean; createdAt: ISODateTime;
 }
 export interface NotificationSummary { unread: number; byGroup: Record<NotificationGroup, number> }
-export interface NotificationPrefs { muted: string[]; categories: { code: string; label: string; mutable: boolean }[]; note: string }
+export interface NotificationPrefs {
+  muted: string[]; categories: { code: string; label: string; mutable: boolean }[]; note: string;
+  /** WhatsApp is opt-in: updates (orders, rides, bookings, payments) and offers (at most one recommendation a week). */
+  whatsapp: { available: boolean; updates: boolean; offers: boolean; consentAt: ISODateTime | null };
+}
 
 // --- Activity ----------------------------------------------------------------------------------------------
 export interface ActivityRow {
@@ -395,6 +399,8 @@ export const moneyApi = (http: HttpClient) => ({
     readAll: (group?: string) => http.request<{ updated: number }>('/customer/notifications/read-all', { method: 'POST', body: group ? { group } : {} }),
     prefs: () => http.request<NotificationPrefs>('/customer/notifications/preferences'),
     setPrefs: (muted: string[]) => http.request<NotificationPrefs>('/customer/notifications/preferences', { method: 'PATCH', body: { muted } }),
+    setWhatsApp: (whatsapp: { updates?: boolean; offers?: boolean }) =>
+      http.request<NotificationPrefs>('/customer/notifications/preferences', { method: 'PATCH', body: { whatsapp } }),
   },
   activity: (q: { category?: string; q?: string; status?: string; cursor?: string | null } = {}) =>
     http.request<ActivityPage>('/customer/activity', { query: { category: q.category || undefined, q: q.q || undefined, status: q.status || undefined, cursor: q.cursor || undefined } }),

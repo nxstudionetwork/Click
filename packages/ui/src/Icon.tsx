@@ -115,6 +115,7 @@ const PATHS = {
   grid: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z',
   tv: 'M4 6h16v11H4V6Zm5 15h6M12 17v4',
+  chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Zm-12 0h.01M12 12h.01M15 12h.01',
 } as const;
 
 export type IconName = keyof typeof PATHS;

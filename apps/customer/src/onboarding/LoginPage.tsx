@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
@@ -26,6 +26,9 @@ export function LoginPage() {
   const [number, setNumber] = useState(nationalDigits(prefill.phone ?? lastPhone()));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
+  // WhatsApp is the first choice for the code; the help text says where it will arrive.
+  const [onWhatsApp, setOnWhatsApp] = useState(false);
+  useEffect(() => { let live = true; void phoneAuth.channels?.().then((c) => { if (live) setOnWhatsApp(c.whatsapp); }); return () => { live = false; }; }, []);
 
   if (status === 'authenticated') return <Navigate to={next} replace />;
 
@@ -64,7 +67,7 @@ export function LoginPage() {
               aria-invalid={!!error} aria-describedby={error ? 'phone-error' : 'phone-help'} disabled={sending} autoFocus />
           </div>
           {error ? <span id="phone-error" className="field__error" role="alert">{error}</span>
-            : <span id="phone-help" className="small muted">We’ll text you a 6-digit code to verify it’s you.</span>}
+            : <span id="phone-help" className="small muted">{onWhatsApp ? 'We’ll send a 6-digit code on WhatsApp to verify it’s you.' : 'We’ll text you a 6-digit code to verify it’s you.'}</span>}
         </div>
         <Button type="submit" block loading={sending} className="btn--lg">{sending ? 'Sending code…' : 'Continue'}</Button>
         <ul className="auth-trust" aria-label="Why sign in with your number">

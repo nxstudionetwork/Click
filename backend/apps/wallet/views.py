@@ -94,7 +94,7 @@ class WalletView(APIView):
         services.sweep_expired(c)
         acc = services.account(c)
         b = services.breakdown(c)
-        prov = providers.current()
+        prov = services.topup_provider()
         from apps.rewards.services import balance as reward_balance
 
         recent = T.objects.filter(customer=c).select_related("payment__order__store")[:6]

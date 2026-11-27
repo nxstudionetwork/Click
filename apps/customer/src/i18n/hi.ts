@@ -35,4 +35,5 @@ export const hi: Partial<Record<Key, string>> = {
   'refer.how': 'यह कैसे काम करता है', 'refer.yours': 'आपके इनवाइट', 'refer.none': 'अभी तक कोई आपके कोड से नहीं जुड़ा।',
   'refer.reward': 'जब आपके दोस्त का पहला ऑर्डर डिलीवर होगा, आपको {referrer} पॉइंट और दोस्त को {referee} पॉइंट मिलेंगे।',
   'day.today': 'आज', 'day.yesterday': 'कल', 'day.thisWeek': 'इस हफ़्ते',
+  'settings.waUpdates': 'WhatsApp पर अपडेट', 'settings.waUpdatesHint': 'ऑर्डर, राइड, बुकिंग और पेमेंट, आपके वेरिफ़ाइड नंबर पर', 'settings.waOffers': 'WhatsApp पर ऑफ़र', 'settings.waOffersHint': 'डील्स और हफ़्ते में ज़्यादा से ज़्यादा एक सुझाव। कभी भी बंद करें।',
 };

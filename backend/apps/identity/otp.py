@@ -30,12 +30,30 @@ def _hash(challenge_id, code: str) -> str:
     return hmac.new(settings.SECRET_KEY.encode(), f"{challenge_id}:{code}".encode(), hashlib.sha256).hexdigest()
 
 
-def request_code(phone: str, ip: str | None) -> OtpChallenge:
+def channels() -> dict:
+    """Where codes can be sent right now. WhatsApp is the first choice, SMS the second."""
+    from apps.notifications import whatsapp
+
+    return {"whatsapp": whatsapp.current() is not None, "sms": sms.current() is not None}
+
+
+def _sms_text(code: str) -> str:
+    text = f"{code} is your Click. verification code. It expires in {settings.CLICK_OTP_TTL_SECONDS // 60} minutes. Never share it."
+    if settings.CLICK_WEBOTP_DOMAIN:  # Web OTP format: last line "@domain #code"
+        text += f"\n\n@{settings.CLICK_WEBOTP_DOMAIN} #{code}"
+    return text
+
+
+def request_code(phone: str, ip: str | None, channel: str = "auto") -> OtpChallenge:
+    """Sends a code on WhatsApp when it's set up (channel "auto" or "whatsapp"), otherwise, or when WhatsApp can't
+    deliver, by SMS. channel "sms" asks for SMS directly ("Send by SMS instead")."""
+    from apps.notifications import whatsapp
+
     from .phone import normalize_indian_mobile
 
     phone = normalize_indian_mobile(phone)  # Click serves India: +91 mobile numbers only
-    sender = sms.current()
-    if sender is None:
+    wa, text_sender = (whatsapp.current() if channel != "sms" else None), sms.current()
+    if wa is None and text_sender is None:
         raise DomainError("Phone sign-in is temporarily unavailable. Please try again shortly.", code="otp_unavailable", status_code=503)
     now = timezone.now()
     recent = OtpChallenge.objects.filter(phone=phone, created_at__gte=now - timedelta(hours=1))
@@ -52,14 +70,24 @@ def request_code(phone: str, ip: str | None) -> OtpChallenge:
         ch = OtpChallenge.objects.create(phone=phone, ip=ip, code_hash="-", expires_at=now + timedelta(seconds=settings.CLICK_OTP_TTL_SECONDS))
         ch.code_hash = _hash(ch.id, code)
         ch.save(update_fields=["code_hash"])
-    try:
-        text = f"{code} is your Click. verification code. It expires in {settings.CLICK_OTP_TTL_SECONDS // 60} minutes. Never share it."
-        if settings.CLICK_WEBOTP_DOMAIN:  # Web OTP format: last line "@domain #code"
-            text += f"\n\n@{settings.CLICK_WEBOTP_DOMAIN} #{code}"
-        sender.send(phone, text)
-    except Exception:  # noqa: BLE001 — a failed send must not leave a usable code behind
+    sent_on = ""
+    if wa is not None:
+        try:
+            wa.send_template(phone, "otp", [code])
+            sent_on = "whatsapp"
+        except Exception:  # noqa: BLE001 — not on WhatsApp, or the provider is down: SMS is the second choice
+            sent_on = ""
+    if not sent_on and text_sender is not None:
+        try:
+            text_sender.send(phone, _sms_text(code))
+            sent_on = "sms"
+        except Exception:  # noqa: BLE001
+            sent_on = ""
+    if not sent_on:  # a failed send must not leave a usable code behind
         OtpChallenge.objects.filter(pk=ch.pk).update(used_at=timezone.now())
         raise DomainError("We couldn’t send the code. Please try again.", code="otp_send_failed", status_code=503)
+    OtpChallenge.objects.filter(pk=ch.pk).update(channel=sent_on)
+    ch.channel = sent_on
     return ch
 
 

@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { ApiError } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { onboarding } from '../auth/onboarding';
-import { maskPhone, phoneAuth, PhoneAuthError } from '@click/phone-auth';
+import { maskPhone, phoneAuth, PhoneAuthError, type OtpChannel } from '@click/phone-auth';
 import { Button, Icon } from '../components/ui';
 import { api } from '../lib/api';
 import { AuthLayout } from './AuthLayout';
@@ -71,10 +71,10 @@ export function VerifyPage() {
     }
   }
 
-  async function resend() {
+  async function resend(channel?: OtpChannel) {
     setResending(true); setError('');
     try {
-      const p = await phoneAuth.start(phone);
+      const p = await phoneAuth.start(phone, undefined, channel ? { channel } : undefined);
       onboarding.setPending(p); setPending(p); setCode(''); setWait(RESEND_AFTER);
     } catch (err) {
       setError(err instanceof PhoneAuthError ? err.message : 'Couldn’t resend the code. Please try again.');
@@ -88,7 +88,7 @@ export function VerifyPage() {
     <AuthLayout back={{ to: '/login', label: 'Change number', onClick: () => { void phoneAuth.reset(); onboarding.setPending(null); } }}>
       <div className="auth-intro">
         <h1>Verify your phone</h1>
-        <p>Enter the 6-digit code sent by SMS to <strong>{maskPhone(phone)}</strong>{' '}
+        <p>Enter the 6-digit code sent {pending.channel === 'whatsapp' ? 'on WhatsApp' : 'by SMS'} to <strong>{maskPhone(phone)}</strong>{' '}
           <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>Edit</button></p>
       </div>
       {phase === 'success' ? (
@@ -97,15 +97,18 @@ export function VerifyPage() {
         <div className="stack">
           <OtpInput value={code} onChange={(v) => { setCode(v); setError(''); }} onComplete={verify} disabled={busy} invalid={!!error} />
           {error ? <p className="field__error" role="alert" style={{ textAlign: 'center' }}>{error}</p>
-            : <p className="small muted" style={{ textAlign: 'center' }}>The code fills in by itself on most phones. Click. will never call to ask for it.</p>}
+            : <p className="small muted" style={{ textAlign: 'center' }}>{pending.channel === 'whatsapp' ? 'Open the Click. message on WhatsApp and tap Copy code.' : 'The code fills in by itself on most phones.'} Click. will never call to ask for it.</p>}
           <Button block className="btn--lg" loading={busy} disabled={code.length !== 6} onClick={() => verify(code)}>
             {phase === 'verifying' ? 'Verifying…' : phase === 'linking' ? 'Signing you in…' : 'Verify'}
           </Button>
           <div className="spread small">
             <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>Wrong number?</button>
             {wait > 0 ? <span className="muted" aria-live="polite">Resend code in 0:{String(wait).padStart(2, '0')}</span>
-              : <button type="button" className="link-btn" onClick={resend} disabled={resending || busy}>{resending ? 'Sending…' : 'Resend code'}</button>}
+              : <button type="button" className="link-btn" onClick={() => resend()} disabled={resending || busy}>{resending ? 'Sending…' : pending.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend code'}</button>}
           </div>
+          {wait <= 0 && pending.channel === 'whatsapp' && pending.channels?.sms && (
+            <button type="button" className="link-btn" style={{ alignSelf: 'center' }} onClick={() => resend('sms')} disabled={resending || busy}>Didn’t get it on WhatsApp? Send by SMS instead</button>
+          )}
         </div>
       )}
     </AuthLayout>

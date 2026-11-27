@@ -35,4 +35,5 @@ export const bn: Partial<Record<Key, string>> = {
   'refer.how': 'এটি কীভাবে কাজ করে', 'refer.yours': 'আপনার আমন্ত্রণ', 'refer.none': 'এখনও কেউ আপনার কোড দিয়ে যোগ দেননি।',
   'refer.reward': 'আপনার বন্ধুর প্রথম অর্ডার ডেলিভারি হলে আপনি {referrer} পয়েন্ট এবং আপনার বন্ধু {referee} পয়েন্ট পাবেন।',
   'day.today': 'আজ', 'day.yesterday': 'গতকাল', 'day.thisWeek': 'এই সপ্তাহে',
+  'settings.waUpdates': 'WhatsApp-এ আপডেট', 'settings.waUpdatesHint': 'অর্ডার, রাইড, বুকিং ও পেমেন্ট, আপনার যাচাই করা নম্বরে', 'settings.waOffers': 'WhatsApp-এ অফার', 'settings.waOffersHint': 'ডিল এবং সপ্তাহে সর্বোচ্চ একটি সাজেশন। যেকোনো সময় বন্ধ করুন।',
 };

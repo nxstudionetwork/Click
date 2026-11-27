@@ -82,3 +82,5 @@ button.set-row:hover, a.set-row:hover { background: var(--c-surface-2); }
   .set-profile__avatar { width: 48px; height: 48px; font-size: 1.15rem; }
   .set-profile__go { display: none; }
 }
+.set-row__icon--wa { color: #128c4a; background: rgb(37 211 102 / 14%); }
+:root[data-appearance='dark'] .set-row__icon--wa { color: #4ade80; }

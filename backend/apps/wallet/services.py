@@ -253,10 +253,17 @@ def award_cashback(customer, service: str, amount: Decimal, reference: str, labe
 
 # --- top-ups ---------------------------------------------------------------------------------------------------------
 
-def topup_available() -> bool:
+def topup_provider():
+    """The provider for adding money, or None. Adding money is its own switch (CLICK_WALLET_TOPUP): holding customers'
+    money in a wallet needs an RBI prepaid-instrument licence or a licensed partner, so until then the wallet holds
+    refunds, cashback, rewards and promo credit only. Checkout payments don't depend on this switch."""
     from . import providers
 
-    return providers.current() is not None
+    return providers.current() if settings.CLICK_WALLET_TOPUP else None
+
+
+def topup_available() -> bool:
+    return topup_provider() is not None
 
 
 @transaction.atomic
@@ -265,9 +272,9 @@ def start_topup(customer, amount: Decimal, method: str, idempotency_key: str) ->
 
     from . import providers
 
-    prov = providers.current()
+    prov = topup_provider()
     if prov is None:
-        raise DomainError("Adding money isn’t available yet: no payment provider is connected.", code="topup_unavailable", status_code=503)
+        raise DomainError("Adding money to the wallet isn’t available. Refunds, cashback and rewards still arrive here.", code="topup_unavailable", status_code=503)
     if method not in prov.methods:
         raise DomainError("That payment method isn’t available for adding money.", code="payment_method_unavailable")
     existing = WalletTopUp.objects.filter(customer=customer, idempotency_key=idempotency_key).first()

@@ -289,6 +289,9 @@ CLICK_OTP_MAX_PER_IP_HOUR = int(os.environ.get("CLICK_OTP_MAX_PER_IP_HOUR", "30"
 CLICK_PASSWORD_AUTH_ENABLED = env_bool("CLICK_PASSWORD_AUTH", DEBUG or TESTING)
 CLICK_DEFAULT_CURRENCY = os.environ.get("CLICK_DEFAULT_CURRENCY", "INR")
 CLICK_TAX_RATE = Decimal(os.environ.get("CLICK_TAX_RATE", "0.05"))
+# WhatsApp: sign-in codes go here first (SMS is the second choice) and opted-in customers get updates / offers.
+# "" = off, "console" = development log, "meta" = WhatsApp Cloud API, or a dotted path (apps/notifications/whatsapp.py).
+CLICK_WHATSAPP_PROVIDER = os.environ.get("CLICK_WHATSAPP_PROVIDER", "console" if (DEBUG and not TESTING) else "")
 # Local time for customer-facing dates (Showtime days, "Tonight"); the server itself stays on UTC.
 CLICK_LOCAL_TIMEZONE = os.environ.get("CLICK_LOCAL_TIMEZONE", "Asia/Kolkata")
 # Shopping price-discovery sections ("Under ₹499" ...), comma-separated rupee thresholds.
@@ -326,6 +329,9 @@ CLICK_EMERGENCY_NUMBER = os.environ.get("CLICK_EMERGENCY_NUMBER", "112")
 # Maps (apps.geo). Open-source OpenStreetMap engines, no Google. Development uses the public Photon and OSRM servers
 # (fair use); production must set self-hosted or contracted URLs, otherwise search uses Click's own places and fares use
 # the labelled straight-line estimate. Tests never call out.
+# Adding money to the Click. Wallet. Off in production until a licensed partner (RBI PPI) runs the wallet; on in
+# development so the sandbox can be tested. Refunds, cashback, rewards and promo credit work either way.
+CLICK_WALLET_TOPUP = env_bool("CLICK_WALLET_TOPUP", DEBUG or TESTING)
 _DEV_MAPS = DEBUG and not TESTING
 CLICK_GEOCODER_URL = os.environ.get("CLICK_GEOCODER_URL", "https://photon.komoot.io" if _DEV_MAPS else "")
 CLICK_ROUTER_URL = os.environ.get("CLICK_ROUTER_URL", "https://router.project-osrm.org" if _DEV_MAPS else "")

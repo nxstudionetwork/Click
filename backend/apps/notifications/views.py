@@ -105,8 +105,12 @@ class PreferencesView(APIView):
 
     def _out(self, p):
         labels = dict(NotificationCategory.choices)
+        from .whatsapp import current
+
         return {"muted": p.muted, "categories": [{"code": c, "label": labels[c], "mutable": c in MUTABLE} for c in NotificationCategory.values],
-                "note": "Payments, Wallet, Support and account / security notices always reach you."}
+                "note": "Payments, Wallet, Support and account / security notices always reach you.",
+                "whatsapp": {"available": current() is not None, "updates": p.whatsapp_updates, "offers": p.whatsapp_offers,
+                             "consentAt": p.whatsapp_consent_at}}
 
     def get(self, request):
         p, _ = NotificationPreference.objects.get_or_create(customer=request.user.customer_profile)
@@ -114,9 +118,29 @@ class PreferencesView(APIView):
 
     def patch(self, request):
         p, _ = NotificationPreference.objects.get_or_create(customer=request.user.customer_profile)
-        muted = request.data.get("muted")
-        if not isinstance(muted, list):
-            return Response({"error": {"code": "validation_error", "message": "Send a list of categories.", "details": {}}}, status=400)
-        p.muted = sorted({m for m in muted if m in MUTABLE})
-        p.save(update_fields=["muted", "updated_at"])
+        fields = ["updated_at"]
+        if "muted" in request.data:
+            muted = request.data.get("muted")
+            if not isinstance(muted, list):
+                return Response({"error": {"code": "validation_error", "message": "Send a list of categories.", "details": {}}}, status=400)
+            p.muted = sorted({m for m in muted if m in MUTABLE})
+            fields.append("muted")
+        wa = request.data.get("whatsapp")
+        if isinstance(wa, dict):
+            for key, field in (("updates", "whatsapp_updates"), ("offers", "whatsapp_offers")):
+                if isinstance(wa.get(key), bool):
+                    setattr(p, field, wa[key])
+                    fields.append(field)
+            if (p.whatsapp_updates or p.whatsapp_offers) and not p.whatsapp_consent_at:
+                p.whatsapp_consent_at = timezone.now()  # when the customer agreed to WhatsApp messages
+                fields.append("whatsapp_consent_at")
+            if not (p.whatsapp_updates or p.whatsapp_offers):
+                p.whatsapp_consent_at = None
+                fields.append("whatsapp_consent_at")
+                from .models import WhatsAppMessage
+
+                WhatsAppMessage.objects.filter(customer=p.customer, status="queued").delete()  # opted out: nothing more goes
+        elif "muted" not in request.data:
+            return Response({"error": {"code": "validation_error", "message": "Nothing to change.", "details": {}}}, status=400)
+        p.save(update_fields=fields)
         return Response(self._out(p))

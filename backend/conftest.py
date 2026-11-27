@@ -24,6 +24,7 @@ class TestSmsSender:
 @pytest.fixture(autouse=True)
 def _sms(settings):
     settings.CLICK_SMS_PROVIDER = "conftest.TestSmsSender"
+    settings.CLICK_WHATSAPP_PROVIDER = ""  # WhatsApp off unless a test switches it on
     settings.CLICK_OTP_RESEND_SECONDS, settings.CLICK_OTP_MAX_PER_HOUR, settings.CLICK_OTP_MAX_PER_IP_HOUR = 0, 100, 1000
     SMS_OUTBOX.clear()
     yield

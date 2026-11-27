@@ -266,3 +266,14 @@ def test_buddy_money_intents_read_ledgers_and_never_act(customer):
     assert ask("redeem my points").actions[0]["path"] == "/rewards?tab=redeem"
     assert "no open support requests" in ask("status of my support request").content
     assert "Wallet" not in ask("gold earrings").content  # shopping words aren't money intents
+
+
+def test_adding_money_has_its_own_switch(settings):
+    """Until a licensed partner runs the wallet, production keeps it to refunds, cashback, rewards and promo credit."""
+    settings.CLICK_WALLET_TOPUP = False
+    u = make_customer("wallet-no-topup@example.com")
+    api = client(u)
+    promo(u, "40")
+    w = api.get("/api/v1/customer/wallet").json()
+    assert w["topUpAvailable"] is False and w["topUp"] is None and w["breakdown"]["promo"] == "40.00"
+    assert topup(api).json()["error"]["code"] == "topup_unavailable"

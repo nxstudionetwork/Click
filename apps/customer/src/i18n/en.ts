@@ -36,6 +36,7 @@ export const en = {
   'refer.how': 'How it works', 'refer.yours': 'Your invites', 'refer.none': 'No one has joined with your code yet.',
   'refer.reward': 'You get {referrer} points and your friend gets {referee} points when their first order is delivered.',
   'day.today': 'Today', 'day.yesterday': 'Yesterday', 'day.thisWeek': 'This week',
+  'settings.waUpdates': 'Updates on WhatsApp', 'settings.waUpdatesHint': 'Orders, rides, bookings and payments, sent to your verified number', 'settings.waOffers': 'Offers on WhatsApp', 'settings.waOffersHint': 'Deals and at most one pick for you a week. Turn off any time.',
 } as const;
 
 export type Key = keyof typeof en;

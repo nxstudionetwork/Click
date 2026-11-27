@@ -23,7 +23,13 @@ App ──POST /api/v1/auth/identity/signup {signupToken, fullName, email, addre
   - Requests are limited per phone (`CLICK_OTP_MAX_PER_HOUR`, 5), per IP (`CLICK_OTP_MAX_PER_IP_HOUR`, 30) and by a
     resend cooldown (`CLICK_OTP_RESEND_SECONDS`, 30), on top of the `auth` API throttle.
   - Errors the customer sees: wrong code, expired code, too many attempts, wait before resending, sign-in unavailable.
-- **Sending the code:** `apps/identity/sms.py`. `CLICK_SMS_PROVIDER` is
+- **Where the code goes:** WhatsApp first, SMS second. With `CLICK_WHATSAPP_PROVIDER` set
+  (`apps/notifications/whatsapp.py`), `POST /auth/otp/request` sends the code on WhatsApp (authentication template
+  with a copy-code button); if WhatsApp can't deliver (no WhatsApp on that number, provider down) the same code goes
+  by SMS automatically. The app can ask for SMS directly with `{"channel": "sms"}` ("Didn't get it on WhatsApp? Send
+  by SMS instead"). The response says where it went (`channel`) and what's available (`channels`);
+  `GET /auth/otp/channels` tells the login screen before a code is requested.
+- **Sending the code by SMS:** `apps/identity/sms.py`. `CLICK_SMS_PROVIDER` is
   - `""` in production until you configure a provider: requesting a code returns "Phone sign-in is temporarily
     unavailable" (nothing is faked);
   - `console` in development: the code is printed in the API terminal (`[development SMS] to +91900…: 123456 is your
@@ -46,6 +52,19 @@ App ──POST /api/v1/auth/identity/signup {signupToken, fullName, email, addre
 2. Set `CLICK_SMS_PROVIDER=<dotted.path.ToYourSender>` and the provider's credentials in `backend/.env`.
 
 No app, screen, session or data-model change is needed.
+
+## Going live with WhatsApp
+
+1. Create a WhatsApp Business account in Meta Business Manager, verify the business and add a phone number for Click.
+2. Get these templates approved: an **authentication** template (code + copy-code button) for sign-in, a **utility**
+   template (`{{1}}` title, `{{2}}` detail, URL button with a dynamic suffix) for updates and a **marketing** template of
+   the same shape for offers.
+3. Set `CLICK_WHATSAPP_PROVIDER=meta`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` and the template names in
+   `backend/.env`, and schedule `python manage.py click_jobs --messages` every minute.
+
+Updates and offers go only to customers who switched them on in Settings (the consent time is stored) and only to
+their verified number. Another WhatsApp provider (Gupshup, MSG91, Interakt, …) is a class with
+`send_template(phone, kind, params, link)` set as `CLICK_WHATSAPP_PROVIDER`.
 
 ## Development-only sign-in
 

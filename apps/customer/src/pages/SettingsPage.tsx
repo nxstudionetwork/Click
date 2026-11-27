@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type NotificationPrefs } from '@click/api';
 import { maskPhone } from '@click/phone-auth';
 import { useAuth } from '../auth/AuthProvider';
 import { useAppearance, type Appearance } from '../appearance';
@@ -207,8 +207,32 @@ function NotificationGroup() {
           </div>
         );
       })}
+      {p.data?.whatsapp?.available && <WhatsAppRows prefs={p.data} />}
     </Group>
   );
+}
+
+/** WhatsApp is opt-in (WhatsApp's rule and ours): updates and offers are separate switches, both off until you turn them on. */
+function WhatsAppRows({ prefs }: { prefs: NotificationPrefs }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const toast = useToast();
+  const save = useMutation({
+    mutationFn: api.money.notifications.setWhatsApp,
+    onSuccess: (d) => { qc.setQueryData(['notifications', 'prefs'], d); toast(t('settings.saved')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : t('common.error'), 'error'),
+  });
+  const rows = [
+    { key: 'updates' as const, title: t('settings.waUpdates'), hint: t('settings.waUpdatesHint') },
+    { key: 'offers' as const, title: t('settings.waOffers'), hint: t('settings.waOffersHint') },
+  ];
+  return <>{rows.map((r) => (
+    <div key={r.key} className="set-row set-row--static">
+      <span className="set-row__icon set-row__icon--wa"><Icon name="chat" size={18} /></span>
+      <span className="set-row__text"><strong>{r.title}</strong><span>{r.hint}</span></span>
+      <Switch checked={prefs.whatsapp[r.key]} disabled={save.isPending} label={r.title} onChange={() => save.mutate({ [r.key]: !prefs.whatsapp[r.key] })} />
+    </div>
+  ))}</>;
 }
 
 function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

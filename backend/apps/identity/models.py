@@ -37,6 +37,7 @@ class OtpChallenge(BaseModel):
     attempts = models.PositiveSmallIntegerField(default=0)
     used_at = models.DateTimeField(null=True, blank=True)
     ip = models.GenericIPAddressField(null=True, blank=True)
+    channel = models.CharField(max_length=10, default="sms", help_text="Where the code was sent: whatsapp or sms.")
 
     class Meta:
         ordering = ["-created_at"]

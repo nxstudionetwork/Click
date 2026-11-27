@@ -53,13 +53,15 @@ export function WalletPage() {
         </div>
         {w.lastUpdated && <span className="mn-wallet__meta">Updated {dateOf(w.lastUpdated)}, {timeOf(w.lastUpdated)} · {w.statusLabel}</span>}
         <div className="mn-wallet__actions">
-          <button type="button" className="mn-wallet__btn mn-wallet__btn--main" onClick={() => setAdding(true)} disabled={!w.topUpAvailable}>
-            <Icon name="plus" size={18} /> Add money
-          </button>
+          {w.topUpAvailable && (
+            <button type="button" className="mn-wallet__btn mn-wallet__btn--main" onClick={() => setAdding(true)}>
+              <Icon name="plus" size={18} /> Add money
+            </button>
+          )}
           <Link to="/account/payments" className="mn-wallet__btn"><Icon name="card" size={18} /> Payments</Link>
           <Link to="/rewards" className="mn-wallet__btn"><Icon name="star" size={18} /> {w.rewardsPoints.toLocaleString('en-IN')} pts</Link>
         </div>
-        {!w.topUpAvailable && !restricted && <p className="mn-wallet__note">Adding money needs a connected payment provider, which isn’t available right now. Refunds, cashback and rewards still arrive here.</p>}
+        {!w.topUpAvailable && !restricted && <p className="mn-wallet__note">Your Click. Wallet holds refunds, cashback, rewards and promo credit, and you can spend it on any Click. service.</p>}
       </section>
 
       {restricted && (
@@ -132,9 +134,11 @@ function Limits({ w }: { w: Wallet }) {
   return (
     <div className="mn-card">
       <dl className="mn-dl">
-        <div><dt>Add per top-up</dt><dd>{money(w.limits.minTopup)} – {money(w.limits.maxTopup)}</dd></div>
-        <div><dt>Add per day</dt><dd>{money(w.limits.dailyTopup)}</dd></div>
-        <div><dt>Add per month</dt><dd>{money(w.limits.monthlyTopup)}</dd></div>
+        {w.topUpAvailable && <>
+          <div><dt>Add per top-up</dt><dd>{money(w.limits.minTopup)} – {money(w.limits.maxTopup)}</dd></div>
+          <div><dt>Add per day</dt><dd>{money(w.limits.dailyTopup)}</dd></div>
+          <div><dt>Add per month</dt><dd>{money(w.limits.monthlyTopup)}</dd></div>
+        </>}
         <div><dt>Maximum balance</dt><dd>{money(w.limits.maxBalance)}</dd></div>
       </dl>
       {sec.data && (
