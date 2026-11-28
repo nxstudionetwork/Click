@@ -12,6 +12,7 @@ export const parcelsApi = (http: HttpClient) => ({
   list: (when?: 'active' | 'past') => http.request<{ results: ParcelSummary[] }>('/customer/parcels', { query: { when } }),
   get: (id: string) => http.request<ParcelDetail>(`/customer/parcels/${id}`),
   track: (ref: string) => http.request<{ id: string; number: string }>('/customer/parcels/track', { query: { ref } }),
+  pay: (id: string, method: 'upi' | 'card' | 'netbanking') => http.request<ParcelDetail>(`/customer/parcels/${id}/pay`, { method: 'POST', body: { method } }),
   cancel: (id: string, reason: string) => http.request<ParcelDetail>(`/customer/parcels/${id}/cancel`, { method: 'POST', body: { reason } }),
   repeat: (id: string) => http.request<ParcelDraft>(`/customer/parcels/${id}/repeat`),
   share: (id: string) => http.request<{ token: string; expiresInDays: number }>(`/customer/parcels/${id}/share`, { method: 'POST', body: {} }),

@@ -374,12 +374,15 @@ def decide_quote(b: ServiceBooking, approve: bool) -> ServiceBooking:
 
 
 @transaction.atomic
-def settle(b: ServiceBooking, method: str, confirmed_by_provider: bool = False) -> ServiceBooking:
-    """Wallet: charged now (customer action). Cash: only the professional can confirm receiving it."""
+def settle(b: ServiceBooking, method: str, confirmed_by_provider: bool = False, online=None) -> ServiceBooking:
+    """Wallet: charged now (customer action). Cash: only the professional can confirm receiving it. Online (UPI / card /
+    net banking): `online` is the payment the provider already confirmed."""
     b = ServiceBooking.objects.select_for_update().get(pk=b.pk)
     if b.status != S.COMPLETED or b.total is None:
         raise ConflictError("There's nothing to pay yet.", code="not_payable")
-    if method == PaymentMethod.WALLET:
+    if online is not None:
+        method = online.method
+    elif method == PaymentMethod.WALLET:
         from apps.wallet import services as wallet
 
         payment = Payment.objects.create(service_booking=b, method=PaymentMethod.WALLET, amount=b.total, currency=b.currency)
@@ -396,10 +399,17 @@ def settle(b: ServiceBooking, method: str, confirmed_by_provider: bool = False) 
         raise DomainError("That payment method isn't available.", code="payment_method_unavailable")
     b.payment_method = method
     b.save(update_fields=["payment_method", "updated_at"])
-    b = transition(b, S.PAID, f"Paid ({method})")
+    from apps.payments.gateway import LABEL
+
+    b = transition(b, S.PAID, f"Paid ({LABEL.get(method, method)})")
     ProviderProfile.objects.filter(pk=b.provider_id).update(
         jobs_completed=ServiceBooking.objects.filter(provider_id=b.provider_id, status=S.PAID).count())
     return b
+
+
+def pay(b: ServiceBooking, online) -> ServiceBooking:
+    """Used by the payment gateway once the provider confirms an online payment for the final bill."""
+    return settle(b, online.method, online=online)
 
 
 def cancellation(b: ServiceBooking) -> dict:

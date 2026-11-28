@@ -118,6 +118,9 @@ class ConcessionInputSerializer(serializers.Serializer):
 PAYMENT_CHOICES = [PaymentMethod.PAY_AT_VENUE, PaymentMethod.WALLET]
 
 
+ONLINE_CHOICES = ["upi", "card", "netbanking"]
+
+
 class CreateBookingSerializer(serializers.Serializer):
     """Book from a seat hold (Showtime) or, for older clients, from a show and seat labels."""
 
@@ -126,7 +129,7 @@ class CreateBookingSerializer(serializers.Serializer):
     seats = serializers.ListField(child=serializers.CharField(max_length=4), min_length=1, max_length=MAX_SEATS, required=False)
     concessions = ConcessionInputSerializer(many=True, required=False, default=list)
     offer_id = serializers.UUIDField(required=False, allow_null=True)
-    payment_method = serializers.ChoiceField(choices=PAYMENT_CHOICES)
+    payment_method = serializers.ChoiceField(choices=PAYMENT_CHOICES + ONLINE_CHOICES)
     idempotency_key = serializers.UUIDField()
 
     def validate(self, attrs):
@@ -144,7 +147,7 @@ class QuoteInputSerializer(serializers.Serializer):
     hold_id = serializers.UUIDField()
     concessions = ConcessionInputSerializer(many=True, required=False, default=list)
     offer_id = serializers.UUIDField(required=False, allow_null=True)
-    payment_method = serializers.ChoiceField(choices=PAYMENT_CHOICES, required=False, allow_null=True)
+    payment_method = serializers.ChoiceField(choices=PAYMENT_CHOICES + ONLINE_CHOICES, required=False, allow_null=True)
 
 
 class ReviewInputSerializer(serializers.Serializer):

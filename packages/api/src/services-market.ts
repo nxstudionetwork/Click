@@ -1,4 +1,5 @@
 import type { HttpClient } from './http';
+import type { PaymentIntent } from './money';
 import type { ISODateTime, Money, UUID } from './types';
 
 /** Click. Services (apps/professionals on the backend). Everything shown as fact comes from the server. */
@@ -66,6 +67,8 @@ export interface ServiceBookingSummary {
   provider: { id: UUID; name: string; profession: string; photoUrl: string; rating: { average: string; count: number } | null; verified: boolean } | null;
 }
 export interface ServiceBookingDetail extends ServiceBookingSummary {
+  /** Set right after choosing UPI, card or net banking for the bill: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
   address: Record<string, string>; description: string; unitPrice: Money | null; priceLabel: string; hours: number | null; billedHours: string | null;
   inspectionFee: Money | null; excludes: string[]; discount: Money; offerTitle: string; tax: Money; paymentMethod: string; etaMinutes: number | null;
   acceptedAt: ISODateTime | null; timeline: { to: ServiceBookingStatus; label: string; note: string; at: ISODateTime }[];

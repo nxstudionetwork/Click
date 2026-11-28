@@ -42,7 +42,7 @@ class BookInput(QuoteInput):
     drop = PlaceInput()
     service = serializers.CharField(max_length=12)
     vehicle = serializers.SlugField(max_length=20)
-    payment_method = serializers.ChoiceField(choices=["wallet", "cash"])
+    payment_method = serializers.ChoiceField(choices=["wallet", "cash", "upi", "card", "netbanking"])
     expected_total = serializers.DecimalField(max_digits=10, decimal_places=2)
     idempotency_key = serializers.UUIDField()
     contents_confirmed = serializers.BooleanField()

@@ -1,10 +1,11 @@
 import type { ISODateTime, Money, UUID } from './types';
+import type { PaymentIntent } from './money';
 
 /** Contracts for Click. Parcel (apps/parcels on the backend). Prices and times always come from the server. */
 
 export type ParcelMode = 'send' | 'receive' | 'store_pickup';
 export type ParcelServiceCode = 'express' | 'same_day' | 'standard' | 'scheduled';
-export type ParcelStatus = 'scheduled' | 'searching' | 'assigned' | 'at_pickup' | 'picked_up' | 'in_transit' | 'arriving' | 'delivered'
+export type ParcelStatus = 'unpaid' | 'scheduled' | 'searching' | 'assigned' | 'at_pickup' | 'picked_up' | 'in_transit' | 'arriving' | 'delivered'
   | 'cancelled' | 'failed' | 'no_partner';
 
 export interface ParcelOptions {
@@ -36,11 +37,11 @@ export interface ParcelQuote {
     slots?: { start: ISODateTime; label: string }[]; needsTime?: boolean }[];
   vehicles: (ParcelVehicleInfo & { available: boolean; reason: string; fare?: ParcelFare; tripMinutes?: number; window?: string;
     pickupEtaMinutes?: number | null })[];
-  paymentMethods: ('wallet' | 'cash')[];
+  paymentMethods: ('wallet' | 'cash' | 'upi' | 'card' | 'netbanking')[];
   cancellationFee: Money | null;
 }
 export interface ParcelBookInput extends ParcelQuoteInput {
-  pickup: ParcelPlaceInput; drop: ParcelPlaceInput; service: string; vehicle: string; paymentMethod: 'wallet' | 'cash'; expectedTotal: Money;
+  pickup: ParcelPlaceInput; drop: ParcelPlaceInput; service: string; vehicle: string; paymentMethod: 'wallet' | 'cash' | 'upi' | 'card' | 'netbanking'; expectedTotal: Money;
   idempotencyKey: string; contentsConfirmed: boolean; saveRecipient?: boolean; storeReference?: string; repeatOf?: string | null;
 }
 
@@ -59,7 +60,9 @@ export interface ParcelDetail extends Omit<ParcelSummary, 'pickup' | 'drop'> {
     declaredValue: Money | null; notes: string };
   fare: ParcelFare & { cancellationFee: Money };
   distanceKm: string; durationMinutes: number; estimateBasis: string;
-  payment: { method: 'wallet' | 'cash'; status: string | null; refunded: boolean };
+  payment: { method: 'wallet' | 'cash' | 'upi' | 'card' | 'netbanking'; status: string | null; refunded: boolean };
+  /** Set right after booking / paying by UPI, card or net banking: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
   pins: { pickup: string | null; delivery: string | null };
   partner: { name: string; vehicle: string; vehicleNumber: string; position: { lat: number; lng: number; reportedAt: ISODateTime; live: boolean } | null } | null;
   timeline: { status: ParcelStatus; label: string; at: ISODateTime | null }[];

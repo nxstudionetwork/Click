@@ -23,7 +23,7 @@ class PaymentMethod(models.TextChoices):
     GIFT_CARD = "gift_card", "Click. Gift Card"
 
 
-PAYMENT_TARGETS = ("order", "booking", "ride", "parcel", "service_booking", "event_booking", "hotel_booking", "travel_booking", "experience_booking", "wallet_topup", "gift_card")
+PAYMENT_TARGETS = ("order", "booking", "ride", "parcel", "service_booking", "event_booking", "hotel_booking", "travel_booking", "experience_booking", "wallet_topup", "gift_card", "seat_hold")
 
 
 def _exactly_one(fields) -> Q:
@@ -36,6 +36,15 @@ def _exactly_one(fields) -> Q:
                 q &= Q(**{f"{o}__isnull": True})
         out |= q
     return out
+
+
+def _target_rule() -> Q:
+    """Exactly one target — or none for a Showtime payment whose seat hold expired and was cleaned up (it keeps the show
+    and customer in `checkout`, so a late confirmation can still be refunded)."""
+    nothing = Q()
+    for f in PAYMENT_TARGETS:
+        nothing &= Q(**{f"{f}__isnull": True})
+    return _exactly_one(PAYMENT_TARGETS) | (nothing & Q(checkout__has_key="show"))
 
 
 class Payment(BaseModel):
@@ -59,6 +68,10 @@ class Payment(BaseModel):
     wallet_topup = models.ForeignKey("wallet.WalletTopUp", on_delete=models.PROTECT, null=True, blank=True, related_name="payments")
     gift_card = models.ForeignKey("giftcards.GiftCard", on_delete=models.PROTECT, null=True, blank=True, related_name="payments",
                                   help_text="Buying a gift card (not paying with one).")
+    # Showtime paid online: the payment is for the seat hold; when the provider confirms it the hold becomes a booking
+    # (this is cleared and `booking` set in the same step), so seats are never sold before the money is confirmed.
+    seat_hold = models.ForeignKey("bookings.SeatHold", on_delete=models.SET_NULL, null=True, blank=True, related_name="payments")
+    checkout = models.JSONField(default=dict, blank=True, help_text="What to create once an online payment is confirmed (e.g. snacks, offer).")
     method = models.CharField(max_length=30, choices=PaymentMethod.choices)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
     amount = models.DecimalField(max_digits=12, decimal_places=2)
@@ -72,8 +85,8 @@ class Payment(BaseModel):
         constraints = [
             models.CheckConstraint(condition=Q(amount__gte=0), name="payments_amount_non_negative"),
             # Exactly one target (PAYMENT_TARGETS): an order, a show booking, a ride, a parcel, a service / event / hotel / travel booking
-            # or an attraction / temple / experience booking.
-            models.CheckConstraint(condition=_exactly_one(PAYMENT_TARGETS), name="payments_exactly_one_target_v9"),
+            # an attraction / temple / experience booking, or a Showtime seat hold being paid online.
+            models.CheckConstraint(condition=_target_rule(), name="payments_exactly_one_target_v10"),
         ]
 
 

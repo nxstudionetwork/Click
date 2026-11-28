@@ -368,7 +368,13 @@ class BookingActionView(APIView):
         elif action == "quote":
             lifecycle.decide_quote(b, bool(data.get("approve")))
         elif action == "pay":
-            lifecycle.settle(b, str(data.get("method") or ""))
+            method = str(data.get("method") or "")
+            if method in ("upi", "card", "netbanking"):
+                from apps.payments.gateway import start_for_booking
+
+                payment = start_for_booking(b, method)
+                return Response({**booking_out(_owned(request).get(pk=pk), request, True), "online_payment": payment})
+            lifecycle.settle(b, method)
         elif action == "review":
             s = ReviewInput(data=data)
             s.is_valid(raise_exception=True)

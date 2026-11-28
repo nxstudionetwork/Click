@@ -1,4 +1,4 @@
-import type { Wallet } from './money';
+import type { PaymentIntent, Wallet } from './money';
 import type { HttpClient } from './http';
 import type {
   DevLoginInfo, IdentityExchangeResult, SignupInput,
@@ -175,7 +175,8 @@ export const customerApi = (http: HttpClient) => ({
     list: (when?: 'upcoming' | 'past' | 'completed' | 'cancelled') => http.request<Paginated<Booking>>('/customer/bookings', { query: { when } }),
     get: (id: string) => http.request<Booking>(`/customer/bookings/${id}`),
     /** Book from a seat hold (Showtime) or, for older callers, from a show and seats. Everything is re-priced by the server. */
-    create: (input: CreateBookingInput) => http.request<Booking>('/customer/bookings', { method: 'POST', body: input }),
+    /** Pay at venue / wallet: the booking. UPI / card / net banking: the payment to complete (the ticket is issued once it's confirmed). */
+    create: (input: CreateBookingInput) => http.request<Booking | { onlinePayment: PaymentIntent }>('/customer/bookings', { method: 'POST', body: input }),
     cancel: (id: string) => http.request<Booking>(`/customer/bookings/${id}/cancel`, { method: 'POST' }),
   },
 });

@@ -231,6 +231,13 @@ class BookingListCreateView(generics.ListAPIView):
         s.is_valid(raise_exception=True)
         d = dict(s.validated_data)
         d["concessions"] = [{"id": c["id"], "quantity": c["quantity"]} for c in d.get("concessions", [])]
+        if d["payment_method"] in ("upi", "card", "netbanking"):
+            # Paid online: the seats stay held and the ticket is issued only when the provider confirms the payment.
+            from apps.payments.gateway import start_for_seat_hold
+
+            if not d.get("hold_id"):
+                raise DomainError("Choose your seats again to pay online.", code="hold_required")
+            return Response({"online_payment": start_for_seat_hold(request.user.customer_profile, d)}, status=status.HTTP_202_ACCEPTED)
         booking, created = services.create_booking(customer=request.user.customer_profile, **d)
         return Response(BookingSerializer(customer_bookings(request).get(pk=booking.pk)).data,
                         status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)

@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type ParcelDetail, type PaymentIntent } from '@click/api';
+import { PayOnline } from '../features/payments/OnlinePay';
 import { Button, EmptyState, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { clock, RouteLine, StatusChip, Timeline, vehicleIcon, when } from '../features/parcels/parts';
@@ -53,14 +54,20 @@ export function ParcelDetailPage() {
   }
   if (q.isPending) return <div className="pc-page" data-theme="parcel"><Skeleton height={200} radius={24} /><Skeleton height={300} /></div>;
   const p = q.data;
-  const just = (location.state as { justBooked?: boolean } | null)?.justBooked;
+  const just = (location.state as { justBooked?: boolean } | null)?.justBooked && p.status !== 'unpaid';
   const pos = p.partner?.position;
-  const payLabel = p.payment.method === 'wallet' ? `Click Wallet · ${p.payment.refunded ? 'refunded' : p.payment.status === 'captured' ? 'paid' : p.payment.status}`
+  const ONLINE: Record<string, string> = { upi: 'UPI', card: 'Card', netbanking: 'Net banking' };
+  const payLabel = ONLINE[p.payment.method] ? `${ONLINE[p.payment.method]} · ${p.payment.refunded ? 'refunded to wallet' : p.status === 'unpaid' ? 'waiting for payment' : 'paid'}`
+    : p.payment.method === 'wallet' ? `Click Wallet · ${p.payment.refunded ? 'refunded' : p.payment.status === 'captured' ? 'paid' : p.payment.status}`
     : `Cash to partner at pickup · ${p.payment.status === 'captured' ? 'collected' : p.payment.status === 'cancelled' ? 'not charged' : 'to pay at pickup'}`;
 
   return (
     <div className="pc-page" data-theme="parcel">
       <Link to="/parcels" className="pc-back"><Icon name="back" size={18} /> Parcel</Link>
+      {p.status === 'unpaid' && (
+        <UnpaidParcel parcel={p} initial={(location.state as { onlinePayment?: PaymentIntent } | null)?.onlinePayment ?? null}
+          onPaid={(d) => qc.setQueryData(key, d)} onSettled={() => { q.refetch(); qc.invalidateQueries({ queryKey: walletKey }); }} />
+      )}
 
       {just && (
         <section className="pc-booked" role="status">
@@ -186,5 +193,39 @@ export function ParcelDetailPage() {
         </div>
       </Sheet>
     </div>
+  );
+}
+
+/** A parcel booked to pay online: nothing is dispatched until the provider confirms the payment. */
+function UnpaidParcel({ parcel, initial, onPaid, onSettled }: { parcel: ParcelDetail; initial: PaymentIntent | null; onPaid: (d: ParcelDetail) => void; onSettled: () => void }) {
+  const toast = useToast();
+  const [intent, setIntent] = useState<PaymentIntent | null>(initial);
+  const [method, setMethod] = useState<'upi' | 'card' | 'netbanking'>(parcel.payment.method === 'card' || parcel.payment.method === 'netbanking' ? parcel.payment.method : 'upi');
+  const pay = useMutation({
+    mutationFn: () => api.parcels.pay(parcel.id, method),
+    onSuccess: (d) => { onPaid(d); if (d.onlinePayment) setIntent(d.onlinePayment); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t start the payment.', 'error'),
+  });
+  return (
+    <section className="heldpay" aria-labelledby="pc-unpaid-h">
+      <div className="heldpay__head">
+        <span className="heldpay__icon"><Icon name="clock" size={20} /></span>
+        <div><h2 id="pc-unpaid-h">Complete your payment</h2>
+          <p className="small">Pay {formatMoney(parcel.total)} and we’ll find a delivery partner right away. Nothing is dispatched before that.</p></div>
+      </div>
+      {intent && <PayOnline intent={intent} what="parcel" onSettled={onSettled} />}
+      {(!intent || intent.status !== 'pending') && <>
+        <div className="paypick" role="radiogroup" aria-label="How to pay">
+          {(['upi', 'card', 'netbanking'] as const).map((m) => (
+            <label key={m} className={`paypick__opt${method === m ? ' is-on' : ''}`}>
+              <input type="radio" name="pc-unpaid-method" checked={method === m} onChange={() => setMethod(m)} />
+              <span className="paypick__icon"><Icon name={m === 'upi' ? 'phone' : m === 'card' ? 'card' : 'building'} size={18} /></span>
+              <span className="paypick__text"><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong></span>
+            </label>
+          ))}
+        </div>
+        <Button block loading={pay.isPending} onClick={() => pay.mutate()}>Pay {formatMoney(parcel.total)}</Button>
+      </>}
+    </section>
   );
 }

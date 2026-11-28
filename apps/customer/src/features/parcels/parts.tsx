@@ -10,7 +10,7 @@ export const when = (iso: string | null | undefined) =>
 export const clock = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
 
 const TONE: Record<ParcelStatus, string> = {
-  scheduled: 'info', searching: 'info', assigned: 'active', at_pickup: 'active', picked_up: 'active', in_transit: 'active', arriving: 'active',
+  unpaid: 'warn', scheduled: 'info', searching: 'info', assigned: 'active', at_pickup: 'active', picked_up: 'active', in_transit: 'active', arriving: 'active',
   delivered: 'done', cancelled: 'off', failed: 'warn', no_partner: 'off',
 };
 export function StatusChip({ status, label }: { status: ParcelStatus; label: string }) {

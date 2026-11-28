@@ -151,7 +151,7 @@ def quote(data: dict, now=None) -> dict:
     return {
         "distance_km": f"{route.distance_km:.1f}", "stops": route.stops, "estimate_basis": route.basis,
         "package_problem": pkg_problem, "service": chosen.code if chosen else None, "services": svc_out, "vehicles": veh_out,
-        "payment_methods": pricing.mode_payment_methods(data.get("mode", "send"), chosen) if chosen else ["wallet"],
+        "payment_methods": (pricing.mode_payment_methods(data.get("mode", "send"), chosen) + _online_methods()) if chosen else ["wallet"],
         "cancellation_fee": f"{chosen.cancellation_fee:.2f}" if chosen else None,
     }
 
@@ -217,9 +217,10 @@ def book(customer, data: dict, now=None) -> tuple[ParcelOrder, bool]:
     pkg = _package(data["package"])
     fare = pricing.compute_fare(vehicle, service, route)
     scheduled = service.code == "scheduled"
+    online = data["payment_method"] in ("upi", "card", "netbanking")
     parcel = ParcelOrder.objects.create(
         customer=customer, mode=mode, service=service, vehicle=vehicle,
-        status=ParcelStatus.SCHEDULED if scheduled else ParcelStatus.SEARCHING,
+        status=ParcelStatus.UNPAID if online else ParcelStatus.SCHEDULED if scheduled else ParcelStatus.SEARCHING,
         pickup_label=pickup["label"][:120], pickup_address=pickup.get("address", "")[:300], pickup_lat=_d(pickup["lat"]),
         pickup_lng=_d(pickup["lng"]), pickup_name=pickup["name"].strip()[:120], pickup_phone=pickup["phone"].strip(),
         pickup_instructions=pickup.get("instructions", "")[:200], store=store, store_reference=data.get("store_reference", "")[:80],
@@ -240,6 +241,10 @@ def book(customer, data: dict, now=None) -> tuple[ParcelOrder, bool]:
                                                contact_phone=s.get("phone", "")[:20], instructions=s.get("instructions", "")[:200])
                                     for i, s in enumerate(stops)])
     _record(parcel, "", parcel.status, "Booked", customer.user)
+    if online:  # the app starts the online payment next; dispatch waits for its confirmation
+        if data.get("save_recipient"):
+            save_recipient(customer, drop)
+        return parcel, True
     _start_payment(parcel)
     if data.get("save_recipient"):
         save_recipient(customer, drop)
@@ -280,13 +285,36 @@ def _start_payment(parcel: ParcelOrder) -> None:
         payment.save(update_fields=["status", "updated_at"])
 
 
+def _online_methods() -> list[str]:
+    from apps.payments.gateway import available_methods
+
+    return available_methods()
+
+
+@transaction.atomic
+def pay(parcel: ParcelOrder, online) -> ParcelOrder:
+    """The provider confirmed an online payment: the parcel goes to dispatch (or waits for its pickup time)."""
+    parcel = ParcelOrder.objects.select_for_update().select_related("service", "customer").get(pk=parcel.pk)
+    if parcel.status != ParcelStatus.UNPAID:
+        raise ConflictError("This parcel isn’t waiting for payment.", code="not_payable")
+    parcel.payment_method = online.method
+    parcel.save(update_fields=["payment_method", "updated_at"])
+    scheduled = parcel.service.code == "scheduled"
+    parcel = transition(parcel, ParcelStatus.SCHEDULED if scheduled else ParcelStatus.SEARCHING, note=f"Paid ₹{parcel.total:,.2f} online")
+    notify(parcel.customer, NotificationCategory.DELIVERIES, f"Parcel booked · {parcel.number}", "Payment received.", f"/parcels/{parcel.id}")
+    if not scheduled:
+        _dispatch(parcel)
+    return parcel
+
+
 def _settle(parcel: ParcelOrder, fee: Decimal, why: str) -> Decimal:
-    """Refund wallet payments minus `fee`; cancel pending cash. Returns the amount refunded."""
+    """Refund wallet and online payments (to the Click. Wallet, instantly) minus `fee`; cancel pending ones. Returns the
+    amount refunded."""
     from apps.wallet import services as wallet
 
     refunded = Decimal("0")
     for p in parcel.payments.select_for_update():
-        if p.method == PaymentMethod.WALLET and p.status == Payment.Status.CAPTURED:
+        if p.method in (PaymentMethod.WALLET, "upi", "card", "netbanking") and p.status == Payment.Status.CAPTURED:
             amount = max(p.amount - fee, Decimal("0"))
             if amount > 0:
                 wallet.refund(parcel.customer, amount, p, f"Parcel {parcel.number} {why}")
@@ -339,7 +367,7 @@ def cancellation_terms(parcel: ParcelOrder) -> dict:
     if parcel.status in FREE_CANCEL:
         return {"allowed": True, "fee": "0.00", "note": "Free to cancel until a delivery partner is assigned."}
     if parcel.status in FEE_CANCEL:
-        fee = min(parcel.service.cancellation_fee, parcel.total) if parcel.payment_method == "wallet" else Decimal("0")
+        fee = min(parcel.service.cancellation_fee, parcel.total) if parcel.payment_method in ("wallet", "upi", "card", "netbanking") else Decimal("0")
         return {"allowed": True, "fee": f"{fee:.2f}",
                 "note": (f"A partner is on the way: a ₹{fee:.0f} cancellation fee applies and the rest is refunded to your wallet."
                          if fee else "A partner is on the way. Please cancel only if you must.")}

@@ -16,6 +16,7 @@ customer = [
     path("recipients/<uuid:pk>", views.RecipientDetailView.as_view(), name="parcel-recipient"),
     path("<uuid:pk>", views.ParcelDetailView.as_view(), name="parcel-detail"),
     path("<uuid:pk>/cancel", views.ParcelCancelView.as_view(), name="parcel-cancel"),
+    path("<uuid:pk>/pay", views.ParcelPayView.as_view(), name="parcel-pay"),
     path("<uuid:pk>/repeat", views.ParcelRepeatView.as_view(), name="parcel-repeat"),
     path("<uuid:pk>/share", views.ParcelShareView.as_view(), name="parcel-share"),
 ]

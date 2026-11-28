@@ -748,7 +748,7 @@ export interface CreateBookingInput {
   seats?: string[];
   concessions?: { id: string; quantity: number }[];
   offerId?: string | null;
-  paymentMethod: 'pay_at_venue' | 'wallet';
+  paymentMethod: 'pay_at_venue' | 'wallet' | 'upi' | 'card' | 'netbanking';
   idempotencyKey: string;
 }
 

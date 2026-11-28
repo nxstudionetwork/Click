@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, type ServiceBookingDetail, type ServiceReviewInput } from '@click/api';
+import { ApiError, type PaymentIntent, type ServiceBookingDetail, type ServiceReviewInput } from '@click/api';
 import { Button, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { ProAvatar, Rating, STATUS_STEPS } from '../features/pros/parts';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
+import { PayOnline } from '../features/payments/OnlinePay';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
@@ -42,13 +44,17 @@ export function ServiceBookingPage() {
   const [reason, setReason] = useState(REASONS[0]!);
   const [payOpen, setPayOpen] = useState(false);
   const [review, setReview] = useState<ServiceReviewInput>({ overall: 0, quality: 0, behaviour: 0, timeliness: 0, comment: '' });
+  const [intent, setIntent] = useState<PaymentIntent | null>(null);
+  const [payWith, setPayWith] = useState<PayMethod>('wallet');
   const act = useMutation({
     mutationFn: ({ action, body }: { action: 'cancel' | 'quote' | 'pay' | 'review'; body: object; done: string }) => api.services.act(id, action, body),
     onSuccess: (r: ServiceBookingDetail, v) => {
       qc.setQueryData(key, r);
       qc.invalidateQueries({ queryKey: ['services', 'bookings'] });
       qc.invalidateQueries({ queryKey: walletKey });
-      setCancelOpen(false); setPayOpen(false);
+      setCancelOpen(false);
+      if (r.onlinePayment) { setIntent(r.onlinePayment); return; }
+      setPayOpen(false);
       toast(v.done);
     },
     onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
@@ -185,12 +191,16 @@ export function ServiceBookingPage() {
       <Sheet open={payOpen} onClose={() => setPayOpen(false)} label="Pay">
         <div className="sv-sheet">
           <h2>Pay {b.total ? formatMoney(b.total) : ''}</h2>
-          <Button block disabled={shortOfWallet} loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'wallet' }, done: 'Paid from Click. Wallet' })}>
-            <Icon name="wallet" size={16} /> Pay with Click. Wallet{balance != null ? ` · balance ${formatMoney(String(balance))}` : ''}
-          </Button>
-          {shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">Add money</Link> or pay in cash.</> : ' Pay in cash instead.'}</p>}
-          <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>Pay in cash</Button>
-          <p className="small sv-muted">Card and UPI aren’t available yet.</p>
+          {intent && <PayOnline intent={intent} what="service" onSettled={(st) => { if (st === 'succeeded') { setPayOpen(false); setIntent(null); } q.refetch(); }} />}
+          {(!intent || intent.status !== 'pending') && b.total && <>
+            <PayMethodPicker total={b.total} value={payWith} onChange={setPayWith} name="sv-pay-method" />
+            <Button block disabled={payWith === 'wallet' && shortOfWallet} loading={act.isPending}
+              onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: payWith === 'wallet' ? 'Paid from Click. Wallet' : 'Payment started' })}>
+              Pay {formatMoney(b.total)}
+            </Button>
+            {payWith === 'wallet' && shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">Add money</Link>, pay another way or in cash.</> : ' Pay another way or in cash.'}</p>}
+            <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>Pay in cash</Button>
+          </>}
         </div>
       </Sheet>
     </div>

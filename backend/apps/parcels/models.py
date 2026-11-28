@@ -158,6 +158,7 @@ class SavedRecipient(BaseModel):
 
 
 class ParcelStatus(models.TextChoices):
+    UNPAID = "unpaid", "Waiting for payment"
     SCHEDULED = "scheduled", "Scheduled"
     SEARCHING = "searching", "Finding a delivery partner"
     ASSIGNED = "assigned", "Partner assigned"
@@ -172,6 +173,8 @@ class ParcelStatus(models.TextChoices):
 
 
 ALLOWED_TRANSITIONS: dict[str, set[str]] = {
+    # Paid online: nothing is dispatched until the provider confirms the payment.
+    ParcelStatus.UNPAID: {ParcelStatus.SEARCHING, ParcelStatus.SCHEDULED, ParcelStatus.CANCELLED},
     ParcelStatus.SCHEDULED: {ParcelStatus.SEARCHING, ParcelStatus.CANCELLED},
     ParcelStatus.SEARCHING: {ParcelStatus.ASSIGNED, ParcelStatus.NO_PARTNER, ParcelStatus.CANCELLED},
     ParcelStatus.ASSIGNED: {ParcelStatus.AT_PICKUP, ParcelStatus.SEARCHING, ParcelStatus.CANCELLED},
@@ -186,7 +189,7 @@ ALLOWED_TRANSITIONS: dict[str, set[str]] = {
 }
 ACTIVE_STATUSES = [ParcelStatus.SEARCHING, ParcelStatus.ASSIGNED, ParcelStatus.AT_PICKUP, ParcelStatus.PICKED_UP,
                    ParcelStatus.IN_TRANSIT, ParcelStatus.ARRIVING]
-FREE_CANCEL = {ParcelStatus.SCHEDULED, ParcelStatus.SEARCHING}
+FREE_CANCEL = {ParcelStatus.UNPAID, ParcelStatus.SCHEDULED, ParcelStatus.SEARCHING}
 FEE_CANCEL = {ParcelStatus.ASSIGNED, ParcelStatus.AT_PICKUP}
 
 

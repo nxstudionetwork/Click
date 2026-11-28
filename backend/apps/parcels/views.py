@@ -82,8 +82,36 @@ class ParcelListCreateView(APIView):
     def post(self, request):
         s = BookInput(data=request.data)
         s.is_valid(raise_exception=True)
+        method = s.validated_data["payment_method"]
+        if method in ("upi", "card", "netbanking"):
+            from apps.payments.gateway import available_methods
+
+            if method not in available_methods():  # checked before anything is booked
+                raise DomainError("Online payment isn’t available right now. Choose another way to pay.", code="online_payment_unavailable", status_code=503)
         parcel, created = services.book(request.user.customer_profile, s.validated_data)
-        return Response(parcel_detail(_owned(request).get(pk=parcel.pk)), status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+        payment = None
+        if created and method in ("upi", "card", "netbanking"):
+            from apps.payments.gateway import start_for_booking
+
+            payment = start_for_booking(parcel, method)
+        return Response({**parcel_detail(_owned(request).get(pk=parcel.pk)), "online_payment": payment},
+                        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class ParcelPayView(APIView):
+    """POST /customer/parcels/<id>/pay {method} — pay a parcel that is waiting for payment (UPI / card / net banking)."""
+
+    permission_classes = [IsCustomer]
+
+    def post(self, request, pk):
+        from apps.payments.gateway import start_for_booking
+
+        p = get_object_or_404(_owned(request), pk=pk)
+        method = str(request.data.get("method") or "")
+        if method not in ("upi", "card", "netbanking"):
+            raise DomainError("Choose UPI, card or net banking.", code="payment_method_unavailable")
+        payment = start_for_booking(p, method)
+        return Response({**parcel_detail(_owned(request).get(pk=pk)), "online_payment": payment})
 
 
 class ParcelDetailView(APIView):

@@ -204,7 +204,7 @@ def hold_seats(hold) -> list:
 
 @transaction.atomic
 def create_booking(*, customer, payment_method: str, idempotency_key, show_id=None, seats=None, hold_id=None,
-                   concessions=None, offer_id=None) -> tuple[Booking, bool]:
+                   concessions=None, offer_id=None, online=None) -> tuple[Booking, bool]:
     """
     Book from a seat hold (the Showtime flow) or, for older clients, directly from seat labels. Everything is
     re-validated and re-priced here; a repeated idempotency key returns the original booking.
@@ -252,7 +252,13 @@ def create_booking(*, customer, payment_method: str, idempotency_key, show_id=No
     BookingConcession.objects.bulk_create(
         BookingConcession(booking=booking, item=item, name=item.name, unit_price=item.price, quantity=qty, line_total=lt)
         for item, qty, lt in q.concessions)
-    start_booking_payment(booking, payment_method)  # wallet shortfall raises here and rolls everything back
+    if online is not None:  # paid online for this seat hold: the provider already confirmed the money
+        if online.amount != booking.total:
+            raise ConflictError("The price changed before the payment arrived.", code="price_changed")
+        online.seat_hold, online.booking = None, booking
+        online.save(update_fields=["seat_hold", "booking", "updated_at"])
+    else:
+        start_booking_payment(booking, payment_method)  # wallet shortfall raises here and rolls everything back
     labels = ", ".join(l for l, _, _ in seat_rows)
     notify(customer, NotificationCategory.BOOKINGS, f"Booked: {show.event.title}",
            f"{booking.reference} · {labels} · {show.venue.name}", f"/tickets/{booking.id}")

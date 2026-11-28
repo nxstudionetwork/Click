@@ -165,4 +165,4 @@ export interface ShowtimeQuote {
   currency: string;
 }
 
-export interface ShowtimeQuoteInput { holdId: string; concessions?: { id: string; quantity: number }[]; offerId?: string | null; paymentMethod?: 'pay_at_venue' | 'wallet' | null }
+export interface ShowtimeQuoteInput { holdId: string; concessions?: { id: string; quantity: number }[]; offerId?: string | null; paymentMethod?: 'pay_at_venue' | 'wallet' | 'upi' | 'card' | 'netbanking' | null }

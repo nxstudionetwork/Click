@@ -172,7 +172,7 @@ def test_price_must_match_and_booking_is_idempotent(auth_api, config, at_noon):
 def test_cash_only_for_send_and_phone_validation(auth_api, config, at_noon):
     rider()
     q = quote(auth_api, mode="receive")
-    assert q["paymentMethods"] == ["wallet"]
+    assert "cash" not in q["paymentMethods"] and q["paymentMethods"][0] == "wallet"  # no cash for this mode; online methods may follow
     r = book(auth_api, quote(auth_api), payment="cash", drop={"label": "Office", "lat": WORK[0], "lng": WORK[1], "name": "Ravi", "phone": "12"})
     assert r.status_code == 400 and "phone" in r.json()["error"]["message"]
 

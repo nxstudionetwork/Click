@@ -54,7 +54,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
   const [confirmed, setConfirmed] = useState(false);
   const [saveRecipient, setSaveRecipient] = useState(false);
   const [review, setReview] = useState(false);
-  const [payment, setPayment] = useState<'wallet' | 'cash'>('wallet');
+  const [payment, setPayment] = useState<'wallet' | 'cash' | 'upi' | 'card' | 'netbanking'>('wallet');
   const key = useRef(crypto.randomUUID());
   const stores = useQuery({ queryKey: ['parcels', 'stores', storeQ], queryFn: () => api.stores.list({ search: storeQ || undefined } as never),
     enabled: d.mode === 'store_pickup' && !d.store, staleTime: 60_000 });
@@ -85,7 +85,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
     onSuccess: (p) => {
       qc.invalidateQueries({ queryKey: ['customer', 'parcels'] });
       qc.invalidateQueries({ queryKey: walletKey });
-      navigate(`/parcels/${p.id}`, { state: { justBooked: true } });
+      navigate(`/parcels/${p.id}`, { state: { justBooked: true, onlinePayment: p.onlinePayment } });
     },
     onError: (e) => {
       key.current = crypto.randomUUID();
@@ -358,7 +358,11 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
                 <label className="option"><input type="radio" name="pc-pay" checked={payment === 'cash'} onChange={() => setPayment('cash')} />
                   <div><strong>Cash to the partner at pickup</strong><div className="small muted">Hand {formatMoney(veh.fare.total)} to the partner when they collect the parcel.</div></div></label>
               )}
-              <p className="small muted"><Icon name="shield" size={14} /> Card and UPI payments aren’t connected yet.{q.cancellationFee && Number(q.cancellationFee) > 0 ? ` Free cancellation until a partner is assigned; ₹${Number(q.cancellationFee).toFixed(0)} after that (wallet payments).` : ''}</p>
+              {(['upi', 'card', 'netbanking'] as const).filter((m) => q.paymentMethods.includes(m)).map((m) => (
+                <label key={m} className="option"><input type="radio" name="pc-pay" checked={payment === m} onChange={() => setPayment(m)} />
+                  <div><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong><div className="small muted">Pay now. A partner is found once the payment is confirmed.</div></div></label>
+              ))}
+              <p className="small muted"><Icon name="shield" size={14} /> Click. never sees card numbers, CVVs or UPI PINs.{q.cancellationFee && Number(q.cancellationFee) > 0 ? ` Free cancellation until a partner is assigned; ₹${Number(q.cancellationFee).toFixed(0)} after that (prepaid parcels).` : ''}</p>
             </fieldset>
             <Button block loading={book.isPending} onClick={() => book.mutate()}>Confirm and book · {formatMoney(veh.fare.total)}</Button>
           </div>

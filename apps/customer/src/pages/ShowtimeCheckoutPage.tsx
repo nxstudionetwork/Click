@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type PaymentIntent } from '@click/api';
+import { PayOnline, useOnlineMethods } from '../features/payments/OnlinePay';
 import { Button, EmptyState, ErrorState, Icon, QuantityStepper, Skeleton } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { dayOf, timeOf, useNowTick } from '../features/showtime/time';
@@ -20,7 +21,9 @@ export function ShowtimeCheckoutPage() {
   const qc = useQueryClient();
   const [items, setItems] = useState<Record<string, number>>({});
   const [offerId, setOfferId] = useState<string | null>(null);
-  const [payment, setPayment] = useState<'wallet' | 'pay_at_venue'>('pay_at_venue');
+  const [payment, setPayment] = useState<'pay_at_venue' | 'wallet' | 'upi' | 'card' | 'netbanking'>('pay_at_venue');
+  const [intent, setIntent] = useState<PaymentIntent | null>(null);
+  const online = useOnlineMethods();
   const key = useRef(crypto.randomUUID());
   const wallet = useWallet();
   const concessions = Object.entries(items).filter(([, n]) => n > 0).map(([id, quantity]) => ({ id, quantity }));
@@ -41,6 +44,7 @@ export function ShowtimeCheckoutPage() {
   const pay = useMutation({
     mutationFn: () => api.customer.bookings.create({ holdId, concessions, offerId: quote.data?.offer?.id ?? null, paymentMethod: payment, idempotencyKey: key.current }),
     onSuccess: (b) => {
+      if ('onlinePayment' in b) { setIntent(b.onlinePayment); return; }  // the ticket comes once the payment is confirmed
       qc.invalidateQueries({ queryKey: walletKey });
       qc.invalidateQueries({ queryKey: ['customer', 'bookings'] });
       navigate(`/tickets/${b.id}`, { replace: true, state: { justBooked: true } });
@@ -135,7 +139,11 @@ export function ShowtimeCheckoutPage() {
             <span><strong>Pay at the cinema</strong><br /><span className="small muted">Pay at the box office before the show. Nothing is charged now.</span></span></label>
           <label style={walletShort ? { opacity: 0.6 } : undefined}><input type="radio" name="pay" checked={payment === 'wallet'} disabled={walletShort} onChange={() => setPayment('wallet')} />
             <span><strong>Click. Wallet</strong><br /><span className="small muted">{wallet.isPending ? 'Checking balance…' : `Balance ${formatMoney(balance, q.currency)}${walletShort ? ' · not enough for this booking' : ' · paid now, refunded if you cancel in time'}`}</span></span></label>
-          <span className="small muted"><Icon name="shield" size={13} /> Card and UPI payments aren’t connected yet.</span>
+          {online?.available && online.methods.map((m) => (
+            <label key={m.code}><input type="radio" name="pay" checked={payment === m.code} onChange={() => setPayment(m.code as typeof payment)} />
+              <span><strong>{m.label}</strong><br /><span className="small muted">Paid now; your ticket is issued as soon as the payment is confirmed.</span></span></label>
+          ))}
+          <span className="small muted"><Icon name="shield" size={13} /> {online?.available ? 'Click. never sees card numbers, CVVs or UPI PINs.' : online?.note ?? ''}</span>
         </section>
       </div>
 
@@ -155,10 +163,20 @@ export function ShowtimeCheckoutPage() {
             {err.code === 'hold_expired' || err.code === 'hold_not_found' ? <> <Link to={showId ? `/shows/${showId}` : '/showtime'} style={{ textDecoration: 'underline' }}>Choose seats again</Link></> : null}
           </p>
         )}
-        <button type="button" className="st-btn st-btn--book" style={{ justifyContent: 'center', width: '100%' }} disabled={expired || pay.isPending || quote.isFetching}
-          onClick={() => pay.mutate()}>
-          {pay.isPending ? 'Booking…' : payment === 'wallet' ? `Pay ${formatMoney(q.lines.total, q.currency)}` : `Confirm booking · ${formatMoney(q.lines.total, q.currency)}`}
-        </button>
+        {intent && (
+          <PayOnline intent={intent} what="tickets" onSettled={async (st) => {
+            if (st !== 'succeeded') { setIntent(null); key.current = crypto.randomUUID(); return; }
+            const done = await api.money.payments.intent(intent.reference);
+            qc.invalidateQueries({ queryKey: ['customer', 'bookings'] });
+            if (done.booking?.path) navigate(done.booking.path, { replace: true, state: { justBooked: true } });
+          }} />
+        )}
+        {(!intent || intent.status !== 'pending') && (
+          <button type="button" className="st-btn st-btn--book" style={{ justifyContent: 'center', width: '100%' }} disabled={expired || pay.isPending || quote.isFetching}
+            onClick={() => pay.mutate()}>
+            {pay.isPending ? 'Booking…' : payment === 'pay_at_venue' ? `Confirm booking · ${formatMoney(q.lines.total, q.currency)}` : `Pay ${formatMoney(q.lines.total, q.currency)}`}
+          </button>
+        )}
         <span className="small muted">Cancel up to {m?.cancellationHours ?? 2} hours before the show for a full refund of wallet payments.</span>
       </aside>
     </div>
