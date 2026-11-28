@@ -317,7 +317,17 @@ class ReviewInput(serializers.Serializer):
         return v
 
 
+def _start_online(b, method: str) -> dict | None:
+    """Starts the online payment for a held booking (UPI / card / net banking); None for wallet."""
+    if method not in ("upi", "card", "netbanking") or b.status != "pending_payment":
+        return None
+    from apps.payments.gateway import start_for_booking
+
+    return start_for_booking(b, method)
+
+
 class BookInput(ReviewInput):
+    payment_method = serializers.ChoiceField(choices=["wallet", "upi", "card", "netbanking"], required=False, default="wallet")
     lead_name = serializers.CharField(max_length=120, min_length=2)
     lead_phone = serializers.RegexField(r"^\+?[0-9 ]{8,16}$", max_length=20)
     lead_email = serializers.EmailField(required=False, allow_blank=True)
@@ -385,9 +395,15 @@ class BookingsView(APIView):
     def post(self, request):
         s = BookInput(data=request.data)
         s.is_valid(raise_exception=True)
+        if s.validated_data["payment_method"] != "wallet":
+            from apps.payments.gateway import available_methods
+
+            if s.validated_data["payment_method"] not in available_methods():  # checked before anything is held
+                raise DomainError("Online payment isn’t available right now. Choose another way to pay.", code="online_payment_unavailable", status_code=503)
         b, created, error = booking.book(request.user.customer_profile, s.validated_data)
+        payment = _start_online(b, s.validated_data["payment_method"]) if created else None
         out = booking_out(_own(request).get(pk=b.pk), True)
-        out["payment_error"] = error
+        out["payment_error"], out["online_payment"] = error, payment
         return Response(out, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
 
@@ -412,6 +428,9 @@ class BookingActionView(APIView):
     def post(self, request, pk, action):
         b = get_object_or_404(_own(request), pk=pk)
         if action == "pay":
+            method = str(request.data.get("method") or "wallet")
+            if method in ("upi", "card", "netbanking"):
+                return Response({**booking_out(b, True), "online_payment": _start_online(b, method)})
             booking.pay(b)
         elif action == "cancel":
             reason = str(request.data.get("reason") or "").strip()

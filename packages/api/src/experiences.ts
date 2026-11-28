@@ -1,5 +1,6 @@
 import type { HttpClient } from './http';
 import type { ISODateTime, Money, UUID } from './types';
+import type { PaymentIntent } from './money';
 
 /**
  * Click. Bookings (apps/experiences): temples, tourist spots, parks and experiences, plus the central list of every
@@ -64,9 +65,11 @@ export interface ExperienceBookingDetail extends ExperienceBookingSummary {
   refund: { amount: Money; status: string; label: string } | null; cancellation: { allowed: boolean; fee: Money | null; refund: Money | null; note: string };
   canPay: boolean; canReview: boolean; review: { rating: number; comment: string } | null; cancelReason: string; tickets: { id: UUID; reference: string; status: string }[];
   entryNote: string; paymentError?: string;
+  /** Set right after booking / paying by UPI, card or net banking: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
 }
 export interface ExperienceBookInput extends ExperienceReviewInput {
-  leadName: string; leadPhone: string; leadEmail?: string; visitorNames?: string[]; expectedTotal?: Money | null; idempotencyKey: string;
+  leadName: string; leadPhone: string; leadEmail?: string; visitorNames?: string[]; paymentMethod?: 'wallet' | 'upi' | 'card' | 'netbanking'; expectedTotal?: Money | null; idempotencyKey: string;
 }
 export interface Reservation {
   id: string; kind: 'temple' | 'attraction' | 'experience' | 'travel' | 'hotel' | 'show' | 'event' | 'service'; kindLabel: string; theme: string; reference: string;

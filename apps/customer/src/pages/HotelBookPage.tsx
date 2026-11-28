@@ -7,6 +7,7 @@ import { Button, ErrorState, Icon, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDay, partyLabel, stayFrom, stayQs } from '../features/hotels/parts';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
 import { api } from '../lib/api';
 import { ClaimedCodes } from '../features/offers/ClaimedCodes';
 import { formatMoney } from '../lib/format';
@@ -33,6 +34,7 @@ export function HotelBookPage() {
   const [coupon, setCoupon] = useState('');
   const [applied, setApplied] = useState('');
   const [mode, setMode] = useState<'pay_now' | 'at_property'>('pay_now');
+  const [method, setMethod] = useState<PayMethod>('wallet');
   const idem = useRef(newKey());
   const wallet = useWallet();
   const review = useQuery({ queryKey: ['hotels', 'review', rateId, stay, applied], queryFn: () => api.hotels.review({ rateId, coupon: applied, ...stay }), enabled: !!rateId, retry: false });
@@ -41,10 +43,11 @@ export function HotelBookPage() {
   const book = useMutation({
     mutationFn: () => api.hotels.book({ rateId, coupon: applied, ...stay, guestName: g.name.trim(), guestEmail: g.email.trim(), guestPhone: g.phone.trim(),
       otherGuests: g.others.split(',').map((x) => x.trim()).filter(Boolean), specialRequests: g.requests.trim(), paymentMode: payMode,
+      paymentMethod: payMode === 'pay_now' ? method : undefined,
       expectedTotal: r?.total ?? null, idempotencyKey: idem.current }),
     onSuccess: (b) => {
       qc.invalidateQueries({ queryKey: ['hotels'] }); qc.invalidateQueries({ queryKey: walletKey });
-      navigate(`/hotels/bookings/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError } });
+      navigate(`/hotels/bookings/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError, onlinePayment: b.onlinePayment } });
     },
     onError: (e) => {
       if (e instanceof ApiError && ['price_changed', 'room_unavailable', 'not_bookable'].includes(e.code)) { qc.invalidateQueries({ queryKey: ['hotels', 'review'] }); idem.current = newKey(); }
@@ -139,14 +142,14 @@ export function HotelBookPage() {
                 <h2 className="ht-h2">Payment</h2>
                 <div className="ht-paygrid" role="radiogroup" aria-label="Payment method">
                   <button type="button" role="radio" aria-checked={payMode === 'pay_now'} disabled={r.payment === 'at_property'} className={`ht-payopt${payMode === 'pay_now' ? ' is-on' : ''}`} onClick={() => setMode('pay_now')}>
-                    <Icon name="wallet" size={18} /><span><strong>Pay now · Click. Wallet</strong><span className="small ht-muted">{balance != null ? `Balance ${formatMoney(String(balance))}` : 'Charged when you confirm'}</span></span>
+                    <Icon name="card" size={18} /><span><strong>Pay now</strong><span className="small ht-muted">{r.payment === 'at_property' ? 'Not offered on this rate' : 'Wallet, UPI, card or net banking'}</span></span>
                   </button>
                   <button type="button" role="radio" aria-checked={payMode === 'at_property'} disabled={r.payment === 'pay_now'} className={`ht-payopt${payMode === 'at_property' ? ' is-on' : ''}`} onClick={() => setMode('at_property')}>
                     <Icon name="hotel" size={18} /><span><strong>Pay at the property</strong><span className="small ht-muted">{r.payment === 'pay_now' ? 'Not offered on this rate' : 'Nothing charged online'}</span></span>
                   </button>
                 </div>
-                {short && <p className="small ht-warn">Your wallet balance is lower than the total. If you continue, the room is held for {r.holdMinutes} minutes so you can <Link to="/wallet" className="ht-link">add money</Link> and retry.</p>}
-                <p className="small ht-muted">Card and UPI aren’t connected yet.</p>
+                {payMode === 'pay_now' && <PayMethodPicker total={r.total} value={method} onChange={setMethod} />}
+                {payMode === 'pay_now' && method === 'wallet' && short && <p className="small ht-warn">Your wallet balance is lower than the total. If you continue, the room is held for {r.holdMinutes} minutes so you can pay another way.</p>}
               </section>
               <Button block loading={book.isPending} disabled={!r.bookable || review.isFetching} onClick={() => book.mutate()}>
                 {payMode === 'pay_now' ? `Confirm & pay ${formatMoney(r.total)}` : `Confirm booking · pay ${formatMoney(r.total)} at the property`}

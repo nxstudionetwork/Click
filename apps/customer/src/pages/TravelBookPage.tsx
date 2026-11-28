@@ -7,6 +7,7 @@ import { Button, ErrorState, Icon, Sheet, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDate, fmtDur, fmtTime, modeOf, searchFrom, searchQs } from '../features/travel/parts';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
 import { api } from '../lib/api';
 import { ClaimedCodes } from '../features/offers/ClaimedCodes';
 import { formatMoney } from '../lib/format';
@@ -48,14 +49,15 @@ export function TravelBookPage() {
     onSuccess: (r) => { setReview(r); idem.current = newKey(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
     onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t check the journey.', 'error'),
   });
+  const [method, setMethod] = useState<PayMethod>('wallet');
   const book = useMutation({
     mutationFn: (expected: string) => api.travel.book({ ...base, passengers: pax.map((p) => ({ ...p, name: p.name.trim() })), contactPhone: contact.phone.trim(),
-      contactEmail: contact.email.trim(), expectedTotal: expected, idempotencyKey: idem.current, saveTravellers: save,
+      contactEmail: contact.email.trim(), paymentMethod: method, expectedTotal: expected, idempotencyKey: idem.current, saveTravellers: save,
       tripRef: sp.get('trip') ?? undefined }),
     onSuccess: (b) => {
       qc.invalidateQueries({ queryKey: ['travel'] }); qc.invalidateQueries({ queryKey: walletKey });
       const ret = s.returnDate && !sp.get('trip') ? searchQs({ ...s, origin: s.destination, destination: s.origin, date: s.returnDate, returnDate: null }, { trip: b.number }) : '';
-      nav(`/travel/bookings/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError, returnSearch: ret } });
+      nav(`/travel/bookings/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError, onlinePayment: b.onlinePayment, returnSearch: ret } });
     },
     onError: (e) => {
       if (e instanceof ApiError && e.code === 'price_changed') {
@@ -146,7 +148,7 @@ export function TravelBookPage() {
           <Button type="submit" block className="tv-go" loading={check.isPending}>Review journey</Button>
         </form>
       ) : (
-        <ReviewPanel r={r} balance={balance} short={short} busy={book.isPending} onPay={() => book.mutate(r.total)} />
+        <ReviewPanel r={r} short={short} busy={book.isPending} method={method} setMethod={setMethod} onPay={() => book.mutate(r.total)} />
       )}
 
       <Sheet open={!!fareChange} onClose={() => setFareChange(null)} label="Fare updated">
@@ -164,7 +166,7 @@ export function TravelBookPage() {
   );
 }
 
-function ReviewPanel({ r, balance, short, busy, onPay }: { r: TravelReview; balance: number | null; short: boolean; busy: boolean; onPay: () => void }) {
+function ReviewPanel({ r, short, busy, method, setMethod, onPay }: { r: TravelReview; short: boolean; busy: boolean; method: PayMethod; setMethod: (m: PayMethod) => void; onPay: () => void }) {
   const j = r.journey;
   return (
     <div className="tv-review">
@@ -197,9 +199,8 @@ function ReviewPanel({ r, balance, short, busy, onPay }: { r: TravelReview; bala
         {r.points > 0 && <p className="small"><Icon name="star" size={12} /> You’ll earn {r.points} Click. Rewards points after you travel.</p>}
       </section>
       <section className="tv-sec"><h2 className="tv-h3">Payment</h2>
-        <div className="tv-paywith"><Icon name="wallet" size={18} /><span><strong>Click. Wallet</strong><span className="small tv-muted">{balance != null ? `Balance ${formatMoney(String(balance))}` : 'Charged when you confirm'}</span></span></div>
-        <p className="small tv-muted">Cards and UPI aren’t connected yet. Wallet contribution: {formatMoney(r.total)}.</p>
-        {short && <p className="small tv-warn">Your wallet balance is lower than the total. If you continue, the seats are held for {r.holdMinutes} minutes so you can <Link to="/wallet" className="tv-link">add money</Link> and retry — no ticket is issued until it’s paid.</p>}
+        <PayMethodPicker total={r.total} value={method} onChange={setMethod} />
+        {method === 'wallet' && short && <p className="small tv-warn">Your wallet balance is lower than the total. If you continue, the seats are held for {r.holdMinutes} minutes so you can pay another way. No ticket is issued until it’s paid.</p>}
       </section>
       {!r.bookable && <p className="tv-alert tv-alert--bad" role="alert"><Icon name="alert" size={14} /> {r.problem}</p>}
       <div className="tv-cta">

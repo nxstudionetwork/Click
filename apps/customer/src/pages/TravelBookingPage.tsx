@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, type TravelBookingDetail } from '@click/api';
+import { ApiError, type PaymentIntent, type TravelBookingDetail } from '@click/api';
+import { HeldBookingPayment, type PayMethod } from '../features/payments/BookingPay';
 import { Button, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDate, fmtDur, fmtTime, modeOf, STATUS_TONE } from '../features/travel/parts';
@@ -10,15 +11,6 @@ import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
 const REASONS = ['Plans changed', 'Booked the wrong date', 'Found another option', 'Travelling another way', 'Other'];
-
-function Countdown({ until, onDone }: { until: string; onDone: () => void }) {
-  const [left, setLeft] = useState(() => Math.max(0, new Date(until).getTime() - Date.now()));
-  useEffect(() => {
-    const t = setInterval(() => { const l = Math.max(0, new Date(until).getTime() - Date.now()); setLeft(l); if (!l) { clearInterval(t); onDone(); } }, 1000);
-    return () => clearInterval(t);
-  }, [until, onDone]);
-  return <strong>{Math.floor(left / 60000)}:{String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}</strong>;
-}
 
 const ics = (b: TravelBookingDetail) => {
   const stamp = (at: string) => new Date(at).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -49,9 +41,13 @@ export function TravelBookingPage() {
   const [reason, setReason] = useState(REASONS[0]!);
   const [stars, setStars] = useState(0);
   const [comment, setComment] = useState('');
+  const [intent, setIntent] = useState<PaymentIntent | null>(() => (location.state as { onlinePayment?: PaymentIntent } | null)?.onlinePayment ?? null);
   const act = useMutation({
     mutationFn: ({ action, body }: { action: 'pay' | 'cancel' | 'rate'; body: object; done: string }) => api.travel.act(id, action, body),
-    onSuccess: (b, v) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['travel'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast(v.done); },
+    onSuccess: (b, v) => {
+      qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['travel'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
+      if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
+    },
     onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
   });
 
@@ -76,15 +72,9 @@ export function TravelBookingPage() {
           <Link className="tv-btn tv-btn--sm" to={`/travel/search?${st.returnSearch}`}>Find return</Link></section>
       )}
       {b.canPay && b.holdExpiresAt && (
-        <section className="tv-hold" role="alert">
-          <h2>Payment wasn’t completed</h2>
-          <p className="small">{st?.paymentError || 'Your payment didn’t go through.'} Your seats are held for <Countdown until={b.holdExpiresAt} onDone={() => q.refetch()} />. No ticket is issued until it’s paid.</p>
-          <div className="tv-row3">
-            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: {}, done: 'Paid — your ticket is ready' })}>Try again · {formatMoney(b.total)}</Button>
-            <Link to="/wallet" className="btn btn--secondary">Add money</Link>
-            <Link to="/account/payments" className="btn btn--ghost">Other payment methods</Link>
-          </div>
-        </section>
+        <HeldBookingPayment what="trip" total={b.total} holdExpiresAt={b.holdExpiresAt} intent={intent} paying={act.isPending} onSettled={() => q.refetch()}
+          message={intent ? 'No ticket is issued until it’s paid.' : `${st?.paymentError || 'Your payment didn’t go through.'} No ticket is issued until it’s paid.`}
+          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — your ticket is ready' })} />
       )}
       {b.status === 'failed' && <p className="tv-alert tv-alert--bad"><Icon name="alert" size={14} /> Payment wasn’t completed in time, so the seats were released. Nothing was charged.</p>}
 

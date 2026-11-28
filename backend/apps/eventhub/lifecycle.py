@@ -338,7 +338,7 @@ def book(customer, data: dict) -> tuple[EventBooking, bool]:
     if data.get("expected_total") is not None and Decimal(str(data["expected_total"])) != Decimal(est["total"]):
         raise ConflictError("The price changed. Review the new total.", code="price_changed", details={"estimate": est})
     method = data.get("payment_method") or "wallet"
-    if method not in ("wallet", "pay_later") or (method == "pay_later" and not est["pay_later_allowed"]):
+    if method not in ("wallet", "pay_later", "upi", "card", "netbanking") or (method == "pay_later" and not est["pay_later_allowed"]):
         raise DomainError("That payment option isn’t available for this booking.", code="payment_method_unavailable")
     plan, provider, quote, pkg, guests = _source(customer, data)
     EventProvider.objects.select_for_update().get(pk=provider.pk)  # one booking at a time per provider: no double-booking a day
@@ -362,6 +362,8 @@ def book(customer, data: dict) -> tuple[EventBooking, bool]:
     _tick_checklist(plan, provider, est["services"])
     if method == "wallet":
         b = pay(b)
+    elif method in ("upi", "card", "netbanking"):
+        pass  # the app starts the online payment next; the booking waits as payment pending
     else:
         b.payment_method = "pay_later"
         b.save(update_fields=["payment_method", "updated_at"])
@@ -387,22 +389,25 @@ def _tick_checklist(plan: EventPlan, provider: EventProvider, names: list[str]) 
 
 
 @transaction.atomic
-def pay(b: EventBooking) -> EventBooking:
+def pay(b: EventBooking, online=None) -> EventBooking:
+    """Pay from the Click. Wallet, or confirm with an online payment the provider already captured (`online`)."""
+    from apps.payments.gateway import LABEL
     from apps.payments.models import Payment, PaymentMethod
     from apps.wallet import services as wallet
 
     b = EventBooking.objects.select_for_update().get(pk=b.pk)
     if b.payment_status != EventBooking.PaymentStatus.PENDING or b.status != S.PAYMENT_PENDING:
         raise ConflictError("There’s nothing to pay on this booking.", code="not_payable")
-    payment = Payment.objects.create(event_booking=b, method=PaymentMethod.WALLET, amount=b.total, currency=b.currency)
-    wallet.pay(b.customer, b.total, payment, f"Event booking {b.number}")
-    payment.status = Payment.Status.CAPTURED
-    payment.save(update_fields=["status", "updated_at"])
-    b.payment_status, b.payment_method = EventBooking.PaymentStatus.PAID, "wallet"
+    if online is None:
+        payment = Payment.objects.create(event_booking=b, method=PaymentMethod.WALLET, amount=b.total, currency=b.currency)
+        wallet.pay(b.customer, b.total, payment, f"Event booking {b.number}")
+        payment.status = Payment.Status.CAPTURED
+        payment.save(update_fields=["status", "updated_at"])
+    b.payment_status, b.payment_method = EventBooking.PaymentStatus.PAID, (online.method if online else "wallet")
     b.save(update_fields=["payment_status", "payment_method", "updated_at"])
     b.milestones.filter(key="payment", done_at__isnull=True).update(done_at=timezone.now())
     b.plan.checklist.filter(key="payment", done=False).update(done=True, done_at=timezone.now(), auto=True)
-    return transition(b, S.CONFIRMED, "Paid from Click. Wallet",
+    return transition(b, S.CONFIRMED, f"Paid by {LABEL.get(online.method, online.method)}" if online else "Paid from Click. Wallet",
                       notify_text=(f"Booking confirmed · {b.number}", f"{b.title} on {b.event_date:%d %b}. Paid ₹{b.total:,.2f}."))
 
 

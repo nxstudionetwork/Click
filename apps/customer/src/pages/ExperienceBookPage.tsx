@@ -7,6 +7,7 @@ import { Button, ErrorState, Icon, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDay, fmtSlot } from '../features/bookings/parts';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
 import { api } from '../lib/api';
 import { ClaimedCodes } from '../features/offers/ClaimedCodes';
 import { formatMoney } from '../lib/format';
@@ -32,12 +33,13 @@ export function ExperienceBookPage() {
   const [names, setNames] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const idem = useRef(newKey());
+  const [method, setMethod] = useState<PayMethod>('wallet');
   const book = useMutation({
     mutationFn: () => api.bookings.book({ ...input, leadName: lead.name.trim(), leadPhone: lead.phone.trim(), leadEmail: lead.email.trim(),
-      visitorNames: names.split(',').map((x) => x.trim()).filter(Boolean), expectedTotal: review.data?.total ?? null, idempotencyKey: idem.current }),
+      visitorNames: names.split(',').map((x) => x.trim()).filter(Boolean), paymentMethod: method, expectedTotal: review.data?.total ?? null, idempotencyKey: idem.current }),
     onSuccess: (b) => {
       qc.invalidateQueries({ queryKey: ['bookings'] }); qc.invalidateQueries({ queryKey: walletKey });
-      nav(`/bookings/r/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError } });
+      nav(`/bookings/r/${b.id}`, { replace: true, state: { justBooked: true, paymentError: b.paymentError, onlinePayment: b.onlinePayment } });
     },
     onError: (e) => {
       if (e instanceof ApiError && ['price_changed', 'not_available'].includes(e.code)) { qc.invalidateQueries({ queryKey: ['bookings', 'review'] }); idem.current = newKey(); }
@@ -106,9 +108,8 @@ export function ExperienceBookPage() {
 
           {Number(r.total) > 0 && (
             <section className="bk-sec"><h2 className="bk-h3">Payment</h2>
-              <div className="bk-paywith"><Icon name="wallet" size={18} /><span><strong>Click. Wallet</strong><span className="small bk-muted">{balance != null ? `Balance ${formatMoney(String(balance))}` : 'Charged when you confirm'}</span></span></div>
-              <p className="small bk-muted">Cards and UPI aren’t connected yet.</p>
-              {short && <p className="small bk-warn">Your balance is lower than the total. If you continue, your places are held for {r.holdMinutes} minutes so you can <Link to="/wallet" className="bk-link">add money</Link> and retry.</p>}
+              <PayMethodPicker total={r.total} value={method} onChange={setMethod} />
+              {method === 'wallet' && short && <p className="small bk-warn">Your balance is lower than the total. If you continue, your places are held for {r.holdMinutes} minutes so you can pay another way.</p>}
             </section>
           )}
           <div className="bk-cta">

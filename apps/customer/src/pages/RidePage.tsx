@@ -237,7 +237,7 @@ export function RidePage() {
                       <Icon name="card" size={18} /><span><strong>Click. Wallet</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : 'Charged when you book; refunded if cancelled'}</small></span>
                     </button>
                   </div>
-                  {walletShort && <p className="loc-warn" role="status">Your wallet balance is lower than this fare. Choose cash or add money to your wallet.</p>}
+                  {walletShort && <p className="loc-warn" role="status">Your wallet balance is lower than this fare. {wallet.data?.topUpAvailable ? 'Choose cash or add money to your wallet.' : 'Choose cash instead.'}</p>}
                 </section>
               )}
             </>

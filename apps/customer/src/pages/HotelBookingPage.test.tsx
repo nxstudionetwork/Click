@@ -22,7 +22,7 @@ const paid = { ...base, status: 'confirmed', statusLabel: 'Confirmed', paymentSt
   payment: { method: 'wallet', status: 'captured', amount: '10640.00', reference: 'ABCD1234' } };
 const act = vi.fn().mockResolvedValue(paid);
 vi.mock('../auth/AuthProvider', () => ({ useAuth: () => ({ status: 'authenticated', user: {} }) }));
-vi.mock('../lib/api', () => ({ api: { hotels: { booking: vi.fn().mockResolvedValueOnce(base).mockResolvedValue(paid), act } } }));
+vi.mock('../lib/api', () => ({ api: { customer: { wallet: vi.fn().mockResolvedValue({ balance: '20000.00', topUpAvailable: false }) }, money: { payments: { overview: vi.fn().mockResolvedValue({ onlineMethods: { available: true, testMode: true, where: '', note: '', methods: [{ code: 'upi', label: 'UPI' }] } }) } }, hotels: { booking: vi.fn().mockResolvedValueOnce(base).mockResolvedValue(paid), act } } }));
 const { HotelBookingPage } = await import('./HotelBookingPage');
 
 describe('Hotel booking page', () => {
@@ -30,10 +30,13 @@ describe('Hotel booking page', () => {
     renderWithProviders(<Routes><Route path="/hotels/bookings/:id" element={<HotelBookingPage />} /></Routes>, { route: '/hotels/bookings/b1' });
     expect(await screen.findByText('Orbit Business Hotel')).toBeInTheDocument();
     expect(screen.queryByText('Hotel booked successfully')).toBeNull();
-    const hold = screen.getByRole('alert');
+    const hold = screen.getByRole('region', { name: 'Complete your stay' });
     expect(within(hold).getByText(/held for you/)).toBeInTheDocument();
-    await userEvent.click(within(hold).getByRole('button', { name: /Retry payment/ }));
-    expect(act).toHaveBeenCalledWith('b1', 'pay', {});
+    // Wallet, or the online methods the server offers (UPI here); the wallet covers it, so it stays chosen.
+    expect(await within(hold).findByRole('radio', { name: /UPI/ })).toBeInTheDocument();
+    expect(within(hold).getByRole('radio', { name: /Click\. Wallet/ })).toBeChecked();
+    await userEvent.click(within(hold).getByRole('button', { name: /Pay ₹/ }));
+    expect(act).toHaveBeenCalledWith('b1', 'pay', { method: 'wallet' });
     expect((await screen.findAllByText('Confirmed')).length).toBeGreaterThan(0);
     expect(screen.getByText(/ref ABCD1234/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Cancel booking' }));

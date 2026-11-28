@@ -1,4 +1,5 @@
 import type { HttpClient } from './http';
+import type { PaymentIntent } from './money';
 import type { ISODateTime, Money, UUID } from './types';
 
 /** Click. Events (apps/eventhub on the backend): plan an event, find teams and venues, quotes, bookings. Attending events
@@ -76,6 +77,8 @@ export interface EventPlanDetail extends EventPlanSummary {
 }
 export interface EventMatch extends EventProviderCard { covers: string[]; coverage: number; packages: EventPackageInfo[]; contacted: boolean }
 export interface EventBookingDetail extends EventBookingSummary {
+  /** Set right after booking / paying by UPI, card or net banking: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
   address: Record<string, string>; lines: { label: string; amount: Money }[]; services: string[]; subtotal: Money; discount: Money; tax: Money;
   refunded: Money; package: string | null; quoteVersion: number | null; teamNote: string; cancelReason: string;
   plan: { id: UUID; number: string; eventType: string; requirements: string; attachments: { id: UUID; src: string; thumb: string }[] };
@@ -98,7 +101,7 @@ export interface PlanInput {
 }
 export interface EventBookInput {
   planId: UUID; quoteId?: UUID | null; packageId?: UUID | null; guests?: number | null; addonIds?: UUID[]; optionalItems?: string[];
-  paymentMethod?: 'wallet' | 'pay_later'; expectedTotal?: Money | null; idempotencyKey?: string;
+  paymentMethod?: 'wallet' | 'pay_later' | 'upi' | 'card' | 'netbanking'; expectedTotal?: Money | null; idempotencyKey?: string;
 }
 
 export const eventHubApi = (http: HttpClient) => ({

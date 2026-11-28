@@ -66,6 +66,9 @@ export interface PaymentDetail extends PaymentRow {
 export interface PaymentIntent {
   reference: string; status: 'pending' | 'succeeded' | 'failed' | 'cancelled'; amount: Money; method: string; methodLabel: string;
   orders: { id: UUID; number: string; status: string }[]; expiresAt: ISODateTime;
+  giftCardId?: UUID | null;
+  /** Set when this payment is for a held hotel / travel / experience booking. */
+  booking?: { kind: 'hotel' | 'travel' | 'experience' | 'event'; id: UUID; path: string } | null;
   client?: ProviderClient;
 }
 export interface PaymentsOverview {

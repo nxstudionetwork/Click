@@ -223,6 +223,8 @@ def book(customer, data: dict) -> tuple[TravelBooking, bool, str]:
             SavedTraveller.objects.update_or_create(customer=customer, name=x["name"].strip()[:80],
                                                     defaults={"age": x["age"], "gender": x["gender"], "berth_preference": x.get("berth_preference") or ""})
     _event(bk, S.PENDING_PAYMENT, "Seats held for payment")
+    if data.get("payment_method") in ("upi", "card", "netbanking"):
+        return bk, True, ""  # held; the app starts the online payment next
     error = ""
     try:
         with transaction.atomic():
@@ -234,7 +236,9 @@ def book(customer, data: dict) -> tuple[TravelBooking, bool, str]:
 
 
 @transaction.atomic
-def pay(bk: TravelBooking) -> TravelBooking:
+def pay(bk: TravelBooking, online=None) -> TravelBooking:
+    """Pay from the Click. Wallet, or confirm with an online payment the provider already captured (`online`)."""
+    from apps.payments.gateway import LABEL
     from apps.payments.models import Payment, PaymentMethod
     from apps.wallet import services as wallet
 
@@ -243,14 +247,16 @@ def pay(bk: TravelBooking) -> TravelBooking:
         raise ConflictError("There’s nothing to pay on this booking.", code="not_payable")
     if bk.hold_expires_at and bk.hold_expires_at <= timezone.now():
         raise ConflictError("The hold on these seats expired. Search again to book.", code="hold_expired")
-    payment = Payment.objects.create(travel_booking=bk, method=PaymentMethod.WALLET, amount=bk.total, currency=bk.currency)
-    wallet.pay(bk.customer, bk.total, payment, f"Travel booking {bk.number}")  # raises if the balance is short (rolls back)
-    payment.status = Payment.Status.CAPTURED
-    payment.save(update_fields=["status", "updated_at"])
+    if online is None:
+        payment = Payment.objects.create(travel_booking=bk, method=PaymentMethod.WALLET, amount=bk.total, currency=bk.currency)
+        wallet.pay(bk.customer, bk.total, payment, f"Travel booking {bk.number}")  # raises if the balance is short (rolls back)
+        payment.status = Payment.Status.CAPTURED
+        payment.save(update_fields=["status", "updated_at"])
     bk.payment_status = TravelBooking.PaymentStatus.PAID
     bk.status, bk.confirmed_at, bk.hold_expires_at, bk.pnr = S.CONFIRMED, timezone.now(), None, pnr()
     bk.save(update_fields=["payment_status", "status", "confirmed_at", "hold_expires_at", "pnr", "updated_at"])
-    _event(bk, S.CONFIRMED, f"Paid ₹{bk.total:,.2f} from Click. Wallet · ticket issued")
+    paid_by = f"by {LABEL.get(online.method, online.method)}" if online else "from Click. Wallet"
+    _event(bk, S.CONFIRMED, f"Paid ₹{bk.total:,.2f} {paid_by} · ticket issued")
     title = {"bus": "Your bus booking is confirmed", "train": "Your train ticket is ready", "flight": "Your flight is booked"}[bk.mode]
     _note(bk, title, f"{bk.from_label.split(' — ')[0]} → {bk.to_label.split(' — ')[0]}, {bk.departs_at.astimezone(engine.tz()):%d %b, %H:%M}. PNR {bk.pnr}.")
     record(bk.customer, "travel.booked", {"mode": bk.mode, "number": bk.number, "total": f"{bk.total:.2f}"}, obj=bk)

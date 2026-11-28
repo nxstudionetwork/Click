@@ -188,7 +188,7 @@ export function ServiceBookingPage() {
           <Button block disabled={shortOfWallet} loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'wallet' }, done: 'Paid from Click. Wallet' })}>
             <Icon name="wallet" size={16} /> Pay with Click. Wallet{balance != null ? ` · balance ${formatMoney(String(balance))}` : ''}
           </Button>
-          {shortOfWallet && <p className="small">Not enough balance. <Link to="/wallet">Add money</Link> or pay in cash.</p>}
+          {shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">Add money</Link> or pay in cash.</> : ' Pay in cash instead.'}</p>}
           <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>Pay in cash</Button>
           <p className="small sv-muted">Card and UPI aren’t available yet.</p>
         </div>

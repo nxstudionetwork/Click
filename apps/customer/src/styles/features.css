@@ -276,3 +276,20 @@ details.faq p { margin-top: var(--s-2); color: var(--c-ink-2); font-size: var(--
 .cart-tabs__tab[aria-pressed='true'] { border-color: var(--c-theme-solid); background: var(--c-theme-soft); color: var(--c-theme-strong); }
 .cart-tabs__tab[aria-pressed='true'] .cart-tabs__icon { color: #fff; background: linear-gradient(140deg, var(--c-theme), var(--c-theme-solid)); }
 .cart-tabs__count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--c-theme-solid); }
+
+/* ---- Paying for a booking: method picker + held-booking panel (all services) ---- */
+.paypick { display: flex; flex-direction: column; gap: 8px; }
+.paypick__opt { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 16px; border: 1.5px solid var(--c-line); background: var(--c-surface); cursor: pointer; }
+.paypick__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.paypick__opt.is-on { border-color: var(--c-brand); box-shadow: 0 0 0 3px var(--c-brand-soft); }
+.paypick__opt:focus-within { outline: 2px solid var(--c-brand); outline-offset: 2px; }
+.paypick__icon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--c-brand); background: var(--c-brand-soft); }
+.paypick__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.paypick__text > span { font-size: var(--fs-sm); color: var(--c-ink-3); overflow-wrap: anywhere; }
+.paypick__text .paypick__warn { color: var(--c-danger); }
+.paypick__note { display: flex; align-items: center; gap: 6px; }
+.heldpay { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; border: 1.5px solid var(--c-warning, #d97706); background: var(--c-surface); }
+.heldpay__head { display: flex; gap: 12px; align-items: flex-start; }
+.heldpay__head h2 { font-size: var(--fs-lg); }
+.heldpay__icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; color: #b45309; background: rgb(245 158 11 / 16%); }
+:root[data-appearance='dark'] .heldpay__icon { color: #fbbf24; }

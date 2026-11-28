@@ -19,7 +19,7 @@ const book = vi.fn()
   .mockResolvedValue({ id: 'b1', paymentError: '' });
 vi.mock('../auth/AuthProvider', () => ({ useAuth: () => ({ status: 'authenticated', user: { fullName: 'Asha Rao', phone: '+91 98765 43210', email: '' } }) }));
 vi.mock('../features/wallet/useWallet', () => ({ walletKey: ['customer', 'wallet'], useWallet: () => ({ data: { balance: '20000.00' } }) }));
-vi.mock('../lib/api', () => ({ api: { travel: { travellers: vi.fn().mockResolvedValue({ results: [] }), review: vi.fn().mockResolvedValue(review('4999.00')), book } } }));
+vi.mock('../lib/api', () => ({ api: { customer: { wallet: vi.fn().mockResolvedValue({ balance: '20000.00', topUpAvailable: false }) }, money: { payments: { overview: vi.fn().mockResolvedValue({ onlineMethods: { available: true, testMode: true, where: '', note: '', methods: [{ code: 'upi', label: 'UPI' }] } }) } }, travel: { travellers: vi.fn().mockResolvedValue({ results: [] }), review: vi.fn().mockResolvedValue(review('4999.00')), book } } }));
 const { TravelBookPage } = await import('./TravelBookPage');
 
 describe('Travel booking', () => {

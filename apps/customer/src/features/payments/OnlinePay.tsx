@@ -33,7 +33,7 @@ export function OnlineMethodOptions({ value, onChange }: { value: string; onChan
 
 /** The "complete your payment" step for orders waiting on an online payment. It reads the payment state from the
  *  server (polling while pending) and only reports success once the provider's confirmation has been verified. */
-export function PayOnline({ intent, onSettled }: { intent: PaymentIntent; onSettled?: (status: PaymentIntent['status']) => void }) {
+export function PayOnline({ intent, onSettled, what = 'order' }: { intent: PaymentIntent; onSettled?: (status: PaymentIntent['status']) => void; what?: string }) {
   const qc = useQueryClient();
   const live = useQuery({
     queryKey: ['payments', 'intent', intent.reference], queryFn: () => api.money.payments.intent(intent.reference),
@@ -48,16 +48,17 @@ export function PayOnline({ intent, onSettled }: { intent: PaymentIntent; onSett
     if (p.status !== 'pending') {
       qc.invalidateQueries({ queryKey: ['customer', 'orders'] });
       qc.invalidateQueries({ queryKey: ['customer', 'checkouts'] });
+      qc.invalidateQueries({ queryKey: ['customer', 'wallet'] });
       onSettled?.(p.status);
     }
   }, [p.status, qc, onSettled]);
 
   if (p.status === 'succeeded') {
-    return <div className="pay-online pay-online--ok" role="status"><Icon name="check" size={22} /><div><strong>Payment received</strong><p className="small">{formatMoney(p.amount)} by {p.methodLabel}. Your order is placed.</p></div></div>;
+    return <div className="pay-online pay-online--ok" role="status"><Icon name="check" size={22} /><div><strong>Payment received</strong><p className="small">{formatMoney(p.amount)} by {p.methodLabel}. {p.booking ? `Your ${what} is confirmed.` : 'Your order is placed.'}</p></div></div>;
   }
   if (p.status === 'failed' || p.status === 'cancelled') {
     return <div className="pay-online pay-online--bad" role="alert"><Icon name="alert" size={22} /><div><strong>{p.status === 'failed' ? 'Payment didn’t go through' : 'Payment wasn’t completed'}</strong>
-      <p className="small">The order wasn’t placed and nothing is due. If money left your account, your bank or payment app returns it.</p></div></div>;
+      <p className="small">{p.booking ? `Your ${what} is still held, so you can try again.` : 'The order wasn’t placed and nothing is due.'} If money left your account, your bank or payment app returns it.</p></div></div>;
   }
   return (
     <section className="pay-online" aria-labelledby="pay-online-h">
@@ -72,9 +73,9 @@ export function PayOnline({ intent, onSettled }: { intent: PaymentIntent; onSett
             <Button loading={decide.isPending && decide.variables === 'succeeded'} onClick={() => decide.mutate('succeeded')}>Approve test payment</Button>
           </div>
         </>
-      ) : p.client ? <ProviderCheckout client={p.client} description={`Click. order ${p.orders.map((o) => o.number).join(', ')}`} />
+      ) : p.client ? <ProviderCheckout client={p.client} description={p.booking ? `Click. ${what}` : `Click. order ${p.orders.map((o) => o.number).join(', ')}`} />
         : <p className="small">Finish the payment in the provider’s window. This updates by itself once the provider confirms it.</p>}
-      <p className="small muted">Not paid by {new Date(p.expiresAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })}? The order is cancelled and its items released.</p>
+      <p className="small muted">Not paid by {new Date(p.expiresAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })}? {p.booking ? 'The hold ends and nothing is charged.' : 'The order is cancelled and its items released.'}</p>
     </section>
   );
 }

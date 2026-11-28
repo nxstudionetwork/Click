@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type PaymentIntent } from '@click/api';
 import { Button, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { BOOKING_STEPS, fmtDate, ProviderMark, Stars } from '../features/events/parts';
 import { walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
+import { PayOnline } from '../features/payments/OnlinePay';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
@@ -25,9 +27,14 @@ export function EventBookingPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [reason, setReason] = useState(REASONS[0]!);
   const [review, setReview] = useState({ overall: 0, quality: 0, communication: 0, value: 0, comment: '' });
+  const [intent, setIntent] = useState<PaymentIntent | null>(() => (location.state as { onlinePayment?: PaymentIntent } | null)?.onlinePayment ?? null);
+  const [payWith, setPayWith] = useState<PayMethod>('wallet');
   const act = useMutation({
     mutationFn: ({ action, body }: { action: 'pay' | 'cancel' | 'review'; body: object; done: string }) => api.eventHub.act(id, action, body),
-    onSuccess: (b, v) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast(v.done); },
+    onSuccess: (b, v) => {
+      qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
+      if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
+    },
     onError: (e) => toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'),
   });
 
@@ -63,8 +70,12 @@ export function EventBookingPage() {
       {b.canPay && (
         <section className="ev-pay" aria-labelledby="ev-pay-h">
           <h2 id="ev-pay-h">Payment pending</h2>
-          <p>Pay <strong>{formatMoney(b.total)}</strong> from your Click. Wallet by {fmtDate(b.payBy)} to keep this date.</p>
-          <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: {}, done: 'Paid — booking confirmed' })}>Pay {formatMoney(b.total)}</Button>
+          <p>Pay <strong>{formatMoney(b.total)}</strong> by {fmtDate(b.payBy)} to keep this date.</p>
+          {intent && <PayOnline intent={intent} what="event booking" onSettled={() => q.refetch()} />}
+          {(!intent || intent.status !== 'pending') && <>
+            <PayMethodPicker total={b.total} value={payWith} onChange={setPayWith} name="ev-pay-method" />
+            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: 'Paid — booking confirmed' })}>Pay {formatMoney(b.total)}</Button>
+          </>}
         </section>
       )}
 

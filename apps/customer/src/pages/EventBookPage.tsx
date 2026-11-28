@@ -6,6 +6,7 @@ import { Button, EmptyState, ErrorState, Icon, Skeleton, useToast } from '../com
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDate } from '../features/events/parts';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { PayMethodPicker, type PayMethod } from '../features/payments/BookingPay';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
@@ -33,6 +34,7 @@ export function EventBookPage() {
   const [addons, setAddons] = useState<string[]>([]);
   const [optional, setOptional] = useState<string[]>([]);
   const [method, setMethod] = useState<'wallet' | 'pay_later'>('wallet');
+  const [payWith, setPayWith] = useState<PayMethod>('wallet');
   const idem = useRef(newKey());
   const wallet = useWallet();
 
@@ -48,8 +50,8 @@ export function EventBookPage() {
   const est = useQuery({ queryKey: ['eventhub', 'estimate', input], queryFn: () => api.eventHub.estimate(input), enabled: !!planId && !!plan, placeholderData: (p) => p, retry: false });
   const e = est.data;
   const book = useMutation({
-    mutationFn: () => api.eventHub.book({ ...input, expectedTotal: e?.total ?? null, idempotencyKey: idem.current }),
-    onSuccess: (b) => { qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); navigate(`/events/bookings/${b.id}`, { replace: true, state: { justBooked: true } }); },
+    mutationFn: () => api.eventHub.book({ ...input, paymentMethod: method === 'pay_later' ? 'pay_later' : payWith, expectedTotal: e?.total ?? null, idempotencyKey: idem.current }),
+    onSuccess: (b) => { qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); navigate(`/events/bookings/${b.id}`, { replace: true, state: { justBooked: true, onlinePayment: b.onlinePayment } }); },
     onError: (err) => {
       if (err instanceof ApiError && ['price_changed', 'not_bookable'].includes(err.code)) { qc.invalidateQueries({ queryKey: ['eventhub', 'estimate'] }); idem.current = newKey(); }
       toast(err instanceof ApiError ? err.message : 'Couldn’t book.', 'error');
@@ -138,17 +140,17 @@ export function EventBookPage() {
             <h2 className="ev-h2">Payment</h2>
             <div className="ev-addrs" role="radiogroup" aria-label="Payment method">
               <button type="button" role="radio" aria-checked={method === 'wallet'} className={`ev-addr${method === 'wallet' ? ' is-on' : ''}`} onClick={() => setMethod('wallet')}>
-                <Icon name="wallet" size={16} /><span><strong>Click. Wallet</strong><span className="small ev-muted">Pay now and confirm{balance != null ? ` · balance ${formatMoney(String(balance))}` : ''}</span></span>
+                <Icon name="card" size={16} /><span><strong>Pay now</strong><span className="small ev-muted">Wallet, UPI, card or net banking · confirmed right away</span></span>
               </button>
               <button type="button" role="radio" aria-checked={method === 'pay_later'} disabled={!e.payLaterAllowed} className={`ev-addr${method === 'pay_later' ? ' is-on' : ''}`} onClick={() => setMethod('pay_later')}>
                 <Icon name="clock" size={16} /><span><strong>Hold now, pay later</strong><span className="small ev-muted">{e.payLaterAllowed ? 'Pay from your wallet up to 2 days before the event, or the date is released' : 'Not available this close to the event'}</span></span>
               </button>
             </div>
-            {short && <p className="small">Not enough wallet balance. <Link to="/wallet" className="ev-link">Add money</Link>{e.payLaterAllowed ? ' or hold now and pay later.' : '.'}</p>}
-            <p className="small ev-muted">Card and UPI aren’t available yet.</p>
+            {method === 'wallet' && <PayMethodPicker total={e.total} value={payWith} onChange={setPayWith} />}
+            {short && payWith === 'wallet' && <p className="small">Not enough wallet balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet" className="ev-link">Add money</Link>{e.payLaterAllowed ? ' or hold now and pay later.' : '.'}</> : e.payLaterAllowed ? ' Hold now and pay later.' : ''}</p>}
           </section>
           {!e.bookable && <p className="ev-note" role="status"><Icon name="alert" size={14} /> {e.problem}</p>}
-          <Button block loading={book.isPending} disabled={!e.bookable || short || est.isFetching} onClick={() => book.mutate()}>
+          <Button block loading={book.isPending} disabled={!e.bookable || (short && payWith === 'wallet') || est.isFetching} onClick={() => book.mutate()}>
             Confirm Booking · {formatMoney(e.total)}
           </Button>
         </>

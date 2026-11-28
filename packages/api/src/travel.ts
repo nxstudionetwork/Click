@@ -1,5 +1,6 @@
 import type { HttpClient } from './http';
 import type { ISODateTime, Money, UUID } from './types';
+import type { PaymentIntent } from './money';
 
 /** Click. Travel (apps/travel): bus, train and flight. Availability, fares, seats and policies all come from the server. */
 
@@ -80,6 +81,8 @@ export interface TravelBookingDetail extends TravelBookingSummary {
   cancellation: { allowed: boolean; fee: Money | null; refund: Money | null; feePercent: number | null; note: string; refundTo?: string };
   canPay: boolean; hasTicket: boolean; cancelReason: string; canRate: boolean; rating: { rating: number; comment: string } | null;
   tickets: { id: UUID; reference: string; status: string }[]; points: number; modification: string; paymentError?: string;
+  /** Set right after booking / paying by UPI, card or net banking: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
 }
 export interface TravelTicket {
   number: string; pnr: string; mode: TravelMode; modeLabel: string; operator: string; service: string; className: string; vehicle: string;
@@ -89,7 +92,7 @@ export interface TravelTicket {
   code: string | null; codeNote: string;
 }
 export interface TravelBookInput extends TravelReviewInput {
-  contactPhone: string; contactEmail?: string; expectedTotal?: Money | null; idempotencyKey: string; tripRef?: string; saveTravellers?: boolean;
+  contactPhone: string; contactEmail?: string; paymentMethod?: 'wallet' | 'upi' | 'card' | 'netbanking'; expectedTotal?: Money | null; idempotencyKey: string; tripRef?: string; saveTravellers?: boolean;
 }
 export interface SavedTraveller { id: UUID; name: string; age: number; gender: 'female' | 'male' | 'other'; berthPreference: string }
 export interface RecentTravelSearch {

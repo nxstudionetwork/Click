@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type PaymentIntent } from '@click/api';
+import { HeldBookingPayment, type PayMethod } from '../features/payments/BookingPay';
 import { Button, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDay, fmtSlot, STATUS_TONE } from '../features/bookings/parts';
@@ -10,15 +11,6 @@ import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
 const REASONS = ['Plans changed', 'Booked the wrong date', 'Weather', 'Health', 'Other'];
-
-function Countdown({ until, onDone }: { until: string; onDone: () => void }) {
-  const [left, setLeft] = useState(() => Math.max(0, new Date(until).getTime() - Date.now()));
-  useEffect(() => {
-    const t = setInterval(() => { const l = Math.max(0, new Date(until).getTime() - Date.now()); setLeft(l); if (!l) { clearInterval(t); onDone(); } }, 1000);
-    return () => clearInterval(t);
-  }, [until, onDone]);
-  return <strong>{Math.floor(left / 60000)}:{String(Math.floor((left % 60000) / 1000)).padStart(2, '0')}</strong>;
-}
 
 /** Confirmation and booking details for a temple / attraction / experience: the entry code the provider verifies,
  *  visit instructions, payment and refund status, policy-based cancellation, support, and a review after the visit. */
@@ -34,9 +26,13 @@ export function ExperienceBookingPage() {
   const [reason, setReason] = useState(REASONS[0]!);
   const [stars, setStars] = useState(0);
   const [comment, setComment] = useState('');
+  const [intent, setIntent] = useState<PaymentIntent | null>(() => (location.state as { onlinePayment?: PaymentIntent } | null)?.onlinePayment ?? null);
   const act = useMutation({
     mutationFn: ({ action, body }: { action: 'pay' | 'cancel' | 'review'; body: object; done: string }) => api.bookings.act(id, action, body),
-    onSuccess: (b, v) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['bookings'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast(v.done); },
+    onSuccess: (b, v) => {
+      qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['bookings'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
+      if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
+    },
     onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
   });
   if (q.isError) return <div className="bk-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
@@ -52,11 +48,9 @@ export function ExperienceBookingPage() {
           <h1>Booking confirmed</h1><p className="bk-muted">Booking ID <strong>{b.number}</strong> · a confirmation is in your notifications.</p></section>
       )}
       {b.canPay && b.holdExpiresAt && (
-        <section className="bk-hold" role="alert"><h2>Payment wasn’t completed</h2>
-          <p className="small">{st?.paymentError || 'Your payment didn’t go through.'} Your places are held for <Countdown until={b.holdExpiresAt} onDone={() => q.refetch()} />.</p>
-          <div className="bk-row2"><Link to="/wallet" className="btn btn--secondary">Add money</Link>
-            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: {}, done: 'Paid — booking confirmed' })}>Try again · {formatMoney(b.total)}</Button></div>
-        </section>
+        <HeldBookingPayment total={b.total} holdExpiresAt={b.holdExpiresAt} intent={intent} paying={act.isPending} onSettled={() => q.refetch()}
+          message={intent ? undefined : st?.paymentError}
+          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — booking confirmed' })} />
       )}
       {b.status === 'failed' && <p className="bk-alert"><Icon name="alert" size={14} /> Payment wasn’t completed in time, so the places were released. Nothing was charged.</p>}
 

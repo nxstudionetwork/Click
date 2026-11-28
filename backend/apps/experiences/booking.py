@@ -285,6 +285,8 @@ def book(customer, data: dict) -> tuple[ExperienceBooking, bool, str]:
         b.payment_status = ExperienceBooking.PaymentStatus.FREE
         b.save(update_fields=["payment_status", "updated_at"])
         return _confirm(b, f"Confirmed · {when} · no payment needed"), True, ""
+    if data.get("payment_method") in ("upi", "card", "netbanking"):
+        return b, True, ""  # held; the app starts the online payment next
     error = ""
     try:
         with transaction.atomic():
@@ -306,7 +308,9 @@ def _confirm(b: ExperienceBooking, note: str) -> ExperienceBooking:
 
 
 @transaction.atomic
-def pay(b: ExperienceBooking) -> ExperienceBooking:
+def pay(b: ExperienceBooking, online=None) -> ExperienceBooking:
+    """Pay from the Click. Wallet, or confirm with an online payment the provider already captured (`online`)."""
+    from apps.payments.gateway import LABEL
     from apps.payments.models import Payment, PaymentMethod
     from apps.wallet import services as wallet
 
@@ -315,13 +319,14 @@ def pay(b: ExperienceBooking) -> ExperienceBooking:
         raise ConflictError("There’s nothing to pay on this booking.", code="not_payable")
     if b.hold_expires_at and b.hold_expires_at <= timezone.now():
         raise ConflictError("The hold on these places expired. Choose a slot again.", code="hold_expired")
-    payment = Payment.objects.create(experience_booking=b, method=PaymentMethod.WALLET, amount=b.total, currency=b.currency)
-    wallet.pay(b.customer, b.total, payment, f"Booking {b.number}")
-    payment.status = Payment.Status.CAPTURED
-    payment.save(update_fields=["status", "updated_at"])
+    if online is None:
+        payment = Payment.objects.create(experience_booking=b, method=PaymentMethod.WALLET, amount=b.total, currency=b.currency)
+        wallet.pay(b.customer, b.total, payment, f"Booking {b.number}")
+        payment.status = Payment.Status.CAPTURED
+        payment.save(update_fields=["status", "updated_at"])
     b.payment_status = ExperienceBooking.PaymentStatus.PAID
     b.save(update_fields=["payment_status", "updated_at"])
-    return _confirm(b, f"Paid ₹{b.total:,.2f} from Click. Wallet")
+    return _confirm(b, f"Paid ₹{b.total:,.2f} " + (f"by {LABEL.get(online.method, online.method)}" if online else "from Click. Wallet"))
 
 
 def expire_holds() -> int:

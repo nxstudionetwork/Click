@@ -460,7 +460,7 @@ class BookInput(serializers.Serializer):
     guests = serializers.IntegerField(min_value=1, max_value=100000, required=False, allow_null=True)
     addon_ids = serializers.ListField(child=serializers.UUIDField(), required=False, default=list, max_length=20)
     optional_items = serializers.ListField(child=serializers.CharField(max_length=10), required=False, default=list, max_length=30)
-    payment_method = serializers.ChoiceField(choices=["wallet", "pay_later"], required=False, default="wallet")
+    payment_method = serializers.ChoiceField(choices=["wallet", "pay_later", "upi", "card", "netbanking"], required=False, default="wallet")
     expected_total = serializers.DecimalField(max_digits=12, decimal_places=2, required=False, allow_null=True)
     idempotency_key = serializers.CharField(max_length=64, required=False)
 
@@ -504,8 +504,20 @@ class BookingsView(APIView):
         s.is_valid(raise_exception=True)
         if not s.validated_data.get("idempotency_key"):
             raise DomainError("Missing idempotency key.", code="validation_error")
+        method = s.validated_data.get("payment_method") or "wallet"
+        if method in ("upi", "card", "netbanking"):
+            from apps.payments.gateway import available_methods
+
+            if method not in available_methods():  # checked before the date is taken
+                raise DomainError("Online payment isn’t available right now. Choose another way to pay.", code="online_payment_unavailable", status_code=503)
         b, created = lifecycle.book(request.user.customer_profile, s.validated_data)
-        return Response(booking_out(_own_bookings(request).get(pk=b.pk), request, True), status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+        payment = None
+        if created and method in ("upi", "card", "netbanking"):
+            from apps.payments.gateway import start_for_booking
+
+            payment = start_for_booking(b, method)
+        return Response({**booking_out(_own_bookings(request).get(pk=b.pk), request, True), "online_payment": payment},
+                        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
 
 class ReviewInput(serializers.Serializer):
@@ -532,6 +544,12 @@ class BookingActionView(APIView):
     def post(self, request, pk, action):
         b = get_object_or_404(_own_bookings(request), pk=pk)
         if action == "pay":
+            method = str(request.data.get("method") or "wallet")
+            if method in ("upi", "card", "netbanking"):
+                from apps.payments.gateway import start_for_booking
+
+                payment = start_for_booking(b, method)
+                return Response({**booking_out(_own_bookings(request).get(pk=pk), request, True), "online_payment": payment})
             lifecycle.pay(b)
         elif action == "cancel":
             reason = str(request.data.get("reason") or "").strip()

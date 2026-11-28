@@ -151,7 +151,7 @@ export function ShowtimeCheckoutPage() {
         </div>
         {err && (
           <p className="small" role="alert" style={{ color: '#ffb4c0' }}>
-            {err.message}{err.code === 'insufficient_wallet_balance' ? ' Choose “Pay at the cinema” or add money to your wallet.' : ''}
+            {err.message}{err.code === 'insufficient_wallet_balance' ? (wallet.data?.topUpAvailable ? ' Choose “Pay at the cinema” or add money to your wallet.' : ' Choose “Pay at the cinema” instead.') : ''}
             {err.code === 'hold_expired' || err.code === 'hold_not_found' ? <> <Link to={showId ? `/shows/${showId}` : '/showtime'} style={{ textDecoration: 'underline' }}>Choose seats again</Link></> : null}
           </p>
         )}

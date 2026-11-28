@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError } from '@click/api';
+import { ApiError, type PaymentIntent } from '@click/api';
+import { HeldBookingPayment, type PayMethod } from '../features/payments/BookingPay';
 import { Button, ErrorState, Icon, Sheet, Skeleton, useToast } from '../components/ui';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { fmtDay, HotelImage, STATUS_TONE } from '../features/hotels/parts';
@@ -12,16 +13,6 @@ import { formatMoney } from '../lib/format';
 const REASONS = ['Plans changed', 'Found another stay', 'Dates changed', 'Booked by mistake', 'Other'];
 const ASPECTS = [['cleanliness', 'Cleanliness'], ['location', 'Location'], ['comfort', 'Comfort'], ['facilities', 'Facilities'], ['staff', 'Staff'], ['value', 'Value']] as const;
 const osmDir = (lat: number, lng: number) => `https://www.openstreetmap.org/directions?to=${lat}%2C${lng}`;
-
-function Countdown({ until, onDone }: { until: string; onDone: () => void }) {
-  const [left, setLeft] = useState(() => Math.max(0, new Date(until).getTime() - Date.now()));
-  useEffect(() => {
-    const t = setInterval(() => { const l = Math.max(0, new Date(until).getTime() - Date.now()); setLeft(l); if (!l) { clearInterval(t); onDone(); } }, 1000);
-    return () => clearInterval(t);
-  }, [until, onDone]);
-  const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-  return <strong aria-live="off">{m}:{String(s).padStart(2, '0')}</strong>;
-}
 
 /** Confirmation and booking details: status from the server, payment retry while the room is held, policy-based
  *  cancellation with the exact refund, receipt, directions, support and a verified review after the stay. */
@@ -38,9 +29,13 @@ export function HotelBookingPage() {
   const [reason, setReason] = useState(REASONS[0]!);
   const [rv, setRv] = useState<{ overall: number; cleanliness: number; location: number; comfort: number; facilities: number; staff: number; value: number }>({ overall: 0, cleanliness: 8, location: 8, comfort: 8, facilities: 8, staff: 8, value: 8 });
   const [comment, setComment] = useState('');
+  const [intent, setIntent] = useState<PaymentIntent | null>(() => (location.state as { onlinePayment?: PaymentIntent } | null)?.onlinePayment ?? null);
   const act = useMutation({
     mutationFn: ({ action, body }: { action: 'pay' | 'cancel' | 'review'; body: object; done: string }) => api.hotels.act(id, action, body),
-    onSuccess: (b, v) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['hotels'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast(v.done); },
+    onSuccess: (b, v) => {
+      qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['hotels'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
+      if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
+    },
     onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
   });
 
@@ -61,14 +56,9 @@ export function HotelBookingPage() {
         </section>
       )}
       {b.canPay && b.holdExpiresAt && (
-        <section className="ht-hold" role="alert">
-          <h2>Payment not completed</h2>
-          <p className="small">{st?.paymentError || 'Your payment didn’t go through.'} The room is held for you for <Countdown until={b.holdExpiresAt} onDone={() => q.refetch()} />.</p>
-          <div className="ht-row2">
-            <Link to="/wallet" className="btn btn--secondary">Add money</Link>
-            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: {}, done: 'Paid — booking confirmed' })}>Retry payment · {formatMoney(b.total)}</Button>
-          </div>
-        </section>
+        <HeldBookingPayment what="stay" total={b.total} holdExpiresAt={b.holdExpiresAt} message={intent ? undefined : st?.paymentError} intent={intent}
+          paying={act.isPending} onSettled={() => q.refetch()}
+          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — booking confirmed' })} />
       )}
 
       <header className="ht-bkhead">

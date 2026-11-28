@@ -1,5 +1,6 @@
 import type { HttpClient } from './http';
 import type { ISODateTime, Money, UUID } from './types';
+import type { PaymentIntent } from './money';
 
 /** Click. Hotels (apps/hotels on the backend). Prices, availability, ratings and policies all come from the server. */
 
@@ -74,10 +75,12 @@ export interface HotelBookingDetail extends HotelBookingSummary {
   cancellation: { allowed: boolean; fee: Money | null; refund: Money | null; note: string }; canPay: boolean; canReview: boolean;
   review: { overall: number; comment: string } | null; cancelReason: string; tickets: { id: UUID; reference: string; status: string }[]; modification: string;
   paymentError?: string;
+  /** Set right after booking / paying by UPI, card or net banking: the payment to complete. */
+  onlinePayment?: PaymentIntent | null;
 }
 export interface HotelBookInput extends StayQuery {
   rateId: UUID; coupon?: string; guestName: string; guestEmail?: string; guestPhone: string; otherGuests?: string[]; specialRequests?: string;
-  paymentMode?: 'pay_now' | 'at_property'; expectedTotal?: Money | null; idempotencyKey: string;
+  paymentMode?: 'pay_now' | 'at_property'; paymentMethod?: 'wallet' | 'upi' | 'card' | 'netbanking'; expectedTotal?: Money | null; idempotencyKey: string;
 }
 export interface SavedHotel {
   id: UUID; name: string; typeLabel: string; starRating: number | null; area: string; destination: string; imageUrl: string; accent: string;
