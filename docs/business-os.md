@@ -368,6 +368,12 @@ permission module (existing `partners.partner.*`, `partners.verification.*`, `pa
 - **Supplier portal** (`/partners/portal`): an external account (Identity & Access) linked through `ExternalUser` sees
   only its own organization's purchase orders, documents and performance, and can confirm or propose changes to its
   own POs (changes go back to Procurement). Partner app users remain `PartnerMembership` in the partner app.
+- **Linked records:** `/organizations/<id>/graph` lists each relationship with the orders, settlements, marketplace
+  transactions, purchase orders and shipments it runs. Each block is read from its own module and shown only with that
+  module's view permission.
+- **Controlled import:** organizations CSV (`legal_name` required, any organization field). A dry run comes first and
+  writes nothing. Rows are validated like the form; possible duplicates are listed and skipped, never merged. The import is audited.
+- Active relationships missing a document their compliance rules require are listed on Compliance and raise an alert.
 - Job: `python manage.py os_relationship_jobs` daily (link new records, expire documents, refresh scorecards, detect
   anomalies).
 
