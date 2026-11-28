@@ -13,6 +13,7 @@ vi.mock('../../lib/api', () => ({
   },
 }));
 const { PayMethodPicker } = await import('./BookingPay');
+const { api } = await import('../../lib/api');
 
 function Harness({ total }: { total: string }) {
   const [m, setM] = useState<'wallet' | 'upi' | 'card' | 'netbanking'>('wallet');
@@ -33,5 +34,12 @@ describe('PayMethodPicker', () => {
     renderWithProviders(<Harness total="100.00" />);
     expect(await screen.findByText(/Balance ₹150/)).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Click\. Wallet/ })).toBeChecked();
+  });
+
+  it('starts on the customer’s saved default method when it is offered', async () => {
+    vi.mocked(api.money.payments.overview).mockResolvedValueOnce({ defaultMethod: 'card', onlineMethods: { available: true, testMode: true, where: '', note: '',
+      methods: [{ code: 'upi', label: 'UPI' }, { code: 'card', label: 'Card' }] } } as never);
+    renderWithProviders(<Harness total="100.00" />);
+    expect(await screen.findByRole('radio', { name: /Card/ })).toBeChecked();
   });
 });

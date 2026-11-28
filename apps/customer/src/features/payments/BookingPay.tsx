@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import type { PaymentIntent } from '@click/api';
 import { Button, Icon } from '../../components/ui';
 import { useWallet } from '../wallet/useWallet';
@@ -18,10 +19,15 @@ export function PayMethodPicker({ total, value, onChange, name = 'pay-method' }:
   const balance = wallet.data ? Number(wallet.data.balance) : null;
   const short = balance != null && balance < Number(total);
   const methods = online?.available ? online.methods : [];
-  // Suggest a method that can actually pay: online when the wallet is short.
+  const overview = useQueryClient().getQueryData<{ defaultMethod?: string }>(['payments', 'overview']);
+  const preferred = overview?.defaultMethod;
+  // Start on the customer's saved default (Account → Payments) when it's offered here; otherwise suggest a method that
+  // can actually pay: online when the wallet is short.
   useEffect(() => {
-    if (value === 'wallet' && short && methods[0]) onChange(methods[0].code as PayMethod);
-  }, [short, methods.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (value !== 'wallet') return;
+    if (preferred && preferred !== 'wallet' && methods.some((m) => m.code === preferred)) onChange(preferred as PayMethod);
+    else if (short && methods[0]) onChange(methods[0].code as PayMethod);
+  }, [short, methods.length, preferred]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="paypick" role="radiogroup" aria-label="How to pay">

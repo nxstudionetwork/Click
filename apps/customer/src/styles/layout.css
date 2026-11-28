@@ -153,3 +153,11 @@
 .backbar__btn:active { transform: scale(.94); }
 .backbar__trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; font-size: var(--fs-sm); color: var(--c-ink-3); }
 .backbar__trail a { color: var(--c-ink-2); font-weight: 600; }
+
+/* Smallest phones (≤ 360px): logo + four header actions must fit without sideways scrolling. */
+@media (max-width: 360px) {
+  .header__bar { gap: var(--s-2); padding: 0 12px; }
+  .header__actions { gap: 0; }
+  .header__actions .icon-btn { width: 38px; height: 38px; }
+  .header__actions .avatar { width: 34px; height: 34px; }
+}
