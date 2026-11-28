@@ -1,0 +1,2402 @@
+# CLICK. CUSTOMER APP — SHOPPING PAGE
+## Full Production Shopping Marketplace Implementation Prompt
+
+We are now implementing the **Shopping page** of the Click. Customer App.
+
+This is a major Click. service and must be built as a **real production-ready shopping marketplace**, NOT as a landing page, UI mockup, static product grid, MVP, or fake e-commerce screen.
+
+The goal is to make the customer feel:
+
+> **“I can find almost anything I need here.”**
+
+and:
+
+> **“I want to keep browsing.”**
+
+The Shopping experience should combine:
+
+- marketplace discovery
+- powerful search
+- category exploration
+- personalized recommendations
+- deals
+- product comparison
+- trusted product information
+- wishlist
+- cart
+- checkout
+- delivery
+- orders
+- reviews
+- offers
+- recommendations
+- Click. AI/Buddy integration
+
+Take useful interaction/product principles from **Amazon, Flipkart and Meesho**, but DO NOT copy their branding, exact layout, colors, wording, visual identity or UI.
+
+Click. must have its own premium shopping experience.
+
+---
+
+# 1. IMPORTANT — THIS PAGE MUST LOOK DIFFERENT FROM FOOD AND RIDE
+
+We are intentionally creating different visual identities for Click.'s major services.
+
+### Food
+
+Discovery + restaurant feed.
+
+### Ride
+
+Map + route + booking console.
+
+### Shopping
+
+**Marketplace + discovery + product exploration.**
+
+Do NOT simply reuse the Food page and replace restaurant cards with product cards.
+
+Shopping needs its own visual architecture.
+
+The customer should immediately feel:
+
+**“I entered Click. Shopping.”**
+
+---
+
+# 2. FIRST — INSPECT THE EXISTING CLICK PROJECT
+
+Before making changes:
+
+Inspect the existing repository and understand:
+
+- Customer App
+- React + TypeScript
+- routing
+- global header
+- bottom navigation
+- Home
+- Food
+- Ride
+- Explore
+- Profile
+- authentication
+- Firebase Phone Authentication
+- customer identity
+- API client
+- Django backend
+- PostgreSQL
+- existing product models
+- categories
+- inventory
+- sellers/partners
+- stores
+- cart
+- checkout
+- payments
+- addresses
+- offers
+- wishlist
+- orders
+- reviews
+- notifications
+- Activity
+- Buddy/AI
+- Buzz
+- image/media handling
+- existing design system
+- existing theme system
+
+If Shopping already exists partially:
+
+**EXTEND IT.**
+
+Do not throw away working functionality.
+
+Do not create duplicate:
+
+- product systems
+- category systems
+- cart
+- wishlist
+- checkout
+- payments
+- orders
+- API clients
+- authentication
+- customer profiles
+- global headers
+- bottom navigation
+
+Reuse existing architecture.
+
+---
+
+# 3. SHOPPING BRAND DIRECTION
+
+Shopping should use a distinctive **premium marketplace theme**.
+
+Do NOT use Food's orange.
+
+Do NOT use Ride's blue/cyan.
+
+Shopping should have its own visual language.
+
+Recommended direction:
+
+### Base
+
+- deep charcoal
+- graphite
+- dark slate
+- premium neutral surfaces
+
+### Shopping accent
+
+Use a sophisticated combination of:
+
+- violet
+- indigo
+- electric purple
+- subtle magenta
+- premium neutral highlights
+
+Use accents carefully.
+
+The page should NOT become purple everywhere.
+
+Use accent colors for:
+
+- selected categories
+- CTA
+- offer highlights
+- price/deal indicators
+- active filters
+- badges
+- wishlist state
+- shopping visual accents
+
+The result should feel:
+
+**premium + modern + exciting + trustworthy + commercial**
+
+---
+
+# 4. THE SHOPPING PAGE SHOULD CREATE A “BUYING MOOD”
+
+The customer should not feel like they are opening a boring product database.
+
+The page should communicate:
+
+> **Discover something you want.**
+
+> **Find something you need.**
+
+> **Find something you didn't know you wanted.**
+
+This means the Shopping page must support BOTH:
+
+### Intent-driven shopping
+
+Customer knows exactly what they want.
+
+Example:
+
+> iPhone 17 case
+
+### Discovery-driven shopping
+
+Customer is simply browsing.
+
+Example:
+
+> Trending now  
+> Under ₹499  
+> Home upgrades  
+> Weekend finds  
+> Best sellers  
+> New arrivals
+
+This discovery approach is important because major marketplaces increasingly combine search with personalized product feeds and recommendation-led browsing. Meesho explicitly describes its discovery-led personalized feed and infinite scrolling approach.
+
+---
+
+# 5. FIXED CLICK HEADER
+
+Use the existing Click. global header.
+
+Keep it fixed/sticky.
+
+Do NOT create an unrelated Shopping header.
+
+Header should preserve Click. identity and existing functionality.
+
+Use the appropriate existing controls:
+
+- Click. logo
+- location
+- Buddy
+- notifications
+- profile
+- cart where appropriate
+
+If cart is already part of the global header architecture, use it.
+
+Do not duplicate cart icons unnecessarily.
+
+---
+
+# 6. SHOPPING INTRODUCTION
+
+Immediately below the fixed header:
+
+Show:
+
+# Shopping
+
+Then a short premium statement.
+
+Possible default:
+
+> **Everything you want. One Click. away.**
+
+Other acceptable data-driven campaign messages:
+
+> **Find it. Love it. Click it.**
+
+> **Discover more. Shop smarter.**
+
+> **From everyday essentials to something extraordinary.**
+
+Keep the title clear.
+
+Do not turn the introduction into a huge marketing hero.
+
+The customer should quickly reach products.
+
+---
+
+# 7. SHOPPING HERO — DIFFERENT FROM FOOD
+
+Shopping should have a **large visual commerce discovery panel** directly after the introduction.
+
+This is the first major visual section.
+
+Use real supplied/approved shopping imagery.
+
+DO NOT generate AI product images.
+
+The hero can contain:
+
+- campaign image
+- shopping message
+- deal
+- category/product visual
+- CTA
+- limited-time campaign
+
+Example:
+
+```text
+┌─────────────────────────────────────────┐
+│                                         │
+│     DISCOVER SOMETHING NEW              │
+│                                         │
+│     Everyday picks                      │
+│     made for you.                       │
+│                                         │
+│     [ Shop now ]                        │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+The hero should be **data-driven**.
+
+Do not hard-code one permanent banner.
+
+Allow campaigns to change from backend data.
+
+Possible campaign types:
+
+- festival
+- electronics
+- fashion
+- home
+- beauty
+- back-to-school
+- everyday essentials
+- seasonal
+- partner campaign
+
+---
+
+# 8. HERO BEHAVIOR
+
+When Shopping is opened:
+
+show the current campaign.
+
+If multiple active campaigns exist:
+
+rotate/change them in a controlled way.
+
+Do NOT make it a distracting auto-scrolling carousel.
+
+Use:
+
+- smooth transition
+- clear CTA
+- accessible controls
+- campaign priority
+- start/end dates
+- active status
+
+Backend controls which campaign is active.
+
+Do not show expired campaigns.
+
+---
+
+# 9. SHOPPING SEARCH — MAJOR FEATURE
+
+After the hero, create the primary Shopping search experience.
+
+This should be one of the strongest elements on the page.
+
+Placeholder:
+
+> **Search products, brands & categories**
+
+Include professional controls where supported:
+
+- Search
+- Voice
+- Camera/image search
+- AI/Buddy
+
+Shopping search should support:
+
+### Text search
+
+Example:
+
+> wireless headphones
+
+### Brand search
+
+> Nike
+
+### Category search
+
+> kitchen
+
+### Natural language
+
+> best headphones under 2000
+
+### Voice
+
+Customer can speak the query.
+
+### Image search
+
+Customer can upload/capture an image and search for visually similar products **if image search is actually implemented**.
+
+Do NOT create a fake camera button that does nothing.
+
+Meesho currently highlights text, voice and image search as part of its shopping experience, including multilingual query handling. Use this as inspiration for Click. while implementing Click's own architecture.
+
+---
+
+# 10. SEARCH EXPERIENCE
+
+When the customer taps Search:
+
+Open a premium Shopping search interface.
+
+Show:
+
+### Recent searches
+
+only from real customer history.
+
+### Trending searches
+
+from backend data.
+
+### Suggested searches
+
+based on query.
+
+### Popular categories
+
+from real category data.
+
+As the customer types:
+
+show suggestions such as:
+
+```text
+wireless headphones
+wireless earbuds
+wireless keyboard
+wireless mouse
+```
+
+Do not expose internal/debug information.
+
+---
+
+# 11. SMART SEARCH
+
+Shopping search should eventually support intelligent interpretation.
+
+Examples:
+
+Customer types:
+
+> black shirt under 1000
+
+Interpret:
+
+- category = shirts
+- color = black
+- price ≤ ₹1000
+
+Customer types:
+
+> gift for 10 year old boy
+
+Interpret:
+
+- recipient
+- age
+- relevant categories
+
+Customer types:
+
+> kitchen items for new home
+
+Interpret:
+
+- kitchen
+- home
+- multiple relevant products
+
+Do not pretend AI understands everything if the backend doesn't.
+
+Create a proper search/query interpretation service boundary.
+
+Buddy can later use the same search architecture.
+
+---
+
+# 12. CATEGORY DISCOVERY
+
+After search, show a visually strong **Shop by Category** section.
+
+Unlike Food's horizontal cuisine categories, Shopping should have **visual category tiles**.
+
+Examples:
+
+- Electronics
+- Fashion
+- Home & Kitchen
+- Beauty
+- Grocery
+- Mobiles & Accessories
+- Appliances
+- Furniture
+- Books
+- Sports
+- Toys & Games
+- Automotive
+- Baby & Kids
+- Health & Personal Care
+- Jewellery
+- Footwear
+- Bags
+- Office & Stationery
+- Pet Supplies
+- Other supported categories
+
+IMPORTANT:
+
+Do NOT hard-code this list if a centralized category registry/database already exists.
+
+Use the real category system.
+
+Categories should be database/API-driven.
+
+---
+
+# 13. CATEGORY DESIGN
+
+Each category tile should have:
+
+- category image/icon
+- category name
+- subtle theme accent
+- clean typography
+- hover/tap state
+
+Use real category imagery where available.
+
+Do not use random AI images.
+
+Category images should be optimized.
+
+On mobile:
+
+2–4 columns depending on screen width.
+
+On tablet:
+
+3–5 columns.
+
+On desktop:
+
+5–8 depending on available width.
+
+---
+
+# 14. “JUST FOR YOU”
+
+Now introduce the personalized shopping area.
+
+Title:
+
+# Just for You
+
+This should feel like Click. is learning the customer's shopping interests.
+
+Recommendations can consider:
+
+- browsing history
+- previous purchases
+- wishlist
+- categories
+- price preferences
+- location
+- seasonal relevance
+- offers
+- product popularity
+
+But:
+
+**NEVER fabricate personalization.**
+
+If there isn't enough customer history:
+
+show meaningful general recommendations and transition toward personalization as data becomes available.
+
+---
+
+# 15. PRODUCT DISCOVERY FEED
+
+Shopping should have a **discovery-first product feed**.
+
+This is one of the major differences from Food.
+
+The customer should be able to continuously discover products.
+
+Use a responsive product grid.
+
+Mobile:
+
+**2-column product grid**
+
+Tablet:
+
+**3 columns**
+
+Desktop:
+
+**4–6 columns**
+
+depending on width.
+
+Products should load progressively.
+
+Do not render hundreds of products at once.
+
+---
+
+# 16. PRODUCT CARD
+
+Product cards must be premium.
+
+Each card can contain:
+
+- product image
+- wishlist button
+- brand
+- product name
+- rating
+- review count
+- current price
+- original price
+- discount
+- offer
+- delivery information
+- badge such as:
+  - Best Seller
+  - New
+  - Trending
+  - Limited Deal
+  - Top Rated
+
+Only show badges backed by actual data/rules.
+
+Do not fake ratings.
+
+Do not fake review counts.
+
+Do not fake discounts.
+
+---
+
+# 17. PRODUCT IMAGE EXPERIENCE
+
+Product imagery is extremely important.
+
+Use:
+
+- high-quality images
+- consistent aspect ratios
+- image lazy loading
+- multiple product images where available
+- proper fallback image
+
+Do not distort product images.
+
+Do not use low-quality stretched images.
+
+When the user taps a product image:
+
+open the product detail page.
+
+---
+
+# 18. DEALS SECTION
+
+Create a strong:
+
+# Deals for You
+
+section.
+
+This should visually create urgency without becoming spammy.
+
+Examples:
+
+- Limited-time deals
+- Price drops
+- Flash deals
+- Bundle offers
+- Buy more save more
+- Bank/payment offers where legitimately supported
+- Seller offers
+
+Each deal must have:
+
+- start time
+- end time
+- product
+- valid price
+- valid discount
+- inventory/availability
+
+No fake countdown timers.
+
+If there is a countdown:
+
+calculate it from backend campaign expiry.
+
+---
+
+# 19. “UNDER ₹499 / ₹999 / ₹1999”
+
+Create price-discovery sections where useful.
+
+Examples:
+
+### Great Finds Under ₹499
+
+### Smart Picks Under ₹999
+
+### Premium Picks Under ₹1999
+
+The thresholds should be configurable.
+
+These sections should use real product prices.
+
+Do not manually classify products in frontend code.
+
+---
+
+# 20. TRENDING NOW
+
+Create:
+
+# Trending Now
+
+Use real backend signals such as:
+
+- views
+- searches
+- purchases
+- wishlist activity
+- popularity
+- recent growth
+
+Do not fabricate trends.
+
+The ranking logic should be backend-driven.
+
+---
+
+# 21. BEST SELLERS
+
+Create:
+
+# Best Sellers
+
+Use actual purchase/order signals.
+
+Product ranking should come from backend logic.
+
+Do not hard-code “Best Seller”.
+
+---
+
+# 22. NEW ARRIVALS
+
+Create:
+
+# New Arrivals
+
+Use actual product creation/listing dates.
+
+Support:
+
+- latest products
+- new brands
+- new categories
+
+---
+
+# 23. BRANDS
+
+Create a premium brand discovery section.
+
+Possible layout:
+
+horizontal brand cards/logos.
+
+Only display real brands available in Click's marketplace.
+
+Do not imply an external brand partnership unless one exists.
+
+Allow:
+
+**View all brands**
+
+---
+
+# 24. PERSONALIZED SECTIONS
+
+The page should eventually support dynamic sections such as:
+
+- Because you viewed…
+- Buy again
+- You may also like
+- Similar to your wishlist
+- Frequently bought together
+- Recommended for you
+- Trending near you
+- New in your favorite categories
+
+These should be generated from real customer/product data.
+
+Do not show empty personalization sections.
+
+If there is insufficient data, replace them with useful general discovery sections.
+
+---
+
+# 25. PRODUCT DETAIL PAGE
+
+Clicking a product must open a dedicated Product Detail page.
+
+It should include:
+
+### Product gallery
+
+Multiple images.
+
+### Product title
+
+### Brand
+
+### Rating
+
+### Reviews
+
+### Price
+
+### Discount
+
+### Offers
+
+### Delivery information
+
+### Availability
+
+### Variants
+
+Examples:
+
+- size
+- color
+- storage
+- quantity
+- pack size
+
+depending on product.
+
+### Seller
+
+Show seller information where applicable.
+
+### Product details
+
+### Specifications
+
+### Description
+
+### Reviews
+
+### Questions/answers if supported
+
+### Similar products
+
+### Frequently bought together
+
+### Add to Cart
+
+### Buy Now
+
+---
+
+# 26. TRUST ELEMENTS
+
+Shopping must feel safe.
+
+Where actually supported, show:
+
+- verified seller
+- return policy
+- replacement policy
+- delivery estimate
+- secure payment
+- COD availability
+- product authenticity indicators
+- seller rating
+- warranty
+
+Do not invent guarantees.
+
+Use real policies from backend/product configuration.
+
+---
+
+# 27. PRICE PRESENTATION
+
+Price should be extremely clear.
+
+Example:
+
+```text
+₹1,499
+
+₹2,499
+40% off
+
++ applicable offer
+```
+
+Use proper formatting.
+
+Do not manipulate prices visually.
+
+Original price must be a genuine reference price from product data.
+
+---
+
+# 28. PRODUCT VARIANTS
+
+If a product has variants:
+
+allow selection before adding to cart.
+
+Example:
+
+```text
+Color
+● Black
+○ White
+○ Blue
+
+Size
+S
+M
+L
+XL
+```
+
+Availability must update dynamically.
+
+Do not allow unavailable variants to be purchased.
+
+---
+
+# 29. WISHLIST
+
+Wishlist must use the existing Click. Wishlist system.
+
+Customer can:
+
+- save product
+- remove product
+- view Wishlist
+- move product to cart
+- open product
+
+Do not create a Shopping-only wishlist.
+
+---
+
+# 30. CART
+
+Use the existing Click. cart system.
+
+Shopping must integrate with the global cart architecture.
+
+Cart should support:
+
+- multiple sellers where architecture allows
+- products
+- variants
+- quantities
+- price
+- discounts
+- delivery
+- taxes
+- offers
+- final total
+
+If multi-seller checkout requires splitting shipments/orders:
+
+implement the proper backend architecture.
+
+Do not simply assume one seller.
+
+---
+
+# 31. ADD TO CART
+
+When customer clicks:
+
+### Add to Cart
+
+provide polished feedback.
+
+Example:
+
+**Added to Cart**
+
+with quick actions:
+
+- View Cart
+- Continue Shopping
+
+Do not redirect immediately unless product flow requires it.
+
+Cart count should update through shared state.
+
+---
+
+# 32. BUY NOW
+
+Buy Now should:
+
+1. validate product
+2. validate variant
+3. validate availability
+4. create/select cart context
+5. go to checkout
+
+Do not bypass backend validation.
+
+---
+
+# 33. CHECKOUT
+
+Shopping checkout should support:
+
+### Address
+
+- Home
+- Work
+- Other
+- Add new
+
+### Delivery
+
+where available:
+
+- standard
+- express
+- scheduled
+
+### Offers
+
+valid coupons/promotions.
+
+### Payment
+
+existing Click. payment architecture.
+
+### Order summary
+
+- products
+- quantities
+- variants
+- seller
+- delivery
+- discount
+- taxes
+- final total
+
+All totals must be validated server-side.
+
+---
+
+# 34. PAYMENT
+
+Do NOT fake payment success.
+
+Use existing Click. payment infrastructure.
+
+Support whatever legitimate payment methods are configured.
+
+Potentially:
+
+- online payment
+- wallet
+- supported payment methods
+- COD if enabled
+
+Do not expose technical payment details.
+
+---
+
+# 35. ORDER CREATION
+
+Backend must:
+
+1. authenticate customer
+2. resolve customer
+3. validate cart
+4. validate products
+5. validate variants
+6. validate seller
+7. validate inventory
+8. validate prices
+9. validate offers
+10. calculate totals
+11. create order
+12. create order items
+13. create payment/transaction
+14. reserve/update inventory
+15. create shipment/delivery information
+16. return order confirmation
+
+Prevent duplicate orders.
+
+Use idempotency protection.
+
+---
+
+# 36. ORDER STATUS
+
+Support appropriate states:
+
+```text
+Order Placed
+↓
+Payment Confirmed
+↓
+Confirmed
+↓
+Packed
+↓
+Shipped
+↓
+Out for Delivery
+↓
+Delivered
+```
+
+Where applicable:
+
+```text
+Cancelled
+Returned
+Refunded
+```
+
+Only display states that the backend actually supports.
+
+---
+
+# 37. DELIVERY ESTIMATION
+
+Show delivery estimate when available.
+
+Example:
+
+> Delivery by Thursday
+
+Do not claim an exact date without backend/logistics data.
+
+Location should influence delivery availability.
+
+---
+
+# 38. RETURNS / REFUNDS
+
+Product details and orders should show applicable return/refund information.
+
+Where supported:
+
+- return request
+- replacement
+- refund
+- reason
+- status
+- support
+
+Do not create a fake return button.
+
+---
+
+# 39. REVIEWS
+
+Customers should be able to review purchased products.
+
+Review system should support:
+
+- rating
+- text
+- optional images
+- verified purchase indicator
+- moderation
+- edit/delete where policy permits
+
+Only customers with legitimate purchase eligibility should be allowed to submit verified purchase reviews.
+
+---
+
+# 40. SHOPPING + BUZZ
+
+Shopping should integrate strongly with Click. Buzz.
+
+Buzz can show:
+
+- product videos
+- creator recommendations
+- product demonstrations
+- deals
+- fashion inspiration
+- home ideas
+- new products
+- partner content
+
+A product-related Buzz item should be **shoppable**.
+
+Example:
+
+```text
+Buzz
+ ↓
+Product video
+ ↓
+View Product
+ ↓
+Product Detail
+ ↓
+Add to Cart
+```
+
+This should feel native to Click.
+
+Do not create a separate commerce video system.
+
+---
+
+# 41. BUDDY + SHOPPING
+
+Buddy should become a major Shopping assistant.
+
+Examples:
+
+> “Find me wireless earbuds under ₹2,000.”
+
+> “I need a birthday gift for my sister under ₹1,500.”
+
+> “Show me black running shoes.”
+
+> “Find something similar to this.”
+
+> “Compare these two products.”
+
+> “Add this to my cart.”
+
+Buddy should be able to:
+
+- search
+- filter
+- compare
+- recommend
+- explain differences
+- open products
+- prepare cart actions
+
+But:
+
+**Customer must remain in control of purchase and payment.**
+
+Buddy must never silently place a paid order.
+
+Use the existing shared Click. AI architecture.
+
+Do not create a Shopping-only AI.
+
+---
+
+# 42. PRODUCT COMPARISON
+
+This is an important premium feature.
+
+Allow customers to compare compatible products.
+
+Example:
+
+```text
+Product A
+₹1,999
+4.4 ★
+Bluetooth 5.3
+30h battery
+
+Product B
+₹2,299
+4.5 ★
+Bluetooth 5.4
+40h battery
+```
+
+Comparison should use actual product attributes.
+
+Do not invent specifications.
+
+Allow:
+
+**Compare**
+
+from product cards/detail pages.
+
+---
+
+# 43. SEARCH FILTERS
+
+Shopping search results must have strong filtering.
+
+Possible filters:
+
+- Category
+- Brand
+- Price
+- Rating
+- Discount
+- Availability
+- Delivery
+- Size
+- Color
+- Material
+- Seller
+- Offers
+- Other category-specific attributes
+
+Do NOT show every filter for every product.
+
+Filters should dynamically depend on category.
+
+Example:
+
+Fashion:
+
+- Size
+- Color
+- Fabric
+
+Electronics:
+
+- Brand
+- Storage
+- RAM
+- Features
+
+Home:
+
+- Material
+- Dimensions
+
+Filters should come from backend/category configuration.
+
+---
+
+# 44. SORT
+
+Support:
+
+- Relevance
+- Popularity
+- Price low → high
+- Price high → low
+- Rating
+- Newest
+- Discount
+
+Use backend-supported sorting.
+
+---
+
+# 45. SEARCH RESULTS PAGE
+
+Search results should have:
+
+```text
+Search query
+↓
+Suggested correction
+↓
+Filters
+↓
+Sort
+↓
+Result count
+↓
+Product grid
+```
+
+Example:
+
+> Showing results for **wireless earbuds**
+
+Allow users to correct spelling/search.
+
+---
+
+# 46. CATEGORY PAGE
+
+Category pages should have their own layout.
+
+Example:
+
+```text
+Fashion
+↓
+Subcategories
+↓
+Campaign
+↓
+Trending
+↓
+Products
+```
+
+Category pages should support:
+
+- subcategories
+- filters
+- sorting
+- products
+- recommendations
+
+Do not make every category look identical if specialized layouts improve usability.
+
+---
+
+# 47. SHOPPING HOME PAGE CONTENT ORDER
+
+The default Shopping home should approximately follow:
+
+```text
+FIXED CLICK HEADER
+        ↓
+SHOPPING + QUOTE
+        ↓
+PREMIUM CAMPAIGN HERO
+        ↓
+SEARCH
+        ↓
+SHOP BY CATEGORY
+        ↓
+DEALS / LIMITED OFFERS
+        ↓
+JUST FOR YOU
+        ↓
+TRENDING NOW
+        ↓
+BEST SELLERS
+        ↓
+PRICE DISCOVERY
+        ↓
+NEW ARRIVALS
+        ↓
+POPULAR BRANDS
+        ↓
+PERSONALIZED PRODUCT FEED
+        ↓
+MORE DISCOVERY
+        ↓
+BUZZ SHOPPABLE CONTENT
+        ↓
+BOTTOM NAVIGATION
+```
+
+This is a guideline, not a rigid requirement.
+
+The backend should determine which sections actually have content.
+
+Do not show empty sections.
+
+---
+
+# 48. INFINITE DISCOVERY
+
+Shopping should support continuous browsing.
+
+When the customer reaches the end of the product feed:
+
+load more products.
+
+Use:
+
+- cursor pagination where possible
+- efficient queries
+- lazy loading
+- caching
+- duplicate prevention
+
+Do NOT load the entire catalog.
+
+---
+
+# 49. PERSONALIZATION ENGINE
+
+Design the architecture so Shopping can eventually use:
+
+- search history
+- product views
+- cart
+- wishlist
+- purchases
+- categories
+- price preferences
+- location
+- seasonality
+- trending data
+
+But respect privacy and authorization.
+
+Do not use sensitive data unnecessarily.
+
+---
+
+# 50. SELLER / MARKETPLACE ARCHITECTURE
+
+Shopping should be ready for multiple sellers.
+
+Conceptually:
+
+```text
+Click Shopping
+       ↓
+Product
+       ↓
+Seller
+       ↓
+Inventory
+       ↓
+Order
+       ↓
+Fulfillment
+```
+
+Do not make the product system dependent on one seller.
+
+Support:
+
+- seller
+- seller rating
+- seller inventory
+- seller status
+- product listing
+- product availability
+- seller-specific price
+- fulfillment
+
+Reuse the Partner App / Business OS architecture where appropriate.
+
+---
+
+# 51. DATABASE
+
+Use Django + PostgreSQL.
+
+Reuse existing models where available.
+
+Potential models:
+
+```text
+Product
+ProductVariant
+ProductImage
+Category
+Subcategory
+Brand
+Seller
+SellerProduct
+Inventory
+InventoryLocation
+Offer
+Coupon
+WishlistItem
+Cart
+CartItem
+ProductReview
+ProductQuestion
+Order
+OrderItem
+Payment
+Shipment
+Return
+Refund
+Recommendation
+Campaign
+Banner
+```
+
+Do NOT duplicate models.
+
+Use proper relational design.
+
+Use JSONB only for genuinely flexible attributes.
+
+---
+
+# 52. PRODUCT ATTRIBUTE SYSTEM
+
+Shopping needs flexible category-specific specifications.
+
+Do not create hundreds of hard-coded database columns.
+
+Create a proper product attribute architecture.
+
+For example:
+
+```text
+Category
+ ↓
+Attribute Definitions
+ ↓
+Product Attribute Values
+```
+
+Example:
+
+Electronics:
+
+- RAM
+- Storage
+- Battery
+- Display
+
+Fashion:
+
+- Size
+- Color
+- Fabric
+
+Home:
+
+- Material
+- Dimensions
+
+This makes Shopping expandable.
+
+---
+
+# 53. REAL DATA
+
+Everything must eventually be database/API-driven.
+
+Do not hard-code products inside React.
+
+Do not hard-code prices.
+
+Do not hard-code inventory.
+
+Do not hard-code offers.
+
+Do not hard-code ratings.
+
+Do not hard-code seller information.
+
+Development seed data is allowed.
+
+Use realistic temporary development records if the backend is still being populated.
+
+---
+
+# 54. DEVELOPMENT SEED DATA
+
+If Shopping data is missing:
+
+create realistic development seed data.
+
+Include:
+
+- 20+ products per important category/data set where practical
+- multiple categories
+- brands
+- sellers
+- product variants
+- product images
+- prices
+- discounts
+- inventory
+- offers
+- reviews
+- development orders
+
+Keep development data separate from production.
+
+Do not make React depend on seed data.
+
+---
+
+# 55. IMAGE / MEDIA ARCHITECTURE
+
+Shopping is image-heavy.
+
+Implement proper:
+
+- image URLs
+- image optimization
+- thumbnails
+- product gallery
+- lazy loading
+- fallback
+- alt text
+- responsive images
+
+Do not store huge image blobs unnecessarily in PostgreSQL.
+
+Use the project's approved storage architecture.
+
+Do not introduce Google Cloud Storage.
+
+---
+
+# 56. LOCATION
+
+Shopping location should influence:
+
+- delivery availability
+- delivery estimate
+- seller fulfillment
+- shipping fee
+- COD availability
+- product availability
+
+Use the existing Click. address/location system.
+
+Do not fake location.
+
+---
+
+# 57. GLOBAL CART
+
+Shopping must connect to Click.'s global cart architecture.
+
+The customer should be able to see cart state consistently.
+
+Do not create:
+
+```text
+ShoppingCart
+FoodCart
+```
+
+as disconnected systems unless the architecture genuinely requires service-specific cart domains behind one unified customer experience.
+
+The customer should experience:
+
+**One Click. cart experience.**
+
+---
+
+# 58. GLOBAL ACTIVITY
+
+Shopping orders must appear in:
+
+**Profile → Activity**
+
+Do not create a separate Shopping activity history.
+
+---
+
+# 59. GLOBAL WISHLIST
+
+Shopping products must appear in:
+
+**Profile → Wishlist**
+
+Do not create a Shopping-only wishlist page.
+
+---
+
+# 60. GLOBAL OFFERS
+
+Shopping offers should integrate with the Click. offer system where possible.
+
+Do not create isolated offer logic.
+
+---
+
+# 61. BOTTOM NAVIGATION
+
+Keep:
+
+**Home | Ride | Food | Explore | Profile**
+
+Shopping should be accessible from:
+
+- Home
+- Explore
+- search
+- product links
+- Buzz
+- Buddy
+- relevant recommendations
+
+Do not replace the global bottom navbar.
+
+Shopping itself should have its own active visual treatment only where it is represented in the navigation architecture.
+
+---
+
+# 62. BUZZ HANDLE
+
+Keep the Click. Buzz floating/edge handle.
+
+Shopping content can connect directly to Buzz.
+
+Do not obstruct:
+
+- product cards
+- search
+- filters
+- checkout
+- bottom navigation
+
+---
+
+# 63. RESPONSIVE DESIGN
+
+Support:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablets
+- laptops
+- desktop
+- large displays
+
+Mobile:
+
+- 2-column product grid
+- sticky/accessible shopping controls
+- compact cards
+- thumb-friendly controls
+
+Tablet:
+
+- 3–4 columns
+
+Desktop:
+
+- 4–6 columns depending width
+
+Do not stretch product cards unnecessarily.
+
+---
+
+# 64. DESKTOP SHOPPING EXPERIENCE
+
+Desktop should feel like a serious marketplace.
+
+Use the additional space for:
+
+- wider product grid
+- category navigation
+- filters
+- product comparison
+- larger hero
+- recommendations
+
+But do not turn the mobile design into a desktop sidebar blindly.
+
+Use responsive layout logic.
+
+---
+
+# 65. LOADING STATES
+
+Use premium skeletons for:
+
+- hero
+- categories
+- product cards
+- deals
+- recommendations
+- search results
+
+Do not show blank pages.
+
+---
+
+# 66. EMPTY STATES
+
+Examples:
+
+### No products
+
+> We couldn't find what you're looking for.
+
+Actions:
+
+- clear filters
+- search again
+- browse categories
+
+### Empty wishlist
+
+> Save products you love and find them here later.
+
+### Empty cart
+
+> Your cart is waiting for something great.
+
+---
+
+# 67. ERROR STATES
+
+Handle:
+
+- network failure
+- search failure
+- product unavailable
+- seller unavailable
+- inventory changed
+- payment failure
+- checkout failure
+- address failure
+- image failure
+
+Never show raw backend errors.
+
+---
+
+# 68. SECURITY
+
+Backend must:
+
+- authenticate customer
+- verify Firebase identity
+- resolve Click customer
+- enforce ownership
+- validate product
+- validate seller
+- validate inventory
+- validate price
+- validate discount
+- validate payment
+- prevent unauthorized order access
+
+Never trust:
+
+- frontend price
+- frontend discount
+- frontend seller
+- frontend customer ID
+- frontend inventory
+
+---
+
+# 69. PERFORMANCE
+
+Shopping can become the heaviest Click. page.
+
+Implement:
+
+- lazy loading
+- pagination
+- cursor pagination where appropriate
+- image optimization
+- caching
+- debounced search
+- efficient database queries
+- indexed search fields
+- optimized product queries
+- minimal API calls
+- virtualized lists where genuinely useful
+
+Do not load the entire catalog.
+
+---
+
+# 70. SEARCH PERFORMANCE
+
+Search should be architected for scale.
+
+Use appropriate database indexes/search infrastructure.
+
+Search should not perform expensive full-table scans unnecessarily.
+
+Design the service so it can later evolve into dedicated search infrastructure if Click grows.
+
+---
+
+# 71. ACCESSIBILITY
+
+Implement:
+
+- semantic HTML
+- keyboard navigation
+- focus states
+- accessible labels
+- sufficient contrast
+- reduced motion
+- touch-friendly controls
+- screen-reader support
+
+---
+
+# 72. ANIMATION
+
+Shopping should feel lively.
+
+Use subtle animations for:
+
+- hero transitions
+- product appearance
+- wishlist
+- add to cart
+- price/deal updates
+- filter panel
+- category selection
+- checkout transitions
+
+Do NOT animate every product excessively.
+
+Performance comes first.
+
+---
+
+# 73. CLICK. BRANDING
+
+The page must clearly communicate:
+
+# Click.
+
+Not:
+
+Amazon clone
+
+Not:
+
+Flipkart clone
+
+Not:
+
+Meesho clone
+
+The inspirations are only:
+
+### Amazon
+
+- powerful search
+- structured browsing
+- product depth
+- detail pages
+
+### Flipkart
+
+- deals
+- merchandising
+- offers
+- price presentation
+
+### Meesho
+
+- discovery
+- visual product feed
+- personalization
+- image/voice search
+- broad assortment
+
+Current Meesho materials emphasize hyper-personalized product feeds, discovery-led shopping, voice/image/text search and broad assortment; Amazon emphasizes search + browse/category refinement; Flipkart's current marketplace emphasizes product offers and price visibility.
+
+Take the **principles**, then build something distinctly Click.
+
+---
+
+# 74. DO NOT DO THESE THINGS
+
+DO NOT:
+
+- copy Amazon UI
+- copy Flipkart UI
+- copy Meesho UI
+- copy their logos/branding
+- use their exact wording
+- make Shopping look like Food
+- make Shopping look like Ride
+- create fake products
+- fake prices
+- fake ratings
+- fake reviews
+- fake inventory
+- fake delivery dates
+- fake discounts
+- fake countdowns
+- fake seller information
+- fake payment success
+- create dead product cards
+- create dead Add to Cart buttons
+- create duplicate cart
+- create duplicate wishlist
+- create duplicate orders
+- create duplicate checkout
+- create duplicate global navigation
+- use Google Cloud
+- use Google Cloud Storage
+- use Google Maps
+- use Gemini
+- use Google AI services
+- introduce unrelated Google services
+- replace React
+- rewrite working architecture
+- remove existing functionality
+- use destructive Git commands
+
+Firebase Phone Authentication remains allowed because it is already part of Click.'s established authentication architecture.
+
+---
+
+# 75. GIT SAFETY
+
+Before changes:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never run:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Preserve all existing work.
+
+After implementation:
+
+1. inspect diff
+2. run frontend checks
+3. run backend checks
+4. run tests
+5. run build
+6. run migrations
+7. verify API
+8. verify database
+9. verify routing
+10. verify authentication
+11. verify authorization
+12. verify responsive behavior
+13. review changed files
+
+Commit only legitimate completed work.
+
+---
+
+# 76. COMPLETE SHOPPING TEST FLOW
+
+Actually test:
+
+```text
+Home
+ ↓
+Shopping
+ ↓
+Shopping + Quote
+ ↓
+Hero
+ ↓
+Search
+ ↓
+Categories
+ ↓
+Deals
+ ↓
+Product Feed
+ ↓
+Product
+ ↓
+Product Detail
+ ↓
+Variant
+ ↓
+Wishlist
+ ↓
+Add to Cart
+ ↓
+Cart
+ ↓
+Address
+ ↓
+Offer
+ ↓
+Payment
+ ↓
+Place Order
+ ↓
+Order Confirmation
+ ↓
+Order Status
+ ↓
+Activity
+```
+
+Also test:
+
+```text
+Shopping
+ → Search
+ → Filter
+ → Sort
+ → Product
+ → Back
+ → Search results
+```
+
+```text
+Shopping
+ → Category
+ → Subcategory
+ → Product
+ → Add to Wishlist
+ → Profile
+ → Wishlist
+```
+
+```text
+Shopping
+ → Product
+ → Add to Cart
+ → Continue Shopping
+ → Another Product
+ → Cart
+```
+
+```text
+Shopping
+ → Search
+ → Image Search
+```
+
+ONLY if image search is genuinely implemented.
+
+---
+
+# 77. CROSS-SERVICE TEST
+
+Verify Shopping links correctly with:
+
+### Home
+
+Shopping discovery.
+
+### Explore
+
+Shopping feature entry.
+
+### Profile
+
+Wishlist.
+
+Activity.
+
+Addresses.
+
+Payments.
+
+### Buddy
+
+Shopping search/recommendation.
+
+### Buzz
+
+Shoppable content.
+
+### Cart
+
+Global Click. cart.
+
+### Orders
+
+Global Click. orders/activity.
+
+---
+
+# 78. FINAL REPORT
+
+After implementation report:
+
+## Shopping UI
+
+- Click header
+- Shopping title
+- quote
+- campaign hero
+- search
+- voice
+- image search where implemented
+- categories
+- deals
+- personalized content
+- trending
+- best sellers
+- new arrivals
+- brands
+- product feed
+- Shopping theme
+- Buzz
+- navigation
+
+## Product
+
+- product cards
+- product detail
+- gallery
+- variants
+- pricing
+- offers
+- seller
+- reviews
+- comparison
+- wishlist
+
+## Commerce
+
+- cart
+- checkout
+- address
+- payment
+- order creation
+- delivery
+- order status
+- returns/refunds where implemented
+
+## Backend
+
+- Django APIs
+- PostgreSQL
+- product models
+- seller models
+- inventory
+- offers
+- orders
+- payments
+- authentication
+- authorization
+
+## Quality
+
+- responsive
+- accessibility
+- performance
+- loading
+- empty
+- error
+- testing
+- build
+
+## Git
+
+- branch
+- changed files
+- commit
+- push status
+
+## Blockers
+
+Clearly identify anything genuinely unavailable.
+
+Do not claim a feature works if it is only visually mocked.
+
+---
+
+# DEFINITION OF DONE
+
+Shopping is complete only when it provides a genuine marketplace flow:
+
+**Discover → Search → Browse → Compare → Product → Variant → Wishlist/Cart → Checkout → Payment → Order → Delivery → Review → Activity**
+
+with:
+
+**React + TypeScript + Django + PostgreSQL + authentication + authorization + API + real data architecture + inventory + product system + cart + checkout + payment + orders + responsive UI + testing**
+
+working together.
+
+The final experience must make customers feel:
+
+> **“Whatever I need, I should check Click. first.”**
+
+Start by inspecting the existing Click. project and architecture.
+
+Preserve all working functionality.
+
+Implement Shopping as a distinct Click. marketplace experience, not a copy of another company.

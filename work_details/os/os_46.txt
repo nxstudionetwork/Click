@@ -1,0 +1,3080 @@
+# BUSINESS OS — CLICK EXECUTIVE INTELLIGENCE
+## COMPLETE ENTERPRISE MODULE — PRODUCTION-READY ENTERPRISE SPECIFICATION
+
+Build the **Executive Intelligence** module for Click Business OS as a complete enterprise executive decision-support, business intelligence synthesis, strategic monitoring, early-warning, scenario-analysis and executive action system.
+
+This must NOT be a simple:
+
+- executive dashboard
+- KPI page
+- analytics dashboard
+- AI chatbot
+- reporting page
+- news feed
+- strategy page
+- business summary
+- notification center
+
+It must function as the **executive intelligence layer of Click Business OS**.
+
+Its purpose is to help executives understand:
+
+- what is happening
+- what changed
+- why it changed
+- what matters
+- what may happen next
+- what risks are emerging
+- what opportunities are emerging
+- what decisions require attention
+- what assumptions are changing
+- what actions are available
+- what the expected consequences are
+- what happened after a decision
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING CLICK BUSINESS OS
+
+Before coding anything, inspect the complete existing system.
+
+Inspect:
+
+- frontend
+- backend
+- database/schema
+- routing
+- authentication
+- identity
+- organization hierarchy
+- users
+- employees
+- roles
+- permissions
+- approval engine
+- workflow engine
+- Home / Command Center
+- Analytics & BI
+- Corporate Governance
+- Strategy & Performance
+- Finance
+- Sales & Commerce
+- CRM
+- Marketing
+- Operations
+- Locations
+- Projects & Work Management
+- Procurement
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Strategic Partnerships
+- Billing & Subscription
+- Revenue & Commission
+- Customer Experience & Support
+- Trust, Safety & Fraud
+- Quality
+- Sustainability & CSR
+- Field Workforce
+- Maps & Geospatial
+- Communications
+- Content & Media
+- Website & Digital Platforms
+- IT & Internal Technology
+- Infrastructure & Platform Operations
+- API & Developer Platform
+- Documents & Knowledge
+- AI & Automation
+- notifications
+- search
+- audit
+- integrations
+
+Reuse the existing architecture.
+
+Do NOT create duplicate:
+
+- users
+- customers
+- partners
+- suppliers
+- financial records
+- operational records
+- KPIs
+- analytics models
+- risk records
+- governance records
+- strategy records
+- documents
+- notifications
+- audit logs
+- AI infrastructure
+- approval systems
+- workflow engines
+
+---
+
+# 2. CORE PURPOSE
+
+Executive Intelligence should answer seven core questions:
+
+### 1. WHAT IS HAPPENING?
+
+Current business state.
+
+### 2. WHAT CHANGED?
+
+Important movement from the expected or previous state.
+
+### 3. WHY DID IT CHANGE?
+
+Evidence-backed drivers and contributing factors.
+
+### 4. WHAT MATTERS?
+
+Business significance and priority.
+
+### 5. WHAT COULD HAPPEN NEXT?
+
+Forecasts, scenarios and early warnings.
+
+### 6. WHAT SHOULD MANAGEMENT CONSIDER?
+
+Decision options, trade-offs and recommended actions.
+
+### 7. WHAT HAPPENED AFTER WE DECIDED?
+
+Decision outcomes and organizational learning.
+
+---
+
+# 3. EXECUTIVE INTELLIGENCE PRINCIPLE
+
+The operating model should be:
+
+**DATA → SIGNAL → CONTEXT → INSIGHT → RISK / OPPORTUNITY → SCENARIO → DECISION SUPPORT → ACTION → OUTCOME → LEARNING**
+
+Do not stop at dashboards.
+
+---
+
+# 4. CRITICAL DISTINCTION FROM ANALYTICS & BI
+
+### Analytics & BI
+
+Answers:
+
+> "What does the data show?"
+
+### Executive Intelligence
+
+Answers:
+
+> "What does the data, business context, strategy, risk, market environment and operational signals mean for leadership, what requires attention, and what decisions should be considered?"
+
+Analytics & BI remains the source of truth for:
+
+- certified metrics
+- analytical models
+- dashboards
+- reports
+- semantic definitions
+- governed data analysis
+
+Executive Intelligence consumes those governed outputs and adds:
+
+- executive context
+- synthesis
+- cross-functional interpretation
+- strategic relevance
+- early warning
+- scenario thinking
+- decision support
+- executive briefings
+- intelligence monitoring
+
+---
+
+# 5. EXECUTIVE INTELLIGENCE MUST NOT INVENT FACTS
+
+Every important intelligence item should distinguish between:
+
+- observed
+- measured
+- calculated
+- estimated
+- forecast
+- inferred
+- reported
+- externally sourced
+- AI-generated interpretation
+- management assumption
+- scenario assumption
+
+Never present an AI inference as an established fact.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create:
+
+## Executive Intelligence
+
+### Intelligence Home
+- Executive Command Center
+- Executive Briefing
+- Business Pulse
+- What's Changed
+- Management Attention
+
+### Intelligence
+- Signals
+- Insights
+- Trends
+- Drivers
+- Opportunities
+- Risks
+- Early Warnings
+- Anomalies
+- Market Intelligence
+- Competitive Intelligence
+- Customer Intelligence
+- Partner Intelligence
+- Operational Intelligence
+- Financial Intelligence
+- Workforce Intelligence
+- Technology Intelligence
+- Sustainability Intelligence
+
+### Strategy
+- Strategic Priorities
+- Strategic Health
+- Strategic Assumptions
+- Strategic Risks
+- Strategic Opportunities
+- Initiative Intelligence
+- Portfolio Intelligence
+- Scenario Planning
+- What-If Analysis
+
+### Decisions
+- Decisions Requiring Attention
+- Decision Briefs
+- Options
+- Trade-offs
+- Recommendations
+- Decision History
+- Decision Outcomes
+- Lessons Learned
+
+### Forecasting
+- Business Forecasts
+- Demand
+- Revenue
+- Cash
+- Customers
+- Operations
+- Workforce
+- Capacity
+- Risk
+- Scenario Forecasts
+
+### External Intelligence
+- Market Signals
+- Competitors
+- Industry Trends
+- Economic Signals
+- Regulatory Signals
+- Technology Trends
+- Partner/Provider Signals
+
+### Executive Reports
+- Daily Briefing
+- Weekly Executive Brief
+- Monthly Review
+- Quarterly Review
+- Board Intelligence
+- Strategic Reviews
+- Custom Briefings
+
+### Administration
+- Intelligence Sources
+- Signal Rules
+- Thresholds
+- Priorities
+- Briefing Configuration
+- Source Trust
+- AI Controls
+- Access
+- Audit
+- Settings
+
+---
+
+# 7. EXECUTIVE COMMAND CENTER
+
+Build a true executive command center.
+
+Show:
+
+### Business Pulse
+
+- revenue
+- transaction value
+- Click revenue
+- partner earnings
+- commissions
+- platform fees
+- active customers
+- active partners
+- orders
+- bookings
+- service activity
+- operational volume
+- support demand
+- quality
+- fraud
+- workforce
+- technology health
+- cash/financial indicators where authorized
+
+Do not combine these into misleading financial metrics.
+
+---
+
+# 8. CLICK FINANCIAL DISTINCTIONS
+
+Executive Intelligence must preserve:
+
+**Transaction Value / GTV / GMV**
+
+≠
+
+**Click Revenue**
+
+≠
+
+**Partner Earnings**
+
+≠
+
+**Commission**
+
+≠
+
+**Platform Fees**
+
+≠
+
+**Gross Profit**
+
+≠
+
+**Cash Flow**
+
+≠
+
+**Accounting Revenue**
+
+Finance remains the financial source of truth.
+
+---
+
+# 9. EXECUTIVE BRIEFING
+
+Create an automatically generated executive briefing.
+
+Possible structure:
+
+### Good News
+
+Important positive developments.
+
+### Concerns
+
+Important negative developments.
+
+### What Changed
+
+Major deviations.
+
+### Why It Changed
+
+Evidence-backed drivers.
+
+### Emerging Risks
+
+Potential threats.
+
+### Emerging Opportunities
+
+Potential upside.
+
+### Strategic Progress
+
+Movement against priorities.
+
+### Decisions Needed
+
+Decisions requiring executive attention.
+
+### Recommended Focus
+
+Highest-value areas for leadership attention.
+
+---
+
+# 10. DAILY EXECUTIVE BRIEF
+
+Generate:
+
+**TODAY'S EXECUTIVE INTELLIGENCE**
+
+Include:
+
+- top 5 changes
+- top 5 risks
+- top 5 opportunities
+- critical operational issues
+- financial changes
+- customer changes
+- partner changes
+- strategic changes
+- technology changes
+- important external signals
+- decisions due
+- overdue executive actions
+
+Do not overload executives with low-value information.
+
+---
+
+# 11. WHAT CHANGED
+
+Create a dedicated "What's Changed" view.
+
+Compare:
+
+- yesterday
+- last week
+- previous period
+- plan
+- budget
+- forecast
+- target
+- baseline
+- prior year where appropriate
+
+For every significant change show:
+
+- metric
+- previous value
+- current value
+- absolute change
+- percentage change
+- expected value
+- variance
+- significance
+- possible drivers
+- source
+
+---
+
+# 12. SIGNAL ENGINE
+
+Create an enterprise Signal Engine.
+
+Signals may come from:
+
+- Analytics
+- Finance
+- CRM
+- Sales
+- Marketing
+- Operations
+- Inventory
+- Supply Chain
+- Partners
+- Customers
+- Support
+- Quality
+- Trust & Safety
+- Workforce
+- Technology
+- Infrastructure
+- Sustainability
+- Projects
+- Strategic Partnerships
+- external intelligence
+
+A signal is not automatically an insight.
+
+---
+
+# 13. SIGNAL LIFECYCLE
+
+**EVENT → SIGNAL → VALIDATION → CONTEXT → PRIORITIZATION → INSIGHT → ACTION / MONITORING**
+
+---
+
+# 14. SIGNAL TYPES
+
+Support:
+
+- positive
+- negative
+- neutral
+- anomaly
+- trend
+- threshold breach
+- forecast change
+- external event
+- strategic change
+- risk signal
+- opportunity signal
+- customer signal
+- competitor signal
+- operational signal
+- technology signal
+
+---
+
+# 15. SIGNAL PRIORITY
+
+Support:
+
+- Informational
+- Low
+- Medium
+- High
+- Critical
+
+Priority should consider:
+
+- business impact
+- urgency
+- confidence
+- scope
+- strategic importance
+- reversibility
+- affected customers
+- financial impact
+- regulatory implications
+
+---
+
+# 16. SIGNAL CONFIDENCE
+
+Every intelligence item should have confidence.
+
+Example:
+
+- Very High
+- High
+- Medium
+- Low
+- Unknown
+
+Confidence must not be confused with business impact.
+
+---
+
+# 17. IMPACT VS CONFIDENCE
+
+An item can be:
+
+### High Impact / High Confidence
+
+Immediate executive attention.
+
+### High Impact / Low Confidence
+
+Investigate urgently.
+
+### Low Impact / High Confidence
+
+Monitor.
+
+### Low Impact / Low Confidence
+
+Low priority.
+
+Do not suppress high-impact low-confidence signals merely because confidence is low.
+
+---
+
+# 18. INSIGHT ENGINE
+
+An insight should contain:
+
+- Insight ID
+- title
+- observation
+- evidence
+- context
+- affected areas
+- driver hypotheses
+- confidence
+- impact
+- urgency
+- owner
+- recommended next step
+- source
+- timestamp
+- status
+
+---
+
+# 19. INSIGHT QUALITY
+
+Every AI-generated insight must distinguish:
+
+### FACT
+
+Directly supported by data.
+
+### INTERPRETATION
+
+Reasonable analysis.
+
+### HYPOTHESIS
+
+Possible explanation requiring validation.
+
+### RECOMMENDATION
+
+Suggested action.
+
+Never merge these into one statement.
+
+---
+
+# 20. ROOT-CAUSE INTELLIGENCE
+
+Where supported, analyze:
+
+**OUTCOME**
+
+↓
+
+**DRIVERS**
+
+↓
+
+**CONTRIBUTING FACTORS**
+
+↓
+
+**ROOT-CAUSE CANDIDATES**
+
+↓
+
+**EVIDENCE**
+
+Do not claim causation from correlation alone.
+
+Use language such as:
+
+- associated with
+- appears related to
+- likely contributor
+- possible driver
+- requires validation
+
+unless causal evidence exists.
+
+---
+
+# 21. CROSS-FUNCTIONAL INTELLIGENCE
+
+Executive Intelligence must connect signals across modules.
+
+Example:
+
+Customer complaints increase
+
+↓
+
+Delivery delays increase
+
+↓
+
+Warehouse backlog increases
+
+↓
+
+Carrier capacity falls
+
+↓
+
+Service level decreases
+
+↓
+
+Customer churn risk increases
+
+The system should show the chain without pretending every relationship is causally proven.
+
+---
+
+# 22. STRATEGIC INTELLIGENCE
+
+Track:
+
+- strategic priorities
+- objectives
+- initiatives
+- KPIs
+- assumptions
+- dependencies
+- risks
+- opportunities
+- progress
+- benefits
+- strategic deviations
+
+---
+
+# 23. STRATEGIC HEALTH
+
+For each strategic priority show:
+
+- objective
+- owner
+- target
+- current status
+- trend
+- confidence
+- risks
+- dependencies
+- major decisions
+- initiatives
+- expected outcome
+- actual outcome
+
+---
+
+# 24. STRATEGIC ASSUMPTIONS
+
+Create a Strategic Assumption Register.
+
+Examples:
+
+- customer adoption assumptions
+- market growth assumptions
+- pricing assumptions
+- cost assumptions
+- technology assumptions
+- partner availability
+- regulatory assumptions
+- workforce assumptions
+- supply assumptions
+
+Track:
+
+- assumption
+- source
+- date
+- owner
+- confidence
+- impact
+- validation status
+- changed/new evidence
+
+---
+
+# 25. ASSUMPTION MONITORING
+
+When new data contradicts an important strategic assumption:
+
+**ASSUMPTION → SIGNAL → REVIEW → IMPACT ASSESSMENT → DECISION**
+
+---
+
+# 26. EARLY WARNING SYSTEM
+
+Detect potential issues before they become major problems.
+
+Monitor:
+
+- declining revenue
+- slowing growth
+- increasing CAC
+- customer churn
+- partner churn
+- quality deterioration
+- inventory shortages
+- delivery deterioration
+- cash pressure
+- rising support volume
+- fraud spikes
+- safety incidents
+- technology degradation
+- employee attrition
+- project delays
+- regulatory signals
+- supplier concentration
+- dependency failures
+
+---
+
+# 27. EARLY WARNING RULE
+
+Do not wait only for hard threshold failures.
+
+Support:
+
+- trend deterioration
+- acceleration
+- unusual patterns
+- combined weak signals
+- forecast deterioration
+- dependency risk
+
+---
+
+# 28. RISK INTELLIGENCE
+
+Integrate with Risk, Compliance & Security.
+
+Show:
+
+- emerging risks
+- risk movement
+- top risks
+- residual risk
+- control weaknesses
+- risk concentration
+- risk trends
+- overdue mitigation
+
+Risk module remains the risk source of truth.
+
+---
+
+# 29. TRUST / FRAUD INTELLIGENCE
+
+Show executive-level signals:
+
+- fraud trends
+- abuse trends
+- safety trends
+- account takeover trends
+- refund abuse
+- payment abuse
+- marketplace risk
+
+Do not expose sensitive investigative details unnecessarily.
+
+Trust, Safety & Fraud remains source of truth.
+
+---
+
+# 30. CUSTOMER INTELLIGENCE
+
+Analyze:
+
+- customer growth
+- activation
+- retention
+- churn
+- customer value
+- complaints
+- satisfaction
+- service usage
+- cross-category usage
+- customer segments
+- customer journey
+
+CRM remains relationship source of truth.
+
+---
+
+# 31. PARTNER INTELLIGENCE
+
+Analyze:
+
+- partner growth
+- active partners
+- partner concentration
+- partner performance
+- quality
+- SLA
+- revenue contribution
+- partner churn
+- partner risk
+- partner dependency
+
+Partners & Suppliers remains relationship source of truth.
+
+---
+
+# 32. SUPPLIER INTELLIGENCE
+
+Analyze:
+
+- supplier concentration
+- spend
+- delivery
+- quality
+- price changes
+- dependency
+- risk
+- disruption
+
+Procurement and Partners/Suppliers remain operational sources of truth.
+
+---
+
+# 33. FINANCIAL INTELLIGENCE
+
+Analyze:
+
+- revenue trends
+- transaction volume
+- margins
+- costs
+- cash
+- working capital
+- commissions
+- platform fees
+- refunds
+- payment costs
+- financial forecast
+- budget variance
+
+Finance remains the accounting source of truth.
+
+---
+
+# 34. OPERATIONAL INTELLIGENCE
+
+Analyze:
+
+- throughput
+- capacity
+- bottlenecks
+- service levels
+- fulfillment
+- workforce utilization
+- quality
+- exceptions
+- backlog
+- cycle time
+
+Operations remains execution source of truth.
+
+---
+
+# 35. WORKFORCE INTELLIGENCE
+
+Analyze:
+
+- workforce capacity
+- hiring
+- attrition
+- critical skill gaps
+- absenteeism
+- productivity
+- workforce costs
+- succession risk
+
+HR remains employee source of truth.
+
+Do not expose sensitive HR information to unauthorized executives.
+
+---
+
+# 36. TECHNOLOGY INTELLIGENCE
+
+Analyze:
+
+- platform health
+- uptime
+- latency
+- incidents
+- deployments
+- infrastructure utilization
+- API health
+- security signals
+- technical debt
+- capacity
+- critical dependencies
+
+IT/Infrastructure/Security remain operational sources of truth.
+
+---
+
+# 37. PROJECT INTELLIGENCE
+
+Analyze:
+
+- project health
+- strategic alignment
+- budget
+- schedule
+- resource capacity
+- risks
+- dependencies
+- benefits
+- delivery confidence
+
+Projects & Work Management remains project source of truth.
+
+---
+
+# 38. SUSTAINABILITY INTELLIGENCE
+
+Analyze:
+
+- environmental performance
+- sustainability targets
+- emissions trends
+- resource usage
+- waste
+- CSR program performance
+- impact
+- sustainability risks
+
+Sustainability & CSR remains source of truth.
+
+---
+
+# 39. MARKET INTELLIGENCE
+
+Support external intelligence about:
+
+- market growth
+- industry trends
+- customer behavior
+- competitors
+- pricing
+- technology
+- regulation
+- macroeconomic signals
+- supply conditions
+- emerging opportunities
+
+External data must identify:
+
+- source
+- timestamp
+- geography
+- methodology where available
+- confidence
+- freshness
+
+---
+
+# 40. COMPETITIVE INTELLIGENCE
+
+Track:
+
+- competitors
+- products
+- pricing
+- launches
+- partnerships
+- geographic expansion
+- hiring signals
+- funding/public disclosures where legally available
+- customer sentiment
+- market positioning
+
+Never encourage:
+
+- illegal access
+- confidential data acquisition
+- impersonation
+- industrial espionage
+- misuse of private information
+
+Use lawful and authorized sources.
+
+---
+
+# 41. EXTERNAL SOURCE TRUST
+
+Classify sources:
+
+- verified internal
+- authoritative external
+- reputable external
+- secondary
+- unverified
+- AI-generated
+
+Do not present low-confidence external information as fact.
+
+---
+
+# 42. MARKET EVENT MONITORING
+
+Track external events such as:
+
+- competitor launch
+- regulatory change
+- major supplier disruption
+- technology release
+- market shock
+- economic change
+- major industry event
+
+Then determine:
+
+**EVENT → CLICK EXPOSURE → POTENTIAL IMPACT → RESPONSE OPTIONS**
+
+---
+
+# 43. OPPORTUNITY INTELLIGENCE
+
+Detect:
+
+- new market
+- underserved customer segment
+- geographic opportunity
+- product gap
+- service gap
+- partner opportunity
+- efficiency opportunity
+- revenue opportunity
+- cost reduction
+- cross-selling
+- retention opportunity
+
+Every opportunity should include:
+
+- evidence
+- estimated impact
+- confidence
+- owner
+- time sensitivity
+- required resources
+- dependencies
+
+---
+
+# 44. OPPORTUNITY PRIORITIZATION
+
+Score using configurable dimensions:
+
+- impact
+- confidence
+- effort
+- strategic fit
+- urgency
+- risk
+- capital requirement
+- reversibility
+
+Do not automatically execute opportunities.
+
+---
+
+# 45. DECISION INTELLIGENCE
+
+Create a Decision Intelligence workspace.
+
+For each decision:
+
+- decision question
+- context
+- objective
+- constraints
+- options
+- evidence
+- assumptions
+- risks
+- dependencies
+- expected outcomes
+- financial implications
+- customer implications
+- operational implications
+- strategic implications
+- recommendation
+- decision owner
+- approval authority
+- deadline
+
+---
+
+# 46. DECISION BRIEF
+
+Generate:
+
+### Decision Required
+
+What needs to be decided?
+
+### Why Now
+
+Why is the decision time-sensitive?
+
+### Current State
+
+What is happening?
+
+### Evidence
+
+What data supports the analysis?
+
+### Options
+
+What realistic alternatives exist?
+
+### Trade-offs
+
+What does each option improve or worsen?
+
+### Risks
+
+What could go wrong?
+
+### Recommendation
+
+What does the intelligence system suggest?
+
+### Confidence
+
+How strong is the evidence?
+
+### Decision Owner
+
+Who has authority?
+
+---
+
+# 47. DECISION OPTIONS
+
+Never provide only one option for major decisions.
+
+Support:
+
+- Option A
+- Option B
+- Option C
+- Maintain status quo
+- Defer decision
+
+where meaningful.
+
+---
+
+# 48. TRADE-OFF ANALYSIS
+
+Compare:
+
+- financial impact
+- strategic impact
+- customer impact
+- operational impact
+- workforce impact
+- technology impact
+- partner impact
+- risk
+- time
+- reversibility
+
+---
+
+# 49. WHAT-IF ANALYSIS
+
+Support scenarios such as:
+
+- price increase
+- price decrease
+- new location
+- new market
+- new partner
+- partner loss
+- demand increase
+- demand decrease
+- hiring freeze
+- capacity expansion
+- technology investment
+- marketing budget change
+
+---
+
+# 50. SCENARIO TYPES
+
+Support:
+
+### Base Case
+
+Most likely scenario.
+
+### Upside
+
+Better-than-expected scenario.
+
+### Downside
+
+Worse-than-expected scenario.
+
+### Stress Case
+
+Severe but plausible scenario.
+
+### Strategic Alternative
+
+Different strategic path.
+
+Never present scenarios as predictions.
+
+---
+
+# 51. SCENARIO ASSUMPTIONS
+
+Every scenario must identify:
+
+- assumptions
+- inputs
+- time horizon
+- confidence
+- dependencies
+- limitations
+
+---
+
+# 52. FORECASTING
+
+Support:
+
+- revenue
+- transaction value
+- customer growth
+- churn
+- demand
+- inventory
+- cash
+- workforce
+- capacity
+- support demand
+- partner supply
+- risk
+
+Forecast models remain governed by Analytics & BI and relevant domain models.
+
+Executive Intelligence presents and contextualizes forecasts.
+
+---
+
+# 53. FORECAST CONFIDENCE
+
+Show:
+
+- forecast
+- range
+- confidence
+- historical accuracy
+- major assumptions
+- drivers
+
+Do not show false precision.
+
+---
+
+# 54. FORECAST CHANGE MONITORING
+
+If forecast changes significantly:
+
+**FORECAST CHANGE → DRIVER ANALYSIS → EXECUTIVE ALERT**
+
+---
+
+# 55. STRATEGIC SCENARIO PLANNING
+
+Support:
+
+**STRATEGY → ASSUMPTIONS → SCENARIOS → IMPACT → OPTIONS → DECISION → MONITORING**
+
+---
+
+# 56. DECISION OUTCOME TRACKING
+
+After a decision:
+
+track:
+
+- expected outcome
+- actual outcome
+- variance
+- assumptions that held
+- assumptions that failed
+- unexpected effects
+- lessons
+
+This is critical.
+
+---
+
+# 57. DECISION LEARNING LOOP
+
+**DECIDE → EXECUTE → MEASURE → COMPARE → LEARN → IMPROVE FUTURE DECISIONS**
+
+---
+
+# 58. EXECUTIVE ACTIONS
+
+Executive Intelligence should allow authorized executives to:
+
+- acknowledge insight
+- assign owner
+- create task
+- create project
+- create investigation
+- request analysis
+- open decision
+- escalate risk
+- schedule review
+- create governance item
+
+Do not directly modify source records without using the owning module's authorized workflow.
+
+---
+
+# 59. ONE-CLICK EXECUTIVE ACTION
+
+Example:
+
+**"Customer churn increased 18%."**
+
+Actions:
+
+- Open CRM analysis
+- Create investigation
+- Assign owner
+- Create project
+- Request root-cause analysis
+- Schedule executive review
+
+---
+
+# 60. EXECUTIVE ATTENTION MODEL
+
+Rank intelligence by:
+
+**IMPACT × URGENCY × CONFIDENCE × STRATEGIC RELEVANCE**
+
+Use configurable methodology.
+
+---
+
+# 61. EXECUTIVE PRIORITY INBOX
+
+Show:
+
+- decisions due
+- critical risks
+- significant changes
+- emerging opportunities
+- overdue strategic actions
+- major customer issues
+- major partner issues
+- major technology issues
+
+Avoid notification overload.
+
+---
+
+# 62. EXECUTIVE WATCHLISTS
+
+Allow executives to monitor:
+
+- company
+- business unit
+- region
+- location
+- product
+- service
+- partner
+- customer segment
+- strategic initiative
+- project
+- competitor
+- risk
+
+Permissions must still apply.
+
+---
+
+# 63. CUSTOM EXECUTIVE BRIEFINGS
+
+Executives can configure:
+
+- daily
+- weekly
+- monthly
+- quarterly
+
+briefings.
+
+Topics:
+
+- finance
+- customers
+- operations
+- strategy
+- risks
+- technology
+- workforce
+- partners
+- market
+- sustainability
+
+---
+
+# 64. BOARD INTELLIGENCE
+
+Create a controlled Board Intelligence view.
+
+Provide:
+
+- strategic performance
+- financial overview
+- major risks
+- strategic initiatives
+- governance decisions
+- major customer/market signals
+- technology risk
+- sustainability
+- major partnerships
+
+Do not expose operationally sensitive information unnecessarily.
+
+Corporate Governance remains the source of truth for board governance records.
+
+---
+
+# 65. BOARD INTELLIGENCE VS BOARD GOVERNANCE
+
+### Executive Intelligence
+
+Provides:
+
+- intelligence
+- analysis
+- trends
+- forecasts
+- scenarios
+- decision support
+
+### Corporate Governance
+
+Owns:
+
+- board structure
+- authority
+- meetings
+- voting
+- resolutions
+- governance decisions
+- governance records
+
+Executive Intelligence must never create binding governance decisions.
+
+---
+
+# 66. EXECUTIVE BRIEFING GENERATION
+
+AI may generate:
+
+- daily brief
+- weekly summary
+- major change summary
+- risk summary
+- opportunity summary
+- strategic review
+- board intelligence draft
+
+Every generated briefing should expose:
+
+- source
+- timestamp
+- confidence
+- data freshness
+- important assumptions
+
+---
+
+# 67. AI EXECUTIVE INTELLIGENCE ASSISTANT
+
+AI may:
+
+- summarize business performance
+- identify important changes
+- connect related signals
+- explain trends
+- identify possible drivers
+- create hypotheses
+- compare scenarios
+- summarize risks
+- identify opportunities
+- prepare decision briefs
+- draft executive reports
+- summarize market information
+- identify strategic assumption changes
+- compare expected vs actual outcomes
+- recommend questions executives should ask
+
+---
+
+# 68. AI MUST NOT
+
+AI must never:
+
+- make binding decisions
+- approve spending
+- approve contracts
+- change prices
+- approve refunds
+- approve hiring
+- terminate employees
+- change permissions
+- change governance authority
+- approve related-party transactions
+- suppress risks
+- hide negative information
+- manipulate KPIs
+- fabricate market intelligence
+- fabricate competitors
+- invent financial numbers
+- claim causation without evidence
+- present forecasts as facts
+- override source systems
+- bypass permissions
+- expose confidential information
+
+---
+
+# 69. AI EXPLANABILITY
+
+For every important AI insight provide:
+
+- conclusion
+- evidence
+- source
+- reasoning summary
+- confidence
+- limitations
+- assumptions
+- recommended validation
+
+Do not expose hidden chain-of-thought.
+
+Provide concise, auditable explanation instead.
+
+---
+
+# 70. AI DATA FRESHNESS
+
+Every AI-generated intelligence item should indicate:
+
+- generated time
+- underlying data time
+- source freshness
+
+Do not make yesterday's data look real-time.
+
+---
+
+# 71. AI CORRECTION
+
+If source data changes:
+
+- mark affected insight stale
+- recalculate where appropriate
+- notify users if materially affected
+
+Do not silently preserve an outdated intelligence conclusion.
+
+---
+
+# 72. INTELLIGENCE MEMORY
+
+Support historical intelligence:
+
+- previous briefs
+- previous risks
+- previous opportunities
+- previous forecasts
+- previous scenarios
+- previous decisions
+- previous outcomes
+
+This allows executives to ask:
+
+> "What did we believe three months ago, and what actually happened?"
+
+---
+
+# 73. FORECAST VS ACTUAL REVIEW
+
+Automatically compare:
+
+**FORECAST**
+
+vs
+
+**ACTUAL**
+
+and calculate:
+
+- variance
+- forecast error
+- directional accuracy
+- assumptions
+- model version
+
+---
+
+# 74. INTELLIGENCE QUALITY
+
+Track:
+
+- signal precision
+- false positives
+- false negatives
+- forecast accuracy
+- recommendation usefulness
+- executive acknowledgement
+- action conversion
+- decision outcome quality
+
+Do not optimize AI merely for number of insights.
+
+---
+
+# 75. INTELLIGENCE FEEDBACK
+
+Executives should be able to mark:
+
+- useful
+- not useful
+- incorrect
+- outdated
+- duplicate
+- missing context
+- wrong priority
+- needs investigation
+
+Use feedback to improve intelligence quality.
+
+---
+
+# 76. DUPLICATE INTELLIGENCE
+
+If multiple modules generate the same signal:
+
+- consolidate
+- show underlying sources
+- preserve source ownership
+- avoid sending multiple alerts
+
+---
+
+# 77. CROSS-MODULE INTELLIGENCE GRAPH
+
+Create relationships between:
+
+- customers
+- partners
+- suppliers
+- products
+- services
+- locations
+- projects
+- risks
+- incidents
+- financial metrics
+- campaigns
+- technology systems
+- strategic priorities
+- decisions
+
+This should enable executives to understand dependencies.
+
+---
+
+# 78. BUSINESS DEPENDENCY INTELLIGENCE
+
+Example:
+
+Partner X
+
+→ supports Service Y
+
+→ operates in Location Z
+
+→ represents 20% of transaction volume
+
+→ has quality deterioration
+
+→ has contract renewal approaching
+
+→ potential strategic dependency
+
+This is much more useful than isolated dashboards.
+
+---
+
+# 79. CONCENTRATION INTELLIGENCE
+
+Detect concentration across:
+
+- customers
+- partners
+- suppliers
+- regions
+- services
+- products
+- technology providers
+- payment providers
+- logistics providers
+
+Concentration is a signal, not automatically a risk.
+
+---
+
+# 80. DEPENDENCY INTELLIGENCE
+
+Track:
+
+- critical dependency
+- dependent systems
+- business processes
+- alternatives
+- owner
+- risk
+- contingency
+
+---
+
+# 81. EXECUTIVE SCENARIO COMPARISON
+
+Create a comparison table:
+
+| Dimension | Option A | Option B | Option C |
+|---|---:|---:|---:|
+| Revenue Impact | | | |
+| Cost Impact | | | |
+| Customer Impact | | | |
+| Operational Impact | | | |
+| Risk | | | |
+| Strategic Fit | | | |
+| Time | | | |
+| Reversibility | | | |
+
+All values must identify whether they are:
+
+- actual
+- estimated
+- forecast
+- scenario-derived
+
+---
+
+# 82. EXECUTIVE INTELLIGENCE SOURCES
+
+Support source types:
+
+### Internal
+
+- operational databases
+- Analytics & BI
+- Finance
+- CRM
+- Sales
+- Marketing
+- Operations
+- Projects
+- Risk
+- Quality
+- Technology
+- HR
+- Partners
+
+### External
+
+- public sources
+- licensed datasets
+- approved APIs
+- market reports
+- regulatory sources
+- industry sources
+
+Every external source must be traceable.
+
+---
+
+# 83. SOURCE GOVERNANCE
+
+For each intelligence source track:
+
+- source
+- owner
+- type
+- reliability
+- update frequency
+- license
+- access
+- freshness
+- methodology
+- status
+
+---
+
+# 84. EXTERNAL DATA LICENSE CONTROL
+
+Do not ingest external data unless the organization has appropriate rights or authorization.
+
+Track:
+
+- provider
+- license
+- permitted usage
+- expiry
+- restrictions
+
+---
+
+# 85. MARKET INTELLIGENCE DISCLAIMER
+
+External market intelligence must clearly distinguish:
+
+- reported fact
+- interpretation
+- estimate
+- forecast
+- assumption
+
+---
+
+# 86. EXECUTIVE REPORTS
+
+Support:
+
+- Daily Executive Brief
+- Weekly Executive Review
+- Monthly Business Review
+- Quarterly Business Review
+- Strategic Review
+- Market Intelligence Report
+- Risk Intelligence Report
+- Customer Intelligence Report
+- Technology Intelligence Report
+- Board Intelligence Pack
+
+---
+
+# 87. REPORT GENERATION
+
+Reports should include:
+
+- reporting period
+- data freshness
+- key changes
+- insights
+- risks
+- opportunities
+- decisions
+- actions
+- source references
+
+---
+
+# 88. EXECUTIVE REVIEW MEETINGS
+
+Integrate with Communications / Meetings and Corporate Governance.
+
+Generate:
+
+- briefing
+- agenda suggestions
+- unresolved decisions
+- previous actions
+- KPI changes
+- risk changes
+- opportunity changes
+
+But meeting records remain owned by the appropriate communications/governance module.
+
+---
+
+# 89. STRATEGY REVIEW
+
+For strategic reviews show:
+
+**STRATEGY**
+
+↓
+
+**OBJECTIVE**
+
+↓
+
+**KPI**
+
+↓
+
+**CURRENT**
+
+↓
+
+**TARGET**
+
+↓
+
+**TREND**
+
+↓
+
+**INITIATIVES**
+
+↓
+
+**RISKS**
+
+↓
+
+**ASSUMPTIONS**
+
+↓
+
+**DECISIONS**
+
+↓
+
+**OUTCOME**
+
+---
+
+# 90. EXECUTIVE ACTION TRACKING
+
+Track:
+
+- action
+- owner
+- priority
+- deadline
+- strategic relationship
+- source insight
+- decision
+- status
+- evidence
+- outcome
+
+---
+
+# 91. GOVERNANCE INTEGRATION
+
+Corporate Governance owns:
+
+- board
+- committees
+- resolutions
+- governance decisions
+
+Executive Intelligence provides:
+
+- intelligence
+- analysis
+- forecasts
+- decision briefs
+- board intelligence inputs
+
+Never replace governance authority.
+
+---
+
+# 92. RISK INTEGRATION
+
+Risk module owns risk records.
+
+Executive Intelligence provides:
+
+- risk trends
+- risk concentration
+- early warnings
+- management attention
+
+---
+
+# 93. FINANCE INTEGRATION
+
+Finance owns:
+
+- accounting
+- official financial statements
+- accounting revenue
+- payments
+- financial periods
+
+Executive Intelligence provides:
+
+- financial intelligence
+- trends
+- forecasts
+- variance analysis
+- executive interpretation
+
+---
+
+# 94. ANALYTICS & BI INTEGRATION
+
+Analytics & BI owns:
+
+- semantic layer
+- certified metrics
+- analytical models
+- dashboards
+- reports
+
+Executive Intelligence consumes these governed outputs.
+
+Do NOT recreate the metric engine.
+
+---
+
+# 95. CRM INTEGRATION
+
+CRM provides:
+
+- customer relationship
+- lifecycle
+- segments
+- health
+- customer activity
+
+Executive Intelligence synthesizes customer intelligence.
+
+---
+
+# 96. SALES & COMMERCE INTEGRATION
+
+Sales & Commerce provides:
+
+- commercial transactions
+- pricing
+- sales pipeline
+- orders
+- promotions
+
+Executive Intelligence analyzes commercial performance.
+
+---
+
+# 97. OPERATIONS INTEGRATION
+
+Operations provides:
+
+- execution
+- capacity
+- service levels
+- process performance
+- operational exceptions
+
+Executive Intelligence synthesizes operational signals.
+
+---
+
+# 98. TECHNOLOGY INTEGRATION
+
+IT / Infrastructure / Security provide:
+
+- system health
+- incidents
+- capacity
+- security signals
+- dependencies
+
+Executive Intelligence presents business impact.
+
+---
+
+# 99. STRATEGIC PARTNERSHIP INTEGRATION
+
+Strategic Partnerships provides:
+
+- partner strategy
+- relationship status
+- partnership performance
+- strategic initiatives
+
+Executive Intelligence analyzes:
+
+- strategic value
+- dependency
+- performance
+- risk
+- opportunity
+
+---
+
+# 100. SUSTAINABILITY INTEGRATION
+
+Sustainability & CSR provides:
+
+- environmental metrics
+- CSR impact
+- sustainability targets
+
+Executive Intelligence provides executive interpretation.
+
+---
+
+# 101. SEARCH
+
+Search:
+
+- insights
+- signals
+- decisions
+- risks
+- opportunities
+- forecasts
+- scenarios
+- briefings
+- reports
+- strategic assumptions
+- external intelligence
+
+Respect permissions.
+
+---
+
+# 102. NOTIFICATIONS
+
+Notify executives only when intelligence crosses meaningful thresholds.
+
+Examples:
+
+- critical risk
+- major financial deviation
+- significant forecast change
+- major customer deterioration
+- strategic target failure
+- technology incident with business impact
+- major partner disruption
+- important market event
+
+Avoid notification spam.
+
+---
+
+# 103. ALERT FATIGUE CONTROL
+
+Implement:
+
+- deduplication
+- grouping
+- priority
+- suppression
+- quiet periods
+- escalation
+- acknowledgement
+- digest mode
+
+Critical alerts must remain visible.
+
+---
+
+# 104. EXECUTIVE WATCHLIST ALERTS
+
+Executives may watch:
+
+- business unit
+- region
+- partner
+- customer segment
+- competitor
+- strategic initiative
+- KPI
+- risk
+- project
+- technology dependency
+
+---
+
+# 105. SECURITY
+
+Executive Intelligence may contain highly sensitive information.
+
+Protect:
+
+- financial intelligence
+- strategic plans
+- competitor intelligence
+- M&A-related information where applicable
+- executive information
+- workforce intelligence
+- customer intelligence
+- partner risk
+- security intelligence
+- board intelligence
+
+Use:
+
+- least privilege
+- MFA
+- row-level access
+- field-level restrictions
+- export controls
+- audit
+- encryption
+- access logging
+
+---
+
+# 106. EXECUTIVE ACCESS LEVELS
+
+Support:
+
+- Executive
+- Senior Executive
+- Business Unit Executive
+- Regional Executive
+- Functional Executive
+- Board / Governance access where appropriate
+- Analyst
+- Intelligence Manager
+- Restricted Intelligence Administrator
+
+Do not hard-code these as universal roles; integrate with existing permission architecture.
+
+---
+
+# 107. DATA CLASSIFICATION
+
+Every intelligence record should support:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+- Executive Confidential
+- Board Restricted
+
+---
+
+# 108. AI DATA LEAKAGE TESTING
+
+Verify AI cannot reveal:
+
+- restricted employee data
+- confidential financial information
+- protected customer information
+- investigation details
+- board-confidential material
+- private partner information
+- security secrets
+- API credentials
+- legal privileged material
+
+---
+
+# 109. AUDIT
+
+Audit:
+
+- intelligence generation
+- source changes
+- executive access
+- report generation
+- exports
+- recommendations
+- decisions
+- scenario changes
+- assumptions
+- overrides
+- feedback
+- alert acknowledgement
+
+---
+
+# 110. INTELLIGENCE VERSIONING
+
+If an intelligence conclusion changes:
+
+preserve:
+
+- original conclusion
+- updated conclusion
+- reason
+- source change
+- timestamp
+- model version
+- analyst/AI origin
+
+Never silently rewrite history.
+
+---
+
+# 111. MODEL GOVERNANCE
+
+For AI/forecasting models track:
+
+- model
+- version
+- owner
+- purpose
+- inputs
+- outputs
+- validation
+- accuracy
+- limitations
+- approval
+- deployment
+- retirement
+
+---
+
+# 112. AI / MODEL RISK
+
+Support monitoring for:
+
+- hallucination
+- drift
+- false positives
+- false negatives
+- forecast error
+- bias
+- stale data
+- missing data
+- data leakage
+
+---
+
+# 113. HUMAN REVIEW
+
+Require human review for high-impact:
+
+- strategic recommendations
+- major financial decisions
+- governance matters
+- legal matters
+- employment decisions
+- customer-impacting decisions
+- safety decisions
+- security decisions
+- public claims
+
+---
+
+# 114. EXECUTIVE INTELLIGENCE APIs
+
+Expose governed APIs through API & Developer Platform.
+
+Examples:
+
+- executive briefings
+- signals
+- insights
+- trends
+- opportunities
+- risks
+- forecasts
+- scenarios
+- decisions
+- intelligence reports
+
+Apply existing permissions.
+
+---
+
+# 115. EVENT MODEL
+
+Support:
+
+- intelligence.signal.created
+- intelligence.signal.updated
+- intelligence.insight.created
+- intelligence.risk.detected
+- intelligence.opportunity.detected
+- intelligence.forecast.changed
+- intelligence.scenario.created
+- intelligence.decision.created
+- intelligence.decision.updated
+- intelligence.brief.generated
+- intelligence.alert.triggered
+- intelligence.alert.acknowledged
+- intelligence.assumption.changed
+- intelligence.outcome.recorded
+
+Use idempotency.
+
+---
+
+# 116. DATA MODEL
+
+Create/integrate:
+
+- IntelligenceSignal
+- IntelligenceInsight
+- InsightEvidence
+- InsightDriver
+- IntelligenceRiskReference
+- IntelligenceOpportunity
+- IntelligenceTrend
+- EarlyWarning
+- ExternalIntelligence
+- IntelligenceSource
+- SourceTrustProfile
+- MarketSignal
+- CompetitorReference
+- StrategicAssumption
+- AssumptionChange
+- StrategicHealth
+- IntelligenceForecast
+- ForecastVersion
+- Scenario
+- ScenarioAssumption
+- ScenarioOutcome
+- DecisionBrief
+- DecisionOption
+- DecisionTradeoff
+- DecisionRecommendation
+- DecisionOutcome
+- ExecutiveAction
+- ExecutiveBrief
+- ExecutiveBriefVersion
+- ExecutiveWatchlist
+- IntelligenceAlert
+- IntelligenceFeedback
+- IntelligenceModelReference
+- IntelligenceAuditReference
+
+Reuse existing:
+
+- KPI
+- Metric
+- Risk
+- Customer
+- Partner
+- Project
+- Strategy
+- Finance
+- Governance
+- Employee
+- Technology
+- Document
+- Communication
+
+---
+
+# 117. INTELLIGENCE IDS
+
+Use stable IDs.
+
+Examples:
+
+- EI-SIG-000001
+- EI-INS-000001
+- EI-RSK-000001
+- EI-OPP-000001
+- EI-FCT-000001
+- EI-SCN-000001
+- EI-DEC-000001
+- EI-BRF-000001
+- EI-ACT-000001
+
+Never reuse IDs.
+
+---
+
+# 118. PERFORMANCE
+
+Support:
+
+- large datasets
+- real-time signals
+- historical intelligence
+- large executive reports
+- multiple executives
+- multi-organization
+- complex cross-module analysis
+
+Use:
+
+- caching
+- pre-computation
+- background jobs
+- incremental processing
+- pagination
+- indexed queries
+- event-driven processing
+
+---
+
+# 119. REAL-TIME VS BATCH
+
+Clearly distinguish:
+
+### Real-Time
+
+- infrastructure incidents
+- fraud signals
+- major operational failures
+- critical customer issues
+
+### Near Real-Time
+
+- business performance
+- orders
+- bookings
+- partner activity
+
+### Periodic
+
+- financial reporting
+- strategic reviews
+- workforce analytics
+- sustainability reporting
+
+Never label stale data as real-time.
+
+---
+
+# 120. DATA FRESHNESS
+
+Every major intelligence object should show:
+
+- source timestamp
+- refresh timestamp
+- data period
+- freshness status
+
+---
+
+# 121. OFFLINE / MOBILE
+
+Executive mobile experience should support secure access to:
+
+- executive briefing
+- alerts
+- insights
+- decisions
+- risks
+- opportunities
+- watchlists
+
+Sensitive information must remain protected.
+
+---
+
+# 122. ACCESSIBILITY
+
+Support:
+
+- keyboard
+- screen readers
+- accessible charts
+- accessible tables
+- high contrast
+- reduced motion
+- meaningful labels
+
+---
+
+# 123. LOADING / ERROR STATES
+
+Every intelligence page must handle:
+
+- loading
+- stale data
+- missing data
+- partial data
+- source unavailable
+- AI unavailable
+- forecast unavailable
+- restricted data
+- insufficient evidence
+
+Do not generate fabricated fallback insights.
+
+---
+
+# 124. SEED DATA
+
+Create realistic development seed data for:
+
+- signals
+- insights
+- risks
+- opportunities
+- strategic assumptions
+- forecasts
+- scenarios
+- decision briefs
+- executive actions
+- executive briefings
+- external market events
+- competitor signals
+- technology signals
+
+Clearly mark seeded data as development/test data.
+
+---
+
+# 125. TESTING
+
+Test:
+
+### Data
+
+- correct source
+- stale data
+- missing data
+- conflicting data
+- duplicate signals
+
+### Intelligence
+
+- correct prioritization
+- confidence
+- impact
+- evidence
+- source traceability
+
+### Forecasting
+
+- versioning
+- scenario assumptions
+- forecast vs actual
+
+### Decisions
+
+- options
+- trade-offs
+- authority
+- decision tracking
+
+### Security
+
+- executive-only data
+- board data
+- confidential data
+- cross-organization leakage
+- AI leakage
+- export leakage
+- search leakage
+
+---
+
+# 126. EXECUTIVE INTELLIGENCE ACCEPTANCE TESTS
+
+The system is not complete until:
+
+1. Executive Home works.
+2. Daily briefing works.
+3. What's Changed works.
+4. Signals are generated from governed sources.
+5. Signals are distinguishable from insights.
+6. Insights include evidence.
+7. Confidence is shown.
+8. Impact is shown.
+9. Cross-functional intelligence works.
+10. Risk intelligence works.
+11. Opportunity intelligence works.
+12. Strategic assumptions work.
+13. Early warnings work.
+14. Market intelligence works.
+15. Competitive intelligence works.
+16. Forecasts are versioned.
+17. Scenarios are supported.
+18. Decision briefs work.
+19. Options and trade-offs work.
+20. Decision outcomes are tracked.
+21. Executive actions can be assigned.
+22. Board intelligence is controlled.
+23. AI cannot make binding decisions.
+24. AI cannot fabricate facts.
+25. AI cannot bypass permissions.
+26. Data freshness is visible.
+27. External sources are traceable.
+28. Historical intelligence is preserved.
+29. Forecasts can be compared with actuals.
+30. Cross-module permissions work.
+31. Sensitive executive data remains protected.
+32. Alerts are deduplicated.
+33. Executive watchlists work.
+34. Intelligence feedback works.
+35. Governance boundaries are preserved.
+
+---
+
+# 127. CRITICAL BUSINESS RULES
+
+Implement these rules directly.
+
+1. **Executive Intelligence ≠ Analytics & BI.**
+2. **Analytics & BI owns certified metrics and analytical models.**
+3. **Executive Intelligence owns intelligence synthesis and decision support.**
+4. **Signal ≠ Insight.**
+5. **Insight ≠ Fact.**
+6. **Correlation ≠ Causation.**
+7. **Forecast ≠ Actual.**
+8. **Forecast ≠ Promise.**
+9. **Scenario ≠ Prediction.**
+10. **Recommendation ≠ Decision.**
+11. **Decision support ≠ Decision authority.**
+12. **AI recommendation ≠ Approval.**
+13. **Risk signal ≠ Confirmed risk event.**
+14. **Opportunity signal ≠ Guaranteed opportunity.**
+15. **External intelligence ≠ verified internal fact.**
+16. **Market report ≠ market truth.**
+17. **Customer complaint ≠ confirmed product problem.**
+18. **Fraud signal ≠ confirmed fraud.**
+19. **Security alert ≠ confirmed breach.**
+20. **Employee signal ≠ employee judgment.**
+21. **Partner underperformance ≠ partner fraud.**
+22. **Forecast confidence ≠ business impact.**
+23. **High-impact low-confidence signals still require attention.**
+24. **Data freshness must always be visible.**
+25. **AI must identify uncertainty.**
+26. **Historical intelligence must remain auditable.**
+27. **Changed conclusions must preserve previous versions.**
+28. **Executive Intelligence must not silently alter source data.**
+29. **Finance remains financial source of truth.**
+30. **Risk remains risk source of truth.**
+31. **CRM remains customer relationship source of truth.**
+32. **Operations remains execution source of truth.**
+33. **Corporate Governance remains governance source of truth.**
+34. **Projects remains project execution source of truth.**
+35. **HR remains employee source of truth.**
+36. **Technology modules remain technology source of truth.**
+37. **Executive Intelligence synthesizes; it does not replace specialized systems.**
+
+---
+
+# 128. EXECUTIVE INTELLIGENCE SOURCE-OF-TRUTH MODEL
+
+### Executive Intelligence owns
+
+- intelligence signals
+- intelligence synthesis
+- executive insights
+- early warnings
+- opportunities
+- executive briefings
+- decision briefs
+- scenarios
+- intelligence forecasts references
+- intelligence assumptions
+- intelligence watchlists
+- executive actions
+- intelligence feedback
+- executive intelligence history
+- cross-functional intelligence relationships
+
+### Analytics & BI owns
+
+- certified metrics
+- semantic definitions
+- analytical models
+- dashboards
+- reports
+- data lineage
+
+### Finance owns
+
+- accounting
+- financial transactions
+- official financial reporting
+
+### Risk owns
+
+- enterprise risks
+- controls
+- risk assessments
+
+### Corporate Governance owns
+
+- board
+- committees
+- governance authority
+- resolutions
+- governance decisions
+
+### Strategy owns
+
+- strategy
+- objectives
+- strategic plans
+
+### Projects owns
+
+- project execution
+- work
+- milestones
+- delivery
+
+### CRM owns
+
+- customer relationships
+
+### Sales & Commerce owns
+
+- commercial transactions
+
+### Operations owns
+
+- operational execution
+
+### HR owns
+
+- employees
+
+### Partners & Suppliers owns
+
+- external organization relationships
+
+### Technology / Infrastructure owns
+
+- technical systems and infrastructure
+
+### Documents & Knowledge owns
+
+- official documents and knowledge
+
+---
+
+# 129. EXECUTIVE INTELLIGENCE OPERATING MODEL
+
+The complete operating model must be:
+
+**OBSERVE**
+
+↓
+
+**DETECT**
+
+↓
+
+**VALIDATE**
+
+↓
+
+**CONTEXTUALIZE**
+
+↓
+
+**INTERPRET**
+
+↓
+
+**PRIORITIZE**
+
+↓
+
+**FORECAST**
+
+↓
+
+**MODEL OPTIONS**
+
+↓
+
+**SUPPORT DECISION**
+
+↓
+
+**ACT**
+
+↓
+
+**MEASURE**
+
+↓
+
+**LEARN**
+
+↓
+
+**IMPROVE**
+
+---
+
+# 130. FINAL ARCHITECTURE PRINCIPLE
+
+Executive Intelligence should sit above the operational and analytical systems without replacing them:
+
+**OPERATIONAL SYSTEMS**
+
+↓
+
+**ANALYTICS & BI**
+
+↓
+
+**CERTIFIED METRICS / DATA**
+
+↓
+
+**EXECUTIVE INTELLIGENCE**
+
+↓
+
+**SIGNALS**
+
+↓
+
+**INSIGHTS**
+
+↓
+
+**RISKS / OPPORTUNITIES**
+
+↓
+
+**FORECASTS / SCENARIOS**
+
+↓
+
+**DECISION SUPPORT**
+
+↓
+
+**EXECUTIVE ACTION**
+
+↓
+
+**OUTCOME**
+
+↓
+
+**LEARNING**
+
+---
+
+# 131. FINAL PRINCIPLE
+
+> **EXECUTIVE INTELLIGENCE = HELPING CLICK'S LEADERS UNDERSTAND WHAT IS HAPPENING, WHY IT MATTERS, WHAT MAY HAPPEN NEXT, WHAT OPTIONS EXIST, AND WHAT SHOULD BE CONSIDERED — WITHOUT REPLACING HUMAN AUTHORITY OR THE SOURCE-OF-TRUTH SYSTEMS.**
+
+The module must ultimately answer:
+
+**WHAT CHANGED?**
+
+**WHY?**
+
+**SO WHAT?**
+
+**WHAT COULD HAPPEN NEXT?**
+
+**WHAT ARE OUR OPTIONS?**
+
+**WHAT DECISION IS REQUIRED?**
+
+**WHO HAS AUTHORITY?**
+
+**WHAT DID WE DO?**
+
+**WHAT HAPPENED AFTERWARD?**
+
+**WHAT DID WE LEARN?**
+
+# FINAL EXECUTIVE INTELLIGENCE LOOP
+
+**OBSERVE → UNDERSTAND → ANTICIPATE → DECIDE → ACT → MEASURE → LEARN**

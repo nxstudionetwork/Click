@@ -130,7 +130,15 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.core.security.SecurityHeadersMiddleware",
 ]
+
+# How many reverse proxies / load balancers sit in front of Django. X-Forwarded-For is trusted for exactly this many
+# hops (rate limits, OTP limits, audit IPs); 0 = use the connecting address. Set it to match the deployment (e.g. 1
+# behind a single load balancer) — too high lets clients choose their own IP, too low makes everyone share the proxy's.
+CLICK_TRUSTED_PROXIES = int(os.environ.get("CLICK_TRUSTED_PROXIES", "0"))
+# Django admin URL. Production should use an unguessable path so the login form isn't a target for scanners.
+CLICK_ADMIN_PATH = os.environ.get("DJANGO_ADMIN_PATH", "admin/").strip("/") + "/"
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
@@ -219,6 +227,8 @@ REST_FRAMEWORK = {
         "os_auth": os.environ.get("THROTTLE_OS_AUTH", "20/min"),  # Business OS sign-in steps
     },
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
+    # Throttles key on the client IP; never on a client-supplied X-Forwarded-For (see CLICK_TRUSTED_PROXIES).
+    "NUM_PROXIES": CLICK_TRUSTED_PROXIES,
 }
 if TESTING:
     REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = []
@@ -279,6 +289,9 @@ CLICK_IDENTITY_PROVIDERS = {
 CLICK_SMS_PROVIDER = os.environ.get("CLICK_SMS_PROVIDER", "console" if (DEBUG or TESTING) else "")
 # Online checkout payments not confirmed by the provider within this time are cancelled (stock released).
 CLICK_ONLINE_PAYMENT_TTL_MINUTES = int(os.environ.get("CLICK_ONLINE_PAYMENT_TTL_MINUTES", "15"))
+# WhatsApp: sign-in codes go here first (SMS is the second choice) and opted-in customers get updates / offers.
+# "" = off, "console" = development log, "meta" = WhatsApp Cloud API, or a dotted path (apps/notifications/whatsapp.py).
+CLICK_WHATSAPP_PROVIDER = os.environ.get("CLICK_WHATSAPP_PROVIDER", "console" if (DEBUG and not TESTING) else "")
 CLICK_OTP_TTL_SECONDS = int(os.environ.get("CLICK_OTP_TTL_SECONDS", "300"))
 CLICK_OTP_RESEND_SECONDS = int(os.environ.get("CLICK_OTP_RESEND_SECONDS", "30"))
 # Web OTP: with the app's public domain set (e.g. "click.in"), the SMS ends with "@click.in #123456" so Chrome on
@@ -291,9 +304,6 @@ CLICK_OTP_MAX_PER_IP_HOUR = int(os.environ.get("CLICK_OTP_MAX_PER_IP_HOUR", "30"
 CLICK_PASSWORD_AUTH_ENABLED = env_bool("CLICK_PASSWORD_AUTH", DEBUG or TESTING)
 CLICK_DEFAULT_CURRENCY = os.environ.get("CLICK_DEFAULT_CURRENCY", "INR")
 CLICK_TAX_RATE = Decimal(os.environ.get("CLICK_TAX_RATE", "0.05"))
-# WhatsApp: sign-in codes go here first (SMS is the second choice) and opted-in customers get updates / offers.
-# "" = off, "console" = development log, "meta" = WhatsApp Cloud API, or a dotted path (apps/notifications/whatsapp.py).
-CLICK_WHATSAPP_PROVIDER = os.environ.get("CLICK_WHATSAPP_PROVIDER", "console" if (DEBUG and not TESTING) else "")
 # Local time for customer-facing dates (Showtime days, "Tonight"); the server itself stays on UTC.
 CLICK_LOCAL_TIMEZONE = os.environ.get("CLICK_LOCAL_TIMEZONE", "Asia/Kolkata")
 # Shopping price-discovery sections ("Under ₹499" ...), comma-separated rupee thresholds.
@@ -319,6 +329,9 @@ CLICK_WALLET_DEBIT_NOTIFY_FROM = os.environ.get("CLICK_WALLET_DEBIT_NOTIFY_FROM"
 # Payment provider for wallet top-ups. "sandbox" (test mode, no real money) is allowed only when CLICK_PAYMENT_SANDBOX is on.
 CLICK_PAYMENT_PROVIDER = os.environ.get("CLICK_PAYMENT_PROVIDER", "")
 CLICK_PAYMENT_SANDBOX = os.environ.get("CLICK_PAYMENT_SANDBOX", "1" if DEBUG else "0") == "1"
+# Adding money to the Click. Wallet. Off in production until a licensed partner (RBI PPI) runs the wallet; on in
+# development so the sandbox can be tested. Refunds, cashback, rewards and promo credit work either way.
+CLICK_WALLET_TOPUP = env_bool("CLICK_WALLET_TOPUP", DEBUG or TESTING)
 CLICK_PAYMENT_WEBHOOK_SECRET = os.environ.get("CLICK_PAYMENT_WEBHOOK_SECRET", "")
 
 # Official Click. support contacts (shown in Help & Support).
@@ -331,9 +344,6 @@ CLICK_EMERGENCY_NUMBER = os.environ.get("CLICK_EMERGENCY_NUMBER", "112")
 # Maps (apps.geo). Open-source OpenStreetMap engines, no Google. Development uses the public Photon and OSRM servers
 # (fair use); production must set self-hosted or contracted URLs, otherwise search uses Click's own places and fares use
 # the labelled straight-line estimate. Tests never call out.
-# Adding money to the Click. Wallet. Off in production until a licensed partner (RBI PPI) runs the wallet; on in
-# development so the sandbox can be tested. Refunds, cashback, rewards and promo credit work either way.
-CLICK_WALLET_TOPUP = env_bool("CLICK_WALLET_TOPUP", DEBUG or TESTING)
 _DEV_MAPS = DEBUG and not TESTING
 CLICK_GEOCODER_URL = os.environ.get("CLICK_GEOCODER_URL", "https://photon.komoot.io" if _DEV_MAPS else "")
 CLICK_ROUTER_URL = os.environ.get("CLICK_ROUTER_URL", "https://router.project-osrm.org" if _DEV_MAPS else "")

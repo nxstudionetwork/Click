@@ -78,12 +78,13 @@ textarea.field__input { padding: var(--s-3); min-height: 80px; resize: vertical;
 @keyframes rise { from { transform: translateY(24px); opacity: 0.6; } }
 
 /* ---- Logo ---- */
+.click-mark { display: block; flex: none; border-radius: 24%; object-fit: contain; }
 .click-logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.click-logo--light .click-logo__word { color: #14121f; }
+.click-logo--light .click-logo__word { color: #0b1f44; }
 .click-logo--dark .click-logo__word { color: #ffffff; }
 .click-logo__product {
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 8px;
   border-radius: 999px; margin-left: 2px;
 }
-.click-logo--light .click-logo__product { background: rgb(20 18 31 / 6%); color: #14121f; }
+.click-logo--light .click-logo__product { background: rgb(47 60 255 / 9%); color: #2f3cff; }
 .click-logo--dark .click-logo__product { background: rgb(255 255 255 / 14%); color: #ffffff; }

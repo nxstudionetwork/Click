@@ -20,7 +20,7 @@ export function EarningsPage() {
     <AppShell>
       <div className="page">
         <div className="page__head spread">
-          <h1>{d?.label ?? 'Earnings'}</h1>
+          <h1>Earnings</h1>
           <div className="seg" role="group" aria-label="Period">
             {([7, 30] as const).map((n) => (
               <button key={n} type="button" aria-pressed={days === n} className={`seg__btn ${days === n ? 'is-active' : ''}`} onClick={() => setDays(n)}>

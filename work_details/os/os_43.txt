@@ -1,0 +1,4281 @@
+# BUSINESS OS — CLICK IT & INTERNAL TECHNOLOGY
+## Complete Production-Ready Enterprise IT, Internal Technology, ITSM, Infrastructure, Applications, Devices, Service Management & Technology Operations Module
+
+Build the **IT & Internal Technology** module inside Click Business OS as a complete enterprise-grade internal technology management and IT operations platform.
+
+This must NOT be treated as merely:
+
+- An IT helpdesk
+- A computer inventory
+- A ticketing page
+- A software list
+- A server dashboard
+- A settings page
+- A developer portal
+
+It must operate as Click's **internal technology operating layer** for managing the technology that enables Click's employees, offices, operations, business systems, applications, devices, infrastructure, networks, internal services, technology vendors, and IT operations.
+
+The module should support:
+
+**PLAN → REQUEST → PROVISION → CONFIGURE → OPERATE → MONITOR → SUPPORT → CHANGE → SECURE → RECOVER → RETIRE → IMPROVE**
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before coding anything, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- Routing
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization hierarchy
+- Employees
+- HR
+- Administration
+- Finance
+- Procurement
+- Inventory
+- Assets
+- Locations
+- Projects
+- Documents
+- Knowledge
+- Communications
+- Customer Support
+- Trust, Safety & Fraud
+- Risk, Compliance & Security
+- Analytics & BI
+- AI & Automation
+- Integrations
+- APIs
+- Webhooks
+- Notifications
+- Audit
+- Search
+- File/media storage
+- Existing IT functionality
+- Existing developer functionality
+- Existing infrastructure monitoring
+- Existing service management
+- Existing asset management
+
+Understand what already exists.
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- Authentication
+- Identity
+- Employees
+- Organizations
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Communications
+- Documents
+- Knowledge
+- Audit
+- Analytics
+- AI
+- Finance
+- Procurement
+- Projects
+- Risk/security controls
+
+---
+
+# 2. CORE PURPOSE
+
+IT & Internal Technology answers:
+
+> **What technology does Click own or operate internally, who uses it, how is it configured, is it available, is it supported, is it secure, what changed, what depends on it, and when should it be replaced or retired?**
+
+It should manage the complete internal technology lifecycle:
+
+**PLAN**
+
+→
+
+**REQUEST**
+
+→
+
+**APPROVE**
+
+→
+
+**PROCURE**
+
+→
+
+**RECEIVE**
+
+→
+
+**REGISTER**
+
+→
+
+**ASSIGN**
+
+→
+
+**CONFIGURE**
+
+→
+
+**OPERATE**
+
+→
+
+**MONITOR**
+
+→
+
+**SUPPORT**
+
+→
+
+**MAINTAIN**
+
+→
+
+**CHANGE**
+
+→
+
+**RECOVER**
+
+→
+
+**REPLACE**
+
+→
+
+**RETIRE**
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH BOUNDARY
+
+IT & Internal Technology owns:
+
+- Internal IT services
+- IT service catalog
+- IT requests
+- IT incidents
+- IT problems
+- IT changes
+- IT releases
+- IT knowledge
+- Internal technology assets
+- Endpoints
+- Hardware lifecycle
+- Software/application inventory
+- Infrastructure inventory
+- Network/service inventory
+- Technology configuration references
+- IT operations
+- Internal technology monitoring
+- Technology service health
+- Internal technology dependencies
+- Technology maintenance
+- IT vendors/references
+- Technology lifecycle
+- IT service levels
+- Technology capacity
+- IT continuity/recovery coordination
+
+But it does NOT replace:
+
+### Identity & Permissions
+
+Owns:
+
+- Users
+- Authentication
+- Roles
+- Permissions
+- Access decisions
+
+### Risk, Compliance & Security
+
+Owns:
+
+- Security governance
+- Enterprise security controls
+- Security incidents
+- Cybersecurity risk
+- Compliance controls
+
+IT consumes and operates those controls.
+
+### HR
+
+Owns:
+
+- Employee lifecycle
+- Employment status
+- Employee master
+
+IT may consume employee information to provision/deprovision technology.
+
+### Finance
+
+Owns:
+
+- Accounting
+- Financial transactions
+- Capitalization
+- Payments
+- Budgets as financial source of truth
+
+### Procurement
+
+Owns:
+
+- Purchasing
+- Purchase requests
+- POs
+- Supplier sourcing
+
+### Projects & Work Management
+
+Owns:
+
+- Project governance
+- Project portfolio
+- Project work
+
+IT can execute technology work inside projects.
+
+### Administration
+
+Owns:
+
+- Global platform configuration
+- System-wide administration
+
+IT owns technology operations and IT-specific configuration.
+
+### Documents & Knowledge
+
+Owns:
+
+- Official documents
+- Controlled knowledge
+
+IT may contribute technical knowledge.
+
+### Analytics & BI
+
+Owns:
+
+- Certified analytical models
+- Enterprise KPIs
+- BI governance
+
+IT provides operational technology data.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create the following structure:
+
+## IT & Internal Technology
+
+### 1. IT Home
+- IT Command Center
+- Technology Health
+- Service Health
+- IT Alerts
+- IT Workload
+- Critical Incidents
+- Upcoming Changes
+- Maintenance
+- Technology Risks
+- Capacity
+- IT KPIs
+
+### 2. Service Management
+- Service Catalog
+- Service Requests
+- Incidents
+- Problems
+- Changes
+- Releases
+- Service Levels
+- Major Incidents
+- Service Reviews
+
+### 3. Technology Assets
+- Hardware
+- Devices
+- Computers
+- Mobile Devices
+- Network Equipment
+- Servers
+- Storage
+- Peripherals
+- Software
+- Applications
+- Licenses
+- Certificates
+- Technology Components
+- Asset Lifecycle
+
+### 4. Infrastructure
+- Compute
+- Servers
+- Cloud Resources
+- Storage
+- Databases
+- Networks
+- DNS
+- Domains
+- Certificates
+- Backup
+- Monitoring
+- Environments
+
+### 5. Applications
+- Application Portfolio
+- Internal Applications
+- Business Applications
+- SaaS Applications
+- Application Owners
+- Dependencies
+- Versions
+- Integrations
+- Lifecycle
+- Technical Health
+
+### 6. End User Computing
+- Employee Devices
+- Device Assignment
+- Device Provisioning
+- Device Support
+- Mobile Devices
+- Software Installation
+- Device Compliance
+- Repairs
+- Replacement
+- Return
+
+### 7. IT Operations
+- Operations Center
+- Jobs
+- Scheduled Tasks
+- System Health
+- Monitoring
+- Alerts
+- Capacity
+- Availability
+- Maintenance
+- Backups
+- Recovery
+
+### 8. IT Projects
+- Technology Projects
+- Infrastructure Projects
+- Application Projects
+- Migration Projects
+- Upgrade Projects
+- Rollouts
+- Technology Roadmaps
+
+### 9. Vendors & Technology Partners
+- Technology Vendors
+- SaaS Providers
+- Cloud Providers
+- MSPs
+- Hardware Vendors
+- Support Providers
+- Contracts Reference
+- Vendor Performance
+
+### 10. Technology Knowledge
+- Runbooks
+- SOPs
+- Troubleshooting
+- Architecture References
+- System Documentation
+- Recovery Procedures
+- Technical FAQs
+
+### 11. Analytics
+- IT Dashboard
+- Service Performance
+- Incident Analytics
+- Asset Analytics
+- Application Analytics
+- Infrastructure Analytics
+- Cost References
+- Capacity
+- Availability
+- SLA
+- Technology Lifecycle
+
+### 12. Administration
+- IT Configuration
+- Categories
+- Service Catalog Configuration
+- SLA Configuration
+- Routing
+- Maintenance Windows
+- Asset Types
+- Lifecycle Rules
+- IT Policies
+- Templates
+
+---
+
+# 5. IT COMMAND CENTER
+
+Create a real-time IT Command Center.
+
+Display:
+
+- Overall IT health
+- Critical services
+- Service availability
+- Open incidents
+- Critical incidents
+- Major incidents
+- Active changes
+- Failed changes
+- Upcoming maintenance
+- Service requests
+- SLA risks
+- Device issues
+- Infrastructure alerts
+- Application failures
+- Network issues
+- Backup failures
+- Certificate expiry
+- Domain expiry
+- License expiry
+- Capacity warnings
+- Security alerts reference
+- Technology risks
+- Vendor outages
+
+---
+
+# 6. TECHNOLOGY HEALTH
+
+Create an overall technology health model.
+
+Track:
+
+- Healthy
+- Degraded
+- Warning
+- Critical
+- Unknown
+- Maintenance
+
+Never hide "Unknown" by incorrectly displaying it as healthy.
+
+---
+
+# 7. IT SERVICE CATALOG
+
+Create a central IT Service Catalog.
+
+Examples:
+
+### Employee Services
+
+- New employee technology setup
+- Laptop request
+- Desktop request
+- Mobile device
+- Software installation
+- Email/account support
+- VPN
+- Network access
+- Printer
+- Meeting room technology
+- Remote access
+- Device replacement
+
+### Business Services
+
+- Application access
+- New application
+- Integration request
+- Database request
+- Infrastructure request
+- Storage request
+- Environment request
+- Reporting technology
+- API request
+
+### Infrastructure Services
+
+- Compute
+- Storage
+- Database
+- Network
+- Backup
+- Monitoring
+- DNS
+- Certificates
+
+---
+
+# 8. SERVICE CATALOG OBJECT
+
+Each IT service should contain:
+
+- Service ID
+- Name
+- Description
+- Service owner
+- Technical owner
+- Business owner
+- Category
+- Criticality
+- Availability target
+- Support hours
+- SLA
+- Dependencies
+- Users
+- Locations
+- Applications
+- Infrastructure
+- Vendors
+- Security classification
+- Data classification
+- Recovery requirements
+- Status
+- Lifecycle
+
+---
+
+# 9. IT SERVICE REQUESTS
+
+Support:
+
+- New device
+- Replacement
+- Software
+- Access reference
+- Application
+- Network
+- Infrastructure
+- Storage
+- Account support
+- Email
+- VPN
+- Remote access
+- Shared resource
+- Environment
+- Data request
+- Technical change request
+
+---
+
+# 10. REQUEST LIFECYCLE
+
+**REQUESTED**
+
+→
+
+**TRIAGED**
+
+→
+
+**APPROVAL REQUIRED**
+
+→
+
+**APPROVED**
+
+→
+
+**ASSIGNED**
+
+→
+
+**IN PROGRESS**
+
+→
+
+**FULFILLED**
+
+→
+
+**CONFIRMED**
+
+→
+
+**CLOSED**
+
+---
+
+# 11. IT INCIDENT MANAGEMENT
+
+An incident means:
+
+> An unplanned interruption or degradation of an IT service.
+
+Examples:
+
+- Application unavailable
+- Network outage
+- Database failure
+- Device failure
+- Email failure
+- VPN failure
+- API failure
+- Cloud outage
+- Storage failure
+- Authentication issue
+- Performance degradation
+
+---
+
+# 12. INCIDENT LIFECYCLE
+
+**DETECT**
+
+→
+
+**LOG**
+
+→
+
+**CLASSIFY**
+
+→
+
+**PRIORITIZE**
+
+→
+
+**ASSIGN**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**CONTAIN**
+
+→
+
+**RESTORE**
+
+→
+
+**VERIFY**
+
+→
+
+**CLOSE**
+
+→
+
+**POST-INCIDENT REVIEW**
+
+---
+
+# 13. INCIDENT PRIORITY
+
+Support:
+
+- P1 — Critical
+- P2 — High
+- P3 — Medium
+- P4 — Low
+
+Priority should be determined using:
+
+**Impact × Urgency**
+
+---
+
+# 14. MAJOR INCIDENT MANAGEMENT
+
+Create a dedicated Major Incident workflow.
+
+Examples:
+
+- Company-wide application outage
+- Critical database outage
+- Core network failure
+- Authentication failure
+- Major cloud outage
+- Payment infrastructure dependency failure
+- Critical API outage
+
+Major incident process:
+
+**DETECT**
+
+→
+
+**DECLARE**
+
+→
+
+**COMMAND**
+
+→
+
+**COMMUNICATE**
+
+→
+
+**CONTAIN**
+
+→
+
+**RECOVER**
+
+→
+
+**VERIFY**
+
+→
+
+**CLOSE**
+
+→
+
+**POST-INCIDENT REVIEW**
+
+---
+
+# 15. MAJOR INCIDENT COMMAND
+
+Create:
+
+- Incident Commander
+- Technical Lead
+- Communications Lead
+- Business Representative
+- Vendor Contact
+- Recovery Owner
+
+Do not allow multiple people to unknowingly act as incident commander.
+
+---
+
+# 16. INCIDENT TIMELINE
+
+Record:
+
+- Detection
+- Alert
+- Acknowledgement
+- Investigation
+- Decision
+- Change
+- Recovery
+- Verification
+- Communication
+- Closure
+
+Timeline must be auditable.
+
+---
+
+# 17. INCIDENT COMMUNICATION
+
+Integrate with Communications.
+
+Support:
+
+- Internal announcements
+- Employee notifications
+- IT status updates
+- Major incident updates
+- Recovery notifications
+
+Do not duplicate communication delivery infrastructure.
+
+---
+
+# 18. PROBLEM MANAGEMENT
+
+An incident asks:
+
+> What is broken right now?
+
+A problem asks:
+
+> Why does this keep happening?
+
+Create Problem Management.
+
+---
+
+# 19. PROBLEM LIFECYCLE
+
+**IDENTIFY**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ROOT CAUSE**
+
+→
+
+**WORKAROUND**
+
+→
+
+**PERMANENT FIX**
+
+→
+
+**VERIFY**
+
+→
+
+**CLOSE**
+
+---
+
+# 20. PROBLEM RECORD
+
+Include:
+
+- Problem ID
+- Related incidents
+- Symptoms
+- Root cause
+- Workaround
+- Permanent fix
+- Owner
+- Risk
+- Known error
+- Change reference
+- Resolution
+- Lessons learned
+
+---
+
+# 21. KNOWN ERRORS
+
+Maintain:
+
+- Known Error ID
+- Symptoms
+- Cause
+- Workaround
+- Permanent fix status
+- Related incidents
+- Knowledge article
+
+---
+
+# 22. CHANGE MANAGEMENT
+
+Every material technology change must be controlled.
+
+Examples:
+
+- Server change
+- Database migration
+- Application deployment
+- Network change
+- DNS change
+- Certificate change
+- Infrastructure scaling
+- Configuration change
+- Security configuration change
+- Integration change
+
+---
+
+# 23. CHANGE TYPES
+
+Support:
+
+- Standard
+- Normal
+- Emergency
+
+---
+
+# 24. CHANGE LIFECYCLE
+
+**REQUEST**
+
+→
+
+**ASSESS**
+
+→
+
+**RISK REVIEW**
+
+→
+
+**APPROVAL**
+
+→
+
+**SCHEDULE**
+
+→
+
+**IMPLEMENT**
+
+→
+
+**VALIDATE**
+
+→
+
+**CLOSE**
+
+---
+
+# 25. STANDARD CHANGES
+
+Pre-approved repeatable changes.
+
+Examples:
+
+- Approved software installation
+- Standard device provisioning
+- Routine certificate renewal
+- Standard account setup
+
+Still maintain auditability.
+
+---
+
+# 26. NORMAL CHANGES
+
+Require appropriate review and approval.
+
+---
+
+# 27. EMERGENCY CHANGES
+
+Allow rapid intervention during:
+
+- Critical outage
+- Major security issue
+- Severe service degradation
+- Emergency recovery
+
+Emergency does not mean:
+
+> No audit.
+
+Record:
+
+- Why emergency
+- Who authorized
+- What changed
+- Result
+- Follow-up review
+
+---
+
+# 28. CHANGE RISK
+
+Evaluate:
+
+- Impact
+- Complexity
+- Dependency
+- Downtime
+- Security
+- Reversibility
+- Business criticality
+
+---
+
+# 29. CHANGE COLLISION
+
+Detect overlapping changes affecting the same:
+
+- Application
+- Server
+- Database
+- Network
+- Service
+- Environment
+
+Warn administrators before implementation.
+
+---
+
+# 30. CHANGE CALENDAR
+
+Create:
+
+- Planned changes
+- Maintenance windows
+- Blackout periods
+- Freeze periods
+- Emergency changes
+
+---
+
+# 31. RELEASE MANAGEMENT
+
+Manage technology releases.
+
+Support:
+
+- Release
+- Version
+- Build
+- Environment
+- Release notes
+- Testing
+- Approval
+- Deployment
+- Rollback
+- Validation
+
+---
+
+# 32. RELEASE LIFECYCLE
+
+**PLAN**
+
+→
+
+**BUILD**
+
+→
+
+**TEST**
+
+→
+
+**APPROVE**
+
+→
+
+**DEPLOY**
+
+→
+
+**VERIFY**
+
+→
+
+**MONITOR**
+
+→
+
+**ROLLBACK/CONTINUE**
+
+→
+
+**CLOSE**
+
+---
+
+# 33. ENVIRONMENT MANAGEMENT
+
+Support:
+
+- Development
+- Test
+- Staging
+- Production
+- Disaster recovery
+- Sandbox
+
+Production must be clearly separated from non-production.
+
+---
+
+# 34. DEPLOYMENT CONTROL
+
+Track:
+
+- Who deployed
+- What was deployed
+- Version
+- Time
+- Environment
+- Change reference
+- Result
+- Rollback
+
+---
+
+# 35. CONFIGURATION MANAGEMENT
+
+Create a Configuration Management Database / configuration inventory where appropriate.
+
+Track:
+
+- Services
+- Applications
+- Servers
+- Databases
+- Networks
+- Devices
+- APIs
+- Integrations
+- Certificates
+- Domains
+- Vendors
+- Dependencies
+
+---
+
+# 36. CONFIGURATION ITEM
+
+Each CI should have:
+
+- CI ID
+- Type
+- Name
+- Owner
+- Technical owner
+- Environment
+- Location
+- Status
+- Version
+- Dependencies
+- Related service
+- Related application
+- Related vendor
+- Criticality
+- Lifecycle
+- Last verified
+- Audit history
+
+---
+
+# 37. SERVICE DEPENDENCY MAP
+
+Show:
+
+**Business Service**
+
+→
+
+**Application**
+
+→
+
+**API**
+
+→
+
+**Database**
+
+→
+
+**Infrastructure**
+
+→
+
+**Network**
+
+→
+
+**Cloud/Vendor**
+
+This is critical for incident impact analysis.
+
+---
+
+# 38. APPLICATION PORTFOLIO
+
+Manage all internal applications.
+
+Classify:
+
+- Core
+- Business-critical
+- Departmental
+- Productivity
+- Utility
+- Legacy
+- Experimental
+- Retired
+
+---
+
+# 39. APPLICATION PROFILE
+
+Include:
+
+- Application ID
+- Name
+- Description
+- Business owner
+- Technical owner
+- Users
+- Department
+- Criticality
+- Vendor
+- Hosting
+- Environment
+- Version
+- Integrations
+- Data classification
+- Availability target
+- Recovery requirement
+- Contract reference
+- License
+- Lifecycle
+- Support model
+
+---
+
+# 40. APPLICATION LIFECYCLE
+
+**IDEA**
+
+→
+
+**EVALUATE**
+
+→
+
+**APPROVE**
+
+→
+
+**IMPLEMENT**
+
+→
+
+**OPERATE**
+
+→
+
+**MAINTAIN**
+
+→
+
+**MODERNIZE**
+
+→
+
+**REPLACE**
+
+→
+
+**RETIRE**
+
+---
+
+# 41. SOFTWARE ASSET MANAGEMENT
+
+Track:
+
+- Software
+- Version
+- License
+- License type
+- Quantity
+- Assigned users
+- Usage
+- Expiry
+- Renewal
+- Vendor
+- Cost reference
+- Compliance status
+
+---
+
+# 42. SAAS MANAGEMENT
+
+Track SaaS applications:
+
+- Vendor
+- Application
+- Owner
+- Users
+- Departments
+- Contract
+- Renewal
+- Data classification
+- Integration
+- Criticality
+- Usage
+- License
+- Security review reference
+
+---
+
+# 43. SHADOW IT
+
+Identify unauthorized/unmanaged applications.
+
+Do not automatically delete them.
+
+Workflow:
+
+**DETECT**
+
+→
+
+**ASSESS**
+
+→
+
+**OWNER IDENTIFICATION**
+
+→
+
+**SECURITY/COMPLIANCE REVIEW**
+
+→
+
+**APPROVE / REPLACE / RESTRICT / RETIRE**
+
+---
+
+# 44. HARDWARE ASSET MANAGEMENT
+
+Track:
+
+- Laptops
+- Desktops
+- Monitors
+- Phones
+- Tablets
+- Printers
+- Routers
+- Switches
+- Servers
+- Storage
+- Accessories
+
+---
+
+# 45. HARDWARE ASSET RECORD
+
+Include:
+
+- Asset ID
+- Serial number
+- Manufacturer
+- Model
+- Purchase reference
+- Warranty
+- Location
+- Assigned employee
+- Department
+- Status
+- Configuration
+- OS
+- Lifecycle
+- Repair history
+- Replacement date
+- Disposal status
+
+---
+
+# 46. DEVICE LIFECYCLE
+
+**REQUEST**
+
+→
+
+**APPROVE**
+
+→
+
+**PROCURE**
+
+→
+
+**RECEIVE**
+
+→
+
+**REGISTER**
+
+→
+
+**CONFIGURE**
+
+→
+
+**ASSIGN**
+
+→
+
+**USE**
+
+→
+
+**REPAIR**
+
+→
+
+**REPLACE**
+
+→
+
+**RETURN**
+
+→
+
+**WIPE**
+
+→
+
+**DISPOSE**
+
+---
+
+# 47. DEVICE ASSIGNMENT
+
+A device may be:
+
+- Available
+- Reserved
+- Assigned
+- In Repair
+- Lost
+- Stolen
+- Retired
+- Disposed
+
+---
+
+# 48. LOST/STOLEN DEVICE
+
+Create controlled workflow:
+
+**REPORT**
+
+→
+
+**VERIFY**
+
+→
+
+**SECURITY ESCALATION**
+
+→
+
+**REMOTE PROTECTION**
+
+→
+
+**ACCESS REVIEW**
+
+→
+
+**INVESTIGATION**
+
+→
+
+**RECOVERY/REPLACEMENT**
+
+Do not expose sensitive security actions to unauthorized users.
+
+---
+
+# 49. DEVICE RETURN
+
+For employee offboarding:
+
+**HR OFFBOARDING**
+
+→
+
+**IT DEVICE RETURN**
+
+→
+
+**DATA PROTECTION**
+
+→
+
+**ACCOUNT/ACCESS REVOCATION REFERENCE**
+
+→
+
+**INSPECTION**
+
+→
+
+**REIMAGE/RESET**
+
+→
+
+**AVAILABLE/RETIRE**
+
+HR remains employee lifecycle source of truth.
+
+---
+
+# 50. MOBILE DEVICE MANAGEMENT
+
+Where integrated, support:
+
+- Device enrollment
+- Compliance status
+- Configuration
+- Application deployment
+- Remote lock
+- Remote wipe
+- Device health
+
+Security controls remain governed by Risk/Security and Identity.
+
+---
+
+# 51. ENDPOINT MANAGEMENT
+
+Support:
+
+- OS version
+- Patch status
+- Encryption status
+- Antivirus/EDR status reference
+- Compliance
+- Device health
+- Installed software
+- Last check-in
+
+---
+
+# 52. PATCH MANAGEMENT
+
+Track:
+
+- Critical patches
+- Standard patches
+- Patch groups
+- Maintenance window
+- Compliance
+- Exceptions
+- Failed patches
+
+Security owns security policy; IT executes operational patching.
+
+---
+
+# 53. NETWORK MANAGEMENT
+
+Track:
+
+- Offices
+- Networks
+- Routers
+- Switches
+- Firewalls
+- Wi-Fi
+- VPN
+- Internet links
+- DNS
+- DHCP
+- Network dependencies
+
+Do not store sensitive network secrets in normal UI fields.
+
+---
+
+# 54. NETWORK HEALTH
+
+Track:
+
+- Availability
+- Latency
+- Packet loss
+- Bandwidth
+- Outages
+- Device health
+- Provider status
+
+---
+
+# 55. CLOUD MANAGEMENT
+
+Support references to:
+
+- Cloud accounts
+- Subscriptions
+- Projects/accounts
+- Compute
+- Storage
+- Databases
+- Networking
+- Containers
+- Serverless resources
+- Managed services
+
+Do not expose cloud secrets.
+
+---
+
+# 56. CLOUD RESOURCE INVENTORY
+
+Track:
+
+- Resource ID
+- Provider
+- Account
+- Environment
+- Owner
+- Service
+- Region
+- Cost reference
+- Criticality
+- Lifecycle
+- Dependencies
+
+---
+
+# 57. DATABASE MANAGEMENT
+
+Track:
+
+- Database systems
+- Owner
+- Application
+- Environment
+- Version
+- Criticality
+- Backup status
+- Recovery requirement
+- Dependencies
+
+Do not expose credentials.
+
+---
+
+# 58. BACKUP MANAGEMENT
+
+Track:
+
+- Backup system
+- Protected service
+- Schedule
+- Last successful backup
+- Last failed backup
+- Retention
+- Recovery point objective
+- Recovery time objective
+- Restore testing
+
+---
+
+# 59. RESTORE TESTING
+
+Do not treat:
+
+**Backup exists**
+
+as:
+
+**Recovery proven**
+
+Track restoration tests.
+
+---
+
+# 60. DISASTER RECOVERY TECHNOLOGY
+
+IT manages technology execution of recovery plans.
+
+Track:
+
+- Critical systems
+- Dependencies
+- Recovery sequence
+- RTO
+- RPO
+- Recovery owner
+- Backup
+- Recovery environment
+- Test date
+- Result
+- Issues
+
+Business continuity governance remains with Risk/Compliance where appropriate.
+
+---
+
+# 61. CERTIFICATE MANAGEMENT
+
+Track:
+
+- Certificate
+- Domain
+- Issuer
+- Environment
+- Expiry
+- Owner
+- Renewal status
+
+Alerts:
+
+- 90 days
+- 60 days
+- 30 days
+- 7 days
+- Expired
+
+Use configurable thresholds.
+
+---
+
+# 62. DOMAIN MANAGEMENT
+
+Track:
+
+- Domain
+- Registrar
+- Owner
+- Renewal date
+- DNS
+- Certificate
+- Business purpose
+- Status
+
+---
+
+# 63. DNS MANAGEMENT
+
+Track references to:
+
+- Domains
+- Records
+- Owners
+- Environments
+- Change history
+
+Do not make DNS changes without authorization.
+
+---
+
+# 64. MONITORING
+
+Integrate with monitoring tools.
+
+Track:
+
+- Availability
+- Performance
+- Errors
+- Capacity
+- Infrastructure
+- Applications
+- APIs
+- Databases
+- Networks
+
+---
+
+# 65. ALERT MANAGEMENT
+
+Avoid alert storms.
+
+Support:
+
+- Deduplication
+- Correlation
+- Suppression
+- Maintenance-aware alerts
+- Escalation
+- Severity
+- Ownership
+
+---
+
+# 66. ALERT → INCIDENT
+
+Critical alerts may automatically create incidents according to approved rules.
+
+Do not create hundreds of duplicate incidents from one outage.
+
+---
+
+# 67. OBSERVABILITY
+
+Where integrated, support:
+
+- Metrics
+- Logs
+- Traces
+- Events
+
+IT should link observability signals to:
+
+- Service
+- Application
+- Infrastructure
+- Incident
+- Change
+
+Do not duplicate the underlying telemetry platform unnecessarily.
+
+---
+
+# 68. IT SERVICE LEVEL MANAGEMENT
+
+Track:
+
+- SLA
+- Availability
+- Response
+- Resolution
+- Performance
+- Support hours
+- Service credits/reference where applicable
+
+---
+
+# 69. SLA DASHBOARD
+
+Show:
+
+- Target
+- Actual
+- Breach
+- At risk
+- Trend
+
+---
+
+# 70. CAPACITY MANAGEMENT
+
+Track:
+
+- CPU
+- Memory
+- Storage
+- Network
+- Database
+- User capacity
+- License capacity
+- Application capacity
+
+---
+
+# 71. CAPACITY FORECASTING
+
+Identify:
+
+- Growth
+- Bottlenecks
+- License limits
+- Infrastructure limits
+- Storage exhaustion
+- Network saturation
+
+---
+
+# 72. TECHNOLOGY LIFECYCLE
+
+Track:
+
+- New
+- Active
+- Aging
+- End-of-support
+- End-of-life
+- Replacement planned
+- Retired
+
+---
+
+# 73. END-OF-LIFE MANAGEMENT
+
+Alerts for:
+
+- OS
+- Hardware
+- Software
+- Databases
+- Frameworks
+- Libraries
+- SaaS
+- Certificates
+- Domains
+
+---
+
+# 74. TECHNOLOGY DEBT
+
+Create:
+
+## Technology Debt Register
+
+Track:
+
+- Legacy systems
+- Unsupported software
+- Outdated infrastructure
+- Technical shortcuts
+- Missing documentation
+- Manual processes
+- High-risk dependencies
+
+---
+
+# 75. TECHNOLOGY ROADMAP
+
+Create:
+
+- Modernization
+- Replacement
+- Migration
+- Upgrade
+- Consolidation
+- Automation
+
+Projects & Work Management owns project execution.
+
+IT owns technology roadmap context.
+
+---
+
+# 76. INTERNAL TECHNOLOGY REQUESTS
+
+Employees should have a simple request portal.
+
+Examples:
+
+- Laptop
+- Software
+- Access reference
+- Network
+- VPN
+- Application
+- Printer
+- Mobile
+- Technical support
+- New technology
+- Data/technical request
+
+---
+
+# 77. SELF-SERVICE
+
+Support:
+
+- Knowledge search
+- Troubleshooting
+- Service requests
+- Incident status
+- Device information
+- Password/access routing to Identity
+- Known issues
+- IT announcements
+
+---
+
+# 78. IT KNOWLEDGE
+
+Create technical knowledge references:
+
+- Troubleshooting
+- Runbooks
+- SOPs
+- Architecture
+- Recovery
+- FAQs
+- Known errors
+- Installation
+- Configuration
+
+Official controlled knowledge remains in Documents & Knowledge.
+
+---
+
+# 79. RUNBOOKS
+
+Each runbook:
+
+- Purpose
+- Preconditions
+- Required permissions
+- Steps
+- Validation
+- Rollback
+- Escalation
+- Owner
+- Version
+- Review date
+
+---
+
+# 80. AUTOMATION
+
+Automate safe repetitive operations:
+
+- Request routing
+- Device provisioning workflow
+- Alerts
+- SLA reminders
+- Certificate reminders
+- License reminders
+- Backup alerts
+- Standard changes
+- Service request fulfillment
+
+High-risk operations require approval.
+
+---
+
+# 81. AUTOMATION GUARDRAILS
+
+Automation must not silently:
+
+- Delete infrastructure
+- Disable security
+- Remove production data
+- Change privileged access
+- Modify financial records
+- Bypass approvals
+- Destroy logs
+- Disable backups
+
+---
+
+# 82. INTERNAL TECHNOLOGY AI
+
+AI may:
+
+- Summarize incidents
+- Analyze logs where authorized
+- Suggest root causes
+- Recommend troubleshooting
+- Draft incident updates
+- Suggest knowledge articles
+- Predict capacity issues
+- Detect recurring failures
+- Identify technology debt
+- Summarize infrastructure health
+- Recommend maintenance
+- Draft change plans
+- Analyze asset lifecycle
+- Suggest software consolidation
+
+---
+
+# 83. AI IT GUARDRAILS
+
+AI must NOT independently:
+
+- Delete infrastructure
+- Deploy production changes
+- Disable security controls
+- Change privileged permissions
+- Rotate secrets without authorization
+- Modify production data
+- Approve high-risk changes
+- Close critical incidents without validation
+- Disable monitoring
+- Delete evidence
+- Expose credentials
+- Reveal restricted security information
+
+AI recommendation ≠ operational authorization.
+
+---
+
+# 84. AI INCIDENT ASSISTANT
+
+During incidents, AI can provide:
+
+- Timeline summary
+- Related incidents
+- Recent changes
+- Dependency map
+- Relevant runbook
+- Known errors
+- Suggested investigation
+- Communication draft
+
+All suggestions must remain traceable.
+
+---
+
+# 85. SECRET MANAGEMENT
+
+Never store:
+
+- Passwords
+- API keys
+- Tokens
+- Private keys
+- Database credentials
+- Cloud secrets
+
+in ordinary IT records.
+
+Use approved secret-management infrastructure.
+
+UI should show:
+
+- Secret exists
+- Secret status
+- Owner
+- Rotation status
+
+not the secret itself.
+
+---
+
+# 86. PRIVILEGED OPERATIONS
+
+High-risk technology actions require:
+
+- Strong authentication
+- Appropriate permission
+- Approval where required
+- Justification
+- Audit
+
+---
+
+# 87. BREAK-GLASS ACCESS
+
+If emergency privileged access exists:
+
+- Explicit reason
+- Limited duration
+- Strong authentication
+- Full audit
+- Automatic expiry
+- Post-use review
+
+---
+
+# 88. IT ACCESS INTEGRATION
+
+Identity & Permissions remains source of truth.
+
+IT can request:
+
+- Application access
+- Device access
+- Infrastructure access
+
+Identity controls actual access.
+
+---
+
+# 89. EMPLOYEE JOINER PROCESS
+
+Integrate with HR:
+
+**Employee Created**
+
+→
+
+**IT Provisioning Request**
+
+→
+
+**Device**
+
+→
+
+**Required Applications**
+
+→
+
+**Workspace Setup**
+
+→
+
+**Verification**
+
+→
+
+**Complete**
+
+---
+
+# 90. EMPLOYEE MOVER PROCESS
+
+When employee changes:
+
+- Department
+- Location
+- Role
+- Manager
+- Business unit
+
+IT receives appropriate technology changes.
+
+---
+
+# 91. EMPLOYEE LEAVER PROCESS
+
+**HR Offboarding**
+
+→
+
+**IT Tasks**
+
+→
+
+**Device Return**
+
+→
+
+**Access Revocation Reference**
+
+→
+
+**Data/Device Handling**
+
+→
+
+**Account Closure Confirmation**
+
+IT does not independently determine employee termination status.
+
+---
+
+# 92. IT PROCUREMENT INTEGRATION
+
+When technology is needed:
+
+**IT Request**
+
+→
+
+**Budget/Approval**
+
+→
+
+**Procurement**
+
+→
+
+**Supplier**
+
+→
+
+**PO**
+
+→
+
+**Receipt**
+
+→
+
+**Asset Registration**
+
+→
+
+**Assignment**
+
+Procurement remains purchasing source of truth.
+
+---
+
+# 93. FINANCE INTEGRATION
+
+IT should reference:
+
+- Cost center
+- Budget
+- Asset financial information
+- Software cost
+- Cloud cost
+- Vendor spend
+
+Finance remains accounting source of truth.
+
+---
+
+# 94. ASSET FINANCIAL BOUNDARY
+
+IT owns operational asset lifecycle.
+
+Finance owns:
+
+- Accounting value
+- Capitalization
+- Depreciation
+- Financial disposal
+
+Do not duplicate financial accounting.
+
+---
+
+# 95. VENDOR MANAGEMENT
+
+Track technology vendors:
+
+- Vendor
+- Services
+- Applications
+- Contracts reference
+- Support contact
+- SLA
+- Criticality
+- Renewal
+- Dependency
+- Performance
+- Risk reference
+
+Partners & Suppliers remains relationship source of truth.
+
+---
+
+# 96. THIRD-PARTY TECHNOLOGY DEPENDENCIES
+
+Identify:
+
+- Cloud providers
+- SaaS
+- APIs
+- Payment providers
+- Communication providers
+- Monitoring providers
+- Hosting providers
+
+Track business impact if unavailable.
+
+---
+
+# 97. VENDOR OUTAGE
+
+When vendor fails:
+
+**Vendor Alert**
+
+→
+
+**Dependency Assessment**
+
+→
+
+**Incident**
+
+→
+
+**Business Impact**
+
+→
+
+**Communication**
+
+→
+
+**Recovery**
+
+→
+
+**Vendor Review**
+
+---
+
+# 98. TECHNOLOGY COST VISIBILITY
+
+Show operational references for:
+
+- Cloud
+- SaaS
+- Hardware
+- Licenses
+- Support
+- Hosting
+- Connectivity
+
+Finance remains official financial source of truth.
+
+---
+
+# 99. LICENSE OPTIMIZATION
+
+Detect:
+
+- Unused licenses
+- Underused licenses
+- Duplicate tools
+- Expiring licenses
+- Over-allocated licenses
+
+Do not automatically terminate a license without business/owner review.
+
+---
+
+# 100. TECHNOLOGY STANDARDIZATION
+
+Maintain approved technology catalog:
+
+- Approved laptops
+- Approved operating systems
+- Approved software
+- Approved browsers
+- Approved collaboration tools
+- Approved infrastructure
+- Approved vendors
+
+---
+
+# 101. EXCEPTIONS
+
+Allow controlled exceptions for:
+
+- Unsupported software
+- Non-standard device
+- Special hardware
+- Legacy system
+- Temporary technology
+
+Each exception:
+
+- Owner
+- Reason
+- Risk
+- Expiry
+- Approval
+- Compensating control
+
+---
+
+# 102. INTERNAL TECHNOLOGY ARCHITECTURE
+
+Create an architecture reference layer showing:
+
+**Business Capability**
+
+→
+
+**Business Service**
+
+→
+
+**Application**
+
+→
+
+**Integration/API**
+
+→
+
+**Data**
+
+→
+
+**Infrastructure**
+
+→
+
+**Vendor**
+
+This is not a replacement for a full enterprise architecture tool unless Click later expands it.
+
+---
+
+# 103. APPLICATION DEPENDENCIES
+
+Track:
+
+- Application → Database
+- Application → API
+- Application → Authentication
+- Application → Storage
+- Application → External vendor
+- Application → Network
+- Application → Other application
+
+---
+
+# 104. INTEGRATION INVENTORY
+
+Track:
+
+- Integration ID
+- Source
+- Target
+- Protocol
+- Purpose
+- Owner
+- Authentication type
+- Status
+- Criticality
+- Monitoring
+- Failure handling
+- Retry
+- Dependency
+
+Do not store secrets.
+
+---
+
+# 105. API HEALTH
+
+Track:
+
+- Availability
+- Error rate
+- Latency
+- Throughput
+- Failures
+- Dependency
+- Version
+
+---
+
+# 106. INTERNAL API CHANGE MANAGEMENT
+
+API changes should identify:
+
+- Version
+- Consumer
+- Compatibility
+- Deprecation date
+- Migration plan
+
+---
+
+# 107. TECHNOLOGY INCIDENT → PROJECT
+
+If permanent remediation requires major work:
+
+**Incident**
+
+→
+
+**Problem**
+
+→
+
+**Project**
+
+Projects & Work Management owns project execution.
+
+---
+
+# 108. TECHNOLOGY INCIDENT → SECURITY
+
+If incident indicates cybersecurity concern:
+
+**IT Incident**
+
+→
+
+**Security Incident Reference**
+
+Risk, Compliance & Security owns security investigation.
+
+---
+
+# 109. TECHNOLOGY INCIDENT → RISK
+
+Repeated technology failure may create:
+
+**Technology Risk**
+
+→
+
+**Risk Register**
+
+Risk & Compliance owns enterprise risk record.
+
+---
+
+# 110. TECHNOLOGY INCIDENT → AUDIT
+
+Significant incidents may create:
+
+**Audit/Evidence Reference**
+
+Audit owns audit engagement/findings.
+
+---
+
+# 111. TECHNOLOGY INCIDENT → QUALITY
+
+Where technology affects service quality:
+
+**IT Incident**
+
+→
+
+**Quality Impact**
+
+Quality owns quality investigation.
+
+---
+
+# 112. IT STATUS PAGE
+
+Create internal technology status visibility:
+
+- Service
+- Status
+- Incident
+- Impact
+- Started
+- Current update
+- Expected next update
+- Resolution
+
+---
+
+# 113. MAINTENANCE WINDOWS
+
+Track:
+
+- Service
+- Start
+- End
+- Expected impact
+- Owner
+- Change
+- Communication
+- Status
+
+---
+
+# 114. IT CALENDAR
+
+Include:
+
+- Maintenance
+- Changes
+- Releases
+- Renewals
+- Certificate expiry
+- License expiry
+- Vendor events
+- Backup tests
+- DR tests
+
+---
+
+# 115. TECHNOLOGY CONTINUITY
+
+For critical services track:
+
+- Criticality
+- RTO
+- RPO
+- Dependency
+- Recovery owner
+- Backup
+- Recovery environment
+- Test result
+
+---
+
+# 116. IT POLICIES
+
+Reference:
+
+- Device policy
+- Software policy
+- Acceptable use
+- Backup policy
+- Change policy
+- Incident policy
+- Asset policy
+- Remote work technology policy
+- BYOD policy
+- Technology lifecycle policy
+
+Controlled policies remain in appropriate governance/document systems.
+
+---
+
+# 117. BYOD
+
+If Click permits personal devices:
+
+Track:
+
+- Enrollment
+- Approved usage
+- Security requirements
+- Corporate data separation
+- Offboarding handling
+
+Do not assume every employee device is company-owned.
+
+---
+
+# 118. REMOTE WORK
+
+Support:
+
+- VPN
+- Remote access
+- Device health
+- Collaboration
+- Connectivity
+- Support
+
+---
+
+# 119. OFFICE TECHNOLOGY
+
+Track:
+
+- Meeting rooms
+- Displays
+- Video conferencing
+- Printers
+- Wi-Fi
+- Access-control technology reference
+- Networking
+- Shared devices
+
+Locations owns official physical location records.
+
+IT owns technology installed at locations.
+
+---
+
+# 120. FIELD TECHNOLOGY
+
+For Click field workforce where applicable:
+
+- Mobile devices
+- Scanners
+- POS devices
+- Service devices
+- GPS-enabled technology
+- Connectivity
+
+Field Workforce owns workforce operations.
+
+IT owns technology supporting them.
+
+---
+
+# 121. TECHNOLOGY FOR BUSINESS OPERATIONS
+
+Support technology for:
+
+- Customer App
+- Partner App
+- Business OS
+- Internal tools
+- Warehouse
+- Field workforce
+- Call center
+- Offices
+- Services
+- Commerce
+
+Do not make IT the source of truth for business transactions.
+
+---
+
+# 122. IT SERVICE CONTINUITY
+
+Every critical IT service should identify:
+
+- Owner
+- Backup owner
+- Dependencies
+- Recovery process
+- Vendor
+- Escalation
+- Communication plan
+
+---
+
+# 123. IT OPERATIONS RUNBOOK
+
+Create:
+
+## Operations Center
+
+Show:
+
+- Active incidents
+- Active changes
+- Alerts
+- Service health
+- Maintenance
+- Jobs
+- Backups
+- Certificates
+- Capacity
+- Vendor issues
+
+---
+
+# 124. JOB MANAGEMENT
+
+Track scheduled jobs:
+
+- Job
+- Owner
+- Schedule
+- Dependency
+- Last run
+- Next run
+- Duration
+- Success/failure
+- Retry
+- Alert
+
+---
+
+# 125. JOB FAILURE
+
+Failed critical job:
+
+→ Alert
+
+→ Incident if appropriate
+
+→ Owner
+
+→ Retry/recovery
+
+→ Verification
+
+---
+
+# 126. BATCH PROCESSING
+
+Track:
+
+- Batch
+- Start
+- End
+- Records
+- Success
+- Failure
+- Retry
+- Dependency
+
+---
+
+# 127. SYSTEM HEALTH
+
+Track:
+
+- CPU
+- Memory
+- Storage
+- Network
+- Database
+- API
+- Queue
+- Worker
+- Job
+- Application
+
+---
+
+# 128. QUEUE HEALTH
+
+Track:
+
+- Queue depth
+- Processing rate
+- Failed messages
+- Retry count
+- Dead-letter messages
+
+---
+
+# 129. DATA TECHNOLOGY OPERATIONS
+
+Where appropriate track:
+
+- Data pipelines
+- ETL/ELT
+- Data jobs
+- Data stores
+- Data dependencies
+- Failures
+
+Analytics owns analytical models and certified metrics.
+
+IT owns underlying technical operation where IT operates it.
+
+---
+
+# 130. PERFORMANCE MANAGEMENT
+
+Track:
+
+- Response time
+- Error rate
+- Throughput
+- Availability
+- Capacity
+- User impact
+
+---
+
+# 131. IT CHANGE FREEZE
+
+Support configurable:
+
+- Release freeze
+- Holiday freeze
+- Peak business freeze
+- Critical-event freeze
+
+Emergency changes remain possible with appropriate authorization.
+
+---
+
+# 132. IT RISK REFERENCES
+
+Track technology risks such as:
+
+- Unsupported systems
+- Single points of failure
+- Vendor concentration
+- Capacity risk
+- Legacy technology
+- Expiring certificates
+- Missing backups
+- Missing documentation
+- Unsupported software
+
+Risk & Compliance owns formal enterprise risk records.
+
+---
+
+# 133. TECHNOLOGY RESILIENCE
+
+Identify:
+
+- Single points of failure
+- Backup dependency
+- Recovery dependency
+- Vendor dependency
+- Network dependency
+- Authentication dependency
+- Database dependency
+
+---
+
+# 134. SINGLE POINT OF FAILURE
+
+Flag critical dependencies with no viable alternative.
+
+---
+
+# 135. TECHNOLOGY DOCUMENTATION
+
+Every critical technology service should have:
+
+- Owner
+- Architecture
+- Dependencies
+- Runbook
+- Support contact
+- Recovery procedure
+- Change history
+- Vendor
+- SLA
+
+---
+
+# 136. IT KNOWLEDGE REVIEW
+
+Knowledge must have:
+
+- Owner
+- Version
+- Review date
+- Status
+- Approval where required
+
+---
+
+# 137. IT ANALYTICS
+
+Create:
+
+### Service
+
+- Availability
+- SLA
+- Incidents
+- Requests
+- Resolution
+
+### Infrastructure
+
+- Capacity
+- Availability
+- Performance
+
+### Assets
+
+- Lifecycle
+- Utilization
+- Warranty
+- Replacement
+
+### Applications
+
+- Availability
+- Usage
+- Version
+- Technical debt
+
+### Changes
+
+- Success rate
+- Failure rate
+- Rollbacks
+- Emergency changes
+
+### Vendors
+
+- Availability
+- Incidents
+- SLA
+- Renewal
+
+---
+
+# 138. IMPORTANT IT KPIs
+
+Track:
+
+- Service availability
+- Incident volume
+- MTTA
+- MTTR
+- First contact resolution
+- SLA compliance
+- Change success rate
+- Change failure rate
+- Emergency change rate
+- Problem recurrence
+- Backup success
+- Restore test success
+- Patch compliance
+- Device compliance
+- License utilization
+- Asset lifecycle compliance
+- Certificate expiry risk
+- Capacity utilization
+- Vendor SLA
+- User satisfaction
+
+---
+
+# 139. IT CUSTOMER SATISFACTION
+
+Employees are internal IT customers.
+
+Track:
+
+- IT CSAT
+- Request satisfaction
+- Incident satisfaction
+- Resolution satisfaction
+
+Do not use satisfaction alone to determine technical quality.
+
+---
+
+# 140. EMPLOYEE EXPERIENCE
+
+Measure:
+
+- Time to provision
+- Time to resolve
+- Device setup time
+- Software fulfillment
+- Access request completion
+- Repeated support requests
+
+---
+
+# 141. IT SELF-SERVICE ANALYTICS
+
+Track:
+
+- Knowledge usage
+- Self-service resolution
+- Search failures
+- Repeated requests
+- Automation success
+
+---
+
+# 142. TECHNOLOGY PORTFOLIO MANAGEMENT
+
+Show:
+
+- Strategic
+- Core
+- Tactical
+- Legacy
+- Sunset
+
+Use business criticality and technical health.
+
+---
+
+# 143. TECHNOLOGY ROADMAP
+
+Track:
+
+- Upgrade
+- Migration
+- Replacement
+- Consolidation
+- Decommission
+- Modernization
+- Automation
+
+---
+
+# 144. DECOMMISSIONING
+
+Lifecycle:
+
+**APPROVE RETIREMENT**
+
+→
+
+**DEPENDENCY CHECK**
+
+→
+
+**DATA RETENTION**
+
+→
+
+**BACKUP**
+
+→
+
+**CUSTOMER/EMPLOYEE IMPACT CHECK**
+
+→
+
+**DISABLE**
+
+→
+
+**VERIFY**
+
+→
+
+**REMOVE**
+
+→
+
+**DOCUMENT**
+
+→
+
+**CLOSE**
+
+Never delete a critical system without dependency and retention checks.
+
+---
+
+# 145. DATA RETENTION
+
+Before retiring technology:
+
+- Identify data
+- Retention requirement
+- Legal hold
+- Backup
+- Migration
+- Archive
+- Access
+
+---
+
+# 146. TECHNOLOGY VENDOR OFFBOARDING
+
+When vendor is retired:
+
+- Contract reference
+- Data migration
+- Access removal
+- Credential rotation
+- Integration shutdown
+- License closure
+- Documentation
+- Final verification
+
+---
+
+# 147. TECHNOLOGY INVENTORY ACCURACY
+
+Regularly reconcile:
+
+- CMDB
+- Asset records
+- Endpoint systems
+- Cloud inventory
+- Application inventory
+- Procurement
+- Finance references
+
+Do not assume inventory is correct simply because it exists.
+
+---
+
+# 148. DISCOVERY
+
+Where integrations permit, automatically discover:
+
+- Devices
+- Applications
+- Servers
+- Cloud resources
+- Network equipment
+
+Discovered data should be validated before becoming authoritative.
+
+---
+
+# 149. ASSET RECONCILIATION
+
+Compare:
+
+**Procurement**
+
+vs
+
+**IT Asset Inventory**
+
+vs
+
+**Finance**
+
+vs
+
+**Device Management**
+
+and flag discrepancies.
+
+Each system remains its own source of truth.
+
+---
+
+# 150. IT AUDIT
+
+Support evidence for:
+
+- Asset audits
+- License audits
+- Change audits
+- Access audit references
+- Backup audit
+- DR tests
+- Vendor audit
+- Configuration audit
+
+Audit module owns formal audit engagements.
+
+---
+
+# 151. IT SECURITY INTEGRATION
+
+Integrate with Risk, Compliance & Security for:
+
+- Vulnerability findings
+- Security incidents
+- Security controls
+- Device security
+- Patch status
+- Access risk
+- Technology risk
+
+Do not create a parallel cybersecurity governance system.
+
+---
+
+# 152. VULNERABILITY MANAGEMENT REFERENCE
+
+Where integrated:
+
+- Vulnerability
+- Asset
+- Severity
+- Discovery
+- Owner
+- Remediation
+- Deadline
+- Status
+
+Security owns vulnerability governance; IT executes remediation.
+
+---
+
+# 153. INCIDENT CORRELATION
+
+Correlate:
+
+- Monitoring alert
+- IT incident
+- Change
+- Deployment
+- Vendor outage
+- Security event
+
+This allows faster root-cause analysis.
+
+---
+
+# 154. CHANGE → INCIDENT CORRELATION
+
+If an incident begins after a change:
+
+Automatically flag:
+
+**Potential Change-Related Incident**
+
+Do not automatically declare the change as the root cause.
+
+---
+
+# 155. IT SERVICE DEPENDENCY IMPACT
+
+When a critical component fails, identify affected:
+
+- Services
+- Applications
+- Employees
+- Locations
+- Operations
+
+---
+
+# 156. INTERNAL TECHNOLOGY PORTAL
+
+Employees should have:
+
+### Home
+
+- IT status
+- My requests
+- My devices
+- Knowledge
+- Quick actions
+
+### My Technology
+
+- Devices
+- Software
+- Services
+- Requests
+
+### Support
+
+- New request
+- Incident
+- Knowledge
+- Contact IT
+
+---
+
+# 157. MY DEVICES
+
+Employees may see:
+
+- Assigned devices
+- Device name
+- Basic status
+- Warranty
+- Support
+- Return requirement
+
+Do not expose sensitive security information.
+
+---
+
+# 158. IT REQUEST APPROVALS
+
+Use centralized approval engine for:
+
+- Expensive hardware
+- Special software
+- Non-standard devices
+- Infrastructure
+- High-cost SaaS
+- Elevated technology requests
+- Exceptions
+
+---
+
+# 159. SEGREGATION OF DUTIES
+
+Separate where appropriate:
+
+- Requester
+- Approver
+- Implementer
+- Reviewer
+
+Avoid one person silently performing the complete high-risk lifecycle.
+
+---
+
+# 160. IT ADMINISTRATION
+
+Configure:
+
+- Service categories
+- Request types
+- Incident types
+- SLA
+- Routing
+- Asset types
+- Lifecycle
+- Criticality
+- Maintenance windows
+- Standard changes
+- Approval rules
+- Notification rules
+- Templates
+- Monitoring integrations
+
+---
+
+# 161. DATA MODEL
+
+Create or integrate entities such as:
+
+### Service Management
+
+- ITService
+- ServiceCategory
+- ServiceRequest
+- Incident
+- MajorIncident
+- Problem
+- KnownError
+- Change
+- ChangeTask
+- Release
+- MaintenanceWindow
+- SLA
+- ServiceReview
+
+### Assets
+
+- ITAsset
+- HardwareAsset
+- Device
+- Software
+- License
+- Application
+- ConfigurationItem
+- AssetAssignment
+- AssetLifecycleEvent
+
+### Infrastructure
+
+- Server
+- CloudResource
+- Database
+- Storage
+- NetworkDevice
+- Network
+- Certificate
+- Domain
+- Backup
+- RecoveryPlan
+- Environment
+
+### Operations
+
+- MonitoringSource
+- Alert
+- Job
+- Queue
+- Deployment
+- SystemHealth
+- CapacityRecord
+
+### Vendors
+
+- TechnologyVendorReference
+- VendorService
+- VendorDependency
+- SupportAgreementReference
+
+### Knowledge
+
+- Runbook
+- SOPReference
+- KnownIssue
+- TechnicalArticle
+
+### Governance
+
+- ITPolicyReference
+- ITException
+- ITRiskReference
+- ITAuditReference
+
+Reuse existing:
+
+- Employee
+- Organization
+- User
+- Role
+- Permission
+- Approval
+- Workflow
+- Finance
+- Procurement
+- Project
+- Document
+- Knowledge
+- Audit
+- Communication
+- Notification
+- Security
+- Analytics
+
+---
+
+# 162. EVENT ARCHITECTURE
+
+Support events such as:
+
+- it.request.created
+- it.request.approved
+- it.request.fulfilled
+- it.incident.created
+- it.incident.escalated
+- it.incident.resolved
+- it.major_incident.declared
+- it.problem.created
+- it.change.created
+- it.change.approved
+- it.change.implemented
+- it.change.failed
+- it.release.created
+- it.release.deployed
+- it.asset.assigned
+- it.asset.returned
+- it.asset.retired
+- it.certificate.expiring
+- it.backup.failed
+- it.service.degraded
+
+Use:
+
+- Event IDs
+- Idempotency
+- Retry handling
+- Auditability
+
+---
+
+# 163. INTEGRATION FAILURE HANDLING
+
+If an external system is unavailable:
+
+- Do not falsely mark request complete.
+- Show pending synchronization.
+- Retry safely.
+- Avoid duplicate provisioning.
+- Record failure.
+- Alert responsible team.
+
+---
+
+# 164. SECURITY TESTING
+
+Test:
+
+- Unauthorized asset access
+- Unauthorized infrastructure access
+- Cross-organization access
+- Direct URL access
+- API access
+- Search leakage
+- Export leakage
+- Notification leakage
+- AI leakage
+- Secret exposure
+- Privileged action abuse
+- Production/non-production separation
+- Employee data leakage
+
+---
+
+# 165. PERFORMANCE
+
+Optimize for:
+
+- Large asset inventories
+- Large application portfolios
+- High incident volume
+- Real-time monitoring
+- Large configuration inventories
+- Search
+- Analytics
+- Concurrent IT agents
+
+Use:
+
+- Indexing
+- Pagination
+- Caching
+- Background jobs
+- Queues
+- Efficient queries
+- Event-driven processing
+
+---
+
+# 166. RESPONSIVE DESIGN
+
+Desktop:
+
+- Full IT operations center
+
+Tablet:
+
+- Supervisor/IT management
+
+Mobile:
+
+- Incident alerts
+- Approvals
+- Requests
+- Asset actions
+- IT notifications
+- Incident updates
+
+---
+
+# 167. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible tables
+- Accessible forms
+- Clear status indicators
+- Accessible charts
+- Reduced motion
+
+---
+
+# 168. ERROR / EMPTY / LOADING STATES
+
+Every major page must handle:
+
+- Loading
+- Empty
+- Error
+- Retry
+- Permission denied
+- Offline
+- Integration unavailable
+- Partial data
+- Sync pending
+
+---
+
+# 169. SEED DATA
+
+Create realistic synthetic development data:
+
+- 50+ IT services
+- 200+ service requests
+- 150+ incidents
+- 30+ problems
+- 100+ changes
+- 30+ releases
+- 500+ assets
+- 100+ applications
+- 100+ software/licenses
+- 100+ configuration items
+- 50+ infrastructure resources
+- 50+ vendors
+- 50+ runbooks
+- 50+ knowledge records
+- 30+ maintenance windows
+- 50+ alerts
+
+Clearly label development seed data.
+
+---
+
+# 170. ACCEPTANCE TESTS
+
+### Test 1 — IT Request
+
+Employee requests laptop:
+
+→ Request created  
+→ Approval if required  
+→ Procurement reference  
+→ Asset received  
+→ Asset registered  
+→ Assigned  
+→ Employee notified.
+
+### Test 2 — Incident
+
+Application fails:
+
+→ Monitoring alert  
+→ Incident  
+→ Assignment  
+→ Investigation  
+→ Recovery  
+→ Verification  
+→ Closure.
+
+### Test 3 — Major Incident
+
+Core service fails:
+
+→ Major incident declared  
+→ Incident commander  
+→ Communication  
+→ Recovery  
+→ Post-incident review.
+
+### Test 4 — Problem
+
+Repeated incidents:
+
+→ Problem created  
+→ Root cause  
+→ Permanent fix  
+→ Change  
+→ Verification.
+
+### Test 5 — Change
+
+Production change:
+
+→ Request  
+→ Risk  
+→ Approval  
+→ Schedule  
+→ Implement  
+→ Validate  
+→ Close.
+
+### Test 6 — Emergency Change
+
+Critical outage:
+
+→ Emergency approval  
+→ Implement  
+→ Recover  
+→ Audit  
+→ Post-review.
+
+### Test 7 — Asset
+
+Laptop:
+
+→ Procure  
+→ Receive  
+→ Register  
+→ Assign  
+→ Repair  
+→ Return  
+→ Wipe  
+→ Retire.
+
+### Test 8 — Certificate
+
+Certificate nearing expiry:
+
+→ Alert  
+→ Owner notification  
+→ Renewal  
+→ Validation  
+→ Closure.
+
+### Test 9 — Backup
+
+Backup failure:
+
+→ Alert  
+→ Incident  
+→ Recovery  
+→ Verification.
+
+### Test 10 — Security
+
+Vulnerability detected:
+
+→ Security reference  
+→ IT remediation  
+→ Verification  
+→ Closure.
+
+### Test 11 — Employee Offboarding
+
+HR marks employee for offboarding:
+
+→ IT tasks  
+→ Device return  
+→ Access revocation reference  
+→ Data handling  
+→ Completion.
+
+### Test 12 — AI
+
+AI suggests a production change:
+
+→ Recommendation only  
+→ Human review  
+→ Approval  
+→ Authorized execution.
+
+AI must never directly bypass change control.
+
+---
+
+# 171. CRITICAL BUSINESS RULES
+
+1. IT & Internal Technology ≠ Identity & Permissions.
+2. IT ≠ Cybersecurity.
+3. IT ≠ HR.
+4. IT ≠ Finance.
+5. IT ≠ Procurement.
+6. IT ≠ Projects.
+7. IT ≠ Administration.
+8. IT ≠ Analytics.
+9. IT owns technology operations, not every technology-related business record.
+10. Employee ≠ IT asset.
+11. IT asset ≠ financial asset record.
+12. Software license ≠ software installation.
+13. Application ≠ infrastructure.
+14. Infrastructure ≠ business service.
+15. Alert ≠ incident automatically.
+16. Incident ≠ root cause.
+17. Problem ≠ incident.
+18. Change ≠ deployment automatically.
+19. Deployment ≠ successful release.
+20. Backup ≠ proven recovery.
+21. Monitoring ≠ observability completeness.
+22. Security vulnerability ≠ confirmed breach.
+23. Technology risk ≠ security incident.
+24. Vendor outage ≠ internal technology failure.
+25. Employee request ≠ approval.
+26. Approval ≠ implementation.
+27. Asset retirement ≠ financial disposal automatically.
+28. AI recommendation ≠ authorization.
+29. Emergency change ≠ no audit.
+30. Production environment must be protected.
+31. Secrets must never appear in normal records.
+32. Privileged actions must be auditable.
+33. Historical technology changes must remain traceable.
+34. Decommissioning requires dependency and retention checks.
+35. Cross-organization technology access must be explicitly authorized.
+36. IT should never silently modify Finance, HR, Identity, Security, Procurement or other module source-of-truth records.
+37. Click remains a platform/mediator unless a specific business model explicitly makes Click the technology owner/operator.
+38. Partner technology ≠ Click internal technology unless ownership/operational responsibility is explicitly established.
+
+---
+
+# 172. FINAL IT OPERATING MODEL
+
+## EMPLOYEE TECHNOLOGY
+
+**EMPLOYEE**
+
+→
+
+**REQUEST**
+
+→
+
+**APPROVAL**
+
+→
+
+**PROVISION**
+
+→
+
+**USE**
+
+→
+
+**SUPPORT**
+
+→
+
+**MAINTAIN**
+
+→
+
+**RETURN**
+
+→
+
+**RETIRE**
+
+---
+
+## IT SERVICE
+
+**SERVICE**
+
+→
+
+**REQUEST**
+
+→
+
+**DELIVERY**
+
+→
+
+**OPERATE**
+
+→
+
+**MONITOR**
+
+→
+
+**INCIDENT**
+
+→
+
+**RECOVERY**
+
+→
+
+**IMPROVEMENT**
+
+---
+
+## INCIDENT
+
+**DETECT**
+
+→
+
+**TRIAGE**
+
+→
+
+**ASSIGN**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**CONTAIN**
+
+→
+
+**RECOVER**
+
+→
+
+**VERIFY**
+
+→
+
+**CLOSE**
+
+→
+
+**LEARN**
+
+---
+
+## PROBLEM
+
+**REPEAT FAILURE**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ROOT CAUSE**
+
+→
+
+**WORKAROUND**
+
+→
+
+**PERMANENT FIX**
+
+→
+
+**CHANGE**
+
+→
+
+**VERIFY**
+
+→
+
+**PREVENT**
+
+---
+
+## CHANGE
+
+**REQUEST**
+
+→
+
+**ASSESS**
+
+→
+
+**APPROVE**
+
+→
+
+**SCHEDULE**
+
+→
+
+**IMPLEMENT**
+
+→
+
+**VALIDATE**
+
+→
+
+**CLOSE**
+
+---
+
+## TECHNOLOGY ASSET
+
+**PLAN**
+
+→
+
+**PROCURE**
+
+→
+
+**RECEIVE**
+
+→
+
+**REGISTER**
+
+→
+
+**CONFIGURE**
+
+→
+
+**ASSIGN**
+
+→
+
+**OPERATE**
+
+→
+
+**MAINTAIN**
+
+→
+
+**REPLACE**
+
+→
+
+**WIPE**
+
+→
+
+**RETIRE**
+
+---
+
+# 173. FINAL CLICK IT ARCHITECTURE
+
+**PEOPLE**
+
+→
+
+**IDENTITY**
+
+→
+
+**DEVICES**
+
+→
+
+**APPLICATIONS**
+
+→
+
+**SERVICES**
+
+→
+
+**NETWORKS**
+
+→
+
+**INFRASTRUCTURE**
+
+→
+
+**DATA TECHNOLOGY**
+
+→
+
+**INTEGRATIONS**
+
+→
+
+**VENDORS**
+
+→
+
+**MONITORING**
+
+→
+
+**SERVICE MANAGEMENT**
+
+→
+
+**INCIDENTS**
+
+→
+
+**PROBLEMS**
+
+→
+
+**CHANGES**
+
+→
+
+**RELEASES**
+
+→
+
+**RECOVERY**
+
+→
+
+**LIFECYCLE**
+
+→
+
+**IMPROVEMENT**
+
+---
+
+# 174. FINAL SOURCE-OF-TRUTH MODEL
+
+**IDENTITY & PERMISSIONS**
+
+= Who can access technology.
+
+**HR**
+
+= Who the employee is and their employment lifecycle.
+
+**IT & INTERNAL TECHNOLOGY**
+
+= How Click's internal technology is requested, provisioned, operated, supported, changed, monitored, recovered and retired.
+
+**PROCUREMENT**
+
+= What Click purchases and from whom.
+
+**FINANCE**
+
+= Official financial/accounting impact.
+
+**RISK, COMPLIANCE & SECURITY**
+
+= Security, compliance and enterprise risk governance.
+
+**PROJECTS & WORK MANAGEMENT**
+
+= Project execution and governance.
+
+**ADMINISTRATION**
+
+= Global platform configuration and administration.
+
+**DOCUMENTS & KNOWLEDGE**
+
+= Official documentation and knowledge.
+
+**ANALYTICS & BI**
+
+= Certified enterprise analytics and KPIs.
+
+---
+
+# 175. FINAL PRINCIPLE
+
+**IT & INTERNAL TECHNOLOGY = THE TECHNOLOGY OPERATING LAYER OF CLICK BUSINESS OS.**
+
+It should ensure that Click's internal technology is:
+
+**AVAILABLE**
+
+**SUPPORTED**
+
+**CONTROLLED**
+
+**DOCUMENTED**
+
+**SECURE**
+
+**OBSERVABLE**
+
+**RECOVERABLE**
+
+**MAINTAINABLE**
+
+**SCALABLE**
+
+**AUDITABLE**
+
+**AND READY FOR THE BUSINESS.**
+
+The final operating principle is:
+
+**PLAN → REQUEST → APPROVE → PROVISION → OPERATE → MONITOR → SUPPORT → CHANGE → SECURE → RECOVER → RETIRE → IMPROVE**
+
+And the most important architectural rule is:
+
+> **IT operates and supports technology. It does not replace the specialized Business OS modules that own identity, finance, procurement, security, HR, projects, analytics, or business transactions.**

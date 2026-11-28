@@ -1,0 +1,3782 @@
+# BUSINESS OS — INTEGRATIONS
+
+Build the **Integrations** module as the centralized enterprise integration platform for Click Business OS.
+
+This is NOT simply an API settings page.
+
+It must provide a complete control plane for connecting Click Business OS with:
+
+- internal Click applications
+- Customer App
+- Partner App
+- Business OS
+- external SaaS platforms
+- payment providers
+- banking systems
+- accounting systems
+- tax systems
+- communication providers
+- email providers
+- SMS providers
+- push notification providers
+- identity providers
+- logistics providers
+- maps/location providers
+- analytics platforms
+- AI providers
+- storage providers
+- marketplace partners
+- supplier systems
+- customer systems
+- enterprise systems
+- government/regulated systems where legally and technically supported
+- custom third-party APIs
+- webhooks
+- event streams
+- file-based integrations
+
+The objective is:
+
+**CONNECT → AUTHENTICATE → MAP → TRANSFORM → SYNCHRONIZE → PROCESS → MONITOR → RECOVER → AUDIT**
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING SYSTEM
+
+Before building anything, inspect the entire Click Business OS architecture.
+
+Inspect:
+
+- frontend
+- backend
+- database
+- schema
+- API layer
+- authentication
+- authorization
+- organizations
+- users
+- roles
+- permissions
+- workflows
+- approvals
+- notifications
+- communications
+- documents
+- AI
+- automation
+- analytics
+- audit
+- search
+- background jobs
+- queues
+- scheduled jobs
+- webhooks
+- event system
+- file storage
+- environment configuration
+- secrets/configuration management
+- Customer App
+- Partner App
+- Business OS
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- authentication
+- identity
+- authorization
+- roles
+- permissions
+- organizations
+- approval engine
+- workflow engine
+- notifications
+- communications
+- audit
+- analytics
+- AI
+- background-job infrastructure
+- queue infrastructure
+- document storage
+- API architecture
+
+Integrations must connect to those existing systems.
+
+---
+
+# 2. CORE PURPOSE
+
+Integrations should answer:
+
+> "How does Click securely connect its systems and external systems, exchange data, synchronize records, trigger processes, and monitor those connections?"
+
+It should manage both:
+
+### Inbound
+
+External system → Click
+
+### Outbound
+
+Click → External system
+
+### Bidirectional
+
+Click ↔ External system
+
+### Event-driven
+
+System A → Event → Subscribers
+
+### Batch
+
+System A → scheduled extraction → Click
+
+### Real-time
+
+System A ↔ Click through synchronous API calls
+
+### Asynchronous
+
+System A → queue/event → processing → result
+
+Use the correct integration pattern instead of forcing everything through one mechanism. Event-driven architecture is especially appropriate for decoupled, high-volume or near-real-time workflows, while synchronous APIs are better when an immediate response is required.
+
+---
+
+# 3. MAIN NAVIGATION
+
+Create:
+
+## Integration Home
+
+- Integration Command Center
+- Health Overview
+- Active Integrations
+- Failed Integrations
+- Pending Actions
+- Sync Status
+- Event Status
+- API Health
+- Webhook Health
+- Integration Alerts
+
+## Integrations
+
+- Integration Catalog
+- Connected Integrations
+- Available Connectors
+- Custom Integrations
+- Internal Integrations
+- External Integrations
+- Marketplace Integrations
+
+## APIs
+
+- API Management
+- API Catalog
+- API Clients
+- API Credentials
+- API Versions
+- API Policies
+- Rate Limits
+- API Usage
+
+## Connections
+
+- Connections
+- Authentication
+- Credentials
+- OAuth Connections
+- Certificates
+- Service Accounts
+
+## Data Integration
+
+- Data Sync
+- Data Mapping
+- Field Mapping
+- Transformation
+- Validation
+- Deduplication
+- Reconciliation
+
+## Events
+
+- Event Catalog
+- Event Streams
+- Event Subscriptions
+- Event Routing
+- Event Delivery
+- Dead Letter Queue
+
+## Webhooks
+
+- Incoming Webhooks
+- Outgoing Webhooks
+- Webhook Endpoints
+- Webhook Subscriptions
+- Delivery History
+- Retry Management
+
+## Workflows
+
+- Integration Workflows
+- Orchestration
+- Triggers
+- Actions
+- Conditions
+- Transformations
+- Error Handling
+
+## Monitoring
+
+- Integration Monitoring
+- API Monitoring
+- Sync Monitoring
+- Event Monitoring
+- Webhook Monitoring
+- Job Monitoring
+- Error Logs
+- Performance
+
+## Data Exchange
+
+- Imports
+- Exports
+- File Transfers
+- SFTP
+- Scheduled Transfers
+
+## Developer
+
+- Developer Portal
+- API Documentation
+- OpenAPI
+- SDKs
+- Sandbox
+- Test Console
+- API Logs
+
+## Governance
+
+- Integration Ownership
+- Data Classification
+- Data Policies
+- Access
+- Approval
+- Versioning
+- Deprecation
+- Compliance
+
+## Administration
+
+- Providers
+- Environments
+- Secrets
+- Certificates
+- Rate Limits
+- Retry Policies
+- Global Settings
+
+---
+
+# 4. INTEGRATION HOME
+
+Build an integration command center.
+
+Show:
+
+### Overall Health
+
+- total integrations
+- active
+- inactive
+- degraded
+- failed
+- authentication expired
+- maintenance
+- pending approval
+
+### API Health
+
+- requests
+- success rate
+- error rate
+- latency
+- rate-limit events
+
+### Synchronization
+
+- successful syncs
+- failed syncs
+- pending syncs
+- delayed syncs
+- conflicts
+
+### Events
+
+- published
+- consumed
+- failed
+- retrying
+- dead-lettered
+
+### Webhooks
+
+- successful
+- failed
+- retrying
+- disabled
+
+### Security
+
+- expiring credentials
+- expiring certificates
+- unauthorized attempts
+- suspicious API activity
+
+### Cost
+
+Where provider costs are available:
+
+- API usage
+- integration cost
+- provider cost
+- transaction cost
+
+Finance remains the official accounting source of truth.
+
+---
+
+# 5. INTEGRATION RECORD
+
+Every integration must have a proper integration record.
+
+Fields:
+
+- Integration ID
+- Integration Name
+- Provider
+- Category
+- Description
+- Owner
+- Technical Owner
+- Business Owner
+- Organization
+- Environment
+- Status
+- Version
+- Authentication Method
+- Data Direction
+- Integration Pattern
+- Connected Systems
+- Data Classification
+- Criticality
+- SLA
+- Created Date
+- Activated Date
+- Last Updated
+- Last Successful Activity
+- Last Failure
+- Expiry
+- Dependencies
+
+---
+
+# 6. INTEGRATION STATUS
+
+Support:
+
+- Draft
+- Pending Approval
+- Configuring
+- Testing
+- Active
+- Healthy
+- Degraded
+- Failed
+- Authentication Expired
+- Suspended
+- Maintenance
+- Deprecated
+- Retired
+
+Do not delete historical integration records simply because an integration is retired.
+
+---
+
+# 7. INTEGRATION TYPES
+
+Support:
+
+### API Integration
+
+REST/HTTP APIs.
+
+### GraphQL
+
+For supported external systems.
+
+### SOAP
+
+For legacy enterprise systems.
+
+### Webhook
+
+Event notification.
+
+### Event Bus
+
+Publish/subscribe.
+
+### Message Queue
+
+Asynchronous processing.
+
+### File Integration
+
+CSV/XML/JSON/etc.
+
+### SFTP
+
+Secure file transfer.
+
+### Database Integration
+
+Where securely supported.
+
+### SDK Integration
+
+Provider SDKs.
+
+### OAuth Integration
+
+User-authorized access.
+
+### Service-to-Service
+
+Machine identity.
+
+### Internal Integration
+
+Click services communicating with each other.
+
+---
+
+# 8. INTEGRATION PATTERN SELECTION
+
+Do not force every integration into REST.
+
+Provide architectural classification:
+
+### Synchronous API
+
+Use when immediate response is required.
+
+### Asynchronous Queue
+
+Use when processing can happen later.
+
+### Event-Driven
+
+Use when multiple systems need to react to a state change.
+
+### Batch
+
+Use for periodic large data movement.
+
+### File-Based
+
+Use when an external system only supports files.
+
+### Orchestration
+
+Use when several systems must participate in a business process.
+
+### Data Synchronization
+
+Use when records must remain aligned.
+
+### Virtual Access
+
+Use when data should be retrieved from the source without copying it unnecessarily.
+
+---
+
+# 9. INTEGRATION CATALOG
+
+Create a searchable connector catalog.
+
+Categories:
+
+- Payments
+- Banking
+- Accounting
+- Tax
+- ERP
+- CRM
+- HR
+- Procurement
+- Inventory
+- Logistics
+- Communication
+- Email
+- SMS
+- Push
+- Identity
+- Storage
+- Analytics
+- AI
+- Maps
+- Travel
+- Food
+- Commerce
+- Marketplace
+- Government
+- Developer Tools
+
+Each connector should show:
+
+- name
+- provider
+- category
+- supported operations
+- authentication
+- supported events
+- supported environments
+- documentation
+- version
+- status
+- security requirements
+
+---
+
+# 10. CONNECTOR LIFECYCLE
+
+Use:
+
+**Discover**
+
+→ **Review**
+
+→ **Configure**
+
+→ **Authenticate**
+
+→ **Map**
+
+→ **Test**
+
+→ **Approve**
+
+→ **Activate**
+
+→ **Monitor**
+
+→ **Maintain**
+
+→ **Deprecate**
+
+→ **Retire**
+
+---
+
+# 11. CONNECTIONS
+
+A connector defines capabilities.
+
+A connection represents an actual configured relationship.
+
+Example:
+
+Connector:
+
+Payment Provider
+
+Connection:
+
+Click Production Payment Account
+
+Therefore:
+
+**Connector ≠ Connection**
+
+One connector can have multiple connections.
+
+---
+
+# 12. CONNECTION RECORD
+
+Store:
+
+- Connection ID
+- Connector
+- Organization
+- Environment
+- Owner
+- Authentication
+- Status
+- Permissions
+- Created
+- Last tested
+- Last successful request
+- Expiration
+- Health
+- Usage
+
+Never expose secret values.
+
+---
+
+# 13. AUTHENTICATION
+
+Support where appropriate:
+
+- OAuth 2.0
+- OpenID Connect
+- API key
+- Bearer token
+- JWT
+- HMAC
+- Basic authentication only where unavoidable
+- mTLS
+- certificates
+- service accounts
+- signed requests
+- SSH keys for SFTP
+
+Prefer modern secure authentication methods.
+
+For integrations where users authorize access, OAuth 2.0 authorization-code based flows are commonly appropriate; service-to-service integrations should use machine identities appropriate to the provider.
+
+---
+
+# 14. OAUTH
+
+Support:
+
+- authorization URL
+- token endpoint
+- scopes
+- redirect URI
+- state validation
+- PKCE where applicable
+- token refresh
+- token expiry
+- revocation
+
+Never expose OAuth client secrets in frontend code.
+
+---
+
+# 15. API KEYS
+
+Support:
+
+- key creation
+- scope
+- owner
+- expiration
+- rotation
+- revocation
+- usage
+- last used
+- environment
+
+Show the secret only when securely created if the provider supports that model.
+
+---
+
+# 16. SECRET MANAGEMENT
+
+All secrets must be stored using secure secret-management infrastructure.
+
+Never:
+
+- hard-code secrets
+- commit secrets
+- expose secrets in frontend
+- expose secrets in logs
+- expose secrets in analytics
+- expose secrets in audit
+- send secrets to AI
+
+The integration architecture should separate configuration metadata from secret material. Enterprise integration architectures commonly centralize secret storage rather than embedding credentials in application code.
+
+---
+
+# 17. CERTIFICATES
+
+Support:
+
+- certificate upload
+- certificate metadata
+- expiry
+- owner
+- environment
+- renewal
+- rotation
+- status
+
+Alert before expiry.
+
+---
+
+# 18. SERVICE ACCOUNTS
+
+Support machine identities.
+
+Every service account must have:
+
+- name
+- owner
+- purpose
+- environment
+- scopes
+- permissions
+- credential
+- expiry/review
+- status
+
+Never use a personal employee account as a permanent integration account.
+
+---
+
+# 19. API MANAGEMENT
+
+Provide centralized API management.
+
+Each API:
+
+- API ID
+- name
+- version
+- owner
+- description
+- endpoint
+- environment
+- authentication
+- scopes
+- rate limit
+- status
+- documentation
+
+---
+
+# 20. API VERSIONING
+
+Support:
+
+- v1
+- v2
+- version lifecycle
+- active version
+- deprecated version
+- sunset date
+- migration guidance
+
+Never silently break existing integrations.
+
+---
+
+# 21. API GATEWAY
+
+Where architecture supports it, place a gateway/API management layer in front of exposed APIs.
+
+It should handle:
+
+- authentication
+- authorization
+- rate limiting
+- routing
+- logging
+- transformation
+- versioning
+- throttling
+- monitoring
+
+Enterprise API gateways commonly provide these cross-cutting controls and decouple clients from backend services.
+
+---
+
+# 22. RATE LIMITING
+
+Configure:
+
+- requests/minute
+- requests/hour
+- requests/day
+- burst limit
+- per-client limit
+- per-organization limit
+- per-IP limit where appropriate
+
+Return structured rate-limit errors.
+
+---
+
+# 23. API SECURITY
+
+Require:
+
+- HTTPS
+- authentication
+- authorization
+- input validation
+- output controls
+- rate limiting
+- abuse protection
+- audit
+- monitoring
+
+Use modern TLS configurations appropriate to the deployment.
+
+---
+
+# 24. API DOCUMENTATION
+
+Provide:
+
+- OpenAPI
+- endpoint description
+- authentication
+- request schema
+- response schema
+- errors
+- examples
+- rate limits
+- version
+- changelog
+
+---
+
+# 25. DEVELOPER PORTAL
+
+If Click exposes APIs to partners or enterprise customers, provide a developer portal with:
+
+- API catalog
+- documentation
+- credentials
+- sandbox
+- usage
+- API keys
+- webhook configuration
+- support
+- changelog
+
+---
+
+# 26. API SANDBOX
+
+Provide isolated testing where appropriate.
+
+Sandbox must never accidentally access production financial/customer data.
+
+---
+
+# 27. TEST CONSOLE
+
+Allow authorized users to test:
+
+- GET
+- POST
+- PUT/PATCH
+- DELETE where supported
+
+Show:
+
+- request
+- response
+- latency
+- status
+- headers with secrets masked
+- correlation ID
+
+---
+
+# 28. DATA SYNCHRONIZATION
+
+Create a dedicated synchronization engine.
+
+Support:
+
+- full sync
+- incremental sync
+- delta sync
+- real-time sync
+- scheduled sync
+- manual sync
+
+---
+
+# 29. SYNC DIRECTION
+
+Support:
+
+### Inbound
+
+External → Click
+
+### Outbound
+
+Click → External
+
+### Bidirectional
+
+Click ↔ External
+
+Define the authoritative source for every field.
+
+---
+
+# 30. SOURCE-OF-TRUTH CONFIGURATION
+
+For each synchronized entity, define:
+
+- source system
+- target system
+- authoritative fields
+- writable fields
+- read-only fields
+- conflict rule
+- sync direction
+
+Example:
+
+Customer phone:
+
+CRM = authoritative
+
+External marketing platform = consumer
+
+Therefore Marketing cannot overwrite CRM phone unless explicitly authorized.
+
+---
+
+# 31. ENTITY MAPPING
+
+Support mapping:
+
+Click Customer
+
+↔
+
+External Contact
+
+Click Partner
+
+↔
+
+External Vendor
+
+Click Product
+
+↔
+
+External Item
+
+Click Order
+
+↔
+
+External Order
+
+---
+
+# 32. FIELD MAPPING
+
+Support:
+
+Click field
+
+→ external field
+
+Example:
+
+`customer.email`
+
+→
+
+`contact.emailAddress`
+
+Show:
+
+- source
+- target
+- transformation
+- required
+- default
+- validation
+- sensitivity
+
+---
+
+# 33. TRANSFORMATION
+
+Support:
+
+- rename
+- format conversion
+- type conversion
+- concatenation
+- splitting
+- lookup
+- conditional mapping
+- normalization
+- enrichment
+
+Do not put complex transformation logic directly into frontend code.
+
+---
+
+# 34. VALIDATION
+
+Before sending data:
+
+- required field validation
+- type validation
+- format validation
+- business-rule validation
+- authorization
+- duplicate detection
+
+---
+
+# 35. DEDUPLICATION
+
+Prevent duplicate records using:
+
+- external ID
+- internal ID
+- email
+- phone
+- configured matching rules
+
+Never automatically merge high-risk records without controlled rules/approval.
+
+---
+
+# 36. IDENTITY RESOLUTION
+
+Support mapping:
+
+Click internal ID
+
+↔
+
+External ID
+
+Store external identifiers separately.
+
+Never use email alone as the universal identity key.
+
+---
+
+# 37. SYNC CONFLICTS
+
+Support:
+
+- source wins
+- target wins
+- latest update
+- field-level authority
+- manual resolution
+
+Show conflict records.
+
+Never silently overwrite conflicting business data.
+
+---
+
+# 38. RECONCILIATION
+
+Provide reconciliation.
+
+Compare:
+
+Click
+
+vs
+
+External System
+
+Show:
+
+- matched
+- missing in Click
+- missing externally
+- mismatched
+- duplicate
+- pending
+
+---
+
+# 39. SYNC HISTORY
+
+For every sync:
+
+- sync ID
+- start
+- end
+- records processed
+- succeeded
+- failed
+- skipped
+- conflicts
+- duration
+- errors
+- source
+- target
+
+---
+
+# 40. INCREMENTAL SYNC
+
+Prefer incremental synchronization where supported.
+
+Use:
+
+- updated timestamp
+- cursor
+- sequence
+- change token
+- CDC/event stream
+
+Avoid unnecessary full synchronization.
+
+---
+
+# 41. BULK DATA
+
+Support:
+
+- bulk import
+- bulk export
+- pagination
+- chunking
+- batching
+
+Large datasets must be processed asynchronously.
+
+---
+
+# 42. FILE INTEGRATION
+
+Support:
+
+- CSV
+- JSON
+- XML
+- XLSX where appropriate
+- other provider-specific formats
+
+Validate file schema before processing.
+
+---
+
+# 43. SFTP
+
+Where required support:
+
+- host
+- port
+- username
+- SSH key
+- directory
+- file pattern
+- schedule
+- encryption
+- processing status
+
+Never expose private keys.
+
+---
+
+# 44. FILE PROCESSING
+
+Flow:
+
+Receive
+
+→ Scan
+
+→ Validate
+
+→ Parse
+
+→ Map
+
+→ Transform
+
+→ Validate Business Rules
+
+→ Process
+
+→ Reconcile
+
+→ Archive/Dispose according to policy
+
+---
+
+# 45. WEBHOOKS
+
+Support:
+
+### Incoming
+
+External system → Click endpoint
+
+### Outgoing
+
+Click event → external endpoint
+
+---
+
+# 46. WEBHOOK SECURITY
+
+Incoming webhook:
+
+- signature verification
+- timestamp validation
+- replay protection
+- authentication
+- rate limiting
+- schema validation
+
+Outgoing webhook:
+
+- signed payload
+- secret
+- retry
+- delivery tracking
+
+---
+
+# 47. WEBHOOK RETRIES
+
+Use controlled retry.
+
+Example:
+
+Attempt 1
+
+→ failure
+
+→ wait
+
+→ Attempt 2
+
+→ wait
+
+→ Attempt 3
+
+→ Dead Letter Queue
+
+Use exponential backoff where appropriate.
+
+Do not retry permanent errors indefinitely.
+
+---
+
+# 48. IDEMPOTENCY
+
+Critical integrations must support idempotency.
+
+Example:
+
+Payment request sent twice
+
+must NOT create two payments.
+
+Use:
+
+- idempotency key
+- unique transaction ID
+- provider reference
+- deduplication
+
+---
+
+# 49. EVENT CATALOG
+
+Create a central event registry.
+
+Examples:
+
+- customer.created
+- customer.updated
+- partner.approved
+- order.created
+- order.completed
+- order.cancelled
+- payment.completed
+- refund.created
+- inventory.updated
+- shipment.dispatched
+- project.created
+- employee.joined
+
+Events must have clear ownership.
+
+---
+
+# 50. EVENT OWNERSHIP
+
+Example:
+
+Sales & Commerce owns:
+
+`order.created`
+
+Finance owns:
+
+`payment.posted`
+
+Inventory owns:
+
+`inventory.updated`
+
+Supply Chain owns:
+
+`shipment.dispatched`
+
+HR owns:
+
+`employee.joined`
+
+Integrations transports and routes these events; it does not become the source of truth for the underlying business record.
+
+---
+
+# 51. EVENT SCHEMA
+
+Each event should include:
+
+- event ID
+- event type
+- version
+- timestamp
+- source
+- organization
+- actor/service
+- correlation ID
+- causation ID where applicable
+- payload
+- metadata
+
+---
+
+# 52. EVENT VERSIONING
+
+Do not break consumers.
+
+Support:
+
+- v1
+- v2
+- compatibility
+- deprecation
+- migration
+
+---
+
+# 53. EVENT ROUTING
+
+Allow events to route to:
+
+- internal services
+- queues
+- external webhooks
+- workflows
+- analytics
+- notifications
+
+---
+
+# 54. EVENT SUBSCRIPTIONS
+
+Each subscription:
+
+- subscriber
+- event type
+- filter
+- endpoint
+- authentication
+- retry
+- status
+- owner
+
+---
+
+# 55. MESSAGE QUEUES
+
+Use queues for:
+
+- asynchronous processing
+- retries
+- high-volume work
+- external API calls
+- background synchronization
+
+Do not make the user interface wait for long-running integration operations.
+
+---
+
+# 56. DEAD LETTER QUEUE
+
+Failed messages that cannot be processed should enter a DLQ.
+
+Show:
+
+- message ID
+- event
+- failure reason
+- attempts
+- timestamp
+- source
+- destination
+
+Allow authorized:
+
+- inspect
+- replay
+- discard
+- resolve
+
+---
+
+# 57. REPLAY
+
+Support safe event/message replay.
+
+Before replay:
+
+- validate
+- check idempotency
+- show expected impact
+
+Do not blindly replay payment or financial events.
+
+---
+
+# 58. INTEGRATION WORKFLOWS
+
+Create orchestration workflows.
+
+Example:
+
+Order Created
+
+→ validate payment
+
+→ reserve inventory
+
+→ create shipment
+
+→ notify customer
+
+→ update analytics
+
+Each step must have:
+
+- input
+- output
+- timeout
+- retry
+- failure handling
+- compensation where applicable
+
+---
+
+# 59. COMPENSATION
+
+Where distributed transactions are required, support controlled compensating actions.
+
+Example:
+
+Inventory reservation succeeded
+
+but payment failed
+
+→ release reservation
+
+Do not pretend distributed systems have a single database transaction when they do not.
+
+---
+
+# 60. TIMEOUTS
+
+Configure:
+
+- connection timeout
+- response timeout
+- workflow timeout
+- webhook timeout
+
+Avoid indefinite requests.
+
+---
+
+# 61. ERROR CLASSIFICATION
+
+Classify errors:
+
+### Authentication
+
+Invalid/expired credentials.
+
+### Authorization
+
+Permission denied.
+
+### Validation
+
+Invalid request.
+
+### Rate Limit
+
+Too many requests.
+
+### Network
+
+Connectivity failure.
+
+### Timeout
+
+Provider did not respond.
+
+### Provider
+
+External system error.
+
+### Business
+
+Business-rule rejection.
+
+### Data
+
+Mapping/data issue.
+
+### System
+
+Internal Click failure.
+
+---
+
+# 62. RETRY POLICY
+
+Retry only retryable errors.
+
+Usually retry:
+
+- transient network failures
+- temporary provider errors
+- timeouts
+- rate limits according to provider guidance
+
+Do not blindly retry:
+
+- invalid credentials
+- invalid payload
+- permanent business-rule rejection
+- authorization denial
+
+---
+
+# 63. CIRCUIT BREAKER
+
+For unstable external providers:
+
+- detect repeated failure
+- temporarily stop requests
+- allow recovery testing
+- reopen gradually
+
+Prevent cascading failures.
+
+---
+
+# 64. FALLBACK
+
+Where business-critical and contractually/technically possible:
+
+Primary Provider
+
+→ failure
+
+→ Secondary Provider
+
+Examples:
+
+- SMS
+- email
+- maps
+- payment
+
+Never switch providers automatically if data, financial, legal or contractual implications make that unsafe.
+
+---
+
+# 65. OBSERVABILITY
+
+Every integration request should have:
+
+- correlation ID
+- request ID
+- integration ID
+- timestamp
+- duration
+- status
+- error classification
+
+Mask sensitive information.
+
+---
+
+# 66. INTEGRATION LOGS
+
+Show:
+
+- request
+- response
+- status
+- duration
+- retry count
+- provider
+- environment
+
+Never store sensitive payloads unnecessarily.
+
+---
+
+# 67. PAYLOAD LOGGING
+
+Support configurable payload logging.
+
+Default to minimizing sensitive payload storage.
+
+If enabled:
+
+- mask PII
+- mask credentials
+- encrypt
+- restrict access
+- enforce retention
+
+---
+
+# 68. MONITORING
+
+Monitor:
+
+- availability
+- latency
+- throughput
+- errors
+- retries
+- queue depth
+- sync delay
+- webhook failure
+- authentication expiry
+
+---
+
+# 69. ALERTS
+
+Alert on:
+
+- integration failure
+- high error rate
+- high latency
+- authentication expiry
+- certificate expiry
+- sync backlog
+- queue backlog
+- webhook failure
+- provider outage
+- data mismatch
+
+---
+
+# 70. SLA
+
+Each critical integration may define:
+
+- availability target
+- response target
+- sync target
+- recovery target
+
+Track actual performance against SLA.
+
+---
+
+# 71. INTEGRATION DEPENDENCY MAP
+
+Show:
+
+Click Module
+
+↓
+
+Integration
+
+↓
+
+Provider
+
+↓
+
+Credential
+
+↓
+
+API
+
+↓
+
+Workflow
+
+↓
+
+Data
+
+Example:
+
+Commerce
+
+→ Payment Provider
+
+→ Payment API
+
+→ Payment Credential
+
+→ Payment Workflow
+
+→ Finance
+
+This helps identify blast radius.
+
+---
+
+# 72. IMPACT ANALYSIS
+
+Before disabling an integration show:
+
+- affected modules
+- affected workflows
+- affected users
+- affected customers
+- affected transactions
+- affected APIs
+- affected events
+
+---
+
+# 73. INTEGRATION OWNERSHIP
+
+Every production integration must have:
+
+- Business Owner
+- Technical Owner
+- Security Owner where required
+- Provider
+- Contract owner where applicable
+- Support contact
+- Escalation contact
+
+---
+
+# 74. CRITICALITY
+
+Classify:
+
+- Low
+- Medium
+- High
+- Critical
+
+Critical integrations should receive stronger monitoring and recovery controls.
+
+---
+
+# 75. DATA CLASSIFICATION
+
+For every integration define:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+- Highly Restricted
+
+This controls:
+
+- logging
+- access
+- storage
+- export
+- AI usage
+- retention
+
+---
+
+# 76. PII
+
+Identify sensitive fields such as:
+
+- name
+- email
+- phone
+- address
+- identity information
+- payment-related data
+- financial information
+
+Apply masking and access controls.
+
+---
+
+# 77. FINANCIAL INTEGRATIONS
+
+Examples:
+
+- payment gateway
+- banking
+- accounting
+- tax
+- payouts
+
+Financial integrations must have:
+
+- reconciliation
+- idempotency
+- transaction reference
+- audit
+- approval
+- secure credentials
+- failure recovery
+
+Finance remains the accounting source of truth.
+
+---
+
+# 78. PAYMENT INTEGRATION RULE
+
+Do not classify:
+
+**Customer Payment = Click Revenue**
+
+automatically.
+
+Integration data must preserve:
+
+- transaction value
+- payment amount
+- partner amount
+- Click fee
+- commission
+- taxes
+- gateway fee
+- refund
+- settlement
+- net amount
+
+Finance determines accounting treatment.
+
+---
+
+# 79. PARTNER INTEGRATIONS
+
+Support partner integrations such as:
+
+- restaurant systems
+- merchant systems
+- logistics
+- hotel systems
+- travel
+- cinema
+- service providers
+- pharmacy
+- parcel
+
+Partner integration does not make the partner a Click supplier.
+
+---
+
+# 80. CUSTOMER APP INTEGRATION
+
+Customer App must connect through the centralized backend/API architecture.
+
+Do not create separate integration logic inside each screen.
+
+---
+
+# 81. PARTNER APP INTEGRATION
+
+Partner App should use shared APIs and integration services.
+
+Do not create independent partner-specific database copies unless architecturally required.
+
+---
+
+# 82. BUSINESS OS INTEGRATION
+
+Business OS consumes operational information through centralized APIs/events.
+
+Examples:
+
+Customer App
+
+→ Orders
+
+→ Commerce
+
+→ Finance
+
+→ Analytics
+
+The integration layer coordinates transport, not business ownership.
+
+---
+
+# 83. INTERNAL SERVICE INTEGRATION
+
+Support communication between:
+
+- CRM
+- Sales
+- Finance
+- Inventory
+- Supply Chain
+- Projects
+- HR
+- Operations
+- Marketing
+- Support
+
+Prefer stable service contracts and events over direct database coupling.
+
+---
+
+# 84. NO DIRECT DATABASE COUPLING
+
+Do not allow external systems or unrelated services to directly modify another module's database tables.
+
+Use:
+
+- APIs
+- events
+- controlled service interfaces
+- approved data pipelines
+
+This preserves ownership boundaries.
+
+---
+
+# 85. DATA OWNERSHIP
+
+Every integrated entity must identify:
+
+**System of Record**
+
+and:
+
+**System of Consumption**
+
+Example:
+
+Customer
+
+CRM = source
+
+Marketing = consumer
+
+Analytics = analytical consumer
+
+---
+
+# 86. CUSTOMER DATA
+
+CRM owns customer relationship data.
+
+Marketing may consume approved customer attributes.
+
+Support may consume customer information.
+
+Analytics may consume governed analytical data.
+
+No integration should silently create another customer master.
+
+---
+
+# 87. PRODUCT DATA
+
+Catalog/Product system owns:
+
+- product
+- service
+- SKU
+- category
+
+Commerce consumes it.
+
+Inventory consumes required stock attributes.
+
+Marketing consumes approved product information.
+
+---
+
+# 88. INVENTORY DATA
+
+Inventory owns stock quantities.
+
+Commerce may request availability.
+
+Supply Chain may consume inventory status.
+
+Partners may receive only authorized availability.
+
+---
+
+# 89. FINANCE DATA
+
+Finance owns:
+
+- ledger
+- accounting
+- official financial postings
+
+Other modules may send financial events/data to Finance.
+
+They must not create parallel accounting ledgers.
+
+---
+
+# 90. HR DATA
+
+HR owns employee lifecycle.
+
+Identity owns authentication/access.
+
+Integration connects HR with identity provisioning where appropriate.
+
+Support SCIM-compatible provisioning where needed for enterprise identity lifecycle. SCIM 2.0 is a standard approach for automated user provisioning/deprovisioning between identity systems and applications.
+
+---
+
+# 91. SCIM
+
+Where enterprise identity integration is required, support:
+
+- user provisioning
+- deprovisioning
+- activation/deactivation
+- group mapping
+- attribute mapping
+
+Never allow external provisioning to bypass Click permissions.
+
+---
+
+# 92. IMPORTS
+
+Create import center.
+
+Flow:
+
+Select Source
+
+→ Upload/Connect
+
+→ Schema Detection
+
+→ Mapping
+
+→ Validation
+
+→ Preview
+
+→ Approval if required
+
+→ Import
+
+→ Reconciliation
+
+→ Completion
+
+---
+
+# 93. EXPORTS
+
+Support controlled exports.
+
+Before export:
+
+- permission check
+- data classification
+- PII check
+- scope
+- format
+- destination
+- audit
+
+---
+
+# 94. SCHEDULED INTEGRATIONS
+
+Support:
+
+- hourly
+- daily
+- weekly
+- monthly
+- custom schedules
+
+Show:
+
+- next run
+- last run
+- duration
+- status
+- failures
+
+---
+
+# 95. MANUAL SYNC
+
+Allow authorized users to:
+
+- sync now
+- sync selected records
+- retry failed records
+
+Always show impact before large syncs.
+
+---
+
+# 96. PARTIAL FAILURE
+
+If 10,000 records are synchronized and 200 fail:
+
+Do not simply mark the entire job "failed".
+
+Show:
+
+- 9,800 successful
+- 200 failed
+
+Allow retry of failed records.
+
+---
+
+# 97. INTEGRATION RECONCILIATION
+
+Provide reconciliation reports for critical systems.
+
+Examples:
+
+Payments
+
+Click ↔ Provider
+
+Orders
+
+Click ↔ Partner
+
+Inventory
+
+Click ↔ Warehouse
+
+Settlements
+
+Click ↔ Partner
+
+---
+
+# 98. BUSINESS CONTINUITY
+
+For critical integrations support:
+
+- backup provider
+- queueing
+- retry
+- fallback
+- manual procedure
+- recovery procedure
+- incident linkage
+
+---
+
+# 99. INCIDENT MANAGEMENT
+
+Integration failures should connect with Risk, Compliance & Security / Operations / Support where appropriate.
+
+Create:
+
+Integration Failure
+
+→ Alert
+
+→ Incident
+
+→ Investigation
+
+→ Resolution
+
+→ Recovery
+
+→ Post-Incident Review
+
+---
+
+# 100. SECURITY INCIDENTS
+
+Suspicious integration activity should trigger appropriate security workflows.
+
+Examples:
+
+- credential abuse
+- abnormal request volume
+- repeated authentication failure
+- unexpected country/network
+- unusual data export
+
+---
+
+# 101. INTEGRATION AUDIT
+
+Record:
+
+- integration created
+- credential changed
+- permission changed
+- connection tested
+- integration activated
+- integration disabled
+- mapping changed
+- workflow changed
+- API key rotated
+- webhook changed
+- replay executed
+
+Use the central Audit module.
+
+---
+
+# 102. APPROVALS
+
+Sensitive integration actions may require approval:
+
+- production activation
+- financial provider
+- banking connection
+- new data-sharing integration
+- high-risk data access
+- external API exposure
+- credential change
+- privileged service account
+- new webhook destination
+
+Use the centralized approval engine.
+
+---
+
+# 103. SEGREGATION OF DUTIES
+
+Where appropriate:
+
+Developer
+
+≠
+
+Approver
+
+≠
+
+Production Administrator
+
+≠
+
+Security Reviewer
+
+For critical integrations.
+
+---
+
+# 104. INTEGRATION CHANGE MANAGEMENT
+
+Use:
+
+Draft
+
+→ Review
+
+→ Test
+
+→ Security Review
+
+→ Approval
+
+→ Deployment
+
+→ Monitor
+
+→ Complete
+
+---
+
+# 105. VERSION CONTROL
+
+Version:
+
+- connector
+- API
+- schema
+- mapping
+- workflow
+- event
+- webhook
+- transformation
+
+Never silently change production contracts.
+
+---
+
+# 106. DEPRECATION
+
+For retiring an integration:
+
+Active
+
+→ Deprecation Notice
+
+→ Migration
+
+→ Disabled
+
+→ Retired
+
+Provide:
+
+- replacement
+- deadline
+- affected consumers
+- migration instructions
+
+---
+
+# 107. INTEGRATION COST
+
+Track where possible:
+
+- requests
+- API calls
+- provider usage
+- transaction volume
+- storage
+- data transfer
+
+Show estimated cost.
+
+Do not treat estimates as official Finance records.
+
+---
+
+# 108. INTEGRATION ANALYTICS
+
+Provide:
+
+### Reliability
+
+- uptime
+- success rate
+- failure rate
+
+### Performance
+
+- latency
+- throughput
+
+### Operations
+
+- sync volume
+- queue volume
+- retries
+
+### Business
+
+- orders processed
+- payments processed
+- customers synchronized
+- partner transactions
+
+### Cost
+
+- provider usage
+- cost per transaction
+
+---
+
+# 109. AI FOR INTEGRATIONS
+
+Provide an Integration AI Assistant.
+
+It may:
+
+- explain integration failures
+- summarize logs
+- suggest mapping
+- detect anomalies
+- identify duplicate records
+- recommend retry
+- generate integration documentation
+- explain dependencies
+- suggest API improvements
+- detect expiring credentials
+- identify high-failure integrations
+- summarize provider incidents
+- recommend optimization
+
+AI must NOT automatically:
+
+- expose secrets
+- approve production integrations
+- change financial integrations
+- rotate credentials without authorization
+- modify permissions
+- delete integration history
+- bypass approval
+- replay financial events blindly
+- change source-of-truth rules
+
+---
+
+# 110. AI MAPPING ASSISTANT
+
+AI may suggest:
+
+Click:
+
+`customer.phone`
+
+External:
+
+`mobile_number`
+
+Confidence:
+
+92%
+
+But the administrator must review/approve the mapping.
+
+AI recommendation ≠ approved configuration.
+
+---
+
+# 111. AI FAILURE ANALYSIS
+
+Example:
+
+Integration failure:
+
+401 Unauthorized
+
+AI:
+
+"Authentication token appears expired."
+
+Suggested action:
+
+"Reconnect OAuth authorization."
+
+Administrator decides whether to execute.
+
+---
+
+# 112. NATURAL LANGUAGE SEARCH
+
+Allow:
+
+"Show integrations failing today."
+
+"Which integrations use this API?"
+
+"Which systems receive customer email?"
+
+"Show payment integrations."
+
+"Which credentials expire in 30 days?"
+
+Results must respect permissions.
+
+---
+
+# 113. INTEGRATION DEPENDENCY GRAPH
+
+Provide a visual graph:
+
+Customer App
+
+↓
+
+API Gateway
+
+↓
+
+Commerce API
+
+↓
+
+Payment Integration
+
+↓
+
+Payment Provider
+
+↓
+
+Finance
+
+This should help administrators understand system dependencies.
+
+---
+
+# 114. ENVIRONMENT MANAGEMENT
+
+Every integration must clearly identify:
+
+- Development
+- Test
+- Staging
+- Production
+
+Never accidentally use production credentials in development.
+
+---
+
+# 115. SANDBOX
+
+Provider sandbox credentials must be separated from production credentials.
+
+Show clear environment badges.
+
+---
+
+# 116. PRODUCTION PROTECTION
+
+Production integrations require stronger controls.
+
+Examples:
+
+- MFA
+- approval
+- restricted permissions
+- change audit
+- deployment control
+
+---
+
+# 117. CONFIGURATION DRIFT
+
+Detect:
+
+Expected configuration
+
+vs
+
+Actual configuration
+
+Examples:
+
+- changed endpoint
+- missing webhook
+- different scopes
+- different API version
+- unexpected provider
+- disabled security setting
+
+---
+
+# 118. HEALTH CHECKS
+
+Each integration should support an appropriate health check.
+
+Examples:
+
+- authentication test
+- API connectivity
+- endpoint test
+- webhook test
+- database connectivity
+- file transfer test
+
+Health check must not perform destructive business operations.
+
+---
+
+# 119. CONNECTION TEST
+
+Provide:
+
+**Test Connection**
+
+Return:
+
+- authentication
+- connectivity
+- permissions
+- latency
+- provider response
+- required scopes
+
+---
+
+# 120. WEBHOOK TEST
+
+Allow test events in sandbox/test environments.
+
+Never send test data to production blindly.
+
+---
+
+# 121. PROVIDER OUTAGE
+
+If provider is unavailable:
+
+Show:
+
+- provider
+- affected integrations
+- detected time
+- last successful request
+- affected modules
+- recovery status
+
+---
+
+# 122. SUPPORT
+
+Each integration should have:
+
+- owner
+- documentation
+- provider support link/reference
+- escalation contact
+- internal runbook
+- incident history
+
+---
+
+# 123. INTEGRATION RUNBOOK
+
+For critical integrations store:
+
+- purpose
+- architecture
+- dependencies
+- credentials owner
+- failure symptoms
+- recovery procedure
+- rollback
+- provider contact
+- escalation
+
+Documents & Knowledge remains the document source of truth.
+
+---
+
+# 124. DATA PRIVACY
+
+Integration configuration must support:
+
+- consent
+- data minimization
+- purpose
+- data classification
+- retention
+- masking
+- access control
+
+Do not transfer data simply because an external system can accept it.
+
+---
+
+# 125. CONSENT
+
+Where customer data requires consent:
+
+Integration must respect the consent state provided by the authoritative system.
+
+Do not use integration logic to override consent.
+
+---
+
+# 126. CROSS-BORDER DATA
+
+Where applicable, identify:
+
+- source country
+- destination country
+- provider region
+- data category
+- legal/compliance requirement
+
+Legal & Compliance should govern applicable requirements.
+
+---
+
+# 127. DATA RESIDENCY
+
+Where required support configuration for:
+
+- region
+- storage
+- processing location
+- provider location
+
+---
+
+# 128. RATE LIMIT / BACKPRESSURE
+
+When external systems cannot process traffic:
+
+Use:
+
+- queue
+- throttling
+- backpressure
+- retry
+- scheduling
+
+Do not overload the provider.
+
+---
+
+# 129. EVENT ORDERING
+
+Where event order matters:
+
+Use:
+
+- sequence
+- timestamp
+- partition/key
+- ordering strategy
+
+Do not assume events always arrive in order.
+
+---
+
+# 130. DUPLICATE EVENTS
+
+Consumers must tolerate duplicate delivery.
+
+Use idempotency.
+
+Do not assume exactly-once delivery unless the infrastructure genuinely guarantees it.
+
+---
+
+# 131. EVENTUAL CONSISTENCY
+
+Clearly communicate when integration data is eventually consistent.
+
+Do not display synchronized data as real-time if it is delayed.
+
+---
+
+# 132. REAL-TIME STATUS
+
+Show:
+
+- real-time
+- near-real-time
+- scheduled
+- delayed
+- unavailable
+
+---
+
+# 133. DATA LATENCY
+
+Track:
+
+Source timestamp
+
+→ Processing timestamp
+
+→ Destination timestamp
+
+Calculate:
+
+**Integration Latency**
+
+---
+
+# 134. INTEGRATION TESTING
+
+Provide tests for:
+
+- authentication
+- authorization
+- API request
+- response
+- mapping
+- transformation
+- validation
+- retries
+- duplicate handling
+- webhook
+- events
+- queue
+- failure
+- recovery
+- reconciliation
+
+---
+
+# 135. CONTRACT TESTING
+
+For APIs/events verify:
+
+- schema
+- required fields
+- version
+- compatibility
+
+Detect breaking changes.
+
+---
+
+# 136. LOAD TESTING
+
+Test:
+
+- high API volume
+- large sync
+- event burst
+- webhook burst
+- queue backlog
+
+Ensure the integration layer does not become a bottleneck.
+
+---
+
+# 137. SECURITY TESTING
+
+Test:
+
+- unauthorized access
+- invalid credentials
+- expired credentials
+- replay attacks
+- duplicate requests
+- webhook spoofing
+- secret leakage
+- privilege escalation
+- cross-organization access
+- data export
+- API abuse
+
+---
+
+# 138. DIRECT ACCESS TESTING
+
+Verify restricted integration data cannot be accessed through:
+
+- direct URL
+- API
+- search
+- filters
+- exports
+- AI
+- notifications
+- logs
+- developer console
+
+---
+
+# 139. AUDIT TRAIL
+
+Every administrative integration action must be traceable.
+
+Minimum:
+
+- actor
+- action
+- target
+- timestamp
+- organization
+- environment
+- old value
+- new value where appropriate
+- result
+- correlation ID
+
+---
+
+# 140. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+
+Integration management should be optimized for desktop administration while remaining usable on smaller screens.
+
+---
+
+# 141. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- accessible tables
+- accessible forms
+- screen readers
+- clear labels
+- focus states
+- error messages
+- confirmation dialogs
+
+---
+
+# 142. LOADING STATES
+
+Every integration screen must have proper:
+
+- loading
+- skeleton
+- progress
+- retry
+
+states.
+
+---
+
+# 143. EMPTY STATES
+
+Examples:
+
+"No integrations configured."
+
+"No failed syncs."
+
+"No webhook subscriptions."
+
+"No API clients."
+
+---
+
+# 144. ERROR STATES
+
+Errors must explain:
+
+- what failed
+- why
+- whether data was processed
+- whether retry is safe
+- what action is available
+
+---
+
+# 145. SEED DATA
+
+Create realistic development data.
+
+### Integrations
+
+- payment provider
+- email provider
+- SMS provider
+- maps provider
+- analytics provider
+- accounting integration
+- logistics integration
+
+### APIs
+
+- 5+ APIs
+
+### Webhooks
+
+- incoming
+- outgoing
+
+### Events
+
+- customer.created
+- order.created
+- payment.completed
+- inventory.updated
+- shipment.dispatched
+
+### Sync
+
+- successful
+- failed
+- partial
+- delayed
+
+### Credentials
+
+- active
+- expiring
+- expired in test environment
+
+### Jobs
+
+- successful
+- failed
+- retrying
+
+Clearly mark all mock/demo integrations.
+
+---
+
+# 146. DATABASE / DATA MODEL
+
+Design normalized entities such as:
+
+- integrations
+- connectors
+- connections
+- integration_environments
+- credentials_metadata
+- api_clients
+- api_versions
+- api_scopes
+- webhooks
+- webhook_subscriptions
+- webhook_deliveries
+- events
+- event_subscriptions
+- event_deliveries
+- queues
+- dead_letter_messages
+- sync_jobs
+- sync_records
+- mappings
+- transformations
+- reconciliation_runs
+- reconciliation_records
+- integration_workflows
+- integration_steps
+- integration_logs
+- integration_alerts
+- integration_incidents
+- integration_versions
+- integration_owners
+- integration_dependencies
+
+Do not duplicate existing entities where they already exist.
+
+---
+
+# 147. ID STRATEGY
+
+Every integration object should have stable identifiers.
+
+Examples:
+
+`INT-000001`
+
+`CONN-000001`
+
+`API-000001`
+
+`WH-000001`
+
+`EVT-000001`
+
+`SYNC-000001`
+
+`MAP-000001`
+
+IDs must not be reused.
+
+---
+
+# 148. MULTI-TENANCY
+
+Every organization-scoped integration must be isolated by organization.
+
+Never allow:
+
+Organization A
+
+→
+
+Integration credentials of Organization B
+
+---
+
+# 149. PARTNER-SCOPED INTEGRATIONS
+
+Support integrations belonging to specific partners.
+
+Example:
+
+Restaurant A
+
+→ Restaurant POS
+
+Restaurant B
+
+→ Restaurant POS
+
+Same connector, different connections.
+
+---
+
+# 150. PROVIDER VS CONNECTION
+
+Strictly maintain:
+
+**Provider**
+
+= external technology/company.
+
+**Connector**
+
+= reusable integration capability.
+
+**Connection**
+
+= actual configured account/system.
+
+**Credential**
+
+= authentication material.
+
+**Integration**
+
+= complete business/technical relationship.
+
+Do not collapse all of these into one database table.
+
+---
+
+# 151. SOURCE-OF-TRUTH RULES
+
+### Integrations
+
+Owns:
+
+- integration connections
+- integration configuration
+- data mappings
+- synchronization
+- integration workflows
+- webhooks
+- event routing
+- integration monitoring
+- integration errors
+- integration health
+
+### Identity & Permissions
+
+Owns:
+
+- identity
+- authentication
+- authorization
+- roles
+- permissions
+
+### Finance
+
+Owns:
+
+- accounting
+- financial posting
+- official payment accounting
+- settlement accounting
+
+### CRM
+
+Owns:
+
+- customer relationships
+
+### Sales & Commerce
+
+Owns:
+
+- sales
+- pricing
+- orders
+- commercial transactions
+
+### Inventory
+
+Owns:
+
+- stock
+
+### Supply Chain
+
+Owns:
+
+- shipment/logistics
+
+### HR
+
+Owns:
+
+- employees
+
+### Partners & Suppliers
+
+Owns:
+
+- external organization relationships
+
+### Marketing
+
+Owns:
+
+- campaigns
+
+### Communications
+
+Owns:
+
+- communication records
+
+### Documents & Knowledge
+
+Owns:
+
+- documents
+- knowledge
+
+### Analytics & BI
+
+Owns:
+
+- analytical models
+- certified metrics
+- dashboards
+
+### Audit
+
+Owns:
+
+- audit engagements
+- findings
+- audit evidence
+
+Integrations transports and synchronizes data between these systems.
+
+---
+
+# 152. CLICK-SPECIFIC INTEGRATION PRINCIPLES
+
+Click is primarily a:
+
+**technology platform / marketplace / mediator / service ecosystem**
+
+Therefore:
+
+Integration with a partner does NOT automatically mean:
+
+- Click owns the partner's inventory
+- Click is the supplier
+- Click is the employer
+- Click is the service provider
+- Click owns the transaction value
+- Click owns partner revenue
+
+The integration must preserve commercial ownership.
+
+---
+
+# 153. CLICK FINANCIAL INTEGRATION RULE
+
+For marketplace transactions maintain distinct values:
+
+- transaction value
+- customer payment
+- partner/seller amount
+- Click commission
+- Click platform fee
+- service fee
+- taxes
+- discounts
+- gateway fees
+- refunds
+- settlement
+- net payable
+
+Do not collapse these into a single "revenue" field.
+
+---
+
+# 154. INTEGRATION WITH FINANCE
+
+Flow example:
+
+Customer Order
+
+→ Sales & Commerce
+
+→ Payment Provider
+
+→ Payment Confirmation
+
+→ Finance
+
+→ Reconciliation
+
+→ Settlement
+
+Integrations handles communication.
+
+Finance determines accounting.
+
+---
+
+# 155. INTEGRATION WITH INVENTORY
+
+Example:
+
+Order
+
+→ Inventory Reservation
+
+→ Partner/warehouse integration
+
+→ Stock Confirmation
+
+→ Fulfillment
+
+Inventory remains the stock source of truth.
+
+---
+
+# 156. INTEGRATION WITH SUPPLY CHAIN
+
+Example:
+
+Order
+
+→ Shipment Creation
+
+→ Carrier API
+
+→ Tracking
+
+→ Delivery Event
+
+→ Customer
+
+Supply Chain owns shipment state.
+
+---
+
+# 157. INTEGRATION WITH CRM
+
+Example:
+
+Customer Registration
+
+→ CRM Customer Record
+
+→ Marketing Segment
+
+→ Analytics
+
+CRM remains customer relationship source of truth.
+
+---
+
+# 158. INTEGRATION WITH HR / IDENTITY
+
+Example:
+
+Employee Joined
+
+→ HR
+
+→ Identity Provisioning
+
+→ Role Assignment
+
+→ Business OS Access
+
+When employee leaves:
+
+HR
+
+→ Identity
+
+→ Access Revocation
+
+Use controlled lifecycle integration.
+
+---
+
+# 159. INTEGRATION WITH MARKETING
+
+Marketing may consume:
+
+- customer segments
+- lifecycle
+- consent
+- campaign events
+- purchase events
+
+Marketing remains campaign execution owner.
+
+---
+
+# 160. INTEGRATION WITH ANALYTICS
+
+Integration events should feed Analytics through governed pipelines.
+
+Do not allow random third-party systems to directly modify certified KPI values.
+
+---
+
+# 161. INTEGRATION WITH AUDIT
+
+Important integration actions should produce audit events.
+
+Audit remains the authoritative audit record.
+
+---
+
+# 162. INTEGRATION WITH RISK / SECURITY
+
+Integration risk signals:
+
+- failed authentication
+- credential expiry
+- suspicious traffic
+- unusual exports
+- provider failure
+- data mismatch
+
+may trigger Risk/Security workflows.
+
+---
+
+# 163. INTEGRATION WITH COMMUNICATIONS
+
+Integration may trigger:
+
+- email
+- SMS
+- push
+- internal messages
+
+But Communications/Notifications remain the delivery owners.
+
+---
+
+# 164. ADMINISTRATIVE RULE
+
+Do not put every provider setting into Integrations if the provider is fundamentally owned by another module.
+
+Example:
+
+Payment provider connection:
+
+Integrations manages connection.
+
+Finance manages accounting/payment business rules.
+
+Communication provider:
+
+Integrations manages technical connection.
+
+Communications manages communication behavior.
+
+---
+
+# 165. FINAL SECURITY RULES
+
+Implement:
+
+- least privilege
+- secure secrets
+- encryption in transit
+- encryption at rest where applicable
+- MFA for privileged actions
+- scoped API credentials
+- credential rotation
+- certificate monitoring
+- webhook signing
+- replay protection
+- rate limiting
+- audit
+- data minimization
+- masking
+- environment isolation
+- organization isolation
+
+---
+
+# 166. FINAL RELIABILITY RULES
+
+Implement:
+
+- retries
+- exponential backoff where appropriate
+- idempotency
+- queues
+- dead-letter queues
+- circuit breakers
+- timeouts
+- partial failure handling
+- reconciliation
+- monitoring
+- alerting
+- replay
+- recovery
+- fallback where appropriate
+
+---
+
+# 167. FINAL GOVERNANCE RULES
+
+Every production integration must have:
+
+- owner
+- purpose
+- provider
+- environment
+- criticality
+- data classification
+- authentication
+- permissions
+- dependencies
+- SLA
+- monitoring
+- documentation
+- recovery procedure
+- audit history
+- version
+- lifecycle status
+
+---
+
+# 168. ACCEPTANCE CRITERIA
+
+The Integrations module is complete only when:
+
+- Integration Home works
+- connector catalog works
+- integrations can be created
+- connections are separated from connectors
+- environments are supported
+- authentication works
+- OAuth works where applicable
+- API keys are secure
+- service accounts work
+- certificates are tracked
+- API management works
+- API versions work
+- rate limits work
+- developer portal architecture is supported
+- API testing works
+- data synchronization works
+- field mapping works
+- transformation works
+- validation works
+- deduplication works
+- conflict management works
+- reconciliation works
+- webhooks work
+- webhook security works
+- retries work
+- idempotency works
+- events work
+- subscriptions work
+- queues work
+- dead-letter queues work
+- replay works safely
+- orchestration works
+- timeouts work
+- error classification works
+- monitoring works
+- alerts work
+- dependency mapping works
+- impact analysis works
+- integration ownership works
+- data classification works
+- privacy controls work
+- integration audit works
+- approval workflow works
+- versioning works
+- deprecation works
+- sandbox works
+- production protection works
+- configuration drift detection works
+- health checks work
+- testing works
+- security testing works
+- AI assistance works with permission boundaries
+- organization isolation works
+- partner-specific connections work
+- Click App integration works
+- Partner App integration works
+- Business OS integration works
+- Finance integration works
+- CRM integration works
+- Inventory integration works
+- Supply Chain integration works
+- HR/Identity integration works
+- Marketing integration works
+- Analytics integration works
+- Audit integration works
+- Risk/Security integration works
+- Communications integration works
+- responsive design works
+- accessibility works
+- loading states work
+- empty states work
+- error states work
+
+---
+
+# 169. FINAL ARCHITECTURE
+
+The integration architecture should conceptually be:
+
+**INTERNAL SYSTEMS**
+
+Customer App  
+Partner App  
+Business OS  
+Backend Services
+
+↓
+
+**API / EVENT / FILE INTERFACES**
+
+REST  
+GraphQL  
+Webhooks  
+Events  
+Queues  
+SFTP  
+Batch
+
+↓
+
+**INTEGRATION LAYER**
+
+Connectors  
+Connections  
+Authentication  
+Mapping  
+Transformation  
+Validation  
+Orchestration  
+Routing
+
+↓
+
+**EXTERNAL SYSTEMS**
+
+Payments  
+Banking  
+Accounting  
+CRM  
+ERP  
+Logistics  
+Communication  
+Identity  
+Analytics  
+AI  
+Storage  
+Partner Systems  
+Supplier Systems  
+Enterprise Systems
+
+↓
+
+**MONITORING & GOVERNANCE**
+
+Observability  
+Reconciliation  
+Security  
+Audit  
+Risk  
+Compliance  
+Analytics
+
+---
+
+# 170. FINAL PRINCIPLE
+
+The Integrations module must become the **connective tissue of Click Business OS**, not another business-data silo.
+
+Its responsibility is:
+
+**CONNECT**
+
+→ securely establish relationships
+
+**AUTHENTICATE**
+
+→ verify systems and identities
+
+**AUTHORIZE**
+
+→ control what each integration can access
+
+**MAP**
+
+→ understand corresponding records
+
+**TRANSFORM**
+
+→ convert data safely
+
+**VALIDATE**
+
+→ prevent bad data
+
+**SYNCHRONIZE**
+
+→ keep systems aligned
+
+**ORCHESTRATE**
+
+→ coordinate multi-system processes
+
+**DELIVER**
+
+→ APIs, events, webhooks and files
+
+**MONITOR**
+
+→ observe health and performance
+
+**RECOVER**
+
+→ retry, reconcile and restore
+
+**AUDIT**
+
+→ preserve accountability
+
+**GOVERN**
+
+→ control ownership, versions, security and lifecycle
+
+The final architecture must follow:
+
+**SYSTEM OF RECORD → INTEGRATION CONTRACT → AUTHENTICATION → DATA MAPPING → TRANSFORMATION → VALIDATION → DELIVERY → MONITORING → RECONCILIATION → AUDIT**
+
+And the most important rule:
+
+**Integrations moves and coordinates data between systems; it does not become the owner of the business data that another Business OS module already owns.**

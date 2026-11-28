@@ -1,0 +1,2298 @@
+# CLICK. — FINAL CUSTOMER APP ADDITIONS
+## GIFT CARDS + SAFETY CENTER + REVIEWS & RATINGS + INVOICES + CART & CHECKOUT + GLOBAL SEARCH
+
+You are working on the existing **Click. Customer App**.
+
+This is a serious production-scale super-app, NOT an MVP, mockup, prototype, or collection of disconnected pages.
+
+I want you to implement the following final customer-app additions as **one connected architecture**:
+
+1. Gift Cards
+2. Safety Center
+3. Reviews & Ratings on eligible orders/bookings
+4. Invoices inside Profile
+5. Shared Cart + Checkout
+6. Global Search
+
+These must integrate with the existing Click. ecosystem instead of creating duplicate systems.
+
+---
+
+# FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything, inspect:
+
+- frontend
+- React + TypeScript architecture
+- routing
+- shared components
+- design system
+- global header
+- bottom navigation
+- Explore
+- Home
+- Food
+- Groceries
+- Shop
+- Ride
+- Travel
+- Hotels
+- Shows
+- Events
+- Streaming
+- Services
+- Parcel
+- Bookings
+- Orders
+- Wishlist
+- Activity
+- Payments
+- Wallet
+- Rewards
+- Offers
+- Buddy
+- Buzz
+- Profile
+- Help & Support
+- Settings
+- authentication
+- Firebase integration
+- Django backend
+- PostgreSQL database
+- existing APIs
+- existing models
+- existing cart/order/payment infrastructure
+- existing notification infrastructure
+- existing customer identity/ownership system
+- existing shared feature registry
+
+Do NOT blindly create new systems if an equivalent already exists.
+
+Reuse and extend existing architecture.
+
+---
+
+# CORE RULE
+
+These additions must feel like parts of **one Click. ecosystem**.
+
+Do NOT create:
+
+- duplicate carts
+- duplicate checkout
+- duplicate payment systems
+- duplicate search
+- duplicate reviews
+- duplicate invoice systems
+- duplicate notification systems
+- duplicate customer identity
+- duplicate order systems
+- duplicate safety systems
+
+Use shared services/models/components wherever appropriate.
+
+---
+
+# 1. GIFT CARDS
+
+Create a proper **Gift Cards** feature.
+
+Gift Cards should be accessible through:
+
+- Explore
+- Profile where appropriate
+- Offers where appropriate
+- Search
+- Buddy where appropriate
+
+Do NOT make Gift Cards a simple static page.
+
+## Gift Card landing page
+
+Title:
+
+**Gift Cards**
+
+Suggested tagline:
+
+> **Give something they’ll love. The Click. way.**
+
+Visual style:
+
+- premium Click. design
+- dark graphite/charcoal
+- subtle gradients
+- elegant cards
+- gold/champagne accents
+- service-specific colors where useful
+- premium gift-card artwork
+- real assets where available
+
+---
+
+## Gift Card categories
+
+Support configurable categories such as:
+
+- Click. Gift Card
+- Food
+- Shopping
+- Groceries
+- Entertainment
+- Experiences
+- Travel
+- Hotels
+- Events
+- Services
+- Special Occasions
+
+Do not hard-code categories if the backend can drive them.
+
+---
+
+## Buy a Gift Card
+
+Customer should be able to:
+
+1. Select gift card
+2. Select amount or custom amount if supported
+3. Enter recipient name
+4. Enter recipient email/phone if supported
+5. Add personal message
+6. Select delivery method
+7. Select delivery date if supported
+8. Review
+9. Pay
+10. Receive confirmation
+
+Do not collect unnecessary personal data.
+
+---
+
+## Gift Card detail
+
+Show:
+
+- card design
+- card type
+- value
+- validity
+- eligible services
+- redemption rules
+- restrictions
+- recipient
+- sender
+- delivery information
+- terms
+
+---
+
+## Gift Card wallet
+
+If Click. supports received gift cards, provide:
+
+**My Gift Cards**
+
+Show:
+
+- available balance
+- original value
+- redeemed amount
+- remaining balance
+- expiry
+- status
+- transactions
+- redemption eligibility
+
+---
+
+## Redeem Gift Card
+
+Allow redemption only through secure server-side validation.
+
+Never trust the frontend for:
+
+- balance
+- validity
+- ownership
+- redemption amount
+
+Prevent:
+
+- double redemption
+- expired redemption
+- duplicate transactions
+- unauthorized use
+
+---
+
+## Gift Card integration
+
+Gift Cards should connect with:
+
+- Payments
+- Wallet where legitimately supported
+- Orders
+- Bookings
+- Offers
+- Rewards
+- Notifications
+- Activity
+- Support
+
+Do not automatically merge Gift Cards with Wallet unless the business rules explicitly allow it.
+
+They are separate financial instruments.
+
+---
+
+# 2. SAFETY CENTER
+
+Create a **Safety Center**.
+
+This must NOT be a generic emergency-information page.
+
+It should be a practical Click. safety hub.
+
+Use a serious visual identity:
+
+- dark graphite
+- deep red only where appropriate
+- amber warning states
+- cyan/blue for information
+- clear icons
+- strong hierarchy
+
+Do not make it visually frightening.
+
+---
+
+## Safety Center landing
+
+Title:
+
+**Safety Center**
+
+Suggested tagline:
+
+> **Your safety comes first.**
+
+Show clear sections:
+
+### Emergency Help
+
+### Ride Safety
+
+### Parcel Safety
+
+### Services Safety
+
+### Payments & Account Safety
+
+### Travel Safety
+
+### Booking Safety
+
+### Report a Problem
+
+### Security & Privacy
+
+---
+
+# Emergency Help
+
+Provide emergency actions only where they can actually function.
+
+Examples:
+
+- Emergency assistance
+- Contact emergency services
+- Share trip/order/booking details
+- Contact Click. support
+- Report urgent safety issue
+
+Do NOT create fake emergency phone numbers.
+
+If a regional emergency number is displayed, make it configurable and verified.
+
+---
+
+# Ride Safety
+
+Integrate with the actual Ride system.
+
+Possible functionality:
+
+- Share ride/trip
+- Safety check
+- Report driver
+- Report vehicle
+- Emergency action
+- Trip support
+- Driver/vehicle information
+- Ride verification
+- Lost item
+- Unsafe behavior report
+
+Only expose information actually available from the Ride backend.
+
+---
+
+# Parcel Safety
+
+Integrate with Parcel.
+
+Include:
+
+- report suspicious delivery
+- report damaged package
+- report unsafe delivery behavior
+- delivery verification
+- support
+- parcel tracking
+- prohibited-item information
+- recipient safety
+
+---
+
+# Services Safety
+
+For service bookings:
+
+- provider verification information
+- booking details
+- provider identification
+- report unsafe behavior
+- report inappropriate conduct
+- emergency support
+- service dispute
+- cancel for safety reasons where supported
+
+---
+
+# Payments & Account Safety
+
+Include:
+
+- suspicious payment report
+- unauthorized transaction
+- account security
+- active sessions/devices
+- sign-out other sessions where supported
+- payment-method security
+- wallet security
+- phishing/scam awareness
+- contact support
+
+Do NOT display sensitive payment data.
+
+---
+
+# Travel / Hotels / Bookings Safety
+
+Provide context-specific support:
+
+- booking verification
+- provider information
+- booking support
+- cancellation
+- suspicious listing/provider reporting
+- travel issue reporting
+- emergency support where applicable
+
+---
+
+# REPORT A PROBLEM
+
+Create a structured report flow.
+
+Fields should adapt by context:
+
+- service
+- order/booking
+- issue category
+- description
+- attachment/photo
+- urgency
+- contact preference
+
+Create a legitimate Support Ticket through the existing support system.
+
+Do NOT create a separate disconnected complaint database.
+
+---
+
+# Safety Center integrations
+
+Safety Center must connect to:
+
+- Help & Support
+- Ride
+- Parcel
+- Services
+- Payments
+- Wallet
+- Travel
+- Hotels
+- Bookings
+- Notifications
+- Activity
+
+Use actual context when launching Safety Center.
+
+For example:
+
+Ride Details → Safety → Report Ride
+
+Parcel Details → Safety → Report Parcel
+
+Payment Details → Safety → Report Payment
+
+---
+
+# 3. REVIEWS & RATINGS
+
+Create a **shared Reviews & Ratings system**.
+
+Reviews must NOT be limited to one feature.
+
+Eligible completed transactions may support reviews for:
+
+- Food
+- Restaurants
+- Grocery stores
+- Products
+- Sellers
+- Drivers
+- Rides
+- Hotels
+- Travel providers
+- Shows where appropriate
+- Events
+- Service providers
+- Parcel delivery where appropriate
+- Attractions
+- Activities
+- Tours
+- Other eligible bookable services
+
+---
+
+# VERY IMPORTANT
+
+A customer must NOT be able to review something simply because they viewed it.
+
+Reviews should normally require a legitimate completed/eligible transaction.
+
+Backend must determine eligibility.
+
+---
+
+# Review flow
+
+After completion:
+
+Show:
+
+**How was your experience?**
+
+Rating:
+
+★★★★★
+
+Then optional:
+
+**What did you like?**
+
+**What could be better?**
+
+Allow photos where appropriate.
+
+Do not require long text.
+
+---
+
+# Review types
+
+Depending on domain, support:
+
+### Overall rating
+
+### Quality
+
+### Service
+
+### Value
+
+### Delivery
+
+### Cleanliness
+
+### Accuracy
+
+### Professionalism
+
+Only show relevant rating categories.
+
+Do not force hotel-specific fields onto Food reviews.
+
+---
+
+# Review history
+
+Customer should be able to:
+
+- view submitted reviews
+- edit where policy permits
+- delete where policy permits
+- see rating
+- see linked order/booking
+- see provider/item
+- see submitted date
+
+---
+
+# Provider/product review display
+
+Show:
+
+- average rating
+- rating count
+- rating distribution
+- verified purchase/booking indicator where appropriate
+- recent reviews
+- review photos where supported
+
+Do NOT display fake reviews or fake rating counts.
+
+---
+
+# Review moderation
+
+Backend must support:
+
+- spam detection
+- abuse reporting
+- inappropriate content moderation
+- duplicate review prevention
+- ownership verification
+- review eligibility
+- edit history
+- moderation status
+
+---
+
+# Review integration
+
+Reviews must connect to:
+
+- Orders
+- Bookings
+- Activity
+- Notifications
+- Wishlist
+- Search
+- Food
+- Shop
+- Groceries
+- Ride
+- Hotels
+- Travel
+- Shows
+- Events
+- Services
+- Parcel
+- Bookings
+
+Do not create separate review systems for every feature.
+
+---
+
+# 4. INVOICES INSIDE PROFILE
+
+Add a new **Invoices** option inside the existing Profile page.
+
+Do NOT create a new top-level bottom-navigation item.
+
+Profile should contain:
+
+**Invoices**
+
+alongside the existing account options.
+
+---
+
+# INVOICE CENTER
+
+When customer clicks:
+
+**Profile → Invoices**
+
+open a dedicated invoice center.
+
+Do NOT simply show a PDF download list.
+
+The first screen should show **cards representing things the customer purchased/booked**.
+
+Examples:
+
+- Food Order
+- Grocery Order
+- Shop Order
+- Ride
+- Travel Booking
+- Hotel Booking
+- Show Ticket
+- Event Booking
+- Service Booking
+- Parcel
+- Attraction Ticket
+- Temple Booking
+- Activity/Tour
+- Streaming purchase if applicable
+- Gift Card purchase
+- Other legitimate billable transactions
+
+---
+
+# INVOICE CARD
+
+Each card should clearly show:
+
+- service icon
+- service name
+- vendor/provider name
+- order/booking ID
+- purchase/booking date
+- amount
+- payment status
+- invoice status
+- invoice number if generated
+
+Example concept:
+
+**Food Order**
+
+Vendor:
+ABC Restaurant
+
+Order:
+CLK-ORD-000123
+
+Date:
+08 Nov 2026
+
+Total:
+₹450
+
+**View Invoice**
+
+Do not expose unnecessary personal information.
+
+---
+
+# FILTERS
+
+Allow:
+
+- All
+- Food
+- Groceries
+- Shop
+- Ride
+- Travel
+- Hotels
+- Shows
+- Events
+- Services
+- Parcel
+- Bookings
+- Gift Cards
+- Other
+
+Also support:
+
+- date range
+- status
+- search
+
+Use dynamic categories based on actual available invoices.
+
+---
+
+# SEARCH IN INVOICES
+
+Allow searching by:
+
+- invoice number
+- order ID
+- booking ID
+- vendor
+- service
+
+---
+
+# WHEN CLICKING AN INVOICE CARD
+
+Open a proper invoice detail/document screen.
+
+It should look like a professional business invoice.
+
+---
+
+# INVOICE DOCUMENT CONTENT
+
+Include:
+
+### CLICK. BRANDING
+
+Click. logo/name
+
+Invoice title:
+
+**TAX INVOICE**
+
+or the legally appropriate document title based on the transaction.
+
+---
+
+### Invoice Information
+
+- Invoice Number
+- Invoice Date
+- Order/Booking ID
+- Transaction ID where appropriate
+- Payment status
+- Payment method
+
+---
+
+### SELLER / VENDOR DETAILS
+
+Show actual vendor/provider information where available:
+
+- business name
+- business address
+- contact information where legally appropriate
+- GSTIN/tax registration information where applicable
+- provider ID where appropriate
+
+Do NOT invent GSTINs or legal details.
+
+If unavailable, omit the field or show the correct available information.
+
+---
+
+### CUSTOMER DETAILS
+
+Show appropriate customer billing information:
+
+- name
+- billing address where applicable
+- email
+- phone masked where appropriate
+
+Respect privacy.
+
+---
+
+### ITEMS / SERVICES
+
+For orders:
+
+| Item | Qty | Unit Price | Discount | Tax | Total |
+
+For bookings:
+
+- booking/service name
+- date
+- quantity/guests
+- base amount
+- taxes
+- fees
+- discount
+- total
+
+---
+
+### TOTAL
+
+Clearly show:
+
+- subtotal
+- discount
+- taxes
+- service/platform fees
+- other legitimate charges
+- final total
+
+Use actual transaction values.
+
+Never calculate an invoice from frontend state.
+
+---
+
+# INVOICE ACTIONS
+
+Provide:
+
+**Download Invoice**
+
+**Share Invoice**
+
+**View Order / Booking**
+
+**Get Help**
+
+Where legally/technically supported.
+
+Generate/download invoice securely from backend.
+
+Do not create a fake downloadable PDF containing frontend-only information.
+
+---
+
+# INVOICE STATUS
+
+Support:
+
+- Generated
+- Pending
+- Updated
+- Cancelled
+- Credit Note Available
+- Refund Document Available
+
+Only use statuses supported by the backend.
+
+---
+
+# REFUNDS / CREDIT NOTES
+
+If an order/booking is refunded, invoice area should show relevant refund documentation where applicable.
+
+For example:
+
+**Refunded ₹500**
+
+**View Refund Document**
+
+Do not pretend every refund automatically requires a tax invoice change if legal/business rules differ.
+
+---
+
+# INVOICE ARCHITECTURE
+
+Invoices must connect to the actual transaction.
+
+Conceptually:
+
+```text
+Order
+   ↓
+Payment
+   ↓
+Invoice
+   ↓
+Invoice Items
+   ↓
+Refund / Credit Note where applicable
+```
+
+and:
+
+```text
+Booking
+   ↓
+Payment
+   ↓
+Invoice
+```
+
+Do NOT create fake invoices for transactions that do not have legitimate invoice data.
+
+---
+
+# 5. SHARED CART
+
+Build/finalize a proper **Click. shared Cart architecture**.
+
+Cart must be shared across applicable commerce experiences.
+
+At minimum:
+
+- Food
+- Groceries
+- Shop
+
+Potential future support:
+
+- other compatible services
+
+Do NOT force Hotels, Travel, Shows, Events or Ride into a normal shopping cart if their transaction model is different.
+
+Those should use their own booking/checkout flows while reusing the shared checkout/payment infrastructure where appropriate.
+
+---
+
+# CART PAGE
+
+Create a proper Cart page.
+
+Header:
+
+**Cart**
+
+Suggested tagline:
+
+> **Everything you picked, ready when you are.**
+
+---
+
+# CART STRUCTURE
+
+Support vendor/store grouping.
+
+Example:
+
+### ABC Restaurant
+
+Item 1
+
+Item 2
+
+Subtotal
+
+Delivery fee
+
+Taxes
+
+Discount
+
+---
+
+### XYZ Grocery Store
+
+Item 1
+
+Item 2
+
+Subtotal
+
+etc.
+
+Do not silently combine incompatible vendors into one order.
+
+---
+
+# CART ITEM
+
+Show:
+
+- image
+- name
+- variant/size
+- quantity
+- unit price
+- MRP if legitimate
+- discount
+- availability
+- customization where supported
+- remove
+- save for later where supported
+
+---
+
+# CART VALIDATION
+
+When cart opens or checkout begins, revalidate:
+
+- product existence
+- price
+- stock
+- quantity limits
+- vendor availability
+- delivery availability
+- offer eligibility
+- minimum order
+- delivery fee
+- taxes
+
+Do not trust stale frontend values.
+
+---
+
+# OUT-OF-STOCK
+
+If item is unavailable:
+
+Clearly show:
+
+**Currently unavailable**
+
+Actions:
+
+- Remove
+- Save for Later
+- Find Similar
+
+Do not silently remove products.
+
+---
+
+# PRICE CHANGE
+
+If price changed:
+
+Show:
+
+**Price updated**
+
+Old price
+
+New price
+
+Require appropriate customer awareness before final payment.
+
+---
+
+# CART TOTAL
+
+Show:
+
+- item subtotal
+- discounts
+- delivery fee
+- service/platform fee where applicable
+- taxes
+- other legitimate charges
+- wallet amount if used
+- rewards/credits if applicable
+- final payable amount
+
+---
+
+# SAVED FOR LATER
+
+Where appropriate allow:
+
+**Save for Later**
+
+This should be connected to the existing Wishlist or a properly defined cart-saved-item architecture.
+
+Do not create two competing wishlist systems.
+
+---
+
+# 6. SHARED CHECKOUT
+
+Create/finalize a premium reusable checkout system.
+
+Checkout should work for applicable commerce flows.
+
+---
+
+# CHECKOUT STRUCTURE
+
+### STEP 1 — Delivery / Service Location
+
+Use existing saved Profile → Addresses.
+
+Allow selecting an existing saved address.
+
+Do not force the customer to recreate addresses.
+
+For relevant services, use the correct service location.
+
+---
+
+### STEP 2 — Order Review
+
+Show:
+
+- vendor
+- items
+- quantity
+- price
+- substitutions where applicable
+- delivery/service information
+
+---
+
+### STEP 3 — OFFERS
+
+Show eligible offers.
+
+Allow:
+
+**Apply Offer**
+
+Server validates eligibility.
+
+---
+
+### STEP 4 — REWARDS
+
+Show eligible rewards.
+
+Allow use where supported.
+
+---
+
+### STEP 5 — WALLET
+
+Show Wallet balance.
+
+Allow Wallet usage where supported.
+
+Do not assume Wallet can be used for every service.
+
+---
+
+### STEP 6 — PAYMENT
+
+Use existing Click. Payments.
+
+Supported methods should be based on actual implementation.
+
+Examples:
+
+- UPI
+- Cards
+- Wallet
+- other approved payment methods
+
+Do not store raw card information.
+
+---
+
+### STEP 7 — FINAL REVIEW
+
+Before payment:
+
+Show a final clear summary.
+
+Customer must understand:
+
+- what they are buying
+- vendor
+- delivery/service address
+- price
+- fees
+- discounts
+- taxes
+- payment method
+- final amount
+
+---
+
+### STEP 8 — PAYMENT
+
+Create payment intent/server-side transaction.
+
+Use:
+
+- idempotency
+- secure callbacks
+- server verification
+- duplicate protection
+
+---
+
+### STEP 9 — CONFIRMATION
+
+Only show:
+
+**Order Confirmed**
+
+after backend confirmation.
+
+Do NOT confirm an order simply because frontend payment UI returned success.
+
+---
+
+# CHECKOUT FAILURE HANDLING
+
+Handle:
+
+- payment failed
+- payment pending
+- order creation failed
+- inventory changed
+- price changed
+- vendor unavailable
+- network error
+- timeout
+- duplicate submission
+
+Never create duplicate orders.
+
+Never charge twice.
+
+Never show a false success screen.
+
+---
+
+# 7. GLOBAL SEARCH
+
+Create the official **Click. Global Search** system.
+
+This is an important cross-platform feature.
+
+Search should work across the Click. ecosystem.
+
+---
+
+# GLOBAL SEARCH ENTRY
+
+Search should be accessible from the existing Click. search entry points.
+
+Do NOT create multiple unrelated search systems.
+
+Search placeholder:
+
+> **Search Click.**
+
+or:
+
+> **What are you looking for?**
+
+---
+
+# SEARCH SCOPE
+
+Global Search should be able to discover relevant entities such as:
+
+### Food
+- restaurants
+- dishes
+- cuisines
+
+### Groceries
+- products
+- stores
+- brands
+
+### Shop
+- products
+- sellers
+- brands
+- categories
+
+### Ride
+- relevant ride/service information where appropriate
+
+### Travel
+- destinations
+- routes
+- travel providers
+
+### Hotels
+- hotels
+- destinations
+- properties
+
+### Shows
+- movies
+- theaters
+- shows
+
+### Events
+- events
+- venues
+- event providers
+
+### Services
+- service categories
+- professionals
+- providers
+
+### Parcel
+- tracking/order IDs
+
+### Bookings
+- temples
+- tourist attractions
+- activities
+- tours
+- experiences
+
+### Streaming
+- movies
+- series
+- channels
+- content
+
+### Offers
+- offers
+- promotions
+
+### Gift Cards
+- gift cards
+
+### Help & Support
+- help articles
+
+### Profile/account
+- relevant customer records where appropriate
+
+---
+
+# SEARCH SUGGESTIONS
+
+As the customer types:
+
+Show:
+
+- suggested searches
+- recent searches
+- popular searches
+- category suggestions
+- direct entity suggestions
+
+Example:
+
+Customer types:
+
+**tir**
+
+Results:
+
+Temple / Tirupati
+
+Hotels in Tirupati
+
+Travel to Tirupati
+
+Tourist attractions in Tirupati
+
+---
+
+# RECENT SEARCHES
+
+Store recent searches appropriately.
+
+Allow:
+
+- clear one
+- clear all
+
+Respect privacy and account/device settings.
+
+---
+
+# TRENDING / DISCOVERY
+
+Where legitimate, show:
+
+**Trending on Click.**
+
+But do not invent trends.
+
+Use real analytics or development seed data.
+
+---
+
+# SEARCH RESULTS PAGE
+
+Create a dedicated search results experience.
+
+Header:
+
+Search input
+
+Filters
+
+Results
+
+---
+
+# RESULT GROUPING
+
+Group results intelligently:
+
+**Top Results**
+
+**Food**
+
+**Products**
+
+**Hotels**
+
+**Travel**
+
+**Shows**
+
+**Events**
+
+**Services**
+
+**Bookings**
+
+**Offers**
+
+etc.
+
+Do not overwhelm users with 100 mixed results.
+
+Use relevance ranking.
+
+---
+
+# SEARCH FILTERS
+
+Dynamic filters based on result type.
+
+Examples:
+
+Food:
+- cuisine
+- rating
+- price
+
+Products:
+- category
+- price
+- brand
+- rating
+
+Hotels:
+- destination
+- price
+- rating
+- amenities
+
+Bookings:
+- category
+- date
+- price
+- location
+
+Services:
+- category
+- rating
+- availability
+
+---
+
+# SEARCH DEEP LINKS
+
+Every result must open the correct existing destination.
+
+Examples:
+
+Restaurant → Restaurant Details
+
+Product → Product Details
+
+Hotel → Hotel Details
+
+Temple → Temple Details
+
+Attraction → Attraction Details
+
+Activity → Activity Details
+
+Event → Event Details
+
+Movie → Show Details
+
+Service Provider → Provider Details
+
+Offer → Offer Details
+
+Booking → Booking Details
+
+Order ID → Order Details
+
+Payment ID → Payment Details
+
+Parcel ID → Parcel Tracking
+
+Do NOT create duplicate detail pages.
+
+---
+
+# SEARCH BY ID
+
+Global Search should support direct lookup of known IDs where appropriate:
+
+- Order ID
+- Booking ID
+- Parcel ID
+- Invoice number
+- Transaction ID
+
+Access must be authorized.
+
+Do not expose another customer's records.
+
+---
+
+# BUDDY SEARCH
+
+Buddy should use the same underlying searchable data layer where possible.
+
+Examples:
+
+> “Find hotels in Hyderabad.”
+
+> “Show me temples near Vijayawada.”
+
+> “Find a birthday gift under ₹2000.”
+
+> “Find groceries from nearby stores.”
+
+> “Show my invoices.”
+
+> “Find my order.”
+
+Buddy must not invent search results.
+
+---
+
+# SEARCH ARCHITECTURE
+
+Do not implement six separate search engines.
+
+Create a shared search abstraction.
+
+Conceptually:
+
+```text
+Global Search
+├── Food
+├── Groceries
+├── Shop
+├── Travel
+├── Hotels
+├── Shows
+├── Events
+├── Services
+├── Parcel
+├── Bookings
+├── Streaming
+├── Offers
+├── Gift Cards
+├── Support
+└── Customer-owned records
+```
+
+Use the appropriate backend search strategy.
+
+PostgreSQL search/indexing is acceptable for the current architecture where appropriate.
+
+If a dedicated search engine is genuinely needed later, keep the abstraction ready without unnecessarily adding infrastructure now.
+
+---
+
+# 8. SHARED CUSTOMER DATA OWNERSHIP
+
+Everything must use:
+
+**Firebase UID → Django → PostgreSQL**
+
+for authenticated customer operations.
+
+The backend must determine the customer.
+
+Do NOT trust:
+
+```text
+customer_id
+```
+
+sent by the frontend as proof of ownership.
+
+Use authenticated identity.
+
+---
+
+# 9. NOTIFICATIONS
+
+Integrate all new systems with existing Notifications.
+
+Examples:
+
+Gift Card:
+- purchase
+- delivery
+- received
+- redeemed
+- expiring
+
+Reviews:
+- review reminder
+- review published
+- review response if supported
+
+Invoices:
+- invoice generated
+- invoice updated
+- refund document
+
+Cart:
+- price changed
+- item unavailable
+- checkout issue
+
+Safety:
+- report created
+- support response
+- safety case update
+
+Search:
+- no unnecessary notifications
+
+---
+
+# 10. ACTIVITY
+
+Connect meaningful actions to Activity.
+
+Examples:
+
+- Bought Gift Card
+- Received Gift Card
+- Redeemed Gift Card
+- Completed Food Order
+- Submitted Review
+- Downloaded/View Invoice
+- Completed Booking
+- Completed Purchase
+
+Do not store Activity as a giant JSON dump.
+
+Use proper relational event records or existing Activity architecture.
+
+---
+
+# 11. PROFILE INTEGRATION
+
+Update Profile carefully.
+
+Profile should now have appropriate account options such as:
+
+- Activity
+- Wishlist
+- Rewards
+- Wallet
+- Addresses
+- Payments
+- Invoices
+- Notifications
+- Settings
+- Help & Support
+- Gift Cards where appropriate
+- Safety Center where appropriate
+- Customer Card
+
+Do not overload Profile with duplicated functionality.
+
+---
+
+# 12. EXPLORE INTEGRATION
+
+Explore should automatically expose the new features where appropriate:
+
+- Gift Cards
+- Safety Center
+- Reviews & Ratings only where relevant
+- Invoices
+- Cart
+- Global Search
+
+Do not turn these into unnecessary bottom-navigation items.
+
+Keep:
+
+**Home | Ride | Food | Shop | Explore**
+
+---
+
+# 13. DESIGN REQUIREMENTS
+
+All additions must feel native to Click.
+
+Use:
+
+- premium dark-first design
+- graphite/charcoal surfaces
+- subtle gradients
+- glass/soft cards
+- professional icons
+- restrained glow
+- strong typography
+- service-specific accents
+- real imagery where useful
+- premium animations
+- responsive layouts
+
+Do NOT use emoji as primary interface icons.
+
+Do NOT make every page look identical.
+
+Each feature can have its own visual identity while remaining clearly Click.
+
+---
+
+# 14. RESPONSIVE REQUIREMENTS
+
+Everything must work on:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+- large displays
+
+No:
+
+- horizontal overflow
+- clipped cards
+- broken checkout
+- overlapping modals
+- inaccessible buttons
+- desktop-only layouts
+
+---
+
+# 15. LOADING / EMPTY / ERROR STATES
+
+Every new feature must have:
+
+### Loading
+
+Premium skeleton/loading state.
+
+### Empty
+
+Useful empty state with action.
+
+### Error
+
+Clear error + Retry.
+
+### Success
+
+Clear success confirmation.
+
+Do not expose raw API errors to customers.
+
+---
+
+# 16. SECURITY
+
+Implement appropriate:
+
+- authentication
+- authorization
+- ownership
+- input validation
+- rate limiting
+- CSRF protection where applicable
+- secure payment handling
+- webhook verification
+- idempotency
+- audit logging
+- sensitive data protection
+- secure file uploads
+- secure invoice access
+- secure gift-card redemption
+- review abuse protection
+- safety-report privacy
+
+Never expose:
+
+- full card numbers
+- CVV
+- authentication tokens
+- private customer records
+- another customer's invoices
+- another customer's orders
+- internal provider secrets
+
+---
+
+# 17. DATABASE / BACKEND
+
+Use existing models where possible.
+
+Potential shared models only if missing:
+
+```text
+GiftCard
+GiftCardTemplate
+GiftCardPurchase
+GiftCardRecipient
+GiftCardBalance
+GiftCardRedemption
+GiftCardTransaction
+
+SafetyCase
+SafetyReport
+SafetyAttachment
+SafetyEvent
+
+Review
+ReviewItem
+ReviewMedia
+ReviewResponse
+ReviewReport
+ReviewModeration
+
+Invoice
+InvoiceItem
+CreditNote
+InvoiceDocument
+
+Cart
+CartItem
+CartVendorGroup
+SavedCartItem
+
+CheckoutSession
+CheckoutItem
+CheckoutAddress
+CheckoutOffer
+CheckoutPayment
+CheckoutState
+
+SearchQuery
+SearchHistory
+SearchIndexReference
+```
+
+Do not blindly create every model.
+
+First inspect the current database.
+
+Reuse existing:
+
+- Order
+- OrderItem
+- Payment
+- Booking
+- Customer
+- Vendor
+- Product
+- Address
+- Notification
+- Activity
+- Wishlist
+- Rewards
+- Wallet
+- Support
+
+where applicable.
+
+---
+
+# 18. API DESIGN
+
+Follow existing API conventions.
+
+Potential APIs:
+
+```text
+/api/gift-cards
+/api/gift-cards/{id}
+/api/gift-cards/purchase
+/api/gift-cards/my
+/api/gift-cards/{id}/redeem
+
+/api/safety
+/api/safety/reports
+/api/safety/reports/{id}
+
+/api/reviews
+/api/reviews/eligibility
+/api/reviews/{id}
+
+/api/invoices
+/api/invoices/{id}
+/api/invoices/{id}/document
+
+/api/cart
+/api/cart/items
+/api/cart/validate
+
+/api/checkout
+/api/checkout/validate
+/api/checkout/create
+/api/checkout/confirm
+
+/api/search
+/api/search/suggestions
+/api/search/recent
+```
+
+Use actual project conventions instead of blindly creating these exact URLs.
+
+---
+
+# 19. PAYMENT INTEGRITY
+
+All financial operations must be server-controlled.
+
+Never calculate final payable amount only on frontend.
+
+Server must validate:
+
+- item price
+- quantity
+- inventory
+- taxes
+- fees
+- discounts
+- offers
+- rewards
+- wallet usage
+- gift card usage
+- final amount
+
+Use idempotency.
+
+Prevent:
+
+- double charge
+- double order
+- double gift-card redemption
+- double wallet deduction
+- duplicate booking
+
+---
+
+# 20. DEVELOPMENT DATA
+
+If necessary for development, seed approximately:
+
+**20 realistic records per relevant data type**
+
+for UI/API testing.
+
+Examples:
+
+- gift cards
+- reviews
+- invoice records
+- search entities
+- cart products
+- vendors
+- offers
+
+But keep development seed data separate from production.
+
+Do not display “mock”, “fake”, or “development” labels in customer UI.
+
+---
+
+# 21. TESTING
+
+Test complete flows.
+
+## Gift Cards
+
+Browse → Select → Recipient → Checkout → Payment → Purchase → Gift Card
+
+## Reviews
+
+Completed Order → Review → Submit → Review History
+
+## Invoices
+
+Profile → Invoices → Card → Invoice → Download/View → Order/Booking
+
+## Cart
+
+Food → Add → Cart
+
+Groceries → Add → Cart
+
+Shop → Add → Cart
+
+Quantity → Price Validation → Remove → Save → Checkout
+
+## Checkout
+
+Cart → Address → Offers → Rewards → Wallet → Payment → Confirmation
+
+## Search
+
+Search → Suggestions → Results → Filter → Entity → Detail → Action
+
+## Safety
+
+Ride → Safety → Report
+
+Parcel → Safety → Report
+
+Payment → Safety → Report
+
+Services → Safety → Report
+
+## Security
+
+Customer A must never access Customer B's:
+
+- invoice
+- order
+- review
+- gift card
+- safety report
+- booking
+- payment
+
+---
+
+# 22. FINAL CUSTOMER APP INTEGRATION CHECK
+
+After implementation verify:
+
+### Home
+Search and discovery work.
+
+### Explore
+New features appear correctly.
+
+### Profile
+Invoices and relevant account options work.
+
+### Food
+Cart → Checkout → Order → Invoice → Review.
+
+### Groceries
+Cart → Checkout → Order → Invoice → Review.
+
+### Shop
+Cart → Checkout → Order → Invoice → Review.
+
+### Ride
+Ride → Payment → Activity → Invoice where applicable → Review → Safety.
+
+### Travel
+Booking → Payment → Booking Details → Invoice where applicable → Review.
+
+### Hotels
+Booking → Payment → Confirmation → Invoice → Review.
+
+### Shows
+Booking → Payment → Ticket → Invoice → Review where applicable.
+
+### Events
+Booking → Payment → Confirmation → Invoice → Review.
+
+### Services
+Booking → Payment → Service Details → Invoice → Review → Safety.
+
+### Parcel
+Parcel → Payment → Tracking → Invoice where applicable → Review → Safety.
+
+### Bookings
+Temple/Attraction/Activity/Tour → Ticket → Payment → Confirmation → Invoice → Review.
+
+### Payments
+Transaction correctly linked.
+
+### Wallet
+Wallet use correctly linked.
+
+### Rewards
+Rewards correctly applied/rewarded.
+
+### Offers
+Offers correctly applied.
+
+### Activity
+Meaningful activity created.
+
+### Notifications
+Relevant notifications created.
+
+### Buddy
+Can discover/search/explain these features without inventing data.
+
+---
+
+# 23. DO NOT CHANGE FINALIZED CLICK. DEFINITIONS
+
+Preserve the finalized Click. product definitions.
+
+Do not rename:
+
+- Click.
+- Home
+- Ride
+- Food
+- Shop
+- Explore
+- Travel
+- Hotels
+- Shows
+- Events
+- Streaming
+- Services
+- Parcel
+- Bookings
+- Wallet
+- Payments
+- Rewards
+- Offers
+- Activity
+- Wishlist
+- Buddy
+- Buzz
+- Profile
+- Help & Support
+- Settings
+
+Do not change the existing bottom navigation:
+
+**Home | Ride | Food | Shop | Explore**
+
+---
+
+# 24. NO GOOGLE SERVICES
+
+Do NOT introduce:
+
+- Google Cloud
+- Gemini
+- Vertex AI
+- Google AI Studio
+- Google Cloud database
+- Google Cloud hosting
+- Google Cloud backend
+
+The already-approved **Firebase Phone Authentication** may remain because it is part of the existing Click. authentication architecture.
+
+Do not introduce unrelated Google services.
+
+---
+
+# 25. GIT / CODE SAFETY
+
+Do NOT use destructive commands such as:
+
+```text
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Never delete working functionality just to implement these features.
+
+Preserve existing work.
+
+---
+
+# 26. EXECUTION PROCESS
+
+Follow:
+
+## PHASE 1
+Inspect.
+
+## PHASE 2
+Map existing architecture.
+
+## PHASE 3
+Identify reusable systems.
+
+## PHASE 4
+Plan shared data/API architecture.
+
+## PHASE 5
+Implement backend/database foundations.
+
+## PHASE 6
+Implement frontend features.
+
+## PHASE 7
+Integrate existing Click. systems.
+
+## PHASE 8
+Test end-to-end.
+
+## PHASE 9
+Fix issues.
+
+## PHASE 10
+Final audit.
+
+---
+
+# FINAL DEFINITION OF DONE
+
+Do NOT tell me these are complete just because the screens exist.
+
+They are complete only when:
+
+- Gift Cards work
+- Safety Center works
+- Reviews & Ratings work
+- Reviews are tied to legitimate completed transactions
+- Invoices work
+- Invoice cards show real transaction-linked data
+- Invoice details show vendor/customer/transaction/item/tax/total information where available
+- Invoice access is secure
+- Cart works
+- Cart validation works
+- Checkout works
+- Payment integration works
+- Global Search works
+- Search suggestions work
+- Search results work
+- Search filters work
+- Search deep links work
+- Orders work
+- Bookings work
+- Activity integration works
+- Notifications work
+- Wishlist integration works
+- Offers integration works
+- Rewards integration works
+- Wallet integration works
+- Buddy integration works
+- Safety reports connect to Support
+- Firebase authentication works
+- Django authentication/authorization works
+- PostgreSQL data works
+- customer ownership is enforced
+- financial integrity is enforced
+- loading states work
+- empty states work
+- error states work
+- responsive behavior works
+- accessibility is addressed
+- security is addressed
+- tests pass
+- no duplicate architecture has been introduced
+- no finalized Click. functionality has been broken
+
+At the end, provide a concise implementation report containing:
+
+1. Files changed
+2. Routes added/modified
+3. Database models/migrations
+4. APIs added/modified
+5. Shared components created/reused
+6. Gift Card status
+7. Safety Center status
+8. Reviews status
+9. Invoice status
+10. Cart status
+11. Checkout status
+12. Global Search status
+13. Integrations completed
+14. Tests performed
+15. Remaining provider-dependent limitations, if any
+
+If all critical requirements pass, clearly state:
+
+**CLICK. CUSTOMER APP — FINAL ADDITIONS READY**
+
+Then perform one final customer-app audit and do not start building the Partner App in this task.

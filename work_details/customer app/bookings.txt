@@ -1,0 +1,1815 @@
+# CLICK. — BOOKINGS PAGE
+## FULL PRODUCTION IMPLEMENTATION PROMPT
+
+You are working on the existing **Click. Customer App**, a serious production-scale multi-service super-app.
+
+I want you to implement/fix the **Bookings** page completely.
+
+This is NOT an MVP, mockup, static page, or simple booking-history screen.
+
+First inspect the existing project, architecture, routes, components, API structure, backend, database, authentication, shared feature registry, navigation, booking-related models/APIs, and existing pages.
+
+**Do not rebuild working systems unnecessarily. Reuse existing architecture and components wherever appropriate.**
+
+---
+
+# 1. WHAT "BOOKINGS" MEANS IN CLICK.
+
+Bookings must become Click.'s **central reservation and ticketing hub**.
+
+It should answer:
+
+> **“What can I book through Click.?”**
+
+and allow customers to discover and reserve different types of places, experiences, activities, tickets, visits, and reservations.
+
+It must NOT replace the individual feature pages.
+
+For example:
+
+- Hotels → hotel discovery and hotel booking
+- Travel → bus/train/flight discovery and booking
+- Shows → movie/show ticket booking
+- Events → event discovery and event booking
+- Services → service booking
+- Bookings → central discovery + reservation hub for bookable experiences and centralized booking management
+
+---
+
+# 2. VERY IMPORTANT — ADD TEMPLE / DARSHAN BOOKINGS
+
+One major category that must be supported is:
+
+## TEMPLE & SPIRITUAL BOOKINGS
+
+Customers should be able to discover and book legitimate temple-related services where official/authorized booking data is available.
+
+Examples of possible booking types:
+
+- Temple Darshan
+- Special Darshan
+- Seva
+- Pooja
+- Aarti
+- Abhishekam
+- Prasadam
+- Accommodation associated with the temple, when applicable
+- Temple entry tickets
+- Pilgrimage packages
+- Special visit slots
+- Other officially bookable spiritual experiences
+
+Do NOT fabricate temple availability, ticket prices, slot timings, or booking confirmation.
+
+Only show availability/pricing when supported by the backend/provider integration.
+
+For temples that do not have online booking through Click., allow a proper informational/discovery experience and clearly distinguish:
+
+**Information Available**
+
+from
+
+**Bookable Through Click.**
+
+Do not pretend Click can book something that it cannot actually book.
+
+---
+
+# 3. TOURIST SPOTS & ATTRACTIONS
+
+Bookings must also support:
+
+## TOURIST SPOTS
+
+Customers should be able to discover and, where supported, book:
+
+- Tourist attractions
+- Historical monuments
+- Heritage sites
+- Museums
+- Forts
+- Palaces
+- Water parks
+- Amusement parks
+- Theme parks
+- Zoos
+- Aquariums
+- Botanical gardens
+- Nature parks
+- Wildlife attractions
+- Viewpoints
+- Beaches with ticketed access
+- Adventure parks
+- Ropeways
+- Cable cars
+- Scenic attractions
+- Cultural attractions
+- Art galleries
+- Science centers
+- Planetariums
+- Religious destinations
+- Pilgrimage destinations
+- Tourist experiences
+- Local attractions
+- Guided tours
+- City tours
+- Walking tours
+- Boat rides
+- Cruises
+- Adventure activities
+- Family activities
+- Kids activities
+- Workshops
+- Other legitimate bookable experiences
+
+The page should make Click. feel like a place where customers can discover:
+
+> **“Things to visit, things to experience, and things to book.”**
+
+---
+
+# 4. DO NOT MAKE BOOKINGS LOOK LIKE A NORMAL E-COMMERCE PAGE
+
+Bookings should have its own identity.
+
+Do NOT simply create a product grid.
+
+The visual experience should feel like a combination of:
+
+- travel discovery
+- ticket marketplace
+- experience marketplace
+- reservation platform
+- destination discovery
+- itinerary planning
+
+Use a premium Click. design.
+
+Base visual language:
+
+- deep graphite
+- charcoal
+- dark slate
+- warm ivory
+- subtle gold/champagne
+- cyan/teal
+- purple/violet where appropriate
+- service-specific accent colors
+
+Use large real destination imagery where available.
+
+**Do NOT use AI-generated fake tourist/temple/hotel/attraction images.**
+
+Use:
+
+- provided assets
+- properly licensed images
+- provider images
+- verified backend media
+- legitimate content sources
+
+---
+
+# 5. PAGE HEADER
+
+Reuse the existing Click. global header.
+
+Do NOT create another duplicate global header.
+
+The page should contain:
+
+**Bookings**
+
+with a strong supporting line such as:
+
+> **Discover places. Book experiences. Make memories.**
+
+or a similarly premium Click. line.
+
+Keep the existing:
+
+- Click. branding
+- Buddy
+- Notifications
+- Profile
+- active app location behavior
+- responsive navigation
+
+Do not display the Home-selected location as the booking destination automatically.
+
+Bookings must have its own destination/search context.
+
+---
+
+# 6. PRIMARY BOOKING SEARCH
+
+Create a prominent booking discovery/search area.
+
+The customer should be able to search things such as:
+
+- temples
+- tourist spots
+- museums
+- parks
+- attractions
+- experiences
+- tours
+- activities
+- events
+- shows
+- hotels
+- destinations
+
+Example:
+
+**“Where do you want to go or what do you want to book?”**
+
+Search should support:
+
+- destination
+- attraction name
+- temple name
+- city
+- activity
+- experience
+- category
+
+Examples:
+
+- Tirupati
+- Hyderabad
+- Vijayawada
+- Charminar
+- Tirumala
+- museum
+- water park
+- temple darshan
+- zoo
+- adventure park
+
+Search must use real backend data when available.
+
+---
+
+# 7. DATE / VISIT SELECTION
+
+For bookable attractions and experiences, allow:
+
+**Visit Date**
+
+and where applicable:
+
+**Number of Visitors**
+
+For applicable categories:
+
+- Adults
+- Children
+- Seniors
+- Students
+- Infants
+
+Do not force unnecessary fields onto every booking type.
+
+The UI should dynamically change according to the selected booking category.
+
+---
+
+# 8. MAIN CATEGORY SYSTEM
+
+Create a visually strong horizontal category rail.
+
+At minimum include:
+
+### SPIRITUAL
+- Temples
+- Darshan
+- Seva
+- Pilgrimage
+
+### TOURIST
+- Tourist Spots
+- Attractions
+- Monuments
+- Museums
+- Heritage
+
+### PARKS & FUN
+- Theme Parks
+- Water Parks
+- Zoos
+- Aquariums
+- Family Attractions
+
+### EXPERIENCES
+- Activities
+- Adventure
+- Tours
+- City Tours
+- Boat Rides
+- Cruises
+- Workshops
+
+### ENTERTAINMENT
+- Shows
+- Events
+- Experiences
+
+### TRAVEL
+- Travel
+- Hotels
+
+Do not duplicate the existing Shows, Events, Travel and Hotels systems.
+
+Instead, link into their existing routes/data where appropriate.
+
+---
+
+# 9. FEATURED DISCOVERY
+
+Create a premium discovery section.
+
+Examples:
+
+**Featured Near You**
+
+**Popular Places**
+
+**Top Attractions**
+
+**Spiritual Destinations**
+
+**Weekend Experiences**
+
+**Family Fun**
+
+**Must Visit**
+
+**Trending Experiences**
+
+**Popular Tourist Spots**
+
+**Discover India**
+
+The content must be backend-driven.
+
+Do not hard-code fake popularity claims.
+
+For development, isolated seed data may be used.
+
+---
+
+# 10. TEMPLE DISCOVERY SECTION
+
+Create a dedicated section:
+
+## Explore Temples & Spiritual Places
+
+Cards should support:
+
+- temple image
+- temple name
+- city/location
+- deity/category
+- rating if legitimate
+- distance if actually calculated
+- booking availability
+- booking type
+- starting price only if real
+- next available slot only if real
+- official/verified indicator where supported
+
+Example card concepts:
+
+**Temple Name**
+
+Location
+
+`Darshan Available`
+
+`Seva Available`
+
+`Book Now`
+
+or:
+
+`View Details`
+
+Do not invent religious information or booking availability.
+
+---
+
+# 11. TOURIST ATTRACTIONS SECTION
+
+Create:
+
+## Explore Tourist Spots
+
+Cards can contain:
+
+- image
+- attraction name
+- city
+- attraction type
+- rating
+- reviews
+- ticket availability
+- starting ticket price if real
+- opening/closing information if verified
+- duration where relevant
+- Book Now / View Details
+
+Examples of types:
+
+- Fort
+- Palace
+- Museum
+- Zoo
+- Park
+- Water Park
+- Heritage Site
+- Monument
+- Adventure Park
+- Aquarium
+- Nature Attraction
+
+---
+
+# 12. EXPERIENCE CARDS
+
+Create a more visual experience card style for:
+
+- Boat rides
+- Adventure
+- City tours
+- Guided tours
+- Workshops
+- Cultural experiences
+- Food experiences
+- Family activities
+- Outdoor activities
+
+Cards should communicate:
+
+**What is it?**
+
+**Where?**
+
+**When?**
+
+**How much?**
+
+**Bookability?**
+
+without overcrowding the UI.
+
+---
+
+# 13. LOCATION / DESTINATION DISCOVERY
+
+Allow customers to explore by destination.
+
+Examples:
+
+**Explore by City**
+
+- Hyderabad
+- Vijayawada
+- Visakhapatnam
+- Bengaluru
+- Chennai
+- Mumbai
+- Delhi
+- Goa
+- etc.
+
+But do not hard-code a fixed city list permanently.
+
+It should ultimately be backend/data driven.
+
+Destination pages can show:
+
+- temples
+- tourist attractions
+- experiences
+- shows
+- events
+- hotels
+- activities
+
+This creates a connection between Click. Bookings and the rest of the ecosystem.
+
+---
+
+# 14. BOOKING TYPE SELECTION
+
+When a customer selects an item, determine its booking model.
+
+Examples:
+
+### Ticket
+- Select date
+- Select quantity
+- Guest details
+- Payment
+- Ticket
+
+### Time Slot
+- Select date
+- Select time slot
+- Select visitors
+- Payment
+- Confirmation
+
+### Darshan
+- Select date
+- Select darshan type
+- Select slot
+- Select devotees
+- Required information
+- Payment if applicable
+- Confirmation
+
+### Activity
+- Select date
+- Select time
+- Participants
+- Add-ons if supported
+- Payment
+- Confirmation
+
+### Tour
+- Select date
+- Participants
+- Pickup/location where applicable
+- Package
+- Payment
+- Confirmation
+
+Do not use one generic form for everything.
+
+---
+
+# 15. ATTRACTION DETAIL PAGE
+
+Clicking an attraction should open a proper detail page.
+
+Include:
+
+- large image gallery
+- name
+- category
+- location
+- rating/reviews if legitimate
+- description
+- highlights
+- opening information if verified
+- facilities
+- accessibility
+- visitor information
+- rules
+- age restrictions
+- dress requirements where legitimately applicable
+- prohibited items
+- cancellation policy
+- ticket types
+- available dates
+- available slots
+- pricing
+- FAQs
+- map/location when legitimate
+- wishlist
+- share
+- Book Now
+
+For temples, also support appropriate information such as:
+
+- deity
+- temple information
+- darshan types
+- seva information
+- visitor guidelines
+- booking rules
+- official booking source/provider where applicable
+
+Do not fabricate religious details.
+
+---
+
+# 16. TICKET SELECTION
+
+For attractions and experiences:
+
+Show ticket types clearly.
+
+Example:
+
+**Adult Ticket**
+
+₹X
+
+**Child Ticket**
+
+₹X
+
+**Senior Ticket**
+
+₹X
+
+**Family Ticket**
+
+₹X
+
+Only display types actually provided by the backend/provider.
+
+Allow quantity selection.
+
+Calculate:
+
+- ticket subtotal
+- taxes
+- platform/service fee if applicable
+- discounts
+- rewards
+- wallet contribution if supported
+- final payable amount
+
+All calculations must be server-validated.
+
+---
+
+# 17. TIME SLOT BOOKING
+
+For slot-based attractions:
+
+Show:
+
+**Select Date**
+
+then:
+
+**Available Time Slots**
+
+Examples:
+
+09:00 AM
+
+10:30 AM
+
+12:00 PM
+
+03:00 PM
+
+etc.
+
+Availability must come from the backend/provider.
+
+Never show fake availability in production.
+
+Handle:
+
+- sold out
+- unavailable
+- expired
+- temporarily unavailable
+- provider error
+
+properly.
+
+---
+
+# 18. BOOKING CHECKOUT
+
+Create a complete checkout flow.
+
+Customer should see:
+
+### Booking Summary
+
+- attraction/temple/activity
+- date
+- time
+- visitors
+- ticket type
+- selected package
+- customer information
+- total
+
+Then:
+
+### Offers
+
+Apply eligible offers.
+
+### Rewards
+
+Use eligible reward benefits where supported.
+
+### Wallet
+
+Allow Wallet usage where supported.
+
+### Payment
+
+Use the existing Click. Payments architecture.
+
+Do not duplicate payment logic.
+
+---
+
+# 19. BOOKING CONFIRMATION
+
+After successful server-confirmed booking:
+
+Show a premium confirmation page.
+
+Include:
+
+**Booking Confirmed**
+
+- Booking ID
+- Ticket/Reservation ID
+- destination
+- date
+- time
+- visitors
+- amount
+- payment status
+- QR code/barcode where actually supported
+- entry instructions
+- meeting/pickup instructions if applicable
+- cancellation policy
+- support
+- Add to relevant activity/history
+- notification
+
+Do NOT generate a fake QR code that is not accepted by the provider.
+
+---
+
+# 20. MY BOOKINGS
+
+Bookings must also contain the customer's existing booking management.
+
+Create tabs or sections such as:
+
+### UPCOMING
+
+### COMPLETED
+
+### CANCELLED
+
+### ALL
+
+Potential booking types:
+
+- Temple
+- Attraction
+- Tourist Spot
+- Activity
+- Tour
+- Travel
+- Hotel
+- Show
+- Event
+- Service
+- Other supported reservations
+
+Use the existing booking systems wherever possible.
+
+Do NOT create duplicate booking records for the same transaction.
+
+---
+
+# 21. BOOKING DETAILS
+
+Every booking should have a proper details page.
+
+Show:
+
+- booking ID
+- booking type
+- provider
+- destination
+- date
+- time
+- ticket/room/service details
+- customer/visitor information
+- amount
+- payment status
+- booking status
+- cancellation status
+- refund status
+- QR/ticket where legitimate
+- instructions
+- contact/support
+- cancellation/modification actions if permitted
+
+Booking statuses should come from backend state.
+
+Possible states:
+
+- Pending
+- Confirmed
+- Payment Pending
+- Payment Failed
+- Cancelled
+- Completed
+- Refunded
+- Partially Refunded
+- Provider Cancelled
+- Support Required
+
+Do not invent status transitions.
+
+---
+
+# 22. CENTRAL BOOKING ARCHITECTURE
+
+Do NOT build completely separate booking logic for every page.
+
+Create/reuse a shared booking architecture.
+
+Conceptually:
+
+```text
+Booking
+├── Hotel Booking
+├── Travel Booking
+├── Show Booking
+├── Event Booking
+├── Service Booking
+├── Temple Booking
+├── Attraction Booking
+├── Activity Booking
+├── Tour Booking
+└── Other Supported Booking
+```
+
+Use a shared booking reference where appropriate while preserving domain-specific details.
+
+The system should support:
+
+- booking ID
+- customer ownership
+- provider
+- booking type
+- status
+- date/time
+- amount
+- payment reference
+- cancellation
+- refund
+- notification
+- activity
+- support
+- audit trail
+
+Reuse existing models if they already exist.
+
+Do not create duplicate models unnecessarily.
+
+---
+
+# 23. BACKEND / DATABASE
+
+Use the existing:
+
+**Firebase UID → Django backend → PostgreSQL**
+
+architecture.
+
+Customer ownership must always be enforced server-side.
+
+Conceptual models where missing:
+
+```text
+Booking
+BookingItem
+BookingGuest
+BookingSlot
+BookingTicket
+BookingProvider
+BookingStatusEvent
+BookingCancellation
+BookingRefund
+BookingPaymentReference
+BookingAttachment
+BookingSupportCase
+```
+
+For attractions:
+
+```text
+Attraction
+AttractionCategory
+AttractionLocation
+AttractionImage
+AttractionAmenity
+AttractionTicketType
+AttractionAvailability
+AttractionSlot
+AttractionPrice
+AttractionPolicy
+AttractionReview
+AttractionProvider
+```
+
+For temples:
+
+```text
+Temple
+TempleCategory
+TempleLocation
+TempleVisitType
+TempleService
+TempleSlot
+TempleAvailability
+TempleBookingRule
+TempleProvider
+```
+
+Do NOT blindly create all these if equivalent models already exist.
+
+Inspect first and reuse/extend the existing architecture.
+
+---
+
+# 24. API ARCHITECTURE
+
+Follow the project's existing API conventions.
+
+Conceptually, endpoints may include:
+
+```text
+GET    /api/bookings
+GET    /api/bookings/{id}
+
+GET    /api/attractions
+GET    /api/attractions/{id}
+GET    /api/attractions/{id}/availability
+GET    /api/attractions/{id}/tickets
+GET    /api/attractions/{id}/slots
+
+GET    /api/temples
+GET    /api/temples/{id}
+GET    /api/temples/{id}/availability
+GET    /api/temples/{id}/services
+GET    /api/temples/{id}/slots
+
+POST   /api/bookings
+POST   /api/bookings/{id}/confirm
+POST   /api/bookings/{id}/cancel
+GET    /api/bookings/{id}/ticket
+```
+
+Use the project's actual API structure if different.
+
+---
+
+# 25. PROVIDER / PARTNER INTEGRATION
+
+Bookings must eventually connect to the Click. Partner App and Business OS.
+
+Potential providers:
+
+- temples/authorized temple operators
+- attraction operators
+- tourist destination operators
+- activity providers
+- tour operators
+- experience providers
+- event providers
+- hotels
+- travel providers
+- service providers
+
+Partner App should eventually allow eligible providers to manage:
+
+- availability
+- ticket types
+- prices
+- slots
+- capacity
+- booking requests
+- confirmations
+- cancellations
+- refunds
+- visitor instructions
+- images
+- policies
+- offers
+- analytics
+
+Business OS should manage:
+
+- providers
+- verification
+- categories
+- commissions
+- bookings
+- disputes
+- refunds
+- support
+- fraud/risk
+- analytics
+- platform rules
+
+Do not implement the Partner App in this task unless the existing architecture requires a shared backend change.
+
+---
+
+# 26. REVIEWS
+
+Bookings should connect to the existing shared Reviews & Ratings system.
+
+Customers should only be able to review eligible completed experiences/bookings.
+
+Examples:
+
+- temple visit
+- tourist attraction
+- activity
+- tour
+- hotel
+- show
+- event
+- service
+
+Do not allow reviews for bookings that were never completed.
+
+Do not create a separate review database if a shared review system already exists.
+
+---
+
+# 27. WISHLIST
+
+Allow customers to save:
+
+- temples
+- tourist attractions
+- activities
+- tours
+- experiences
+- hotels
+- shows
+- events
+- other eligible bookable items
+
+Use the existing shared Wishlist architecture.
+
+Do not create another wishlist system.
+
+---
+
+# 28. NOTIFICATIONS
+
+Booking events should connect to the existing Notifications system.
+
+Examples:
+
+- Booking created
+- Payment successful
+- Booking confirmed
+- Slot changed
+- Booking cancelled
+- Refund initiated
+- Refund completed
+- Visit reminder
+- Ticket available
+- Provider update
+- Support update
+
+Notifications must link to the correct booking.
+
+---
+
+# 29. ACTIVITY
+
+Booking actions should create meaningful Activity records.
+
+For example:
+
+**Booked Tirumala Darshan**
+
+**Booked Water Park Ticket**
+
+**Booked Museum Visit**
+
+**Booked City Tour**
+
+Activity must deep-link to the correct booking/details page.
+
+Do not duplicate the entire booking record inside Activity.
+
+---
+
+# 30. BUDDY AI INTEGRATION
+
+Buddy should understand Bookings.
+
+Examples:
+
+> “Find temples I can visit this weekend.”
+
+> “Show tourist places near Hyderabad.”
+
+> “Find a water park for 4 people.”
+
+> “What can I book in Vijayawada tomorrow?”
+
+> “Find family activities.”
+
+> “Show my upcoming bookings.”
+
+> “What is my booking tomorrow?”
+
+Buddy can search Click's legitimate booking inventory.
+
+It must never invent:
+
+- availability
+- prices
+- ticket counts
+- temple slots
+- hotel rooms
+- attraction timings
+- booking confirmations
+
+For actions that create financial or booking commitments, require appropriate customer confirmation.
+
+---
+
+# 31. SEARCH
+
+Bookings should connect to the shared Click. Global Search.
+
+Search results can include:
+
+- temples
+- attractions
+- tourist spots
+- activities
+- tours
+- hotels
+- shows
+- events
+- services
+- travel options
+
+Do not create a second unrelated search system.
+
+---
+
+# 32. OFFERS / REWARDS / WALLET / PAYMENTS
+
+Integrate with existing systems.
+
+### Offers
+Show eligible booking offers.
+
+### Rewards
+Allow eligible rewards/points.
+
+### Wallet
+Allow Wallet payment where supported.
+
+### Payments
+Use central Payments.
+
+### Activity
+Record meaningful booking activity.
+
+### Notifications
+Send booking notifications.
+
+### Wishlist
+Save bookable places.
+
+Do not duplicate financial logic.
+
+---
+
+# 33. LOCATION BEHAVIOR
+
+Important:
+
+The Home location and Booking destination are NOT the same thing.
+
+Example:
+
+Customer's active Home location:
+
+**Vijayawada**
+
+They should still be able to search:
+
+**Tirupati**
+
+**Hyderabad**
+
+**Chennai**
+
+**Goa**
+
+**Delhi**
+
+etc.
+
+Use location intelligently for:
+
+- nearby attractions
+- nearby temples
+- nearby activities
+- local discovery
+
+But never restrict the customer to their Home location.
+
+Allow manual destination selection.
+
+---
+
+# 34. FILTERS
+
+For attractions/experiences, support relevant filters such as:
+
+- Category
+- Location
+- Distance
+- Price
+- Rating
+- Date
+- Availability
+- Duration
+- Family Friendly
+- Kids Friendly
+- Indoor
+- Outdoor
+- Accessibility
+- Instant Confirmation
+- Free Cancellation
+- Verified Provider
+
+Only display filters supported by real data.
+
+---
+
+# 35. SORTING
+
+Support:
+
+- Recommended
+- Popular
+- Rating
+- Price Low → High
+- Price High → Low
+- Nearest
+- Best Value
+- Soonest Available
+
+Do not claim “Popular” or “Best Value” without a legitimate ranking/data rule.
+
+---
+
+# 36. TEMPORARY DEVELOPMENT DATA
+
+For development only, create realistic seed data if the backend currently lacks data.
+
+Use approximately **20 realistic records per relevant data type/page**, where practical.
+
+Examples:
+
+- 20 temples
+- 20 tourist attractions
+- 20 activities
+- 20 tours
+- 20 ticket types/variants where appropriate
+
+Clearly isolate development seed data from production.
+
+Do not show:
+
+- “mock”
+- “dummy”
+- “fake”
+- “development data”
+
+inside the customer-facing UI.
+
+Use the same response shape that the real APIs will use.
+
+---
+
+# 37. LOADING / EMPTY / ERROR STATES
+
+Every important section must have proper states.
+
+Loading:
+
+- premium skeletons
+- no layout jumping
+
+Empty:
+
+> “Nothing available for these dates yet.”
+
+with useful next action.
+
+Error:
+
+> “We couldn't load these bookings right now.”
+
+with Retry.
+
+Booking failure:
+
+Explain the actual failure and preserve the customer where possible.
+
+Payment failure must NOT accidentally create a confirmed booking.
+
+---
+
+# 38. FINANCIAL & BOOKING INTEGRITY
+
+This is extremely important.
+
+Never trust the frontend for:
+
+- price
+- availability
+- ticket count
+- discounts
+- taxes
+- booking status
+- payment status
+
+The backend must revalidate before confirmation.
+
+Use:
+
+- idempotency
+- transaction safety
+- concurrency protection
+- server-side pricing
+- server-side availability
+- payment verification
+- cancellation rules
+- refund rules
+- audit logs
+
+Avoid double booking.
+
+Avoid duplicate charges.
+
+Avoid duplicate confirmation.
+
+---
+
+# 39. RESPONSIVE DESIGN
+
+The page must work properly on:
+
+- 320px mobile
+- 360px
+- 390px
+- 430px
+- tablets
+- laptops
+- desktop
+- large screens
+
+No:
+
+- horizontal overflow
+- clipped cards
+- broken search controls
+- overlapping headers
+- unusable booking forms
+- oversized desktop layouts on mobile
+
+Use responsive grids and horizontal scrolling only where intentionally designed.
+
+---
+
+# 40. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- focus states
+- accessible labels
+- semantic controls
+- sufficient contrast
+- touch-friendly controls
+- screen-reader-friendly buttons
+- reduced-motion support
+
+Do not rely on color alone for booking status.
+
+---
+
+# 41. PERFORMANCE
+
+Optimize:
+
+- image loading
+- lazy loading
+- API requests
+- pagination
+- search
+- filters
+- caching where safe
+- component rendering
+
+Do not load the entire attraction database into the browser.
+
+Use pagination/infinite loading appropriately.
+
+---
+
+# 42. NAVIGATION
+
+Bookings should be reachable from:
+
+- Explore
+- Global Search
+- relevant feature pages
+- Buddy
+- Home discovery
+- Profile/Activity where appropriate
+
+Do not add another top-level bottom navigation item.
+
+Keep the existing bottom navigation:
+
+**Home | Ride | Food | Shop | Explore**
+
+Bookings belongs inside the broader Click. ecosystem and Explore.
+
+---
+
+# 43. IMPORTANT FEATURE SEPARATION
+
+Do NOT merge these concepts:
+
+### RIDE
+Local transportation.
+
+### TRAVEL
+Long-distance transportation.
+
+### HOTELS
+Accommodation.
+
+### SHOWS
+Movies/theater/entertainment ticketing.
+
+### EVENTS
+Events and event planning.
+
+### SERVICES
+Professional services.
+
+### BOOKINGS
+Central reservation/ticketing hub + bookable attractions, temples, tourist destinations, experiences, activities, tours, and management of reservations.
+
+### ORDERS
+Food/shop/grocery/product orders.
+
+### PAYMENTS
+Payment methods and payment transactions.
+
+### WALLET
+Click. stored value/credits.
+
+### REWARDS
+Loyalty and points.
+
+### ACTIVITY
+Customer activity history.
+
+Bookings must remain clearly different from all of these.
+
+---
+
+# 44. BUZZ INTEGRATION
+
+Buzz content can link directly into Bookings.
+
+Examples:
+
+Temple video → View Temple → Book Darshan
+
+Tourist destination video → View Attraction → Book Ticket
+
+Water park video → View Attraction → Book
+
+Adventure video → View Activity → Book
+
+Do not create duplicate booking pages from Buzz.
+
+---
+
+# 45. PREMIUM MICRO-INTERACTIONS
+
+Use subtle animations for:
+
+- category selection
+- search focus
+- card hover
+- date selection
+- ticket quantity
+- slot selection
+- booking confirmation
+- wishlist
+- transitions
+
+Do not over-animate.
+
+Respect reduced-motion preferences.
+
+---
+
+# 46. SECURITY
+
+Follow the existing Click. security architecture.
+
+Ensure:
+
+- Firebase authentication
+- Django token verification
+- customer ownership
+- authorization
+- input validation
+- rate limiting
+- secure payment references
+- no sensitive payment storage
+- protected booking details
+- secure QR/ticket generation
+- audit logging
+- secure provider callbacks
+- webhook verification where applicable
+
+Never expose another customer's booking.
+
+---
+
+# 47. TESTING
+
+Test the complete flow.
+
+### Discovery
+
+Bookings → Temple → Details
+
+Bookings → Tourist Spot → Details
+
+Bookings → Activity → Details
+
+Bookings → Tour → Details
+
+### Booking
+
+Details → Date → Ticket → Guest → Checkout → Payment → Confirmation
+
+### Existing booking systems
+
+Hotels → Booking
+
+Travel → Booking
+
+Shows → Booking
+
+Events → Booking
+
+Services → Booking
+
+Ensure they appear correctly in the central Bookings experience where appropriate.
+
+### Account
+
+Booking → Activity
+
+Booking → Notification
+
+Booking → Wishlist
+
+Booking → Payment
+
+Booking → Support
+
+Booking → Cancellation/Refund
+
+### Mobile
+
+Test all major flows on mobile widths.
+
+### Failure
+
+Test:
+
+- unavailable slot
+- sold-out ticket
+- payment failure
+- duplicate submission
+- cancellation
+- refund
+- provider failure
+- network failure
+
+---
+
+# 48. CODE QUALITY
+
+Before implementation:
+
+1. Inspect existing code.
+2. Identify reusable components.
+3. Identify existing booking models.
+4. Identify existing API patterns.
+5. Identify existing payment architecture.
+6. Identify existing Wishlist/Activity/Notification systems.
+7. Identify existing routing.
+8. Identify existing feature registry.
+9. Identify existing design system.
+
+Then implement.
+
+Do NOT create:
+
+- duplicate headers
+- duplicate booking APIs
+- duplicate Wishlist
+- duplicate Payment system
+- duplicate Activity system
+- duplicate notification system
+- duplicate search system
+- duplicate feature registry
+- dead CSS
+- unused components
+- unnecessary dependencies
+
+---
+
+# 49. IMPORTANT — DO NOT CHANGE FINALIZED CLICK. PRODUCT DEFINITIONS
+
+Preserve all existing finalized Click. definitions.
+
+Do not rename:
+
+- Click.
+- Explore
+- Ride
+- Food
+- Shop
+- Travel
+- Hotels
+- Shows
+- Events
+- Streaming
+- Services
+- Parcel
+- Wallet
+- Payments
+- Rewards
+- Offers
+- Activity
+- Wishlist
+- Buddy
+- Buzz
+- Profile
+- Help & Support
+
+Do not replace the existing bottom navigation.
+
+Do not change the established global design language.
+
+---
+
+# 50. NO GOOGLE SERVICES
+
+Do not introduce:
+
+- Google Cloud
+- Google Cloud backend
+- Google Cloud database
+- Gemini
+- Vertex AI
+- Google AI Studio
+- Google Cloud hosting
+
+The existing Firebase Phone Authentication is allowed because it is already part of the Click. authentication architecture.
+
+Use the existing approved architecture for everything else.
+
+---
+
+# 51. FINAL DEFINITION OF DONE
+
+Do NOT say the Bookings page is complete merely because the UI renders.
+
+It is complete only when:
+
+- Bookings UI works
+- navigation works
+- search works
+- categories work
+- destination discovery works
+- temple discovery works
+- tourist attraction discovery works
+- experience discovery works
+- ticket selection works
+- date selection works
+- slot selection works
+- guest/visitor selection works
+- pricing is server validated
+- booking flow works
+- payment integration works through existing Payments
+- confirmation works
+- booking IDs work
+- booking details work
+- cancellation works where supported
+- refunds work where supported
+- Activity integration works
+- Notifications integration works
+- Wishlist integration works
+- Offers integration works
+- Rewards integration works
+- Wallet integration works
+- Buddy integration works
+- Search integration works
+- Partner architecture is ready
+- Business OS architecture is ready
+- authentication works
+- authorization works
+- customer ownership works
+- database works
+- APIs work
+- loading states work
+- empty states work
+- error states work
+- responsive design works
+- accessibility is addressed
+- security is addressed
+- tests pass
+- no duplicate systems were introduced
+- no existing finalized Click. feature was broken
+
+---
+
+# EXECUTION ORDER
+
+Follow this exact process:
+
+### PHASE 1 — INSPECT
+Inspect the current project completely.
+
+### PHASE 2 — ARCHITECTURE
+Identify existing booking, search, payment, activity, notification, wishlist, rewards, offers, wallet and authentication systems.
+
+### PHASE 3 — PLAN
+Write a concise implementation plan based on the actual repository.
+
+### PHASE 4 — IMPLEMENT
+Implement the Bookings experience and required backend/database/API changes.
+
+### PHASE 5 — INTEGRATE
+Connect it to existing Click. systems.
+
+### PHASE 6 — TEST
+Test the complete customer flows.
+
+### PHASE 7 — REVIEW
+Check for duplication, broken routes, broken responsive behavior, security issues and unfinished functionality.
+
+### PHASE 8 — DOCUMENT
+Update relevant documentation/API/data-model documentation.
+
+### PHASE 9 — REPORT
+Report:
+
+- files changed
+- routes added/modified
+- database changes
+- APIs added/modified
+- reusable components used
+- booking types supported
+- temple functionality
+- tourist attraction functionality
+- integration status
+- tests performed
+- remaining legitimate limitations
+
+Do not hide limitations.
+
+If an external provider/API is not yet connected, implement the correct integration architecture and clearly state what remains provider-dependent rather than fabricating functionality.
+
+**Do not implement Partner App or Business OS UI in this task.**
+
+Build the **Click. Bookings** page as a production-ready foundation that can scale from temple darshan and tourist attraction tickets to a much larger reservation/experience ecosystem.
+
+At the end, verify the entire feature and state clearly whether:
+
+**BOOKINGS READY**
+or
+**BOOKINGS NOT READY — LIST REMAINING BLOCKERS**

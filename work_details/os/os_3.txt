@@ -1,0 +1,1766 @@
+# CLICK BUSINESS OS — MODULE 2: PEOPLE & HR
+
+Now build **Module 2 — People & HR** for Click Business OS.
+
+This must be a complete enterprise **People & HR management module**, not a simple employee directory.
+
+The module must connect to the Business OS foundation already built:
+
+- Authentication
+- Users
+- Organizations
+- Business Units
+- Locations
+- Departments
+- Teams
+- Roles
+- Permissions
+- Approval workflows
+- Notifications
+- Documents
+- Audit
+- Search
+- Tasks
+- Analytics
+
+Do NOT create duplicate versions of these systems.
+
+Use the existing Business OS architecture.
+
+---
+
+# 1. PURPOSE
+
+People & HR should manage the complete employee lifecycle:
+
+```text
+Workforce Planning
+      ↓
+Recruitment
+      ↓
+Candidate
+      ↓
+Selection
+      ↓
+Offer
+      ↓
+Onboarding
+      ↓
+Employee
+      ↓
+Attendance / Leave
+      ↓
+Performance
+      ↓
+Learning & Development
+      ↓
+Career / Promotion / Transfer
+      ↓
+Compensation
+      ↓
+Engagement
+      ↓
+Offboarding
+      ↓
+Former Employee / Records
+```
+
+The system should maintain a reliable employee record throughout this lifecycle.
+
+---
+
+# 2. PEOPLE & HR HOME
+
+When the user opens:
+
+**People & HR**
+
+show a dedicated HR command center.
+
+Include:
+
+- Total Employees
+- Active Employees
+- New Joiners
+- Employees on Leave
+- Open Positions
+- Candidates
+- Pending HR Approvals
+- Upcoming Reviews
+- Expiring Documents
+- Attendance Exceptions
+- Probation Ending
+- Upcoming Birthdays/Work Anniversaries where permitted
+- Attrition
+- Hiring Pipeline
+- Workforce Alerts
+
+The dashboard must be role-aware.
+
+An HR administrator can see broad HR data.
+
+A department manager should see only the people and information within their authorized scope.
+
+---
+
+# 3. EMPLOYEE DIRECTORY
+
+Create a professional employee directory.
+
+Each employee should have:
+
+- Employee ID
+- Profile photo
+- Full name
+- Preferred name
+- Work email
+- Work phone
+- Designation
+- Department
+- Team
+- Manager
+- Location
+- Business Unit
+- Employment type
+- Employment status
+- Joining date
+- Work mode
+- Current role
+- Status
+
+Support:
+
+- Search
+- Filters
+- Sorting
+- Pagination
+- Saved views
+- Export where permitted
+
+Filters:
+
+- Department
+- Designation
+- Location
+- Manager
+- Employment type
+- Status
+- Joining period
+- Business unit
+- Team
+
+---
+
+# 4. EMPLOYEE PROFILE / PEOPLE 360
+
+Every employee should have a complete **People 360** profile.
+
+Structure it into tabs.
+
+### Overview
+
+- Basic information
+- Job information
+- Reporting manager
+- Location
+- Employment status
+- Joining date
+- Tenure
+
+### Employment
+
+- Employee ID
+- Employment type
+- Contract
+- Department
+- Designation
+- Job level
+- Manager
+- Work location
+- Work mode
+- Probation
+- Confirmation
+
+### Contact
+
+- Work email
+- Work phone
+- Emergency contact
+- Address where legally/organizationally appropriate
+
+### Attendance
+
+- Attendance summary
+- Working days
+- Absences
+- Late arrivals
+- Attendance exceptions
+
+### Leave
+
+- Leave balance
+- Leave history
+- Upcoming leave
+- Pending leave requests
+
+### Performance
+
+- Goals
+- Reviews
+- Ratings
+- Feedback
+- Performance history
+
+### Learning
+
+- Courses
+- Certifications
+- Training
+- Skills
+- Development plans
+
+### Compensation
+
+Highly restricted.
+
+- Salary structure
+- Compensation history
+- Bonuses
+- Incentives
+- Benefits
+
+Do not expose compensation to normal employees/managers unless explicitly authorized.
+
+### Documents
+
+- Employment documents
+- Agreements
+- Certifications
+- ID documents where legitimately required
+- HR forms
+
+### Activity
+
+- Important HR events
+- Transfers
+- Promotions
+- Role changes
+- Status changes
+
+### Security
+
+Only authorized administrators should see:
+
+- Account status
+- Access status
+- Security-related HR information
+
+---
+
+# 5. EMPLOYEE STATUS
+
+Support proper lifecycle statuses:
+
+- Candidate
+- Offer Extended
+- Offer Accepted
+- Pre-Onboarding
+- Active
+- Probation
+- Confirmed
+- On Leave
+- Suspended
+- Notice Period
+- Resigned
+- Terminated
+- Retired
+- Former Employee
+
+Do not treat every inactive employee as deleted.
+
+Maintain historical records according to company retention policies.
+
+---
+
+# 6. ORGANIZATION STRUCTURE
+
+Create an organization hierarchy.
+
+```text
+Click
+ ├── Business Unit
+ │     ├── Region
+ │     │     └── Location
+ │     │
+ │     └── Department
+ │           └── Team
+ │                 └── Employees
+```
+
+Support:
+
+- Departments
+- Teams
+- Reporting managers
+- Matrix reporting where appropriate
+- Locations
+- Job levels
+- Designations
+
+---
+
+# 7. ORG CHART
+
+Create an interactive organization chart.
+
+Allow authorized users to view:
+
+- Company hierarchy
+- Department hierarchy
+- Team hierarchy
+- Reporting relationships
+
+Clicking an employee should open their authorized profile.
+
+Do not expose confidential information through the org chart.
+
+---
+
+# 8. WORKFORCE PLANNING
+
+Create workforce planning.
+
+Support:
+
+- Headcount planning
+- Current headcount
+- Planned headcount
+- Vacancies
+- Department requirements
+- Workforce budget
+- Hiring plans
+- Future roles
+- Capacity planning
+
+Example:
+
+```text
+Finance Department
+
+Current: 8
+Approved: 10
+Open: 2
+Planned: 12
+```
+
+---
+
+# 9. JOB POSITIONS
+
+Separate **Position** from **Employee**.
+
+A position represents an organizational requirement.
+
+Example:
+
+> Senior Software Engineer — Hyderabad — Technology
+
+Position fields:
+
+- Position ID
+- Job title
+- Department
+- Team
+- Location
+- Job level
+- Employment type
+- Reporting manager
+- Approved headcount
+- Salary range
+- Status
+
+A position can exist before an employee fills it.
+
+---
+
+# 10. RECRUITMENT
+
+Create a complete recruitment workflow.
+
+```text
+Workforce Need
+      ↓
+Position Approval
+      ↓
+Job Opening
+      ↓
+Applications
+      ↓
+Screening
+      ↓
+Interview
+      ↓
+Assessment
+      ↓
+Selection
+      ↓
+Offer
+      ↓
+Accepted
+      ↓
+Onboarding
+```
+
+Submodules:
+
+- Job Openings
+- Job Descriptions
+- Applications
+- Candidate Profiles
+- Resume/Documents
+- Screening
+- Interviews
+- Interview Panels
+- Assessments
+- Feedback
+- Candidate Pipeline
+- Offers
+- Rejections
+- Talent Pool
+
+---
+
+# 11. CANDIDATE PROFILE
+
+Candidate profile should contain:
+
+- Candidate ID
+- Name
+- Contact
+- Resume
+- Skills
+- Experience
+- Education
+- Applied position
+- Source
+- Recruiter
+- Interview history
+- Assessment
+- Feedback
+- Current stage
+- Expected compensation
+- Notice period where relevant
+
+Sensitive candidate information must be restricted.
+
+---
+
+# 12. RECRUITMENT PIPELINE
+
+Use a visual pipeline:
+
+```text
+Applied
+   ↓
+Screening
+   ↓
+Shortlisted
+   ↓
+Interview
+   ↓
+Assessment
+   ↓
+Selected
+   ↓
+Offer
+   ↓
+Accepted
+   ↓
+Onboarding
+```
+
+Allow authorized HR users to move candidates through stages.
+
+Record stage history.
+
+---
+
+# 13. INTERVIEWS
+
+Support:
+
+- Interview scheduling
+- Interview panel
+- Interview type
+- Interview notes
+- Evaluation criteria
+- Ratings
+- Feedback
+- Recommendation
+- Final decision
+
+Interviewers should see only the information required for their role.
+
+---
+
+# 14. OFFER MANAGEMENT
+
+Support:
+
+- Offer creation
+- Compensation structure
+- Benefits
+- Joining date
+- Offer approval
+- Offer release
+- Candidate response
+- Acceptance
+- Rejection
+- Expiry
+
+Offer approval must use the existing workflow engine.
+
+---
+
+# 15. ONBOARDING
+
+Create configurable onboarding workflows.
+
+Example:
+
+```text
+Offer Accepted
+      ↓
+Documents
+      ↓
+HR Setup
+      ↓
+IT Account
+      ↓
+Equipment
+      ↓
+Access
+      ↓
+Manager Setup
+      ↓
+Orientation
+      ↓
+Training
+      ↓
+Probation
+```
+
+Tasks can be assigned to:
+
+- HR
+- Manager
+- IT
+- Finance
+- Facilities
+- Employee
+
+Do not hard-code every company's onboarding process.
+
+Use configurable checklists/workflows.
+
+---
+
+# 16. EMPLOYEE DOCUMENTS
+
+Create secure HR document management.
+
+Examples:
+
+- Offer Letter
+- Employment Agreement
+- NDA
+- Policy Acknowledgement
+- ID Documents
+- Certificates
+- Tax Documents
+- Performance Documents
+- Training Certificates
+
+Support:
+
+- Upload
+- Preview
+- Versioning
+- Expiry date
+- Verification
+- Approval
+- Download where permitted
+- Audit trail
+
+Sensitive documents require additional permissions.
+
+---
+
+# 17. DOCUMENT EXPIRY
+
+Automatically identify documents approaching expiry.
+
+Examples:
+
+> Work authorization expires in 30 days.
+
+> Certification expires in 15 days.
+
+> Contract expires in 60 days.
+
+Support:
+
+- Notification
+- Reminder
+- HR task
+- Escalation
+
+---
+
+# 18. ATTENDANCE
+
+Create attendance management.
+
+Support:
+
+- Check-in
+- Check-out
+- Working hours
+- Breaks
+- Attendance status
+- Late arrival
+- Early departure
+- Absence
+- Remote work
+- Field work
+- Attendance correction
+
+If external attendance hardware/API is later integrated, use the integration layer rather than creating a second attendance system.
+
+---
+
+# 19. ATTENDANCE APPROVALS
+
+Employees can request corrections.
+
+Example:
+
+> Missing check-out
+
+Employee submits correction →
+
+Manager/HR reviews →
+
+Approve / Reject.
+
+Maintain an audit history.
+
+---
+
+# 20. WORK SCHEDULES
+
+Support:
+
+- Standard schedules
+- Shifts
+- Flexible schedules
+- Remote schedules
+- Hybrid schedules
+- Department schedules
+- Location schedules
+
+Future integrations can support shift/roster systems.
+
+---
+
+# 21. LEAVE MANAGEMENT
+
+Support:
+
+- Leave types
+- Leave policies
+- Leave balances
+- Leave requests
+- Approval
+- Rejection
+- Cancellation
+- Holiday calendar
+- Leave history
+
+Examples:
+
+- Annual Leave
+- Sick Leave
+- Casual Leave
+- Personal Leave
+- Maternity/Paternity where applicable
+- Unpaid Leave
+- Custom company leave types
+
+Do not hard-code legal entitlements.
+
+Leave rules should be configurable according to company policy and applicable jurisdiction.
+
+---
+
+# 22. HOLIDAY CALENDAR
+
+Support multiple calendars where needed.
+
+Example:
+
+- Corporate
+- State/Location
+- Branch
+- Team
+
+Employees should receive the appropriate calendar based on their organizational location/policy.
+
+---
+
+# 23. PERFORMANCE MANAGEMENT
+
+Create a complete performance system.
+
+### Goals
+
+- Individual goals
+- Team goals
+- Department goals
+- Company goals
+- KPIs
+- OKRs
+
+### Reviews
+
+- Review cycles
+- Self-review
+- Manager review
+- Peer feedback
+- 360 feedback where enabled
+- Final review
+- Rating
+- Comments
+
+### Development
+
+- Strengths
+- Improvement areas
+- Development goals
+- Career plans
+
+---
+
+# 24. GOAL CASCADING
+
+Support:
+
+```text
+Company Goal
+      ↓
+Business Unit Goal
+      ↓
+Department Goal
+      ↓
+Team Goal
+      ↓
+Employee Goal
+```
+
+Goals should be linked where appropriate.
+
+Do not create duplicate goal records unnecessarily.
+
+---
+
+# 25. PERFORMANCE CYCLES
+
+Support configurable cycles:
+
+- Monthly
+- Quarterly
+- Half-yearly
+- Annual
+- Custom
+
+Each organization can configure its own process.
+
+---
+
+# 26. FEEDBACK
+
+Support:
+
+- Manager feedback
+- Peer feedback
+- Recognition
+- Continuous feedback
+- Performance notes
+
+Allow confidentiality settings.
+
+---
+
+# 27. LEARNING & DEVELOPMENT
+
+Create:
+
+- Courses
+- Training
+- Learning paths
+- Certifications
+- Workshops
+- Internal training
+- External training
+- Mandatory training
+- Completion tracking
+
+---
+
+# 28. SKILLS & COMPETENCIES
+
+Create a skills system.
+
+Employee can have:
+
+- Technical skills
+- Soft skills
+- Certifications
+- Experience level
+- Skill proficiency
+
+Example:
+
+```text
+Python
+████████░░ 80%
+
+Leadership
+██████░░░░ 60%
+```
+
+Do not make proficiency scores purely decorative.
+
+Allow structured assessment.
+
+---
+
+# 29. CERTIFICATIONS
+
+Track:
+
+- Certification
+- Provider
+- Issue date
+- Expiry date
+- Certificate document
+- Verification status
+
+Automatically notify before expiry.
+
+---
+
+# 30. CAREER DEVELOPMENT
+
+Support:
+
+- Career goals
+- Career paths
+- Skills gaps
+- Development plans
+- Training recommendations
+- Internal opportunities
+- Succession planning
+
+---
+
+# 31. INTERNAL JOBS / MOBILITY
+
+Allow employees to discover authorized internal positions.
+
+Support:
+
+- Internal job postings
+- Applications
+- Manager visibility where policy allows
+- HR review
+- Transfer process
+
+Do not expose confidential manager comments unnecessarily.
+
+---
+
+# 32. PROMOTIONS & TRANSFERS
+
+Support HR workflows for:
+
+### Promotion
+
+- Current role
+- New role
+- New designation
+- New salary/compensation
+- Effective date
+- Approvals
+
+### Transfer
+
+- Current department
+- New department
+- Current location
+- New location
+- New manager
+- Effective date
+
+Record all changes historically.
+
+---
+
+# 33. COMPENSATION
+
+Create a highly restricted compensation area.
+
+Support:
+
+- Salary structure
+- Compensation bands
+- Base salary
+- Allowances
+- Incentives
+- Bonus
+- Compensation history
+- Salary revisions
+- Effective dates
+
+Do not expose compensation to unauthorized users.
+
+Use field-level permissions where necessary.
+
+---
+
+# 34. PAYROLL INTEGRATION
+
+Do not necessarily build payroll calculations into this module unless Click's architecture requires it.
+
+Instead, create integration-ready support for:
+
+- Payroll provider
+- Payroll data
+- Salary inputs
+- Attendance inputs
+- Leave inputs
+- Bonuses
+- Deductions
+- Payroll status
+
+Finance/Payroll can become the authoritative financial source where appropriate.
+
+Avoid creating duplicate salary/payment records.
+
+---
+
+# 35. EXPENSE / EMPLOYEE CLAIM INTEGRATION
+
+Employees may submit:
+
+- Travel expenses
+- Business expenses
+- Reimbursements
+- Allowances
+
+But the financial transaction should connect to the Finance module.
+
+Do not build a separate HR finance database.
+
+---
+
+# 36. BENEFITS
+
+Support configurable employee benefits.
+
+Examples:
+
+- Insurance
+- Allowances
+- Retirement benefits
+- Wellness benefits
+- Company programs
+- Custom benefits
+
+Benefits must be configurable by organization/location/policy.
+
+---
+
+# 37. EMPLOYEE ENGAGEMENT
+
+Support:
+
+- Employee surveys
+- Pulse surveys
+- Feedback
+- Recognition
+- Engagement metrics
+- Internal events
+- Employee programs
+
+Protect anonymous survey responses where anonymity is promised.
+
+---
+
+# 38. RECOGNITION
+
+Support:
+
+- Recognition
+- Awards
+- Badges
+- Appreciation
+- Milestones
+
+Examples:
+
+- Employee of the Month
+- Team achievement
+- Project contribution
+- Service anniversary
+
+---
+
+# 39. EMPLOYEE SELF-SERVICE
+
+Employees should have a self-service workspace.
+
+They can:
+
+- View profile
+- Update allowed information
+- Request leave
+- View attendance
+- Submit attendance correction
+- View documents
+- Request documents
+- View goals
+- View performance
+- Complete training
+- Submit expenses
+- View benefits
+- Update preferences
+- Raise HR requests
+
+Employees must not modify protected HR fields directly.
+
+---
+
+# 40. MANAGER SELF-SERVICE
+
+Managers should have a separate manager view.
+
+They can see authorized team information:
+
+- Team members
+- Attendance
+- Leave
+- Goals
+- Performance
+- Tasks
+- Open positions
+- Hiring
+- Approvals
+- Team workload
+
+Sensitive information such as salary should remain permission-controlled.
+
+---
+
+# 41. HR REQUEST CENTER
+
+Create an HR service/request system.
+
+Examples:
+
+- Employment letter request
+- Document request
+- Leave issue
+- Payroll question
+- Attendance issue
+- Benefits question
+- Profile correction
+- Transfer request
+- HR support
+
+Use the existing workflow and ticket infrastructure where appropriate.
+
+Do not create an entirely separate ticket system if one already exists.
+
+---
+
+# 42. EMPLOYEE RELATIONS
+
+Support authorized HR workflows for:
+
+- Workplace concerns
+- Complaints
+- Grievances
+- Investigations
+- Disciplinary actions
+- Corrective actions
+- Case notes
+
+These records are highly sensitive.
+
+Use strict permissions and audit logs.
+
+---
+
+# 43. OFFBOARDING
+
+Create an employee exit workflow.
+
+```text
+Resignation / Termination
+        ↓
+Approval / HR Review
+        ↓
+Notice Period
+        ↓
+Knowledge Transfer
+        ↓
+Asset Return
+        ↓
+Access Revocation
+        ↓
+Finance Clearance
+        ↓
+HR Clearance
+        ↓
+Exit Interview
+        ↓
+Final Settlement
+        ↓
+Former Employee
+```
+
+Connect to:
+
+- IT
+- Finance
+- Assets
+- Security
+- Access Management
+
+Do not create duplicate access revocation systems.
+
+---
+
+# 44. EXIT INTERVIEW
+
+Support:
+
+- Reason for leaving
+- Feedback
+- Manager feedback
+- Experience
+- Suggestions
+- Rehire eligibility where authorized
+
+Keep sensitive responses restricted.
+
+---
+
+# 45. EMPLOYEE ASSETS
+
+Connect People & HR to the future Asset/IT system.
+
+Examples:
+
+- Laptop
+- Phone
+- ID card
+- Equipment
+- Keys
+- Other company property
+
+HR should know assignment status, but the authoritative asset record should belong to the appropriate asset/IT module.
+
+---
+
+# 46. ACCESS LIFECYCLE INTEGRATION
+
+Employee lifecycle must connect to Identity & Access.
+
+### Joining
+
+Employee created →
+
+Access provisioning workflow.
+
+### Transfer
+
+Role/department changed →
+
+Review access.
+
+### Promotion
+
+Role changed →
+
+Permission review.
+
+### Exit
+
+Employee exits →
+
+Access revocation workflow.
+
+Do not manually maintain duplicate user accounts.
+
+---
+
+# 47. WORKFLOWS
+
+Use the Business OS workflow engine.
+
+Examples:
+
+- Leave approval
+- Attendance correction
+- Hiring approval
+- Offer approval
+- Promotion
+- Transfer
+- Salary revision
+- Employee document approval
+- Offboarding
+
+Workflows must support:
+
+- Approver
+- Approval level
+- Comments
+- Reject
+- Request changes
+- Escalation
+- Delegation
+- Audit
+
+---
+
+# 48. HR ANALYTICS
+
+Create HR analytics.
+
+Examples:
+
+- Headcount
+- Hiring
+- Attrition
+- Turnover
+- Attendance
+- Absence
+- Leave
+- Hiring time
+- Recruitment funnel
+- Employee tenure
+- Department size
+- Workforce cost
+- Training completion
+- Performance distribution
+- Skill availability
+
+Use privacy-aware aggregation.
+
+Do not expose sensitive individual information in reports unless authorized.
+
+---
+
+# 49. WORKFORCE INSIGHTS
+
+Add intelligent insights.
+
+Examples:
+
+- Department approaching capacity
+- Hiring pipeline slowing
+- High absence trend
+- Upcoming probation completions
+- Certification expiries
+- Increasing attrition
+- Skills gap
+- Upcoming workforce requirement
+
+Clearly distinguish:
+
+**Actual HR data**
+
+from
+
+**AI-generated insight/recommendation.**
+
+Never invent employee information.
+
+---
+
+# 50. AI FOR PEOPLE & HR
+
+The future HR AI assistant may answer authorized questions such as:
+
+> "How many employees are in Technology?"
+
+> "Which employees have certifications expiring this month?"
+
+> "Show pending leave approvals."
+
+> "Summarize this department's hiring pipeline."
+
+> "Which positions remain unfilled?"
+
+AI must inherit existing permissions.
+
+Do not allow an employee to use AI to bypass HR access controls.
+
+For highly sensitive information such as salary, disciplinary cases or private HR records, apply additional restrictions.
+
+---
+
+# 51. PRIVACY
+
+HR contains highly sensitive information.
+
+Implement strict protection for:
+
+- Salary
+- Bank/payment information
+- Government IDs
+- Personal contact information
+- Medical/health-related employment information where legally handled
+- Disciplinary records
+- Grievances
+- Investigations
+- Performance information
+- Confidential HR notes
+
+Use:
+
+- role permissions
+- field-level access where necessary
+- organization scope
+- audit
+- secure document access
+
+Do not expose sensitive information through search, AI, notifications or exports.
+
+---
+
+# 52. AUDIT
+
+Audit important HR actions:
+
+- Employee created
+- Employee updated
+- Status changed
+- Salary changed
+- Role changed
+- Department changed
+- Leave approved
+- Performance review submitted
+- Document uploaded
+- Document viewed where required
+- HR case changed
+- Employee terminated
+- Access revoked
+
+Record:
+
+- Who
+- What
+- When
+- Previous value where appropriate
+- New value where appropriate
+- Reason where required
+
+---
+
+# 53. IMPORT / EXPORT
+
+Support authorized bulk operations.
+
+Examples:
+
+- Employee import
+- Position import
+- Leave data
+- Attendance data
+- Skills
+- Training
+
+Imports must:
+
+- validate
+- preview
+- report errors
+- require authorization
+- create audit records
+
+Never silently overwrite HR records.
+
+---
+
+# 54. NOTIFICATIONS
+
+Use the existing Business OS notification system.
+
+Examples:
+
+Employee:
+
+- Leave approved
+- Leave rejected
+- Training due
+- Document expiring
+- Review approaching
+
+Manager:
+
+- Leave request
+- Approval request
+- Review due
+- Team issue
+
+HR:
+
+- New employee
+- Document expiry
+- Probation ending
+- Hiring activity
+- Offboarding
+
+---
+
+# 55. PERMISSION MODEL
+
+Do NOT use only:
+
+> HR Admin / Employee
+
+Use granular permissions.
+
+Examples:
+
+### HR
+
+- View Employees
+- Create Employee
+- Edit Employee
+- Manage Recruitment
+- Manage Attendance
+- Manage Leave
+- Manage Performance
+- Manage Training
+- Manage Compensation
+- Manage HR Cases
+- Manage Offboarding
+
+### Manager
+
+- View Team
+- Approve Leave
+- Review Performance
+- Manage Team Goals
+- View Team Attendance
+
+### Employee
+
+- View Own Profile
+- Request Leave
+- View Own Attendance
+- Submit Correction
+- View Own Documents
+- Complete Training
+- View Own Goals
+
+### Payroll/Finance
+
+Only authorized compensation/payment information.
+
+Every permission must support organizational scope.
+
+---
+
+# 56. ORGANIZATION SCOPE
+
+Permissions should support:
+
+```text
+Organization
+    ↓
+Business Unit
+    ↓
+Region
+    ↓
+Location
+    ↓
+Department
+    ↓
+Team
+    ↓
+Employee
+```
+
+Example:
+
+HR Manager for Hyderabad should not automatically see confidential HR records for another unrelated region.
+
+---
+
+# 57. HOME WIDGETS
+
+People & HR should provide widgets that can appear on the main Business OS Home.
+
+Examples:
+
+- New Joiners
+- Pending Leave
+- Open Positions
+- Upcoming Reviews
+- Document Expiries
+- Attendance Exceptions
+- Probation Ending
+- Training Due
+
+These widgets must connect to the People & HR module.
+
+Do not duplicate their logic in Home.
+
+---
+
+# 58. GLOBAL SEARCH INTEGRATION
+
+People & HR entities should become searchable through Business OS global search:
+
+- Employees
+- Candidates
+- Positions
+- Departments
+- Teams
+- Documents
+- HR requests
+
+Search must respect permissions.
+
+---
+
+# 59. DOCUMENT INTEGRATION
+
+Use the central Business OS document system.
+
+Do not create a separate HR file storage system unless technically necessary.
+
+HR documents should have:
+
+- access control
+- versioning
+- audit
+- expiry
+- retention rules
+
+---
+
+# 60. FINAL PEOPLE & HR NAVIGATION
+
+Use a clean internal navigation structure:
+
+### People
+
+- Employee Directory
+- Employee Profiles
+- Organization
+- Org Chart
+- Teams
+
+### Talent
+
+- Recruitment
+- Candidates
+- Job Positions
+- Interviews
+- Offers
+- Onboarding
+
+### Workforce
+
+- Attendance
+- Leave
+- Shifts
+- Holidays
+
+### Performance
+
+- Goals
+- Reviews
+- Feedback
+- Career Development
+
+### Learning
+
+- Training
+- Courses
+- Skills
+- Certifications
+
+### Compensation & Benefits
+
+- Compensation
+- Benefits
+- Payroll Integration
+
+### Employee Experience
+
+- Self Service
+- HR Requests
+- Recognition
+- Engagement
+
+### Employee Lifecycle
+
+- Promotions
+- Transfers
+- Offboarding
+- Exit Interviews
+
+### Analytics
+
+- HR Dashboard
+- Workforce Analytics
+- Recruitment Analytics
+- Attendance Analytics
+- Performance Analytics
+
+### Administration
+
+- HR Policies
+- HR Settings
+- Workflows
+- Permissions
+- Templates
+
+Only display sections according to the user's permissions.
+
+---
+
+# 61. IMPORTANT ARCHITECTURAL RULES
+
+Do NOT create:
+
+- separate HR authentication
+- separate HR users
+- separate HR permissions
+- separate HR notifications
+- separate HR audit
+- separate HR search
+- duplicate organization records
+- duplicate employee identity records
+
+People & HR must use the Business OS foundation.
+
+---
+
+# 62. CLICK-SPECIFIC REQUIREMENT
+
+Click is expected to have:
+
+- employees
+- managers
+- executives
+- operations teams
+- customer support
+- partner management
+- service operations
+- technology teams
+- finance
+- marketing
+- field personnel
+- other future departments
+
+The HR module must therefore support both:
+
+**Corporate employees**
+
+and
+
+**operational/field workforce**
+
+without assuming every worker has the same employment model.
+
+Where appropriate, distinguish:
+
+- Employee
+- Contractor
+- Temporary Worker
+- Intern
+- Consultant
+- Field Worker
+- Other approved workforce types
+
+Do not automatically treat external Click partners as employees.
+
+Partners belong to the Partner ecosystem unless explicitly employed by Click.
+
+---
+
+# 63. QUALITY REQUIREMENT
+
+Before marking People & HR complete:
+
+Test:
+
+- Employee creation
+- Employee profile
+- Search
+- Filters
+- Org chart
+- Department assignment
+- Manager assignment
+- Recruitment
+- Candidate pipeline
+- Interview
+- Offer
+- Onboarding
+- Attendance
+- Leave
+- Approval
+- Performance
+- Training
+- Certification
+- Promotion
+- Transfer
+- Compensation permissions
+- Employee self-service
+- Manager self-service
+- Offboarding
+- Access lifecycle
+- Notifications
+- Audit
+- Documents
+- Search
+- Role restrictions
+- Organization scope
+- Mobile/responsive behavior
+- Loading states
+- Empty states
+- Error states
+
+Verify that confidential HR information cannot be accessed through:
+
+- direct URL
+- frontend manipulation
+- API requests
+- search
+- notifications
+- AI
+- exports
+
+Fix all console errors, broken routes, broken API calls and permission leaks.
+
+Do not mark the module complete simply because the UI exists.
+
+It must be connected to the existing Business OS foundation and ready to integrate with the next modules.

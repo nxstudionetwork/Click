@@ -25,7 +25,9 @@ def describe_device(user_agent: str) -> str:
 
 
 def client_ip(request) -> str | None:
-    return request.META.get("REMOTE_ADDR") or None
+    from apps.core.security import client_ip as real_ip
+
+    return real_ip(request)
 
 
 def record(request, event: str, *, user=None, phone: str = "", method: str = "phone_otp") -> None:

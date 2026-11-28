@@ -1,0 +1,2823 @@
+# BUSINESS OS — CUSTOMER & PARTNER COMMUNICATIONS
+## Complete Production-Ready Enterprise Module
+
+Build the **Customer & Partner Communications** module inside the Click Business OS as a complete, production-ready enterprise communication-management system.
+
+This is **NOT** a simple messaging page, chat screen, email log, or contact list.
+
+It is the centralized business communication relationship layer for managing communications with:
+
+- Customers
+- Business customers
+- Partners
+- Merchants
+- Service providers
+- Drivers
+- Restaurants
+- Shops
+- Hotels
+- Pharmacies
+- Travel partners
+- Cinema/show partners
+- Parcel/logistics partners
+- Professional service providers
+- Other approved external organizations
+
+The module must manage the **communication relationship, context, history, preferences, engagement, follow-ups, acknowledgements, escalations, and communication governance**.
+
+It must integrate deeply with the existing Click Business OS without duplicating systems that already exist.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or changing code, thoroughly inspect the existing project.
+
+Inspect:
+
+- Frontend architecture
+- Backend architecture
+- Database/schema
+- Routing
+- Authentication
+- Identity system
+- Users
+- Organizations
+- Employees
+- Customers
+- Partners
+- Suppliers
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Call Assistance & Communications
+- CRM
+- Customer Support
+- Sales & Commerce
+- Marketing
+- Partners & Suppliers
+- Orders
+- Bookings
+- Services
+- Projects
+- Documents & Knowledge
+- Analytics & BI
+- AI
+- Automation
+- Audit
+- Search
+- File/media storage
+- Email integrations
+- SMS integrations
+- Push notification integrations
+- Messaging integrations
+- Telephony integrations
+- Webhooks
+- API layer
+- Background jobs
+- Queue systems
+- Existing reusable components
+- Existing design system
+- Existing layouts
+- Existing tables
+- Existing forms
+- Existing timeline/activity components
+- Existing notification components
+- Existing communication components
+
+Do NOT create duplicate:
+
+- Authentication
+- User records
+- Customer records
+- Partner records
+- Organization records
+- Permission systems
+- Approval systems
+- Workflow systems
+- Notification systems
+- Audit systems
+- CRM records
+- Support cases
+- Call records
+- Marketing campaigns
+- Document storage
+- Search
+- Analytics infrastructure
+- AI infrastructure
+
+Reuse the existing architecture wherever possible.
+
+Do not perform a major rebuild simply to create this module.
+
+---
+
+# 2. CORE PURPOSE
+
+Customer & Partner Communications answers:
+
+> **Who are we communicating with, why are we communicating, what has been communicated, what response/action is required, what is the current communication status, and what should happen next?**
+
+The module should provide a complete communication relationship history across channels.
+
+It should connect communication to business context without becoming the source of truth for those business records.
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH BOUNDARY
+
+This module owns:
+
+- Customer communication relationships
+- Partner communication relationships
+- Communication threads
+- Communication history
+- Communication context
+- Communication preferences
+- Communication consent references
+- Communication follow-ups
+- Communication acknowledgements
+- Communication tasks
+- Communication outcomes
+- Communication escalation
+- Communication engagement
+- Communication timelines
+- Communication templates
+- Approved relationship communication
+- Communication status
+- Communication analytics
+- Communication governance
+
+But it does NOT become the source of truth for other modules.
+
+### Customer
+
+CRM owns:
+
+- Customer master relationship
+- Customer lifecycle
+- Customer profile
+- Customer segmentation
+- Customer health
+- Customer value
+
+This module displays relevant CRM context.
+
+### Partner
+
+Partners & Suppliers owns:
+
+- Partner organization
+- Partner relationship
+- Partner onboarding
+- Partner qualification
+- Partner commercial relationship
+- Partner performance
+- Partner compliance
+
+This module displays relevant partner context.
+
+### Support
+
+Customer Support owns:
+
+- Cases
+- Tickets
+- Incidents
+- Resolution workflows
+
+Communications can create/link a support case.
+
+### Sales & Commerce
+
+Sales & Commerce owns:
+
+- Leads
+- Opportunities
+- Quotes
+- Orders
+- Pricing
+- Commercial transactions
+
+Communications can be linked to them.
+
+### Marketing
+
+Marketing owns:
+
+- Campaigns
+- Audience execution
+- Marketing automation
+- Campaign attribution
+
+This module must distinguish business/service communication from marketing communication.
+
+### Finance
+
+Finance owns:
+
+- Accounting
+- Payments
+- Refund accounting
+- Settlements
+- Revenue
+
+Communications may display authorized financial context but must not become the financial source of truth.
+
+### Call Assistance & Communications
+
+Call Assistance & Communications owns:
+
+- Telephony
+- Call routing
+- IVR
+- Queues
+- Call sessions
+- Call recordings
+- Call transcripts
+- Agent call controls
+
+Customer & Partner Communications should consume and organize relevant communication history from that system.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create a professional enterprise navigation structure:
+
+## Customer Communications
+
+- Customer Communication Home
+- Customer Threads
+- Customer Messages
+- Customer Emails
+- Customer SMS
+- Customer Notifications
+- Customer Calls
+- Customer Follow-Ups
+- Customer Acknowledgements
+- Customer Escalations
+- Customer Communication History
+- Customer Preferences
+- Customer Engagement
+
+## Partner Communications
+
+- Partner Communication Home
+- Partner Threads
+- Partner Messages
+- Partner Emails
+- Partner SMS
+- Partner Notifications
+- Partner Calls
+- Partner Follow-Ups
+- Partner Acknowledgements
+- Partner Escalations
+- Partner Communication History
+- Partner Preferences
+- Partner Engagement
+
+## Unified Communication
+
+- Unified Inbox
+- All Conversations
+- Active Conversations
+- Waiting for Response
+- Waiting for Internal Action
+- Escalated
+- Follow-Up Required
+- Unread
+- Unresolved
+- Recently Closed
+
+## Communication Work
+
+- My Communications
+- My Follow-Ups
+- My Pending Responses
+- Team Queue
+- Communication Tasks
+- Escalations
+- Approvals
+
+## Templates & Governance
+
+- Templates
+- Approved Messages
+- Email Templates
+- SMS Templates
+- Notification Templates
+- Partner Communication Templates
+- Customer Communication Templates
+- Script/Response Guidance
+- Approval Rules
+- Communication Policies
+
+## Analytics
+
+- Communication Overview
+- Customer Engagement
+- Partner Engagement
+- Response Analytics
+- Resolution Analytics
+- Channel Analytics
+- Follow-Up Analytics
+- Escalation Analytics
+- SLA Analytics
+- Communication Quality
+- Communication Trends
+
+## Administration
+
+- Communication Settings
+- Channel Configuration
+- Preferences
+- Business Hours
+- Routing
+- Communication Policies
+- Retention
+- Permissions
+- Audit
+- Integrations
+
+---
+
+# 5. CUSTOMER COMMUNICATION HOME
+
+Create a customer communication command center.
+
+Show:
+
+### Communication Pulse
+
+- Active customer conversations
+- New customer communications
+- Unread communications
+- Waiting for customer response
+- Waiting for internal response
+- Follow-ups due
+- Overdue follow-ups
+- Escalated communications
+- Failed communications
+- Delivery failures
+- Unacknowledged critical communications
+
+### Customer Engagement
+
+- Active customers communicating
+- Response rate
+- Response time
+- Communication volume
+- Preferred channels
+- Repeat communication
+- Unresolved communication
+- Escalation rate
+- Follow-up completion
+
+### Attention Required
+
+- VIP/high-value customer communication
+- SLA-risk communication
+- Unanswered customer messages
+- Repeated customer complaints
+- Communication failures
+- Important announcements awaiting acknowledgement
+- Customers requiring follow-up
+
+### Quick Actions
+
+- Start conversation
+- Send message
+- Send email
+- Send SMS
+- Send notification
+- Create follow-up
+- Escalate
+- Link to customer
+- Link to case
+- Link to order
+- Link to booking
+- Create communication task
+
+---
+
+# 6. PARTNER COMMUNICATION HOME
+
+Create a separate partner-focused communication command center.
+
+Show:
+
+- Active partner conversations
+- New partner communications
+- Pending partner responses
+- Pending Click actions
+- Partner follow-ups
+- Overdue partner follow-ups
+- Escalated partner communications
+- Partner onboarding communication
+- Partner compliance communication
+- Partner operational communication
+- Partner service communication
+- Partner announcements
+- Unacknowledged important communications
+
+### Partner Engagement
+
+- Active partners communicating
+- Response rate
+- Average response time
+- Partner communication volume
+- Escalation rate
+- Follow-up completion
+- SLA compliance
+- Communication failures
+- Partner engagement trends
+
+### Partner Attention
+
+Examples:
+
+- Partner has not responded to operational request
+- Partner onboarding document reminder
+- Partner compliance reminder
+- Service issue requiring response
+- Quality issue requiring acknowledgement
+- Settlement-related communication requiring action
+- Contract-related communication requiring attention
+- Operational disruption notification
+
+Do NOT automatically expose confidential Finance, Legal, HR, Risk, or other restricted information merely because a user can communicate with a partner.
+
+---
+
+# 7. UNIFIED INBOX
+
+Build a unified communication workspace.
+
+Support:
+
+- Customer conversations
+- Partner conversations
+- Messages
+- Email
+- SMS
+- Notifications
+- Call history references
+- Internal notes
+- Follow-up tasks
+
+Every item should clearly identify:
+
+- Customer/Partner
+- Organization
+- Communication channel
+- Direction
+- Date/time
+- Assigned user/team
+- Status
+- Priority
+- Related business record
+- SLA
+- Follow-up
+- Escalation
+- Last response
+- Next action
+
+Provide filters:
+
+- Customer
+- Partner
+- Channel
+- Team
+- Employee
+- Status
+- Priority
+- Date
+- Business area
+- Related order
+- Related booking
+- Related service
+- Related case
+- Related project
+- Escalation
+- Follow-up
+- Unread
+- Waiting for response
+
+---
+
+# 8. CUSTOMER 360 COMMUNICATION VIEW
+
+Inside the existing Customer 360, add a Communication section.
+
+Display:
+
+### Communication Overview
+
+- Total conversations
+- Active conversations
+- Last communication
+- Preferred channel
+- Response behavior
+- Open follow-ups
+- Escalations
+- Important communications
+- Communication history
+
+### Timeline
+
+Show:
+
+- Calls
+- Messages
+- Emails
+- SMS
+- Notifications
+- Announcements
+- Support communication
+- Order-related communication
+- Booking-related communication
+- Follow-ups
+- Acknowledgements
+- Escalations
+
+Every event must link to the originating system.
+
+Do not duplicate the underlying customer/order/case record.
+
+---
+
+# 9. PARTNER 360 COMMUNICATION VIEW
+
+Inside Partner 360, add:
+
+### Communication Overview
+
+- Total communications
+- Active conversations
+- Last communication
+- Preferred channel
+- Response rate
+- Open actions
+- Follow-ups
+- Escalations
+- Unacknowledged communications
+
+### Partner Communication Timeline
+
+Display:
+
+- Onboarding communication
+- Operational communication
+- Service communication
+- Quality communication
+- Compliance communication
+- Contract-related communication
+- Support communication
+- Performance communication
+- Important announcements
+- Follow-ups
+- Acknowledgements
+- Escalations
+
+Again, link to the source system rather than duplicating its business records.
+
+---
+
+# 10. COMMUNICATION THREAD
+
+Create a complete communication thread model.
+
+A thread should contain:
+
+- Thread ID
+- Customer/Partner
+- Organization
+- Participants
+- Channel
+- Subject
+- Purpose
+- Priority
+- Assigned team
+- Assigned employee
+- Created date
+- Last activity
+- Status
+- SLA
+- Related records
+- Follow-up
+- Escalation
+- Attachments
+- Messages
+- Calls
+- Notes
+- Tasks
+- Acknowledgements
+- Audit history
+
+Thread statuses:
+
+- New
+- Open
+- Waiting for Customer
+- Waiting for Partner
+- Waiting for Internal Action
+- Follow-Up Required
+- Escalated
+- Resolved
+- Closed
+- Archived
+
+Do not allow a thread to appear resolved if a required follow-up remains open.
+
+---
+
+# 11. COMMUNICATION PURPOSE
+
+Every important communication should have a purpose/category.
+
+Examples:
+
+### Customer
+
+- General Inquiry
+- Order
+- Booking
+- Service
+- Payment
+- Refund
+- Delivery
+- Complaint
+- Feedback
+- Support
+- Account
+- Verification
+- Security
+- Announcement
+- Follow-Up
+- Renewal
+- Loyalty
+- Subscription
+- Other
+
+### Partner
+
+- Onboarding
+- Verification
+- Operations
+- Order
+- Service
+- Quality
+- Compliance
+- Contract
+- Settlement Reference
+- Performance
+- Training
+- Support
+- Incident
+- Announcement
+- Renewal
+- Follow-Up
+- Capacity
+- Availability
+- Other
+
+The categories must be configurable.
+
+---
+
+# 12. COMMUNICATION CHANNELS
+
+Support a unified model for:
+
+- In-app messaging
+- Email
+- SMS
+- Push notification
+- WhatsApp or other approved messaging provider where legally and technically supported
+- Voice/call history
+- Video/meeting references
+- Internal notes
+
+Do not hard-code one provider.
+
+Use provider abstraction where the existing architecture supports it.
+
+---
+
+# 13. CUSTOMER COMMUNICATION WORKFLOW
+
+Implement:
+
+Customer identified
+
+→ Communication purpose selected
+
+→ Channel selected
+
+→ Consent/preference checked
+
+→ Security/privacy checks
+
+→ Message/content prepared
+
+→ Preview
+
+→ Approval if required
+
+→ Send
+
+→ Provider processing
+
+→ Sent
+
+→ Delivered/failed
+
+→ Customer response
+
+→ Conversation updated
+
+→ Action required if applicable
+
+→ Follow-up
+
+→ Resolution
+
+→ Close
+
+→ Analytics
+
+---
+
+# 14. PARTNER COMMUNICATION WORKFLOW
+
+Implement:
+
+Partner identified
+
+→ Communication purpose
+
+→ Related business context
+
+→ Channel
+
+→ Partner communication preference
+
+→ Security check
+
+→ Message preparation
+
+→ Approval if required
+
+→ Send
+
+→ Delivery
+
+→ Partner response
+
+→ Internal action
+
+→ Follow-up
+
+→ Escalation if required
+
+→ Resolution
+
+→ Acknowledgement
+
+→ Close
+
+→ Audit
+
+→ Analytics
+
+---
+
+# 15. CUSTOMER RESPONSE MANAGEMENT
+
+Track:
+
+- Waiting for response
+- Response received
+- Response overdue
+- Response required
+- Response complete
+- No response
+- Follow-up required
+
+Create configurable response windows.
+
+Example:
+
+> Customer response expected within 24 hours.
+
+If the customer responds, automatically update the communication state.
+
+Do not automatically close a conversation simply because a message was sent.
+
+---
+
+# 16. PARTNER RESPONSE MANAGEMENT
+
+Track:
+
+- Waiting for partner
+- Partner responded
+- Response overdue
+- Action required
+- Partner acknowledged
+- Partner rejected
+- Partner requested clarification
+- Escalation required
+
+Support partner-specific SLA rules.
+
+Examples:
+
+- Operational request
+- Delivery issue
+- Quality issue
+- Compliance request
+- Contract request
+- Service disruption
+- Incident communication
+
+---
+
+# 17. FOLLOW-UP MANAGEMENT
+
+Create first-class follow-up records.
+
+Each follow-up should contain:
+
+- Follow-Up ID
+- Communication ID
+- Customer/Partner
+- Owner
+- Team
+- Due date
+- Priority
+- Purpose
+- Related record
+- Required action
+- Status
+- Completion date
+- Completion notes
+- Escalation rule
+
+Statuses:
+
+- Open
+- In Progress
+- Waiting
+- Completed
+- Cancelled
+- Overdue
+
+Support:
+
+- One-time follow-up
+- Recurring follow-up
+- Scheduled follow-up
+- SLA follow-up
+- Escalated follow-up
+
+---
+
+# 18. ACKNOWLEDGEMENT MANAGEMENT
+
+Some communications require acknowledgement.
+
+Examples:
+
+### Customer
+
+- Important policy update
+- Service disruption
+- Appointment change
+- Critical account notice
+- Terms/policy notice where appropriate
+
+### Partner
+
+- Operational instruction
+- Safety communication
+- Compliance requirement
+- Quality corrective action
+- Contract-related notice
+- Service change
+- System change
+- Important policy update
+
+Track:
+
+- Sent
+- Delivered
+- Viewed where supported
+- Acknowledged
+- Acknowledgement timestamp
+- Acknowledged by
+- Reminder sent
+- Escalated
+
+Important:
+
+**Sent ≠ Delivered ≠ Read ≠ Acknowledged ≠ Understood**
+
+Do not claim understanding merely because acknowledgement exists.
+
+---
+
+# 19. ESCALATION MANAGEMENT
+
+Create communication escalation workflows.
+
+Escalation triggers:
+
+- SLA breach
+- No response
+- High-priority customer
+- Critical partner issue
+- Repeated communication failure
+- Complaint
+- Security concern
+- Safety concern
+- Compliance concern
+- Operational disruption
+- Major service failure
+
+Escalation levels:
+
+- Employee
+- Team Lead
+- Manager
+- Department Head
+- Business Owner
+- Executive
+- Specialist Team
+
+Use the existing approval/workflow/notification systems.
+
+Do not create a separate escalation engine.
+
+---
+
+# 20. CUSTOMER COMMUNICATION PREFERENCES
+
+Manage preferences such as:
+
+- Preferred channel
+- Email
+- SMS
+- Push
+- In-app
+- Phone
+- Language
+- Quiet hours
+- Frequency preferences
+- Transactional communication preferences
+- Marketing communication preferences
+- Accessibility preferences
+
+Do NOT allow communication staff to override legally required consent or opt-out controls.
+
+Marketing preferences must integrate with Marketing.
+
+---
+
+# 21. PARTNER COMMUNICATION PREFERENCES
+
+Support:
+
+- Preferred contact
+- Preferred channel
+- Business hours
+- Emergency contact
+- Operational contact
+- Finance contact
+- Compliance contact
+- Technical contact
+- Service contact
+- Language
+- Notification preferences
+
+Partner contacts should support multiple contact roles.
+
+Do not assume one partner organization has only one contact.
+
+---
+
+# 22. CONTACT ROLES
+
+For partner organizations, support:
+
+- Primary Contact
+- Operations Contact
+- Finance Contact
+- Compliance Contact
+- Technical Contact
+- Service Contact
+- Emergency Contact
+- Account Manager
+- Owner/Authorized Representative
+
+For business customers, support:
+
+- Primary Contact
+- Billing Contact
+- Procurement Contact
+- Technical Contact
+- Admin Contact
+- Decision Maker
+- Authorized Representative
+
+Use existing organization/contact master data.
+
+---
+
+# 23. COMMUNICATION TEMPLATES
+
+Create governed templates.
+
+Template categories:
+
+- Customer
+- Partner
+- Operational
+- Service
+- Support
+- Order
+- Booking
+- Payment reference
+- Reminder
+- Follow-up
+- Escalation
+- Announcement
+- Compliance
+- Quality
+- Onboarding
+- Renewal
+- Emergency
+
+Templates should support:
+
+- Variables
+- Localization
+- Versioning
+- Approval
+- Active/inactive status
+- Effective date
+- Expiry
+- Owner
+- Audit history
+
+Never allow arbitrary sensitive information to be injected into templates without permission.
+
+---
+
+# 24. MULTILINGUAL COMMUNICATION
+
+Support Click's configured languages.
+
+Communication templates should support localized versions.
+
+Never translate:
+
+- Financial values incorrectly
+- Legal terms without appropriate controls
+- Customer names incorrectly
+- Partner organization names incorrectly
+- IDs
+- Order numbers
+- Account numbers
+
+AI translation must remain reviewable for important communications.
+
+---
+
+# 25. COMMUNICATION TASKS
+
+Allow communication to generate tasks.
+
+Examples:
+
+Customer says:
+
+> "Please call me tomorrow."
+
+Create:
+
+- Follow-up task
+- Due date
+- Owner
+- Customer
+- Communication reference
+
+Partner says:
+
+> "We will provide the document by Friday."
+
+Create:
+
+- Partner follow-up
+- Due date
+- Required document reference
+- Owner
+
+Do not rely on free-text messages alone for operational commitments.
+
+---
+
+# 26. RELATED BUSINESS CONTEXT
+
+Allow communication to link to:
+
+- Customer
+- Partner
+- Organization
+- Order
+- Booking
+- Service
+- Product
+- Delivery
+- Shipment
+- Support Case
+- Sales Opportunity
+- Quote
+- Contract
+- Project
+- Incident
+- Quality Issue
+- Compliance Matter
+- Task
+- Appointment
+
+The communication record should show:
+
+**Why this communication happened.**
+
+But the linked business module remains the source of truth.
+
+---
+
+# 27. CUSTOMER SERVICE COMMUNICATION
+
+Support service communication around:
+
+- Order status
+- Booking
+- Delivery
+- Cancellation
+- Refund request
+- Service appointment
+- Service delay
+- Complaint
+- Resolution
+- Feedback
+
+For refunds/payments:
+
+Communication may display authorized status.
+
+It must not directly modify accounting records.
+
+---
+
+# 28. PARTNER OPERATIONAL COMMUNICATION
+
+Support:
+
+- New assignment
+- Order update
+- Delivery issue
+- Service request
+- Capacity request
+- Availability
+- Quality issue
+- Compliance reminder
+- Document reminder
+- Contract reminder
+- Performance review
+- Incident
+- Operational change
+- System maintenance
+
+---
+
+# 29. PARTNER ONBOARDING COMMUNICATION
+
+Integrate with Partners & Suppliers.
+
+Examples:
+
+Application received
+
+→ Welcome communication
+
+→ Required documents
+
+→ Verification reminder
+
+→ Training
+
+→ Approval
+
+→ Activation
+
+→ Operational onboarding
+
+→ First transaction/service
+
+→ Performance follow-up
+
+The partner module remains the source of truth for onboarding status.
+
+This module manages the communication around it.
+
+---
+
+# 30. CUSTOMER ONBOARDING COMMUNICATION
+
+Support:
+
+- Welcome
+- Account verification
+- Profile completion
+- First-use guidance
+- Service introduction
+- Order confirmation
+- First transaction follow-up
+- Loyalty introduction
+- Important account notices
+
+Do not turn onboarding communications into uncontrolled marketing campaigns.
+
+---
+
+# 31. INTERNAL NOTES
+
+Allow authorized internal notes attached to communication threads.
+
+Internal notes must NOT be visible to customers or partners.
+
+Examples:
+
+- Internal investigation note
+- Agent handoff note
+- Manager instruction
+- Escalation note
+- Follow-up instruction
+
+Clearly distinguish:
+
+**External Message**
+
+from
+
+**Internal Note**
+
+This must be enforced at API level, not only visually.
+
+---
+
+# 32. SECURITY & PRIVACY
+
+Implement strict access control.
+
+Examples:
+
+A support employee may see:
+
+- Customer communication
+- Relevant order context
+- Relevant support context
+
+But should not automatically see:
+
+- HR records
+- Full financial records
+- Sensitive legal records
+- Security investigation details
+- Restricted partner information
+
+Partner communication must not expose another partner's data.
+
+Customer communications must not expose another customer's data.
+
+---
+
+# 33. PERMISSION MODEL
+
+Reuse the centralized permission system.
+
+Permissions should support:
+
+### Module
+
+Customer Communications
+
+Partner Communications
+
+Unified Communication
+
+Templates
+
+Analytics
+
+Administration
+
+### Actions
+
+- View
+- Create
+- Send
+- Reply
+- Edit
+- Delete where legally/permitted
+- Assign
+- Reassign
+- Escalate
+- Close
+- Reopen
+- Export
+- Approve
+- Manage Templates
+- Manage Preferences
+- Manage Policies
+- Configure
+- Audit
+
+### Scope
+
+- Organization
+- Business Unit
+- Region
+- State
+- City
+- Branch
+- Department
+- Team
+- Assigned
+- Own
+
+Never rely on frontend hiding alone.
+
+Enforce permissions through:
+
+- UI
+- API
+- Database/query layer
+- Search
+- Exports
+- Notifications
+- AI
+- Reports
+- Saved views
+
+---
+
+# 34. SEGREGATION OF DUTIES
+
+Support separation between:
+
+- Communication Agent
+- Communication Supervisor
+- Template Manager
+- Campaign/Outreach Manager
+- Compliance Reviewer
+- Communication Administrator
+- Auditor
+
+A user should not automatically receive all permissions.
+
+High-risk communication should require appropriate approval.
+
+---
+
+# 35. APPROVALS
+
+Use the existing centralized approval engine.
+
+Potential approval-required communications:
+
+- Mass communication
+- Sensitive legal communication
+- Regulatory communication
+- Major service disruption
+- Emergency announcement
+- High-impact partner communication
+- Contract-related communication
+- Financial communication
+- Public-facing major announcement
+
+Workflow:
+
+Draft
+
+→ Review
+
+→ Approve
+
+→ Schedule/Send
+
+→ Monitor
+
+→ Audit
+
+Never create a second approval engine.
+
+---
+
+# 36. MASS COMMUNICATION
+
+Support controlled mass communication when appropriate.
+
+Before sending:
+
+- Validate audience
+- Check consent
+- Check opt-outs
+- Check suppression
+- Check duplicates
+- Check frequency limits
+- Check content approval
+- Check sender authorization
+- Preview
+- Test send
+- Schedule
+- Approval
+- Send
+- Monitor delivery
+- Pause/stop if necessary
+
+Provide:
+
+**Emergency Stop / Pause**
+
+for authorized users.
+
+Do not automatically treat mass communication as Marketing.
+
+Determine whether it is:
+
+- Transactional
+- Service
+- Operational
+- Compliance
+- Emergency
+- Marketing
+
+based on business purpose.
+
+---
+
+# 37. COMMUNICATION FREQUENCY CONTROL
+
+Prevent communication abuse.
+
+Track:
+
+- Messages per customer
+- Messages per partner
+- Messages per channel
+- Messages per campaign/reference
+- Daily frequency
+- Weekly frequency
+- Quiet hours
+
+Provide configurable limits.
+
+Critical operational/service communications may follow different rules.
+
+---
+
+# 38. COMMUNICATION QUALITY
+
+Measure:
+
+- Response time
+- First response time
+- Resolution time
+- Follow-up completion
+- Escalation rate
+- Reopen rate
+- Communication failure rate
+- Customer satisfaction where available
+- Partner satisfaction where available
+- Acknowledgement rate
+- Template effectiveness
+- Channel effectiveness
+
+Do not measure communication quality only by message volume.
+
+---
+
+# 39. COMMUNICATION ANALYTICS
+
+Create analytics for:
+
+### Customer
+
+- Communication volume
+- Active conversations
+- Response rate
+- Response time
+- Preferred channel
+- Escalations
+- Follow-ups
+- Unresolved communications
+- Repeat contacts
+- Communication trends
+
+### Partner
+
+- Communication volume
+- Response rate
+- Response time
+- Operational responsiveness
+- SLA compliance
+- Escalation
+- Follow-up completion
+- Acknowledgement
+- Communication failures
+
+### Channel
+
+- Sent
+- Delivered
+- Failed
+- Opened where supported
+- Responded
+- Acknowledged
+- Converted where legitimately attributable
+
+Do not confuse delivery with engagement.
+
+---
+
+# 40. COMMUNICATION HEALTH
+
+Create a communication health model.
+
+Example indicators:
+
+- Healthy
+- Attention Required
+- At Risk
+- Escalated
+
+Factors can include:
+
+- Unanswered communication
+- SLA breach
+- Repeated failure
+- Excessive escalation
+- Pending action
+- Repeated contact
+- Critical issue
+
+This is an operational indicator, not a definitive judgment about a customer or partner.
+
+---
+
+# 41. CUSTOMER CONTACT PATTERNS
+
+Analytics may identify:
+
+- Repeated contacts about same issue
+- Frequent service questions
+- Unresolved communication loops
+- Channel switching
+- Repeated failed delivery
+- Long response delays
+
+Use these insights to improve service.
+
+Do not automatically label customers as difficult or problematic based only on communication frequency.
+
+---
+
+# 42. PARTNER RESPONSIVENESS
+
+Analytics may identify:
+
+- Slow response
+- Repeated missed follow-ups
+- SLA breaches
+- Communication failures
+- Unacknowledged operational notices
+
+These should be signals for review.
+
+Do not automatically downgrade or terminate a partner based solely on AI-generated communication analytics.
+
+Partner performance remains owned by Partners & Suppliers / relevant operational systems.
+
+---
+
+# 43. AI CUSTOMER & PARTNER COMMUNICATION ASSISTANT
+
+Integrate with the existing Click AI platform.
+
+AI may:
+
+- Summarize conversation
+- Summarize customer history
+- Summarize partner history
+- Suggest reply
+- Suggest next action
+- Draft follow-up
+- Draft email
+- Draft SMS
+- Translate
+- Identify missing information
+- Identify possible escalation
+- Identify SLA risk
+- Suggest relevant knowledge
+- Suggest related records
+- Detect duplicate communication
+- Detect repeated contact patterns
+- Identify communication gaps
+- Suggest better communication channel
+- Summarize partner operational communication
+- Extract action items
+- Suggest task creation
+
+AI must NEVER independently:
+
+- Change permissions
+- Change customer identity
+- Change partner identity
+- Approve sensitive communication
+- Send mass communication without authorization
+- Override consent
+- Override opt-out
+- Modify accounting
+- Approve refunds
+- Modify orders
+- Modify contracts
+- Modify partner commercial terms
+- Change bank information
+- Close critical incidents
+- Make legal decisions
+- Make compliance decisions
+- Expose restricted information
+- Invent communication history
+- Invent commitments
+- Claim customer understanding without evidence
+
+AI suggestion ≠ approval.
+
+AI recommendation ≠ authorization.
+
+---
+
+# 44. AI RESPONSE DRAFTING
+
+When AI drafts a response, show:
+
+- Draft
+- Source/context used
+- Confidence where meaningful
+- Potential missing information
+- Sensitive information warning where applicable
+
+Allow:
+
+- Accept
+- Edit
+- Reject
+- Regenerate
+
+Human sender remains responsible for the final communication.
+
+---
+
+# 45. AI ACTION EXTRACTION
+
+From a conversation:
+
+> "We will send the certificate tomorrow."
+
+AI may suggest:
+
+**Create Partner Follow-Up**
+
+Due: Tomorrow
+
+Owner: Assigned employee
+
+But it must require confirmation if the action changes business records or creates an externally binding commitment.
+
+---
+
+# 46. SEARCH
+
+Use centralized search.
+
+Search:
+
+- Customer
+- Partner
+- Organization
+- Contact
+- Thread
+- Message
+- Email
+- SMS
+- Communication ID
+- Related order
+- Booking
+- Case
+- Project
+- Task
+- Subject
+- Keyword
+- Date
+- Channel
+- Employee
+- Team
+
+Search results must obey permissions.
+
+Do not expose restricted communication through search.
+
+---
+
+# 47. NOTIFICATIONS
+
+Use the existing notification system.
+
+Notify for:
+
+- New communication
+- New customer response
+- New partner response
+- Mention
+- Assignment
+- Reassignment
+- Follow-up due
+- Follow-up overdue
+- Escalation
+- SLA risk
+- Approval required
+- Approval completed
+- Communication failure
+- Important acknowledgement pending
+
+Respect user notification preferences.
+
+---
+
+# 48. AUDIT
+
+Every sensitive communication action must be auditable.
+
+Record:
+
+- Who
+- What
+- When
+- From where
+- Which organization
+- Which customer/partner
+- Channel
+- Original state
+- New state
+- Message/template version
+- Approval
+- Delivery status
+- Modification
+- Escalation
+- Follow-up
+- Export
+- Access where required
+
+Do not silently overwrite historical communication records.
+
+---
+
+# 49. COMMUNICATION RECORD IMMUTABILITY
+
+Once a communication has been sent:
+
+Do not allow arbitrary editing of the historical sent message.
+
+If correction is necessary:
+
+- Create correction
+- Preserve original
+- Record reason
+- Record actor
+- Record timestamp
+
+This preserves communication integrity.
+
+---
+
+# 50. ATTACHMENTS
+
+Support secure attachments where appropriate.
+
+Examples:
+
+- Documents
+- Images
+- Service evidence
+- Receipts
+- Forms
+
+Apply:
+
+- File type validation
+- Size limits
+- Malware/security scanning where available
+- Access control
+- Retention
+- Audit
+- Permission inheritance
+
+Do not expose attachments to unauthorized users.
+
+---
+
+# 51. COMMUNICATION RETENTION
+
+Support configurable retention policies.
+
+Consider:
+
+- Communication type
+- Channel
+- Legal requirements
+- Contract requirements
+- Organizational policy
+- Privacy requirements
+- Legal hold
+
+Legal hold must override ordinary deletion/retention rules where applicable.
+
+Never permanently delete records merely because they are old if a legal hold or retention requirement applies.
+
+---
+
+# 52. PROVIDER INTEGRATION
+
+Support provider abstraction for:
+
+- Email
+- SMS
+- Push
+- Messaging
+- Telephony
+- Other approved communication providers
+
+Track:
+
+- Provider
+- Provider message ID
+- Status
+- Delivery event
+- Failure reason
+- Retry
+- Timestamp
+
+Use idempotency.
+
+Duplicate provider webhook events must not create duplicate communication records.
+
+Never expose provider API keys/secrets.
+
+---
+
+# 53. DELIVERY STATUS
+
+Clearly distinguish:
+
+- Draft
+- Queued
+- Sending
+- Sent
+- Delivered
+- Failed
+- Bounced
+- Rejected
+- Expired
+- Read
+- Acknowledged
+- Responded
+
+Not every channel supports every status.
+
+Do not fabricate statuses unsupported by the provider.
+
+---
+
+# 54. FAILURE HANDLING
+
+If delivery fails:
+
+- Record failure
+- Show reason where available
+- Retry according to policy
+- Avoid duplicate sending
+- Alert where critical
+- Suggest alternate channel where appropriate
+- Preserve history
+
+Do not mark failed communication as successful.
+
+---
+
+# 55. COMMUNICATION COST ANALYTICS
+
+Where provider data is available, track:
+
+- SMS cost
+- Voice cost
+- Email cost
+- Messaging cost
+- Provider cost
+- Cost per successful communication
+- Cost by customer segment
+- Cost by partner
+- Cost by business unit
+- Cost by channel
+
+Finance remains the accounting source of truth.
+
+Communication analytics may provide operational cost analytics without replacing Finance.
+
+---
+
+# 56. CUSTOMER & PARTNER COMMUNICATION JOURNEY
+
+Create communication journey visibility.
+
+Example:
+
+Customer:
+
+Registration
+
+→ Verification
+
+→ Welcome
+
+→ First Order
+
+→ Order Confirmation
+
+→ Delivery
+
+→ Feedback
+
+→ Loyalty
+
+→ Support
+
+→ Re-engagement
+
+Partner:
+
+Application
+
+→ Verification
+
+→ Onboarding
+
+→ Training
+
+→ Activation
+
+→ First Service
+
+→ Operational Updates
+
+→ Performance Review
+
+→ Renewal
+
+This should be a visualization of communication history and linked business events, not a duplicate lifecycle engine.
+
+---
+
+# 57. BUSINESS HOURS
+
+Support:
+
+- Organization business hours
+- Branch business hours
+- Team hours
+- Partner business hours
+- Customer preferred contact hours
+
+Use these for:
+
+- Routing
+- Follow-ups
+- Notifications
+- SLA
+- Escalation
+
+Emergency rules must be configurable.
+
+---
+
+# 58. CUSTOMER vs PARTNER COMMUNICATION SEPARATION
+
+Never mix customer and partner data incorrectly.
+
+A user should be able to clearly identify:
+
+**CUSTOMER**
+
+or
+
+**PARTNER**
+
+throughout the UI.
+
+Partner communication may contain commercially sensitive information.
+
+Customer communication may contain personal information.
+
+Apply appropriate access controls.
+
+---
+
+# 59. CROSS-ORGANIZATION SECURITY
+
+Because Click can operate as a marketplace/mediator:
+
+Do not assume that all organizations can communicate with each other freely.
+
+Every communication relationship should have:
+
+- Organization
+- Relationship type
+- Authorization
+- Business context
+- Access scope
+
+Partner A must not see Partner B's communication.
+
+Customer A must not see Customer B's communication.
+
+One employee must not automatically see every organization's communications.
+
+---
+
+# 60. CLICK BUSINESS MODEL RULES
+
+These rules are mandatory.
+
+### Rule 1
+
+Click is primarily a platform/technology/marketplace/mediator unless a specific business model says otherwise.
+
+### Rule 2
+
+Communication does not make Click the supplier.
+
+### Rule 3
+
+Communication does not make a partner an employee.
+
+### Rule 4
+
+Communication does not make a partner a supplier.
+
+### Rule 5
+
+Communication does not make Click the seller.
+
+### Rule 6
+
+Communication does not make Click the fulfillment provider.
+
+### Rule 7
+
+Customer payment value is not automatically Click revenue.
+
+### Rule 8
+
+Partner earnings are not Click revenue.
+
+### Rule 9
+
+Partner inventory is not automatically Click inventory.
+
+### Rule 10
+
+A communication about a transaction does not change ownership of that transaction.
+
+### Rule 11
+
+CRM remains the customer relationship source of truth.
+
+### Rule 12
+
+Partners & Suppliers remains the partner relationship source of truth.
+
+### Rule 13
+
+Finance remains the accounting source of truth.
+
+### Rule 14
+
+AI recommendation is not authorization.
+
+### Rule 15
+
+Communication history must remain auditable.
+
+---
+
+# 61. DATA MODEL
+
+Use/reuse proper relational entities.
+
+Potential entities:
+
+- CommunicationThread
+- Communication
+- CommunicationParticipant
+- CommunicationChannel
+- CustomerCommunicationProfile
+- PartnerCommunicationProfile
+- CommunicationPreference
+- CommunicationConsentReference
+- CommunicationTemplate
+- TemplateVersion
+- CommunicationAttachment
+- CommunicationFollowUp
+- CommunicationTask
+- CommunicationEscalation
+- CommunicationAcknowledgement
+- CommunicationOutcome
+- CommunicationDisposition
+- CommunicationProvider
+- ProviderMessage
+- ProviderEvent
+- CommunicationDeliveryEvent
+- CommunicationApproval
+- CommunicationAuditEvent
+- CommunicationAssignment
+- CommunicationSLA
+- CommunicationBusinessHours
+- CommunicationRestriction
+- CommunicationTag
+- CommunicationLink
+
+Reuse existing:
+
+- User
+- Employee
+- Organization
+- Customer
+- Partner
+- Contact
+- Order
+- Booking
+- Service
+- Case
+- Project
+- Task
+- Document
+- Notification
+- Audit
+- Permission
+- Workflow
+- Approval
+
+Do not create duplicate master records.
+
+---
+
+# 62. IDENTIFIERS
+
+Use stable IDs.
+
+Examples:
+
+- Communication ID
+- Thread ID
+- Follow-Up ID
+- Escalation ID
+- Template ID
+- Provider Event ID
+- Acknowledgement ID
+
+Do not use names as primary identifiers.
+
+---
+
+# 63. API ARCHITECTURE
+
+Use the existing centralized API architecture.
+
+Create APIs for:
+
+- Threads
+- Messages
+- Email
+- SMS
+- Customer communications
+- Partner communications
+- Follow-ups
+- Acknowledgements
+- Escalations
+- Templates
+- Preferences
+- Communication analytics
+- Provider events
+- Search
+- Audit
+
+Enforce authorization server-side.
+
+---
+
+# 64. EVENT-DRIVEN INTEGRATION
+
+Where existing architecture supports events, support events such as:
+
+- communication.created
+- communication.sent
+- communication.delivered
+- communication.failed
+- communication.responded
+- communication.acknowledged
+- communication.escalated
+- followup.created
+- followup.completed
+- followup.overdue
+- communication.closed
+
+Make event processing idempotent.
+
+---
+
+# 65. AUTOMATION
+
+Use the centralized automation engine.
+
+Examples:
+
+If:
+
+Partner document reminder sent
+
+AND
+
+No response after configured period
+
+THEN:
+
+Create follow-up
+
+AND
+
+Notify owner
+
+AND
+
+Escalate if SLA exceeded.
+
+Customer:
+
+If support communication remains unanswered
+
+THEN:
+
+Notify assigned employee
+
+AND
+
+Escalate according to policy.
+
+Never create a second automation engine.
+
+---
+
+# 66. ADMINISTRATION
+
+Administration should control:
+
+- Communication categories
+- Channels
+- Templates
+- Business hours
+- SLA
+- Escalation rules
+- Retention
+- Permissions
+- Provider configuration
+- Delivery retry policies
+- Frequency limits
+- Approval rules
+- Acknowledgement rules
+- Localization
+- Communication policies
+
+Sensitive settings require appropriate permissions.
+
+---
+
+# 67. DASHBOARD CUSTOMIZATION
+
+Support:
+
+- Role-based dashboards
+- Saved views
+- Filters
+- Custom widgets where permitted
+- Team dashboards
+- Manager dashboards
+- Executive dashboards
+
+Examples:
+
+### Communication Agent
+
+Focus on:
+
+- Inbox
+- Active threads
+- Follow-ups
+- SLA
+
+### Manager
+
+Focus on:
+
+- Team workload
+- Response time
+- Escalations
+- SLA
+- Quality
+
+### Executive
+
+Focus on:
+
+- Communication volume
+- Customer/partner engagement
+- Major escalations
+- Service communication risks
+- Trends
+
+---
+
+# 68. MOBILE RESPONSIVENESS
+
+The module must work on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Especially optimize:
+
+- Inbox
+- Thread
+- Reply
+- Follow-up
+- Escalation
+- Customer/Partner profile
+- Notifications
+
+---
+
+# 69. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Proper labels
+- Focus states
+- Contrast
+- Accessible tables
+- Accessible forms
+- Accessible notifications
+- No color-only status indicators
+
+---
+
+# 70. LOADING / EMPTY / ERROR STATES
+
+Every page must have proper:
+
+- Loading
+- Skeleton
+- Empty
+- Error
+- Retry
+- Partial data
+- Permission denied
+- Offline/unavailable provider
+- Sending state
+- Delivery failure state
+
+Never leave blank screens.
+
+---
+
+# 71. PERFORMANCE
+
+Optimize for:
+
+- Large communication histories
+- Pagination
+- Virtualized lists where appropriate
+- Search indexing
+- Lazy loading
+- Efficient queries
+- Background provider events
+- Queue processing
+- Attachment handling
+- Large organizations
+- Large customer/partner bases
+
+Do not load thousands of communication records at once.
+
+---
+
+# 72. DATA SECURITY
+
+Protect:
+
+- Phone numbers
+- Email addresses
+- Message content
+- Call references
+- Attachments
+- Personal data
+- Partner commercial information
+- Internal notes
+- Communication metadata
+
+Use:
+
+- Encryption
+- Access controls
+- Secure storage
+- Masking where required
+- Audit logging
+- Retention policies
+
+---
+
+# 73. TESTING
+
+Create comprehensive tests.
+
+### Authentication
+
+- Unauthorized user cannot access
+- Session expiration
+- MFA/SSO integration where available
+
+### Authorization
+
+Test:
+
+- Customer access
+- Partner access
+- Employee access
+- Team access
+- Organization access
+- Cross-organization denial
+
+### Communication
+
+- Send
+- Reply
+- Delivery
+- Failure
+- Retry
+- Duplicate provider event
+- Threading
+- Follow-up
+- Escalation
+- Acknowledgement
+
+### Security
+
+Attempt unauthorized access through:
+
+- URL
+- API
+- Search
+- Export
+- Notification
+- AI
+- Saved views
+
+All must enforce permissions.
+
+### Privacy
+
+Test:
+
+- Customer A cannot see Customer B
+- Partner A cannot see Partner B
+- Internal notes cannot be externally exposed
+- Restricted communication cannot be surfaced by AI
+
+### Workflow
+
+Test:
+
+Communication
+
+→ Follow-Up
+
+→ Escalation
+
+→ Resolution
+
+→ Closure
+
+---
+
+# 74. SEED DATA
+
+Create realistic development/test seed data.
+
+Include:
+
+- Multiple customers
+- Multiple business customers
+- Multiple partner organizations
+- Multiple partner contacts
+- Multiple communication channels
+- Active conversations
+- Closed conversations
+- Pending responses
+- Follow-ups
+- Escalations
+- Acknowledgements
+- Failed messages
+- Delivered messages
+- Templates
+- Approval-required communications
+
+Do not use fake data in production.
+
+---
+
+# 75. AUDIT AND COMPLIANCE TESTING
+
+Verify:
+
+- Every sensitive action is auditable
+- Sent messages cannot be silently modified
+- Permission changes are logged
+- Template changes are logged
+- Provider events are traceable
+- Approval history is preserved
+- Export activity is logged
+- Retention rules work
+- Legal holds are respected
+
+---
+
+# 76. FINAL ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Customer communication works end-to-end
+- Partner communication works end-to-end
+- Unified inbox works
+- Threads work
+- Email works
+- SMS works where provider exists
+- Notifications work
+- Call history integrates correctly
+- Customer 360 communication works
+- Partner 360 communication works
+- Follow-ups work
+- Escalations work
+- Acknowledgements work
+- Templates work
+- Preferences work
+- Consent is respected
+- Mass communication is governed
+- Permissions work server-side
+- Search respects permissions
+- AI respects permissions
+- Audit works
+- Analytics work
+- Provider failures are handled
+- Duplicate provider events are prevented
+- Cross-organization isolation works
+- Mobile works
+- Accessibility works
+- Loading/empty/error states work
+- Existing Business OS modules remain functional
+
+---
+
+# 77. FINAL SOURCE-OF-TRUTH MODEL
+
+Use this exact boundary:
+
+**Identity & Access**
+→ Users, authentication, roles, permissions
+
+**CRM**
+→ Customer relationship
+
+**Partners & Suppliers**
+→ Partner organization and relationship
+
+**Customer & Partner Communications**
+→ Communication relationship, conversations, history, preferences, follow-ups, acknowledgements, communication outcomes and communication governance
+
+**Call Assistance & Communications**
+→ Telephony, IVR, call routing, queues, call sessions and agent call infrastructure
+
+**Customer Support**
+→ Cases and support resolution
+
+**Sales & Commerce**
+→ Commercial sales and transactions
+
+**Marketing**
+→ Marketing campaigns and marketing automation
+
+**Finance**
+→ Accounting, payments and official financial records
+
+**Operations**
+→ Operational execution
+
+**Projects**
+→ Project work and governance
+
+**Documents & Knowledge**
+→ Documents and knowledge
+
+**Analytics & BI**
+→ Analytical models and certified metrics
+
+**AI & Automation**
+→ AI/automation orchestration
+
+**Audit**
+→ Independent audit records and audit governance
+
+---
+
+# 78. FINAL BUSINESS RULES
+
+Enforce these throughout the module:
+
+1. Customer communication ≠ Customer master.
+2. Partner communication ≠ Partner master.
+3. Communication ≠ Support Case.
+4. Communication ≠ Order.
+5. Communication ≠ Booking.
+6. Communication ≠ Sales Opportunity.
+7. Communication ≠ Marketing Campaign.
+8. Communication ≠ Accounting.
+9. Communication must preserve business context.
+10. Internal notes must never accidentally become external messages.
+11. Customer data must remain isolated.
+12. Partner data must remain isolated.
+13. Cross-organization communication requires authorization.
+14. Consent and preferences must be respected.
+15. Transactional communication must be distinguished from marketing communication.
+16. Sent ≠ Delivered.
+17. Delivered ≠ Read.
+18. Read ≠ Acknowledged.
+19. Acknowledged ≠ Understood.
+20. AI recommendation ≠ authorization.
+21. AI-generated content must be reviewable.
+22. Historical communication must remain traceable.
+23. Sent communication must not be silently rewritten.
+24. Failed communication must not be marked successful.
+25. Duplicate provider events must not create duplicate records.
+26. Communication does not change ownership of a transaction.
+27. Partner ≠ Supplier.
+28. Partner ≠ Employee.
+29. Partner earnings ≠ Click revenue.
+30. Customer transaction value ≠ Click revenue.
+31. Partner inventory ≠ Click inventory.
+32. Click being the communication platform does not automatically make Click the seller, supplier, service provider, or fulfillment provider.
+33. Finance remains the financial source of truth.
+34. CRM remains the customer relationship source of truth.
+35. Partners & Suppliers remains the partner relationship source of truth.
+36. Communication should enable business action without taking ownership away from the specialized module.
+37. High-risk communication requires appropriate authorization.
+38. AI must inherit existing permissions.
+39. Security must be enforced at API/data level, not only UI level.
+40. Historical records must remain auditable.
+
+---
+
+# 79. FINAL OPERATING MODEL
+
+The module should implement this complete model:
+
+**CUSTOMER / PARTNER**
+
+↓
+
+**IDENTITY + ORGANIZATION**
+
+↓
+
+**RELATIONSHIP CONTEXT**
+
+↓
+
+**COMMUNICATION PURPOSE**
+
+↓
+
+**CONSENT + PREFERENCE + SECURITY**
+
+↓
+
+**CHANNEL**
+
+↓
+
+**MESSAGE / CALL / CONVERSATION**
+
+↓
+
+**DELIVERY**
+
+↓
+
+**RESPONSE**
+
+↓
+
+**BUSINESS CONTEXT**
+
+↓
+
+**ACTION**
+
+↓
+
+**FOLLOW-UP**
+
+↓
+
+**ESCALATION**
+
+↓
+
+**ACKNOWLEDGEMENT / OUTCOME**
+
+↓
+
+**RESOLUTION**
+
+↓
+
+**CLOSURE**
+
+↓
+
+**AUDIT**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**INSIGHT**
+
+↓
+
+**IMPROVEMENT**
+
+---
+
+# 80. FINAL ARCHITECTURE PRINCIPLE
+
+Build Customer & Partner Communications as:
+
+**IDENTITY → RELATIONSHIP → CONTEXT → CONSENT → CHANNEL → CONVERSATION → RESPONSE → ACTION → FOLLOW-UP → ESCALATION → OUTCOME → AUDIT → ANALYTICS → IMPROVEMENT**
+
+The finished module must feel like a serious enterprise communication-management system used by a growing marketplace/platform company, not a basic chat application.
+
+It must integrate naturally with the existing Click Business OS and preserve strict boundaries between:
+
+**Customer ↔ Partner ↔ Employee ↔ Supplier ↔ Organization ↔ Transaction ↔ Communication**
+
+Do not simplify the architecture merely to make implementation easier.
+
+Build the complete foundation correctly so it can scale with Click's customer app, partner app, Business OS, marketplace, services, commerce, and future enterprise operations.

@@ -1,0 +1,3243 @@
+# Click Business OS — Module 14: Projects & Work Management
+
+## 1. MODULE OBJECTIVE
+
+Build a complete, enterprise-grade **Projects & Work Management** module for Click Business OS.
+
+This module must manage the lifecycle of:
+
+- Projects
+- Programs
+- Portfolios
+- Initiatives
+- Strategic objectives
+- Workstreams
+- Tasks
+- Subtasks
+- Milestones
+- Deliverables
+- Dependencies
+- Resources
+- Project teams
+- Capacity
+- Schedules
+- Timelines
+- Budgets
+- Project costs
+- Risks
+- Issues
+- Decisions
+- Change requests
+- Approvals
+- Documents
+- Timesheets
+- Project communications
+- Project health
+- Progress
+- Performance
+- Benefits
+- Closure
+- Post-project reviews
+
+This must be a **full enterprise project and work management system**, not a simple to-do list or Trello-style task board.
+
+---
+
+# 2. CORE PURPOSE
+
+Projects & Work Management answers:
+
+> **What are we trying to achieve, what work must happen, who is responsible, when must it happen, what resources and budget are required, what is blocked or at risk, and whether the expected outcome will actually be delivered?**
+
+The module must provide a unified system for planned and structured work across Click.
+
+---
+
+# 3. CRITICAL ARCHITECTURAL PRINCIPLE
+
+Projects & Work Management is the **planning, coordination and delivery-control layer**.
+
+It does NOT become the source of truth for every type of work.
+
+For example:
+
+### Projects & Work Management
+Owns:
+
+- Project
+- Program
+- Portfolio
+- Initiative
+- Project tasks
+- Milestones
+- Dependencies
+- Deliverables
+- Project plans
+- Project risks/issues
+- Project change requests
+- Project resource plans
+- Project budgets/forecasts at project level
+- Project progress
+- Project status
+- Project closure
+
+### People & HR
+Owns:
+
+- Employee master
+- Employment
+- Compensation
+- Leave
+- Attendance
+- Skills/certifications
+
+### Finance
+Owns:
+
+- Accounting
+- Actual financial postings
+- Payments
+- General ledger
+- Official financial reporting
+
+### Procurement
+Owns:
+
+- Purchase requests
+- RFQs
+- Purchase orders
+- Supplier sourcing
+
+### Inventory & Warehouse
+Owns:
+
+- Inventory quantities
+- Stock movements
+- Warehouse execution
+
+### Operations
+Owns:
+
+- Operational execution
+- Operational processes
+- Daily work
+- Operational incidents
+- Operational capacity
+
+### Supply Chain & Logistics
+Owns:
+
+- Shipments
+- Transportation
+- Delivery execution
+
+### Sales & Commerce
+Owns:
+
+- Leads
+- Opportunities
+- Quotes
+- Sales transactions
+- Commercial orders
+
+### Customer / CRM
+Owns:
+
+- Customer relationship
+- Customer lifecycle
+- Customer activities
+
+### Partners & Suppliers
+Owns:
+
+- External organization master
+- Partner relationships
+- Supplier relationships
+
+Projects & Work Management coordinates with all of them.
+
+---
+
+# 4. INSPECT THE EXISTING SYSTEM FIRST
+
+Before writing new code:
+
+Inspect the entire existing Click Business OS.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- APIs
+- Routing
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization hierarchy
+- People & HR
+- Finance
+- Procurement
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Sales & Commerce
+- Customer / CRM
+- Marketing
+- Customer Support
+- Operations
+- Locations & Branches
+- Documents
+- Notifications
+- Search
+- Audit
+- Analytics
+- AI
+- Existing task systems
+- Existing calendar systems
+- Existing workflow systems
+- Existing project/task models
+
+If any project, task, calendar, workflow or work-management capability already exists:
+
+**extend it instead of creating a duplicate system.**
+
+Do not create duplicate:
+
+- Users
+- Employees
+- Customers
+- Partners
+- Locations
+- Finance records
+- Procurement records
+- Inventory
+- Notifications
+- Documents
+- Audit
+- Permissions
+- Calendars
+
+---
+
+# 5. WORK HIERARCHY
+
+Support multiple levels of work.
+
+## Strategic Level
+
+Objective
+→ Initiative
+→ Portfolio
+→ Program
+
+## Delivery Level
+
+Program
+→ Project
+→ Workstream
+→ Milestone
+→ Deliverable
+
+## Execution Level
+
+Deliverable
+→ Task
+→ Subtask
+→ Action
+
+Example:
+
+Company Strategy
+→ Expansion Initiative
+→ India Expansion Program
+→ Hyderabad Launch Project
+→ Location Setup Workstream
+→ Branch Ready Milestone
+→ Technology Setup Deliverable
+→ Network Configuration Task
+→ Router Setup Subtask
+
+---
+
+# 6. OBJECTIVE
+
+An Objective defines:
+
+> What business outcome are we trying to achieve?
+
+Examples:
+
+- Expand into new cities
+- Launch Click Pharmacy
+- Improve customer retention
+- Reduce operational costs
+- Build Business OS
+- Launch a new Click service
+- Improve delivery SLA
+
+Objectives should be measurable.
+
+---
+
+# 7. INITIATIVE
+
+An Initiative is a strategic effort supporting one or more objectives.
+
+Example:
+
+Objective:
+Increase Click's regional coverage
+
+Initiative:
+South India Expansion
+
+The initiative may contain:
+
+- Multiple programs
+- Multiple projects
+- Multiple business units
+
+---
+
+# 8. PORTFOLIO
+
+A Portfolio groups related projects/programs for strategic management.
+
+Examples:
+
+- Technology Portfolio
+- Expansion Portfolio
+- Customer Experience Portfolio
+- Operations Improvement Portfolio
+- Product Portfolio
+
+Portfolio managers should be able to compare:
+
+- Investment
+- Progress
+- Risk
+- Benefits
+- Capacity
+- Strategic alignment
+
+---
+
+# 9. PROGRAM
+
+A Program coordinates related projects.
+
+Example:
+
+Program:
+Hyderabad Expansion
+
+Projects:
+
+- Branch Setup
+- Partner Onboarding
+- Technology Deployment
+- Marketing Launch
+- Logistics Setup
+- Customer Support Readiness
+
+Program management should track dependencies between projects.
+
+---
+
+# 10. PROJECT
+
+A Project is a temporary structured effort with:
+
+- Objective
+- Scope
+- Start date
+- End date
+- Owner
+- Team
+- Budget
+- Resources
+- Deliverables
+- Milestones
+- Risks
+- Dependencies
+- Success criteria
+
+---
+
+# 11. PROJECT TYPES
+
+Support configurable project types:
+
+- Strategic
+- Product
+- Technology
+- Software Development
+- Infrastructure
+- Marketing
+- Operations
+- Expansion
+- Launch
+- Compliance
+- Transformation
+- Process Improvement
+- Research
+- Customer Project
+- Partner Project
+- Internal
+- Capital Project
+- Event
+- Emergency
+- Other
+
+---
+
+# 12. PROJECT LIFECYCLE
+
+Support:
+
+Idea
+→ Proposal
+→ Evaluation
+→ Prioritization
+→ Approval
+→ Initiation
+→ Planning
+→ Execution
+→ Monitoring & Control
+→ Closure
+→ Post-Project Review
+→ Archived
+
+Do not allow projects to jump directly to Completed without required controls where applicable.
+
+---
+
+# 13. PROJECT PROPOSAL
+
+A project proposal should contain:
+
+- Project name
+- Business problem
+- Business objective
+- Expected outcome
+- Strategic alignment
+- Sponsor
+- Project manager
+- Business owner
+- Scope
+- Estimated timeline
+- Estimated budget
+- Required resources
+- Dependencies
+- Risks
+- Expected benefits
+- Priority
+- Success criteria
+
+---
+
+# 14. PROJECT PRIORITIZATION
+
+Support configurable scoring.
+
+Possible criteria:
+
+- Strategic importance
+- Customer impact
+- Revenue potential
+- Cost reduction
+- Operational impact
+- Risk reduction
+- Compliance requirement
+- Urgency
+- Resource requirement
+- Complexity
+- Expected benefit
+
+Do not allow AI to make final prioritization decisions without authorized human approval.
+
+---
+
+# 15. PROJECT APPROVAL
+
+Use the centralized approval engine.
+
+Example:
+
+Project Proposal
+→ Business Review
+→ Finance Review where required
+→ Resource Review
+→ Executive Approval
+→ Project Created
+
+Approval requirements should depend on:
+
+- Budget
+- Risk
+- Organization
+- Project type
+- Strategic importance
+
+---
+
+# 16. PROJECT CHARTER
+
+Every approved project should have a Project Charter.
+
+Include:
+
+- Purpose
+- Objective
+- Sponsor
+- Project Manager
+- Business Owner
+- Scope
+- Out of Scope
+- Deliverables
+- Timeline
+- Budget
+- Resources
+- Risks
+- Assumptions
+- Constraints
+- Dependencies
+- Success criteria
+- Governance
+
+---
+
+# 17. PROJECT GOVERNANCE
+
+Define:
+
+- Executive Sponsor
+- Business Owner
+- Project Manager
+- Workstream Owners
+- Team Members
+- Approvers
+- Reviewers
+- Stakeholders
+
+Separate:
+
+**Accountability**
+
+from
+
+**Execution**
+
+and
+
+**Approval Authority**.
+
+---
+
+# 18. PROJECT TEAM
+
+Project team members should reference centralized identities.
+
+Support:
+
+- Employee
+- Contractor
+- Partner
+- External consultant
+- Vendor resource
+
+Do not create another employee database.
+
+---
+
+# 19. PROJECT ROLES
+
+Examples:
+
+- Sponsor
+- Project Owner
+- Project Manager
+- Program Manager
+- Portfolio Manager
+- Workstream Lead
+- Task Owner
+- Contributor
+- Reviewer
+- Approver
+- Stakeholder
+- Observer
+
+---
+
+# 20. PROJECT WORKSPACE
+
+Every project should have a dedicated workspace.
+
+### Overview
+
+- Project status
+- Progress
+- Health
+- Key milestones
+- Upcoming work
+- Risks
+- Issues
+- Decisions
+- Dependencies
+- Budget
+- Timeline
+
+### Planning
+
+- Work Breakdown Structure
+- Schedule
+- Milestones
+- Dependencies
+- Resources
+
+### Execution
+
+- Tasks
+- Workstreams
+- Deliverables
+- Work Queue
+
+### Governance
+
+- Risks
+- Issues
+- Decisions
+- Change Requests
+- Approvals
+
+### Financial
+
+- Budget
+- Forecast
+- Actual reference
+- Variance
+
+### Documents
+
+- Project documents
+- Plans
+- Reports
+- Meeting records
+
+### Communication
+
+- Updates
+- Announcements
+- Discussions
+
+### Analytics
+
+- Progress
+- Schedule
+- Cost
+- Capacity
+- Risk
+
+### Closure
+
+- Deliverables
+- Acceptance
+- Lessons Learned
+- Benefits
+- Final Review
+
+---
+
+# 21. WORK BREAKDOWN STRUCTURE
+
+Support WBS.
+
+Example:
+
+Project
+→ Phase
+→ Workstream
+→ Deliverable
+→ Task
+→ Subtask
+
+Each item should have:
+
+- ID
+- Name
+- Owner
+- Status
+- Start date
+- Due date
+- Estimate
+- Actual
+- Dependency
+- Priority
+
+---
+
+# 22. TASK MANAGEMENT
+
+Tasks should support:
+
+- Title
+- Description
+- Project
+- Workstream
+- Owner
+- Assignee
+- Priority
+- Status
+- Start date
+- Due date
+- Estimate
+- Actual time
+- Dependencies
+- Checklist
+- Attachments
+- Comments
+- Related records
+- Labels
+
+Statuses:
+
+- Backlog
+- Ready
+- Assigned
+- In Progress
+- Blocked
+- In Review
+- Rework
+- Completed
+- Cancelled
+
+---
+
+# 23. TASK TYPES
+
+Support:
+
+- Task
+- Subtask
+- Milestone
+- Deliverable
+- Approval
+- Decision
+- Review
+- Meeting
+- Research
+- Incident follow-up
+- Change request
+- Action item
+
+---
+
+# 24. TASK DEPENDENCIES
+
+Support:
+
+- Finish-to-Start
+- Start-to-Start
+- Finish-to-Finish
+- Start-to-Finish
+
+Example:
+
+Design
+→ must finish before
+Development
+
+Development
+→ must finish before
+Testing
+
+Testing
+→ must finish before
+Release
+
+---
+
+# 25. DEPENDENCY MANAGEMENT
+
+Show:
+
+- Blocking task
+- Blocked task
+- Dependency owner
+- Expected completion
+- Dependency status
+- Impact
+
+Create alerts when dependency delays threaten milestones.
+
+---
+
+# 26. CRITICAL PATH
+
+For suitable projects, calculate:
+
+- Critical path
+- Critical tasks
+- Critical milestones
+- Float/slack
+- Schedule risk
+
+Show the impact of delaying a critical task.
+
+---
+
+# 27. MILESTONES
+
+Milestones represent important project checkpoints.
+
+Examples:
+
+- Requirements Approved
+- Design Complete
+- Development Complete
+- Pilot Complete
+- Launch Approved
+- Branch Ready
+- Customer Launch
+- Project Acceptance
+
+Milestones should not require effort themselves unless configured.
+
+---
+
+# 28. DELIVERABLES
+
+A deliverable is an expected project output.
+
+Each deliverable should contain:
+
+- Definition
+- Owner
+- Due date
+- Acceptance criteria
+- Reviewer
+- Approval
+- Evidence
+- Status
+
+---
+
+# 29. ACCEPTANCE CRITERIA
+
+Support measurable acceptance criteria.
+
+Example:
+
+Deliverable:
+Customer App Release
+
+Criteria:
+
+- Build approved
+- Security testing completed
+- Performance test passed
+- Product owner approved
+- Release notes completed
+
+---
+
+# 30. DELIVERABLE ACCEPTANCE
+
+Lifecycle:
+
+Draft
+→ Submitted
+→ Under Review
+→ Changes Requested
+→ Approved
+→ Accepted
+
+Do not mark deliverables complete simply because a task is completed.
+
+---
+
+# 31. PROJECT CALENDAR
+
+Support:
+
+- Project calendar
+- Milestones
+- Meetings
+- Deadlines
+- Reviews
+- Approvals
+- Deliverables
+- Key events
+
+Integrate with the existing centralized calendar if available.
+
+---
+
+# 32. TIMELINE
+
+Provide:
+
+- Timeline
+- Gantt
+- Milestone view
+- Dependency view
+- Critical path
+
+Allow authorized users to adjust schedules.
+
+Schedule changes must be audited.
+
+---
+
+# 33. RESOURCE MANAGEMENT
+
+Projects should identify required resources.
+
+Resources may include:
+
+- Employees
+- Teams
+- Partners
+- Contractors
+- Equipment
+- Facilities
+- Budget
+- External vendors
+
+Resource availability must be sourced from the appropriate system.
+
+---
+
+# 34. RESOURCE CAPACITY
+
+Compare:
+
+Required capacity
+vs
+Available capacity
+
+Identify:
+
+- Overallocated employees
+- Overallocated teams
+- Capacity gaps
+- Underutilization
+- Resource conflicts
+
+Do not override HR availability.
+
+---
+
+# 35. RESOURCE REQUEST
+
+A project manager may request:
+
+- Employee
+- Team
+- Contractor
+- Partner
+- Equipment
+- Facility
+- External service
+
+The relevant module remains the source of truth for the resource.
+
+---
+
+# 36. SKILLS-BASED RESOURCE PLANNING
+
+Where HR data permits:
+
+Project requirement:
+Python + Django
+
+→ Search eligible employees/resources
+
+Show:
+
+- Skills
+- Availability
+- Current workload
+- Certification
+- Location
+
+Do not expose restricted HR data unnecessarily.
+
+---
+
+# 37. PROJECT COST MANAGEMENT
+
+Track project-level:
+
+- Planned budget
+- Approved budget
+- Committed cost reference
+- Actual cost reference
+- Forecast
+- Variance
+
+Finance remains the accounting source of truth.
+
+---
+
+# 38. PROJECT BUDGET
+
+Budget categories may include:
+
+- Personnel
+- Procurement
+- Software
+- Hardware
+- Travel
+- Marketing
+- Contractors
+- Facilities
+- Logistics
+- Other
+
+Budget categories should be configurable.
+
+---
+
+# 39. FINANCE INTEGRATION
+
+Projects may reference Finance:
+
+Project
+→ Budget
+→ Commitments
+→ Actuals
+→ Forecast
+→ Variance
+
+Finance owns official financial postings.
+
+Projects & Work Management owns project-level planning and monitoring.
+
+Do not duplicate journal entries.
+
+---
+
+# 40. PROCUREMENT INTEGRATION
+
+Project requirements may create:
+
+Purchase Request
+→ Procurement
+→ PO
+→ Receipt
+→ Finance
+
+Projects should display procurement status.
+
+Projects must not recreate purchase orders.
+
+---
+
+# 41. INVENTORY INTEGRATION
+
+Projects may require:
+
+- Materials
+- Equipment
+- Stock
+
+Inventory remains the source of truth.
+
+Project should show:
+
+Required
+vs
+Available
+vs
+Issued
+
+without duplicating inventory balances.
+
+---
+
+# 42. OPERATIONS INTEGRATION
+
+Projects may generate operational work.
+
+Example:
+
+Project:
+New Branch Launch
+
+→ Operations
+→ Readiness tasks
+→ Opening
+→ Post-launch operations
+
+Operations owns execution of operational work.
+
+Projects own project-level coordination.
+
+---
+
+# 43. LOCATIONS INTEGRATION
+
+Projects may be associated with:
+
+- Branch
+- Office
+- Warehouse
+- Service center
+- City
+- Region
+- Construction/site location
+
+Locations & Branches remains the location source of truth.
+
+---
+
+# 44. PARTNER INTEGRATION
+
+Projects may involve:
+
+- Partners
+- Suppliers
+- Contractors
+- Service providers
+
+Partners & Suppliers remains the organization relationship source of truth.
+
+---
+
+# 45. SALES & COMMERCE INTEGRATION
+
+Projects may support:
+
+- Customer implementation
+- Enterprise onboarding
+- Custom development
+- Strategic customer projects
+- Commercial launches
+
+Sales owns commercial transactions.
+
+Projects own delivery planning.
+
+---
+
+# 46. CRM INTEGRATION
+
+For customer-related projects:
+
+CRM provides:
+
+- Customer
+- Account
+- Contacts
+- Relationship context
+
+Project records delivery/work.
+
+---
+
+# 47. CUSTOMER PROJECTS
+
+Support customer-facing projects.
+
+Example:
+
+Enterprise customer
+→ Contract
+→ Implementation Project
+→ Workstreams
+→ Deliverables
+→ Acceptance
+→ Completion
+
+Customer should only see information explicitly shared with them.
+
+---
+
+# 48. PARTNER PROJECTS
+
+Support projects involving external partners.
+
+Example:
+
+Click
+→ Partner
+→ Joint Launch Project
+→ Workstreams
+→ Milestones
+→ Deliverables
+
+Permissions must restrict internal-only information.
+
+---
+
+# 49. PROGRAM MANAGEMENT
+
+Programs should aggregate projects.
+
+Program dashboard:
+
+- Projects
+- Overall progress
+- Budget
+- Schedule
+- Risks
+- Dependencies
+- Benefits
+- Resource capacity
+- Issues
+
+---
+
+# 50. CROSS-PROJECT DEPENDENCIES
+
+Example:
+
+Project A:
+Technology Deployment
+
+Project B:
+Branch Launch
+
+Project B cannot launch until Project A reaches milestone X.
+
+Support dependencies across projects.
+
+---
+
+# 51. PORTFOLIO MANAGEMENT
+
+Portfolio dashboard:
+
+- Total projects
+- Active
+- At risk
+- Delayed
+- Budget
+- Forecast
+- Strategic alignment
+- Benefits
+- Resource demand
+- Risk
+
+Allow portfolio managers to prioritize projects.
+
+---
+
+# 52. PROJECT HEALTH
+
+Every project should have health indicators:
+
+### Schedule
+- Green
+- Amber
+- Red
+
+### Budget
+- Green
+- Amber
+- Red
+
+### Scope
+- Green
+- Amber
+- Red
+
+### Resources
+- Green
+- Amber
+- Red
+
+### Risk
+- Green
+- Amber
+- Red
+
+### Overall
+- Green
+- Amber
+- Red
+
+Health should be calculated from configurable rules plus human assessment.
+
+---
+
+# 53. PROJECT STATUS
+
+Support:
+
+- Draft
+- Proposed
+- Pending Approval
+- Approved
+- Planned
+- Active
+- On Hold
+- At Risk
+- Blocked
+- Completed
+- Cancelled
+- Closed
+- Archived
+
+---
+
+# 54. PROJECT RISK MANAGEMENT
+
+Create a project risk register.
+
+Each risk:
+
+- Risk ID
+- Description
+- Category
+- Probability
+- Impact
+- Score
+- Owner
+- Mitigation
+- Contingency
+- Trigger
+- Due date
+- Status
+
+---
+
+# 55. RISK CATEGORIES
+
+Examples:
+
+- Financial
+- Schedule
+- Technical
+- Operational
+- Resource
+- Vendor
+- Partner
+- Legal
+- Compliance
+- Security
+- Customer
+- Market
+- Dependency
+
+---
+
+# 56. ISSUE MANAGEMENT
+
+An Issue is an actual problem, not a potential risk.
+
+Issue lifecycle:
+
+Identified
+→ Assigned
+→ Investigating
+→ Action
+→ Resolved
+→ Verified
+→ Closed
+
+---
+
+# 57. RISK VS ISSUE
+
+Enforce the distinction:
+
+### Risk
+
+Something that may happen.
+
+### Issue
+
+Something that has happened.
+
+Example:
+
+Risk:
+Supplier may delay delivery.
+
+Issue:
+Supplier has already delayed delivery.
+
+---
+
+# 58. DECISION LOG
+
+Projects often fail because decisions are lost.
+
+Create:
+
+- Decision ID
+- Decision
+- Date
+- Decision maker
+- Context
+- Alternatives
+- Reason
+- Impact
+- Related project
+- Documents
+
+---
+
+# 59. ASSUMPTION LOG
+
+Support:
+
+- Assumption
+- Owner
+- Date
+- Validation status
+- Impact if false
+
+---
+
+# 60. CONSTRAINT LOG
+
+Track:
+
+- Budget constraint
+- Timeline constraint
+- Resource constraint
+- Technology constraint
+- Regulatory constraint
+- Geographic constraint
+
+---
+
+# 61. CHANGE REQUEST MANAGEMENT
+
+Project scope must not change silently.
+
+Support:
+
+Change Request
+→ Impact Assessment
+→ Review
+→ Approval/Rejection
+→ Baseline Update
+→ Execution
+
+---
+
+# 62. CHANGE REQUEST DETAILS
+
+Include:
+
+- Requested change
+- Reason
+- Scope impact
+- Schedule impact
+- Budget impact
+- Resource impact
+- Risk impact
+- Customer impact
+- Dependency impact
+- Recommendation
+
+---
+
+# 63. BASELINES
+
+Support baselines for:
+
+- Scope
+- Schedule
+- Budget
+
+Track:
+
+Baseline
+vs
+Current
+vs
+Actual
+
+Do not overwrite historical baselines.
+
+---
+
+# 64. SCOPE MANAGEMENT
+
+Every project should clearly identify:
+
+### In Scope
+
+What will be delivered.
+
+### Out of Scope
+
+What will not be delivered.
+
+This prevents uncontrolled scope creep.
+
+---
+
+# 65. SCOPE CREEP DETECTION
+
+Flag when:
+
+- New tasks are added
+- Deliverables change
+- Milestones expand
+- Requirements change
+
+without approved change request.
+
+AI may identify possible scope creep.
+
+---
+
+# 66. PROJECT REQUIREMENTS
+
+Support:
+
+- Requirement
+- Description
+- Priority
+- Owner
+- Acceptance criteria
+- Status
+- Related deliverable
+- Traceability
+
+---
+
+# 67. REQUIREMENT TRACEABILITY
+
+Example:
+
+Business Requirement
+→ Functional Requirement
+→ Deliverable
+→ Task
+→ Test
+→ Acceptance
+
+This is especially important for software, compliance and enterprise projects.
+
+---
+
+# 68. PROJECT DOCUMENTS
+
+Use centralized Documents.
+
+Documents may include:
+
+- Charter
+- Requirements
+- Plans
+- Contracts references
+- Specifications
+- Designs
+- Reports
+- Meeting minutes
+- Approvals
+- Acceptance documents
+
+Do not build separate document storage.
+
+---
+
+# 69. PROJECT COMMUNICATION
+
+Support:
+
+- Project updates
+- Announcements
+- Comments
+- Discussions
+- Meeting notes
+- Decisions
+
+Use centralized communications/notifications where available.
+
+---
+
+# 70. MEETING MANAGEMENT
+
+Project meetings may include:
+
+- Meeting
+- Participants
+- Agenda
+- Notes
+- Decisions
+- Action items
+- Follow-up date
+
+Meeting action items should be convertible into tasks.
+
+---
+
+# 71. TIMESHEETS
+
+Where required, support project time tracking.
+
+Users may record:
+
+- Date
+- Project
+- Task
+- Hours
+- Work description
+- Billable/non-billable
+- Approval
+
+Do not duplicate employee records.
+
+---
+
+# 72. TIMESHEET APPROVAL
+
+Workflow:
+
+Submitted
+→ Manager Review
+→ Approved / Rejected
+→ Finance/Payroll integration where applicable
+
+Finance/HR remain responsible for official payroll/accounting.
+
+---
+
+# 73. BILLABLE PROJECT WORK
+
+For customer projects:
+
+Track:
+
+- Billable hours
+- Non-billable hours
+- Rate reference
+- Contract reference
+
+Do not independently create invoices if Billing/Finance owns invoicing.
+
+---
+
+# 74. PROJECT PRODUCTIVITY
+
+Track:
+
+- Planned hours
+- Actual hours
+- Completion
+- Workload
+- Efficiency
+- Rework
+
+Do not use simplistic productivity metrics to make sensitive employee decisions automatically.
+
+---
+
+# 75. PROJECT AUTOMATION
+
+Support automation such as:
+
+- Create recurring tasks
+- Notify approaching deadline
+- Escalate overdue tasks
+- Create review task after milestone
+- Notify when dependency completes
+- Update project health
+- Create follow-up after deliverable acceptance
+- Trigger closure checklist
+
+Every automation must be:
+
+- Configurable
+- Auditable
+- Versioned
+- Disableable
+
+---
+
+# 76. WORK QUEUE
+
+Provide centralized project work queue.
+
+Filters:
+
+- My work
+- Team work
+- Overdue
+- Due today
+- Due this week
+- Blocked
+- High priority
+- Critical
+- Awaiting review
+- Awaiting approval
+
+---
+
+# 77. MY WORK
+
+Each user should have:
+
+- Assigned tasks
+- Milestones
+- Reviews
+- Approvals
+- Risks
+- Issues
+- Decisions
+- Action items
+
+Only show records the user is authorized to see.
+
+---
+
+# 78. COMMAND CENTER
+
+Create Projects & Work Management Control Center.
+
+Show:
+
+- Active projects
+- At-risk projects
+- Overdue tasks
+- Upcoming milestones
+- Critical dependencies
+- Budget variance
+- Resource conflicts
+- Open risks
+- Open issues
+- Pending approvals
+- Recent decisions
+
+---
+
+# 79. PROJECT DASHBOARD
+
+Each project should show:
+
+- Status
+- Progress
+- Timeline
+- Milestones
+- Tasks
+- Deliverables
+- Budget
+- Risks
+- Issues
+- Dependencies
+- Resources
+- Decisions
+- Change requests
+- Documents
+- Activity
+
+---
+
+# 80. PROJECT PROGRESS
+
+Support multiple progress models:
+
+- Task completion
+- Milestone completion
+- Deliverable completion
+- Weighted progress
+- Manual progress
+
+Do not assume:
+
+100% tasks completed = 100% business outcome.
+
+---
+
+# 81. EARNED VALUE READINESS
+
+For advanced project management, support optional:
+
+- Planned Value
+- Earned Value
+- Actual Cost
+- Schedule Variance
+- Cost Variance
+- Schedule Performance Index
+- Cost Performance Index
+
+Only use when sufficient project data exists.
+
+---
+
+# 82. BENEFITS MANAGEMENT
+
+Projects should not end merely because tasks are finished.
+
+Track expected benefits:
+
+- Benefit
+- Baseline
+- Target
+- Expected date
+- Owner
+- Measurement
+- Actual result
+- Realized benefit
+
+Example:
+
+Project:
+Process Automation
+
+Expected:
+30% reduction in manual processing time
+
+Post-project:
+
+Actual:
+24%
+
+---
+
+# 83. PROJECT CLOSURE
+
+Closure checklist:
+
+- Deliverables completed
+- Acceptance completed
+- Outstanding tasks resolved
+- Risks transferred
+- Issues resolved
+- Documents archived
+- Financial review
+- Procurement closure
+- Assets transferred
+- Operational handover
+- Customer acceptance
+- Lessons learned
+- Benefits owner assigned
+- Final report
+- Closure approval
+
+---
+
+# 84. OPERATIONAL HANDOVER
+
+Important:
+
+Project
+→ Build
+→ Test
+→ Approve
+→ Handover
+→ Operations
+
+The project should identify:
+
+- New process
+- SOP
+- Responsible operational team
+- Training
+- Support model
+- Documentation
+- Monitoring
+- Ownership transfer date
+
+---
+
+# 85. PROJECT POST-IMPLEMENTATION REVIEW
+
+After closure:
+
+- What went well?
+- What failed?
+- Budget performance
+- Schedule performance
+- Quality
+- Customer outcome
+- Operational outcome
+- Benefits realized
+- Lessons learned
+- Recommendations
+
+---
+
+# 86. LESSONS LEARNED
+
+Create reusable knowledge:
+
+- Lesson
+- Project
+- Category
+- Problem
+- Solution
+- Recommendation
+- Owner
+
+Allow future projects to search lessons learned.
+
+---
+
+# 87. PROJECT TEMPLATES
+
+Support templates for:
+
+- Software project
+- Product launch
+- Branch launch
+- Marketing campaign
+- Customer implementation
+- Partner onboarding
+- Process improvement
+- Compliance project
+- Event
+- Technology deployment
+
+Templates may automatically create:
+
+- Phases
+- Workstreams
+- Tasks
+- Milestones
+- Checklists
+- Approvals
+
+---
+
+# 88. RECURRING PROJECTS
+
+Support projects that repeat periodically.
+
+Example:
+
+Annual compliance project.
+
+Create a new project instance rather than modifying the previous historical project.
+
+---
+
+# 89. PROJECT CLONING
+
+Allow authorized users to clone a project template.
+
+When cloning:
+
+- Do not copy private comments
+- Do not copy sensitive customer data
+- Do not copy historical actuals
+- Do not copy completed status
+- Reset dates appropriately
+
+---
+
+# 90. PROJECT COLLABORATION
+
+Support:
+
+- Comments
+- Mentions
+- Attachments
+- Discussions
+- Decisions
+- Updates
+
+Respect project permissions.
+
+---
+
+# 91. PROJECT UPDATES
+
+Project managers should submit periodic status reports.
+
+Example:
+
+### Overall
+Green / Amber / Red
+
+### Progress
+65%
+
+### This period
+Completed work.
+
+### Next period
+Planned work.
+
+### Risks
+Top risks.
+
+### Issues
+Top issues.
+
+### Decisions needed
+Executive decisions.
+
+### Budget
+Current position.
+
+### Schedule
+Current position.
+
+---
+
+# 92. EXECUTIVE PROJECT REPORTING
+
+Executives should see:
+
+- Portfolio health
+- Strategic alignment
+- Projects at risk
+- Budget
+- Benefits
+- Major dependencies
+- Resource demand
+- Delays
+- Critical decisions
+
+Allow drill-down.
+
+---
+
+# 93. PROJECT ANALYTICS
+
+Provide:
+
+### Schedule
+
+- On-time projects
+- Delayed projects
+- Average delay
+- Milestone performance
+
+### Budget
+
+- Budget
+- Forecast
+- Actual
+- Variance
+
+### Resource
+
+- Utilization
+- Allocation
+- Capacity gap
+
+### Quality
+
+- Rework
+- Defects
+- Acceptance rate
+
+### Risk
+
+- Open risks
+- High risks
+- Aging risks
+
+### Delivery
+
+- Completion rate
+- Cycle time
+- Throughput
+
+---
+
+# 94. PROJECT PORTFOLIO ANALYTICS
+
+Show:
+
+- Total investment
+- Active projects
+- Strategic projects
+- At-risk projects
+- Delayed projects
+- Expected benefits
+- Resource demand
+- Capacity conflicts
+- Project concentration
+
+---
+
+# 95. PROJECT PRIORITIZATION MATRIX
+
+Support:
+
+Impact
+vs
+Effort
+
+and:
+
+Value
+vs
+Risk
+
+and:
+
+Strategic Alignment
+vs
+Resource Requirement
+
+Use configurable scoring.
+
+---
+
+# 96. AI PROJECT ASSISTANT
+
+AI may assist with:
+
+- Project plan generation
+- WBS suggestions
+- Task breakdown
+- Timeline suggestions
+- Dependency detection
+- Risk identification
+- Project summary
+- Status report drafting
+- Meeting summary
+- Action item extraction
+- Scope creep detection
+- Resource conflict detection
+- Schedule risk
+- Budget anomaly
+- Lessons learned
+- Project closure summary
+
+AI must not independently:
+
+- Approve projects
+- Approve budgets
+- Change contracts
+- Assign sensitive work
+- Change employee permissions
+- Approve procurement
+- Change accounting
+- Close critical projects
+- Change project baselines without authorization
+
+---
+
+# 97. AI PROJECT QUESTIONS
+
+Users should be able to ask:
+
+- Which projects are at risk?
+- What is blocking the Hyderabad launch?
+- Which milestones are overdue?
+- Which projects have resource conflicts?
+- Which projects are over budget?
+- What decisions are pending?
+- What should the project manager focus on today?
+- Which projects depend on this project?
+- What changed this week?
+- What projects may miss their launch date?
+
+Answers must respect permissions.
+
+---
+
+# 98. APPROVALS
+
+Use centralized approval engine for:
+
+- Project proposal
+- Project budget
+- Major scope change
+- Major schedule change
+- High-risk project
+- Project cancellation
+- Project closure
+- Major resource allocation
+- Customer deliverable acceptance
+- Baseline change
+
+---
+
+# 99. NOTIFICATIONS
+
+Use centralized notifications.
+
+Examples:
+
+- Task assigned
+- Task due
+- Task overdue
+- Dependency blocked
+- Milestone approaching
+- Milestone missed
+- Risk created
+- High-risk change
+- Approval requested
+- Approval rejected
+- Deliverable submitted
+- Deliverable approved
+- Project at risk
+- Project status changed
+
+---
+
+# 100. SEARCH
+
+Global search should support:
+
+- Project
+- Program
+- Portfolio
+- Initiative
+- Task
+- Milestone
+- Deliverable
+- Risk
+- Issue
+- Decision
+- Change request
+- Workstream
+
+Search must respect permissions.
+
+---
+
+# 101. AUDIT
+
+Audit:
+
+- Project creation
+- Status changes
+- Budget changes
+- Scope changes
+- Baseline changes
+- Assignment
+- Task changes
+- Milestone changes
+- Deliverable acceptance
+- Risk changes
+- Issue changes
+- Approval
+- Rejection
+- Closure
+
+Audit records must not be editable by ordinary users.
+
+---
+
+# 102. SECURITY
+
+Enforce permissions at:
+
+- UI
+- API
+- Database/service layer where appropriate
+- Search
+- Reports
+- Exports
+- Notifications
+- AI
+
+A user who cannot access a project must not discover it through search or AI.
+
+---
+
+# 103. CONFIDENTIAL PROJECTS
+
+Support restricted projects.
+
+Examples:
+
+- Acquisition
+- Sensitive strategic initiative
+- Security project
+- Executive project
+- Confidential partner project
+
+Use restricted membership and field/document permissions.
+
+---
+
+# 104. EXTERNAL COLLABORATORS
+
+Support limited external project access for:
+
+- Customers
+- Partners
+- Contractors
+- Suppliers
+
+External users must only see explicitly shared information.
+
+Never expose:
+
+- Internal financial information
+- Internal HR data
+- Private strategy
+- Internal comments
+- Restricted risks
+- Internal project notes
+
+unless explicitly authorized.
+
+---
+
+# 105. CROSS-ORGANIZATION PROJECTS
+
+Support projects involving:
+
+- Multiple business units
+- Multiple organizations
+- Partners
+- Customers
+- Suppliers
+
+Clearly identify ownership and permissions.
+
+---
+
+# 106. MULTI-CURRENCY / MULTI-ENTITY READINESS
+
+For projects spanning organizations:
+
+Support references to:
+
+- Organization
+- Legal entity
+- Currency
+- Cost center
+- Business unit
+
+Finance remains responsible for official accounting and currency treatment.
+
+---
+
+# 107. PROJECT GOVERNANCE CALENDAR
+
+Support:
+
+- Steering committee meetings
+- Stage-gate reviews
+- Milestone reviews
+- Budget reviews
+- Risk reviews
+- Project health reviews
+
+---
+
+# 108. STAGE-GATE GOVERNANCE
+
+For major projects support:
+
+Gate 1:
+Concept
+
+Gate 2:
+Business Case
+
+Gate 3:
+Planning
+
+Gate 4:
+Execution
+
+Gate 5:
+Launch/Delivery
+
+Gate 6:
+Closure
+
+Each gate may require:
+
+- Evidence
+- Review
+- Approval
+- Decision
+
+---
+
+# 109. PROJECT STAGE GATES
+
+Do not allow a project to progress to a controlled stage if mandatory requirements are incomplete.
+
+Example:
+
+Launch Gate requires:
+
+- Testing
+- Operations readiness
+- Support readiness
+- Security review
+- Compliance
+- Documentation
+- Approval
+
+---
+
+# 110. PROJECT RISK ESCALATION
+
+Automatically notify when:
+
+- High risk
+- Critical dependency
+- Major budget variance
+- Major schedule variance
+- Resource shortage
+- Critical issue
+
+Do not automatically alter project status without configurable rules.
+
+---
+
+# 111. WORKLOAD MANAGEMENT
+
+Show:
+
+Employee/Resource
+→ Assigned work
+→ Capacity
+→ Overload
+
+Support team-level workload.
+
+Do not use this as an employee performance score without appropriate governance.
+
+---
+
+# 112. PERSONAL WORK MANAGEMENT
+
+Each user should have:
+
+- My Tasks
+- My Projects
+- My Approvals
+- My Reviews
+- My Risks
+- My Action Items
+- My Deadlines
+
+This creates a unified personal work center.
+
+---
+
+# 113. COMMAND PALETTE
+
+Use the existing global command system.
+
+Example:
+
+Ctrl + K
+
+Actions:
+
+- Create project
+- Create task
+- Find project
+- Find task
+- Open my work
+- Open overdue work
+- Create risk
+- Create issue
+- Create decision
+- Open portfolio
+
+---
+
+# 114. PROJECT INTEGRATION WITH CALENDAR
+
+Allow authorized users to sync or display:
+
+- Meetings
+- Milestones
+- Deadlines
+- Reviews
+- Approvals
+
+Use the existing calendar infrastructure.
+
+---
+
+# 115. PROJECT INTEGRATION WITH DOCUMENTS
+
+Every project should have a structured document area using the centralized document service.
+
+Support:
+
+- Versioning
+- Permissions
+- Search
+- Audit
+- Retention
+
+---
+
+# 116. PROJECT INTEGRATION WITH NOTIFICATIONS
+
+Do not create project-specific notification infrastructure.
+
+Use the centralized notification service.
+
+---
+
+# 117. PROJECT INTEGRATION WITH AI
+
+Use the shared Click AI infrastructure.
+
+Do not create another AI system.
+
+AI must inherit:
+
+- User identity
+- Organization
+- Project permissions
+- Document permissions
+- Data access policies
+
+---
+
+# 118. PROJECT DATA MODEL
+
+Conceptually:
+
+Organization
+→ Portfolio
+→ Program
+→ Project
+→ Workstream
+→ Deliverable
+→ Milestone
+→ Task
+→ Subtask
+
+Supporting entities:
+
+- Project Team
+- Resource Allocation
+- Dependency
+- Risk
+- Issue
+- Decision
+- Assumption
+- Constraint
+- Change Request
+- Baseline
+- Budget
+- Timesheet
+- Document
+- Approval
+- Status Update
+- Lesson Learned
+- Benefit
+
+---
+
+# 119. PROJECT IDs
+
+Use stable identifiers.
+
+Example:
+
+Portfolio:
+PF-000001
+
+Program:
+PG-000001
+
+Project:
+PRJ-000001
+
+Task:
+TSK-000001
+
+Milestone:
+MLS-000001
+
+Risk:
+RSK-000001
+
+Issue:
+ISS-000001
+
+Change Request:
+CR-000001
+
+Do not use names as primary keys.
+
+---
+
+# 120. HISTORICAL RECORDS
+
+Never delete completed project records that have:
+
+- Finance references
+- Procurement references
+- Customer references
+- Partner references
+- Documents
+- Approvals
+- Audit records
+
+Use:
+
+- Closed
+- Archived
+
+instead.
+
+---
+
+# 121. PROJECT TEMPLATES & STANDARDIZATION
+
+Create an enterprise template library.
+
+Templates should define:
+
+- Standard phases
+- Standard tasks
+- Milestones
+- Roles
+- Approvals
+- Checklists
+- Risks
+- Documents
+- KPIs
+
+Example:
+
+New Branch Launch Template
+
+→ Site approval
+→ Lease
+→ Procurement
+→ Technology
+→ Inventory
+→ HR
+→ Operations
+→ Marketing
+→ Customer Support
+→ Readiness
+→ Launch
+→ Post-launch review
+
+This is especially important for Click's expansion.
+
+---
+
+# 122. CROSS-MODULE PROJECT TEMPLATE
+
+Allow a project template to create controlled references/actions across modules.
+
+Example:
+
+Branch Launch Project
+
+### Locations
+Create/associate location.
+
+### Procurement
+Create purchase requirements.
+
+### HR
+Request workforce/resource requirements.
+
+### Inventory
+Request stock readiness.
+
+### Operations
+Create readiness work.
+
+### Marketing
+Create launch campaign request.
+
+### Customer Support
+Create support readiness task.
+
+### Finance
+Create budget/financial planning reference.
+
+Each module remains authoritative for its own data.
+
+---
+
+# 123. PROJECT HANDOFF
+
+Projects must support structured handoff to:
+
+- Operations
+- Product
+- Technology
+- Support
+- Finance
+- Business owner
+
+Handoff checklist:
+
+- Documentation
+- SOP
+- Training
+- Ownership
+- Support
+- Monitoring
+- KPIs
+- Open issues
+- Known limitations
+
+---
+
+# 124. PROJECT CLOSURE VS TASK COMPLETION
+
+Do not equate:
+
+All tasks completed
+=
+Project automatically closed.
+
+Closure requires:
+
+- Deliverables accepted
+- Outstanding issues reviewed
+- Financial review
+- Operational handover
+- Documentation
+- Lessons learned
+- Benefits owner
+- Closure approval
+
+---
+
+# 125. POST-PROJECT BENEFIT MONITORING
+
+Some benefits occur months after closure.
+
+Support:
+
+Project Closed
+→ Benefits Monitoring
+→ Benefit Review
+→ Final Benefit Realization
+
+The project may be operationally closed while benefits continue to be measured.
+
+---
+
+# 126. PROJECT QUALITY
+
+Track:
+
+- Rework
+- Defects
+- Acceptance failures
+- Change requests
+- Delayed deliverables
+- Reopened tasks
+
+Use these for project improvement.
+
+---
+
+# 127. PROJECT HEALTH AUTOMATION
+
+Configurable rules may detect:
+
+- Too many overdue tasks
+- Critical milestone delay
+- Budget variance
+- Resource overload
+- High-risk issue
+- Dependency failure
+- Low progress
+
+Then:
+
+→ Project Health Warning
+
+AI may explain the warning.
+
+---
+
+# 128. PROJECT PORTFOLIO BALANCING
+
+Portfolio managers should be able to evaluate:
+
+- High-value / low-risk
+- High-value / high-risk
+- Low-value / high-effort
+- Strategic / non-strategic
+
+Support prioritization and investment decisions.
+
+---
+
+# 129. PROJECT ARCHIVE
+
+Archived projects remain:
+
+- Searchable according to permissions
+- Auditable
+- Reportable
+- Available for lessons learned
+
+Do not physically delete historical project data without a governed retention process.
+
+---
+
+# 130. PERFORMANCE & SCALABILITY
+
+Design for:
+
+- Thousands of projects
+- Millions of tasks
+- Large task histories
+- Large audit logs
+- Multiple organizations
+- Multiple concurrent project teams
+
+Use:
+
+- Pagination
+- Indexed queries
+- Server-side filtering
+- Efficient APIs
+- Background processing
+- Event-driven updates
+- Caching
+- Lazy loading
+
+---
+
+# 131. RESPONSIVE DESIGN
+
+Support:
+
+- Desktop
+- Tablet
+- Mobile
+
+Mobile should prioritize:
+
+- My Work
+- Tasks
+- Approvals
+- Comments
+- Status updates
+- Milestones
+- Risks
+- Notifications
+
+---
+
+# 132. LOADING / EMPTY / ERROR STATES
+
+Every page must have:
+
+- Loading
+- Empty
+- Error
+- No permission
+- No results
+- Partial data
+- Retry
+
+Never display fabricated project status.
+
+---
+
+# 133. DEVELOPMENT SEED DATA
+
+For development, create realistic sample data:
+
+- 3 portfolios
+- 5 programs
+- 10+ projects
+- Multiple workstreams
+- 50+ tasks
+- Milestones
+- Dependencies
+- Risks
+- Issues
+- Change requests
+- Resource allocations
+- Status reports
+
+Clearly label development data.
+
+Do not use fake data in production.
+
+---
+
+# 134. TESTING
+
+## Project
+
+Test:
+
+- Create
+- Proposal
+- Approval
+- Planning
+- Execution
+- On Hold
+- Completion
+- Closure
+
+## Tasks
+
+Test:
+
+- Assignment
+- Status
+- Dependencies
+- Due dates
+- Completion
+- Reopening
+
+## Milestones
+
+Test:
+
+- Creation
+- Completion
+- Delay
+- Dependency
+
+## Risks
+
+Test:
+
+- Create
+- Score
+- Mitigation
+- Escalation
+- Closure
+
+## Issues
+
+Test:
+
+- Create
+- Assign
+- Resolve
+- Verify
+- Close
+
+## Change Requests
+
+Test:
+
+- Submit
+- Impact analysis
+- Approve
+- Reject
+- Baseline update
+
+## Resources
+
+Test:
+
+- Allocation
+- Capacity
+- Conflict
+- Reassignment
+
+## Integrations
+
+Test:
+
+Projects
+→ HR
+
+Projects
+→ Finance
+
+Projects
+→ Procurement
+
+Projects
+→ Inventory
+
+Projects
+→ Operations
+
+Projects
+→ Locations
+
+Projects
+→ Supply Chain
+
+Projects
+→ Partners
+
+Projects
+→ Sales
+
+Projects
+→ CRM
+
+Projects
+→ Marketing
+
+Projects
+→ Customer Support
+
+without duplicating source-of-truth records.
+
+---
+
+# 135. SECURITY TESTING
+
+Verify:
+
+- Project-level permissions
+- Portfolio permissions
+- Confidential project access
+- External collaborator restrictions
+- Direct URL protection
+- API protection
+- Search protection
+- Export protection
+- Notification protection
+- AI protection
+
+A user must never access a project simply by changing an ID in the URL.
+
+---
+
+# 136. AUDIT TESTING
+
+Verify audit records for:
+
+- Project creation
+- Project approval
+- Budget change
+- Scope change
+- Assignment
+- Task completion
+- Milestone changes
+- Risk changes
+- Issue changes
+- Change requests
+- Baseline changes
+- Deliverable acceptance
+- Closure
+
+---
+
+# 137. FINAL ACCEPTANCE CRITERIA
+
+Projects & Work Management is complete only when it supports:
+
+- Objectives
+- Initiatives
+- Portfolios
+- Programs
+- Projects
+- Project proposals
+- Project charters
+- Project governance
+- Project teams
+- Workstreams
+- WBS
+- Tasks
+- Subtasks
+- Milestones
+- Deliverables
+- Dependencies
+- Critical path
+- Project schedules
+- Gantt/timeline
+- Resource planning
+- Capacity
+- Timesheets
+- Project budgets
+- Forecasts
+- Finance integration
+- Procurement integration
+- Inventory integration
+- Operations integration
+- Location integration
+- Partner integration
+- Sales integration
+- CRM integration
+- Marketing integration
+- Customer Support integration
+- Risks
+- Issues
+- Decisions
+- Assumptions
+- Constraints
+- Change requests
+- Scope management
+- Baselines
+- Project health
+- Status reporting
+- Project communication
+- Documents
+- Approvals
+- Stage gates
+- Quality
+- Benefits
+- Lessons learned
+- Project closure
+- Post-project review
+- Portfolio management
+- AI assistance
+- Search
+- Notifications
+- Audit
+- Security
+- Mobile readiness
+- Scalability
+
+---
+
+# 138. MOST IMPORTANT SOURCE-OF-TRUTH RULE
+
+Projects & Work Management owns:
+
+> **The planned work, project structure, delivery coordination and project governance.**
+
+It does not own everything that happens inside the project.
+
+### HR
+
+Owns:
+Employee and employment data.
+
+### Finance
+
+Owns:
+Official accounting and financial postings.
+
+### Procurement
+
+Owns:
+Purchasing and supplier sourcing.
+
+### Inventory
+
+Owns:
+Stock.
+
+### Operations
+
+Owns:
+Operational execution.
+
+### Locations
+
+Owns:
+Physical/geographic locations and branches.
+
+### Supply Chain
+
+Owns:
+Transportation and shipment execution.
+
+### Partners
+
+Owns:
+External organization relationships.
+
+### Sales
+
+Owns:
+Commercial transactions.
+
+### CRM
+
+Owns:
+Customer relationships.
+
+### Marketing
+
+Owns:
+Marketing campaigns.
+
+### Customer Support
+
+Owns:
+Support cases.
+
+### Projects & Work Management
+
+Owns:
+
+**Projects + programs + portfolios + initiatives + workstreams + tasks + milestones + deliverables + dependencies + project resources + project governance + risks + issues + decisions + change requests + project progress + project closure.**
+
+---
+
+# 139. MOST IMPORTANT CLICK RULE
+
+A Click project must have an explicit:
+
+**Owner**
+**Sponsor**
+**Business Objective**
+**Scope**
+**Budget/financial model where applicable**
+**Timeline**
+**Resources**
+**Deliverables**
+**Success Criteria**
+**Approval Authority**
+
+Do not create meaningless projects that are simply collections of tasks.
+
+Every major project must connect to a business outcome.
+
+---
+
+# 140. FINAL DESIGN PRINCIPLE
+
+Build Projects & Work Management as the **central system for organized, planned and outcome-driven work across Click**.
+
+It should allow Click to move from:
+
+**Idea**
+
+→ Objective
+
+→ Initiative
+
+→ Portfolio/Program
+
+→ Project
+
+→ Workstream
+
+→ Deliverable
+
+→ Milestone
+
+→ Task
+
+→ Execution
+
+→ Acceptance
+
+→ Handover
+
+→ Closure
+
+→ Benefits Realization
+
+while connecting to the specialized Business OS modules that own the underlying data and execution.
+
+The system must answer:
+
+> **What are we trying to achieve?**
+
+> **Why are we doing it?**
+
+> **What must be delivered?**
+
+> **Who owns it?**
+
+> **What work is required?**
+
+> **When must it happen?**
+
+> **What is blocking it?**
+
+> **What will it cost?**
+
+> **What risks exist?**
+
+> **Are we on track?**
+
+> **What changed?**
+
+> **Was the outcome actually achieved?**
+
+This is the standard the implementation must follow.

@@ -693,6 +693,14 @@ HOME: dict[str, dict] = {
 CATEGORY_HOME: dict[str, dict] = {
     # Delivery riders are transport partners who carry Click. Parcel jobs rather than ride trips.
     "delivery-rider": _PARCEL_HOME,
+    # Tour, activity and package providers use the ticketed-place workspace, in travel words (not "visitors").
+    "activity-provider": {
+        **HOME["experiences"],
+        "status": _status("Bookings open", "Bookings closed", "Open bookings", "Close bookings",
+                          "Customers can book your trips and activities.", "Customers can’t book new trips.",
+                          "Customers won’t be able to book your trips until you open bookings again. Existing bookings stay valid."),
+        "earnings_label": "Today’s bookings",
+    },
     # Caterers are listed and booked through Click. Events (packages, quotes, event bookings), not food delivery.
     "catering": HOME["events"],
     **{slug: {"workspace": "upcoming", "mode": "upcoming", "location": "business", "upcoming": {

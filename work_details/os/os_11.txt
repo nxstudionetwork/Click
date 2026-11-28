@@ -1,0 +1,2420 @@
+# Click Business OS — Module 10: Customer / CRM
+
+## 1. MODULE OBJECTIVE
+
+Build an enterprise-grade **Customer / CRM** module for Click Business OS.
+
+This module must become the central business system for understanding, managing and improving relationships with:
+
+- Individual customers
+- Business customers
+- Prospective customers
+- Existing customers
+- High-value customers
+- Subscribers/members
+- Customer groups
+- Accounts
+- Contacts
+- Customer households where applicable
+- Customer organizations
+- Customer relationships
+- Customer engagement
+- Customer lifecycle
+- Customer retention
+- Customer support context
+- Customer preferences
+- Customer communication history
+- Customer feedback
+- Customer satisfaction
+- Customer loyalty
+- Customer value
+- Customer insights
+
+This is **not** simply a customer list.
+
+It must provide a complete **Customer 360** and relationship-management system.
+
+The module must be designed for the Click ecosystem, including customers using:
+
+- Food
+- Ride
+- Services
+- Shops
+- Hotels
+- Pharmacy
+- Travel
+- Shows
+- Parcel
+- Fresh/commerce
+- Other future Click services
+
+The CRM must allow Click to understand the customer relationship across the ecosystem while maintaining strict privacy, permissions, consent and data-isolation controls.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything:
+
+1. Inspect the complete existing project.
+2. Understand:
+   - Frontend
+   - Backend
+   - Database
+   - Authentication
+   - Customer identity
+   - User profiles
+   - Organizations
+   - Roles
+   - Permissions
+   - Sales & Commerce
+   - Orders
+   - Partners
+   - Products/catalog
+   - Finance
+   - Customer Support
+   - Marketing
+   - Notifications
+   - Documents
+   - Search
+   - Audit
+   - AI
+   - Analytics
+3. Reuse existing systems.
+4. Do not create duplicate:
+   - Customer identity
+   - User accounts
+   - Authentication
+   - Organization records
+   - Orders
+   - Products
+   - Sales records
+   - Support cases
+   - Notifications
+   - Permissions
+   - Audit logs
+   - Search
+   - Communication infrastructure
+5. CRM must consume and organize information from these systems rather than creating competing master records.
+
+---
+
+# 3. CRM'S POSITION IN THE BUSINESS OS
+
+The CRM is the **relationship intelligence layer**.
+
+It should connect:
+
+Customer Identity
+↓
+Customer Profile
+↓
+Customer 360
+↓
+Interactions
+↓
+Preferences
+↓
+Sales
+↓
+Orders
+↓
+Services Used
+↓
+Support
+↓
+Feedback
+↓
+Loyalty
+↓
+Subscriptions
+↓
+Engagement
+↓
+Retention
+↓
+Customer Value
+↓
+Relationship Intelligence
+
+CRM should not replace the source-of-truth systems underneath it.
+
+---
+
+# 4. CRITICAL SOURCE-OF-TRUTH RULE
+
+The following boundaries are mandatory.
+
+### Identity & Access
+
+Source of truth for:
+
+- User identity
+- Authentication
+- Login
+- Roles
+- Permissions
+- Access
+
+### Customer / CRM
+
+Source of truth for:
+
+- Customer relationship profile
+- Customer segmentation
+- Customer lifecycle
+- Customer accounts
+- Customer contacts
+- Customer relationship history
+- CRM interactions
+- Customer preferences where CRM owns them
+- Customer relationship activities
+- Customer value calculations/analytics
+- Customer engagement history
+- Customer health
+- Customer retention management
+
+### Sales & Commerce
+
+Source of truth for:
+
+- Leads/opportunities where Sales owns them
+- Quotes
+- Pricing
+- Promotions
+- Sales orders
+- Commercial transactions
+- Commercial commissions
+- Sales pipeline
+
+CRM may display these records but must not duplicate them.
+
+### Orders
+
+If a dedicated Order system exists, it remains the source of truth for order execution.
+
+CRM displays order history.
+
+### Customer Support
+
+Source of truth for:
+
+- Support tickets
+- Complaints
+- Cases
+- Service requests
+- Support workflows
+
+CRM should show the customer support history.
+
+### Finance
+
+Source of truth for:
+
+- Accounting
+- Payments
+- Refund accounting
+- Receivables
+- Financial statements
+
+CRM may display authorized financial/customer-value information.
+
+### Partners & Suppliers
+
+Source of truth for:
+
+- Partner organizations
+- Supplier organizations
+- Partner relationships
+
+CRM should distinguish business customers from partners.
+
+### Marketing
+
+Source of truth for:
+
+- Campaign execution
+- Campaign assets
+- Campaign delivery
+
+CRM provides customer segmentation and relationship context to Marketing.
+
+---
+
+# 5. CUSTOMER IDENTITY MODEL
+
+Do not create a second customer login system.
+
+Use the centralized identity system.
+
+A customer may have:
+
+- Customer ID
+- Click account
+- Phone number
+- Email
+- Name
+- Profile
+- Multiple locations
+- Preferences
+- Communication permissions
+- Service history
+- Order history
+- Support history
+- Loyalty information
+
+Customer identity must remain unique.
+
+Do not create multiple customer records merely because the customer uses multiple Click services.
+
+---
+
+# 6. CUSTOMER TYPES
+
+Support configurable customer types:
+
+### Individual Customer
+
+A normal consumer.
+
+### Business Customer
+
+An organization purchasing through Click.
+
+### Enterprise Customer
+
+Large organization with multiple users/contacts.
+
+### Guest / Unregistered Customer
+
+Where supported by the platform.
+
+### Subscriber
+
+Customer with recurring subscription.
+
+### Member
+
+Customer participating in a membership/loyalty program.
+
+### High-Value Customer
+
+Based on configurable business criteria.
+
+### Dormant Customer
+
+Customer with no meaningful activity for a defined period.
+
+### Prospective Customer
+
+Customer relationship that has not yet converted.
+
+Do not confuse customer status with user authentication status.
+
+---
+
+# 7. CUSTOMER / CRM HOME
+
+Create a dedicated CRM Command Center.
+
+It should answer:
+
+> Who are our customers?
+> What are they doing?
+> What needs attention?
+> Which relationships are growing?
+> Which are declining?
+> Who needs follow-up?
+> What are customers saying?
+> Where are customers facing problems?
+> Which customers are at risk of leaving?
+> What opportunities exist?
+
+### CRM Pulse
+
+Show:
+
+- Total customers
+- Active customers
+- New customers
+- Returning customers
+- Dormant customers
+- High-value customers
+- New business accounts
+- Customer retention
+- Customer churn
+- Customer satisfaction
+- Open CRM activities
+- Follow-ups due
+- Escalated customers
+- Unresolved complaints
+- Subscription renewals
+- At-risk customers
+- Customer engagement
+- Customer lifetime value
+
+Metrics must be configurable.
+
+---
+
+# 8. MAIN NAVIGATION
+
+Create dedicated CRM navigation.
+
+## Overview
+
+- CRM Home
+- Customer Pulse
+- My Work
+- Customer Alerts
+- Follow-ups
+- CRM Calendar
+
+## Customers
+
+- Customer Directory
+- Customer Profiles
+- Customer 360
+- Business Accounts
+- Contacts
+- Households where applicable
+- Customer Relationships
+
+## Engagement
+
+- Interactions
+- Activities
+- Calls
+- Meetings
+- Messages
+- Emails
+- Notes
+- Follow-ups
+- Communication History
+
+## Customer Lifecycle
+
+- Prospects
+- New Customers
+- Active Customers
+- Growing Customers
+- At-Risk Customers
+- Dormant Customers
+- Churned Customers
+- Reactivation
+
+## Segmentation
+
+- Customer Segments
+- Dynamic Segments
+- Customer Groups
+- Business Segments
+- Behavioral Segments
+- Value Segments
+
+## Loyalty & Retention
+
+- Loyalty
+- Memberships
+- Rewards Integration
+- Retention
+- Churn Management
+- Win-Back
+- Customer Health
+
+## Feedback & Experience
+
+- Feedback
+- Surveys
+- Ratings
+- Reviews
+- NPS/CSAT where implemented
+- Customer Experience
+- Voice of Customer
+
+## Analytics
+
+- Customer Analytics
+- Customer Value
+- Retention Analytics
+- Churn Analytics
+- Engagement Analytics
+- Segment Analytics
+- Customer Journey Analytics
+- Service Usage Analytics
+
+## Administration
+
+- CRM Settings
+- Customer Fields
+- Lifecycle Rules
+- Segment Rules
+- Customer Scoring
+- Relationship Rules
+- Activity Types
+- Privacy & Consent Settings
+- Templates
+- Workflow Settings
+
+---
+
+# 9. CUSTOMER DIRECTORY
+
+Build a powerful enterprise customer directory.
+
+Support:
+
+- Search
+- Advanced filters
+- Saved views
+- Sorting
+- Bulk actions
+- Segmentation
+- Export based on permissions
+
+Columns may include:
+
+- Customer ID
+- Name
+- Type
+- Status
+- Location
+- Account owner
+- Segment
+- Last interaction
+- Last purchase
+- Lifetime value
+- Open cases
+- Subscription
+- Engagement
+- Customer health
+- Created date
+
+Do not display sensitive fields to unauthorized users.
+
+---
+
+# 10. CUSTOMER 360
+
+Customer 360 is one of the most important screens in the entire CRM.
+
+It should provide a unified view of the relationship.
+
+### Header
+
+Show:
+
+- Customer name
+- Customer ID
+- Customer type
+- Status
+- Profile image where available
+- Location
+- Account owner
+- Customer health
+- Important alerts
+- Quick actions
+
+### Tabs
+
+#### Overview
+
+- Customer summary
+- Relationship status
+- Key metrics
+- Recent activity
+- Important alerts
+- Current subscriptions
+- Open issues
+
+#### Profile
+
+- Personal/business information
+- Contact details
+- Locations
+- Preferences
+- Consent
+
+#### Commerce
+
+- Orders
+- Purchases
+- Spending summary
+- Products/services purchased
+- Cancellations
+- Returns
+- Refund history
+
+#### Services
+
+Show authorized history across Click services:
+
+- Ride
+- Food
+- Shopping
+- Services
+- Hotels
+- Pharmacy
+- Travel
+- Shows
+- Parcel
+- Other services
+
+Do not duplicate source records.
+
+#### Interactions
+
+- Calls
+- Meetings
+- Messages
+- Emails
+- Notes
+- Follow-ups
+
+#### Support
+
+Display linked support history from Customer Support.
+
+#### Loyalty
+
+- Points
+- Membership
+- Rewards
+- Benefits
+- Redemption history
+
+Use the centralized loyalty system if one exists.
+
+#### Subscriptions
+
+- Active subscriptions
+- Renewal
+- Status
+- History
+
+#### Feedback
+
+- Ratings
+- Reviews
+- Surveys
+- Complaints
+- Satisfaction indicators
+
+#### Relationships
+
+- Business relationships
+- Family/household relationships where explicitly supported
+- Account relationships
+- Authorized contacts
+
+#### Timeline
+
+Create a chronological customer relationship timeline.
+
+Example:
+
+Customer created
+→ First login
+→ First purchase
+→ Support request
+→ Subscription
+→ Repeat purchase
+→ Feedback
+→ Offer
+→ Renewal
+
+The timeline must use linked records, not duplicate full data.
+
+---
+
+# 11. CUSTOMER PROFILE
+
+Customer profile fields should support:
+
+### Basic
+
+- Customer ID
+- Name
+- Preferred name
+- Customer type
+- Status
+- Profile image
+- Date created
+
+### Contact
+
+- Phone
+- Email
+- Communication channels
+
+### Location
+
+- Saved locations
+- Primary location
+- Billing location where applicable
+- Delivery/service locations
+
+### Preferences
+
+- Preferred language
+- Preferred communication channel
+- Service preferences
+- Notification preferences
+- Marketing preferences
+
+### Relationship
+
+- Account owner
+- Segment
+- Customer lifecycle stage
+- Customer health
+- Tags
+
+Sensitive information must be permission controlled.
+
+---
+
+# 12. CUSTOMER LIFECYCLE
+
+Create a configurable customer lifecycle.
+
+Example:
+
+Prospect
+→ Registered
+→ First-Time Customer
+→ Active Customer
+→ Repeat Customer
+→ Loyal Customer
+→ High-Value Customer
+→ At Risk
+→ Dormant
+→ Reactivated
+→ Churned
+
+Do not make lifecycle status permanently hard-coded.
+
+Allow authorized administrators to configure rules.
+
+---
+
+# 13. CUSTOMER ONBOARDING
+
+Track customer onboarding where relevant.
+
+Examples:
+
+- Account creation
+- Profile completion
+- Identity verification where required
+- Location setup
+- Preferences
+- First transaction
+- First service usage
+- Subscription
+- Membership
+
+Track onboarding completion.
+
+Identify onboarding drop-off.
+
+---
+
+# 14. CUSTOMER ACTIVITIES
+
+CRM activities should include:
+
+- Call
+- Meeting
+- Email
+- Message
+- Follow-up
+- Note
+- Task
+- Customer visit
+- Business review
+- Account review
+- Escalation
+
+Every activity should support:
+
+- Customer
+- Owner
+- Type
+- Date/time
+- Status
+- Notes
+- Next action
+- Attachments
+- Related opportunity/order/case where applicable
+
+---
+
+# 15. CUSTOMER INTERACTION HISTORY
+
+Create a unified interaction history.
+
+Include authorized interactions from:
+
+- App
+- Website
+- Calls
+- Email
+- Support
+- Sales
+- Partner interactions where appropriate
+- Service interactions
+- Notifications
+- Campaign engagement
+
+Do not duplicate message content unnecessarily.
+
+Reference the originating system.
+
+---
+
+# 16. ACCOUNT MANAGEMENT
+
+For B2B customers, support account management.
+
+Account fields:
+
+- Organization
+- Account ID
+- Industry
+- Business type
+- Size
+- Locations
+- Account owner
+- Contacts
+- Decision makers
+- Billing information
+- Contracts
+- Commercial relationship
+- Orders
+- Revenue/value
+- Open opportunities
+- Support cases
+- Health score
+
+---
+
+# 17. CONTACT MANAGEMENT
+
+One business account may have multiple contacts.
+
+Support:
+
+- Contact
+- Job title
+- Department
+- Role
+- Decision authority
+- Contact preferences
+- Relationship to account
+- Communication history
+
+Possible relationship roles:
+
+- Owner
+- Buyer
+- Procurement
+- Finance
+- Approver
+- Decision Maker
+- User
+- Technical Contact
+- Support Contact
+
+---
+
+# 18. CUSTOMER RELATIONSHIPS
+
+Support relationship mapping.
+
+Example:
+
+Organization
+→ Account
+→ Contacts
+→ Decision Makers
+→ Locations
+→ Departments
+
+For individual customers:
+
+Customer
+→ Household where explicitly supported
+→ Saved locations
+→ Authorized relationships
+
+Do not infer sensitive personal relationships automatically.
+
+---
+
+# 19. CUSTOMER SEGMENTATION
+
+Build powerful segmentation.
+
+### Static segments
+
+Manually managed groups.
+
+### Dynamic segments
+
+Automatically updated based on business rules.
+
+Examples:
+
+- New customers
+- Repeat customers
+- High-value
+- Low engagement
+- Dormant
+- At risk
+- Frequent food users
+- Frequent ride users
+- Service customers
+- Business customers
+- Subscription customers
+- Location-based groups
+- Product-category buyers
+
+Segments must respect privacy and authorization.
+
+---
+
+# 20. CUSTOMER VALUE
+
+Track customer value using configurable metrics.
+
+Possible metrics:
+
+- Total purchase value
+- Number of orders
+- Purchase frequency
+- Average order value
+- Recency
+- Retention
+- Subscription value
+- Service usage
+
+Do not incorrectly treat total customer transaction value as Click revenue.
+
+CRM can show:
+
+**Customer Transaction Value**
+
+while Finance remains the source of truth for:
+
+**Accounting Revenue.**
+
+---
+
+# 21. CUSTOMER HEALTH SCORE
+
+Create configurable customer health scoring.
+
+Possible inputs:
+
+- Recent activity
+- Purchase frequency
+- Support issues
+- Satisfaction
+- Subscription status
+- Engagement
+- Payment behavior where permitted
+- Product/service usage
+- Relationship activity
+
+Example:
+
+Healthy
+→ Stable
+→ Attention Needed
+→ At Risk
+→ Critical
+
+Health score must be explainable.
+
+Do not use opaque AI scoring for critical decisions without explanation.
+
+---
+
+# 22. CUSTOMER RETENTION
+
+Track:
+
+- Retention rate
+- Repeat purchase rate
+- Customer activity
+- Churn
+- Reactivation
+- Renewal
+- Engagement
+
+Create retention workflows.
+
+Example:
+
+Customer becomes inactive
+→ CRM identifies risk
+→ creates follow-up
+→ marketing may create authorized campaign
+→ customer re-engages
+→ status updates
+
+Do not automatically send communications without required consent and campaign controls.
+
+---
+
+# 23. CHURN MANAGEMENT
+
+Identify customers who may be leaving.
+
+Signals may include:
+
+- Reduced usage
+- No recent purchase
+- Subscription cancellation
+- Negative feedback
+- Repeated unresolved support cases
+- Declining engagement
+
+Actions:
+
+- Review
+- Follow-up
+- Service recovery
+- Offer recommendation
+- Re-engagement campaign
+
+AI may recommend actions.
+
+AI must not automatically make sensitive customer decisions.
+
+---
+
+# 24. WIN-BACK
+
+Support customer reactivation.
+
+Track:
+
+- Churn reason
+- Previous value
+- Previous services
+- Last activity
+- Re-engagement attempt
+- Offer
+- Result
+
+Do not create duplicate campaign records if Marketing owns campaigns.
+
+CRM should provide the customer relationship context.
+
+---
+
+# 25. CUSTOMER FEEDBACK
+
+Centralize authorized customer feedback references.
+
+Support:
+
+- Rating
+- Review
+- Survey
+- Complaint
+- Suggestion
+- Praise
+- Feature request
+- Service feedback
+
+Classify:
+
+- Product
+- Service
+- Delivery
+- Partner
+- App
+- Payment
+- Support
+- Pricing
+- Other
+
+Customer Support remains the source of truth for formal support cases.
+
+---
+
+# 26. VOICE OF CUSTOMER
+
+Create a Voice of Customer workspace.
+
+Aggregate authorized insights from:
+
+- Reviews
+- Ratings
+- Surveys
+- Support
+- Feedback
+- Social/customer channels where integrated
+
+Show:
+
+- Common complaints
+- Common requests
+- Positive themes
+- Negative themes
+- Service problems
+- Product problems
+- Partner issues
+- Emerging trends
+
+AI may summarize themes but must preserve links to source records.
+
+---
+
+# 27. CUSTOMER EXPERIENCE
+
+Track customer experience across the Click ecosystem.
+
+Possible journey:
+
+Discovery
+→ Registration
+→ Search
+→ Purchase
+→ Payment
+→ Fulfillment
+→ Service
+→ Support
+→ Feedback
+→ Repeat usage
+
+Identify friction points.
+
+Examples:
+
+- Registration abandonment
+- Checkout abandonment
+- Payment failures
+- Delivery complaints
+- Repeated support contact
+- Cancellation
+- Poor ratings
+
+---
+
+# 28. CUSTOMER JOURNEY
+
+Create journey visualization.
+
+Customer journey should be built from existing events.
+
+Example:
+
+Customer Created
+↓
+First Login
+↓
+First Search
+↓
+First Cart
+↓
+First Order
+↓
+Payment
+↓
+Delivery
+↓
+Review
+↓
+Repeat Order
+↓
+Subscription
+↓
+Loyalty
+
+Do not store unnecessary duplicate event data if the platform event system already exists.
+
+---
+
+# 29. CUSTOMER COMMUNICATION PREFERENCES
+
+Track:
+
+- Preferred language
+- Preferred channel
+- Promotional preferences
+- Transactional notification preferences
+- Service notifications
+- Email preference
+- SMS preference
+- Push preference
+- Contact preferences
+
+Respect applicable consent and privacy requirements.
+
+Transactional communications and marketing communications must be distinguishable.
+
+---
+
+# 30. CONSENT & PRIVACY
+
+This is mandatory.
+
+Track consent where legally and operationally required.
+
+Examples:
+
+- Marketing consent
+- Email consent
+- SMS consent
+- Push consent
+- Personalization consent where applicable
+- Data-processing preferences where applicable
+
+Support:
+
+- Consent granted
+- Consent withdrawn
+- Timestamp
+- Source
+- Policy/version
+- Purpose
+
+Do not assume consent simply because a customer has an account.
+
+---
+
+# 31. CUSTOMER DATA PRIVACY
+
+Protect:
+
+- Phone
+- Email
+- Address
+- Payment-related references
+- Identity information
+- Personal preferences
+- Sensitive customer information where applicable
+
+Use:
+
+- Field-level access
+- Role-level access
+- Organization scope
+- Masking
+- Audit
+- Export restrictions
+
+Do not allow customer data to leak through:
+
+- Search
+- AI
+- Reports
+- Exports
+- Notifications
+- APIs
+- URLs
+
+---
+
+# 32. CUSTOMER SERVICE INTEGRATION
+
+CRM must connect to Customer Support.
+
+Customer 360 should display:
+
+- Open cases
+- Closed cases
+- Complaint history
+- SLA status
+- Escalations
+- Resolution history
+
+But do not recreate the support ticket system.
+
+Support owns the case.
+
+CRM owns the relationship context.
+
+---
+
+# 33. SALES INTEGRATION
+
+Integrate with Sales & Commerce.
+
+Display:
+
+- Leads
+- Opportunities
+- Quotes
+- Orders
+- Sales activities
+- Purchase history
+
+Sales & Commerce remains the source of truth for the actual sales pipeline and transactions.
+
+CRM provides the broader relationship context.
+
+---
+
+# 34. MARKETING INTEGRATION
+
+CRM should provide:
+
+- Customer segments
+- Customer preferences
+- Engagement data
+- Customer lifecycle
+- Customer value
+- Retention status
+
+Marketing remains responsible for:
+
+- Campaign creation
+- Campaign execution
+- Campaign assets
+- Campaign delivery
+
+Do not create a duplicate marketing campaign system.
+
+---
+
+# 35. LOYALTY INTEGRATION
+
+If Click has a Loyalty module, CRM should display:
+
+- Points
+- Tier
+- Rewards
+- Membership
+- Redemptions
+- Benefits
+
+CRM should not duplicate the loyalty ledger.
+
+---
+
+# 36. SUBSCRIPTION INTEGRATION
+
+Display:
+
+- Active subscription
+- Plan
+- Renewal
+- Usage
+- Status
+- Cancellation
+- Subscription history
+
+Subscription ownership remains with the appropriate Commerce/Billing system.
+
+---
+
+# 37. CLICK ECOSYSTEM CUSTOMER VIEW
+
+A major advantage of Click is the ability to understand customer relationships across services.
+
+Customer 360 should show authorized usage such as:
+
+### Ride
+
+- Ride history
+- Usage frequency
+- Service satisfaction
+
+### Food
+
+- Orders
+- Frequency
+- Favorite categories
+
+### Services
+
+- Bookings
+- Usage
+- Reviews
+
+### Hotel
+
+- Bookings
+- Stay history
+
+### Travel
+
+- Bookings
+- Trips
+
+### Shows
+
+- Tickets
+- Attendance/history
+
+### Shop
+
+- Purchases
+
+### Pharmacy
+
+- Orders and transaction references subject to strict privacy and applicable legal requirements
+
+### Parcel
+
+- Shipments
+
+Do not expose sensitive service information to employees who do not have a legitimate business need.
+
+---
+
+# 38. CUSTOMER ACCOUNT OWNERS
+
+For B2B and managed relationships, support:
+
+- Account owner
+- Relationship manager
+- Sales owner
+- Support owner
+- Customer success owner
+
+Do not duplicate employee identities.
+
+Use the centralized employee/identity system.
+
+---
+
+# 39. CUSTOMER SUCCESS
+
+Create a Customer Success capability for applicable business customers/subscribers.
+
+Track:
+
+- Onboarding
+- Adoption
+- Usage
+- Health
+- Goals
+- Reviews
+- Renewal
+- Expansion opportunity
+- Risk
+- Success plans
+
+Customer Success is relationship management, not accounting or sales replacement.
+
+---
+
+# 40. CUSTOMER TASKS
+
+CRM users should have:
+
+- Follow-ups
+- Customer review tasks
+- Renewal reminders
+- Risk reviews
+- Account reviews
+- Feedback follow-ups
+- Service recovery tasks
+
+Support:
+
+- Due date
+- Priority
+- Owner
+- Customer
+- Related record
+- Status
+- Reminder
+
+---
+
+# 41. CUSTOMER CALENDAR
+
+Show:
+
+- Follow-ups
+- Meetings
+- Reviews
+- Renewals
+- Customer visits
+- Account reviews
+- Important customer dates where legitimately collected
+
+Integrate with existing calendar infrastructure.
+
+---
+
+# 42. CUSTOMER ALERTS
+
+Examples:
+
+- High-value customer at risk
+- Major complaint
+- Renewal approaching
+- Customer inactive
+- Repeated failed transactions
+- Significant negative feedback
+- Contract nearing expiry
+- Unresolved escalation
+- Important business account change
+
+Alerts must be permission-aware.
+
+---
+
+# 43. CUSTOMER NOTES
+
+Support structured and unstructured notes.
+
+Notes must have:
+
+- Author
+- Date
+- Customer
+- Related record
+- Visibility
+- Confidentiality level
+
+Confidential notes must not be visible to ordinary users.
+
+---
+
+# 44. CUSTOMER DOCUMENTS
+
+Use the centralized Document Management system.
+
+Documents may include:
+
+- Business agreements
+- Customer-provided documents
+- Account documents
+- Service documents
+- Relationship documents
+
+Do not create a duplicate document storage system.
+
+---
+
+# 45. CUSTOMER COMMUNICATION LOG
+
+Record authorized references to:
+
+- Calls
+- Emails
+- Messages
+- Support communication
+- Sales communication
+- Service communication
+
+Where message content is sensitive, enforce strict access.
+
+---
+
+# 46. CUSTOMER SCORING
+
+Support configurable business scoring.
+
+Possible scores:
+
+- Engagement score
+- Loyalty score
+- Customer health
+- Retention risk
+- Customer value
+- Service adoption
+
+Every score should provide:
+
+- Definition
+- Inputs
+- Calculation date
+- Version
+- Explanation
+
+Do not allow users to manipulate scores without authorization.
+
+---
+
+# 47. AI FOR CRM
+
+Integrate with the existing Click AI foundation.
+
+AI may assist with:
+
+- Customer 360 summaries
+- Relationship summaries
+- Customer segmentation suggestions
+- Churn-risk identification
+- Customer health insights
+- Next-best-action suggestions
+- Follow-up recommendations
+- Feedback summarization
+- Voice-of-customer analysis
+- Customer journey analysis
+- Account summaries
+- Renewal risk
+- Service usage insights
+- Customer support context summarization
+
+AI must not:
+
+- Reveal restricted customer information
+- Change permissions
+- Send unauthorized marketing
+- Make irreversible customer decisions
+- Delete customer records
+- Modify consent
+- Change financial records
+- Approve refunds
+- Make discriminatory or sensitive decisions
+- Bypass access controls
+
+Every AI response must respect the same permissions as the user.
+
+---
+
+# 48. CUSTOMER SEARCH
+
+Global search should support:
+
+- Customer ID
+- Name
+- Phone
+- Email
+- Business account
+- Organization
+- Contact
+- Order reference
+- Subscription
+- Support case
+- CRM activity
+
+Search must be permission-aware.
+
+Masked fields should remain masked in search results.
+
+---
+
+# 49. CRM ANALYTICS
+
+Create:
+
+### Customer Growth
+
+- New customers
+- Active customers
+- Returning customers
+- Growth rate
+
+### Retention
+
+- Retention
+- Churn
+- Reactivation
+- Repeat usage
+
+### Engagement
+
+- Active users
+- Frequency
+- Service adoption
+- Interaction rate
+
+### Value
+
+- Customer transaction value
+- Average customer value
+- Purchase frequency
+- Lifetime value estimates
+
+### Experience
+
+- Satisfaction
+- Ratings
+- Complaints
+- Resolution trends
+
+### Ecosystem
+
+- Services used per customer
+- Cross-service adoption
+- Customer journey
+- Customer segment behavior
+
+---
+
+# 50. CUSTOMER LIFETIME VALUE
+
+Support configurable LTV calculation.
+
+Possible inputs:
+
+- Historical transactions
+- Purchase frequency
+- Retention
+- Subscription
+- Margin data where legitimately available
+
+Clearly distinguish:
+
+**Customer transaction value**
+
+from:
+
+**Click accounting revenue**
+
+from:
+
+**Customer lifetime value estimate**
+
+Do not present an estimate as an audited financial number.
+
+---
+
+# 51. CUSTOMER SEGMENT ANALYTICS
+
+Analyze:
+
+- Segment size
+- Growth
+- Value
+- Retention
+- Engagement
+- Churn
+- Service adoption
+
+Allow drill-down to authorized customer records.
+
+---
+
+# 52. CUSTOMER SUCCESS ANALYTICS
+
+For managed customers:
+
+- Accounts managed
+- Healthy accounts
+- At-risk accounts
+- Renewal rate
+- Expansion
+- Engagement
+- Open issues
+- Customer health trends
+
+---
+
+# 53. WORKFLOWS
+
+Use the centralized workflow engine.
+
+Examples:
+
+### New High-Value Customer
+
+Customer qualifies
+→ CRM detects
+→ account owner assigned
+→ onboarding task
+→ follow-up
+→ review
+
+### At-Risk Customer
+
+Risk detected
+→ alert
+→ task
+→ customer review
+→ action
+→ outcome
+
+### Renewal
+
+Renewal approaching
+→ notification
+→ review
+→ engagement
+→ renewal
+
+### Complaint
+
+Feedback/issue detected
+→ Support case
+→ CRM relationship alert
+→ resolution
+→ follow-up
+→ health update
+
+---
+
+# 54. APPROVALS
+
+Use centralized approvals where required.
+
+Examples:
+
+- Customer account ownership changes
+- Sensitive data access
+- Special customer treatment
+- High-value relationship actions
+- Customer data exports
+- Exceptional retention offers
+
+Do not create another approval engine.
+
+---
+
+# 55. CUSTOMER DATA EXPORT
+
+Exports must be tightly controlled.
+
+Support:
+
+- Approved export fields
+- Purpose
+- User
+- Scope
+- Timestamp
+- Audit trail
+
+Do not allow unrestricted bulk export of customer personal information.
+
+---
+
+# 56. CUSTOMER MERGE & DUPLICATE MANAGEMENT
+
+This is essential.
+
+Detect possible duplicate customer records based on permitted data.
+
+Examples:
+
+- Same verified phone
+- Same verified email
+- Matching business identity
+- Similar organization data
+
+Do not automatically merge high-risk records.
+
+Provide:
+
+Potential Duplicate
+→ Review
+→ Compare
+→ Approve Merge
+→ Audit
+
+Merging must preserve relationship history.
+
+---
+
+# 57. CUSTOMER DEACTIVATION / DELETION
+
+Do not simply delete customer records.
+
+Support configurable lifecycle states:
+
+- Active
+- Inactive
+- Suspended
+- Restricted
+- Dormant
+- Churned
+- Deactivated
+
+Where deletion is legally required/allowed, follow the applicable data-retention and deletion process.
+
+Preserve required business records according to applicable requirements.
+
+---
+
+# 58. CUSTOMER SECURITY
+
+Test for:
+
+- Unauthorized customer access
+- Cross-organization leakage
+- Cross-employee leakage
+- Direct URL access
+- API bypass
+- Search leakage
+- AI leakage
+- Export leakage
+- Notification leakage
+- Bulk-download leakage
+
+Customer permissions must be enforced server-side, not only in the UI.
+
+---
+
+# 59. ROLE & PERMISSION EXAMPLES
+
+Potential CRM roles:
+
+- Chief Customer Officer
+- CRM Director
+- CRM Manager
+- Customer Success Manager
+- Account Manager
+- Relationship Manager
+- Sales User
+- Customer Support User
+- Marketing User
+- CRM Analyst
+- Executive
+- Administrator
+
+Permissions:
+
+- View Customer
+- Create Customer
+- Edit Customer
+- View Customer 360
+- Manage Accounts
+- Manage Contacts
+- Manage Activities
+- Manage Segments
+- Manage Customer Health
+- Manage Retention
+- View Analytics
+- Export
+- Manage CRM Settings
+
+Scope:
+
+- Organization
+- Business Unit
+- Region
+- State
+- City
+- Branch
+- Territory
+- Assigned Customers
+- Own Accounts
+
+Use the centralized Identity & Access module.
+
+---
+
+# 60. SEGREGATION OF DUTIES
+
+A CRM user should not automatically have authority to:
+
+- Export all customer data
+- Change customer consent
+- Change financial records
+- Approve refunds
+- Change customer permissions
+- Delete customer history
+- Change security controls
+
+Sensitive operations require appropriate authorization.
+
+---
+
+# 61. AUDIT
+
+Audit:
+
+- Customer creation
+- Customer edits
+- Account changes
+- Contact changes
+- Segment changes
+- Customer status
+- Health score changes
+- Consent changes
+- Data exports
+- Customer merges
+- Sensitive record access where required
+- Notes
+- Assignments
+- Workflow changes
+- Administrative changes
+
+Audit records must be immutable to normal users.
+
+---
+
+# 62. NOTIFICATIONS
+
+Use the centralized notification system.
+
+Examples:
+
+- Follow-up due
+- New customer assigned
+- At-risk customer
+- Renewal approaching
+- High-priority complaint
+- Customer escalation
+- Important feedback
+- Customer account change
+- Approval required
+- Customer success task
+
+Do not create a duplicate notification service.
+
+---
+
+# 63. MULTI-ORGANIZATION SUPPORT
+
+CRM must support:
+
+- Multiple Click legal entities
+- Business units
+- Regions
+- Locations
+- Territories
+- Customer ownership
+
+Users should only see customers permitted by their scope.
+
+---
+
+# 64. INTERNATIONALIZATION
+
+CRM should be ready for:
+
+- Multiple languages
+- Multiple currencies
+- Regional date/time
+- Regional address formats
+
+Customer language preference should be stored where appropriate.
+
+---
+
+# 65. CUSTOMER DATA MODEL
+
+Reuse existing master entities.
+
+Conceptually:
+
+User / Identity
+→ Customer Profile
+→ Customer Account
+→ Contacts
+→ Relationships
+→ Segments
+→ Activities
+→ Interactions
+→ Customer Lifecycle
+→ Customer Health
+→ Customer Value
+→ Feedback References
+→ Support References
+→ Sales References
+→ Order References
+→ Subscription References
+→ Loyalty References
+
+Do not duplicate the underlying records.
+
+---
+
+# 66. CRM EVENT INTEGRATION
+
+Consume platform events such as:
+
+- CustomerCreated
+- CustomerUpdated
+- CustomerRegistered
+- OrderCreated
+- OrderCompleted
+- OrderCancelled
+- SupportCaseCreated
+- SupportCaseResolved
+- SubscriptionCreated
+- SubscriptionRenewed
+- SubscriptionCancelled
+- FeedbackSubmitted
+- ReviewSubmitted
+- PaymentCompleted where permitted
+- CustomerInactive
+- CustomerReactivated
+
+Use the existing event architecture.
+
+---
+
+# 67. CUSTOMER DATA QUALITY
+
+Create data-quality monitoring for:
+
+- Duplicate customers
+- Missing contact information
+- Invalid email
+- Invalid phone
+- Conflicting customer information
+- Missing consent where required
+- Stale customer information
+- Duplicate business contacts
+
+Provide data-quality workflows.
+
+---
+
+# 68. CUSTOMER RELATIONSHIP OWNERSHIP
+
+For managed accounts, define:
+
+- Primary owner
+- Backup owner
+- Sales owner
+- Customer Success owner
+- Support owner
+
+Changes must be auditable.
+
+Avoid ownership conflicts.
+
+---
+
+# 69. CUSTOMER HEALTH & RISK
+
+Customer risk should include:
+
+- Churn risk
+- Service dissatisfaction
+- Support escalation
+- Payment-related risk where permitted
+- Account inactivity
+- Renewal risk
+- Relationship risk
+
+Do not treat a risk score as a factual accusation.
+
+---
+
+# 70. CUSTOMER EXPERIENCE RECOVERY
+
+For serious service problems, CRM may coordinate relationship recovery:
+
+Issue
+→ Support Resolution
+→ Customer Health Review
+→ Account Owner
+→ Recovery Action
+→ Follow-up
+→ Outcome
+
+Any compensation/refund must go through the appropriate Commerce/Finance authorization.
+
+---
+
+# 71. BUSINESS CUSTOMER MANAGEMENT
+
+For enterprise customers, provide:
+
+- Account hierarchy
+- Parent organization
+- Subsidiaries
+- Locations
+- Contacts
+- Contracts
+- Opportunities
+- Orders
+- Support
+- Renewals
+- Customer health
+- Account plans
+- Reviews
+
+Support parent-child business relationships.
+
+---
+
+# 72. ACCOUNT PLANS
+
+For strategic business customers, support:
+
+- Customer goals
+- Business objectives
+- Current services
+- Expansion opportunities
+- Risks
+- Key contacts
+- Review dates
+- Success measures
+- Action plans
+
+---
+
+# 73. CUSTOMER REVIEWS
+
+Support scheduled business reviews for important accounts.
+
+Include:
+
+- Performance
+- Usage
+- Satisfaction
+- Issues
+- Opportunities
+- Renewal
+- Next steps
+
+---
+
+# 74. CUSTOMER PORTAL / CUSTOMER APP INTEGRATION
+
+CRM must integrate with the Click Customer App.
+
+The customer app remains responsible for customer-facing UX.
+
+CRM provides authorized business context.
+
+Do not create a second customer profile system.
+
+Changes from the customer app should flow through centralized APIs/events.
+
+---
+
+# 75. PARTNER VISIBILITY
+
+Where appropriate, CRM may show customer interactions involving partners.
+
+Example:
+
+Customer
+→ Restaurant Partner
+→ Food Order
+→ Support Issue
+
+But partner users must only see information explicitly permitted to them.
+
+Do not expose the customer's entire Click ecosystem history to a partner.
+
+---
+
+# 76. CUSTOMER PRIVACY BY DEFAULT
+
+The system should follow:
+
+- Least privilege
+- Purpose limitation
+- Data minimization
+- Need-to-know access
+- Auditability
+- Consent management
+- Secure APIs
+- Secure exports
+
+Do not make every CRM employee capable of viewing every customer field.
+
+---
+
+# 77. PERFORMANCE
+
+CRM may eventually contain millions of customer records.
+
+Design for scale.
+
+Use:
+
+- Pagination
+- Indexed search
+- Server-side filtering
+- Efficient queries
+- Caching where appropriate
+- Lazy loading
+- Aggregation
+- Background processing for heavy analytics
+
+Do not load entire customer databases into the browser.
+
+---
+
+# 78. UI/UX
+
+Use the existing Business OS design system.
+
+CRM should feel like a serious enterprise application.
+
+Use:
+
+- Data tables
+- Customer 360
+- Timelines
+- Detail pages
+- Side panels
+- Advanced filters
+- Saved views
+- Segmentation builders
+- Kanban where useful
+- Charts
+- Customer health indicators
+- Relationship maps where useful
+- Activity timelines
+- Bulk actions
+
+Do not turn CRM into a generic card dashboard.
+
+---
+
+# 79. EMPTY / ERROR / LOADING STATES
+
+Every screen must support:
+
+- Loading
+- Empty
+- Error
+- No permission
+- No results
+- Partial data
+- Retry
+
+Never display fabricated customer metrics.
+
+---
+
+# 80. DEVELOPMENT DATA
+
+If seed data is required:
+
+- Clearly mark it as development/test data.
+- Use realistic customer relationships.
+- Include multiple customer types.
+- Include realistic lifecycle stages.
+- Include linked orders/support/sales references.
+- Never mix test data into production.
+
+---
+
+# 81. TESTING
+
+### Customer
+
+Test:
+
+- Customer creation
+- Customer profile
+- Customer 360
+- Account
+- Contact
+- Segmentation
+- Lifecycle
+- Health
+- Activities
+- Feedback
+- Retention
+
+### Integration
+
+Test:
+
+CRM
+→ Sales
+
+CRM
+→ Orders
+
+CRM
+→ Support
+
+CRM
+→ Marketing
+
+CRM
+→ Loyalty
+
+CRM
+→ Subscriptions
+
+CRM
+→ Finance references
+
+CRM
+→ Customer App
+
+### Security
+
+Test:
+
+- Unauthorized customer access
+- Direct URL access
+- API access
+- Search leakage
+- AI leakage
+- Export leakage
+- Notification leakage
+- Cross-organization access
+- Partner access
+
+### Privacy
+
+Test:
+
+- Consent
+- Data masking
+- Restricted fields
+- Export permissions
+- Data retention
+- Deactivation
+- Duplicate merge
+
+---
+
+# 82. FINAL ACCEPTANCE CRITERIA
+
+The Customer / CRM module is complete only when:
+
+- It provides a complete Customer 360.
+- It supports individual and business customers.
+- It supports customer lifecycle management.
+- It supports account/contact management.
+- It supports activities and interactions.
+- It supports segmentation.
+- It supports customer health.
+- It supports retention and churn management.
+- It supports customer feedback and Voice of Customer.
+- It supports customer experience analysis.
+- It supports customer value analysis.
+- It supports customer success.
+- It integrates with Sales & Commerce.
+- It integrates with Orders.
+- It integrates with Customer Support.
+- It integrates with Marketing.
+- It integrates with Loyalty.
+- It integrates with Subscriptions.
+- It integrates with the Click Customer App.
+- It uses centralized Identity & Access.
+- It uses centralized notifications.
+- It uses centralized audit.
+- It uses centralized documents.
+- It uses centralized search.
+- It does not duplicate customer identity.
+- It does not duplicate orders.
+- It does not duplicate support cases.
+- It does not duplicate sales transactions.
+- It does not duplicate financial records.
+- It enforces privacy and permission boundaries.
+- It supports enterprise-scale data.
+- It supports AI without allowing AI to bypass permissions.
+- It provides actionable relationship intelligence rather than just displaying customer records.
+
+# MOST IMPORTANT CRM RULE
+
+**Customer / CRM is the relationship layer, not the transaction-accounting layer.**
+
+CRM should answer:
+
+> **Who is this customer, what is our relationship with them, what have they experienced, what do they need, how healthy is the relationship, and what should the business do next?**
+
+Sales & Commerce answers:
+
+> **What are we selling, at what commercial terms, and what transaction is being created?**
+
+Finance answers:
+
+> **What is the official financial impact and accounting treatment?**
+
+Customer Support answers:
+
+> **What service issue/case is being handled and how is it resolved?**
+
+Orders/Fulfillment answers:
+
+> **What happened to the actual order/service execution?**
+
+Keep these boundaries intact throughout implementation.

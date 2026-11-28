@@ -1,0 +1,2675 @@
+# Click Business OS — Module 12: Operations
+
+## 1. MODULE OBJECTIVE
+
+Build an enterprise-grade **Operations** module for Click Business OS.
+
+Operations is the central **execution, coordination, control and continuous-improvement layer** for Click's day-to-day business activities.
+
+It must manage:
+
+- Business operations
+- Operational processes
+- Service operations
+- Daily operating plans
+- Work queues
+- Operational tasks
+- Capacity
+- Scheduling
+- Resource allocation
+- Operational locations
+- Branch operations
+- Field operations
+- Service delivery
+- Operational workflows
+- SOPs
+- Checklists
+- Quality control
+- SLAs
+- Operational incidents
+- Exceptions
+- Escalations
+- Business continuity
+- Operational risks
+- Operational compliance
+- Inspections
+- Audits
+- Operational performance
+- Productivity
+- Process improvement
+- Continuous improvement
+- Operational analytics
+- Control Tower functionality
+
+This must be a **full enterprise Operations platform**, not a generic task-management page or dashboard.
+
+---
+
+# 2. CRITICAL OPERATIONS PRINCIPLE
+
+Operations should answer:
+
+> **What needs to happen, where, when, by whom, with what resources, according to which process, and is it happening correctly?**
+
+Operations is responsible for **execution and operational control**.
+
+It is NOT automatically the source of truth for:
+
+- Employees → People & HR
+- Permissions → Identity & Access
+- Accounting → Finance
+- Procurement → Procurement
+- Stock → Inventory & Warehouse
+- Transportation → Supply Chain & Logistics
+- Customers → Customer / CRM
+- Sales transactions → Sales & Commerce
+- Support cases → Customer Support
+- Partners → Partners & Suppliers
+- Products → Catalog
+- Contracts → Contract Management
+
+Operations coordinates these systems.
+
+---
+
+# 3. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything:
+
+1. Inspect the entire existing Click Business OS.
+2. Understand:
+   - Frontend
+   - Backend
+   - Database
+   - API architecture
+   - Authentication
+   - Identity
+   - Roles
+   - Permissions
+   - Organization hierarchy
+   - People & HR
+   - Finance
+   - Procurement
+   - Inventory
+   - Supply Chain & Logistics
+   - Partners & Suppliers
+   - Sales & Commerce
+   - Customer / CRM
+   - Marketing
+   - Customer Support
+   - Catalog
+   - Documents
+   - Notifications
+   - Search
+   - Audit
+   - AI
+   - Analytics
+3. Reuse existing systems.
+4. Do not create duplicate:
+   - Employees
+   - Users
+   - Partners
+   - Customers
+   - Inventory
+   - Orders
+   - Shipments
+   - Financial records
+   - Support cases
+   - Authentication
+   - Permissions
+   - Notifications
+   - Documents
+   - Audit logs
+5. Operations should reference existing master records.
+
+---
+
+# 4. OPERATIONS POSITION IN THE BUSINESS OS
+
+Operations sits at the center of execution.
+
+### High-level flow
+
+Business Objective
+↓
+Process
+↓
+Plan
+↓
+Capacity
+↓
+Schedule
+↓
+Work Assignment
+↓
+Execution
+↓
+Quality Check
+↓
+Completion
+↓
+Exception / Incident if needed
+↓
+Measurement
+↓
+Improvement
+
+Operations connects:
+
+People & HR
+→ Operations
+
+Sales & Commerce
+→ Operations
+
+Customer / CRM
+→ Operations
+
+Partners & Suppliers
+→ Operations
+
+Inventory & Warehouse
+→ Operations
+
+Supply Chain & Logistics
+→ Operations
+
+Procurement
+→ Operations
+
+Finance
+→ Operations
+
+Customer Support
+→ Operations
+
+Operations
+→ Analytics / Executive Intelligence
+
+---
+
+# 5. OPERATIONS HOME / CONTROL CENTER
+
+Create a dedicated **Operations Control Center**.
+
+This should be an operational command center, not a generic analytics dashboard.
+
+It should answer immediately:
+
+- What is happening now?
+- What is scheduled?
+- What is delayed?
+- What is blocked?
+- What requires attention?
+- Where are capacity problems?
+- Which locations have issues?
+- Which services are underperforming?
+- Which SLAs are at risk?
+- Which incidents are open?
+- Which tasks are overdue?
+- Which processes are failing?
+- What needs escalation?
+
+---
+
+# 6. OPERATIONS PULSE
+
+Show configurable real-time or near-real-time metrics:
+
+- Active operations
+- Scheduled operations
+- Completed operations
+- Delayed operations
+- Blocked operations
+- Open incidents
+- Critical incidents
+- SLA breaches
+- SLA risks
+- Open exceptions
+- Overdue tasks
+- Capacity utilization
+- Resource utilization
+- Service completion rate
+- First-time-right rate
+- Operational error rate
+- Productivity
+- Quality score
+- Customer-impacting incidents
+- Partner-impacting incidents
+- Location status
+
+Do not fabricate real-time data.
+
+Clearly indicate data freshness.
+
+---
+
+# 7. MAIN NAVIGATION
+
+Create dedicated Operations navigation.
+
+## Overview
+- Operations Home
+- Control Center
+- Daily Operations
+- My Work
+- Alerts
+- Exceptions
+- Approvals
+- Operations Calendar
+
+## Planning
+- Operational Planning
+- Capacity Planning
+- Demand Planning Integration
+- Workforce Capacity
+- Resource Planning
+- Location Planning
+- Operating Plans
+
+## Execution
+- Work Queue
+- Tasks
+- Work Orders
+- Service Operations
+- Operational Activities
+- Assignments
+- Schedules
+- Dispatch Requests
+
+## Field Operations
+- Field Operations
+- Field Teams
+- Field Assignments
+- Site Visits
+- Inspections
+- Checklists
+- Proof of Work
+- Field Incidents
+
+## Locations
+- Locations
+- Branch Operations
+- Facility Operations
+- Opening/Closing
+- Daily Checklists
+- Operational Readiness
+
+## Process Management
+- Processes
+- SOPs
+- Workflows
+- Checklists
+- Process Versions
+- Process Compliance
+
+## Quality & Compliance
+- Quality Control
+- Inspections
+- Operational Audits
+- SLA Management
+- Compliance Checks
+- Corrective Actions
+
+## Incidents & Exceptions
+- Incidents
+- Exceptions
+- Escalations
+- Root Cause Analysis
+- Corrective Actions
+- Preventive Actions
+
+## Continuous Improvement
+- Improvement Opportunities
+- Process Improvement
+- Kaizen / Continuous Improvement
+- Action Plans
+- Benefits Tracking
+
+## Analytics
+- Operations Analytics
+- Productivity
+- Capacity
+- Quality
+- SLA
+- Incident Analytics
+- Location Analytics
+- Process Analytics
+
+## Administration
+- Operations Settings
+- Operating Hours
+- Process Configuration
+- SLA Rules
+- Checklist Templates
+- Workflow Rules
+- Escalation Rules
+- Operational Policies
+
+---
+
+# 8. OPERATIONAL MODEL
+
+Every operational activity should identify:
+
+- Organization
+- Business unit
+- Region
+- Location
+- Department/team where applicable
+- Process
+- Activity
+- Service
+- Work type
+- Owner
+- Assigned resource
+- Start time
+- Target completion
+- Actual completion
+- Status
+- Priority
+- SLA
+- Dependencies
+- Related customer/order/partner/asset where applicable
+- Documents
+- Evidence
+- Quality result
+- Exception
+- Incident if applicable
+
+---
+
+# 9. OPERATION TYPES
+
+Support configurable operation types.
+
+Examples:
+
+- Branch operation
+- Service operation
+- Field operation
+- Delivery-related operation
+- Warehouse-related operation
+- Partner operation
+- Customer-facing service operation
+- Back-office operation
+- Administrative operation
+- Technical operation
+- Facility operation
+- Inspection
+- Maintenance coordination
+- Event operation
+- Launch operation
+- Emergency operation
+
+Do not hard-code the system around only one type of business.
+
+---
+
+# 10. DAILY OPERATIONS
+
+Create a Daily Operations workspace.
+
+Show:
+
+### Today
+
+- Planned work
+- Active work
+- Completed work
+- Delayed work
+- Critical work
+- Incidents
+- Exceptions
+- Inspections
+- Site visits
+- Staff/resource availability from HR where authorized
+- Partner availability where applicable
+
+### Tomorrow
+
+- Planned operations
+- Capacity
+- Expected demand
+- Risks
+- Staffing/resource gaps
+
+---
+
+# 11. OPERATING PLANS
+
+Support:
+
+- Daily plans
+- Weekly plans
+- Monthly plans
+- Seasonal plans
+- Launch plans
+- Event plans
+- Emergency plans
+
+Each plan should contain:
+
+- Objective
+- Scope
+- Locations
+- Processes
+- Resources
+- Capacity
+- Schedule
+- Dependencies
+- Risks
+- Owners
+- KPIs
+- Approvals
+- Actual performance
+
+---
+
+# 12. OPERATIONAL TASKS
+
+Operations tasks should support:
+
+- Task
+- Owner
+- Assigned team
+- Location
+- Priority
+- Due date
+- SLA
+- Related record
+- Dependency
+- Checklist
+- Evidence
+- Status
+- Completion
+
+Statuses:
+
+- Draft
+- Ready
+- Assigned
+- Accepted
+- In Progress
+- Blocked
+- Pending Review
+- Completed
+- Failed
+- Cancelled
+
+---
+
+# 13. WORK ORDERS
+
+Support operational work orders where an operation requires structured execution.
+
+Example:
+
+Maintenance request
+→ Work Order
+→ Assignment
+→ Execution
+→ Inspection
+→ Completion
+
+Work order should support:
+
+- Work type
+- Location
+- Asset reference
+- Requester
+- Priority
+- SLA
+- Assignment
+- Materials reference
+- Labor/resource reference
+- Checklist
+- Evidence
+- Quality result
+- Cost reference
+- Completion
+
+Do not duplicate inventory or financial transactions.
+
+---
+
+# 14. SERVICE OPERATIONS
+
+For services offered through Click, Operations should coordinate execution.
+
+Example:
+
+Customer books service
+→ Order/Booking created
+→ Operational requirement created
+→ Capacity checked
+→ Resource/partner assigned
+→ Service delivered
+→ Completion confirmed
+→ Quality recorded
+
+Operations manages execution.
+
+Sales & Commerce manages the commercial transaction.
+
+Customer Support manages customer cases.
+
+Finance manages accounting.
+
+---
+
+# 15. CAPACITY MANAGEMENT
+
+Create a capacity planning system.
+
+Capacity may include:
+
+- People
+- Teams
+- Vehicles reference
+- Locations
+- Facilities
+- Equipment/assets
+- Service slots
+- Partner capacity
+- Operational hours
+
+Track:
+
+- Available capacity
+- Reserved capacity
+- Used capacity
+- Remaining capacity
+- Overcapacity
+- Underutilization
+
+Do not duplicate employee master data.
+
+Use HR availability where appropriate.
+
+---
+
+# 16. DEMAND VS CAPACITY
+
+Support:
+
+Demand
+vs
+Available Capacity
+
+Identify:
+
+- Capacity shortage
+- Excess capacity
+- Bottlenecks
+- Peak periods
+- Low-utilization periods
+
+Generate alerts.
+
+Example:
+
+Expected service demand
+>
+Available service capacity
+
+→ Capacity Risk
+
+---
+
+# 17. RESOURCE ALLOCATION
+
+Allocate authorized resources to operations.
+
+Resources may include:
+
+- Employees
+- Teams
+- Contractors
+- Partners
+- Facilities
+- Equipment
+- Service slots
+
+Do not treat partners as employees.
+
+Do not create duplicate partner records.
+
+---
+
+# 18. SCHEDULING
+
+Support:
+
+- Date
+- Time
+- Duration
+- Location
+- Resource
+- Service
+- Customer/order reference
+- Priority
+- SLA
+
+Prevent scheduling conflicts.
+
+Show:
+
+- Calendar
+- Timeline
+- Resource view
+- Location view
+- Team view
+
+---
+
+# 19. OPERATING HOURS
+
+Support operating schedules for:
+
+- Organization
+- Business unit
+- Branch
+- Facility
+- Service
+- Partner operation
+
+Include:
+
+- Opening
+- Closing
+- Holidays
+- Special hours
+- Temporary closure
+- Emergency closure
+
+Do not assume every Click service follows the same hours.
+
+---
+
+# 20. LOCATION OPERATIONS
+
+Each operational location may have:
+
+- Location ID
+- Organization
+- Type
+- Address reference
+- Operating hours
+- Manager
+- Capacity
+- Services
+- Equipment/assets
+- Current status
+- Open/closed
+- Operational readiness
+
+Location master remains centralized.
+
+Operations manages the operating state and activities.
+
+---
+
+# 21. BRANCH OPERATIONS
+
+Support:
+
+- Opening checklist
+- Daily readiness
+- Staff/resource readiness
+- Equipment readiness
+- Inventory readiness reference
+- Safety checks
+- Cleanliness checks
+- Customer area readiness
+- Closing checklist
+- Daily operational report
+
+Do not duplicate inventory quantities.
+
+Do not duplicate employee records.
+
+---
+
+# 22. OPENING & CLOSING CHECKLISTS
+
+Example opening:
+
+- Location unlocked
+- Safety check
+- Equipment check
+- Systems online
+- Required resources available
+- Inventory status verified
+- Staff readiness
+- Customer area ready
+- Services enabled
+
+Example closing:
+
+- Orders/tasks completed
+- Cash/financial reconciliation reference
+- Equipment status
+- Security check
+- Cleaning
+- Pending work
+- Incident review
+- Location closure
+
+Financial reconciliation remains with Finance.
+
+---
+
+# 23. FIELD OPERATIONS
+
+Create a dedicated Field Operations workspace.
+
+Support:
+
+- Field teams
+- Field assignments
+- Site visits
+- Inspections
+- Service delivery
+- Installation
+- Maintenance coordination
+- Surveys
+- Verification
+- Customer visits
+- Partner visits
+- Business development visits
+- Operational audits
+
+---
+
+# 24. FIELD ASSIGNMENT
+
+Each assignment should contain:
+
+- Assignment ID
+- Field worker/team
+- Location
+- Purpose
+- Date/time
+- SLA
+- Customer/partner reference
+- Checklist
+- Instructions
+- Evidence
+- GPS/location verification where legally and technically appropriate
+- Photos/documents
+- Result
+- Follow-up
+
+Do not create a separate employee identity system.
+
+---
+
+# 25. FIELD PROOF OF WORK
+
+Where appropriate, support:
+
+- Photo
+- Video
+- Signature
+- Timestamp
+- Checklist
+- Location verification
+- Completion notes
+- Document
+
+Evidence must be tamper-aware and auditable.
+
+---
+
+# 26. FIELD SAFETY
+
+For field operations, support:
+
+- Safety checklist
+- Risk identification
+- Required equipment reference
+- Incident reporting
+- Emergency escalation
+- Supervisor review
+
+Do not store sensitive medical information unnecessarily.
+
+---
+
+# 27. PARTNER OPERATIONS
+
+Operations may coordinate partner-delivered services.
+
+Example:
+
+Customer
+→ Click order
+→ Partner assignment
+→ Partner accepts
+→ Service execution
+→ Completion
+→ Quality check
+
+Partner records come from Partners & Suppliers.
+
+Partner financial settlement remains with Finance.
+
+Partner commercial terms remain with the relevant commercial/contract systems.
+
+---
+
+# 28. OPERATIONAL WORK QUEUE
+
+Create a centralized work queue.
+
+Show:
+
+- New
+- Assigned
+- In progress
+- Blocked
+- At risk
+- Overdue
+- Awaiting approval
+- Awaiting external party
+- Completed
+
+Allow authorized users to filter by:
+
+- Location
+- Team
+- Service
+- Priority
+- SLA
+- Process
+- Owner
+- Partner
+- Customer impact
+
+---
+
+# 29. OPERATIONAL PRIORITY
+
+Support configurable priorities:
+
+- Critical
+- High
+- Medium
+- Low
+
+Priority may depend on:
+
+- Customer impact
+- Business impact
+- Safety
+- SLA
+- Financial impact
+- Operational dependency
+- Regulatory requirement
+
+---
+
+# 30. SLA MANAGEMENT
+
+Operations should support operational SLAs.
+
+Examples:
+
+- Response time
+- Assignment time
+- Start time
+- Completion time
+- Inspection time
+- Resolution time
+
+Track:
+
+- SLA target
+- Current status
+- Remaining time
+- Breach
+- Breach reason
+- Escalation
+
+Customer Support SLAs remain with Customer Support where the case is a support case.
+
+---
+
+# 31. ESCALATION ENGINE
+
+Use centralized workflow capability.
+
+Escalate when:
+
+- SLA at risk
+- SLA breached
+- Critical incident
+- Capacity shortage
+- Blocked operation
+- Safety issue
+- Repeated quality failure
+- Customer-impacting failure
+- Partner failure
+
+Escalation levels should be configurable.
+
+---
+
+# 32. INCIDENT MANAGEMENT
+
+Create an operational incident system.
+
+An incident is an unexpected event that disrupts or threatens operations.
+
+Examples:
+
+- Branch outage
+- Service outage
+- Operational failure
+- Equipment failure
+- Major delay
+- Safety issue
+- Partner operational failure
+- System dependency failure
+- Facility problem
+- Large-scale customer impact
+
+---
+
+# 33. INCIDENT LIFECYCLE
+
+Incident:
+
+Detected
+→ Logged
+→ Classified
+→ Prioritized
+→ Assigned
+→ Investigated
+→ Contained
+→ Resolved
+→ Verified
+→ Closed
+→ Reviewed
+
+Support severity:
+
+- Critical
+- High
+- Medium
+- Low
+
+---
+
+# 34. INCIDENT COMMAND
+
+For major incidents provide:
+
+- Incident owner
+- Incident commander
+- Teams involved
+- Timeline
+- Actions
+- Communications
+- Dependencies
+- Impact
+- Resolution
+- Root cause
+- Corrective action
+
+Use existing notifications and communication infrastructure.
+
+---
+
+# 35. EXCEPTION MANAGEMENT
+
+Not every operational problem is an incident.
+
+Create an Exception system.
+
+Examples:
+
+- Late task
+- Missing resource
+- Capacity shortage
+- Failed checklist
+- Missing document
+- Partner not available
+- Process deviation
+- Quality failure
+- Unexpected demand
+
+Exceptions should have:
+
+- Cause
+- Owner
+- Priority
+- Action
+- Deadline
+- Resolution
+- Audit
+
+---
+
+# 36. ROOT CAUSE ANALYSIS
+
+For important incidents/exceptions support:
+
+- Problem statement
+- Timeline
+- Immediate cause
+- Contributing factors
+- Root cause
+- Evidence
+- Corrective action
+- Preventive action
+- Owner
+- Due date
+- Verification
+
+Methods may include:
+
+- 5 Whys
+- Fishbone/Ishikawa
+- Pareto analysis
+
+Do not force one methodology for every issue.
+
+---
+
+# 37. CORRECTIVE & PREVENTIVE ACTION
+
+Support:
+
+### Corrective Action
+
+Fix the current problem.
+
+### Preventive Action
+
+Prevent recurrence.
+
+Track:
+
+- Action
+- Owner
+- Due date
+- Status
+- Evidence
+- Verification
+
+---
+
+# 38. QUALITY MANAGEMENT
+
+Operations should support operational quality.
+
+Track:
+
+- Quality checks
+- Inspection results
+- Defects
+- Rework
+- Failure rates
+- First-time-right
+- Process compliance
+- Service quality
+
+Product quality systems may remain with specialized Quality Management if later created.
+
+Operations should integrate with them.
+
+---
+
+# 39. CHECKLISTS
+
+Create reusable checklist templates.
+
+Examples:
+
+- Opening checklist
+- Closing checklist
+- Service checklist
+- Inspection checklist
+- Safety checklist
+- Partner visit checklist
+- Field visit checklist
+- Launch checklist
+- Maintenance checklist
+
+Checklist should support:
+
+- Required/optional items
+- Evidence
+- Sign-off
+- Conditional steps
+- Failure actions
+
+---
+
+# 40. SOP MANAGEMENT
+
+Operations should use centralized SOP/knowledge capability.
+
+Each SOP should include:
+
+- SOP ID
+- Name
+- Process
+- Version
+- Owner
+- Effective date
+- Review date
+- Required roles
+- Steps
+- Safety notes
+- Evidence requirements
+
+Only approved SOP versions should be used for controlled operations.
+
+---
+
+# 41. PROCESS MANAGEMENT
+
+Create process definitions.
+
+A process should contain:
+
+- Purpose
+- Trigger
+- Inputs
+- Steps
+- Decision points
+- Roles
+- Outputs
+- SLA
+- Exceptions
+- Controls
+- KPIs
+
+Example:
+
+Customer Service Booking
+→ Validation
+→ Assignment
+→ Execution
+→ Verification
+→ Completion
+→ Feedback
+
+---
+
+# 42. PROCESS VERSIONING
+
+Never silently change a critical operational process.
+
+Support:
+
+- Version 1
+- Version 2
+- Effective date
+- Change reason
+- Approver
+- Previous version
+- New version
+
+Historical operations should retain the process version used at execution.
+
+---
+
+# 43. PROCESS COMPLIANCE
+
+Measure:
+
+- Required steps completed
+- Skipped steps
+- Late steps
+- Failed steps
+- Unauthorized deviations
+- Repeated failures
+
+Create alerts for repeated process violations.
+
+---
+
+# 44. OPERATIONAL READINESS
+
+Before launching a new service/location/feature, provide readiness checks.
+
+Example:
+
+New City Launch
+
+→ People ready
+→ Partner capacity ready
+→ Inventory ready where applicable
+→ Logistics ready
+→ Technology ready
+→ Customer support ready
+→ Marketing ready
+→ Finance ready
+→ Compliance ready
+→ SOP ready
+→ Emergency process ready
+→ Go-live approval
+
+Operations coordinates readiness.
+
+It does not own every underlying function.
+
+---
+
+# 45. NEW SERVICE LAUNCH
+
+Create a launch operations workspace.
+
+Track:
+
+- Service
+- Launch date
+- Locations
+- Partners
+- Capacity
+- Processes
+- SOPs
+- Training reference
+- Support readiness
+- Marketing readiness
+- Technology readiness
+- Finance readiness
+- Risk
+- Approvals
+- Launch status
+- Post-launch review
+
+---
+
+# 46. BUSINESS CONTINUITY
+
+Support operational continuity planning.
+
+Identify:
+
+- Critical processes
+- Critical locations
+- Critical dependencies
+- Backup procedures
+- Alternate resources
+- Emergency contacts
+- Recovery priorities
+- Recovery procedures
+
+Do not create duplicate corporate risk systems if a dedicated Risk/Compliance module exists.
+
+Operations consumes and executes continuity plans.
+
+---
+
+# 47. DISASTER / EMERGENCY OPERATIONS
+
+Support operational response to:
+
+- Facility closure
+- System outage
+- Partner failure
+- Major service disruption
+- Severe demand spike
+- Supply disruption
+- Safety incident
+- Natural event
+- Other operational emergencies
+
+Include:
+
+- Incident command
+- Communication
+- Alternative process
+- Resource reassignment
+- Recovery
+- Post-incident review
+
+---
+
+# 48. DEMAND SPIKE MANAGEMENT
+
+Detect operational demand spikes.
+
+Example:
+
+Normal demand = 100
+Expected demand = 250
+Available capacity = 150
+
+→ Capacity Risk
+
+Actions may include:
+
+- Reallocate resources
+- Extend operating hours
+- Activate backup partner
+- Open additional location
+- Adjust service availability
+- Escalate management
+
+Do not automatically make commercial decisions without the appropriate module.
+
+---
+
+# 49. OPERATIONAL RESOURCE UTILIZATION
+
+Track:
+
+- Employee/team utilization reference
+- Facility utilization
+- Equipment utilization
+- Service-slot utilization
+- Partner capacity utilization
+
+HR remains the source of truth for employment and attendance.
+
+Operations uses authorized availability information for planning.
+
+---
+
+# 50. FIELD TEAM MANAGEMENT
+
+Track operational field team information:
+
+- Team
+- Assignment
+- Area
+- Availability reference
+- Current work
+- Completed work
+- Performance
+- SLA
+- Safety
+- Quality
+
+Employee master remains in HR.
+
+---
+
+# 51. OPERATIONS & HR INTEGRATION
+
+Operations should consume:
+
+- Employee identity
+- Team
+- Role
+- Availability
+- Schedule-related information
+- Skills/certifications where permitted
+
+HR remains the source of truth for:
+
+- Employee records
+- Employment
+- Compensation
+- Leave
+- Performance
+
+Operations must not create another employee database.
+
+---
+
+# 52. OPERATIONS & INVENTORY
+
+Operations may create:
+
+- Inventory request
+- Operational requirement
+- Stock availability request
+- Replenishment signal
+
+Inventory remains source of truth for:
+
+- Stock
+- Quantity
+- Location
+- Inventory movements
+
+Do not directly modify inventory balances outside the Inventory system.
+
+---
+
+# 53. OPERATIONS & SUPPLY CHAIN
+
+Operations may coordinate:
+
+- Fulfillment requirements
+- Operational schedules
+- Capacity
+- Exceptions
+- Service readiness
+
+Supply Chain & Logistics remains source of truth for:
+
+- Shipment
+- Carrier
+- Transportation
+- Route
+- Delivery execution
+
+---
+
+# 54. OPERATIONS & PROCUREMENT
+
+Operations may raise:
+
+- Operational purchase requirement
+- Maintenance requirement
+- Service requirement
+- Resource requirement
+
+Procurement handles:
+
+- Sourcing
+- RFQ
+- Supplier selection
+- Purchase order
+- Receiving workflow
+
+Operations must not bypass Procurement controls.
+
+---
+
+# 55. OPERATIONS & FINANCE
+
+Operations may track operational cost references.
+
+Finance remains source of truth for:
+
+- Accounting
+- Expenses
+- Payments
+- Budgets
+- Actual financial results
+
+Operations can display:
+
+- Budget status
+- Cost per operation
+- Cost trends
+- Financial impact
+
+but must not create duplicate accounting entries.
+
+---
+
+# 56. OPERATIONS & SALES
+
+Sales & Commerce creates commercial demand.
+
+Operations executes the operational requirement.
+
+Example:
+
+Order confirmed
+→ Operational requirement
+→ Capacity
+→ Assignment
+→ Execution
+→ Completion
+
+Sales owns commercial terms.
+
+Operations owns execution.
+
+---
+
+# 57. OPERATIONS & CRM
+
+CRM provides customer context where needed.
+
+Operations provides operational status back to CRM.
+
+Example:
+
+Customer books service
+→ Operations schedules
+→ Service completed
+→ CRM records relationship activity
+
+CRM remains customer relationship source of truth.
+
+---
+
+# 58. OPERATIONS & CUSTOMER SUPPORT
+
+Support may create operational work.
+
+Example:
+
+Customer reports service issue
+→ Support case
+→ Operational task
+→ Resolution
+→ Support informed
+→ Customer notified
+
+Support owns the customer case.
+
+Operations owns the operational work.
+
+---
+
+# 59. OPERATIONS & PARTNERS
+
+Partner operations may include:
+
+- Availability
+- Capacity
+- Assignment
+- SLA
+- Quality
+- Operational compliance
+- Incident
+- Performance
+
+Partners & Suppliers owns the partner relationship/master record.
+
+Operations owns the operational execution relationship.
+
+---
+
+# 60. PARTNER VS EMPLOYEE
+
+This rule must be enforced:
+
+> A partner is not an employee.
+
+Operations must distinguish:
+
+- Employee
+- Contractor
+- Partner
+- Supplier
+- Carrier
+- Service provider
+
+Do not give partners employee permissions by default.
+
+---
+
+# 61. OPERATIONS PERFORMANCE
+
+Measure:
+
+### Productivity
+
+- Tasks completed
+- Work completed
+- Output per resource
+- Utilization
+
+### Quality
+
+- First-time-right
+- Defect rate
+- Rework
+- Inspection failures
+
+### Timeliness
+
+- SLA compliance
+- Average completion
+- Delay rate
+
+### Reliability
+
+- Incident rate
+- Exception rate
+- Repeat failure
+
+### Capacity
+
+- Utilization
+- Available capacity
+- Overcapacity
+- Underutilization
+
+---
+
+# 62. OPERATIONAL KPI BUILDER
+
+Allow authorized administrators to configure KPIs.
+
+Each KPI should define:
+
+- Name
+- Definition
+- Formula
+- Source
+- Frequency
+- Target
+- Threshold
+- Owner
+- Scope
+
+Do not hard-code every KPI into the frontend.
+
+---
+
+# 63. OPERATIONS SCORECARDS
+
+Provide scorecards for:
+
+- Location
+- Branch
+- Service
+- Process
+- Team
+- Partner
+- Region
+- Business unit
+
+Scorecards should combine operational indicators.
+
+---
+
+# 64. BOTTLENECK ANALYSIS
+
+Identify:
+
+- Process bottlenecks
+- Capacity bottlenecks
+- Location bottlenecks
+- Resource bottlenecks
+- Partner bottlenecks
+- Approval bottlenecks
+
+Show:
+
+- Where
+- Why
+- Duration
+- Impact
+- Recommended action
+
+AI may assist with recommendations.
+
+---
+
+# 65. CONTINUOUS IMPROVEMENT
+
+Create an improvement workspace.
+
+Support:
+
+- Improvement idea
+- Problem
+- Current state
+- Proposed state
+- Expected benefit
+- Owner
+- Cost reference
+- Timeline
+- Approval
+- Implementation
+- Result
+- Benefit realized
+
+---
+
+# 66. OPERATIONAL COST & BENEFIT
+
+Where appropriate, track:
+
+- Estimated cost
+- Actual cost reference
+- Time saved
+- Error reduction
+- Capacity gained
+- Quality improvement
+- Customer impact
+
+Finance remains the accounting authority.
+
+---
+
+# 67. OPERATIONAL AUDITS
+
+Support internal operational audits.
+
+Audit:
+
+- Process compliance
+- SOP usage
+- Checklist completion
+- Safety
+- Quality
+- Location readiness
+- Partner operations
+- SLA compliance
+
+Audit findings should create corrective actions.
+
+---
+
+# 68. INSPECTIONS
+
+Inspection workflow:
+
+Scheduled
+→ Assigned
+→ Conducted
+→ Findings
+→ Corrective Action
+→ Verification
+→ Closed
+
+Support:
+
+- Checklist
+- Evidence
+- Result
+- Severity
+- Inspector
+- Location
+- Date
+
+---
+
+# 69. OPERATIONAL RISK
+
+Identify operational risks such as:
+
+- Capacity shortage
+- Single-point dependency
+- Partner dependency
+- Location failure
+- Process failure
+- Staff/resource shortage
+- Technology dependency
+- Quality degradation
+
+Where a dedicated Risk module exists later, Operations should integrate with it rather than creating a competing enterprise risk system.
+
+---
+
+# 70. CONTROL TOWER
+
+Create an executive/operations Control Tower.
+
+It should combine:
+
+- Operations
+- Supply Chain
+- Inventory
+- Service
+- Partners
+- Locations
+- Incidents
+- SLA
+- Capacity
+- Customer-impacting exceptions
+
+Provide drill-down from:
+
+Enterprise
+→ Region
+→ City
+→ Location
+→ Service
+→ Operation
+→ Task
+
+---
+
+# 71. REAL-TIME STATUS
+
+Where infrastructure supports it, display:
+
+- Active
+- Delayed
+- Blocked
+- At risk
+- Critical
+- Completed
+
+Use event-driven updates where possible.
+
+Do not claim real-time data when the source is delayed.
+
+---
+
+# 72. OPERATIONS AI
+
+Use the shared Click AI foundation.
+
+AI may assist with:
+
+- Daily operations summary
+- Capacity forecasting
+- Bottleneck detection
+- SLA risk
+- Incident summarization
+- Root-cause suggestions
+- Work prioritization
+- Schedule suggestions
+- Resource allocation suggestions
+- Process optimization
+- Operational anomaly detection
+- Location performance analysis
+- Demand/capacity analysis
+- Continuous improvement suggestions
+
+AI must NOT independently:
+
+- Change critical operating procedures
+- Reassign sensitive work without authorization
+- Override safety rules
+- Approve exceptions
+- Override SLAs
+- Change financial records
+- Change inventory quantities
+- Change partner contracts
+- Bypass permissions
+- Close critical incidents without human verification
+
+---
+
+# 73. OPERATIONS AI ASSISTANT
+
+Support questions such as:
+
+- What is delayed today?
+- Which locations are at risk?
+- What are the biggest operational bottlenecks?
+- Which SLAs may breach?
+- Which incidents remain unresolved?
+- Where is capacity insufficient?
+- Which process has the highest failure rate?
+- What happened during yesterday's operations?
+- What should the operations manager focus on today?
+- Which corrective actions are overdue?
+
+Responses must respect user permissions.
+
+---
+
+# 74. APPROVALS
+
+Use the centralized approval system.
+
+Examples:
+
+- Emergency operation
+- Process exception
+- Major resource reallocation
+- Location closure
+- Extended operating hours
+- Critical corrective action
+- SOP change
+- Operational policy change
+- Major launch readiness
+- High-risk exception
+
+Do not create a duplicate approval system.
+
+---
+
+# 75. NOTIFICATIONS
+
+Use centralized notifications.
+
+Examples:
+
+- New assignment
+- Task due
+- SLA warning
+- SLA breach
+- Incident
+- Exception
+- Capacity warning
+- Inspection due
+- Corrective action overdue
+- Location issue
+- Launch readiness issue
+- Critical escalation
+
+---
+
+# 76. SEARCH
+
+Global search should support:
+
+- Operations
+- Work orders
+- Tasks
+- Incidents
+- Exceptions
+- Processes
+- SOPs
+- Locations
+- Inspections
+- Field assignments
+- Service operations
+
+Search must respect permissions.
+
+---
+
+# 77. AUDIT
+
+Audit:
+
+- Assignment
+- Status changes
+- Schedule changes
+- SLA changes
+- Process changes
+- SOP changes
+- Checklist changes
+- Incident changes
+- Exception changes
+- Escalations
+- Approvals
+- Operational policy changes
+- Evidence
+- Manual overrides
+
+Audit logs must be immutable to ordinary users.
+
+---
+
+# 78. SECURITY & PERMISSIONS
+
+Use Module 3 — Identity, Roles & Permissions.
+
+Potential roles:
+
+- Chief Operating Officer
+- Operations Director
+- Operations Manager
+- Regional Operations Manager
+- City Operations Manager
+- Branch Manager
+- Service Operations Manager
+- Field Operations Manager
+- Operations Coordinator
+- Dispatcher
+- Quality Manager
+- Operations Analyst
+- Incident Manager
+- Executive
+- Administrator
+
+Permissions:
+
+- View operations
+- Create work
+- Assign work
+- Reassign work
+- Schedule
+- Manage capacity
+- Manage processes
+- Manage SOPs
+- Conduct inspections
+- Manage incidents
+- Close incidents
+- Approve exceptions
+- Manage locations
+- Export analytics
+- Configure operations
+
+Scope:
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Location
+- Service
+- Team
+- Assigned operations
+
+---
+
+# 79. SEGREGATION OF DUTIES
+
+Sensitive operational actions should be separated.
+
+Example:
+
+A user should not automatically be able to:
+
+- Create a critical exception
+- Approve it
+- Close it
+- Verify corrective action
+
+For major incidents:
+
+Incident Owner
+≠
+Independent Reviewer
+
+where appropriate.
+
+---
+
+# 80. OPERATIONAL DATA MODEL
+
+Reuse existing master records.
+
+Conceptually:
+
+Organization
+→ Location
+→ Process
+→ Operation
+→ Work Order
+→ Task
+→ Assignment
+→ Resource
+→ Schedule
+→ Checklist
+→ Inspection
+→ Quality Result
+→ Exception
+→ Incident
+→ Corrective Action
+→ Completion
+
+References may connect to:
+
+- Customer
+- Order
+- Partner
+- Product
+- Inventory
+- Shipment
+- Employee
+- Asset
+
+Do not duplicate those source records.
+
+---
+
+# 81. OPERATIONAL EVENTS
+
+Support events such as:
+
+- OperationCreated
+- OperationAssigned
+- OperationStarted
+- OperationBlocked
+- OperationCompleted
+- SLAAtRisk
+- SLABreached
+- IncidentCreated
+- IncidentEscalated
+- IncidentResolved
+- ExceptionCreated
+- InspectionCompleted
+- CorrectiveActionCreated
+- CorrectiveActionCompleted
+- LocationOpened
+- LocationClosed
+- CapacityThresholdReached
+
+Use the existing event architecture.
+
+---
+
+# 82. MULTI-LOCATION
+
+Support:
+
+- Country
+- State
+- City
+- Region
+- Branch
+- Facility
+- Service area
+
+Each operation must have appropriate geographic/organizational scope.
+
+---
+
+# 83. MOBILE / FIELD READINESS
+
+Field operations must work on mobile.
+
+Support:
+
+- Mobile work queue
+- Assignment
+- Navigation integration where appropriate
+- Checklists
+- Photos
+- Evidence
+- Sign-off
+- Offline-friendly workflows where technically appropriate
+- Sync
+- Incident reporting
+
+Do not assume field workers have desktop access.
+
+---
+
+# 84. OFFLINE OPERATIONS
+
+Where field connectivity is unreliable:
+
+Support controlled offline operation for appropriate tasks.
+
+Requirements:
+
+- Secure local storage
+- Limited cached data
+- Offline checklist
+- Offline evidence
+- Sync
+- Conflict handling
+- Audit
+
+Never cache unrestricted customer or sensitive business data.
+
+---
+
+# 85. PERFORMANCE
+
+Design for:
+
+- Large task volumes
+- Many locations
+- High-frequency operational events
+- Large audit histories
+- Multiple concurrent users
+
+Use:
+
+- Pagination
+- Indexed queries
+- Efficient APIs
+- Background processing
+- Event queues
+- Caching
+- Server-side filtering
+- Incremental updates
+
+---
+
+# 86. UI/UX
+
+Use the existing Business OS design system.
+
+Operations should feel like an enterprise operational control platform.
+
+Use:
+
+- Tables
+- Work queues
+- Timelines
+- Calendars
+- Gantt/timeline views where appropriate
+- Kanban
+- Maps for field/location operations where appropriate
+- Status indicators
+- SLA timers
+- Exception panels
+- Incident command views
+- Checklists
+- Detail pages
+- Drill-down
+
+Do not make every page a dashboard.
+
+---
+
+# 87. EMPTY / ERROR / LOADING STATES
+
+Every major page must support:
+
+- Loading
+- Empty
+- Error
+- No permission
+- No results
+- Partial data
+- Retry
+
+Never fabricate operational status.
+
+---
+
+# 88. DEVELOPMENT DATA
+
+If development seed data is required:
+
+Include realistic development records for:
+
+- Locations
+- Processes
+- Tasks
+- Operations
+- Incidents
+- Exceptions
+- Inspections
+- SLAs
+- Capacity
+- Field assignments
+
+Clearly mark development data.
+
+Never mix fake operational status into production.
+
+---
+
+# 89. TESTING
+
+### Operations
+
+Test:
+
+- Create operation
+- Assign
+- Schedule
+- Execute
+- Complete
+- Block
+- Escalate
+
+### Capacity
+
+Test:
+
+- Capacity calculation
+- Overcapacity
+- Underutilization
+- Resource allocation
+- Scheduling conflicts
+
+### SLA
+
+Test:
+
+- SLA creation
+- SLA warning
+- SLA breach
+- Escalation
+
+### Incident
+
+Test:
+
+- Create
+- Assign
+- Escalate
+- Resolve
+- Review
+- Close
+
+### Process
+
+Test:
+
+- Process version
+- SOP
+- Checklist
+- Compliance
+- Corrective action
+
+### Field
+
+Test:
+
+- Assignment
+- Mobile execution
+- Evidence
+- Completion
+- Offline/sync where implemented
+
+### Integration
+
+Test:
+
+Operations
+→ HR
+
+Operations
+→ Sales
+
+Operations
+→ CRM
+
+Operations
+→ Inventory
+
+Operations
+→ Supply Chain
+
+Operations
+→ Procurement
+
+Operations
+→ Partners
+
+Operations
+→ Customer Support
+
+Operations
+→ Finance
+
+without duplicate master records.
+
+---
+
+# 90. SECURITY TESTING
+
+Test:
+
+- Unauthorized operation access
+- Unauthorized assignment
+- Cross-location access
+- Cross-region access
+- Cross-organization access
+- Direct URL bypass
+- API bypass
+- Search leakage
+- AI leakage
+- Export leakage
+- Notification leakage
+- Unauthorized incident access
+- Unauthorized customer information exposure
+
+All authorization must be enforced server-side.
+
+---
+
+# 91. OPERATIONAL GOVERNANCE
+
+Every critical process should have:
+
+- Owner
+- Approver
+- Version
+- Review date
+- KPI
+- SLA
+- Escalation path
+- Exception policy
+- Audit trail
+
+No critical process should depend only on undocumented employee knowledge.
+
+---
+
+# 92. OPERATIONAL MATURITY
+
+The module should support progression from:
+
+Manual
+→ Standardized
+→ Measured
+→ Controlled
+→ Automated
+→ Optimized
+
+Operations analytics should identify which processes are still highly manual and which can be automated.
+
+---
+
+# 93. AUTOMATION
+
+Support controlled automation for:
+
+- Task creation
+- Assignment suggestions
+- SLA reminders
+- Escalation
+- Checklist generation
+- Inspection scheduling
+- Capacity alerts
+- Incident notifications
+- Recurring operations
+
+Automation must have:
+
+- Owner
+- Version
+- Logs
+- Failure handling
+- Enable/disable control
+
+---
+
+# 94. NO-CODE / LOW-CODE OPERATIONS CONFIGURATION
+
+Authorized administrators should be able to configure:
+
+- Process steps
+- Task types
+- Checklists
+- SLAs
+- Escalation rules
+- Operating hours
+- Statuses
+- Required fields
+- Approval thresholds
+- Notifications
+- Assignment rules
+
+Do not require code changes for every basic operational rule.
+
+---
+
+# 95. OPERATIONAL CONTROL RULES
+
+The system should prevent:
+
+- Completing required work without required checklist
+- Closing critical incidents without required review
+- Assigning unavailable resources where availability is known
+- Skipping mandatory process steps
+- Using expired SOP versions
+- Bypassing approval
+- Closing overdue corrective actions without evidence where required
+
+Rules should be configurable.
+
+---
+
+# 96. BUSINESS CONTINUITY INTEGRATION
+
+Operations must be capable of activating approved continuity plans.
+
+Example:
+
+Major partner outage
+→ Incident
+→ Impact assessment
+→ Backup partner/process
+→ Capacity reassignment
+→ Customer Support notification
+→ Operations monitoring
+→ Recovery
+→ Post-incident review
+
+Do not create duplicate partner or customer records.
+
+---
+
+# 97. OPERATIONS EXECUTIVE REPORTING
+
+Executives should see:
+
+- Operational health
+- Critical incidents
+- SLA performance
+- Capacity
+- Major bottlenecks
+- Location performance
+- Service performance
+- Partner operational performance
+- Quality
+- Customer-impacting issues
+- Corrective actions
+- Business continuity risks
+
+Allow drill-down to the operational source record.
+
+---
+
+# 98. OPERATIONS SOURCE-OF-TRUTH BOUNDARIES
+
+This must be preserved.
+
+### Identity & Access
+Users, authentication, permissions.
+
+### People & HR
+Employees and employment records.
+
+### Customer / CRM
+Customer relationships.
+
+### Sales & Commerce
+Commercial transactions.
+
+### Finance
+Accounting and financial records.
+
+### Procurement
+Purchasing and supplier sourcing.
+
+### Inventory & Warehouse
+Stock and warehouse inventory.
+
+### Supply Chain & Logistics
+Transportation and shipment execution.
+
+### Partners & Suppliers
+External organization relationships.
+
+### Customer Support
+Customer support cases.
+
+### Operations
+Operational execution, processes, tasks, schedules, capacity, SLAs, incidents, exceptions, inspections and operational performance.
+
+---
+
+# 99. CLICK-SPECIFIC OPERATIONAL RULES
+
+These rules are mandatory:
+
+1. Click may be a mediator/platform or operator depending on the service.
+2. Operations must identify the actual operating model.
+3. Partner operations must not be treated as employee operations.
+4. Partner capacity must not be treated as Click employee capacity.
+5. Partner-owned inventory must not be treated as Click inventory.
+6. Logistics execution must remain under Supply Chain & Logistics.
+7. Accounting must remain under Finance.
+8. Customer relationships must remain under CRM.
+9. Commercial transactions must remain under Sales & Commerce.
+10. Support cases must remain under Customer Support.
+11. Inventory quantities must remain under Inventory.
+12. Procurement must remain under Procurement.
+13. Operational coordination may connect all these systems without duplicating them.
+14. AI recommendations do not equal approval.
+15. Operational completion does not automatically equal financial settlement.
+16. Service completion does not automatically equal customer satisfaction.
+17. An incident is not automatically a customer support case.
+18. An exception is not automatically an incident.
+19. Suspension is not deletion.
+20. Every critical operational action must be auditable.
+
+---
+
+# 100. FINAL ACCEPTANCE CRITERIA
+
+The Operations module is complete only when:
+
+- It has a dedicated Operations Control Center.
+- It supports daily operations.
+- It supports operational planning.
+- It supports capacity planning.
+- It supports scheduling.
+- It supports work queues.
+- It supports operational tasks.
+- It supports work orders.
+- It supports service operations.
+- It supports field operations.
+- It supports location/branch operations.
+- It supports opening/closing processes.
+- It supports SOPs.
+- It supports process management.
+- It supports checklists.
+- It supports inspections.
+- It supports quality management.
+- It supports SLAs.
+- It supports exceptions.
+- It supports incidents.
+- It supports escalation.
+- It supports root-cause analysis.
+- It supports corrective/preventive actions.
+- It supports business continuity.
+- It supports operational readiness.
+- It supports continuous improvement.
+- It supports operational analytics.
+- It supports Control Tower functionality.
+- It supports AI assistance.
+- It integrates with HR.
+- It integrates with Finance.
+- It integrates with Procurement.
+- It integrates with Inventory.
+- It integrates with Supply Chain & Logistics.
+- It integrates with Partners & Suppliers.
+- It integrates with Sales & Commerce.
+- It integrates with Customer / CRM.
+- It integrates with Customer Support.
+- It uses centralized Identity & Access.
+- It uses centralized Notifications.
+- It uses centralized Documents.
+- It uses centralized Search.
+- It uses centralized Audit.
+- It does not duplicate master data.
+- It supports multi-location operations.
+- It supports field/mobile operations where required.
+- It supports enterprise permissions.
+- It supports auditability.
+- It supports scalable execution.
+- It has proper loading, empty and error states.
+- It does not rely on fake operational metrics.
+- It is production-ready rather than an MVP.
+
+# MOST IMPORTANT OPERATIONS RULE
+
+**Operations is the execution and control layer of Click Business OS.**
+
+It should answer:
+
+> **What needs to happen, where, when, by whom, with what capacity/resources, according to which process, and is it being executed correctly?**
+
+It does **not** replace:
+
+**HR** → Who the employee is and their employment lifecycle.
+
+**Identity & Access** → Who is allowed to do what.
+
+**Sales & Commerce** → What was sold and under what commercial terms.
+
+**CRM** → Who the customer is and what the relationship looks like.
+
+**Finance** → What the official financial impact is.
+
+**Procurement** → What was purchased and from whom.
+
+**Inventory** → What stock exists and where.
+
+**Supply Chain & Logistics** → How goods move.
+
+**Partners & Suppliers** → Who external organizations are and what relationship Click has with them.
+
+**Customer Support** → What customer case is being handled.
+
+**Operations** → **How the business actually executes the work.**
+
+Preserve these boundaries throughout implementation.

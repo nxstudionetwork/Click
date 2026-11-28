@@ -1,0 +1,2782 @@
+# MODULE — ADMINISTRATION & SYSTEM SETTINGS
+
+Build the **Administration & System Settings** module as the centralized governance, configuration, control, maintenance, and administration layer of Click Business OS.
+
+This must be a **full enterprise administration system**, not a generic Settings page.
+
+It must provide authorized administrators with controlled capabilities to configure and govern the Business OS without changing application code.
+
+The module must control:
+
+- organization configuration
+- business units
+- global system settings
+- localization
+- currencies
+- fiscal configuration
+- numbering
+- master configuration
+- feature controls
+- workflow configuration
+- approval configuration
+- notification configuration
+- communication configuration
+- integrations
+- API configuration
+- webhooks
+- provider configuration
+- security policies
+- session policies
+- password/MFA policies
+- data policies
+- retention
+- backup/recovery configuration
+- audit configuration
+- system health
+- jobs and queues
+- environments
+- maintenance
+- branding
+- custom fields
+- metadata
+- forms
+- templates
+- system defaults
+- configuration history
+- administrative audit
+
+Do not allow Administration to replace the dedicated business modules.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything, inspect the complete Business OS.
+
+Review:
+
+- frontend
+- backend
+- database
+- schema
+- routing
+- authentication
+- identity
+- roles
+- permissions
+- organizations
+- business units
+- locations
+- departments
+- approval engine
+- workflows
+- notifications
+- communications
+- documents
+- AI
+- automation
+- analytics
+- integrations
+- API architecture
+- environment configuration
+- feature flags
+- audit
+- search
+- file storage
+- queues
+- background jobs
+- webhooks
+- reusable components
+- design system
+
+Reuse existing architecture.
+
+Do NOT create duplicate:
+
+- authentication
+- authorization
+- identity
+- organization records
+- roles
+- permission engine
+- approval engine
+- workflow engine
+- notification engine
+- communication engine
+- audit engine
+- document storage
+- search engine
+- analytics engine
+- AI engine
+
+Administration should configure these existing systems rather than recreate them.
+
+---
+
+# 2. CORE PURPOSE
+
+Administration should answer:
+
+> "How is Click Business OS configured, governed, secured, maintained and controlled?"
+
+It should NOT answer:
+
+> "How does Finance perform accounting?"
+
+Finance owns that.
+
+It should NOT answer:
+
+> "How does HR manage employees?"
+
+HR owns that.
+
+It should NOT answer:
+
+> "How does Procurement purchase?"
+
+Procurement owns that.
+
+Administration configures the platform that allows those modules to operate.
+
+---
+
+# 3. MAIN NAVIGATION
+
+Create:
+
+## Administration Home
+
+- System Overview
+- Configuration Health
+- Administrative Alerts
+- Pending Configuration Changes
+- Security Status
+- Integration Status
+- Provider Status
+- Jobs & Queues
+- Recent Administrative Activity
+
+## Organization
+
+- Organization Settings
+- Business Units
+- Regions
+- Locations
+- Departments
+- Teams
+- Organizational Defaults
+- Organization Branding
+
+## System Configuration
+
+- General Settings
+- Regional Settings
+- Localization
+- Date & Time
+- Currency
+- Number Formats
+- Fiscal Configuration
+- Numbering
+- Naming & Labels
+- System Defaults
+
+## Master Configuration
+
+- Master Data Configuration
+- Categories
+- Statuses
+- Types
+- Units of Measure
+- Tax Configuration
+- Payment Methods
+- Service Types
+- Business Classifications
+- Custom Values
+
+## Access & Security
+
+- Identity Settings
+- Authentication
+- MFA
+- SSO
+- Session Policies
+- Password Policies
+- Security Policies
+- Device Policies
+- Access Policies
+- IP/Network Policies
+- Privileged Access
+
+## Workflows & Approvals
+
+- Workflow Configuration
+- Approval Policies
+- Approval Levels
+- Delegation Rules
+- Escalation Rules
+- SLA Rules
+- Business Rules
+
+## Notifications & Communications
+
+- Notification Settings
+- Communication Settings
+- Templates
+- Delivery Providers
+- Notification Rules
+- Preferences
+- Escalation Rules
+
+## Integrations
+
+- Integration Catalog
+- Connected Systems
+- API Configuration
+- Webhooks
+- OAuth/Connections
+- External Providers
+- Integration Logs
+- Health Monitoring
+
+## Data & Governance
+
+- Data Policies
+- Data Classification
+- Retention
+- Archiving
+- Deletion Policies
+- Privacy Settings
+- Data Export
+- Import Configuration
+
+## Platform
+
+- Feature Flags
+- System Jobs
+- Queues
+- Scheduled Jobs
+- Cache
+- Storage
+- Search
+- Performance
+- Maintenance
+- System Health
+
+## Customization
+
+- Custom Fields
+- Forms
+- Layouts
+- Views
+- Labels
+- Picklists
+- Templates
+- Business Rules
+
+## Developer & API
+
+- API Clients
+- Service Accounts
+- API Keys
+- Webhooks
+- Event Subscriptions
+- Rate Limits
+- API Logs
+
+## Audit & Governance
+
+- Configuration History
+- Administrative Audit
+- Change Requests
+- System Events
+- Compliance Configuration
+
+## Administration Tools
+
+- Import
+- Export
+- Data Validation
+- Reconciliation
+- Diagnostics
+- Cache Management
+- Maintenance Mode
+- System Checks
+
+---
+
+# 4. ADMINISTRATION HOME
+
+Create a system administration command center.
+
+Show:
+
+### Platform Health
+
+- system status
+- API status
+- database status
+- storage status
+- search status
+- queue status
+- background job status
+- integration status
+
+### Security
+
+- failed login trends
+- suspicious activity
+- MFA coverage
+- inactive privileged accounts
+- policy violations
+- expiring credentials
+
+### Configuration
+
+- pending changes
+- failed configuration changes
+- recently changed settings
+- configuration drift
+- incomplete configuration
+
+### Integrations
+
+- connected
+- degraded
+- disconnected
+- authentication expired
+- webhook failures
+- provider failures
+
+### Jobs
+
+- running
+- queued
+- failed
+- retrying
+- delayed
+
+### Maintenance
+
+- scheduled maintenance
+- active maintenance
+- system notices
+
+---
+
+# 5. ADMINISTRATOR ACCESS
+
+Administration must be highly restricted.
+
+Do not automatically give every employee administrator access.
+
+Use:
+
+- role
+- permission
+- scope
+- privileged access
+- approval
+- audit
+
+Separate:
+
+### System Administrator
+
+Platform configuration.
+
+### Security Administrator
+
+Security configuration.
+
+### Organization Administrator
+
+Organization-level configuration.
+
+### Integration Administrator
+
+External integrations.
+
+### Data Administrator
+
+Data governance and administration.
+
+### Audit Administrator
+
+Audit/configuration review.
+
+### Super Administrator
+
+Extremely restricted platform-level control.
+
+Do not create one unlimited administrator role unless absolutely necessary.
+
+---
+
+# 6. PRIVILEGED ACCESS
+
+Support privileged access controls.
+
+For highly sensitive actions:
+
+- require MFA
+- require re-authentication
+- require reason
+- require approval where appropriate
+- record session/activity
+- record before/after values
+- record administrator
+- record timestamp
+
+Examples:
+
+- disabling MFA
+- changing authentication policy
+- changing privileged permissions
+- changing retention rules
+- changing production integration
+- changing payment provider
+- changing security settings
+- enabling maintenance mode
+
+---
+
+# 7. ORGANIZATION SETTINGS
+
+Allow authorized administrators to configure:
+
+- organization name
+- legal name
+- organization type
+- registration information
+- business units
+- operating regions
+- default location
+- default timezone
+- default currency
+- default language
+- fiscal year
+- organization logo
+- branding
+- contact information
+- business identifiers
+
+Do not duplicate legal entity records owned by Finance/Legal.
+
+Administration can configure platform-level references to them.
+
+---
+
+# 8. ORGANIZATION HIERARCHY
+
+Support:
+
+Organization
+
+↓
+
+Business Unit
+
+↓
+
+Region
+
+↓
+
+State/Area
+
+↓
+
+Location/Branch
+
+↓
+
+Department
+
+↓
+
+Team
+
+↓
+
+User
+
+The hierarchy must integrate with:
+
+- HR
+- Identity
+- Locations
+- Finance
+- Operations
+- Projects
+- Analytics
+- Permissions
+
+Do not create a second organization hierarchy.
+
+---
+
+# 9. MULTI-ORGANIZATION SUPPORT
+
+If Click supports multiple organizations:
+
+Each organization must have isolated:
+
+- data
+- users
+- permissions
+- configuration
+- integrations
+- branding
+- policies
+- workflows
+
+unless explicitly shared.
+
+Never allow cross-organization data access accidentally.
+
+---
+
+# 10. REGIONAL SETTINGS
+
+Configure:
+
+- timezone
+- locale
+- language
+- date format
+- time format
+- number format
+- decimal separator
+- currency display
+- measurement units
+- address format
+
+Allow organization/location-specific settings where appropriate.
+
+---
+
+# 11. CURRENCY
+
+Support:
+
+- base currency
+- supported currencies
+- exchange rate provider
+- exchange rate frequency
+- rounding
+- decimal rules
+- currency display
+
+Finance remains the source of truth for financial accounting and official exchange-rate treatment.
+
+Administration controls platform configuration.
+
+---
+
+# 12. FISCAL CONFIGURATION
+
+Support:
+
+- fiscal year
+- fiscal periods
+- period naming
+- reporting calendar
+- week definitions
+- quarter definitions
+
+Finance remains responsible for actual accounting periods and close.
+
+Administration should not silently override Finance's accounting controls.
+
+---
+
+# 13. NUMBERING SYSTEM
+
+Create centralized configurable numbering.
+
+Examples:
+
+- employee ID
+- customer ID
+- partner ID
+- supplier ID
+- invoice number
+- purchase request
+- purchase order
+- sales order
+- project ID
+- contract ID
+- communication ID
+- audit ID
+
+Support:
+
+- prefix
+- sequence
+- padding
+- reset policy
+- organization scope
+- location scope
+- fiscal year scope
+
+Do not allow unsafe duplicate identifiers.
+
+---
+
+# 14. MASTER CONFIGURATION
+
+Provide controlled configuration for shared master values.
+
+Examples:
+
+- countries
+- states
+- cities
+- currencies
+- languages
+- units
+- statuses
+- categories
+- types
+- priorities
+- industries
+- business classifications
+
+Do not allow administrators to modify a master value if existing records depend on it without dependency analysis.
+
+---
+
+# 15. MASTER DATA GOVERNANCE
+
+For important master values support:
+
+- active/inactive
+- effective date
+- expiry date
+- owner
+- description
+- code
+- hierarchy
+- dependencies
+- usage count
+
+Do not physically delete master values that are referenced by historical transactions.
+
+Prefer:
+
+**Active → Inactive**
+
+instead of destructive deletion.
+
+---
+
+# 16. TAX CONFIGURATION
+
+Support configurable tax references:
+
+- tax types
+- tax categories
+- rates
+- effective dates
+- jurisdictions
+- exemptions
+- codes
+
+For India, support configurable GST-related structures where applicable.
+
+Do not hard-code tax law into the application.
+
+Do not treat Administration as the accounting authority.
+
+Finance/Tax remains responsible for official financial treatment.
+
+---
+
+# 17. SYSTEM DEFAULTS
+
+Configure safe defaults for:
+
+- date
+- time
+- language
+- currency
+- timezone
+- pagination
+- file limits
+- session timeout
+- notification behavior
+- communication defaults
+- workflow behavior
+- approval behavior
+
+Every default should have:
+
+- owner
+- description
+- scope
+- effective date
+- change history
+
+---
+
+# 18. SETTINGS SCOPING
+
+Every setting must define scope.
+
+Possible scopes:
+
+- global
+- organization
+- business unit
+- region
+- location
+- department
+- team
+- user
+
+Use inheritance.
+
+Example:
+
+Global
+
+→ Organization
+
+→ Region
+
+→ Branch
+
+→ Department
+
+→ User
+
+More specific configuration overrides broader configuration where allowed.
+
+Clearly show the source of an inherited setting.
+
+---
+
+# 19. SETTINGS CONFLICT RESOLUTION
+
+If multiple scopes conflict:
+
+Show:
+
+- inherited value
+- overridden value
+- source
+- effective value
+
+Never silently hide configuration inheritance.
+
+---
+
+# 20. CONFIGURATION VERSIONING
+
+Every important setting should support:
+
+- current value
+- previous value
+- changed by
+- changed date
+- reason
+- approval
+- effective date
+- rollback capability where safe
+
+---
+
+# 21. CHANGE MANAGEMENT
+
+Sensitive configuration changes should follow:
+
+Draft
+
+→ Review
+
+→ Approval
+
+→ Scheduled
+
+→ Applied
+
+→ Verified
+
+→ Completed
+
+For low-risk settings, direct changes may be permitted based on policy.
+
+---
+
+# 22. CONFIGURATION APPROVALS
+
+Use the central approval engine.
+
+Examples requiring approval:
+
+- authentication policy
+- MFA policy
+- retention policy
+- financial integration
+- payment provider
+- major workflow change
+- security policy
+- privileged role
+- production integration
+- organization-wide communication policy
+
+Do not build another approval engine.
+
+---
+
+# 23. ROLLBACK
+
+Where technically safe, support:
+
+- revert
+- restore previous configuration
+- compare versions
+- preview impact
+
+Never blindly rollback a setting that could create security or data integrity problems.
+
+Require confirmation for high-risk rollback.
+
+---
+
+# 24. SECURITY SETTINGS
+
+Central security configuration may include:
+
+- MFA policy
+- password policy
+- session timeout
+- concurrent sessions
+- trusted devices
+- login restrictions
+- suspicious login controls
+- account lockout
+- IP restrictions
+- API security
+- token lifetime
+- service account policy
+
+Security module remains responsible for security monitoring and incidents.
+
+---
+
+# 25. MFA
+
+Support configuration for:
+
+- required MFA
+- optional MFA
+- enforcement by role
+- enforcement by organization
+- enforcement by risk
+- recovery methods
+- trusted device duration
+
+Never allow ordinary administrators to disable MFA for privileged users without appropriate controls.
+
+---
+
+# 26. SSO
+
+Support SSO-ready architecture.
+
+Possible providers:
+
+- SAML
+- OIDC
+- enterprise identity provider
+
+Configuration should include:
+
+- issuer
+- client/application ID
+- redirect configuration
+- certificate/key metadata
+- claim mapping
+- domain verification
+- role mapping
+
+Never expose client secrets in frontend code.
+
+---
+
+# 27. PASSWORD POLICY
+
+Where password authentication exists, configure:
+
+- minimum length
+- complexity
+- password history
+- expiration policy where required
+- failed attempts
+- lockout
+- reset policy
+
+Do not store plaintext passwords.
+
+---
+
+# 28. SESSION MANAGEMENT
+
+Configure:
+
+- session duration
+- idle timeout
+- refresh policy
+- concurrent sessions
+- device management
+- session revocation
+
+Administrators should be able to revoke sessions when authorized.
+
+---
+
+# 29. DEVICE MANAGEMENT
+
+Where supported:
+
+- device registration
+- trusted device
+- device name
+- operating system
+- last activity
+- risk status
+- session revocation
+
+Do not collect unnecessary device information.
+
+---
+
+# 30. IP / NETWORK POLICIES
+
+Support optional:
+
+- allowed IP ranges
+- blocked IPs
+- location restrictions
+- VPN requirements
+- privileged access restrictions
+
+Do not rely on IP address alone for identity.
+
+---
+
+# 31. API SETTINGS
+
+Create centralized API administration.
+
+Support:
+
+- API clients
+- API keys
+- OAuth applications
+- scopes
+- rate limits
+- status
+- expiration
+- rotation
+- revocation
+
+Secrets must never be displayed after creation unless explicitly supported by secure secret-management design.
+
+---
+
+# 32. SERVICE ACCOUNTS
+
+Support service/system identities.
+
+Examples:
+
+- integration service
+- automation worker
+- analytics service
+- notification provider
+- background worker
+
+Service accounts must have:
+
+- owner
+- purpose
+- scopes
+- expiration/review
+- credentials
+- status
+- audit
+
+Never use human accounts for permanent integrations.
+
+---
+
+# 33. WEBHOOKS
+
+Configure:
+
+- endpoint
+- event type
+- secret/signature
+- retry policy
+- timeout
+- status
+- last delivery
+- failure count
+
+Support webhook verification.
+
+---
+
+# 34. INTEGRATION CATALOG
+
+Create a central integration directory.
+
+Categories:
+
+- payments
+- email
+- SMS
+- push
+- maps
+- identity
+- accounting
+- banking
+- logistics
+- CRM
+- analytics
+- storage
+- communication
+- AI
+- external APIs
+
+Each integration should show:
+
+- provider
+- purpose
+- status
+- owner
+- environment
+- credentials status
+- health
+- last sync
+- permissions
+
+---
+
+# 35. INTEGRATION LIFECYCLE
+
+Use:
+
+Draft
+
+→ Configure
+
+→ Authenticate
+
+→ Test
+
+→ Validate
+
+→ Activate
+
+→ Monitor
+
+→ Suspend
+
+→ Reconnect
+
+→ Deactivate
+
+Do not delete integration history.
+
+---
+
+# 36. INTEGRATION HEALTH
+
+Show:
+
+- connected
+- healthy
+- degraded
+- authentication expired
+- failed
+- disabled
+
+Provide:
+
+- last successful call
+- last failure
+- error count
+- latency
+- webhook health
+- sync status
+
+---
+
+# 37. PROVIDER FAILOVER
+
+Where supported, allow controlled failover.
+
+Example:
+
+Primary SMS provider
+
+→ failure
+
+→ approved secondary provider
+
+Never switch providers blindly when financial, compliance, privacy, or contractual implications exist.
+
+---
+
+# 38. FEATURE FLAGS
+
+Support controlled feature flags.
+
+Examples:
+
+- module enabled
+- beta feature
+- new dashboard
+- new workflow
+- new payment provider
+- new AI feature
+
+Scopes:
+
+- global
+- organization
+- business unit
+- location
+- user segment
+
+---
+
+# 39. FEATURE FLAG SAFETY
+
+Every feature flag should have:
+
+- name
+- purpose
+- owner
+- environment
+- status
+- rollout percentage
+- scope
+- start date
+- expiry/review date
+
+Do not leave temporary flags permanently active without review.
+
+---
+
+# 40. MODULE ENABLEMENT
+
+Allow authorized administrators to enable/disable modules for an organization where architecture permits.
+
+Examples:
+
+- HR
+- Procurement
+- Inventory
+- CRM
+- Marketing
+- Projects
+- Analytics
+
+Disabling a module must not delete its historical data.
+
+---
+
+# 41. CUSTOM FIELDS
+
+Provide controlled custom-field configuration.
+
+Support:
+
+- text
+- number
+- currency
+- date
+- datetime
+- boolean
+- select
+- multi-select
+- reference
+- URL
+- attachment
+
+Each custom field should define:
+
+- entity
+- field name
+- type
+- required
+- visibility
+- validation
+- permissions
+- reporting eligibility
+
+---
+
+# 42. CUSTOM FIELD GOVERNANCE
+
+Do not allow administrators to create conflicting fields such as:
+
+"Customer Name 2"
+
+"Customer_Name_New"
+
+"Customer Name Final"
+
+Provide naming and duplicate detection.
+
+---
+
+# 43. FORMS
+
+Allow controlled configuration of forms:
+
+- fields
+- order
+- required fields
+- sections
+- validation
+- visibility
+- role-based behavior
+
+Do not allow form customization to bypass mandatory security or legal fields.
+
+---
+
+# 44. LAYOUT CONFIGURATION
+
+Support configurable:
+
+- page layouts
+- sections
+- cards
+- fields
+- related records
+- tabs
+
+Keep the core UX consistent.
+
+---
+
+# 45. PICKLISTS
+
+Support centralized picklists.
+
+Examples:
+
+- priority
+- status
+- category
+- industry
+- customer type
+- partner type
+
+Changes should preserve historical values.
+
+---
+
+# 46. WORKFLOW CONFIGURATION
+
+Administration can configure workflow infrastructure.
+
+Examples:
+
+- triggers
+- conditions
+- actions
+- escalation
+- routing
+- SLAs
+
+But complex business workflows should remain owned by their relevant modules.
+
+---
+
+# 47. APPROVAL CONFIGURATION
+
+Configure:
+
+- approval levels
+- thresholds
+- approver roles
+- delegation
+- escalation
+- timeout
+- parallel approval
+- sequential approval
+
+The centralized approval engine remains the execution source.
+
+---
+
+# 48. DELEGATION
+
+Support controlled delegation:
+
+User A
+
+→ delegates approval authority
+
+→ User B
+
+→ effective date
+
+→ expiry date
+
+Do not allow unlimited permanent delegation without controls.
+
+---
+
+# 49. SLA CONFIGURATION
+
+Support configurable SLA policies.
+
+Examples:
+
+- response SLA
+- approval SLA
+- support SLA
+- procurement SLA
+- project SLA
+
+Define:
+
+- target
+- business hours
+- holidays
+- escalation
+- priority
+- exception
+
+---
+
+# 50. NOTIFICATION CONFIGURATION
+
+Administration should configure notification infrastructure.
+
+Examples:
+
+- email provider
+- push provider
+- notification types
+- delivery priority
+- retry
+- escalation
+
+The Notification module remains responsible for actual notification records and user-facing notification behavior.
+
+---
+
+# 51. COMMUNICATION CONFIGURATION
+
+Configure:
+
+- sender identities
+- domains
+- provider connections
+- shared mailboxes
+- templates
+- delivery policies
+
+Communications remains the source of truth for communication records.
+
+---
+
+# 52. DOCUMENT SETTINGS
+
+Configure:
+
+- maximum file size
+- allowed file types
+- malware scanning
+- storage providers
+- retention defaults
+- versioning
+- upload restrictions
+
+Documents & Knowledge owns the document lifecycle.
+
+---
+
+# 53. DATA GOVERNANCE
+
+Support:
+
+- data classification
+- sensitivity labels
+- retention rules
+- archival
+- deletion policies
+- export rules
+- masking
+- privacy settings
+
+Do not allow administrators to bypass legal retention or legal holds.
+
+---
+
+# 54. DATA CLASSIFICATION
+
+Example levels:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+- Highly Restricted
+
+Allow organizations to customize labels where appropriate.
+
+---
+
+# 55. RETENTION
+
+Support configurable retention by:
+
+- entity
+- record type
+- organization
+- jurisdiction
+- classification
+
+Show:
+
+- current policy
+- effective date
+- owner
+- legal basis/reference
+- retention duration
+
+Do not hard-code legal requirements.
+
+---
+
+# 56. DELETION
+
+Support controlled deletion.
+
+Before deletion:
+
+- dependency check
+- retention check
+- legal hold check
+- ownership check
+- approval if required
+- audit
+
+Prefer soft deletion where historical records must remain.
+
+---
+
+# 57. ARCHIVING
+
+Support:
+
+- active
+- archived
+- restricted
+- retained
+- disposed
+
+Archiving must not destroy auditability.
+
+---
+
+# 58. BACKUP CONFIGURATION
+
+Provide visibility/configuration for:
+
+- backup schedules
+- backup status
+- retention
+- storage destination
+- encryption
+- restore points
+- recovery testing
+
+Do not implement backups as a simple "backup now" button without verified backend infrastructure.
+
+---
+
+# 59. DISASTER RECOVERY
+
+Show:
+
+- recovery strategy
+- backup health
+- recovery points
+- restoration status
+- disaster recovery tests
+- dependencies
+
+Configuration should support defined RPO/RTO targets where applicable.
+
+---
+
+# 60. SYSTEM HEALTH
+
+Create platform health monitoring.
+
+Check:
+
+- API
+- database
+- storage
+- cache
+- queue
+- workers
+- search
+- authentication
+- integrations
+- notifications
+- communications
+- scheduled jobs
+
+---
+
+# 61. JOBS & QUEUES
+
+Administration should show:
+
+- queued jobs
+- running jobs
+- completed
+- failed
+- retrying
+- dead-lettered
+
+Provide authorized controls:
+
+- retry
+- cancel
+- inspect
+- pause
+- resume
+
+Do not allow administrators to arbitrarily modify business data through job controls.
+
+---
+
+# 62. SCHEDULED JOBS
+
+Examples:
+
+- nightly reports
+- data synchronization
+- cleanup
+- reminders
+- forecasting
+- reconciliation
+- backups
+- integration sync
+
+Show:
+
+- schedule
+- owner
+- status
+- last run
+- next run
+- duration
+- failures
+
+---
+
+# 63. CACHE MANAGEMENT
+
+Where applicable:
+
+- cache status
+- clear cache
+- refresh cache
+- cache health
+
+Require caution for production cache operations.
+
+---
+
+# 64. SEARCH ADMINISTRATION
+
+Configure:
+
+- indexed entities
+- indexing status
+- reindex
+- failed indexing
+- search health
+
+Do not expose restricted records through search.
+
+---
+
+# 65. MAINTENANCE MODE
+
+Support controlled maintenance mode.
+
+Show:
+
+- reason
+- start time
+- expected duration
+- affected services
+- administrator
+- user-facing message
+
+Support emergency maintenance where authorized.
+
+---
+
+# 66. SYSTEM STATUS
+
+Provide:
+
+- operational
+- degraded
+- partial outage
+- maintenance
+- unavailable
+
+Status should be based on actual system health.
+
+---
+
+# 67. BRANDING
+
+Allow organization-level branding:
+
+- logo
+- name
+- favicon
+- primary branding
+- email branding
+- document branding
+
+Do not allow branding to break accessibility or security indicators.
+
+---
+
+# 68. LOCALIZATION
+
+Support:
+
+- language
+- date
+- time
+- currency
+- number
+- timezone
+- regional formatting
+
+Do not hard-code language strings throughout the frontend.
+
+Use centralized translation resources.
+
+---
+
+# 69. SYSTEM LABELS
+
+Allow controlled customization of labels where appropriate.
+
+Example:
+
+"Customer"
+
+could potentially be configured as another approved business term.
+
+But do not allow arbitrary renaming of security-critical concepts.
+
+---
+
+# 70. ENVIRONMENT MANAGEMENT
+
+Clearly distinguish:
+
+- Development
+- Testing
+- Staging
+- Production
+
+Never allow production secrets to be exposed in frontend code.
+
+---
+
+# 71. PRODUCTION PROTECTION
+
+Production should have stricter controls for:
+
+- configuration
+- database changes
+- integrations
+- security
+- feature flags
+- deletion
+- privileged access
+
+---
+
+# 72. CONFIGURATION PROMOTION
+
+Where supported:
+
+Development
+
+→ Test
+
+→ Staging
+
+→ Production
+
+Use controlled promotion.
+
+Do not manually copy configuration in unsafe ways.
+
+---
+
+# 73. CONFIGURATION DRIFT
+
+Detect differences between intended and actual configuration.
+
+Examples:
+
+- security policy mismatch
+- missing integration
+- feature flag mismatch
+- workflow mismatch
+- environment mismatch
+
+---
+
+# 74. SYSTEM DIAGNOSTICS
+
+Provide authorized diagnostics:
+
+- API connectivity
+- database connectivity
+- integration connectivity
+- queue health
+- storage
+- search
+- notification provider
+- communication provider
+
+Diagnostics must not expose secrets.
+
+---
+
+# 75. ADMINISTRATIVE AUDIT
+
+Use the central Audit module.
+
+Record:
+
+- setting changed
+- old value
+- new value
+- administrator
+- timestamp
+- reason
+- approval
+- affected scope
+- result
+
+Do not create an isolated audit database unless required by architecture.
+
+---
+
+# 76. CHANGE HISTORY
+
+Every major configuration should have a history timeline.
+
+Example:
+
+Authentication Policy
+
+Version 1
+
+→ Version 2
+
+→ Version 3
+
+Show:
+
+- who
+- what
+- when
+- why
+- approval
+- result
+
+---
+
+# 77. CONFIGURATION EXPORT
+
+Support controlled export of configuration metadata.
+
+Examples:
+
+- workflows
+- templates
+- custom fields
+- picklists
+- feature flags
+
+Never export secrets.
+
+---
+
+# 78. CONFIGURATION IMPORT
+
+Support validated import.
+
+Flow:
+
+Upload
+
+→ Validate
+
+→ Dependency Check
+
+→ Preview
+
+→ Approval
+
+→ Apply
+
+→ Verify
+
+→ Audit
+
+---
+
+# 79. IMPORT VALIDATION
+
+Check:
+
+- duplicate IDs
+- invalid references
+- missing dependencies
+- incompatible versions
+- security conflicts
+- invalid values
+- unsupported configuration
+
+Never partially apply a configuration package without clear transaction/recovery behavior.
+
+---
+
+# 80. SYSTEM NOTICES
+
+Allow administrators to publish platform notices:
+
+- maintenance
+- outage
+- degraded service
+- upcoming change
+
+Use Communications/Notifications for delivery.
+
+---
+
+# 81. ADMINISTRATOR DASHBOARD ALERTS
+
+Alert administrators about:
+
+- integration failures
+- security configuration problems
+- failed jobs
+- storage issues
+- expired credentials
+- certificate expiry
+- API errors
+- backup failures
+- configuration conflicts
+- policy violations
+
+---
+
+# 82. CERTIFICATE / CREDENTIAL EXPIRY
+
+Track:
+
+- API credentials
+- OAuth tokens
+- certificates
+- signing keys
+- integration credentials
+
+Show:
+
+- expiration
+- owner
+- environment
+- renewal status
+
+Never display secret values unnecessarily.
+
+---
+
+# 83. SECRET MANAGEMENT
+
+Secrets should be stored in secure secret-management infrastructure.
+
+Never:
+
+- hard-code secrets
+- store plaintext secrets in frontend
+- expose secrets through logs
+- expose secrets through analytics
+- expose secrets through audit
+
+---
+
+# 84. LOGGING
+
+Support system logs for:
+
+- application
+- API
+- integration
+- security
+- job
+- queue
+
+Logs must be:
+
+- structured
+- searchable
+- access-controlled
+- retention-aware
+
+Never log passwords, tokens, secrets or sensitive personal information unnecessarily.
+
+---
+
+# 85. SYSTEM EVENTS
+
+Track events such as:
+
+- configuration changed
+- integration connected
+- job failed
+- feature enabled
+- module activated
+- policy changed
+- service degraded
+
+Events should integrate with Analytics, Audit and AI/Automation where appropriate.
+
+---
+
+# 86. AI ADMINISTRATION
+
+Administration should configure AI platform-level controls.
+
+Examples:
+
+- AI availability
+- model/provider configuration
+- AI usage limits
+- data handling policy
+- allowed modules
+- AI feature flags
+- agent permissions
+- AI audit
+- AI cost monitoring
+
+AI & Automation remains the owner of AI agents and automation logic.
+
+---
+
+# 87. AI SECURITY
+
+Configure:
+
+- approved models
+- approved providers
+- data restrictions
+- sensitive-data handling
+- prompt/data logging policy
+- model access
+- tool permissions
+
+AI must never automatically receive unrestricted Business OS access.
+
+---
+
+# 88. AI COST MANAGEMENT
+
+Show:
+
+- usage
+- model
+- organization
+- module
+- user
+- estimated cost
+- failures
+- rate limits
+
+Finance remains the accounting source of truth.
+
+---
+
+# 89. FEATURE ACCESS
+
+Support module-level and feature-level access through Identity & Permissions.
+
+Administration should configure available features.
+
+It must not bypass authorization.
+
+---
+
+# 90. SYSTEM-WIDE SETTINGS SEARCH
+
+Create an administrative settings search.
+
+Example:
+
+Search:
+
+"session timeout"
+
+Return:
+
+Security → Session Policy
+
+Search:
+
+"email provider"
+
+Return:
+
+Communications → Provider Configuration
+
+Search:
+
+"fiscal year"
+
+Return:
+
+Finance/Organization Configuration
+
+Show the owning module.
+
+---
+
+# 91. DEPENDENCY VISIBILITY
+
+Before changing a setting, show:
+
+- affected modules
+- affected workflows
+- affected integrations
+- affected users
+- affected organizations
+- affected reports
+
+Example:
+
+Changing currency
+
+→ Finance
+
+→ Sales
+
+→ Commerce
+
+→ Analytics
+
+→ Reports
+
+---
+
+# 92. IMPACT ANALYSIS
+
+High-risk configuration changes must provide impact analysis.
+
+Example:
+
+Disabling a payment provider:
+
+Affected:
+
+- checkout
+- subscriptions
+- refunds
+- settlements
+- Finance integrations
+
+Require confirmation/approval.
+
+---
+
+# 93. SAFE CONFIGURATION UX
+
+Never use ambiguous controls.
+
+For dangerous settings:
+
+- show warning
+- explain impact
+- require confirmation
+- require reason
+- require MFA where appropriate
+- require approval where required
+
+---
+
+# 94. ADMINISTRATOR WORKSPACE
+
+Create an administration workspace optimized for:
+
+- configuration
+- monitoring
+- troubleshooting
+- governance
+- security
+- maintenance
+
+Use tables, status indicators, detail panels, change history and audit timelines.
+
+---
+
+# 95. ADMINISTRATIVE SEARCH
+
+Search across:
+
+- settings
+- integrations
+- configurations
+- workflows
+- templates
+- feature flags
+- system jobs
+- providers
+- policies
+
+Respect administrator permissions.
+
+---
+
+# 96. NOTIFICATIONS
+
+Administrators should receive alerts for:
+
+- failed integration
+- expired credential
+- failed backup
+- failed job
+- security configuration issue
+- critical system event
+- configuration approval
+- maintenance window
+
+Use centralized Notifications.
+
+---
+
+# 97. PERFORMANCE
+
+Administration must remain fast even with:
+
+- many organizations
+- thousands of users
+- large configuration sets
+- many integrations
+- millions of audit records
+- large job history
+
+Use pagination, indexing, caching and asynchronous processing appropriately.
+
+---
+
+# 98. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+
+Administration is desktop-first but must remain usable on smaller screens.
+
+---
+
+# 99. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader support
+- accessible tables
+- accessible forms
+- focus management
+- clear error states
+- proper labels
+- accessible confirmations
+
+---
+
+# 100. LOADING / EMPTY / ERROR STATES
+
+Every administrative screen must have:
+
+### Loading
+
+Skeletons and clear progress.
+
+### Empty
+
+Example:
+
+"No integrations configured."
+
+### Error
+
+Explain:
+
+- what failed
+- whether configuration was applied
+- whether retry is safe
+
+Never leave administrators uncertain about whether a configuration change succeeded.
+
+---
+
+# 101. SECURITY TESTING
+
+Explicitly test:
+
+### Unauthorized settings access
+
+Must fail.
+
+### Direct URL access
+
+Must fail.
+
+### API access
+
+Must enforce permissions.
+
+### Search
+
+Must not reveal restricted settings.
+
+### Export
+
+Must respect permissions.
+
+### Secrets
+
+Must never leak.
+
+### Logs
+
+Must not expose sensitive values.
+
+### AI
+
+Must not retrieve restricted configuration.
+
+### Cross-organization
+
+Must remain isolated.
+
+---
+
+# 102. CHANGE SECURITY
+
+For every sensitive configuration:
+
+- authorization
+- approval if required
+- MFA/re-authentication if required
+- reason
+- audit
+- version
+- rollback where safe
+
+---
+
+# 103. DATA INTEGRITY
+
+Prevent:
+
+- duplicate configuration
+- invalid references
+- orphaned settings
+- circular dependencies
+- invalid workflow states
+- conflicting defaults
+- unsafe deletion
+
+Use validation before saving.
+
+---
+
+# 104. SEED DATA
+
+Create realistic development configuration:
+
+### Organization
+
+- one sample organization
+- business units
+- departments
+- locations
+
+### Security
+
+- security policies
+- MFA settings
+
+### Integrations
+
+- sample providers
+- test connections
+
+### Workflows
+
+- approval examples
+
+### Feature Flags
+
+- enabled/disabled examples
+
+### Master Data
+
+- statuses
+- categories
+- priorities
+
+### Jobs
+
+- sample scheduled jobs
+
+Clearly mark development/demo configuration.
+
+---
+
+# 105. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Administration Home works
+- organization settings work
+- hierarchy configuration works
+- regional settings work
+- currency configuration works
+- fiscal configuration works
+- numbering works
+- master configuration works
+- settings inheritance works
+- configuration versioning works
+- change management works
+- approvals work
+- rollback works where safe
+- security configuration works
+- MFA configuration works
+- SSO configuration is supported
+- session configuration works
+- API configuration works
+- service accounts work
+- webhook configuration works
+- integrations work
+- integration health works
+- feature flags work
+- module enablement works
+- custom fields work
+- forms work
+- layouts work
+- workflow configuration works
+- approval configuration works
+- notification configuration works
+- communication configuration works
+- document configuration works
+- data governance works
+- retention configuration works
+- archive configuration works
+- backup visibility works
+- disaster recovery configuration is supported
+- system health works
+- job monitoring works
+- queue monitoring works
+- scheduled jobs work
+- search administration works
+- maintenance mode works
+- branding works
+- localization works
+- environment separation works
+- configuration promotion is supported
+- configuration drift detection is supported
+- diagnostics work
+- administrative audit works
+- configuration history works
+- import/export works safely
+- dependency analysis works
+- impact analysis works
+- AI administration works
+- AI security controls work
+- administrator notifications work
+- security tests pass
+- organization isolation tests pass
+- responsive behavior works
+- accessibility works
+- loading/empty/error states work
+
+---
+
+# 106. SOURCE-OF-TRUTH RULES
+
+The following must remain strict:
+
+### Administration
+
+Owns:
+
+- platform configuration
+- global settings
+- system defaults
+- configuration governance
+- integrations
+- feature flags
+- platform policies
+- administrative controls
+- system health
+- jobs
+- queues
+- configuration history
+
+### Identity & Permissions
+
+Owns:
+
+- users
+- authentication
+- authorization
+- roles
+- permissions
+- access
+
+### HR
+
+Owns:
+
+- employees
+- employee lifecycle
+
+### Finance
+
+Owns:
+
+- accounting
+- ledger
+- financial transactions
+- official financial periods
+
+### Procurement
+
+Owns:
+
+- purchase requests
+- sourcing
+- purchase orders
+
+### Inventory
+
+Owns:
+
+- physical inventory
+- stock quantities
+
+### Supply Chain
+
+Owns:
+
+- logistics
+- shipments
+- transportation
+
+### Partners & Suppliers
+
+Owns:
+
+- external organization relationships
+
+### Sales & Commerce
+
+Owns:
+
+- sales
+- pricing
+- commercial transactions
+- orders
+
+### CRM
+
+Owns:
+
+- customer relationships
+
+### Marketing
+
+Owns:
+
+- campaigns
+- audiences
+- marketing execution
+
+### Operations
+
+Owns:
+
+- operational execution
+
+### Projects
+
+Owns:
+
+- project work
+- project governance
+
+### Legal & Contracts
+
+Owns:
+
+- legal matters
+- contracts
+- legal obligations
+
+### Risk, Compliance & Security
+
+Owns:
+
+- risks
+- compliance
+- security controls/incidents
+
+### Audit
+
+Owns:
+
+- audit engagements
+- findings
+- audit evidence/reviews
+
+### Analytics & BI
+
+Owns:
+
+- analytical models
+- certified metrics
+- dashboards
+- reports
+- insights
+
+### Documents & Knowledge
+
+Owns:
+
+- documents
+- knowledge
+- records
+
+### Communications
+
+Owns:
+
+- communications
+- conversations
+- messages
+- meetings
+- correspondence
+
+### AI & Automation
+
+Owns:
+
+- AI agents
+- AI workflows
+- automation
+- orchestration
+
+Administration configures these systems but does not replace them.
+
+---
+
+# 107. FINAL ADMINISTRATION ARCHITECTURE
+
+The platform should follow:
+
+**ORGANIZATION**
+
+↓
+
+**IDENTITY**
+
+↓
+
+**PERMISSIONS**
+
+↓
+
+**MODULES**
+
+↓
+
+**CONFIGURATION**
+
+↓
+
+**WORKFLOWS**
+
+↓
+
+**INTEGRATIONS**
+
+↓
+
+**DATA GOVERNANCE**
+
+↓
+
+**SECURITY**
+
+↓
+
+**SYSTEM HEALTH**
+
+↓
+
+**AUDIT**
+
+↓
+
+**CHANGE MANAGEMENT**
+
+↓
+
+**CONTINUOUS GOVERNANCE**
+
+---
+
+# 108. FINAL BUSINESS RULES
+
+Implement these as hard architectural rules:
+
+1. Administration is the central platform governance and configuration layer.
+
+2. Administration is not a replacement for individual business modules.
+
+3. Do not duplicate authentication.
+
+4. Do not duplicate authorization.
+
+5. Do not duplicate the approval engine.
+
+6. Do not duplicate workflows.
+
+7. Do not duplicate notifications.
+
+8. Do not duplicate communications.
+
+9. Do not duplicate audit.
+
+10. Do not duplicate documents.
+
+11. Do not duplicate search.
+
+12. Do not duplicate analytics.
+
+13. Do not duplicate AI.
+
+14. Every configuration change must be permission-controlled.
+
+15. Sensitive configuration changes must be audited.
+
+16. High-risk configuration changes should require approval.
+
+17. High-risk administrative actions should support re-authentication/MFA.
+
+18. Never expose secrets through frontend code, logs, audit, search or analytics.
+
+19. Never allow configuration changes to bypass module-level business controls.
+
+20. Never delete historical master values that are required by existing records.
+
+21. Prefer deactivation over destructive deletion.
+
+22. Settings must have clear scope.
+
+23. Settings must support inheritance where appropriate.
+
+24. Effective configuration must always be explainable.
+
+25. Configuration changes must have version history.
+
+26. Configuration should support rollback where technically safe.
+
+27. Production must have stronger controls than development.
+
+28. Configuration promotion must be controlled.
+
+29. Feature flags must have owners and review dates.
+
+30. Temporary configuration must not become permanent accidentally.
+
+31. Integrations must have owners.
+
+32. Integration credentials must be securely managed.
+
+33. Service accounts must be scoped and reviewed.
+
+34. Webhooks must be authenticated.
+
+35. API access must be permission-controlled and rate-limited.
+
+36. Retention policies must not bypass legal holds.
+
+37. Data deletion must check dependencies and retention requirements.
+
+38. Administrators must not automatically gain unrestricted access to business content.
+
+39. System administration and business-data access must be separately controlled.
+
+40. AI must not automatically receive administrator privileges.
+
+41. AI recommendations must not automatically become configuration changes.
+
+42. Automation must not bypass approval or security policies.
+
+43. Cross-organization access must be explicitly authorized.
+
+44. Configuration impact must be visible before high-risk changes.
+
+45. Every important administrative action must be traceable.
+
+46. System health must reflect actual backend/system state rather than frontend assumptions.
+
+47. Administration must provide safe diagnostics without exposing secrets.
+
+48. Maintenance operations must be controlled and auditable.
+
+49. Configuration must be validated before being applied.
+
+50. The Administration module must remain the **control plane of Click Business OS**, while each business module remains the **source of truth for its own business data and processes**.
+
+FINAL PRINCIPLE:
+
+**CONFIGURE → GOVERN → SECURE → INTEGRATE → MONITOR → CONTROL → AUDIT → IMPROVE**
+
+The finished Administration & System Settings module should function as the **enterprise control plane for Click Business OS**, providing centralized governance without becoming a duplicate of the business modules themselves.

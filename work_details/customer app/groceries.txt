@@ -1,0 +1,2828 @@
+# CLICK. CUSTOMER APP — GROCERIES PAGE
+## Local Grocery Marketplace + Fast Delivery Experience
+
+We are now implementing the **Groceries page** of the Click. Customer App.
+
+This must be a **full production-ready grocery marketplace**, not an MVP, static UI, fake storefront, or simple copy of Instamart/Blinkit/Zepto.
+
+The core Click. difference is:
+
+> **Click. Groceries connects customers with local grocery vendors and stores, while also supporting fast, convenient delivery.**
+
+The experience should combine the convenience users expect from modern quick-commerce apps with the strength of **local vendors, local inventory, local products, and local businesses**.
+
+Use useful product patterns from services such as:
+
+- Instamart
+- Blinkit
+- Zepto
+- Swiggy Instamart
+- Amazon Fresh
+
+but do NOT copy their branding, layout, colors, wording, or exact UI.
+
+Build a distinct **Click. Groceries** experience.
+
+---
+
+# 1. IMPORTANT PRODUCT POSITIONING
+
+Groceries is NOT simply:
+
+> “a grocery store owned by Click.”
+
+It is:
+
+> **A grocery marketplace powered by local vendors.**
+
+A customer should be able to discover:
+
+- nearby grocery stores
+- supermarkets
+- local kirana stores
+- fresh produce vendors
+- specialty stores
+- dairy vendors
+- bakery vendors
+- meat/egg vendors where supported
+- household essentials vendors
+- other legitimate local grocery businesses
+
+Click. becomes the technology and customer experience layer connecting them.
+
+---
+
+# 2. LOCAL VENDOR MODEL
+
+This is extremely important.
+
+Every grocery product should belong to a real vendor/store.
+
+Conceptually:
+
+```text
+Customer
+   ↓
+Click. Groceries
+   ↓
+Local Vendor
+   ↓
+Store / Inventory
+   ↓
+Product
+   ↓
+Order
+   ↓
+Delivery
+```
+
+Do NOT create a fake centralized inventory system where every product magically comes from Click.
+
+The architecture must support:
+
+```text
+Vendor
+ ├── Store
+ ├── Categories
+ ├── Products
+ ├── Inventory
+ ├── Pricing
+ ├── Offers
+ ├── Operating Hours
+ ├── Delivery Availability
+ └── Orders
+```
+
+---
+
+# 3. INSPECT EXISTING PROJECT FIRST
+
+Before implementing anything:
+
+Inspect the existing Click. project completely.
+
+Check:
+
+- Customer App
+- React + TypeScript
+- routing
+- global header
+- Home
+- Food
+- Ride
+- Shopping
+- Shows
+- Explore
+- Profile
+- location system
+- Firebase authentication
+- customer identity
+- Django backend
+- PostgreSQL
+- API client
+- cart
+- checkout
+- payment
+- orders
+- vendors/partners
+- businesses
+- products
+- categories
+- inventory
+- offers
+- delivery
+- notifications
+- Activity
+- wishlist
+- Buddy
+- Buzz
+
+If an existing system already supports products, vendors, carts, orders, addresses, payments, etc.:
+
+**REUSE IT.**
+
+Do not create duplicate systems.
+
+---
+
+# 4. GROCERIES MUST HAVE ITS OWN VISUAL IDENTITY
+
+Do NOT make Groceries look like Food.
+
+Food is:
+
+**restaurants → dishes → ordering meals**
+
+Groceries is:
+
+**stores → products → baskets → delivery**
+
+Give Groceries its own visual language.
+
+Recommended theme:
+
+### Base
+
+- deep charcoal
+- graphite
+- dark slate
+
+### Grocery accent
+
+Use a fresh:
+
+- green
+- lime-green
+- mint
+- fresh yellow-green
+
+with subtle natural gradients.
+
+Do not make the whole screen bright green.
+
+Use green primarily for:
+
+- active states
+- price highlights
+- delivery indicators
+- add buttons
+- selected filters
+- availability
+- grocery-specific cards
+
+The page should feel:
+
+**fresh + fast + local + trustworthy + premium**
+
+---
+
+# 5. CORE FEELING
+
+The customer should immediately understand:
+
+> **“I can get everything I need from stores near me.”**
+
+The page should communicate:
+
+**Local stores + fresh products + fast delivery + trusted Click. experience.**
+
+---
+
+# 6. FIXED CLICK HEADER
+
+Reuse the existing Click. global header.
+
+It must remain fixed/sticky.
+
+Do not create a completely different global navigation system.
+
+Use the existing:
+
+- Click. logo
+- location
+- Buddy
+- notifications
+- profile
+
+where appropriate.
+
+---
+
+# 7. GROCERIES INTRO
+
+Immediately below the fixed header:
+
+Show:
+
+# Groceries
+
+Then a short quote.
+
+Primary suggestion:
+
+> **Fresh essentials. From stores near you.**
+
+Alternative dynamic messages:
+
+> **Your everyday needs, one Click. away.**
+
+> **Local stores. Fresh choices. Fast delivery.**
+
+> **From your neighborhood to your doorstep.**
+
+> **Everything your home needs, delivered.**
+
+Use one strong quote initially.
+
+---
+
+# 8. LOCATION FIRST
+
+Because Groceries depends heavily on local inventory, location is important.
+
+Under the title/quote, make the selected delivery location clear.
+
+Example:
+
+```text
+Delivering to
+
+Home
+Vijayawada, Andhra Pradesh
+
+[ Change ]
+```
+
+Use the existing Click. location/address system.
+
+Do NOT fake GPS.
+
+Do NOT invent addresses.
+
+The selected address must determine:
+
+- available stores
+- delivery availability
+- delivery ETA
+- inventory
+- product availability
+- delivery charges
+- applicable offers
+
+---
+
+# 9. HERO / GROCERY DISCOVERY AREA
+
+Do not copy the Food hero.
+
+Create a grocery-focused discovery area.
+
+Possible layout:
+
+```text
+Groceries
+
+Fresh essentials.
+From stores near you.
+
+[ Search groceries, stores & brands ]
+
+[ Fresh Produce ]
+[ Dairy ]
+[ Staples ]
+[ Snacks ]
+[ Beverages ]
+...
+```
+
+The visual should feel more like a **smart local marketplace** than a restaurant marketplace.
+
+---
+
+# 10. SEARCH BAR
+
+Provide one strong grocery search bar.
+
+Placeholder:
+
+> **Search groceries, stores & brands**
+
+Search should support:
+
+- product
+- brand
+- store
+- category
+- local vendor
+
+Examples:
+
+```text
+milk
+rice
+Aashirvaad
+vegetables
+nearby grocery store
+```
+
+Do not create a duplicate global search system.
+
+Reuse existing Click. search architecture if available.
+
+---
+
+# 11. SEARCH EXPERIENCE
+
+When the customer taps search:
+
+Show:
+
+### Recent searches
+
+based on actual customer history.
+
+### Popular near you
+
+based on actual local data.
+
+### Suggested products
+
+based on query.
+
+### Stores
+
+if the query matches vendors.
+
+Example:
+
+```text
+Search: milk
+
+Products
+Amul Taaza Milk
+Heritage Milk
+Arokya Milk
+
+Stores
+Sri Lakshmi Stores
+Fresh Mart
+Local Supermarket
+```
+
+Search must be backed by the backend.
+
+Do not hard-code results.
+
+---
+
+# 12. CATEGORY HORIZONTAL SCROLL
+
+After search, show a horizontal category rail.
+
+Example:
+
+```text
+Fresh Produce
+Dairy
+Fruits
+Vegetables
+Rice & Atta
+Pulses
+Oil & Ghee
+Snacks
+Beverages
+Breakfast
+Bakery
+Frozen
+Personal Care
+Cleaning
+Baby Care
+Pet Care
+```
+
+Use professional icons/images.
+
+Do not use emoji as primary category icons.
+
+Categories must come from the database/category registry.
+
+---
+
+# 13. CATEGORY ORDER
+
+Do not randomly order categories.
+
+Use:
+
+- business priority
+- customer usage
+- availability
+- merchandising configuration
+
+rather than simply alphabetical ordering.
+
+The backend/admin should eventually control category ordering.
+
+---
+
+# 14. LOCAL STORES SECTION
+
+This is one of the most important Click. differentiators.
+
+Create:
+
+# Stores Near You
+
+Display local grocery vendors.
+
+Each store card can show:
+
+- store image/logo
+- store name
+- category
+- rating
+- delivery ETA
+- distance where supported
+- minimum order if applicable
+- delivery fee
+- open/closed
+- offer
+- verified/local badge where applicable
+
+Example:
+
+```text
+Sri Lakshmi Stores
+Local Grocery
+
+4.5 ★
+25–35 min
+1.2 km
+
+FREE DELIVERY
+```
+
+Do not fake these values.
+
+---
+
+# 15. STORE CARD ACTION
+
+Clicking a store must open:
+
+# Store Page
+
+The store page must contain:
+
+- store header
+- store name
+- rating
+- location
+- operating status
+- delivery information
+- store offers
+- categories
+- products
+- search within store
+- cart
+- checkout
+
+The customer should be able to order directly from that vendor.
+
+---
+
+# 16. STORE PAGE MUST BE VENDOR-SPECIFIC
+
+Do NOT show a generic Click. grocery catalog inside every store.
+
+Products must be filtered by:
+
+**vendor/store**
+
+Example:
+
+```text
+Sri Lakshmi Stores
+    ↓
+Rice
+    ↓
+Aashirvaad Atta
+    ↓
+Store inventory
+```
+
+Different stores may have:
+
+- different products
+- different prices
+- different stock
+- different offers
+- different delivery times
+
+This must be supported by the backend.
+
+---
+
+# 17. FRESH PRODUCE
+
+Create a visually strong section:
+
+# Fresh Near You
+
+Potential categories:
+
+- vegetables
+- fruits
+- leafy greens
+- herbs
+- seasonal produce
+
+Use real product images.
+
+Where weight-based products are supported:
+
+```text
+Tomatoes
+₹42 / kg
+```
+
+or:
+
+```text
+Tomatoes
+₹21 / 500 g
+```
+
+Do not fake inventory.
+
+---
+
+# 18. EVERYDAY ESSENTIALS
+
+Create:
+
+# Everyday Essentials
+
+Examples:
+
+- rice
+- atta
+- dal
+- oil
+- sugar
+- salt
+- spices
+- flour
+- noodles
+- breakfast items
+
+Products should come from available local stores.
+
+---
+
+# 19. DAIRY & BREAKFAST
+
+Create:
+
+# Dairy & Breakfast
+
+Examples:
+
+- milk
+- curd
+- paneer
+- butter
+- cheese
+- bread
+- eggs
+- cereals
+- breakfast mixes
+
+Only display products actually available.
+
+---
+
+# 20. SNACKS & BEVERAGES
+
+Create:
+
+# Snacks & Beverages
+
+Examples:
+
+- biscuits
+- chips
+- namkeen
+- chocolates
+- juices
+- soft drinks
+- tea
+- coffee
+- water
+
+---
+
+# 21. HOUSEHOLD ESSENTIALS
+
+Create:
+
+# Home Essentials
+
+Examples:
+
+- cleaning products
+- laundry
+- dishwashing
+- tissue
+- garbage bags
+- household supplies
+
+---
+
+# 22. PERSONAL CARE
+
+Create:
+
+# Personal Care
+
+Examples:
+
+- shampoo
+- soap
+- toothpaste
+- skincare
+- grooming
+- hygiene
+
+Respect applicable product restrictions and policies.
+
+---
+
+# 23. BABY / PET / SPECIALTY
+
+Where local inventory exists:
+
+- Baby Care
+- Pet Care
+- Specialty Foods
+- Health & Wellness
+- Imported Foods
+
+Do not create empty categories unnecessarily.
+
+---
+
+# 24. “BUY AGAIN”
+
+This is an important grocery feature.
+
+Create:
+
+# Buy Again
+
+Based on actual customer order history.
+
+Example:
+
+```text
+Milk
+Rice
+Bread
+Eggs
+Curd
+```
+
+Each product should have:
+
+**Add**
+
+or quantity control.
+
+This makes repeat grocery shopping extremely fast.
+
+Do not fake purchase history.
+
+---
+
+# 25. FREQUENTLY BOUGHT TOGETHER
+
+Where enough real order data exists:
+
+show:
+
+# Frequently Bought Together
+
+Example:
+
+```text
+Rice
++
+Dal
++
+Oil
+```
+
+Use actual order analytics.
+
+If insufficient data exists, do not fabricate recommendations.
+
+---
+
+# 26. SMART REORDER
+
+Add a Click. differentiator:
+
+# Running Low?
+
+Where purchase history supports it, suggest products the customer commonly purchases.
+
+Example:
+
+> You usually buy milk every 5 days.
+
+But do not claim actual consumption.
+
+Phrase carefully:
+
+> **You may be ready to reorder.**
+
+based only on purchase patterns.
+
+---
+
+# 27. LOCAL VENDOR DISCOVERY
+
+Create:
+
+# Support Local
+
+This should be a strong Click. concept.
+
+Show nearby independent vendors.
+
+Possible badges:
+
+**Local Store**
+
+**Verified Vendor**
+
+**Popular Near You**
+
+**Fresh Today**
+
+Only show badges when backed by actual business rules.
+
+This is a major difference from centralized quick-commerce positioning.
+
+---
+
+# 28. VENDOR OFFERS
+
+Create:
+
+# Deals From Local Stores
+
+Examples:
+
+- ₹50 OFF
+- 10% OFF
+- Free delivery
+- Buy 2 Get 1
+
+But:
+
+**ALL offers must come from backend.**
+
+No hard-coded production claims.
+
+---
+
+# 29. FAST DELIVERY SECTION
+
+Create:
+
+# Need It Fast?
+
+Show stores that can deliver quickly.
+
+Possible information:
+
+```text
+Fastest nearby
+
+20–30 min
+25–35 min
+30–40 min
+```
+
+The ETA must be calculated from actual:
+
+- store
+- customer location
+- operating state
+- delivery capacity
+- order preparation
+- configured delivery estimate
+
+Do not claim real-time ETA unless the backend supports it.
+
+---
+
+# 30. DELIVERY OPTIONS
+
+Support different delivery modes where available:
+
+### Fast Delivery
+
+### Standard Delivery
+
+### Scheduled Delivery
+
+This gives local vendors flexibility.
+
+Not every vendor needs to support every mode.
+
+---
+
+# 31. SCHEDULED DELIVERY
+
+Allow customer to choose:
+
+> Deliver later
+
+Example:
+
+```text
+Today
+6:00 PM – 7:00 PM
+
+Tomorrow
+9:00 AM – 10:00 AM
+```
+
+Only show actual available slots.
+
+---
+
+# 32. STORE AVAILABILITY
+
+Store status:
+
+### Open
+
+### Closing Soon
+
+### Closed
+
+### Temporarily Unavailable
+
+Must come from vendor operating hours/status.
+
+If closed:
+
+allow:
+
+**Notify Me**
+
+or:
+
+**View Other Stores**
+
+where supported.
+
+---
+
+# 33. PRODUCT CARD
+
+Create a premium grocery product card.
+
+Show:
+
+- product image
+- product name
+- brand
+- size/weight
+- price
+- MRP where applicable
+- discount
+- availability
+- add button
+
+Example:
+
+```text
+[ PRODUCT IMAGE ]
+
+Aashirvaad Atta
+5 kg
+
+₹289
+MRP ₹315
+
+[ − 1 + ]
+```
+
+Do not show fake MRP/discount.
+
+---
+
+# 34. ADD BUTTON
+
+For a first-time product:
+
+**+ Add**
+
+After adding:
+
+```text
+−   1   +
+```
+
+Update cart immediately.
+
+Cart state must persist.
+
+---
+
+# 35. WEIGHT-BASED PRODUCTS
+
+Support:
+
+- kg
+- g
+- litre
+- ml
+- piece
+- pack
+- dozen
+
+Where products are sold by weight:
+
+allow proper quantity selection.
+
+Do not treat all grocery products as simple pieces.
+
+---
+
+# 36. VARIABLE-WEIGHT ITEMS
+
+For products such as vegetables:
+
+support appropriate weight-based ordering.
+
+Where final weight may differ:
+
+the checkout must clearly explain the pricing model.
+
+Do not silently charge a different amount.
+
+---
+
+# 37. OUT OF STOCK
+
+If unavailable:
+
+show:
+
+**Out of Stock**
+
+Do not allow adding.
+
+Offer:
+
+### Notify Me
+
+or:
+
+### Similar Products
+
+where supported.
+
+---
+
+# 38. SUBSTITUTE PRODUCTS
+
+This is a strong grocery feature.
+
+During checkout allow customer to choose:
+
+### If unavailable:
+
+- Don't substitute
+- Substitute with similar item
+- Let store choose within my preference
+
+This preference must be stored with the order.
+
+---
+
+# 39. CART
+
+Cart should be designed specifically for groceries.
+
+Show:
+
+### Store
+
+### Products
+
+### Quantities
+
+### Discounts
+
+### Delivery fee
+
+### Taxes where applicable
+
+### Substitution preferences
+
+### Total
+
+If the cart contains products from multiple stores:
+
+DO NOT silently combine them.
+
+Either:
+
+1. maintain separate store carts/orders, or
+2. clearly explain multi-store ordering and delivery.
+
+The architecture must support vendor ownership.
+
+---
+
+# 40. MULTI-VENDOR CART
+
+Prefer a clear architecture:
+
+```text
+Cart
+ ├── Vendor A
+ │    ├── Product
+ │    └── Product
+ │
+ └── Vendor B
+      ├── Product
+      └── Product
+```
+
+If the existing checkout architecture supports only one vendor per order, preserve that architecture and guide the customer appropriately.
+
+Do not create a technically unsafe combined order.
+
+---
+
+# 41. CHECKOUT
+
+Checkout should show:
+
+### Delivery Address
+
+### Store
+
+### Items
+
+### Quantity
+
+### Substitution Preference
+
+### Delivery Method
+
+### Delivery Slot
+
+### Offers
+
+### Payment
+
+### Total
+
+Make everything transparent.
+
+---
+
+# 42. ADDRESS
+
+Reuse existing Click. address system.
+
+Allow:
+
+- Home
+- Work
+- Other
+- new address
+
+The selected address determines vendor availability.
+
+---
+
+# 43. DELIVERY FEE
+
+Delivery fee must come from backend.
+
+It can depend on:
+
+- store
+- distance
+- order value
+- delivery mode
+- promotion
+- partner configuration
+
+Do not hard-code ₹0 delivery.
+
+---
+
+# 44. MINIMUM ORDER
+
+Some local vendors may have a minimum order.
+
+If applicable:
+
+show:
+
+> Add ₹80 more to place this order.
+
+Do not hide the restriction until checkout.
+
+---
+
+# 45. OFFERS
+
+Support:
+
+- store offers
+- Click. offers
+- coupons
+- delivery offers
+- partner/payment offers where configured
+
+Use the existing Click. offer architecture.
+
+Do not create a second coupon system.
+
+---
+
+# 46. PAYMENT
+
+Reuse Click.'s existing payment architecture.
+
+Support configured methods such as:
+
+- UPI
+- cards
+- wallets
+- COD where supported
+
+Do not fake payment success.
+
+Payment must be verified server-side.
+
+---
+
+# 47. ORDER CREATION
+
+When customer places an order:
+
+backend must verify:
+
+- customer
+- store
+- product
+- inventory
+- quantity
+- price
+- delivery address
+- delivery availability
+- minimum order
+- offer
+- delivery fee
+- payment
+- order total
+
+Then create the order.
+
+Never trust frontend totals.
+
+---
+
+# 48. INVENTORY
+
+Inventory belongs to the vendor/store.
+
+Example:
+
+```text
+Store A
+ ├── Rice
+ │    stock = 25
+ └── Milk
+      stock = 10
+
+Store B
+ ├── Rice
+ │    stock = 4
+ └── Milk
+      stock = 0
+```
+
+Do not use one global grocery inventory.
+
+---
+
+# 49. INVENTORY RESERVATION
+
+When checkout begins:
+
+validate inventory again.
+
+If appropriate, temporarily reserve stock.
+
+After successful order:
+
+decrease inventory.
+
+If payment/order fails:
+
+release reservation.
+
+Prevent overselling.
+
+---
+
+# 50. ORDER STATUS
+
+Support a proper lifecycle:
+
+```text
+Order Placed
+ ↓
+Vendor Accepted
+ ↓
+Preparing
+ ↓
+Ready for Pickup
+ ↓
+Picked Up
+ ↓
+Out for Delivery
+ ↓
+Delivered
+```
+
+For vendors without delivery integration:
+
+adapt the flow appropriately.
+
+Do not display statuses that are not actually supported.
+
+---
+
+# 51. DELIVERY TRACKING
+
+If real delivery tracking exists:
+
+show:
+
+- rider/partner
+- status
+- ETA
+- map/tracking
+
+If it does not exist:
+
+do NOT fake a moving map.
+
+Show reliable order status instead.
+
+---
+
+# 52. ORDER DETAILS
+
+Customer should see:
+
+- order ID
+- store
+- items
+- quantities
+- price
+- delivery address
+- delivery method
+- payment
+- order status
+- support
+- invoice/receipt where supported
+
+---
+
+# 53. REORDER
+
+After delivery:
+
+show:
+
+### Buy Again
+
+The customer can reorder eligible items.
+
+Before creating the new order:
+
+revalidate:
+
+- price
+- stock
+- store availability
+- delivery availability
+
+Do not blindly clone an old order.
+
+---
+
+# 54. WISHLIST
+
+Products can be saved to:
+
+**Profile → Wishlist**
+
+Reuse existing Click. Wishlist.
+
+Do not create a separate grocery wishlist system.
+
+---
+
+# 55. REVIEWS
+
+After completed orders:
+
+allow reviews for:
+
+- store
+- product
+- delivery experience where supported
+
+Use existing Click. review architecture.
+
+---
+
+# 56. LOCAL STORE PROFILE
+
+Each vendor/store should eventually have:
+
+- store name
+- logo
+- cover image
+- rating
+- verified status
+- address
+- operating hours
+- categories
+- products
+- offers
+- delivery options
+- support/contact
+- policies
+
+This is important because Click. is building a local commerce network.
+
+---
+
+# 57. VENDOR-DRIVEN CATALOG
+
+The Partner App must eventually allow vendors to manage:
+
+- products
+- prices
+- stock
+- images
+- categories
+- offers
+- store hours
+- delivery settings
+
+The Customer App must consume that data through the shared backend.
+
+Do not hard-code vendor catalogs in the Customer App.
+
+---
+
+# 58. CLICK. PARTNER CONNECTION
+
+Architecture:
+
+```text
+Partner App
+      ↓
+Vendor
+      ↓
+Product / Inventory / Orders
+      ↓
+Shared Django API
+      ↓
+PostgreSQL
+      ↓
+Customer App
+```
+
+Customer sees current vendor data.
+
+Vendor changes should eventually reflect in the Customer App.
+
+---
+
+# 59. GROCERIES + RIDE
+
+After order confirmation, optionally offer:
+
+> Need something else while you're out?
+
+or appropriate contextual actions.
+
+Do not automatically book a ride.
+
+---
+
+# 60. GROCERIES + FOOD
+
+Do not confuse Food and Groceries.
+
+Food:
+
+**prepared meals**
+
+Groceries:
+
+**ingredients + household products + fresh products**
+
+Cross-link only where useful.
+
+Example:
+
+> Need dinner instead?
+
+→ Food
+
+Do not duplicate restaurant catalog data.
+
+---
+
+# 61. GROCERIES + SHOPPING
+
+Some products may overlap with Shopping.
+
+Use clear ownership rules.
+
+Example:
+
+Groceries:
+
+- food
+- beverages
+- household essentials
+- daily-use consumables
+
+Shopping:
+
+- electronics
+- fashion
+- larger retail products
+- lifestyle products
+- non-grocery marketplace products
+
+Do not duplicate products across systems unless the business model intentionally allows it.
+
+---
+
+# 62. GROCERIES + BUZZ
+
+Buzz can showcase:
+
+- local vendor stories
+- fresh produce
+- grocery deals
+- seasonal products
+- local businesses
+- new stores
+
+Example:
+
+> **Fresh mangoes arrived at a local store near you.**
+
+Clicking should open the actual vendor/product page.
+
+Do not create fake promotional content.
+
+---
+
+# 63. GROCERIES + BUDDY
+
+Buddy should understand grocery requests.
+
+Examples:
+
+> “I need milk and bread.”
+
+> “Find the cheapest rice near me.”
+
+> “Get vegetables from a local store.”
+
+> “What grocery stores are open now?”
+
+> “Reorder what I bought last week.”
+
+Buddy can:
+
+1. understand request
+2. search actual inventory
+3. compare stores
+4. show choices
+5. build cart
+6. prepare checkout
+
+Customer must remain in control of:
+
+- store
+- products
+- substitutions
+- address
+- payment
+- final order confirmation
+
+Do not silently place an order.
+
+---
+
+# 64. SMART SHOPPING LIST
+
+Add a useful Click. feature:
+
+# Shopping List
+
+Customer can create:
+
+```text
+Milk
+Rice
+Tomatoes
+Bread
+Eggs
+```
+
+Then:
+
+### Find Everything
+
+Click. searches available local stores.
+
+This could become a strong differentiator.
+
+Do not pretend AI knows what the customer needs.
+
+---
+
+# 65. “FIND EVERYTHING” EXPERIENCE
+
+If items are available from one local vendor:
+
+show:
+
+> **Best match: Sri Lakshmi Stores**
+
+If items are split:
+
+```text
+Sri Lakshmi Stores
+4 items
+
+Fresh Mart
+2 items
+```
+
+Show the tradeoff clearly.
+
+Do not optimize only for price.
+
+Consider:
+
+- availability
+- distance
+- delivery time
+- total cost
+
+---
+
+# 66. LOCAL PRICE DISCOVERY
+
+Where enough data exists:
+
+allow comparison between nearby stores.
+
+Example:
+
+```text
+Rice 5 kg
+
+Store A — ₹420
+Store B — ₹435
+Store C — ₹410
+```
+
+But make sure comparisons use:
+
+- same product
+- same size
+- same brand
+- same unit
+
+Do not compare different pack sizes as though they were identical.
+
+---
+
+# 67. FRESHNESS
+
+For fresh produce where vendor data supports it:
+
+show:
+
+- Fresh today
+- Harvest/received date where legitimately available
+- vendor freshness guarantee where applicable
+
+Do not invent freshness claims.
+
+---
+
+# 68. LOCAL VENDOR TRUST
+
+Support:
+
+### Verified Vendor
+
+### Store Rating
+
+### Customer Reviews
+
+### Business Information
+
+### Support
+
+This builds trust for local commerce.
+
+---
+
+# 69. SEARCH + FILTER
+
+Filters should support:
+
+- Store
+- Category
+- Brand
+- Price
+- Rating
+- Availability
+- Delivery time
+- Offers
+- Dietary attributes where actual product data supports them
+
+Do not create filters that have no backend data.
+
+---
+
+# 70. SORT
+
+Support:
+
+- Relevance
+- Price low to high
+- Price high to low
+- Rating
+- Fastest delivery
+- Popular
+- New
+
+Sorting must happen using proper backend/query logic where necessary.
+
+---
+
+# 71. PAGINATION / PERFORMANCE
+
+Do not load thousands of products.
+
+Use:
+
+- pagination
+- cursor pagination where appropriate
+- lazy loading
+- image optimization
+- caching
+- search indexing
+- efficient queries
+
+---
+
+# 72. PRODUCT DATA MODEL
+
+Reuse existing Product architecture where possible.
+
+Conceptually:
+
+```text
+Product
+ ├── id
+ ├── name
+ ├── brand
+ ├── category
+ ├── description
+ ├── images
+ ├── unit
+ ├── size
+ └── attributes
+```
+
+Vendor-specific:
+
+```text
+VendorProduct
+ ├── vendor
+ ├── store
+ ├── product
+ ├── selling_price
+ ├── mrp
+ ├── stock
+ ├── availability
+ └── offer
+```
+
+This allows the same product to exist across different vendors with different:
+
+- prices
+- stock
+- availability
+- offers
+
+---
+
+# 73. DATABASE ARCHITECTURE
+
+Use PostgreSQL.
+
+Potential entities:
+
+```text
+Vendor
+Business
+Store
+StoreLocation
+StoreHours
+Product
+ProductCategory
+ProductBrand
+VendorProduct
+Inventory
+InventoryReservation
+Cart
+CartItem
+Order
+OrderItem
+OrderSubstitution
+Delivery
+DeliverySlot
+Offer
+Coupon
+WishlistItem
+ShoppingList
+ShoppingListItem
+Review
+```
+
+Do not duplicate existing Click. models.
+
+Use proper relationships and indexes.
+
+---
+
+# 74. CUSTOMER OWNERSHIP
+
+Use:
+
+**Firebase UID → Django authentication → Customer → PostgreSQL**
+
+Never trust a frontend-supplied customer ID.
+
+Backend determines the authenticated customer.
+
+Customers must only access their own:
+
+- carts
+- orders
+- addresses
+- wishlists
+- shopping lists
+- payment information
+- activity
+
+---
+
+# 75. VENDOR SECURITY
+
+Vendor APIs must ensure:
+
+Vendor A cannot modify:
+
+- Vendor B products
+- Vendor B inventory
+- Vendor B orders
+- Vendor B pricing
+
+Partner authorization must be enforced server-side.
+
+---
+
+# 76. DEVELOPMENT SEED DATA
+
+If real vendors/products do not exist yet, create proper development seed data.
+
+Use:
+
+### 20+ realistic grocery products
+
+per relevant development store/catalog where appropriate.
+
+Include:
+
+- different categories
+- different brands
+- different units
+- different prices
+- different stock
+- different offers
+
+Include:
+
+### 5–10 development vendors/stores
+
+with realistic:
+
+- names
+- locations
+- operating hours
+- delivery settings
+- catalogs
+
+Keep seed data separate from production.
+
+Do NOT hard-code it in React.
+
+---
+
+# 77. NO FAKE PRODUCTION CLAIMS
+
+Do not display:
+
+- fake delivery ETA
+- fake stock
+- fake ratings
+- fake reviews
+- fake discounts
+- fake stores
+- fake live tracking
+
+Development seed data is fine internally.
+
+Customer-facing production data must come from backend.
+
+---
+
+# 78. REAL IMAGE POLICY
+
+Use:
+
+- real supplied product images
+- licensed assets
+- legitimate vendor images
+- legitimate product media
+
+Do NOT use AI-generated fake product photos.
+
+Do not make products look unrealistically perfect.
+
+---
+
+# 79. PREMIUM UI DETAILS
+
+Use:
+
+- clean product photography
+- rounded cards
+- subtle shadows
+- premium spacing
+- smooth transitions
+- restrained gradients
+- professional icons
+- fresh grocery accents
+- quantity controls
+- sticky cart when useful
+
+Avoid:
+
+- excessive glassmorphism
+- excessive 3D
+- giant text
+- clutter
+- childish grocery illustrations
+
+---
+
+# 80. CART BAR
+
+On mobile, when cart contains items:
+
+show a compact sticky cart bar.
+
+Example:
+
+```text
+3 items
+₹482
+
+[ View Cart ]
+```
+
+This should not obstruct navigation.
+
+On desktop:
+
+use an appropriate cart panel/summary.
+
+---
+
+# 81. CART ANIMATION
+
+When adding a product:
+
+use a subtle confirmation.
+
+Example:
+
+- button transforms
+- quantity appears
+- cart count updates
+
+Do not use excessive bouncing animations.
+
+---
+
+# 82. DELIVERY PROMISE
+
+If supported:
+
+show:
+
+> Delivery in 25–35 min
+
+If not reliably calculated:
+
+show:
+
+> Estimated delivery shown at checkout
+
+Never fabricate precision.
+
+---
+
+# 83. OFFLINE / NETWORK FAILURE
+
+Handle:
+
+- failed product loading
+- failed store loading
+- failed cart update
+- failed checkout
+- failed payment
+- inventory changed
+- vendor closed
+
+Never lose the customer's cart unnecessarily.
+
+---
+
+# 84. INVENTORY CHANGE DURING CHECKOUT
+
+Important.
+
+If:
+
+```text
+Customer adds Milk
+↓
+Milk becomes unavailable
+↓
+Customer checks out
+```
+
+backend must detect this.
+
+Show:
+
+> Milk is no longer available from this store.
+
+Then allow:
+
+- remove
+- substitute
+- choose another store
+
+Do not silently replace products.
+
+---
+
+# 85. PRICE CHANGE DURING CHECKOUT
+
+If price changed:
+
+show:
+
+> The price of X changed from ₹90 to ₹95.
+
+Require customer acknowledgement where appropriate.
+
+Never silently charge a different amount.
+
+---
+
+# 86. VENDOR CLOSED DURING CHECKOUT
+
+If store becomes unavailable:
+
+show:
+
+> This store is currently unavailable.
+
+Offer:
+
+### Find another store
+
+Do not create a failed order.
+
+---
+
+# 87. ORDER CANCELLATION
+
+Support cancellation according to actual order state.
+
+Examples:
+
+- before vendor acceptance
+- after acceptance
+- preparing
+- out for delivery
+
+Different rules may apply.
+
+Use backend-defined policies.
+
+---
+
+# 88. REFUNDS
+
+Where applicable:
+
+show:
+
+- refund amount
+- reason
+- status
+- expected processing information
+
+Never fabricate refund completion.
+
+---
+
+# 89. NOTIFICATIONS
+
+Reuse existing Click. notification system.
+
+Possible notifications:
+
+- order placed
+- vendor accepted
+- order preparing
+- out for delivery
+- delivered
+- store unavailable
+- refund update
+- offer
+- reorder reminder where supported
+
+---
+
+# 90. ACTIVITY
+
+Groceries orders must appear in:
+
+**Profile → Activity**
+
+with:
+
+- store
+- order
+- items
+- amount
+- date
+- status
+
+Do not create separate disconnected grocery history.
+
+---
+
+# 91. WISHLIST
+
+Groceries products can appear in:
+
+**Profile → Wishlist**
+
+Reuse existing wishlist architecture.
+
+---
+
+# 92. SUPPORT
+
+Order details should provide:
+
+### Help with this order
+
+Possible issues:
+
+- missing item
+- wrong item
+- damaged item
+- late delivery
+- payment issue
+- vendor issue
+
+Use existing Click. Support infrastructure.
+
+Do not create a separate support system.
+
+---
+
+# 93. BOTTOM NAVIGATION
+
+Keep the global Click. bottom navigation:
+
+**Home | Ride | Food | Explore | Profile**
+
+Do not add Groceries as a new bottom tab.
+
+Groceries should be accessible from:
+
+- Home
+- Explore
+- Search
+- Buddy
+- direct links
+- relevant cross-service surfaces
+
+---
+
+# 94. BUZZ HANDLE
+
+Keep Click. Buzz available.
+
+It should not interfere with:
+
+- cart
+- add buttons
+- checkout
+- bottom navigation
+
+---
+
+# 95. PAGE STRUCTURE
+
+The primary Groceries page should feel like:
+
+```text
+FIXED CLICK HEADER
+
+Groceries
+
+“Fresh essentials. From stores near you.”
+
+Selected Delivery Location
+
+SEARCH
+
+CATEGORY HORIZONTAL SCROLL
+
+STORES NEAR YOU
+
+FRESH NEAR YOU
+
+DEALS FROM LOCAL STORES
+
+EVERYDAY ESSENTIALS
+
+DAIRY & BREAKFAST
+
+BUY AGAIN
+
+NEED IT FAST?
+
+LOCAL / SUPPORT LOCAL
+
+SNACKS & BEVERAGES
+
+HOME ESSENTIALS
+
+PERSONAL CARE
+
+MORE DISCOVERY
+
+BUZZ HANDLE
+
+BOTTOM NAV
+Home | Ride | Food | Explore | Profile
+```
+
+Do not blindly render every section if there is no real data.
+
+The backend should determine available content.
+
+---
+
+# 96. STORE PAGE STRUCTURE
+
+```text
+CLICK HEADER
+
+STORE COVER
+
+Store Name
+Rating
+Open/Closed
+Delivery ETA
+Store Information
+
+SEARCH THIS STORE
+
+CATEGORIES
+
+POPULAR
+
+FRESH PRODUCE
+
+ESSENTIALS
+
+DAIRY
+
+SNACKS
+
+HOUSEHOLD
+
+ALL PRODUCTS
+
+STICKY CART
+```
+
+---
+
+# 97. PRODUCT DETAIL
+
+For products where detail is useful:
+
+show:
+
+- image gallery
+- product name
+- brand
+- size
+- price
+- MRP
+- discount
+- description
+- ingredients where available
+- nutrition where available
+- seller/store
+- stock
+- delivery estimate
+- related products
+- reviews
+
+Do not fabricate product specifications.
+
+---
+
+# 98. DIFFERENT FROM FOOD
+
+Make this distinction very clear.
+
+### Food
+
+Restaurant → Dish → Meal → Delivery
+
+### Groceries
+
+Local Store → Product → Basket → Delivery
+
+### Shopping
+
+Marketplace/Retail → Product → Purchase → Delivery
+
+The UI and business logic should reflect these differences.
+
+---
+
+# 99. DIFFERENT FROM INSTAMART / BLINKIT / ZEPTO
+
+Click. should combine:
+
+**Quick-commerce convenience**
+
+with:
+
+**Local vendor marketplace**
+
+The customer should be able to discover and support local businesses rather than only seeing a centralized warehouse catalog.
+
+Do not copy competitor branding.
+
+---
+
+# 100. FUTURE-READY VENDOR NETWORK
+
+The architecture should support future expansion into:
+
+- neighborhood stores
+- supermarkets
+- organic stores
+- farm produce
+- specialty foods
+- bakeries
+- dairy vendors
+- meat/egg vendors where legally and operationally supported
+- local brands
+- farmers
+- Click. partner stores
+
+Do not build separate apps/systems for each category.
+
+Use the shared vendor/store architecture.
+
+---
+
+# 101. FARM ASSIST / LOCAL PRODUCE POSSIBILITY
+
+Where business integration later exists, the architecture should allow legitimate Farm Assist/local farmer produce to appear as a separate verified vendor source.
+
+Do NOT hard-code this connection now unless the existing Click. backend already supports it.
+
+The system should simply be extensible.
+
+---
+
+# 102. ANALYTICS
+
+Track legitimate events such as:
+
+- store viewed
+- product viewed
+- search
+- add to cart
+- remove from cart
+- checkout started
+- order placed
+- reorder
+- wishlist
+- offer applied
+- vendor selected
+
+Do not collect unnecessary sensitive information.
+
+---
+
+# 103. RECOMMENDATION ENGINE
+
+Eventually support:
+
+### Personalized
+
+based on:
+
+- previous purchases
+- browsing
+- wishlist
+- location
+- seasonality
+
+### Local
+
+based on:
+
+- nearby stores
+- inventory
+- availability
+
+### Popular
+
+based on:
+
+- actual order/search data
+
+Do not fabricate recommendation scores.
+
+---
+
+# 104. SECURITY
+
+Implement:
+
+- authentication
+- authorization
+- customer ownership
+- vendor ownership
+- input validation
+- inventory validation
+- price validation
+- offer validation
+- payment validation
+- rate limiting where appropriate
+- secure API handling
+- CSRF/security protections appropriate to architecture
+- no secrets in frontend
+
+---
+
+# 105. PERFORMANCE
+
+Optimize:
+
+- product queries
+- vendor queries
+- search
+- images
+- category loading
+- cart updates
+- checkout
+
+Use indexes for:
+
+- vendor
+- store
+- product
+- category
+- inventory
+- location/availability
+- orders
+
+Avoid N+1 database queries.
+
+---
+
+# 106. RESPONSIVE DESIGN
+
+Must work from:
+
+**320px → 360px → 390px → 430px → tablet → laptop → desktop**
+
+Mobile should feel like a premium grocery app.
+
+Desktop should feel like a sophisticated local marketplace.
+
+Do not simply stretch mobile cards.
+
+---
+
+# 107. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- screen readers
+- proper labels
+- focus states
+- contrast
+- touch targets
+- reduced motion
+
+Quantity controls must be accessible.
+
+---
+
+# 108. LOADING STATES
+
+Use proper skeletons for:
+
+- stores
+- categories
+- products
+- offers
+- cart
+- store page
+
+Never show an empty blank screen.
+
+---
+
+# 109. EMPTY STATES
+
+Examples:
+
+### No stores
+
+> No grocery stores are available for this location yet.
+
+### No products
+
+> This store hasn't added products in this category yet.
+
+### Empty cart
+
+> Your basket is waiting.
+
+### No buy-again items
+
+> Your repeat essentials will appear here after your first orders.
+
+---
+
+# 110. ERROR STATES
+
+Handle gracefully:
+
+- location unavailable
+- vendor unavailable
+- product unavailable
+- inventory changed
+- cart failure
+- payment failure
+- network failure
+- checkout failure
+
+Give the customer a useful next action.
+
+---
+
+# 111. GIT SAFETY
+
+Before modifications:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never use:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Do not delete previous Click. work.
+
+Inspect existing changes before modifying them.
+
+After implementation:
+
+- inspect diff
+- run frontend tests
+- run backend tests
+- run migrations
+- run build
+- test API
+- test DB
+- test auth
+- test vendor permissions
+- test cart
+- test checkout
+- test inventory
+- test responsive UI
+
+Commit only legitimate completed work.
+
+---
+
+# 112. COMPLETE TEST FLOW
+
+Test:
+
+```text
+Home
+ ↓
+Groceries
+ ↓
+Location
+ ↓
+Search
+ ↓
+Category
+ ↓
+Local Store
+ ↓
+Store Page
+ ↓
+Product
+ ↓
+Add
+ ↓
+Cart
+ ↓
+Address
+ ↓
+Delivery Option
+ ↓
+Offer
+ ↓
+Payment
+ ↓
+Order
+ ↓
+Vendor Accepts
+ ↓
+Preparing
+ ↓
+Out for Delivery
+ ↓
+Delivered
+ ↓
+Activity
+```
+
+Also test:
+
+```text
+Groceries
+ → Search
+ → Product
+ → Add
+ → Remove
+```
+
+```text
+Groceries
+ → Store
+ → Product unavailable
+ → Similar Product
+```
+
+```text
+Groceries
+ → Cart
+ → Inventory changes
+ → Checkout
+ → Proper validation
+```
+
+```text
+Groceries
+ → Buy Again
+ → Revalidate stock/price
+ → Reorder
+```
+
+```text
+Groceries
+ → Local Store
+ → Closed
+ → Other Store
+```
+
+```text
+Groceries
+ → Shopping List
+ → Find Everything
+ → Store selection
+ → Cart
+```
+
+---
+
+# 113. FINAL IMPLEMENTATION REPORT
+
+After implementation report:
+
+### UI
+
+- Click header
+- Groceries title
+- quote
+- location
+- search
+- categories
+- local stores
+- fresh produce
+- deals
+- everyday essentials
+- buy again
+- fast delivery
+- support local
+- grocery sections
+- Buzz
+- bottom navigation
+
+### Store
+
+- vendor information
+- categories
+- products
+- search
+- stock
+- offers
+- delivery
+
+### Cart
+
+- vendor
+- products
+- quantities
+- substitutions
+- delivery
+- offers
+- payment
+- total
+
+### Backend
+
+- vendors
+- stores
+- products
+- vendor products
+- inventory
+- carts
+- orders
+- delivery
+- offers
+- reviews
+- shopping lists
+
+### Security
+
+- Firebase identity
+- Django authentication
+- customer ownership
+- vendor ownership
+- validation
+- payment verification
+
+### Quality
+
+- responsive
+- accessibility
+- performance
+- loading
+- empty
+- error
+- testing
+- build
+
+### Git
+
+- branch
+- changed files
+- commit
+- push status
+
+### Blockers
+
+Clearly identify anything genuinely unavailable.
+
+Do not claim real vendor inventory, real delivery tracking, or real payment processing unless it is actually connected.
+
+---
+
+# DEFINITION OF DONE
+
+Groceries is complete only when the customer can actually:
+
+**Find a nearby local store → browse its real catalog → search/filter → add products → manage quantities → choose substitutions → select address/delivery → apply valid offers → pay → receive an order → track legitimate order status → receive delivery → reorder → see it in Activity**
+
+using:
+
+**React + TypeScript + Django + PostgreSQL + Firebase authentication + vendor/store architecture + product/catalog + inventory + cart + checkout + orders + delivery + payments + notifications + responsive premium UI**
+
+with no fake production functionality.
+
+The final product should communicate one clear Click. promise:
+
+> **Local stores. Fresh choices. Fast delivery. One Click. away.**

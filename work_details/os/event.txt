@@ -1,0 +1,1254 @@
+Implement the **Events** feature/page in the Click. Customer App as a complete production-ready feature.
+
+IMPORTANT:
+- First inspect the existing Click. project, routing, feature registry, Explore, shared components, backend, database, APIs, authentication, customer profile/address system, booking/payment systems, notifications, and existing service/partner architecture.
+- Do NOT rebuild working architecture.
+- Reuse existing components, APIs, models, design system, feature registry, auth, location, payments, bookings, and partner relationships wherever applicable.
+- If an **Events** page/route/feature already exists, improve and complete it instead of creating a duplicate.
+- If Events does NOT exist, create it properly and register it in the central feature registry so it appears inside **Explore** automatically.
+- Do not create a separate duplicate Explore implementation just for Events.
+- Do not break the existing bottom navigation: **Home | Ride | Food | Shop | Explore**.
+- Explore remains the global access point for additional Click features.
+- If the existing feature registry supports availability/status/order/visibility, use it so Events can be enabled/disabled centrally.
+
+# 1. WHAT EVENTS IS
+
+Events is a Click. marketplace for discovering, planning, booking, and managing events.
+
+The customer should be able to use Click. to:
+
+- Discover upcoming events
+- Find event-management teams
+- Hire event planners/organizers
+- Find decorators
+- Find catering teams
+- Find photographers/videographers
+- Find DJs/music/entertainment
+- Find makeup/beauty teams
+- Find anchors/hosts
+- Find venues
+- Find invitation/decor vendors
+- Find sound and lighting teams
+- Find stage/setup teams
+- Find security/event staff
+- Find transportation for events
+- Find complete event packages
+- Request customized event planning
+- Compare providers/packages
+- Request quotations
+- Book providers
+- Schedule events
+- Track booking/status
+- Make payments through Click.
+- Manage event-related bookings and requests
+- Review providers after completion
+
+This should feel like a **premium event-management marketplace**, not merely a page showing event posters.
+
+Use functional inspiration from platforms/business models such as event marketplaces, wedding planners, local service marketplaces, venue platforms, and booking apps, but **do not copy their UI, branding, content, or proprietary implementation**.
+
+# 2. EVENT TYPES
+
+Support a broad event ecosystem.
+
+Examples:
+
+- Birthday Parties
+- Weddings
+- Engagements
+- Anniversaries
+- Baby Showers
+- Naming Ceremonies
+- Housewarming
+- Graduation Parties
+- School Events
+- College Events
+- Corporate Events
+- Conferences
+- Seminars
+- Workshops
+- Product Launches
+- Exhibitions
+- Trade Shows
+- Cultural Events
+- Festivals
+- Religious/Social Functions where appropriate
+- Private Parties
+- Surprise Parties
+- Farewell Parties
+- Reunion Events
+- Photo/Video Events
+- Other Custom Events
+
+Do NOT hard-code these everywhere.
+
+Create/use a centralized event category registry so Business OS can eventually manage categories dynamically.
+
+# 3. PAGE IDENTITY
+
+Create a distinctive Click. Events visual identity.
+
+Use:
+
+- Premium dark graphite/charcoal base
+- Elegant gradients
+- Purple/violet + magenta + warm gold accents
+- Subtle glass surfaces
+- Premium event imagery
+- Elegant typography
+- Soft glow
+- Smooth transitions
+- Professional icons
+
+Do NOT make the entire page look like the other Click. pages.
+
+Events should feel:
+
+**Celebratory + Premium + Trustworthy + Creative + Professional**
+
+Use real supplied/licensed assets from the project where available.
+
+Do NOT generate fake event photos and pretend they are real providers/events.
+
+If development seed images are required, clearly isolate them as development data and keep the architecture ready for real uploaded assets.
+
+# 4. FIXED CLICK HEADER
+
+Use the existing shared Click. global header.
+
+Requirements:
+
+- Header is fixed/sticky.
+- Content must start below it.
+- No overlap while scrolling.
+- Reuse the existing header component.
+- Do NOT create another unrelated header.
+- Do NOT add the Home search bar to the global header.
+
+Search should exist on Events only where specified below.
+
+The global bottom navigation remains:
+
+**Home | Ride | Food | Shop | Explore**
+
+Events must NOT replace any of these.
+
+Keep the persistent Click. Buzz access/handle if that is already implemented globally.
+
+# 5. EVENTS HERO
+
+After the fixed header, create a premium Events hero.
+
+Show:
+
+**Events**
+
+Suggested tagline:
+
+**“Make every moment worth remembering.”**
+
+Add a short supporting line such as:
+
+**“Plan it. Find the right team. Make it happen.”**
+
+Primary CTA:
+
+**Plan an Event**
+
+Secondary CTA:
+
+**Explore Events**
+
+Hero should visually communicate that Click. can help with both:
+
+1. Discovering events
+2. Planning/managing your own event
+
+Do not overload the hero.
+
+# 6. EVENT DISCOVERY
+
+Create an event discovery area for customers who want to attend events.
+
+Examples:
+
+- Live Events
+- Concerts
+- Workshops
+- Exhibitions
+- Conferences
+- Local Events
+- Family Events
+- Kids Events
+- Cultural Events
+- Sports Events
+- Community Events
+
+Each event card should support real backend data.
+
+Card can show:
+
+- Event image
+- Event name
+- Event category
+- Date
+- Time
+- Location
+- Distance when real location data is available
+- Starting price / ticket price when applicable
+- Organizer
+- Availability
+- Featured/verified badge where supported
+- View Details
+
+Do NOT show fabricated availability, distance, price, or event status.
+
+# 7. PLAN AN EVENT — PRIMARY CLICK FEATURE
+
+This is the most important part of the page.
+
+Create a prominent section:
+
+**Plan Your Event**
+
+Supporting text:
+
+**“Tell us what you're planning. We'll help you find the right people and services.”**
+
+CTA:
+
+**Start Planning**
+
+When clicked, open a premium event-planning flow.
+
+# 8. EVENT PLANNING FLOW
+
+The planning flow should collect only useful information.
+
+Step 1 — Event Type
+
+Examples:
+
+Birthday
+Wedding
+Engagement
+Corporate
+College/School
+Party
+Baby Shower
+Anniversary
+Other
+
+Step 2 — Event Date
+
+Allow:
+
+- Specific date
+- Flexible date if supported
+
+Step 3 — Location
+
+Use the customer's existing saved addresses from:
+
+**Profile → Addresses**
+
+Also allow selecting/searching another location through the existing location/address architecture if supported.
+
+Do NOT create a completely separate address system.
+
+Step 4 — Guest Count
+
+Examples:
+
+- Under 20
+- 20–50
+- 50–100
+- 100–250
+- 250–500
+- 500+
+
+Allow exact number when appropriate.
+
+Step 5 — Budget
+
+Allow customer to select:
+
+- Budget range
+- Flexible budget
+
+Do not force a budget if the business model does not require one.
+
+Step 6 — Services Needed
+
+Multi-select:
+
+- Event Planning
+- Decoration
+- Venue
+- Catering
+- Photography
+- Videography
+- DJ
+- Music
+- Sound
+- Lighting
+- Stage Setup
+- Makeup
+- Host/Anchor
+- Invitations
+- Entertainment
+- Security
+- Transportation
+- Cleaning
+- Event Staff
+- Other
+
+Step 7 — Additional Requirements
+
+Free-text description.
+
+Example:
+
+“I need a birthday setup for 40 people with a superhero theme.”
+
+Allow photo/reference uploads where useful.
+
+Step 8 — Review Request
+
+Show:
+
+- Event type
+- Date
+- Location
+- Guests
+- Budget
+- Services
+- Requirements
+- Attachments
+
+CTA:
+
+**Find Event Teams**
+
+# 9. EVENT TEAMS / PROVIDERS
+
+Create a dedicated provider discovery experience.
+
+This is where customers can find event-management teams.
+
+Provider cards should show:
+
+- Real provider/team image or logo
+- Team/business name
+- Event specialization
+- Rating
+- Reviews count
+- Events completed
+- Experience
+- Verified badge if verified
+- Service area
+- Starting price/range when available
+- Response time when real
+- Availability when real
+- Services offered
+- View Profile
+- Request Quote
+- Book
+
+Examples:
+
+**Royal Moments Events**
+- Wedding Planning
+- Decoration
+- Catering
+- Photography
+
+or
+
+**Celebration Crew**
+- Birthday Events
+- Theme Decoration
+- DJ
+- Entertainment
+
+Do NOT invent real-world providers.
+
+Development records may be seeded temporarily if needed, but they must be clearly isolated from production data.
+
+# 10. PROVIDER PROFILE
+
+Create a complete event-provider profile page.
+
+Show:
+
+- Cover image
+- Provider/team logo
+- Provider name
+- Verified status
+- Rating
+- Reviews
+- Events completed
+- Experience
+- About
+- Services
+- Event types supported
+- Service areas
+- Portfolio
+- Previous event images
+- Packages
+- Starting prices where real
+- Availability
+- Reviews
+- FAQs
+- Request Quote
+- Book Now
+
+Portfolio images must come from actual provider uploads or approved assets.
+
+Never generate fake portfolio history and present it as genuine provider work.
+
+Do not expose private provider information such as personal phone numbers unless the platform explicitly supports controlled contact sharing.
+
+# 11. EVENT PACKAGES
+
+Support packaged event offerings.
+
+Examples:
+
+### Birthday Basic
+- Decoration
+- Cake coordination
+- Photography
+
+### Birthday Premium
+- Theme decoration
+- Photography
+- Videography
+- DJ
+- Catering
+
+### Wedding Starter
+- Decoration
+- Stage
+- Lighting
+- Photography
+
+Packages should be dynamic backend data.
+
+Do not hard-code commercial pricing permanently into frontend code.
+
+Provider/Business OS should eventually control:
+
+- Package name
+- Included services
+- Price
+- Duration
+- Capacity
+- Add-ons
+- Availability
+- Images
+- Terms
+
+# 12. CUSTOM QUOTE SYSTEM
+
+Not every event can have a fixed price.
+
+Support:
+
+**Request a Quote**
+
+Customer submits requirements.
+
+Provider receives request through the Partner App.
+
+Provider can respond with:
+
+- Proposed price
+- Included services
+- Optional services
+- Event duration
+- Team size
+- Terms
+- Notes
+
+Customer can:
+
+- Review quote
+- Accept
+- Reject
+- Request changes
+- Ask questions through the supported communication system
+
+Only after customer approval should the booking/payment flow proceed.
+
+Do not create fake instant pricing for quote-based services.
+
+# 13. EVENT BOOKING
+
+Once a provider/package is selected:
+
+Show booking summary:
+
+- Event
+- Provider
+- Date
+- Time
+- Location
+- Guests
+- Services
+- Package
+- Add-ons
+- Taxes/fees if applicable
+- Discount
+- Total
+- Payment method
+
+CTA:
+
+**Confirm Booking**
+
+Use the existing Click. payment architecture.
+
+Do not create a second payment system.
+
+Payment must go through the existing secure payment flow.
+
+# 14. EVENT MANAGEMENT AFTER BOOKING
+
+After booking, create an event booking details page.
+
+Show:
+
+- Event name
+- Event ID
+- Provider/team
+- Date
+- Time
+- Location
+- Services
+- Package
+- Payment status
+- Booking status
+- Provider status
+- Requirements
+- Attachments
+- Timeline
+- Support
+
+Possible statuses:
+
+Requested
+Quote Pending
+Quote Received
+Quote Revision
+Confirmed
+Payment Pending
+Payment Completed
+Preparing
+Team Assigned
+On Schedule
+In Progress
+Completed
+Cancelled
+Refund Pending
+Refunded
+Support Required
+
+Only use statuses supported by the backend workflow.
+
+# 15. EVENT CHECKLIST
+
+Add a useful planning checklist.
+
+For example:
+
+**Your Event Checklist**
+
+☐ Choose venue
+☐ Confirm decoration
+☐ Confirm catering
+☐ Confirm photography
+☐ Confirm entertainment
+☐ Send invitations
+☐ Confirm guest count
+☐ Finalize schedule
+☐ Confirm event team
+☐ Complete payment
+
+The checklist should be tied to the customer's event where appropriate.
+
+Do not make it a meaningless static checklist.
+
+# 16. EVENT TIMELINE
+
+Allow event planners/providers to manage milestones where supported.
+
+Example:
+
+- Booking confirmed
+- Venue confirmed
+- Decoration confirmed
+- Catering confirmed
+- Photography confirmed
+- Final guest count
+- Final payment
+- Event day
+- Completed
+
+This should be data-driven.
+
+# 17. EVENT SEARCH
+
+Add a search experience specifically for Events.
+
+Placeholder:
+
+**“Search events, planners, venues & services”**
+
+Search should be capable of finding:
+
+- Events
+- Event planners
+- Event teams
+- Venues
+- Services
+- Packages
+
+Use the existing Click search architecture if one exists.
+
+Do not duplicate search infrastructure unnecessarily.
+
+# 18. FILTERS
+
+Useful filters:
+
+- Event type
+- Date
+- Location
+- Budget
+- Rating
+- Services
+- Provider type
+- Verified providers
+- Availability
+- Guest capacity
+
+Filters must actually affect backend/API results where implemented.
+
+Do not create decorative filters that do nothing.
+
+# 19. LOCATION
+
+Events are highly location dependent.
+
+Use the existing customer address/location system.
+
+Support:
+
+- Current location when legitimately available
+- Saved Profile addresses
+- Search/select location
+- Event venue address
+
+Do not invent GPS locations.
+
+If the customer has no saved address, handle it through the existing address flow rather than silently creating fake location data.
+
+# 20. VENUES
+
+Events should support venue discovery where applicable.
+
+Venue cards:
+
+- Venue image
+- Name
+- Location
+- Capacity
+- Event types
+- Amenities
+- Rating
+- Starting price when available
+- Availability when real
+- View Venue
+- Request/Book
+
+Venue details:
+
+- Gallery
+- Capacity
+- Amenities
+- Rules
+- Parking
+- Catering policy
+- Event types
+- Packages
+- Pricing
+- Availability
+- Reviews
+
+Do not claim availability unless backed by backend data.
+
+# 21. EVENT SERVICES
+
+Customers should be able to discover individual providers as well as complete event teams.
+
+Services can include:
+
+- Decoration
+- Catering
+- Photography
+- Videography
+- DJ
+- Music
+- Sound
+- Lighting
+- Stage
+- Makeup
+- Mehendi
+- Hosts/Anchors
+- Entertainment
+- Invitations
+- Security
+- Cleaning
+- Transportation
+- Event Staff
+- Venue
+- Planning/Coordination
+
+Use a centralized service/category registry.
+
+# 22. FAVORITES
+
+Allow customers to save:
+
+- Providers
+- Venues
+- Packages
+- Events
+
+Use the existing Wishlist/favorites architecture where possible.
+
+Do not create a second unrelated wishlist system.
+
+# 23. REVIEWS
+
+After completed events:
+
+Allow customers to review providers.
+
+Support:
+
+- Rating
+- Written review
+- Service-specific rating if appropriate
+- Photos where supported
+- Verified booking indicator
+
+Only customers with legitimate completed bookings should be able to submit verified provider reviews.
+
+# 24. NOTIFICATIONS
+
+Integrate with the existing notification system.
+
+Examples:
+
+- Quote received
+- Quote updated
+- Booking confirmed
+- Payment successful
+- Provider assigned
+- Event reminder
+- Provider update
+- Booking cancellation
+- Refund update
+- Event completion
+- Review reminder
+
+Do not create a separate notification system.
+
+# 25. BUDDY AI INTEGRATION
+
+Integrate Events with Click. Buddy.
+
+Examples:
+
+Customer:
+
+“Plan a birthday party for 30 people next Saturday.”
+
+Buddy should be able to:
+
+- Understand the request
+- Ask missing questions
+- Search available event providers
+- Compare packages
+- Suggest suitable services
+- Build a planning checklist
+- Find venues
+- Prepare a quote/request
+- Navigate the customer to the correct booking flow
+
+Buddy must use real Click backend data.
+
+Do NOT hallucinate:
+
+- providers
+- prices
+- availability
+- ratings
+- locations
+- event schedules
+
+Buddy must never silently complete a payment.
+
+Customer remains in control of final confirmation and payment.
+
+# 26. BUZZ INTEGRATION
+
+Events can integrate with Click. Buzz.
+
+Examples:
+
+- Event promotion
+- Provider showcase
+- Venue showcase
+- Decoration inspiration
+- Event highlights
+- Upcoming events
+
+A Buzz item can deep-link into:
+
+- Event details
+- Provider profile
+- Venue
+- Package
+- Booking flow
+
+Do not duplicate Buzz functionality.
+
+Reuse the existing Buzz architecture.
+
+# 27. PARTNER APP CONNECTION
+
+Events must connect to the Click. Partner App.
+
+Event partners may include:
+
+- Event management companies
+- Wedding planners
+- Birthday planners
+- Decorators
+- Caterers
+- Photographers
+- Videographers
+- DJs
+- Venues
+- Makeup artists
+- Hosts
+- Entertainment providers
+- Sound/lighting teams
+- Stage/setup providers
+- Security teams
+- Event staff
+- Transportation providers
+
+Partner App should eventually allow partners to manage:
+
+- Event profile
+- Services
+- Portfolio
+- Packages
+- Pricing
+- Availability
+- Event requests
+- Quote requests
+- Bookings
+- Customers
+- Team members
+- Earnings
+- Reviews
+- Notifications
+
+Do NOT build a separate backend just for Events.
+
+Use the shared Click backend.
+
+# 28. BUSINESS OS CONNECTION
+
+Business OS should eventually control:
+
+- Event categories
+- Provider verification
+- Event providers
+- Venues
+- Services
+- Packages
+- Pricing rules
+- Commissions
+- Service areas
+- Booking management
+- Disputes
+- Refunds
+- Promotions
+- Analytics
+- Quality control
+- Support
+- Fraud/risk controls
+
+Again, reuse the shared Business OS architecture.
+
+# 29. DATABASE / BACKEND
+
+Inspect existing models first and reuse equivalents.
+
+Conceptually, Events may require entities such as:
+
+Event
+EventCategory
+EventType
+EventProvider
+EventProviderService
+EventProviderPortfolio
+EventPackage
+EventPackageItem
+Venue
+VenueAvailability
+EventRequest
+EventRequirement
+EventQuote
+EventQuoteItem
+EventBooking
+EventBookingItem
+EventStatusEvent
+EventChecklist
+EventMilestone
+EventAttachment
+EventReview
+EventFavorite
+EventParticipant/Guest where genuinely required
+Payment
+Refund
+Notification
+SupportTicket
+
+Do NOT blindly create all these tables if existing models already cover the requirement.
+
+Use PostgreSQL properly with relational structure.
+
+Use JSONB only where genuinely appropriate.
+
+# 30. AUTHENTICATION / SECURITY
+
+Use the existing Click authentication architecture.
+
+Firebase Phone Authentication may handle identity verification if already established.
+
+Flow:
+
+Firebase UID/token
+→ Django authentication
+→ Customer identity
+→ PostgreSQL
+
+Backend must enforce:
+
+- Customer ownership
+- Provider permissions
+- Partner access
+- Business OS permissions
+- Booking authorization
+- Quote authorization
+- Payment authorization
+
+Never trust a customer_id supplied by the frontend without verifying the authenticated user.
+
+Protect:
+
+- Event requests
+- Quotes
+- Bookings
+- Payments
+- Reviews
+- Private attachments
+- Customer addresses
+- Provider information
+
+# 31. REAL DATA VS DEVELOPMENT DATA
+
+Development seed data is allowed if necessary.
+
+For development:
+
+- Seed realistic records for Events
+- Seed providers
+- Seed services
+- Seed packages
+- Seed venues
+- Seed sample events
+
+Prefer approximately **20 realistic development records per relevant data type/page** where the current project uses seeded data.
+
+But:
+
+- Clearly isolate development seed data.
+- Do not present fake providers as real businesses.
+- Do not present fake event availability as live production availability.
+- Do not hard-code fake commercial claims.
+- Production must use backend/database data.
+
+# 32. RESPONSIVE DESIGN
+
+Events must work correctly on:
+
+- 320px mobile
+- Small Android phones
+- Large phones
+- Tablets
+- Laptops
+- Desktop
+- Large screens
+
+No:
+
+- horizontal page overflow
+- clipped cards
+- broken dialogs
+- overlapping fixed headers
+- unusable forms
+- inaccessible buttons
+- broken bottom sheets
+
+Use responsive grids and horizontal rails appropriately.
+
+# 33. LOADING / EMPTY / ERROR STATES
+
+Every Events data section needs proper states.
+
+Loading:
+- premium skeletons
+
+Empty:
+- useful explanation
+- appropriate CTA
+
+Error:
+- human-readable message
+- Retry
+
+Offline/network:
+- graceful handling
+
+Do not show blank screens.
+
+# 34. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- focus states
+- readable contrast
+- semantic buttons
+- touch-friendly controls
+- screen-reader labels where appropriate
+- reduced-motion preferences
+
+# 35. PERFORMANCE
+
+Do not load every event image and provider portfolio at once.
+
+Use:
+
+- lazy loading
+- pagination/infinite loading where appropriate
+- optimized images
+- caching where appropriate
+- efficient API queries
+- indexed database fields
+- debounced search
+
+Do not over-engineer.
+
+# 36. FEATURE REGISTRATION / EXPLORE
+
+This is mandatory.
+
+If Events already exists:
+- preserve its existing route and improve it.
+
+If Events does NOT exist:
+- create the route/page.
+- add it to the central Click feature registry.
+- make it visible in **Explore**.
+- use the existing Explore bottom-sheet/dialog system.
+- use the existing professional icon system.
+- give it an Events-specific accent/icon.
+- do not create a second Explore menu.
+
+Explore should automatically expose Events based on the central feature definition.
+
+If the feature registry has metadata such as:
+
+name
+route
+icon
+category
+enabled
+order
+permissions
+
+populate it correctly.
+
+# 37. NAVIGATION
+
+Expected flow:
+
+Home
+→ Explore
+→ Events
+
+or direct deep links:
+
+Home/Buzz
+→ Event
+→ Event Details
+→ Provider/Venue
+→ Booking
+
+Planning flow:
+
+Events
+→ Plan an Event
+→ Requirements
+→ Find Teams
+→ Provider
+→ Quote
+→ Accept
+→ Payment
+→ Booking
+→ Event Management
+
+Preserve existing navigation conventions and back behavior.
+
+# 38. DESIGN QUALITY
+
+Do NOT make Events look like a generic CRUD dashboard.
+
+It should feel like a serious Click. startup product.
+
+Use:
+
+- premium event imagery
+- elegant cards
+- layered surfaces
+- subtle gradients
+- sophisticated typography
+- professional icons
+- tasteful animations
+- strong visual hierarchy
+- event timeline visuals
+- portfolio presentation
+- provider trust signals
+- clear CTAs
+
+Avoid:
+
+- excessive gradients
+- excessive glassmorphism
+- emoji as primary icons
+- clutter
+- generic Bootstrap-like layouts
+- huge empty spaces
+- repetitive card layouts everywhere
+
+# 39. TEST THE COMPLETE FLOW
+
+After implementation, test:
+
+1. Open Click.
+2. Open Explore.
+3. Confirm Events appears if it did not previously exist.
+4. Open Events.
+5. Browse event categories.
+6. Search events/providers.
+7. Open an event.
+8. Open provider.
+9. Open venue.
+10. Start Plan an Event.
+11. Select event type.
+12. Select date.
+13. Select saved address.
+14. Select guest count.
+15. Select services.
+16. Enter requirements.
+17. Upload attachment if supported.
+18. Submit request.
+19. Confirm request reaches backend.
+20. Provider can receive/manage it through Partner architecture.
+21. Provider quote can be created.
+22. Customer can view quote.
+23. Customer can accept/reject/request changes.
+24. Booking can be created.
+25. Payment flow works through existing payment architecture.
+26. Booking status updates correctly.
+27. Notifications work.
+28. Event checklist/timeline works where implemented.
+29. Completed event can be reviewed.
+30. Favorites work.
+31. Buddy can discover Events using real data.
+32. Buzz deep links work.
+33. Back navigation works.
+34. Mobile layout works.
+35. Desktop layout works.
+36. Loading/empty/error states work.
+37. Authentication and authorization are enforced.
+38. No fake production data is exposed.
+39. No duplicate components/routes/APIs were introduced.
+40. Existing Click features remain functional.
+
+# 40. FINAL REQUIREMENT
+
+Treat Events as a **real Click. product pillar**, not an MVP, mockup, or static frontend page.
+
+The final implementation must include, where applicable:
+
+- UI
+- routing
+- frontend state
+- reusable components
+- API integration
+- Django backend
+- PostgreSQL database
+- authentication
+- authorization
+- event/provider relationships
+- booking flow
+- quote flow
+- payment integration
+- notifications
+- reviews
+- favorites
+- location/address integration
+- Partner App integration
+- Business OS compatibility
+- Buddy integration
+- Buzz integration
+- loading states
+- empty states
+- error states
+- responsive design
+- accessibility
+- validation
+- tests
+- documentation
+
+Before changing anything, inspect the existing Click. architecture and report what already exists for Events, Explore, Services, Bookings, Payments, Partners, Locations, Notifications, Buddy, and Buzz.
+
+Then implement the smallest correct architectural changes necessary to make Events fully functional.
+
+Do not destroy or replace existing working functionality.
+Do not create duplicate systems.
+Do not use Google Cloud or other Google services beyond the already-approved Firebase Phone Authentication.
+Do not use fake live data.
+Do not claim functionality that has not actually been implemented.
+
+After implementation, run the relevant frontend/backend/database/tests/build checks and fix issues before finishing.

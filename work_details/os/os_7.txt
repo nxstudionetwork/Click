@@ -1,0 +1,2470 @@
+# Click Business OS — Module 6: Inventory & Warehouse Management
+
+## 1. OBJECTIVE
+
+Build **Inventory & Warehouse Management** as a complete enterprise-grade module inside Click Business OS.
+
+This is **not an MVP, demo, mock dashboard, or simple stock-management page**.
+
+It must be designed as a scalable inventory and warehouse operating system capable of supporting:
+
+- Click-owned inventory
+- Click-operated stores/centers
+- Warehouses
+- Dark stores
+- Fulfillment centers
+- Organic centers
+- Agri centers
+- Retail stock
+- Equipment and operational supplies
+- Spare parts
+- Consumables
+- Packaging materials
+- Assets where appropriate
+- Partner-managed inventory where Click has visibility
+- Marketplace/mediator transactions where Click does **not** own the inventory
+- Multi-location inventory
+- Transfers between locations
+- Receiving
+- Put-away
+- Picking
+- Packing
+- Dispatch
+- Returns
+- Damaged stock
+- Expired stock
+- Quarantine stock
+- Stock adjustments
+- Cycle counting
+- Full inventory auditability
+
+The system must clearly distinguish between:
+
+**Click-owned inventory**  
+vs  
+**Partner-owned inventory**  
+vs  
+**Third-party/consignment inventory**  
+vs  
+**Marketplace inventory that Click only facilitates**
+
+Do not assume that every product appearing on the Click platform is owned by Click.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING PROJECT
+
+Before changing or creating anything:
+
+1. Inspect the complete existing Business OS codebase.
+2. Understand the current architecture.
+3. Inspect:
+   - frontend
+   - routing
+   - layouts
+   - navigation
+   - authentication
+   - identity
+   - roles
+   - permissions
+   - organization structure
+   - approval system
+   - notifications
+   - audit system
+   - search
+   - documents
+   - API layer
+   - backend
+   - database
+   - database schema
+   - reusable components
+   - design system
+   - tables
+   - forms
+   - modals
+   - workflows
+   - analytics
+   - existing Finance module
+   - existing Procurement module
+4. Reuse existing architecture wherever possible.
+5. Do not create duplicate:
+   - authentication
+   - users
+   - organizations
+   - roles
+   - permissions
+   - approval workflows
+   - notifications
+   - audit logs
+   - search
+   - document storage
+   - finance records
+   - supplier records
+   - product master
+   - customer records
+   - APIs
+   - layouts
+   - UI components
+6. Do not rebuild the entire Business OS.
+7. Do not replace finalized existing functionality unnecessarily.
+8. Integrate this module into the existing Business OS architecture.
+
+If an existing system already provides a required capability, **extend and reuse it instead of creating another version**.
+
+---
+
+# 3. CORE INVENTORY PRINCIPLE
+
+Inventory must always answer:
+
+> **What item do we have, where is it, whose inventory is it, how much is available, what condition is it in, what is reserved, what is moving, and what financial/business process does it belong to?**
+
+Every inventory quantity must have clear ownership and location context.
+
+Inventory records should support:
+
+- organization
+- business unit
+- legal entity where applicable
+- warehouse
+- facility
+- branch
+- zone
+- aisle
+- rack
+- shelf
+- bin
+- inventory owner
+- product/SKU
+- batch
+- lot
+- serial number
+- expiry
+- condition
+- quantity
+- reserved quantity
+- available quantity
+- damaged quantity
+- quarantined quantity
+- in-transit quantity
+- unit of measure
+- cost
+- valuation method
+- source
+- status
+- timestamps
+- responsible user/system
+
+---
+
+# 4. INVENTORY OWNERSHIP MODEL
+
+This is extremely important for Click.
+
+Create explicit inventory ownership types.
+
+### A. Click-Owned Inventory
+
+Inventory legally/economically owned by Click.
+
+Examples:
+
+- Click retail stock
+- Click warehouse stock
+- Click-owned organic products
+- Click-owned packaging
+- Click-owned operational supplies
+- Click-owned merchandise
+
+Inventory value, cost, shrinkage and financial impact belong to Click according to the applicable accounting model.
+
+---
+
+### B. Partner-Owned Inventory
+
+Inventory belongs to a restaurant, shop, pharmacy, merchant, hotel, service provider, etc.
+
+Click may have visibility into:
+
+- availability
+- stock levels
+- reservations
+- orders
+- fulfillment status
+
+But Click must not automatically treat this inventory as Click's asset.
+
+---
+
+### C. Consignment Inventory
+
+Inventory physically stored at a Click-controlled or partner location but ownership remains with another party until defined commercial conditions are met.
+
+Track:
+
+- owner
+- custodian
+- location
+- quantity
+- commercial agreement
+- settlement rules
+- ownership transfer event
+
+---
+
+### D. Third-Party / Fulfillment Inventory
+
+Inventory belonging to another business but fulfilled through Click or a Click-connected warehouse.
+
+---
+
+### E. Marketplace/Mediator Inventory
+
+Click is simply facilitating the transaction.
+
+This must **not automatically create inventory ownership for Click**.
+
+For marketplace transactions, maintain the distinction between:
+
+**Product Listing → Order → Partner Fulfillment → Customer → Settlement**
+
+rather than incorrectly recording:
+
+**Product → Click Inventory**
+
+---
+
+# 5. INVENTORY HOME / COMMAND CENTER
+
+Create an Inventory & Warehouse Home page.
+
+This is an operational command center, not merely a collection of charts.
+
+Show:
+
+### Inventory Pulse
+
+- Total SKUs
+- Active SKUs
+- Total inventory units
+- Available inventory
+- Reserved inventory
+- In-transit inventory
+- Damaged inventory
+- Quarantined inventory
+- Expired inventory
+- Low-stock items
+- Out-of-stock items
+- Overstock items
+- Inventory value
+- Inventory turnover
+- Stock accuracy
+- Shrinkage
+
+### Warehouse Pulse
+
+- Active warehouses
+- Receiving today
+- Put-away pending
+- Picking pending
+- Packing pending
+- Dispatch pending
+- Returns pending
+- Transfers in progress
+- Cycle counts due
+- Warehouse capacity
+- Capacity utilization
+
+### Alerts
+
+- Critical stock
+- Stockout risk
+- Overstock
+- Expiring soon
+- Expired stock
+- Negative inventory
+- Unusual adjustments
+- Inventory mismatch
+- Missing receipts
+- Unreceived purchase orders
+- Transfer delays
+- Damaged stock
+- Slow-moving stock
+- Dead stock
+- Warehouse capacity warnings
+
+### My Work
+
+Show tasks relevant to the logged-in user:
+
+- receiving to verify
+- transfers to approve
+- cycle counts
+- stock adjustments
+- exceptions
+- put-away tasks
+- picking tasks
+- returns
+- approvals
+
+---
+
+# 6. MAIN NAVIGATION
+
+Do not put everything into one flat sidebar.
+
+Use proper Inventory & Warehouse sub-navigation.
+
+## Inventory & Warehouse
+
+### Overview
+- Inventory Command Center
+- Inventory Health
+- Warehouse Operations
+- Alerts & Exceptions
+
+### Product & Stock
+- Product/SKU Master
+- Inventory by SKU
+- Inventory by Location
+- Inventory Ownership
+- Stock Availability
+- Stock Reservations
+- Stock Ledger
+
+### Warehousing
+- Warehouses
+- Facilities
+- Zones
+- Aisles
+- Racks
+- Shelves
+- Bins
+- Warehouse Capacity
+- Warehouse Configuration
+
+### Receiving
+- Expected Receipts
+- Purchase Order Receipts
+- Goods Receiving
+- Quality Inspection
+- Put-Away
+- Receiving Exceptions
+
+### Warehouse Operations
+- Picking
+- Packing
+- Dispatch
+- Internal Movements
+- Replenishment
+- Wave/Batch Operations where applicable
+
+### Transfers
+- Transfer Requests
+- Transfer Orders
+- Inter-Warehouse Transfers
+- Branch Transfers
+- In-Transit Inventory
+- Transfer Exceptions
+
+### Inventory Control
+- Cycle Counting
+- Stock Counts
+- Stock Adjustments
+- Inventory Reconciliation
+- Shrinkage
+- Damage
+- Quarantine
+- Expiry Management
+
+### Returns
+- Customer Returns
+- Partner Returns
+- Supplier Returns
+- Return Inspection
+- Restocking
+- Disposal
+
+### Inventory Planning
+- Reorder Planning
+- Minimum/Maximum Levels
+- Safety Stock
+- Demand Forecasting
+- Replenishment Planning
+- Slow-Moving Inventory
+- Dead Stock
+
+### Valuation & Cost
+- Inventory Valuation
+- Cost Layers
+- Cost History
+- Inventory Cost Adjustments
+- COGS Integration
+
+### Analytics
+- Inventory Analytics
+- Warehouse Analytics
+- Stock Accuracy
+- Inventory Turnover
+- Aging
+- Shrinkage
+- Capacity
+- Fulfillment Performance
+
+### Administration
+- Inventory Settings
+- Warehouse Settings
+- UOM
+- Stock Statuses
+- Reason Codes
+- Inventory Policies
+- Workflow Configuration
+- Templates
+
+---
+
+# 7. PRODUCT / SKU MASTER
+
+Do not create a completely separate product master if Click already has one.
+
+Integrate with the central product/catalog system.
+
+Inventory should consume product information from the appropriate source of truth.
+
+Support:
+
+- Product ID
+- SKU
+- barcode
+- QR code
+- product name
+- category
+- subcategory
+- brand
+- variant
+- size
+- color
+- weight
+- dimensions
+- UOM
+- packaging
+- tax classification
+- storage requirements
+- shelf-life
+- batch tracking
+- serial tracking
+- expiry tracking
+- reorder rules
+- inventory policy
+- ownership model
+
+Support multiple identifiers:
+
+- SKU
+- UPC/EAN/GTIN where applicable
+- internal barcode
+- supplier SKU
+- partner SKU
+- warehouse barcode
+
+---
+
+# 8. UNIT OF MEASURE
+
+Create proper UOM handling.
+
+Examples:
+
+- piece
+- unit
+- packet
+- box
+- carton
+- kg
+- gram
+- litre
+- ml
+- metre
+- bundle
+- pallet
+
+Support conversions such as:
+
+1 carton = 20 boxes  
+1 box = 12 units
+
+Do not allow unsafe or inconsistent conversion changes without permission.
+
+Maintain UOM history.
+
+---
+
+# 9. INVENTORY STATES
+
+Inventory must not simply be:
+
+**In Stock / Out of Stock**
+
+Create proper inventory states.
+
+Examples:
+
+- Available
+- Reserved
+- Allocated
+- Picked
+- Packed
+- Dispatched
+- In Transit
+- Receiving
+- Inspection Pending
+- Quarantine
+- Damaged
+- Expired
+- Returned
+- Awaiting Return Inspection
+- Blocked
+- Missing
+- Lost
+- Under Investigation
+- Disposed
+
+Available stock must be calculated correctly.
+
+For example:
+
+**On Hand − Reserved − Blocked = Available**
+
+The exact formula should be configurable where business rules require additional states.
+
+Never allow random manual manipulation of available quantity without an auditable inventory transaction.
+
+---
+
+# 10. INVENTORY LEDGER
+
+Build a complete inventory transaction ledger.
+
+Every stock movement must create an immutable transaction record.
+
+Examples:
+
+- opening balance
+- purchase receipt
+- sales allocation
+- reservation
+- release
+- picking
+- packing
+- dispatch
+- transfer
+- transfer receipt
+- return
+- adjustment
+- damage
+- expiry
+- quarantine
+- disposal
+- correction
+
+Each transaction should contain:
+
+- transaction ID
+- timestamp
+- user/system
+- SKU
+- quantity
+- UOM
+- from location
+- to location
+- owner
+- reason
+- reference document
+- related order
+- related PO
+- related transfer
+- related return
+- batch
+- serial
+- cost
+- approval where required
+- audit information
+
+Do not directly overwrite historical stock movements.
+
+---
+
+# 11. WAREHOUSE MASTER
+
+Create a complete warehouse hierarchy.
+
+### Warehouse
+
+- Warehouse ID
+- Name
+- Type
+- Organization
+- Business Unit
+- Location
+- Address
+- Manager
+- Operating hours
+- Capacity
+- Status
+- ownership
+- operating model
+
+### Warehouse Types
+
+Support configurable types such as:
+
+- Central Warehouse
+- Regional Warehouse
+- Fulfillment Center
+- Distribution Center
+- Dark Store
+- Retail Store
+- Organic Center
+- Agri Center
+- Cold Storage
+- Temporary Storage
+- Returns Center
+- Quarantine Facility
+- Partner Warehouse
+- Third-Party Logistics Warehouse
+
+Do not hard-code these if the existing architecture supports configurable master data.
+
+---
+
+# 12. LOCATION HIERARCHY
+
+Inside each warehouse support:
+
+**Warehouse → Zone → Aisle → Rack → Shelf → Bin**
+
+Allow configurable warehouse layouts.
+
+Each inventory location should have:
+
+- location code
+- type
+- capacity
+- dimensions
+- allowed products
+- storage rules
+- temperature requirements where applicable
+- hazardous restrictions where legally/business relevant
+- status
+
+Support barcode/QR identification.
+
+---
+
+# 13. RECEIVING
+
+Build a complete receiving workflow.
+
+### Flow
+
+Purchase Order / Expected Receipt  
+→ Shipment/ASN where applicable  
+→ Receiving  
+→ Quantity Verification  
+→ Quality Inspection  
+→ Batch/Serial Capture  
+→ Acceptance/Rejection  
+→ Put-Away  
+→ Inventory Update
+
+Support:
+
+- full receipt
+- partial receipt
+- over-receipt
+- under-receipt
+- damaged receipt
+- rejected receipt
+- missing item
+- wrong item
+- duplicate receipt
+
+Every receipt must link back to its source document.
+
+---
+
+# 14. PUT-AWAY
+
+After receiving, create put-away tasks.
+
+System should recommend appropriate locations based on:
+
+- product type
+- storage requirements
+- capacity
+- existing stock
+- warehouse rules
+- FIFO/FEFO requirements
+- product compatibility
+
+Users must be able to override recommendations only when authorized.
+
+Record:
+
+- source location
+- destination location
+- quantity
+- user
+- timestamp
+- reason if manually overridden
+
+---
+
+# 15. PICKING
+
+Support enterprise picking.
+
+Types:
+
+- single-order picking
+- batch picking
+- wave picking
+- zone picking
+- priority picking
+
+Picking workflow:
+
+Order  
+→ Allocation  
+→ Pick Task  
+→ Picker  
+→ Location  
+→ Scan Product  
+→ Verify Quantity  
+→ Confirm  
+→ Packing
+
+Prevent incorrect SKU/location selection through validation and barcode scanning where available.
+
+---
+
+# 16. PACKING
+
+Support:
+
+- package creation
+- package ID
+- dimensions
+- weight
+- packaging material
+- packing user
+- order association
+- label generation
+- shipping label integration readiness
+
+Track packaging inventory separately where appropriate.
+
+---
+
+# 17. DISPATCH
+
+Support:
+
+- dispatch queue
+- shipment creation
+- carrier assignment
+- package verification
+- dispatch confirmation
+- tracking number
+- dispatch timestamp
+- warehouse
+- order
+- customer/partner
+- destination
+
+Integrate with Click's order/fulfillment systems.
+
+Do not duplicate the order system.
+
+---
+
+# 18. INVENTORY RESERVATION
+
+Orders must be able to reserve inventory without immediately reducing physical on-hand quantity.
+
+Support:
+
+- reservation
+- reservation expiry
+- reservation release
+- allocation
+- backorder
+- partial allocation
+
+Example:
+
+**On Hand = 100**  
+**Reserved = 20**  
+**Available = 80**
+
+Make reservation behavior consistent across Click customer orders, partner fulfillment and internal operations.
+
+---
+
+# 19. REPLENISHMENT
+
+Create replenishment management.
+
+Support:
+
+- minimum stock
+- maximum stock
+- reorder point
+- safety stock
+- preferred supplier
+- lead time
+- economic/order quantity where appropriate
+- demand forecast
+- seasonal demand
+- location-specific rules
+
+Generate replenishment suggestions.
+
+Do not automatically create a purchase order unless the user has explicitly configured and authorized an automated workflow.
+
+---
+
+# 20. STOCK TRANSFERS
+
+Support:
+
+Warehouse A  
+→ Transfer Request  
+→ Approval  
+→ Transfer Order  
+→ Picking  
+→ Dispatch  
+→ In Transit  
+→ Warehouse B Receiving  
+→ Confirmation
+
+Support:
+
+- warehouse-to-warehouse
+- branch-to-branch
+- store-to-warehouse
+- warehouse-to-store
+- center-to-center
+
+Track inventory as **in transit** during the transfer.
+
+Never immediately add it to the destination available quantity before receipt.
+
+---
+
+# 21. CYCLE COUNTING
+
+Build proper inventory counting.
+
+Support:
+
+- scheduled counts
+- random counts
+- ABC counting
+- high-value item counts
+- discrepancy-triggered counts
+- full physical inventory
+- blind counting
+- recount
+- approval
+
+Workflow:
+
+Count Assigned  
+→ Physical Count  
+→ System Comparison  
+→ Variance  
+→ Recount if required  
+→ Approval  
+→ Adjustment  
+→ Audit
+
+Do not allow employees to silently change stock to make a count match.
+
+---
+
+# 22. STOCK ADJUSTMENTS
+
+Every manual adjustment requires:
+
+- item
+- location
+- quantity
+- reason
+- before quantity
+- after quantity
+- user
+- timestamp
+- reference
+- approval if required
+
+Reason codes:
+
+- counting error
+- damage
+- expiry
+- theft/suspected loss
+- system correction
+- receiving error
+- picking error
+- transfer discrepancy
+- opening balance
+- other approved reason
+
+High-value adjustments should require approval.
+
+---
+
+# 23. BATCH / LOT MANAGEMENT
+
+Support batch and lot tracking where required.
+
+Track:
+
+- batch number
+- supplier
+- manufacturing date
+- expiry date
+- quantity
+- location
+- owner
+- cost
+- receipt
+- movement history
+
+Support batch-level traceability:
+
+**Supplier → Receipt → Warehouse → Movement → Order → Customer/Partner**
+
+---
+
+# 24. SERIAL NUMBER MANAGEMENT
+
+For serial-controlled products:
+
+- serial number
+- SKU
+- receipt
+- current location
+- ownership
+- status
+- warranty
+- transfer history
+- sale/dispatch
+- return
+- repair
+- disposal
+
+Prevent duplicate serial numbers.
+
+---
+
+# 25. FIFO / FEFO
+
+Support configurable inventory rotation policies.
+
+### FIFO
+First In, First Out.
+
+### FEFO
+First Expired, First Out.
+
+FEFO should be especially useful for:
+
+- food
+- organic produce
+- pharmaceuticals where applicable
+- agricultural inputs where applicable
+- other expiry-sensitive products
+
+Do not force one global method across every category.
+
+Allow category/SKU/location-specific rules where appropriate.
+
+---
+
+# 26. EXPIRY MANAGEMENT
+
+Create an expiry center.
+
+Show:
+
+- expired today
+- expired
+- expiring within 7 days
+- expiring within 30 days
+- expiring within configurable periods
+
+Actions:
+
+- quarantine
+- block
+- discount workflow where legally/business appropriate
+- return
+- disposal
+- approval
+- investigation
+
+Never automatically sell expired inventory.
+
+---
+
+# 27. DAMAGED / QUARANTINE INVENTORY
+
+Create dedicated workflows.
+
+### Damaged
+
+Move inventory from:
+
+Available → Damaged
+
+### Quarantine
+
+Move inventory from:
+
+Available → Quarantine
+
+Require:
+
+- reason
+- evidence/documentation where appropriate
+- responsible user
+- inspection
+- decision
+- approval where required
+
+Possible decisions:
+
+- return to supplier
+- repair
+- rework
+- release
+- dispose
+- write-off
+
+---
+
+# 28. RETURNS
+
+Integrate with Click Orders and Procurement.
+
+### Customer Return
+
+Order  
+→ Return Request  
+→ Return Authorization  
+→ Warehouse Receipt  
+→ Inspection  
+→ Decision  
+→ Restock / Quarantine / Damage / Disposal / Supplier Return
+
+### Supplier Return
+
+Inventory issue  
+→ Return Request  
+→ Supplier approval where required  
+→ Pick  
+→ Dispatch  
+→ Supplier receipt  
+→ Credit/financial process
+
+Finance must remain the source of truth for credit notes/refunds/payment effects.
+
+---
+
+# 29. INVENTORY VALUATION
+
+Integrate with Finance.
+
+Support configurable accounting methods appropriate to the business and accounting policy, such as:
+
+- FIFO
+- weighted average
+- standard cost
+
+Do not implement accounting rules casually.
+
+The system should clearly distinguish:
+
+**Physical Inventory Quantity**
+
+from
+
+**Financial Inventory Value**
+
+Inventory quantity belongs to Inventory.
+
+Financial accounting/postings belong to Finance.
+
+Inventory should send the appropriate events/data to Finance rather than creating a second accounting ledger.
+
+---
+
+# 30. COST TRACKING
+
+Track:
+
+- purchase cost
+- landed cost where applicable
+- freight
+- duties/taxes where applicable
+- handling cost
+- storage cost
+- other approved cost components
+
+Support landed-cost allocation where required.
+
+Do not duplicate Finance calculations unnecessarily.
+
+Finance remains the financial source of truth.
+
+---
+
+# 31. PROCUREMENT INTEGRATION
+
+Integrate directly with Module 5.
+
+### Procurement → Inventory
+
+Purchase Request  
+→ Purchase Order  
+→ Expected Receipt  
+→ Goods Receipt  
+→ Inventory Update
+
+Inventory must know:
+
+- PO
+- supplier
+- ordered quantity
+- received quantity
+- pending quantity
+- rejected quantity
+
+### Three-way matching
+
+Procurement/Finance should connect:
+
+**Purchase Order + Goods Receipt + Supplier Invoice**
+
+Do not create a separate AP system inside Inventory.
+
+---
+
+# 32. FINANCE INTEGRATION
+
+Inventory must integrate with Finance for:
+
+- inventory valuation
+- COGS
+- inventory adjustments
+- write-offs
+- damaged stock
+- expired stock
+- shrinkage
+- purchase receipts
+- returns
+- inventory transfers where accounting treatment requires it
+- financial reporting
+
+Do not duplicate:
+
+- GL
+- AP
+- AR
+- payment processing
+- accounting journals
+
+Finance remains the accounting source of truth.
+
+---
+
+# 33. ORDER / FULFILLMENT INTEGRATION
+
+Inventory should integrate with Click's central order system.
+
+Order lifecycle:
+
+Order  
+→ Inventory Availability  
+→ Reservation  
+→ Allocation  
+→ Picking  
+→ Packing  
+→ Dispatch  
+→ Inventory Update
+
+Support:
+
+- partial fulfillment
+- split fulfillment
+- backorders
+- substitutions where business rules permit
+- cancellation
+- reservation release
+- returns
+
+---
+
+# 34. PARTNER INVENTORY INTEGRATION
+
+For partner-managed inventory, support:
+
+- inventory feed
+- API integration
+- manual updates where authorized
+- stock synchronization
+- availability
+- reservations
+- partner fulfillment
+- reconciliation
+
+Clearly identify:
+
+**Partner-Owned**
+
+instead of incorrectly showing it as:
+
+**Click-Owned**
+
+Partner inventory data must not automatically create Click assets or inventory value.
+
+---
+
+# 35. MEDIATOR VS SUPPLIER RULE
+
+This rule must appear throughout the module.
+
+Click can be:
+
+- mediator
+- marketplace platform
+- technology provider
+- commission-based platform
+- fulfillment provider
+- Click-operated service
+- Click-owned supplier/inventory operator
+- other approved commercial model
+
+The inventory system must use the correct relationship type.
+
+For example:
+
+### Marketplace restaurant
+
+Restaurant owns ingredients and food inventory.
+
+Click facilitates the customer order.
+
+Do not treat restaurant ingredients as Click inventory.
+
+### Click-owned warehouse
+
+Click owns the products.
+
+Inventory belongs to Click.
+
+### Partner warehouse
+
+Partner owns inventory.
+
+Click may have visibility and fulfillment rights but not ownership unless the contract says otherwise.
+
+This distinction must flow into:
+
+- Finance
+- Procurement
+- Orders
+- Settlements
+- Reporting
+- Tax handling
+- Risk
+- Audit
+
+---
+
+# 36. INVENTORY ANALYTICS
+
+Create serious analytics.
+
+### Stock Analytics
+
+- stock levels
+- stock turnover
+- stock accuracy
+- aging
+- slow-moving stock
+- dead stock
+- stockout rate
+- overstock rate
+- shrinkage
+- adjustment rate
+
+### Warehouse Analytics
+
+- receiving time
+- put-away time
+- pick time
+- pack time
+- dispatch time
+- order fulfillment time
+- warehouse utilization
+- labor productivity
+- location utilization
+
+### Financial Analytics
+
+- inventory value
+- carrying cost
+- write-offs
+- COGS
+- inventory-related losses
+
+### Operational Analytics
+
+- receiving accuracy
+- picking accuracy
+- packing accuracy
+- transfer accuracy
+- return rate
+
+Allow drill-down:
+
+Company  
+→ Business Unit  
+→ Region  
+→ Warehouse  
+→ Zone  
+→ SKU  
+→ Batch/Serial
+
+---
+
+# 37. INVENTORY AGING
+
+Create aging buckets configurable by business.
+
+Example:
+
+- 0–30 days
+- 31–60
+- 61–90
+- 91–180
+- 181–365
+- 365+
+
+Allow different aging rules for different inventory categories.
+
+---
+
+# 38. ABC ANALYSIS
+
+Support ABC classification.
+
+Example:
+
+### A
+High-value/high-impact inventory.
+
+### B
+Medium-impact inventory.
+
+### C
+Lower-value inventory.
+
+Use this for:
+
+- cycle counting
+- management attention
+- replenishment
+- stock controls
+
+Do not use ABC classification as the only inventory strategy.
+
+---
+
+# 39. DEMAND FORECASTING
+
+Build readiness for forecasting.
+
+Use historical data such as:
+
+- sales
+- orders
+- seasonality
+- promotions
+- lead times
+- stockouts
+- returns
+- location trends
+
+Provide:
+
+- forecast
+- confidence
+- recommended replenishment
+- projected stockout
+- projected excess
+
+AI/forecasting must clearly distinguish:
+
+**actual data**
+
+from
+
+**forecasted data**
+
+Never present predictions as facts.
+
+---
+
+# 40. AI INVENTORY ASSISTANT
+
+Integrate with the shared Click AI system.
+
+AI can assist with:
+
+- inventory summaries
+- stockout risk
+- overstock detection
+- replenishment recommendations
+- slow-moving inventory
+- expiry risk
+- warehouse bottlenecks
+- unusual stock adjustments
+- demand forecasts
+- transfer recommendations
+- count prioritization
+- anomaly detection
+- natural-language inventory search
+
+Example:
+
+> “Which products are likely to stock out in the next 14 days?”
+
+> “Show me inventory worth more than ₹5 lakh that has not moved in 90 days.”
+
+> “Which warehouses have excess stock of the same SKU?”
+
+> “Why did inventory value change this week?”
+
+AI must respect existing Identity & Permissions.
+
+AI must not:
+
+- approve stock adjustments
+- change inventory ownership
+- alter costs
+- approve write-offs
+- modify supplier information
+- execute transfers
+- bypass controls
+
+unless an explicitly authorized workflow exists.
+
+---
+
+# 41. INVENTORY AUDIT
+
+Every important inventory action must be auditable.
+
+Audit:
+
+- receiving
+- receiving changes
+- stock adjustments
+- transfers
+- counts
+- write-offs
+- damage
+- quarantine
+- expiry
+- ownership changes
+- SKU changes
+- warehouse configuration
+- cost changes
+- user actions
+- automated actions
+
+Audit logs should contain:
+
+- who
+- what
+- when
+- before
+- after
+- reason
+- source
+- IP/device/session information where supported by the platform's security architecture
+
+Do not allow normal users to delete audit history.
+
+---
+
+# 42. PERMISSIONS
+
+Use the centralized Identity, Roles & Permissions module.
+
+Do not create Inventory-specific authentication.
+
+Example roles:
+
+- Inventory Director
+- Warehouse Manager
+- Warehouse Supervisor
+- Inventory Controller
+- Receiving Operator
+- Picker
+- Packer
+- Dispatch Operator
+- Stock Auditor
+- Inventory Planner
+- Procurement User
+- Finance User
+- Partner Operations User
+- Executive
+- System Administrator
+
+Permissions should support:
+
+- View
+- Create
+- Edit
+- Receive
+- Pick
+- Pack
+- Dispatch
+- Transfer
+- Count
+- Adjust
+- Approve
+- Write-off
+- Configure
+- Export
+- Manage
+
+Apply scope:
+
+- organization
+- business unit
+- region
+- warehouse
+- branch
+- department
+- team
+- assigned work
+
+High-risk actions must have stronger permissions.
+
+---
+
+# 43. SEGREGATION OF DUTIES
+
+Do not allow one person to perform every sensitive inventory operation.
+
+For example, where appropriate:
+
+Receiving employee  
+≠  
+Inventory adjustment approver
+
+Stock counter  
+≠  
+Final variance approver
+
+Warehouse operator  
+≠  
+Inventory write-off approver
+
+Procurement buyer  
+≠  
+Supplier invoice approver where policy requires separation
+
+Implement configurable segregation-of-duties rules through the central permission system.
+
+---
+
+# 44. APPROVALS
+
+Use the centralized approval engine.
+
+Approval may be required for:
+
+- high-value adjustments
+- write-offs
+- inventory disposal
+- large transfers
+- inventory ownership changes
+- warehouse configuration changes
+- cost changes
+- unusual negative inventory
+- exceptional receiving
+- supplier returns
+
+Approval thresholds should be configurable by:
+
+- value
+- quantity
+- category
+- warehouse
+- business unit
+- risk
+- user authority
+
+---
+
+# 45. NOTIFICATIONS
+
+Use the centralized notification system.
+
+Notify users about:
+
+- low stock
+- stockout
+- expiry
+- receiving delay
+- transfer delay
+- count variance
+- approval request
+- rejected adjustment
+- warehouse capacity
+- damaged stock
+- unusual activity
+- supplier return
+- failed inventory synchronization
+
+Do not create a separate notification infrastructure.
+
+---
+
+# 46. SEARCH
+
+Use the central Global Search.
+
+Inventory should be searchable by:
+
+- SKU
+- product
+- barcode
+- warehouse
+- bin
+- batch
+- serial
+- PO
+- transfer
+- order
+- receipt
+- return
+- supplier
+- partner
+- inventory owner
+
+Search results must respect permissions.
+
+---
+
+# 47. DOCUMENTS
+
+Use the centralized document system.
+
+Attach documents to:
+
+- purchase receipts
+- inspection records
+- damage reports
+- transfer records
+- stock counts
+- adjustment approvals
+- supplier returns
+- disposal records
+- warehouse documents
+
+Do not create a duplicate document storage system.
+
+---
+
+# 48. BARCODE / QR READINESS
+
+Design the system for:
+
+- barcode scanning
+- QR scanning
+- mobile warehouse operations
+- handheld scanners
+- label printing
+- location labels
+- product labels
+- package labels
+
+The architecture must be ready for future hardware integration.
+
+---
+
+# 49. MOBILE / WAREHOUSE OPERATOR EXPERIENCE
+
+Warehouse workers should not have to use the full executive interface for every task.
+
+Create a focused operational experience for authorized users:
+
+- scan item
+- scan location
+- receive
+- move
+- pick
+- pack
+- count
+- report damage
+- confirm transfer
+
+Make actions fast and touch-friendly.
+
+Support responsive layouts.
+
+---
+
+# 50. MULTI-WAREHOUSE INVENTORY
+
+Support inventory visibility across:
+
+- countries
+- states
+- regions
+- cities
+- business units
+- warehouses
+- stores
+- centers
+- partner facilities
+
+Allow users to see only the inventory their permissions allow.
+
+Executives may see consolidated inventory.
+
+Warehouse staff should normally see their assigned operational scope.
+
+---
+
+# 51. INVENTORY RECONCILIATION
+
+Create reconciliation tools for:
+
+- physical stock
+- system stock
+- partner stock
+- warehouse stock
+- order stock
+- transfer stock
+- financial inventory value
+
+Highlight:
+
+- quantity differences
+- ownership differences
+- cost differences
+- missing transactions
+- duplicate transactions
+
+Provide controlled resolution workflows.
+
+---
+
+# 52. INVENTORY EXCEPTIONS
+
+Create an Exception Center.
+
+Examples:
+
+- negative stock
+- duplicate receipt
+- duplicate serial
+- transfer missing
+- receipt mismatch
+- unexpected quantity
+- stock without owner
+- stock without location
+- expired available inventory
+- unapproved adjustment
+- inventory synchronization failure
+- partner stock mismatch
+
+Do not silently hide exceptions.
+
+---
+
+# 53. MASTER DATA ADMINISTRATION
+
+Provide controlled configuration for:
+
+- warehouses
+- locations
+- UOM
+- inventory statuses
+- reason codes
+- stock policies
+- replenishment rules
+- counting rules
+- expiry rules
+- ownership types
+- warehouse types
+- inventory categories
+
+Changes must be permission-controlled and audited.
+
+---
+
+# 54. DATA MODEL / CORE ENTITIES
+
+Design the database cleanly around entities such as:
+
+- Product
+- SKU
+- Variant
+- UOM
+- Inventory Owner
+- Warehouse
+- Facility
+- Zone
+- Aisle
+- Rack
+- Shelf
+- Bin
+- Inventory Balance
+- Inventory Transaction
+- Inventory Reservation
+- Inventory Allocation
+- Batch
+- Serial Number
+- Purchase Receipt
+- Receipt Line
+- Put-Away Task
+- Pick Task
+- Pack Task
+- Shipment
+- Transfer Request
+- Transfer Order
+- Transfer Line
+- Cycle Count
+- Count Line
+- Adjustment
+- Damage Record
+- Quarantine Record
+- Expiry Record
+- Return
+- Inspection
+- Inventory Valuation Record
+- Replenishment Recommendation
+- Stock Policy
+- Inventory Exception
+
+Use proper relational relationships and constraints.
+
+Do not duplicate entities already owned by other modules.
+
+---
+
+# 55. SOURCE-OF-TRUTH BOUNDARIES
+
+Maintain strict ownership.
+
+### Identity & Access
+Source of truth:
+- users
+- authentication
+- roles
+- permissions
+- access
+
+### People & HR
+Source of truth:
+- employees
+- employment data
+
+### Product/Catalog
+Source of truth:
+- product
+- SKU
+- catalog information
+
+### Procurement
+Source of truth:
+- purchase requests
+- sourcing
+- purchase orders
+- supplier purchasing process
+
+### Inventory & Warehouse
+Source of truth:
+- physical inventory
+- warehouse locations
+- inventory movements
+- stock balances
+- receiving
+- put-away
+- picking
+- packing
+- transfers
+- stock counts
+
+### Finance
+Source of truth:
+- accounting
+- GL
+- AP
+- payments
+- financial valuation/postings
+- financial reporting
+
+### Orders
+Source of truth:
+- customer orders
+- booking/order lifecycle
+
+### Partner Management
+Source of truth:
+- partner relationship
+- commercial relationship
+
+### Documents
+Source of truth:
+- document storage
+
+Never create competing versions of these systems.
+
+---
+
+# 56. CLICK-SPECIFIC INVENTORY REPORTING
+
+Executives must be able to distinguish:
+
+### Click-Owned
+
+- units
+- inventory value
+- cost
+- COGS
+- shrinkage
+- write-offs
+
+### Partner-Owned
+
+- units
+- partner
+- location
+- availability
+- fulfillment
+
+### Marketplace
+
+- listed products
+- partner availability
+- transactions
+- Click commission
+- partner earnings
+
+Do not combine these into one misleading “Click Inventory Value” metric.
+
+---
+
+# 57. SECURITY
+
+Implement:
+
+- authentication through existing Identity system
+- authorization on frontend AND backend/API
+- tenant isolation
+- organization isolation
+- warehouse-level access
+- role-based access
+- field-level restrictions where necessary
+- secure API validation
+- input validation
+- audit logging
+- rate limiting where appropriate
+- secure file handling
+- protection against unauthorized stock changes
+- protection against direct API manipulation
+
+Never rely only on hiding buttons in the frontend.
+
+---
+
+# 58. PERFORMANCE
+
+Design for large datasets.
+
+Do not load every inventory record into the browser.
+
+Use:
+
+- server-side pagination
+- filtering
+- sorting
+- indexed queries
+- search
+- lazy loading
+- virtualized tables where useful
+- aggregation queries
+- background processing for large operations
+
+The architecture must be able to grow from hundreds to millions of inventory transactions.
+
+---
+
+# 59. IMPORT / EXPORT
+
+Support controlled:
+
+- CSV import
+- inventory opening balance import
+- SKU mapping
+- warehouse/location import
+- stock count import
+- export of authorized reports
+
+Imports must validate:
+
+- duplicate SKU
+- invalid location
+- invalid UOM
+- invalid quantity
+- invalid owner
+- invalid batch
+- duplicate serial
+- missing required fields
+
+Do not directly insert imported data without validation.
+
+---
+
+# 60. OPENING INVENTORY
+
+Provide a controlled opening-balance workflow.
+
+Opening inventory must capture:
+
+- SKU
+- quantity
+- UOM
+- location
+- owner
+- batch
+- serial
+- cost
+- date
+- source
+- approval
+
+Opening balances must be auditable.
+
+---
+
+# 61. BUSINESS CONTINUITY
+
+Prepare for:
+
+- temporary warehouse offline operation
+- synchronization failures
+- API failures
+- duplicate events
+- retry handling
+- idempotency
+- partial transactions
+
+Do not allow network retries to create duplicate inventory receipts or movements.
+
+---
+
+# 62. EVENT / API ARCHITECTURE
+
+Prepare APIs/events for:
+
+- product created/updated
+- inventory received
+- inventory reserved
+- inventory released
+- inventory allocated
+- inventory picked
+- inventory packed
+- inventory dispatched
+- inventory transferred
+- transfer received
+- inventory returned
+- inventory adjusted
+- inventory quarantined
+- inventory damaged
+- inventory expired
+
+These APIs/events should be reusable by:
+
+- Customer App
+- Partner App
+- Business OS
+- Click services
+- AI
+- reporting
+- future integrations
+
+---
+
+# 63. FUTURE INTEGRATIONS
+
+Keep the architecture ready for:
+
+- barcode scanners
+- QR scanners
+- RFID
+- IoT sensors
+- temperature monitoring
+- cold-chain systems
+- courier systems
+- third-party logistics
+- accounting systems
+- ERP integrations
+- supplier systems
+- partner APIs
+- marketplace integrations
+
+Do not implement fake integrations.
+
+Create proper integration interfaces and configuration points where appropriate.
+
+---
+
+# 64. DASHBOARD CUSTOMIZATION
+
+Allow authorized users to customize:
+
+- widgets
+- saved filters
+- default warehouse
+- default time period
+- favorite reports
+- saved views
+
+Do not allow customization to bypass security or permissions.
+
+---
+
+# 65. REPORTS
+
+Include:
+
+- Inventory Summary
+- Inventory Valuation
+- Stock Ledger
+- Stock Movement
+- Stock Aging
+- Slow-Moving Inventory
+- Dead Stock
+- Stockout Report
+- Overstock Report
+- Expiry Report
+- Damage Report
+- Quarantine Report
+- Shrinkage Report
+- Cycle Count Report
+- Variance Report
+- Warehouse Utilization
+- Receiving Performance
+- Picking Performance
+- Packing Performance
+- Dispatch Performance
+- Transfer Report
+- Return Report
+- Partner Inventory Report
+- Click-Owned Inventory Report
+- Inventory Exception Report
+
+Reports must support:
+
+- filters
+- date ranges
+- organization
+- warehouse
+- SKU
+- category
+- owner
+- export
+- drill-down
+
+---
+
+# 66. WORKFLOW ENGINE
+
+Use the existing workflow/approval engine.
+
+Examples:
+
+### High-value adjustment
+
+Adjustment  
+→ Approval  
+→ Inventory Update  
+→ Finance Event  
+→ Audit
+
+### Purchase receiving
+
+PO  
+→ Receipt  
+→ Inspection  
+→ Put-Away  
+→ Inventory Update
+
+### Transfer
+
+Request  
+→ Approval  
+→ Pick  
+→ Dispatch  
+→ In Transit  
+→ Receive  
+→ Destination Inventory
+
+### Return
+
+Return Request  
+→ Authorization  
+→ Receipt  
+→ Inspection  
+→ Decision  
+→ Restock/Quarantine/Damage/Return
+
+---
+
+# 67. USER EXPERIENCE
+
+The module must feel like a serious enterprise system.
+
+Do not build:
+
+- decorative dashboards
+- excessive cards
+- fake metrics
+- meaningless charts
+- unnecessary gradients
+- placeholder buttons
+- dead pages
+- fake AI
+- fake integrations
+
+Prioritize:
+
+- operational clarity
+- fast search
+- powerful tables
+- filters
+- bulk actions
+- clear statuses
+- workflow visibility
+- exception handling
+- traceability
+- drill-down
+- accessibility
+- responsive design
+
+---
+
+# 68. EMPTY / LOADING / ERROR STATES
+
+Every major page must have proper:
+
+- loading state
+- empty state
+- error state
+- permission-denied state
+- no-results state
+- offline/sync-failure state where relevant
+
+Never leave blank pages.
+
+---
+
+# 69. AUDIT AND COMPLIANCE
+
+All sensitive inventory operations must be traceable.
+
+Users must be able to answer:
+
+> Who changed this stock?
+
+> What was the quantity before?
+
+> What is it now?
+
+> Why was it changed?
+
+> Which document caused the change?
+
+> Which warehouse was involved?
+
+> Who approved it?
+
+> What financial impact did it create?
+
+> Was the inventory Click-owned or partner-owned?
+
+This traceability is mandatory.
+
+---
+
+# 70. TESTING
+
+After implementation, test:
+
+### Functional
+
+- receive inventory
+- partial receipt
+- put-away
+- reserve
+- pick
+- pack
+- dispatch
+- transfer
+- transfer receipt
+- return
+- cycle count
+- adjustment
+- damage
+- quarantine
+- expiry
+- replenishment
+
+### Integration
+
+- Procurement
+- Finance
+- Orders
+- Product Catalog
+- Partner Management
+- Identity & Permissions
+- Notifications
+- Documents
+- Audit
+- Search
+
+### Security
+
+Test unauthorized users attempting to:
+
+- view another warehouse
+- modify stock
+- approve their own adjustment
+- access partner-owned inventory improperly
+- change inventory ownership
+- manipulate quantities through direct API calls
+- bypass approval
+- access restricted reports
+
+### Data integrity
+
+Test:
+
+- duplicate receipts
+- duplicate serial numbers
+- negative stock
+- duplicate transfers
+- retry events
+- partial failures
+- concurrent updates
+- incorrect UOM conversion
+
+### Performance
+
+Test large:
+
+- SKU lists
+- transaction histories
+- warehouses
+- stock movements
+- reports
+- search queries
+
+---
+
+# 71. FINAL IMPLEMENTATION RULE
+
+Build this as a **real enterprise Inventory & Warehouse Management module** that can eventually support Click's growth from a small operation into a multi-location platform.
+
+Do not build the entire future Click ecosystem inside this module.
+
+Instead, build **clean integration boundaries** so that:
+
+Customer App  
+↕  
+Orders / Fulfillment  
+↕  
+Inventory & Warehouse  
+↕  
+Procurement / Finance / Partner Management  
+↕  
+Business OS
+
+can operate as one connected ecosystem.
+
+Most importantly:
+
+**Click is not automatically the supplier.**
+
+Every inventory transaction must understand:
+
+**Who owns the inventory?**
+
+**Who operates the warehouse?**
+
+**Who sold the product/service?**
+
+**Who fulfilled it?**
+
+**Who receives the money?**
+
+**What does Click earn?**
+
+**What financial/operational responsibility belongs to Click?**
+
+That commercial distinction must remain consistent across Inventory, Procurement, Finance, Orders, Partner Management, Settlements and reporting.
+
+---
+
+# 72. IMPLEMENTATION QUALITY CHECK
+
+Before declaring Module 6 complete:
+
+- Inspect existing code again.
+- Confirm no duplicate systems were created.
+- Confirm Inventory integrates with Procurement.
+- Confirm Inventory integrates with Finance.
+- Confirm Inventory integrates with Orders.
+- Confirm Inventory integrates with Product/Catalog.
+- Confirm Inventory integrates with Partner Management.
+- Confirm Identity & Permissions are reused.
+- Confirm centralized notifications are reused.
+- Confirm centralized audit is reused.
+- Confirm centralized search is reused.
+- Confirm centralized documents are reused.
+- Confirm approval workflows are reused.
+- Confirm Click-owned vs partner-owned vs marketplace inventory is correctly separated.
+- Confirm all sensitive actions are permission protected.
+- Confirm backend/API authorization exists.
+- Confirm database constraints prevent invalid inventory states.
+- Confirm no fake data remains in production paths.
+- Confirm no dead buttons/routes/pages remain.
+- Confirm responsive behavior.
+- Confirm loading/error/empty states.
+- Confirm performance with large datasets.
+- Confirm all major workflows work end-to-end.
+- Confirm existing Business OS modules were not broken.
+
+Do a final code-quality and architecture review before marking the module complete.

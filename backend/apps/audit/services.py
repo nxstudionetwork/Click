@@ -38,10 +38,9 @@ def diff(old: dict | None, new: dict | None) -> tuple[dict | None, dict | None]:
 
 
 def client_ip(request) -> str | None:
-    if request is None:
-        return None
-    fwd = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    return (fwd.split(",")[0].strip() if fwd else request.META.get("REMOTE_ADDR")) or None
+    from apps.core.security import client_ip as real_ip
+
+    return real_ip(request)  # never a client-chosen X-Forwarded-For value
 
 
 def record(request, action: str, *, category: str, actor=None, organization=None, module: str = "", resource=None,

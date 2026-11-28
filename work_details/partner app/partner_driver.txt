@@ -1,0 +1,1747 @@
+# CLICK PARTNER APP — DRIVER MODE
+## Complete Driver Partner Experience
+### Customer App ↔ Driver App ↔ Click Backend ↔ Business OS
+
+You are now implementing the **DRIVER MODE** of the **CLICK PARTNER APP**.
+
+This is NOT the Customer App.
+
+This is NOT a generic Partner dashboard.
+
+This is the dedicated operational experience that becomes active when a Partner has selected:
+
+**Partner Type → Driver / Ride Partner**
+
+The selected Partner Type must be carried throughout the entire system and must control the Partner's Home, navigation, work modules, requests, earnings, profile, Buzz, offers, availability, and capabilities.
+
+The Driver should feel that they are using a professional ride-partner platform similar in operational quality to Uber/Rapido, while Click must have its own identity and additional ecosystem features.
+
+---
+
+# 1. CRITICAL RULE — DRIVER MODE IS ISOLATED
+
+When the Partner selects:
+
+**Driver / Ride Partner**
+
+the Partner App must enter **Driver Mode**.
+
+The driver must NOT see unrelated Partner functionality such as:
+
+- Restaurant management
+- Hotel management
+- Cinema management
+- Shop inventory
+- Restaurant kitchen
+- Hotel rooms
+- Other unrelated Partner workflows
+
+The Driver sees only:
+
+- Driver Home
+- Ride requests
+- Active rides
+- Trip history
+- Earnings
+- Driver wallet/financial information where applicable
+- Driver profile
+- Vehicle
+- Documents
+- Availability
+- Driver performance
+- Offers/incentives
+- Buzz
+- Customer-facing driver profile
+- Safety
+- Support
+- Settings
+- Driver-specific notifications
+
+The Partner Type must be enforced by the backend, not only hidden in the UI.
+
+---
+
+# 2. FIRST INSPECT EXISTING PROJECT
+
+Before implementing anything:
+
+Inspect the existing project completely.
+
+Understand:
+
+- authentication
+- Firebase Phone Authentication
+- Firebase UID
+- Partner record
+- Partner ID
+- Partner Type
+- Partner profile
+- database
+- backend/API
+- routing
+- navigation
+- shared components
+- state management
+- notifications
+- location
+- maps/navigation integration if already present
+- Customer App integration
+- Business OS integration
+- existing Home page
+- existing Partner Type selection
+
+Do NOT rebuild existing architecture.
+
+Do NOT create duplicate:
+
+- auth systems
+- Partner models
+- API clients
+- notification systems
+- navigation
+- profile systems
+- location systems
+- database models
+
+Extend what already exists.
+
+---
+
+# 3. DRIVER MODE ACTIVATION
+
+The flow must be:
+
+```text
+Partner Login
+      ↓
+Firebase OTP
+      ↓
+Partner Account
+      ↓
+Partner Type
+      ↓
+Driver / Ride Partner
+      ↓
+Driver Mode Activated
+      ↓
+Driver-specific onboarding
+      ↓
+Driver verification
+      ↓
+Vehicle setup
+      ↓
+Driver Home
+```
+
+Once Driver Mode is active, the selected Partner Type must be stored in the central Partner record.
+
+Example:
+
+```text
+partner_type = DRIVER
+```
+
+or the equivalent existing enum/identifier.
+
+Do NOT rely on:
+
+```text
+localStorage
+sessionStorage
+frontend state only
+```
+
+for authorization.
+
+---
+
+# 4. DRIVER ONBOARDING
+
+After selecting Driver / Ride Partner, collect only information relevant to drivers.
+
+Depending on Click's legal/operational requirements, support:
+
+### Personal information
+- Full name
+- Profile photo
+- Phone
+- Email
+- Address where required
+
+### Driver information
+- Driver license details
+- License expiry
+- Verification status
+- Driver identification information
+
+### Vehicle information
+- Vehicle type
+- Vehicle make/model
+- Registration number
+- Vehicle color
+- Vehicle documents
+- Insurance details where applicable
+- Registration/verification status
+
+### Service configuration
+- Ride types the driver can provide
+- Service area
+- Availability preferences
+
+Do not ask restaurant/hotel/shop questions.
+
+---
+
+# 5. DRIVER VERIFICATION
+
+Driver verification must have real status.
+
+Possible states:
+
+```text
+Pending
+Under Review
+Verified
+Rejected
+Expired
+Suspended
+```
+
+The driver should clearly understand their status.
+
+If verification is incomplete:
+
+Show:
+
+**Complete your verification**
+
+with the exact missing items.
+
+Do not pretend that a driver is verified.
+
+Business OS must be able to review/manage verification.
+
+---
+
+# 6. DRIVER HOME
+
+Driver Home is the main operational screen.
+
+The primary question it must answer is:
+
+> **"Am I available, do I have a ride, what do I need to do, and how am I performing today?"**
+
+The Home page should contain:
+
+### Header
+- Driver profile photo
+- Driver name
+- Driver ID
+- Verification status
+- Notifications
+- Profile
+
+### Availability
+Large, obvious control:
+
+**GO ONLINE**
+
+or
+
+**ONLINE**
+
+or
+
+**OFFLINE**
+
+The status must be connected to the backend.
+
+---
+
+# 7. ONLINE / OFFLINE SYSTEM
+
+This is one of the most important Driver features.
+
+When the driver is:
+
+### OFFLINE
+
+They do not receive new ride requests.
+
+### ONLINE
+
+They become eligible to receive appropriate ride requests.
+
+The backend must determine eligibility based on:
+
+- Driver verification
+- Driver availability
+- vehicle eligibility
+- service area
+- capability
+- account status
+- platform rules
+
+Do not simply set:
+
+```text online = true
+```
+
+and automatically assume the driver should receive every request.
+
+---
+
+# 8. DRIVER LOCATION
+
+When appropriate and permitted:
+
+Online Driver mode may use location for:
+
+- finding nearby ride requests
+- driver matching
+- pickup ETA
+- navigation
+- trip tracking
+- customer location sharing
+- trip completion
+- safety
+
+Location permissions must be handled correctly.
+
+Clearly explain why location is required.
+
+Do not silently track the driver when the Driver is not in an operational state that requires tracking.
+
+Handle:
+
+- GPS unavailable
+- permission denied
+- poor accuracy
+- network loss
+
+gracefully.
+
+---
+
+# 9. CUSTOMER ↔ DRIVER RIDE FLOW
+
+The ride system must work as a real connected workflow.
+
+The fundamental flow is:
+
+```text
+CUSTOMER APP
+      ↓
+Customer selects Ride
+      ↓
+Pickup + Destination
+      ↓
+Ride Request
+      ↓
+CLICK BACKEND
+      ↓
+Eligible Drivers
+      ↓
+Driver receives request
+      ↓
+Driver accepts
+      ↓
+Customer sees Driver
+      ↓
+Driver navigates to pickup
+      ↓
+Driver arrives
+      ↓
+Customer pickup
+      ↓
+Trip starts
+      ↓
+Trip in progress
+      ↓
+Destination
+      ↓
+Trip completed
+      ↓
+Fare/payment
+      ↓
+Rating/review
+      ↓
+Driver earnings
+      ↓
+Business OS transaction record
+```
+
+Do not build isolated fake ride states.
+
+Every important state must be represented in the central backend.
+
+---
+
+# 10. DRIVER REQUEST CARD
+
+When a new ride request arrives, show useful information.
+
+Example:
+
+**NEW RIDE REQUEST**
+
+Pickup:
+[location]
+
+Destination:
+[location]
+
+Estimated distance:
+X km
+
+Estimated trip time:
+XX min
+
+Estimated earnings/fare:
+₹XXX
+
+Request expires in:
+XX seconds
+
+Actions:
+
+**Accept**
+
+**Decline**
+
+The exact information shown must follow Click's business rules and privacy requirements.
+
+Do not expose unnecessary customer personal information before acceptance.
+
+---
+
+# 11. REQUEST MATCHING
+
+The backend should decide which drivers are eligible.
+
+Potential factors:
+
+- driver online status
+- location
+- service area
+- vehicle type
+- driver capability
+- account/verification status
+- existing trip
+- platform matching rules
+
+Do not expose internal matching logic unnecessarily to the driver.
+
+Do not send the same ride incorrectly to unavailable drivers.
+
+Handle race conditions where multiple drivers attempt to accept the same request.
+
+Only one valid driver should receive the final assignment.
+
+---
+
+# 12. ACCEPTING A RIDE
+
+When the driver accepts:
+
+Update backend state first.
+
+Then update the Driver App.
+
+Then notify Customer App.
+
+Example:
+
+```text
+Driver accepted
+      ↓
+Backend
+      ↓
+Customer:
+"Your driver has accepted the ride."
+```
+
+Do not display success if the backend acceptance failed.
+
+---
+
+# 13. ACTIVE RIDE
+
+Once accepted, the Home page should transform into an Active Ride workspace.
+
+Show:
+
+### Customer
+- Customer first name or permitted display identity
+- customer rating if appropriate
+
+### Pickup
+- pickup address
+- distance
+- ETA
+
+### Trip
+- destination
+- trip status
+
+### Actions
+- Navigate
+- Contact where permitted
+- Safety
+- Cancel/issue flow where applicable
+
+The active ride should remain highly visible until completed.
+
+---
+
+# 14. NAVIGATION
+
+Provide a clear navigation action.
+
+Where a maps provider is integrated, use the existing approved integration.
+
+Support:
+
+**Navigate to Pickup**
+
+then:
+
+**Navigate to Destination**
+
+Do not reinvent a full maps system if an appropriate integration already exists.
+
+The Click backend remains the source of truth for the ride state.
+
+---
+
+# 15. DRIVER ARRIVAL
+
+When the driver reaches the pickup area:
+
+Allow the correct state transition:
+
+**Arrived**
+
+The Customer App should receive the corresponding update.
+
+Do not allow arbitrary manual state manipulation that could compromise trip integrity.
+
+---
+
+# 16. TRIP START
+
+The driver should have a clear:
+
+**START TRIP**
+
+action.
+
+Where required by Click's business rules, introduce appropriate validation/confirmation.
+
+After starting:
+
+Customer sees:
+
+**Trip started**
+
+Driver sees:
+
+**Trip in progress**
+
+---
+
+# 17. TRIP IN PROGRESS
+
+During the trip:
+
+Show:
+
+- destination
+- navigation
+- trip status
+- elapsed/estimated information
+- safety
+- support
+- appropriate customer contact
+
+Avoid unnecessary UI.
+
+The driver should focus on driving.
+
+Do not make the driver interact with complicated dashboards during an active ride.
+
+---
+
+# 18. TRIP COMPLETION
+
+At destination:
+
+**END TRIP**
+
+must trigger proper backend validation.
+
+Then:
+
+```text
+Trip completed
+      ↓
+Fare finalized
+      ↓
+Payment state
+      ↓
+Customer receipt
+      ↓
+Driver earning
+      ↓
+Rating
+```
+
+Handle payment failures separately from trip completion where appropriate.
+
+Do not lose the completed trip if payment processing has an issue.
+
+---
+
+# 19. DRIVER EARNINGS
+
+Driver Home should provide a quick earnings summary.
+
+Example:
+
+**Today's Earnings**
+
+₹1,850
+
+Trips:
+12
+
+Online:
+7h 20m
+
+Then allow:
+
+**View Earnings**
+
+The detailed Earnings page should contain:
+
+- Today
+- Yesterday
+- This week
+- This month
+- Trip earnings
+- incentives
+- bonuses
+- adjustments
+- platform fees where applicable
+- net earnings
+- pending amounts
+- completed payouts
+- payout history
+
+Do not confuse:
+
+**Earnings**
+
+with:
+
+**Wallet**
+
+The Wallet is a separate financial concept if Click implements one.
+
+---
+
+# 20. DRIVER PERFORMANCE
+
+Provide a useful Driver performance section.
+
+Possible metrics:
+
+- Rating
+- Completed rides
+- Acceptance rate
+- Cancellation rate
+- Completion rate
+- On-time performance
+- Customer feedback
+- Online hours
+- Ride distance
+
+Only show metrics that Click actually calculates.
+
+Do not fabricate metrics.
+
+---
+
+# 21. DRIVER PROFILE
+
+Create a customer-facing Driver Profile.
+
+The driver should be able to manage:
+
+- Profile photo
+- Display name
+- Driver ID
+- Rating
+- Vehicle
+- Service information
+- Experience information where appropriate
+- Verification badge/status
+- selected capabilities
+- public profile content
+
+Privacy is important.
+
+Do not expose:
+
+- personal home address
+- private phone number
+- private documents
+- sensitive information
+
+to customers.
+
+The Customer App should only receive fields intentionally marked as customer-visible.
+
+---
+
+# 22. VEHICLE MANAGEMENT
+
+Driver should have:
+
+**My Vehicle**
+
+with:
+
+- vehicle photo
+- vehicle type
+- make/model
+- registration number
+- color
+- verification status
+- document status
+- service eligibility
+
+If Click supports multiple vehicles later, design the architecture to allow:
+
+```text
+Driver
+   ↓
+Multiple Vehicles
+   ↓
+Active Vehicle
+```
+
+But do not add unnecessary complexity if the current system only supports one vehicle.
+
+---
+
+# 23. DOCUMENTS
+
+Driver should be able to view document status.
+
+Examples:
+
+- Driver license
+- Vehicle registration
+- Insurance
+- Required verification documents
+
+Show:
+
+**Verified**
+
+**Pending**
+
+**Expiring Soon**
+
+**Expired**
+
+Do not allow a driver to continue restricted operations if a mandatory document has expired, according to Click's actual rules.
+
+Business OS should be able to review these documents.
+
+---
+
+# 24. DRIVER SAFETY CENTER
+
+Add a dedicated Safety section.
+
+It should provide appropriate features such as:
+
+- emergency help
+- safety information
+- trip support
+- report an issue
+- emergency contact options where implemented
+- incident reporting
+- suspicious activity reporting
+
+During an active trip, Safety should be quickly accessible.
+
+Do not make emergency features difficult to find.
+
+---
+
+# 25. DRIVER SUPPORT
+
+Create Driver-specific Help & Support.
+
+Categories:
+
+- Ride issue
+- Payment issue
+- Customer issue
+- Vehicle issue
+- Account issue
+- Verification
+- Earnings
+- Safety
+- Technical issue
+
+The driver should be able to:
+
+- search help
+- create support request
+- view previous support requests
+- see support responses
+
+Connect this to the Click support system.
+
+---
+
+# 26. DRIVER BUZZ — CLICK'S SOCIAL / DISCOVERY LAYER
+
+This is a major Click-specific feature.
+
+The Driver should have access to:
+
+# BUZZ
+
+Buzz is a community/discovery space connecting Click Partners and customers.
+
+It must NOT become a generic unrelated social-media clone.
+
+Its purpose within Driver Mode is to allow drivers to:
+
+- share useful posts
+- share driver experiences
+- promote available services/offers where permitted
+- share achievements
+- post updates
+- participate in the Click partner community
+- discover posts from fellow partners
+- become more discoverable to customers through appropriate public content
+
+---
+
+# 27. DRIVER BUZZ HOME
+
+The Driver can see:
+
+### My Feed
+
+Posts from:
+
+- fellow drivers
+- relevant Click partners
+- Click official accounts
+- other approved public contributors
+
+Feed should support:
+
+- text
+- images
+- short videos
+- offers
+- announcements
+- useful tips
+- achievements
+- community updates
+
+Use moderation and reporting.
+
+---
+
+# 28. CREATE BUZZ POST
+
+Driver should have:
+
+**Create Post**
+
+Allow:
+
+- text
+- photos
+- short video
+- optional offer
+- optional service information
+- optional location/context where appropriate
+
+Example:
+
+> "Available for rides around Vijayawada today from 6 PM."
+
+or:
+
+> "Airport rides available today."
+
+or:
+
+> "Great day completing 20 rides!"
+
+or:
+
+> "Weekend ride offer available."
+
+Do not allow misleading claims.
+
+---
+
+# 29. DRIVER OFFERS
+
+A driver should be able to create eligible offers where Click's business rules allow it.
+
+Examples:
+
+**Airport Ride Offer**
+
+**₹100 off**
+
+**Available today**
+
+or:
+
+**Weekend Ride Offer**
+
+The offer must have:
+
+- title
+- description
+- eligibility
+- start date
+- end date
+- applicable service
+- terms
+- status
+
+The backend must validate offers.
+
+Do not allow drivers to arbitrarily change customer fares outside Click's pricing/offer rules.
+
+---
+
+# 30. CUSTOMER DISCOVERY THROUGH BUZZ
+
+This is one of the differentiating Click features.
+
+A customer should be able to discover approved public Driver content through the Customer App.
+
+Example:
+
+```text
+Driver creates Buzz post
+        ↓
+Click moderation/validation
+        ↓
+Public Buzz
+        ↓
+Customer sees post
+        ↓
+Customer views Driver public profile
+        ↓
+Customer can use eligible Click service
+```
+
+However:
+
+Do not expose private Driver information.
+
+Do not allow customers to bypass Click's booking/payment system through public posts.
+
+The Customer should still book rides through Click.
+
+---
+
+# 31. DRIVER PUBLIC PROFILE
+
+Buzz can link to a public Driver profile.
+
+Customer-visible information may include:
+
+- Driver display name
+- profile photo
+- rating
+- completed rides where approved
+- vehicle information
+- public badges
+- approved offers
+- approved Buzz posts
+
+Do NOT expose:
+
+- personal phone number
+- private address
+- documents
+- Firebase UID
+- internal Partner ID unless intended to be public
+- sensitive data
+
+---
+
+# 32. FELLOW DRIVER COMMUNITY
+
+Driver can see posts from fellow drivers.
+
+Examples:
+
+- route tips
+- platform announcements
+- driver achievements
+- useful information
+- vehicle tips
+- community discussions
+- Click events
+- incentives
+
+Include:
+
+- Like
+- Comment
+- Share where appropriate
+- Report
+- Save
+
+Moderate content.
+
+Do not allow spam, harassment, illegal content, or misleading offers.
+
+---
+
+# 33. BUZZ NOTIFICATIONS
+
+Driver can receive:
+
+- comments
+- likes
+- offer engagement
+- official Click announcements
+- community activity
+
+Use the existing notification architecture.
+
+Do not create a second notification system.
+
+---
+
+# 34. DRIVER OFFERS + CUSTOMER APP CONNECTION
+
+Offers created by drivers should have a real lifecycle.
+
+```text
+Driver creates offer
+       ↓
+Validation / moderation
+       ↓
+Offer approved
+       ↓
+Customer sees eligible offer
+       ↓
+Customer uses offer
+       ↓
+Backend validates offer
+       ↓
+Transaction recorded
+       ↓
+Driver sees result
+```
+
+Never trust a client-side discount value.
+
+---
+
+# 35. DRIVER RIDE HISTORY
+
+Create:
+
+**My Trips**
+
+with:
+
+- completed
+- cancelled
+- upcoming where applicable
+- date
+- pickup area
+- destination area
+- fare
+- earning
+- status
+
+Allow filtering by:
+
+- date
+- status
+- earning
+
+Do not expose unnecessary customer private information.
+
+---
+
+# 36. DRIVER INCENTIVES
+
+Click can provide driver incentives.
+
+Examples:
+
+**Complete 10 rides → Bonus**
+
+**Drive during peak hours → Incentive**
+
+**Complete weekly target → Reward**
+
+Show:
+
+- current progress
+- target
+- deadline
+- reward
+- terms
+
+Example:
+
+```text
+8 / 10 rides completed
+
+2 more rides to unlock
+₹300 bonus
+```
+
+The backend must calculate eligibility.
+
+Do not fake progress.
+
+---
+
+# 37. DRIVER LEVELS / BADGES
+
+Optional Click-specific feature.
+
+Introduce achievement badges such as:
+
+- Reliable Driver
+- Top Rated
+- Safe Driver
+- 100 Trips
+- 500 Trips
+- Community Contributor
+- Fast Responder
+
+Only award badges based on real backend rules.
+
+Do not make meaningless decorative badges.
+
+---
+
+# 38. DRIVER AVAILABILITY ZONES
+
+Where supported, Driver can see:
+
+- current service area
+- preferred service area
+- high-demand areas
+- operating zones
+
+Do not expose sensitive internal demand algorithms.
+
+If Click later introduces demand indicators, show useful information such as:
+
+**High demand nearby**
+
+without misleading drivers about guaranteed earnings.
+
+---
+
+# 39. DRIVER NOTIFICATIONS
+
+Driver notifications should include:
+
+- new ride request
+- ride update
+- cancellation
+- payment
+- earnings
+- incentive
+- document reminder
+- verification
+- support
+- Buzz activity
+- Click announcements
+
+Notifications must be actionable where appropriate.
+
+---
+
+# 40. DRIVER SETTINGS
+
+Settings should include:
+
+### Account
+- profile
+- phone/email
+- security
+
+### Driver
+- vehicle
+- documents
+- capabilities
+- service area
+
+### Notifications
+- ride notifications
+- earnings
+- Buzz
+- announcements
+
+### Privacy
+- public profile visibility
+- Buzz visibility
+- customer-facing information
+
+### Support
+- Help
+- Contact Support
+
+### Legal
+- Terms
+- Privacy
+- Driver policies
+
+---
+
+# 41. DRIVER APP NAVIGATION
+
+Use a dedicated Driver navigation structure.
+
+Recommended:
+
+**Home | Rides | Buzz | Earnings | Menu**
+
+Where:
+
+### Home
+Current availability + active work + overview
+
+### Rides
+Requests + active ride + history
+
+### Buzz
+Community + posts + offers
+
+### Earnings
+Income + incentives + payouts
+
+### Menu
+Profile + vehicle + documents + safety + support + settings
+
+Do not include unrelated Partner categories.
+
+---
+
+# 42. DRIVER HOME PRIORITY
+
+The Home page should prioritize the driver's actual work.
+
+When OFFLINE:
+
+Show:
+
+**You're Offline**
+
+[Go Online]
+
+Then:
+- earnings snapshot
+- incentives
+- Buzz
+- performance
+
+When ONLINE:
+
+Show:
+
+**You're Online**
+
+Then:
+- active request
+- nearby eligible work
+- today's progress
+- earnings
+- performance
+
+When ON ACTIVE TRIP:
+
+Show:
+
+**ACTIVE TRIP**
+
+with the trip controls as the dominant interface.
+
+Do not bury active ride information under analytics.
+
+---
+
+# 43. ACTIVE TRIP MODE
+
+During an active trip, simplify the interface.
+
+Primary:
+
+- pickup/destination
+- navigation
+- trip status
+- customer information permitted
+- safety
+- support
+
+Secondary information should be minimized.
+
+This is a driving environment.
+
+Do not require excessive interaction.
+
+---
+
+# 44. CUSTOMER RATING
+
+After a completed trip:
+
+Customer can rate Driver.
+
+Driver can see:
+
+- rating
+- rating history where permitted
+- aggregated feedback
+
+Avoid exposing individual customer identities unnecessarily.
+
+Driver may also rate/report the customer according to Click's policies.
+
+---
+
+# 45. CUSTOMER CONTACT
+
+Provide appropriate communication between Driver and Customer during an active ride.
+
+Where possible, use privacy-preserving communication.
+
+Do not expose personal phone numbers unnecessarily.
+
+Contact functionality should only be available at appropriate stages of the ride.
+
+---
+
+# 46. CANCELLATION
+
+Support proper cancellation flows.
+
+If Driver cancels:
+
+- require a reason where necessary
+- record the cancellation
+- update Customer App
+- apply platform rules
+- update Driver metrics if applicable
+
+Do not allow arbitrary cancellation manipulation.
+
+---
+
+# 47. OFFLINE / NETWORK FAILURE
+
+The Driver App must handle poor network conditions.
+
+If network temporarily fails:
+
+- preserve relevant local UI state
+- clearly show connection status
+- retry safely
+- prevent duplicate trip actions
+- reconcile with backend state when connection returns
+
+Never allow a stale screen to falsely show a completed trip.
+
+---
+
+# 48. CUSTOMER APP CONNECTION
+
+The final relationship must be:
+
+```text
+                  CLICK BACKEND
+                       │
+        ┌──────────────┼──────────────┐
+        │              │              │
+   CUSTOMER APP    DRIVER APP     BUSINESS OS
+        │              │              │
+        │              │              │
+    Ride request ───→ Driver         │
+        │              │              │
+        │        Accept ride ────────→│
+        │              │              │
+   Driver details ←───┤               │
+        │              │              │
+   Trip updates ←─────┤──────────────→│
+        │              │              │
+     Payment ──────────┼──────────────→│
+        │              │              │
+     Rating ───────────┼──────────────→│
+```
+
+The backend is the central source of truth.
+
+---
+
+# 49. BUSINESS OS CONNECTION
+
+Business OS must eventually be able to manage:
+
+- Drivers
+- verification
+- vehicles
+- documents
+- service capabilities
+- online/offline status
+- rides
+- cancellations
+- earnings
+- commissions
+- incentives
+- offers
+- Buzz moderation
+- customer complaints
+- safety incidents
+- ratings
+- performance
+- account suspension
+- support
+
+Do not create Driver-only data that cannot be centrally managed where it needs to be.
+
+---
+
+# 50. DRIVER DATA ISOLATION
+
+A Driver must only access their own:
+
+- profile
+- vehicle
+- documents
+- rides
+- earnings
+- incentives
+- offers
+- Buzz drafts
+- account settings
+
+Public Buzz content can be visible to approved users according to its visibility settings.
+
+Private operational data must never be exposed to another Driver.
+
+Backend authorization is mandatory.
+
+---
+
+# 51. DRIVER MODE SHOULD BE EXTENSIBLE
+
+Although this is Driver Mode, design the capability architecture so future ride capabilities can be added.
+
+For example:
+
+```text
+Driver
+   ↓
+Capabilities
+   ├── Ride
+   ├── Bike Ride
+   ├── Auto Ride
+   ├── Car Ride
+   ├── Premium Ride
+   └── Parcel Delivery
+```
+
+Only enable capabilities actually approved for the Partner.
+
+Do not give every Driver every capability automatically.
+
+---
+
+# 52. REAL-TIME REQUIREMENTS
+
+Where required:
+
+- ride requests
+- driver availability
+- assignment
+- customer/driver location
+- trip status
+- cancellations
+- notifications
+
+should update in near real time using the existing appropriate architecture.
+
+Do not make the driver manually refresh every few seconds.
+
+---
+
+# 53. DESIGN DIRECTION
+
+Driver Mode should look like a premium mobility platform.
+
+Visual language:
+
+- Click brand identity
+- dark/light adaptive design where appropriate
+- strong status indicators
+- map/location visual hierarchy
+- clean cards
+- large actionable controls
+- professional typography
+- subtle motion
+- high readability
+- strong safety emphasis
+
+Do not copy Uber or Rapido branding.
+
+Use them only as **functional references for what a mature ride-partner workflow should accomplish**.
+
+Click must have its own identity.
+
+---
+
+# 54. IMPORTANT CLICK DIFFERENTIATORS
+
+Do not make Click Driver simply another ride-hailing clone.
+
+The Click Driver experience should combine:
+
+### Mobility
+Ride requests and trips
+
+### Earnings
+Transparent driver financial information
+
+### Incentives
+Targets and rewards
+
+### Buzz
+Partner community and public discovery
+
+### Offers
+Driver-created approved promotions
+
+### Profile
+Customer-visible professional identity
+
+### Click ecosystem
+Connection to other Click services and Business OS
+
+### Business tools
+Performance and operational insights
+
+This should make Click's Partner ecosystem different from a basic ride-hailing driver app.
+
+---
+
+# 55. DO NOT CREATE FAKE DATA
+
+Do not hard-code:
+
+- fake ride requests
+- fake earnings
+- fake customers
+- fake ratings
+- fake offers
+- fake Buzz posts
+- fake trip history
+
+Use real backend data.
+
+If development seed data is absolutely required by the existing project, clearly isolate it as development/test data and never ship it as production data.
+
+---
+
+# 56. TEST THE COMPLETE DRIVER MODE
+
+Test:
+
+### Partner Type
+- select Driver
+- persist Driver type
+- reload app
+- Driver Mode remains active
+
+### Authentication
+- Firebase UID correctly linked
+- unauthorized user blocked
+
+### Home
+- offline
+- online
+- active ride
+- no requests
+- requests available
+
+### Ride
+- request
+- accept
+- pickup
+- arrival
+- start
+- active
+- completion
+- cancellation
+- payment state
+
+### Customer
+- Customer sees correct driver
+- Customer receives ride updates
+- Customer can complete rating
+
+### Driver
+- earnings update
+- trip history update
+- rating update
+- performance update
+
+### Buzz
+- create post
+- view posts
+- edit/delete own permitted posts
+- report post
+- customer visibility
+- offer creation
+- offer validation
+
+### Safety
+- safety access during trip
+- support
+
+### Security
+- Driver A cannot access Driver B's private data
+
+### Business OS
+- rides
+- driver status
+- earnings
+- verification
+- offers
+- Buzz moderation
+- incidents
+- performance
+
+### Responsive
+- mobile
+- tablet
+- desktop
+
+### Network
+- offline/reconnect
+- duplicate actions
+- stale state
+
+---
+
+# 57. FINAL DRIVER MODE ARCHITECTURE
+
+The final system should conceptually be:
+
+```text
+                    CLICK DRIVER
+                         │
+                 Firebase Auth
+                         │
+                   Partner ID
+                         │
+                 Partner Type
+                    = DRIVER
+                         │
+                  Driver Profile
+                         │
+              ┌──────────┼──────────┐
+              │          │          │
+           Rides       Buzz      Earnings
+              │          │          │
+              │          │          │
+              └──────────┼──────────┘
+                         │
+                  CLICK BACKEND
+                         │
+             ┌───────────┴───────────┐
+             │                       │
+       CUSTOMER APP             BUSINESS OS
+             │                       │
+        Ride request            Management
+        Driver tracking         Analytics
+        Trip status              Verification
+        Payment                  Commissions
+        Rating                   Safety
+        Offers                   Moderation
+        Driver discovery         Operations
+```
+
+---
+
+# 58. DEFINITION OF DONE
+
+Driver Mode is NOT complete merely because a Driver Home screen exists.
+
+It is complete only when:
+
+- Driver Type selection persists correctly
+- Driver Mode is isolated
+- Driver onboarding works
+- Driver verification works
+- Vehicle information works
+- Online/offline works
+- Ride requests work
+- Ride acceptance works
+- Customer ↔ Driver connection works
+- Pickup/arrival/start/end flow works
+- Earnings are connected to real transactions
+- Trip history works
+- Ratings work
+- Driver profile works
+- Safety works
+- Support works
+- Buzz works
+- Driver can create posts
+- Driver can see fellow Driver/Partner posts
+- Approved public content can reach customers
+- Driver offers work within Click's rules
+- Incentives can be displayed from real backend data
+- Notifications work
+- Business OS can manage the underlying Driver data
+- Partner data isolation is enforced
+- No unrelated Partner features appear
+- No fake production data exists
+- Mobile/tablet/desktop work correctly
+- No major runtime/console errors remain
+
+At the end, provide a concise implementation report:
+
+1. Driver Mode architecture
+2. Files created
+3. Files modified
+4. Backend/API changes
+5. Database/model changes
+6. Customer App connections
+7. Business OS connections
+8. Firebase changes
+9. Buzz implementation
+10. Offer implementation
+11. Ride lifecycle implemented
+12. Tests performed
+13. Any genuinely remaining blockers
+
+Only report functionality that was actually implemented and verified.

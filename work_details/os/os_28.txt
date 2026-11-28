@@ -1,0 +1,2996 @@
+Build the **Support & Service Desk** module for Click Business OS as a complete enterprise-grade service management and support platform.
+
+This must NOT be a simple ticketing page.
+
+It must support:
+
+**REQUEST → INTAKE → CLASSIFICATION → PRIORITIZATION → ASSIGNMENT → INVESTIGATION → COMMUNICATION → RESOLUTION → VERIFICATION → CLOSURE → KNOWLEDGE → ANALYSIS → CONTINUOUS IMPROVEMENT**
+
+The module must support both:
+
+- **External service/support** — customers, partners, merchants, businesses and other authorized external users
+- **Internal service desk** — employees, teams and internal business users
+
+But these experiences and permissions must remain properly separated.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING CLICK BUSINESS OS
+
+Before changing or creating code, inspect the existing system thoroughly.
+
+Inspect:
+
+- frontend
+- backend
+- database/schema
+- routing
+- authentication
+- identity
+- organization hierarchy
+- users
+- roles
+- permissions
+- approval engine
+- workflow engine
+- notifications
+- communications
+- CRM
+- customer records
+- partner records
+- supplier records
+- HR
+- IT/platform systems
+- operations
+- orders
+- Sales & Commerce
+- Projects & Work Management
+- Knowledge/Documents
+- Analytics & BI
+- Risk/Compliance/Security
+- Quality Management
+- Legal & Contracts
+- Administration
+- AI
+- automation
+- search
+- audit
+- reusable components
+- API architecture
+- design system
+- file uploads
+- messaging
+- email/SMS/push integrations
+- existing service/ticket/case systems
+
+Do NOT create duplicate:
+
+- users
+- customers
+- partners
+- organizations
+- roles
+- permissions
+- notifications
+- communications
+- audit
+- documents
+- knowledge
+- workflows
+- approvals
+- CRM records
+- analytics infrastructure
+- search
+- AI infrastructure
+
+Reuse existing architecture wherever possible.
+
+---
+
+# 2. MODULE PURPOSE
+
+Support & Service Desk should answer:
+
+- What help does someone need?
+- Who is requesting it?
+- What service is affected?
+- What is the urgency?
+- Who owns the request?
+- Who should resolve it?
+- What SLA applies?
+- What actions have been taken?
+- What communication occurred?
+- Is another team required?
+- Is this an incident, service request, problem, complaint, or information request?
+- Has the issue been resolved?
+- Has the requester confirmed resolution?
+- Is the underlying problem still recurring?
+- Should a knowledge article be created?
+- Does this indicate a larger operational, quality, security, compliance, or product issue?
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH BOUNDARY
+
+Support & Service Desk owns:
+
+- support cases
+- service requests
+- incidents
+- problems
+- service tasks
+- support queues
+- assignment
+- SLA tracking
+- escalation
+- support communication
+- service catalog
+- knowledge usage
+- resolution records
+- support workflows
+- service desk analytics
+- support quality
+- service desk configuration
+
+It must NOT replace other source-of-truth systems.
+
+### CRM
+Owns:
+
+- customer relationship
+- customer profile
+- customer lifecycle
+- customer health
+- customer segmentation
+
+Support may display CRM information.
+
+### Sales & Commerce
+Owns:
+
+- orders
+- commercial transactions
+- pricing
+- discounts
+- commercial agreements
+
+Support may reference these records.
+
+### Finance
+Owns:
+
+- accounting
+- payments
+- official refunds/accounting treatment
+- financial transactions
+
+Support may create or request a refund workflow but must not independently alter accounting.
+
+### Operations
+Owns:
+
+- operational execution
+
+### Quality
+Owns:
+
+- quality investigations
+- nonconformances
+- CAPA
+- inspection records
+
+Support can create or link quality cases.
+
+### Risk / Compliance / Security
+Owns:
+
+- formal risk
+- compliance
+- security incidents
+- controls
+
+Support can escalate or link relevant cases.
+
+### Projects & Work Management
+Owns:
+
+- projects
+- project tasks
+- project execution
+
+Support may create a linked project/work item when a larger initiative is required.
+
+### HR
+Owns:
+
+- employees
+- employment records
+- HR lifecycle
+
+Internal HR requests can be serviced through the Service Desk, but HR remains the source of truth for employee records.
+
+### IT / Technology
+If a dedicated Technology/IT module exists, IT remains authoritative for:
+
+- assets
+- infrastructure
+- applications
+- technical environments
+- system configuration
+
+Support manages the service request/incident lifecycle.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create:
+
+### Service Desk
+- Service Desk Home
+- My Requests
+- All Requests
+- Queue
+- Incidents
+- Service Requests
+- Problems
+- Complaints
+- Tasks
+- Escalations
+
+### Customer Support
+- Customer Support
+- Customer Cases
+- Customer Conversations
+- Customer Issues
+- Customer Complaints
+- Refund Requests
+- Order Issues
+- Service Issues
+
+### Partner Support
+- Partner Support
+- Partner Cases
+- Partner Requests
+- Partner Complaints
+- Partner Operational Issues
+- Partner Escalations
+
+### Internal Service Desk
+- Employee Requests
+- IT Requests
+- HR Service Requests
+- Facilities Requests
+- Finance Requests
+- Procurement Requests
+- Access Requests
+- General Internal Services
+
+### Service Catalog
+- Service Catalog
+- Service Categories
+- Service Offerings
+- Request Forms
+- Approval Rules
+- SLA Policies
+
+### Knowledge
+- Knowledge Base
+- Articles
+- FAQs
+- Troubleshooting
+- Internal Knowledge
+- Customer Knowledge
+- Partner Knowledge
+- Article Review
+
+### SLA & Escalation
+- SLA Policies
+- Response SLAs
+- Resolution SLAs
+- Escalation Rules
+- Breaches
+- Exceptions
+- Service Hours
+
+### Operations
+- Queues
+- Teams
+- Assignment Rules
+- Workload
+- On-Call
+- Escalation Matrix
+
+### Quality
+- QA Reviews
+- Support Quality
+- Conversation Reviews
+- Resolution Quality
+- Coaching
+
+### Analytics
+- Service Desk Dashboard
+- Support Analytics
+- SLA Analytics
+- Incident Analytics
+- Customer Support Analytics
+- Partner Support Analytics
+- Service Catalog Analytics
+- Knowledge Analytics
+- Agent Performance
+
+### Administration
+- Service Configuration
+- Categories
+- Priorities
+- Statuses
+- SLA Configuration
+- Assignment Rules
+- Templates
+- Canned Responses
+- Escalation Rules
+- Permissions
+- Workflows
+- Audit
+
+---
+
+# 5. SERVICE DESK HOME
+
+Create an operational command center.
+
+Show:
+
+### Service Pulse
+- open requests
+- new requests
+- unresolved requests
+- critical incidents
+- overdue requests
+- SLA at risk
+- SLA breached
+- escalated cases
+- waiting for requester
+- waiting for another team
+- waiting for external party
+
+### Workload
+- unassigned
+- assigned
+- in progress
+- waiting
+- resolved
+- reopened
+
+### Priority
+- critical
+- high
+- medium
+- low
+
+### Service Health
+- incident volume
+- recurring issues
+- service availability where integrated
+- major incidents
+- service degradation
+
+### My Work
+- assigned cases
+- overdue cases
+- upcoming SLA deadlines
+- escalations
+- follow-ups
+
+### Management Attention
+- critical incidents
+- major customer-impacting issues
+- SLA breach trends
+- repeated complaints
+- high-volume service categories
+- unresolved systemic problems
+
+---
+
+# 6. REQUEST / CASE MODEL
+
+Create a unified service record model.
+
+Every support/service record should have:
+
+- Case ID
+- requester
+- requester type
+- organization
+- business unit
+- location
+- service
+- category
+- subcategory
+- issue type
+- priority
+- severity
+- impact
+- urgency
+- channel
+- subject
+- description
+- attachments
+- owner
+- assigned team
+- assigned agent
+- SLA
+- status
+- related records
+- communications
+- internal notes
+- resolution
+- resolution code
+- root cause where applicable
+- customer confirmation
+- closure reason
+- timestamps
+- audit history
+
+Use a consistent unique identifier.
+
+Example:
+
+`SUP-2026-000001`
+
+Do not hard-code this exact format if an existing enterprise ID framework already exists.
+
+---
+
+# 7. REQUEST TYPES
+
+Clearly distinguish:
+
+### Service Request
+A user is asking for a service.
+
+Examples:
+
+- access request
+- account assistance
+- information request
+- configuration request
+- replacement request
+- onboarding service
+- document request
+
+### Incident
+Something has gone wrong or service has been disrupted.
+
+Examples:
+
+- application unavailable
+- payment failure
+- order issue
+- login problem
+- delivery problem
+- service outage
+
+### Problem
+Underlying cause of one or more incidents.
+
+Example:
+
+Repeated payment failures caused by a recurring integration defect.
+
+### Complaint
+A formal expression of dissatisfaction.
+
+### Question / Information Request
+User needs information.
+
+### Access Request
+Request for access to a resource.
+
+### Change Request
+Request to modify a service/system.
+
+### Suggestion / Feedback
+Improvement idea.
+
+Do not collapse all of these into "tickets."
+
+---
+
+# 8. CASE LIFECYCLE
+
+Support cases should support:
+
+**New → Triaged → Assigned → In Progress → Waiting → Pending External → Escalated → Resolved → Awaiting Confirmation → Closed**
+
+Allow:
+
+- reopen
+- reassign
+- merge
+- split
+- link
+- escalate
+
+Do not allow arbitrary status changes without permission.
+
+---
+
+# 9. SERVICE REQUEST LIFECYCLE
+
+Use:
+
+**Requested → Validation → Approval Required → Approved → Assigned → In Progress → Fulfillment → Completed → Confirmation → Closed**
+
+Some requests may skip approval.
+
+Approval requirements must be configurable.
+
+---
+
+# 10. INCIDENT MANAGEMENT
+
+Create proper incident management.
+
+Support:
+
+- incident identification
+- classification
+- impact
+- urgency
+- severity
+- affected service
+- affected users
+- affected locations
+- affected partners
+- start time
+- detection time
+- response time
+- resolution time
+- recovery time
+- communications
+- workaround
+- resolution
+- root cause link
+- problem link
+- post-incident review
+
+---
+
+# 11. INCIDENT SEVERITY
+
+Support configurable levels such as:
+
+### SEV1 — Critical
+Major business/service impact.
+
+### SEV2 — High
+Significant service degradation.
+
+### SEV3 — Medium
+Limited impact.
+
+### SEV4 — Low
+Minor issue.
+
+Allow organization-specific severity models.
+
+Do not confuse:
+
+**Severity = business/technical impact**
+
+with:
+
+**Priority = order in which work should be handled**
+
+---
+
+# 12. IMPACT & URGENCY
+
+Support:
+
+### Impact
+- individual
+- team
+- department
+- branch
+- region
+- business unit
+- multiple organizations
+- ecosystem-wide
+
+### Urgency
+- immediate
+- high
+- normal
+- low
+
+Priority can be derived from configurable impact + urgency rules.
+
+Allow authorized override with audit.
+
+---
+
+# 13. MAJOR INCIDENT MANAGEMENT
+
+Create a dedicated Major Incident workspace.
+
+Support:
+
+- declare major incident
+- incident commander
+- response team
+- affected services
+- impact
+- timeline
+- bridge/channel
+- updates
+- customer communications
+- internal communications
+- executive notification
+- workaround
+- recovery
+- resolution
+- post-incident review
+
+Show a real-time incident timeline.
+
+Major incident actions must be auditable.
+
+---
+
+# 14. INCIDENT COMMAND
+
+For major incidents, support roles such as:
+
+- Incident Commander
+- Technical Lead
+- Communications Lead
+- Customer Support Lead
+- Operations Lead
+- Business Representative
+- Scribe
+
+Do not assume all roles are employees.
+
+Use existing identity and authorization.
+
+---
+
+# 15. PROBLEM MANAGEMENT
+
+Problems are different from incidents.
+
+A Problem should contain:
+
+- Problem ID
+- linked incidents
+- symptoms
+- suspected cause
+- confirmed root cause
+- workaround
+- corrective action
+- preventive action
+- owner
+- priority
+- status
+- affected service
+- recurrence
+- resolution
+- verification
+
+Lifecycle:
+
+**Identified → Investigating → Root Cause Found → Workaround Available → Corrective Action → Verification → Resolved → Closed**
+
+Support recurring issue detection.
+
+---
+
+# 16. ROOT CAUSE
+
+Do not force agents to invent root causes.
+
+Support:
+
+- 5 Whys
+- fishbone/cause categories
+- technical cause
+- process cause
+- people/training cause
+- supplier/partner cause
+- product cause
+- configuration cause
+- external cause
+- unknown
+
+Root cause can remain:
+
+**Unknown / Under Investigation**
+
+until verified.
+
+---
+
+# 17. SERVICE CATALOG
+
+Create a Service Catalog.
+
+Each service should include:
+
+- service ID
+- service name
+- description
+- service owner
+- support team
+- availability
+- service hours
+- eligibility
+- request types
+- request forms
+- SLA
+- approval requirements
+- required information
+- expected fulfillment time
+- dependencies
+- knowledge articles
+- escalation path
+- status
+
+Examples:
+
+- Account Support
+- Payment Support
+- Order Support
+- Partner Support
+- Employee IT Support
+- Access Management
+- Facilities
+- Procurement Requests
+- HR Requests
+- Finance Requests
+- Marketing Requests
+- Technology Support
+
+---
+
+# 18. SERVICE OFFERINGS
+
+A service can contain multiple offerings.
+
+Example:
+
+**Employee IT**
+
+Offerings:
+
+- Laptop Request
+- Software Installation
+- Access Request
+- Password/Account Assistance
+- New Employee Setup
+- Device Replacement
+
+Each offering can have different:
+
+- forms
+- approvals
+- SLAs
+- fulfillment teams
+- policies
+
+---
+
+# 19. REQUEST FORMS
+
+Create configurable forms.
+
+Support:
+
+- text
+- number
+- date
+- dropdown
+- multi-select
+- file upload
+- location
+- user selection
+- organization selection
+- service selection
+- conditional fields
+
+Example:
+
+If:
+
+**Request Type = Access**
+
+show:
+
+- application
+- role
+- business reason
+- duration
+- manager
+
+Do not hard-code every form.
+
+---
+
+# 20. APPROVALS
+
+Integrate with the centralized approval engine.
+
+Examples:
+
+- access requests
+- expensive replacements
+- refunds
+- exceptional service
+- policy exceptions
+- high-risk changes
+- special partner requests
+
+Approval should support:
+
+- requester
+- approver
+- approval level
+- delegation
+- limits
+- comments
+- rejection reason
+- escalation
+- audit
+
+Do not create a separate approval engine.
+
+---
+
+# 21. QUEUE MANAGEMENT
+
+Create service queues.
+
+Examples:
+
+- General Support
+- Customer Support
+- Partner Support
+- Payments
+- Orders
+- Technical Support
+- Logistics
+- Food
+- Ride
+- Services
+- Pharmacy
+- Hotel
+- Travel
+- Internal IT
+- HR
+- Finance
+- Facilities
+
+Queues should support:
+
+- ownership
+- members
+- routing
+- workload
+- priority
+- SLA
+- escalation
+
+Do not hard-code today's Click categories into the architecture.
+
+---
+
+# 22. ASSIGNMENT
+
+Support:
+
+- automatic assignment
+- manual assignment
+- round robin
+- skill-based assignment
+- workload-based assignment
+- location-based routing
+- service-based routing
+- priority-based routing
+- language-based routing
+- availability-based routing
+
+Do not automatically assign a case to someone who is unavailable unless explicitly configured.
+
+---
+
+# 23. SKILL-BASED ROUTING
+
+Agents may have skills such as:
+
+- payments
+- technical support
+- logistics
+- customer service
+- language
+- product
+- service category
+- partner support
+
+Use skills for routing.
+
+HR remains the source of truth for employee information.
+
+Service Desk maintains support-specific capabilities.
+
+---
+
+# 24. SLA MANAGEMENT
+
+Create a complete SLA engine.
+
+Support:
+
+### First Response SLA
+Time until first meaningful response.
+
+### Resolution SLA
+Time until resolution.
+
+### Fulfillment SLA
+Time until service request completion.
+
+### Update SLA
+Maximum time between meaningful updates.
+
+### Availability SLA
+Where applicable.
+
+Support SLA policies by:
+
+- service
+- customer type
+- partner type
+- priority
+- severity
+- contract
+- business hours
+- location
+- request type
+
+---
+
+# 25. SLA CLOCK
+
+Track:
+
+- created time
+- first response
+- pause time
+- resumed time
+- resolution time
+- business hours
+- holidays
+- exclusions
+- deadline
+- remaining time
+- breach time
+
+Clearly display:
+
+- On Track
+- At Risk
+- Breached
+- Paused
+- Not Applicable
+
+Do not simply calculate SLA using 24/7 time if business hours are configured.
+
+---
+
+# 26. SLA PAUSE RULES
+
+Allow controlled pause reasons:
+
+- waiting for requester
+- waiting for customer information
+- waiting for partner
+- waiting for external vendor
+- approved exception
+
+Every pause must be recorded.
+
+Do not allow agents to pause SLA indefinitely without authorization.
+
+---
+
+# 27. ESCALATION
+
+Support:
+
+### Functional Escalation
+Move to a more specialized team.
+
+### Hierarchical Escalation
+Escalate to manager.
+
+### SLA Escalation
+Escalate when deadline approaches.
+
+### Business Escalation
+Escalate due to customer/business impact.
+
+### Technical Escalation
+Escalate to engineering/technical team.
+
+### Executive Escalation
+Escalate major business-impact cases.
+
+Escalations must be auditable.
+
+---
+
+# 28. CUSTOMER SUPPORT
+
+Integrate with CRM.
+
+Customer support should show:
+
+- customer identity
+- customer profile
+- customer history
+- previous cases
+- active cases
+- relevant orders
+- relevant services
+- subscriptions
+- loyalty information where permitted
+- previous communications
+- customer preferences
+
+Do not duplicate the customer master.
+
+---
+
+# 29. CUSTOMER 360 SUPPORT VIEW
+
+From a case, authorized agents should be able to see relevant:
+
+- customer profile
+- recent orders
+- service usage
+- previous support cases
+- complaints
+- satisfaction
+- subscriptions
+- loyalty
+- relevant payment/order information
+
+Sensitive information must be masked according to permissions.
+
+---
+
+# 30. ORDER / SERVICE ISSUE SUPPORT
+
+Allow cases to link to:
+
+- order
+- booking
+- service request
+- delivery
+- ride
+- food order
+- hotel booking
+- travel booking
+- show booking
+- pharmacy order
+- parcel
+- shopping order
+
+But the source module remains authoritative for the actual transaction.
+
+---
+
+# 31. REFUND REQUESTS
+
+Support refund requests through controlled workflows.
+
+The Service Desk can:
+
+- identify issue
+- validate evidence
+- request refund
+- route approval
+- communicate status
+
+Finance/payment systems remain authoritative for actual financial processing.
+
+Never let a support agent directly alter accounting records.
+
+---
+
+# 32. PARTNER SUPPORT
+
+Create a separate partner support experience.
+
+Partners may request help regarding:
+
+- onboarding
+- verification
+- catalog
+- orders
+- payments
+- settlement
+- commissions
+- operations
+- delivery
+- service quality
+- technical problems
+- compliance
+- account access
+
+Partner support must respect partner permissions.
+
+Partner is not automatically a supplier.
+
+---
+
+# 33. INTERNAL SERVICE DESK
+
+Support employees with services such as:
+
+### IT
+- device
+- software
+- access
+- account
+- network
+- application
+
+### HR
+- HR requests
+- documents
+- leave questions
+- employee services
+
+### Finance
+- expense questions
+- payment questions
+
+### Procurement
+- purchase request assistance
+
+### Facilities
+- office
+- equipment
+- maintenance
+
+### Administration
+- general requests
+
+Each department remains authoritative for its own business records.
+
+---
+
+# 34. KNOWLEDGE BASE
+
+Build a complete Knowledge system.
+
+Support:
+
+- articles
+- FAQs
+- troubleshooting
+- how-to guides
+- internal procedures
+- customer help
+- partner help
+- service documentation
+
+Each article should contain:
+
+- title
+- category
+- audience
+- service
+- problem
+- symptoms
+- solution
+- steps
+- warnings
+- owner
+- reviewer
+- version
+- status
+- effective date
+- review date
+- expiry date
+- related cases
+
+---
+
+# 35. KNOWLEDGE LIFECYCLE
+
+Use:
+
+**Draft → Review → Approved → Published → Under Review → Revised → Retired**
+
+Never silently change published critical knowledge.
+
+Maintain version history.
+
+---
+
+# 36. KNOWLEDGE ACCESS
+
+Support:
+
+- internal knowledge
+- customer knowledge
+- partner knowledge
+- restricted knowledge
+- confidential knowledge
+
+Do not expose internal procedures to customers.
+
+Do not expose confidential customer/partner information through knowledge search.
+
+---
+
+# 37. KNOWLEDGE-CASE LINKING
+
+When resolving a case, allow agents to:
+
+- attach article
+- suggest article
+- create article
+- flag outdated article
+- mark article helpful/not helpful
+
+Detect repeated issues without knowledge articles.
+
+---
+
+# 38. OMNICHANNEL SUPPORT
+
+Where infrastructure exists, support:
+
+- in-app
+- web
+- email
+- chat
+- phone/call reference
+- SMS where appropriate
+- social/messaging integrations where approved
+
+All channels should feed into the unified service record.
+
+Do not create disconnected tickets for every channel.
+
+---
+
+# 39. CONVERSATIONS
+
+A case should maintain:
+
+### Customer-visible communication
+
+and
+
+### Internal notes
+
+These must be clearly separated.
+
+Never accidentally expose internal notes to customers or partners.
+
+---
+
+# 40. MESSAGE TEMPLATES
+
+Support:
+
+- greeting
+- acknowledgement
+- waiting for information
+- escalation
+- resolution
+- closure
+- SLA warning
+- incident update
+- major incident update
+
+Allow configurable templates.
+
+Do not hard-code all communication.
+
+---
+
+# 41. ATTACHMENTS
+
+Support:
+
+- images
+- documents
+- screenshots
+- videos where appropriate
+- evidence
+
+Use the existing document/file storage architecture.
+
+Apply:
+
+- malware/security checks
+- size limits
+- access control
+- retention
+- audit
+
+---
+
+# 42. CUSTOMER COMMUNICATION
+
+For major or customer-impacting incidents, support:
+
+- status updates
+- expected recovery
+- workaround
+- resolution
+- follow-up
+
+Communication must be approved where required.
+
+Do not allow unauthorized agents to issue official crisis statements.
+
+---
+
+# 43. CUSTOMER COMPLAINTS
+
+Create a formal complaint workflow.
+
+Support:
+
+- complaint classification
+- severity
+- subject
+- evidence
+- owner
+- response SLA
+- investigation
+- corrective action
+- resolution
+- customer response
+- closure
+- escalation
+
+Complaints may be linked to:
+
+- Quality
+- Risk
+- Legal
+- Operations
+- Partners
+- Sales
+- Marketing
+
+depending on the issue.
+
+---
+
+# 44. SERVICE QUALITY
+
+Create support quality management.
+
+Track:
+
+- first response quality
+- resolution quality
+- communication quality
+- policy adherence
+- documentation
+- customer satisfaction
+- reopen rate
+- escalation rate
+
+Support QA reviews.
+
+Do not allow support agents to grade their own performance where separation is required.
+
+---
+
+# 45. CUSTOMER SATISFACTION
+
+Support:
+
+- CSAT
+- CES
+- NPS where relevant
+- post-resolution survey
+- complaint satisfaction
+
+Survey responses should connect to cases.
+
+Do not force every case to receive a survey.
+
+---
+
+# 46. CASE REOPENING
+
+A resolved case may be reopened when:
+
+- requester reports unresolved issue
+- issue recurs
+- resolution was incorrect
+- evidence shows incomplete resolution
+
+Track:
+
+- original resolution
+- reopening reason
+- reopen count
+- new actions
+
+Do not overwrite the original resolution history.
+
+---
+
+# 47. CASE MERGE / SPLIT
+
+Support:
+
+### Merge
+Multiple duplicate cases become one master case.
+
+### Split
+One case contains multiple independent issues.
+
+Preserve relationships and audit history.
+
+Do not delete the history of merged cases.
+
+---
+
+# 48. LINKED CASES
+
+Allow relationships:
+
+- duplicate
+- parent
+- child
+- related
+- incident
+- problem
+- change
+- complaint
+- quality issue
+- project
+- customer
+- order
+- partner
+
+---
+
+# 49. SERVICE REQUEST FULFILLMENT
+
+For service requests, allow:
+
+**Request → Validation → Approval → Assignment → Fulfillment Tasks → Verification → Completion**
+
+A request can generate multiple tasks.
+
+Example:
+
+Employee onboarding request
+
+↓
+
+HR task
+
+↓
+
+IT account task
+
+↓
+
+Access task
+
+↓
+
+Device task
+
+↓
+
+Facilities task
+
+↓
+
+Completion
+
+---
+
+# 50. SERVICE TASKS
+
+Tasks may be assigned to:
+
+- support agents
+- departments
+- employees
+- external teams
+- partner organizations
+
+But task ownership must follow permissions and organizational boundaries.
+
+---
+
+# 51. WORKLOAD MANAGEMENT
+
+Show:
+
+- agent workload
+- queue workload
+- open cases
+- aging
+- SLA risk
+- priority
+- capacity
+- unassigned cases
+
+Support manager reassignment.
+
+Do not overload one agent automatically.
+
+---
+
+# 52. SUPPORT AGENT WORKSPACE
+
+Create an efficient agent workspace.
+
+Show:
+
+### Left
+- queue
+- filters
+- cases
+
+### Center
+- conversation
+- case details
+- timeline
+
+### Right
+- customer/partner information
+- SLA
+- related records
+- knowledge suggestions
+- actions
+
+Actions:
+
+- assign
+- escalate
+- change priority
+- request information
+- add note
+- link record
+- apply template
+- attach article
+- resolve
+- reopen
+
+---
+
+# 53. CASE TIMELINE
+
+Every case should show a chronological timeline:
+
+- created
+- assigned
+- reassigned
+- messages
+- notes
+- attachments
+- status changes
+- SLA events
+- escalations
+- approvals
+- related records
+- resolution
+- closure
+- reopening
+
+This is critical for accountability.
+
+---
+
+# 54. SUPPORT AUTOMATION
+
+Use existing workflow/automation infrastructure.
+
+Automations may:
+
+- classify requests
+- route cases
+- assign queues
+- start SLA
+- notify agents
+- escalate
+- request information
+- remind
+- create tasks
+- suggest knowledge
+- detect duplicates
+- detect recurring issues
+- send approved templates
+- trigger surveys
+- close inactive cases under policy
+
+Do not create another automation engine.
+
+---
+
+# 55. DUPLICATE DETECTION
+
+Detect likely duplicates using:
+
+- requester
+- service
+- subject
+- description
+- time
+- related order
+- related incident
+
+AI can suggest duplicate cases.
+
+Human/system policy must determine whether to merge.
+
+Do not automatically merge critical cases without safeguards.
+
+---
+
+# 56. PROBLEM DETECTION
+
+Detect recurring incidents based on:
+
+- same service
+- same error
+- same category
+- same location
+- same partner
+- same product
+- repeated time patterns
+
+Suggest:
+
+**"This may represent a recurring problem."**
+
+Do not automatically declare root cause.
+
+---
+
+# 57. AI SERVICE DESK ASSISTANT
+
+AI may:
+
+- summarize cases
+- classify requests
+- suggest priority
+- suggest routing
+- detect duplicates
+- suggest knowledge articles
+- draft replies
+- summarize conversations
+- identify sentiment where appropriate
+- identify recurring issues
+- suggest troubleshooting steps
+- summarize incident timelines
+- draft post-incident reports
+- suggest escalation
+- identify SLA risk
+- summarize customer history
+- generate support reports
+- identify knowledge gaps
+
+AI MUST NOT independently:
+
+- approve refunds
+- change financial records
+- change permissions
+- close critical incidents
+- expose confidential information
+- reveal internal notes
+- make legal decisions
+- make compliance decisions
+- declare an incident resolved without authorization
+- change customer identity
+- override SLA policies
+- bypass approvals
+- fabricate resolutions
+- invent customer history
+- suppress complaints
+
+AI recommendation ≠ authorization.
+
+---
+
+# 58. AI RESPONSE DRAFTING
+
+When AI drafts a response:
+
+- clearly mark it as AI-generated
+- allow human review
+- preserve approved final response
+- record whether AI assistance was used where required
+
+For sensitive cases, require human approval before sending.
+
+---
+
+# 59. AI PERMISSION INHERITANCE
+
+AI must see only information the requesting user is authorized to access.
+
+If a user cannot access:
+
+- customer data
+- internal notes
+- finance data
+- HR information
+- security information
+- legal information
+
+AI must not expose it either.
+
+Test this through:
+
+- AI chat
+- search
+- summaries
+- suggested replies
+- case recommendations
+
+---
+
+# 60. SECURITY / PRIVACY
+
+Protect:
+
+- customer personal information
+- phone numbers
+- addresses
+- email
+- payment-related information
+- internal notes
+- employee information
+- partner information
+- security incidents
+- legal complaints
+- sensitive documents
+
+Use field-level permissions where needed.
+
+Mask sensitive information.
+
+---
+
+# 61. SERVICE DESK ACCESS CONTROL
+
+Use:
+
+**Module → Resource → Action → Scope**
+
+Actions:
+
+- View
+- Create
+- Edit
+- Assign
+- Escalate
+- Approve
+- Reject
+- Resolve
+- Close
+- Reopen
+- Export
+- Configure
+- Delete/Archive where permitted
+
+Scopes:
+
+- Organization
+- Business Unit
+- Region
+- Location
+- Department
+- Team
+- Queue
+- Assigned
+- Own Cases
+
+---
+
+# 62. SEGREGATION OF DUTIES
+
+Support separation between:
+
+- agent
+- senior agent
+- queue manager
+- support manager
+- incident commander
+- service owner
+- knowledge editor
+- knowledge approver
+- QA reviewer
+- refund approver
+- security escalation role
+- administrator
+
+Do not give every support employee administrative privileges.
+
+---
+
+# 63. AUDIT
+
+Audit:
+
+- case creation
+- assignment
+- reassignment
+- priority changes
+- severity changes
+- SLA changes
+- status changes
+- internal notes
+- external messages
+- attachments
+- escalations
+- approvals
+- resolution
+- reopening
+- merging
+- splitting
+- exports
+- AI assistance
+- configuration changes
+
+Record:
+
+- who
+- what
+- previous value
+- new value
+- time
+- reason
+- source
+
+---
+
+# 64. SLA AUDIT
+
+Track:
+
+- SLA start
+- pause
+- resume
+- extension
+- exception
+- breach
+- override
+- approval
+
+No silent SLA manipulation.
+
+---
+
+# 65. ANALYTICS
+
+Create comprehensive Service Desk analytics.
+
+### Volume
+- cases
+- incidents
+- requests
+- complaints
+- problems
+
+### Speed
+- first response
+- resolution time
+- fulfillment time
+
+### SLA
+- SLA achievement
+- SLA breach
+- SLA at risk
+
+### Quality
+- reopen rate
+- escalation rate
+- first-contact resolution
+- CSAT
+- QA score
+
+### Workforce
+- cases per agent
+- workload
+- utilization
+- queue backlog
+
+### Customer
+- repeat contacts
+- complaint rate
+- customer satisfaction
+- issue recurrence
+
+### Service
+- top services
+- failing services
+- high-volume services
+- recurring issues
+
+---
+
+# 66. AGING ANALYSIS
+
+Track cases by age:
+
+- <1 hour
+- 1–4 hours
+- 4–24 hours
+- 1–3 days
+- 3–7 days
+- >7 days
+
+Make ranges configurable.
+
+---
+
+# 67. FIRST CONTACT RESOLUTION
+
+Track:
+
+**Resolved without additional interaction or escalation**
+
+Do not artificially increase FCR by closing cases prematurely.
+
+---
+
+# 68. REOPEN RATE
+
+Track:
+
+- resolved cases
+- reopened cases
+- reopen reason
+- repeated reopen cases
+
+High reopen rates should trigger investigation.
+
+---
+
+# 69. SERVICE PERFORMANCE
+
+For each service show:
+
+- request volume
+- incident volume
+- SLA
+- satisfaction
+- resolution
+- recurring problems
+- workload
+- cost where available
+- service health
+
+---
+
+# 70. PARTNER PERFORMANCE
+
+Where support is partner-related, show:
+
+- partner cases
+- response time
+- resolution
+- SLA
+- complaints
+- recurring issues
+- quality
+- escalation
+
+Do not use support metrics as the only partner performance measure.
+
+Partners & Suppliers remains the source of truth for overall partner relationship performance.
+
+---
+
+# 71. KNOWLEDGE ANALYTICS
+
+Track:
+
+- article views
+- helpfulness
+- search failures
+- article usage
+- resolution association
+- outdated articles
+- missing knowledge
+- repeat cases without knowledge
+
+Use this to improve knowledge.
+
+---
+
+# 72. SUPPORT COST ANALYTICS
+
+Where financial data is available, show:
+
+- support workload
+- cost per case
+- cost per service
+- cost by channel
+- cost by category
+- external support costs
+
+Do not duplicate accounting.
+
+Finance remains the source of truth for actual financial records.
+
+---
+
+# 73. CUSTOMER / PARTNER / INTERNAL SEPARATION
+
+The system must clearly distinguish:
+
+### Customer
+External consumer/business receiving Click services.
+
+### Partner
+External business/service provider working with Click.
+
+### Employee
+Internal worker.
+
+### Supplier
+External organization supplying goods/services to Click.
+
+### Vendor
+External commercial provider where applicable.
+
+Do not mix these identities simply because all may create service requests.
+
+---
+
+# 74. SERVICE CATALOG GOVERNANCE
+
+Each service should have:
+
+- service owner
+- support owner
+- business owner
+- SLA
+- support hours
+- escalation path
+- dependencies
+- knowledge
+- service status
+- review date
+
+Services must be reviewed periodically.
+
+---
+
+# 75. SERVICE AVAILABILITY
+
+Allow services to have:
+
+- operational
+- degraded
+- unavailable
+- maintenance
+- retired
+
+Service status may integrate with Technology/Operations.
+
+Do not manually duplicate infrastructure health.
+
+---
+
+# 76. MAINTENANCE / CHANGE INTEGRATION
+
+When a support case relates to a planned change:
+
+link to the existing Change/Project/Technology record.
+
+Do not create duplicate change-management records.
+
+---
+
+# 77. QUALITY INTEGRATION
+
+If a case indicates:
+
+- product defect
+- repeated quality issue
+- service quality problem
+- supplier quality issue
+- partner quality issue
+
+allow escalation/linking to Quality Management.
+
+Quality remains authoritative for:
+
+- nonconformance
+- CAPA
+- inspection
+- quality investigation
+
+---
+
+# 78. SECURITY INCIDENT INTEGRATION
+
+If a case indicates a security concern:
+
+route to Risk / Compliance / Security.
+
+Examples:
+
+- account compromise
+- suspicious login
+- data exposure
+- fraud
+- phishing
+- unauthorized access
+
+Support should not independently investigate or close security incidents outside its authority.
+
+---
+
+# 79. LEGAL INTEGRATION
+
+If a case contains:
+
+- legal complaint
+- legal notice
+- regulatory issue
+- contract dispute
+- privacy request
+
+route/link to Legal & Contracts or the relevant compliance function.
+
+Do not let support agents provide unauthorized legal advice.
+
+---
+
+# 80. PRIVACY REQUESTS
+
+Support may intake privacy-related requests such as:
+
+- data access
+- correction
+- deletion
+- consent questions
+
+But formal privacy processing should follow the organization's Legal/Privacy/Compliance workflow.
+
+Do not delete records merely because a support agent receives a deletion request.
+
+---
+
+# 81. INTERNAL SERVICE REQUESTS
+
+Internal employees should have a dedicated portal.
+
+Show:
+
+- available services
+- request forms
+- my requests
+- approvals
+- status
+- knowledge
+- announcements
+
+Employees should not need access to the full agent workspace.
+
+---
+
+# 82. CUSTOMER SUPPORT PORTAL
+
+Customers should have:
+
+- help center
+- search
+- FAQ
+- service status
+- create request
+- my requests
+- conversations
+- attachments
+- response history
+- resolution
+- reopen request
+
+Only show customer-authorized information.
+
+---
+
+# 83. PARTNER SUPPORT PORTAL
+
+Partners should have:
+
+- partner help center
+- partner service catalog
+- create request
+- active cases
+- SLA
+- communication
+- documents
+- operational support
+
+Do not expose internal Click information.
+
+---
+
+# 84. SUPPORT FORMS
+
+Support forms should be context-aware.
+
+Example:
+
+Customer selects:
+
+**Food → Order Issue**
+
+Then show:
+
+- order
+- restaurant/partner
+- issue category
+- description
+- photo
+- desired resolution
+
+Do not make users fill irrelevant fields.
+
+---
+
+# 85. SELF-SERVICE
+
+Reduce unnecessary support volume using:
+
+- knowledge
+- FAQs
+- guided troubleshooting
+- service status
+- order status
+- automated answers
+- request tracking
+
+But never make self-service intentionally difficult just to reduce ticket volume.
+
+---
+
+# 86. CHATBOT / VIRTUAL SUPPORT
+
+If an AI support assistant is enabled:
+
+It should:
+
+1. identify user
+2. understand issue
+3. retrieve authorized information
+4. suggest knowledge
+5. perform safe actions where explicitly allowed
+6. create a case when required
+7. transfer to human support when necessary
+8. preserve conversation context
+
+Never trap users in an AI loop.
+
+Always provide escalation where appropriate.
+
+---
+
+# 87. HUMAN HANDOFF
+
+When transferring from AI to human:
+
+preserve:
+
+- conversation
+- user identity
+- issue summary
+- attempted solutions
+- relevant records
+- attachments
+- sentiment/context where appropriate
+- reason for escalation
+
+The customer should not have to repeat everything.
+
+---
+
+# 88. SUPPORT AUTOMATION GUARDRAILS
+
+Automation may:
+
+- route
+- notify
+- assign
+- escalate
+- create tasks
+- send approved templates
+- suggest knowledge
+- remind
+
+Automation must not:
+
+- bypass approvals
+- alter financial records
+- change permissions
+- close critical incidents automatically
+- delete evidence
+- suppress complaints
+- manipulate SLA history
+- hide customer complaints
+
+---
+
+# 89. NOTIFICATIONS
+
+Support:
+
+- new request
+- assignment
+- reassignment
+- customer reply
+- internal mention
+- SLA warning
+- escalation
+- approval
+- resolution
+- reopening
+- major incident
+- service outage
+- overdue task
+
+Respect notification preferences.
+
+Avoid duplicate notifications.
+
+---
+
+# 90. GLOBAL SEARCH
+
+Search:
+
+- cases
+- incidents
+- problems
+- requests
+- complaints
+- customers
+- partners
+- services
+- articles
+- incidents
+- tasks
+- conversations
+
+All search results must respect permissions.
+
+---
+
+# 91. REPORTING
+
+Provide standard reports:
+
+- open cases
+- aging
+- SLA
+- incidents
+- major incidents
+- complaints
+- service requests
+- resolution
+- agent performance
+- queue performance
+- customer satisfaction
+- knowledge effectiveness
+- recurring issues
+- problem management
+- escalation
+- workload
+
+Allow scheduled reports through existing reporting infrastructure.
+
+---
+
+# 92. PERFORMANCE MANAGEMENT
+
+Support team-level performance management:
+
+- workload
+- SLA
+- FCR
+- resolution
+- quality
+- CSAT
+- reopen rate
+- escalation
+- knowledge usage
+
+Do not use one metric alone to evaluate agents.
+
+Avoid incentivizing premature closure.
+
+---
+
+# 93. SUPPORT COACHING
+
+QA managers should be able to identify:
+
+- training needs
+- repeated mistakes
+- knowledge gaps
+- communication issues
+- policy violations
+- high-quality examples
+
+Do not expose confidential employee performance information to unauthorized users.
+
+---
+
+# 94. SERVICE REVIEW
+
+Create periodic service reviews.
+
+Review:
+
+- volume
+- SLA
+- quality
+- customer satisfaction
+- recurring problems
+- staffing
+- knowledge
+- service health
+- cost
+- improvement actions
+
+Link improvements to Projects, Quality, Operations or other relevant modules.
+
+---
+
+# 95. CONTINUOUS IMPROVEMENT
+
+Use support data to identify:
+
+- recurring problems
+- broken processes
+- poor knowledge
+- confusing UI
+- service failures
+- partner problems
+- product defects
+- training gaps
+
+Create improvement actions.
+
+Support should become a feedback mechanism for the wider Click ecosystem.
+
+---
+
+# 96. AI-BASED TREND DETECTION
+
+AI may identify:
+
+- sudden case spikes
+- new issue patterns
+- recurring complaints
+- unusual SLA breaches
+- emerging service failures
+- knowledge gaps
+- unusual escalation patterns
+
+Every AI insight should indicate:
+
+- evidence
+- confidence
+- affected period
+- affected service
+- affected population
+
+Do not present speculation as fact.
+
+---
+
+# 97. DATA RETENTION
+
+Support records may contain important historical evidence.
+
+Support configurable:
+
+- retention
+- archive
+- legal hold
+- deletion
+- anonymization
+
+Legal hold must override normal deletion where applicable.
+
+Do not delete records merely because they are old.
+
+---
+
+# 98. MULTI-ORGANIZATION
+
+Support:
+
+- organization
+- business unit
+- region
+- location
+- department
+- team
+- service
+
+Ensure tenant isolation.
+
+A support agent in one organization should not automatically see another organization's cases.
+
+---
+
+# 99. ADMINISTRATION
+
+Support configuration for:
+
+- case types
+- categories
+- subcategories
+- priorities
+- severity
+- statuses
+- queues
+- teams
+- skills
+- assignment rules
+- SLA
+- escalation
+- service catalog
+- request forms
+- templates
+- canned responses
+- surveys
+- knowledge settings
+- notification rules
+- automation
+- permissions
+
+Use the existing Administration module for global configuration where appropriate.
+
+Do not duplicate global system settings.
+
+---
+
+# 100. AUDIT & COMPLIANCE
+
+Maintain immutable historical records for:
+
+- support cases
+- incident timelines
+- communications
+- internal notes
+- SLA events
+- approvals
+- escalations
+- resolutions
+- knowledge versions
+- configuration changes
+
+Provide audit access to authorized users.
+
+---
+
+# 101. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Customer and employee portals should be mobile-friendly.
+
+Agent workspace should prioritize desktop/tablet productivity but remain responsive.
+
+---
+
+# 102. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- focus states
+- screen readers
+- semantic labels
+- sufficient contrast
+- accessible forms
+- accessible tables
+- accessible status indicators
+
+Do not use color as the only way to communicate priority or SLA status.
+
+---
+
+# 103. PERFORMANCE
+
+Optimize:
+
+- large case lists
+- case timelines
+- conversations
+- search
+- knowledge search
+- SLA calculations
+- dashboards
+- reporting
+- attachments
+- notifications
+
+Use:
+
+- pagination
+- server-side filtering
+- indexing
+- caching
+- lazy loading
+- efficient queries
+
+Do not load thousands of cases into the browser at once.
+
+---
+
+# 104. ERROR / EMPTY / LOADING STATES
+
+Every screen must handle:
+
+### Loading
+Proper skeleton/loading state.
+
+### Empty
+Explain why there is no data.
+
+### Error
+Provide useful recovery.
+
+### No Permission
+Show appropriate access-denied state without leaking information.
+
+### SLA Data Unavailable
+Clearly indicate calculation unavailable rather than inventing a deadline.
+
+### Integration Failure
+Clearly show whether the source system is unavailable.
+
+---
+
+# 105. DATA MODEL
+
+Use proper relationships.
+
+Potential core entities:
+
+- SupportCase
+- ServiceRequest
+- Incident
+- Problem
+- Complaint
+- CaseTask
+- Queue
+- SupportTeam
+- SupportAgent
+- Service
+- ServiceOffering
+- RequestForm
+- SLA
+- SLAEvent
+- Escalation
+- Conversation
+- Message
+- InternalNote
+- Attachment
+- Resolution
+- ResolutionCode
+- KnowledgeArticle
+- KnowledgeVersion
+- KnowledgeFeedback
+- SupportSurvey
+- SupportReview
+- MajorIncident
+- IncidentTimeline
+- CaseRelationship
+- CaseLink
+- SupportAutomation
+- SupportTemplate
+
+Reuse existing identity, organization, customer, partner, document and audit entities.
+
+---
+
+# 106. SEED DATA
+
+Create realistic development seed data:
+
+- customer cases
+- partner cases
+- employee requests
+- IT requests
+- incidents
+- major incidents
+- problems
+- complaints
+- service catalog
+- SLAs
+- queues
+- agents
+- knowledge articles
+- escalations
+- conversations
+- resolutions
+- surveys
+
+Create realistic relationships rather than random disconnected data.
+
+---
+
+# 107. TESTING
+
+Test:
+
+### Case
+- creation
+- assignment
+- reassignment
+- escalation
+- resolution
+- closure
+- reopen
+- merge
+- split
+
+### SLA
+- start
+- pause
+- resume
+- breach
+- escalation
+- business hours
+
+### Incident
+- severity
+- impact
+- major incident
+- timeline
+- resolution
+
+### Problem
+- incident linking
+- root cause
+- corrective action
+
+### Service Request
+- form
+- approval
+- fulfillment
+- completion
+
+### Knowledge
+- draft
+- approval
+- publishing
+- versioning
+- retirement
+
+### Security
+Test unauthorized access through:
+
+- UI
+- URL
+- API
+- search
+- exports
+- notifications
+- AI
+- customer portal
+- partner portal
+
+### Privacy
+Ensure:
+
+- internal notes never appear externally
+- restricted attachments remain restricted
+- sensitive information is masked
+- cross-organization data cannot leak
+
+### Regression
+Ensure all existing Business OS modules remain functional.
+
+---
+
+# 108. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- customers can create and track support requests
+- partners can create and track support requests
+- employees can use internal service desk
+- agents can manage queues
+- cases can be assigned
+- SLAs work
+- escalation works
+- incidents work
+- major incidents work
+- problems work
+- complaints work
+- service catalog works
+- request forms work
+- approvals work
+- knowledge base works
+- conversations work
+- internal notes are protected
+- attachments work securely
+- customer/partner context is available
+- related records can be linked
+- refund requests can be routed safely
+- quality/security/legal escalations work
+- analytics work
+- QA works
+- CSAT works
+- AI respects permissions
+- automation respects approvals
+- audit works
+- search works
+- notifications work
+- portals work
+- multi-organization isolation works
+- responsive design works
+- loading/empty/error states work
+- historical records remain traceable
+- existing modules are not duplicated or broken
+
+---
+
+# 109. CRITICAL BUSINESS RULES
+
+Implement these rules throughout the application:
+
+1. A support case is not the same as a customer record.
+2. A support case is not the same as an order.
+3. A support case is not the same as a financial transaction.
+4. A support case is not automatically a quality defect.
+5. A complaint is not automatically a legal case.
+6. An incident is not automatically a problem.
+7. A problem can have multiple incidents.
+8. A service request is not necessarily an incident.
+9. Severity ≠ priority.
+10. SLA pause must be controlled and auditable.
+11. SLA breach must never be silently hidden.
+12. Resolution ≠ customer confirmation.
+13. Closing a case does not erase its history.
+14. Reopening a case must preserve previous resolution history.
+15. Internal notes must never be exposed to customers or partners.
+16. Customer data must remain governed by customer/CRM permissions.
+17. Partner data must remain governed by partner permissions.
+18. Employee records remain governed by HR.
+19. Financial records remain governed by Finance.
+20. Inventory records remain governed by Inventory.
+21. Quality records remain governed by Quality.
+22. Security incidents remain governed by Security/Risk.
+23. Legal matters remain governed by Legal.
+24. AI recommendation ≠ human authorization.
+25. AI must never bypass permissions.
+26. AI must never fabricate case history or resolution.
+27. Automation must never bypass approval controls.
+28. Critical incidents must not be automatically closed without authorized verification.
+29. A completed support action does not necessarily mean the underlying problem is fixed.
+30. Repeated incidents should be candidates for Problem Management.
+31. Support agents should not automatically have unrestricted access to customer financial data.
+32. Support agents should not automatically have access to employee confidential HR information.
+33. Partner ≠ supplier.
+34. Partner ≠ employee.
+35. Customer ≠ partner.
+36. Supplier ≠ customer.
+37. Click is not automatically the supplier or service provider simply because a customer contacts Click Support.
+38. Click may be a mediator, marketplace, platform, operator, or other approved commercial model depending on the service.
+39. Customer transaction value is not automatically Click revenue.
+40. Support must preserve evidence and auditability.
+
+---
+
+# 110. FINAL OPERATING MODEL
+
+The completed module should represent:
+
+**USER / CUSTOMER / PARTNER / EMPLOYEE**
+
+↓
+
+**REQUEST / INCIDENT / COMPLAINT / SERVICE REQUEST**
+
+↓
+
+**IDENTIFICATION**
+
+↓
+
+**CLASSIFICATION**
+
+↓
+
+**IMPACT + URGENCY + PRIORITY**
+
+↓
+
+**ASSIGNMENT**
+
+↓
+
+**SLA START**
+
+↓
+
+**INVESTIGATION / FULFILLMENT**
+
+↓
+
+**COMMUNICATION**
+
+↓
+
+**ESCALATION IF REQUIRED**
+
+↓
+
+**RESOLUTION**
+
+↓
+
+**VERIFICATION**
+
+↓
+
+**CUSTOMER / REQUESTER CONFIRMATION**
+
+↓
+
+**CLOSURE**
+
+↓
+
+**KNOWLEDGE CAPTURE**
+
+↓
+
+**TREND ANALYSIS**
+
+↓
+
+**PROBLEM MANAGEMENT**
+
+↓
+
+**ROOT CAUSE**
+
+↓
+
+**CORRECTIVE ACTION**
+
+↓
+
+**CONTINUOUS IMPROVEMENT**
+
+The final objective is to make **Support & Service Desk** the central service-management layer for Click Business OS, providing reliable service to customers, partners and employees while integrating with CRM, Operations, Quality, Risk, Finance, HR, Projects, Technology and other modules without duplicating their source-of-truth responsibilities.
+
+Build this as a **production-ready enterprise service management system**, not an MVP, basic ticketing page, or collection of disconnected support screens.

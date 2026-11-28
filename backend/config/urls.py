@@ -240,7 +240,7 @@ api_v1 = [
 ]
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path(settings.CLICK_ADMIN_PATH, admin.site.urls),  # move it off "admin/" in production (DJANGO_ADMIN_PATH)
     path("api/health", health, name="health"),
     path("api/v1/", include(api_v1)),
 ]

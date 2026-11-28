@@ -11,3 +11,5 @@ class CoreConfig(AppConfig):
         from django.core.management.commands import runserver
 
         runserver.Command.default_port = settings.CLICK_DEV_PORT
+
+        from . import security  # noqa: F401  registers the deploy checks

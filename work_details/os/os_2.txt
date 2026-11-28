@@ -1,0 +1,1436 @@
+# CLICK BUSINESS OS — HOME / COMMAND CENTER
+
+Now build the **Home / Command Center** of Click Business OS.
+
+This is the main screen users see after successful login.
+
+Do not treat this as a simple analytics dashboard.
+
+The Home / Command Center must function as the user's **daily operating center**:
+
+> **What is happening?**
+>
+> **What needs my attention?**
+>
+> **What do I need to do?**
+>
+> **What requires my approval?**
+>
+> **What changed?**
+>
+> **What is at risk?**
+>
+> **What opportunities should I know about?**
+
+The Home page must be role-aware, permission-aware, organization-aware and configurable.
+
+Do not show the same dashboard to every employee.
+
+---
+
+# 1. CORE HOME STRUCTURE
+
+The Home page should have these major areas:
+
+1. Global Header
+2. Command/Search
+3. Welcome / Context
+4. Business Pulse
+5. My Work
+6. Approvals
+7. Priority Inbox
+8. Alerts & Exceptions
+9. Quick Actions
+10. Calendar / Upcoming
+11. Recent Activity
+12. Business Insights
+13. AI Briefing
+14. Department/Role Widgets
+15. Announcements
+16. Saved Views / Custom Dashboard
+17. System Status where appropriate
+
+Do not make every section visually heavy.
+
+Use a clean hierarchy so users immediately understand what matters.
+
+---
+
+# 2. GLOBAL HEADER
+
+The header should remain consistent across Business OS.
+
+Include:
+
+- Click Business OS logo
+- Current organization
+- Business unit selector if applicable
+- Location/branch context if applicable
+- Global Search
+- Command Palette
+- AI Assistant
+- Notifications
+- Help
+- User Profile
+- Security/session indicator where appropriate
+
+---
+
+# 3. ORGANIZATION CONTEXT
+
+The user should always understand which organization/context they are viewing.
+
+For example:
+
+**Click**
+
+**Organization:** Click Group
+
+**Business Unit:** Click Platform
+
+**Location:** Hyderabad
+
+The available context must depend on the user's permissions.
+
+If a user only has access to one branch, don't show unnecessary selectors.
+
+If an executive has access to multiple business units, allow switching.
+
+Changing the organization/location context must refresh relevant widgets and data.
+
+---
+
+# 4. WELCOME / DAILY CONTEXT
+
+At the top of Home:
+
+Example:
+
+> **Good morning, Hemanth**
+>
+> Here's what needs your attention today.
+
+Show:
+
+- Date
+- Current business context
+- Number of pending tasks
+- Number of pending approvals
+- Important alerts
+- Upcoming deadlines
+
+Do not make the greeting overly decorative.
+
+The primary purpose is operational awareness.
+
+---
+
+# 5. BUSINESS PULSE
+
+Create a configurable high-level business snapshot.
+
+Examples:
+
+- Revenue
+- Orders
+- Customers
+- Active Partners
+- Active Services
+- Bookings
+- Expenses
+- Payments
+- Pending Settlements
+- Open Support Issues
+- Operational Issues
+
+Only show metrics the user is authorized to see.
+
+Each metric should support:
+
+- Current value
+- Comparison
+- Trend
+- Time period
+- Drill-down
+
+Example:
+
+**Revenue**
+
+₹24.8L
+
+↑ 12.4%
+
+vs previous period
+
+Clicking the metric should open the relevant authorized module.
+
+Do not expose sensitive financial data to unauthorized users.
+
+---
+
+# 6. BUSINESS PULSE SHOULD BE ROLE-AWARE
+
+Do not hard-code one global dashboard.
+
+Examples:
+
+### Executive
+
+Show:
+
+- Revenue
+- Profitability
+- Growth
+- Customers
+- Partners
+- Orders
+- Services
+- Cash position
+- Major risks
+- Major opportunities
+
+### Finance
+
+Show:
+
+- Receivables
+- Payables
+- Cash
+- Expenses
+- Pending payments
+- Reconciliation
+- Financial alerts
+
+### HR
+
+Show:
+
+- Employees
+- Attendance
+- Leave
+- Recruitment
+- Onboarding
+- Pending HR actions
+
+### Operations
+
+Show:
+
+- Active orders
+- Services
+- Fulfillment
+- SLA issues
+- Partner performance
+- Operational exceptions
+
+### Partner Management
+
+Show:
+
+- New partner applications
+- Verification pending
+- Active partners
+- Suspended partners
+- Partner performance
+- Partner issues
+
+### Marketing
+
+Show:
+
+- Active campaigns
+- Leads
+- Conversion
+- Sponsored listings
+- Campaign performance
+- Budget
+
+### Customer Support
+
+Show:
+
+- Open tickets
+- High-priority tickets
+- SLA breaches
+- Escalations
+- Resolution rate
+- Customer satisfaction
+
+The widget system must be reusable rather than creating a separate hard-coded Home page for every role.
+
+---
+
+# 7. MY WORK
+
+Create a prominent **My Work** section.
+
+This should answer:
+
+> What work is assigned to me?
+
+Include:
+
+- Tasks
+- Assigned work
+- Overdue tasks
+- Due today
+- Upcoming deadlines
+- Follow-ups
+- Assigned tickets
+- Assigned projects
+- Assigned reviews
+- Assigned approvals
+
+Use clear priority levels:
+
+- Critical
+- High
+- Medium
+- Low
+
+Allow:
+
+- Complete
+- Reassign where permitted
+- Snooze
+- Open
+- Add comment
+- Change priority where permitted
+
+---
+
+# 8. MY PRIORITIES
+
+Add a focused section:
+
+### My Priorities
+
+This is different from a normal task list.
+
+It should intelligently surface:
+
+1. Overdue work
+2. Critical issues
+3. Approvals blocking other work
+4. Approaching deadlines
+5. High-value tasks
+6. Escalations
+
+The goal is to prevent the user from having to search through ten modules to understand what matters.
+
+---
+
+# 9. APPROVAL CENTER
+
+Create a dedicated Home section for approvals.
+
+Show:
+
+- Pending approvals
+- Approval type
+- Requested by
+- Amount where relevant
+- Priority
+- Due date
+- Current approval stage
+- Number of approval levels
+- Time waiting
+
+Examples:
+
+- Expense approval
+- Purchase approval
+- Refund approval
+- Discount approval
+- Partner approval
+- Contract approval
+- Hiring approval
+- Payment approval
+- Service approval
+
+Actions:
+
+- Approve
+- Reject
+- Request changes
+- Open details
+- Add comment
+
+Never allow approval actions that the current user's permissions do not allow.
+
+---
+
+# 10. APPROVAL URGENCY
+
+Clearly distinguish:
+
+### Due Soon
+
+### Overdue
+
+### High Value
+
+### Blocking
+
+Example:
+
+> **Purchase Request PR-1048**
+>
+> ₹2,40,000
+>
+> Waiting for your approval for 2 days
+>
+> **[Review] [Approve] [Reject]**
+
+The user should be able to process common approvals without navigating through multiple pages.
+
+For complex approvals, open the complete record.
+
+---
+
+# 11. PRIORITY INBOX
+
+Create a unified **Priority Inbox**.
+
+This should collect important business events from multiple modules.
+
+Examples:
+
+- Security alert
+- Payment failure
+- Critical support escalation
+- Partner suspension
+- SLA breach
+- Failed settlement
+- Stock shortage
+- Contract expiry
+- Compliance issue
+- System incident
+- Important approval
+
+Do not turn every notification into a priority item.
+
+Use intelligent classification:
+
+- Critical
+- Important
+- Informational
+
+---
+
+# 12. ALERTS & EXCEPTIONS
+
+This is one of the most important Home features.
+
+The dashboard should surface **exceptions**, not just successful numbers.
+
+Examples:
+
+### Finance
+
+- Payment failed
+- Large overdue receivable
+- Unusual expense
+- Reconciliation mismatch
+
+### Operations
+
+- Service SLA breach
+- Failed delivery
+- Order exception
+- Partner unavailable
+
+### Partner
+
+- Verification problem
+- Compliance expiry
+- Poor performance
+- Unusual activity
+
+### Security
+
+- Suspicious login
+- Multiple failed login attempts
+- Permission escalation
+- Unusual account activity
+
+### Technology
+
+- API failure
+- Service outage
+- High error rate
+- Database problem
+
+Each alert should have:
+
+- Severity
+- Source
+- Time
+- Owner
+- Status
+- Recommended action
+- Link to source record
+
+---
+
+# 13. QUICK ACTIONS
+
+Create a **Quick Actions** section.
+
+Examples:
+
+- Create Task
+- Submit Expense
+- Create Purchase Request
+- Create Partner
+- Add Employee
+- Create Customer
+- Create Project
+- Create Support Ticket
+- Create Campaign
+- Upload Document
+- Start Approval
+- Generate Report
+
+Only show actions the user is authorized to perform.
+
+Allow users to pin frequently used actions.
+
+---
+
+# 14. COMMAND PALETTE
+
+Add an enterprise command palette.
+
+For example:
+
+Press:
+
+**Ctrl + K**
+
+or the configured shortcut.
+
+User can search:
+
+- Employees
+- Partners
+- Customers
+- Orders
+- Invoices
+- Services
+- Documents
+- Tasks
+- Projects
+- Reports
+- Settings
+- Actions
+
+Also support actions such as:
+
+> Create Task
+
+> Open Finance
+
+> Search Partner
+
+> View Pending Approvals
+
+> Open Reports
+
+This should become one of the fastest ways to operate Business OS.
+
+---
+
+# 15. GLOBAL SEARCH
+
+Keep global search available from Home.
+
+Search across authorized Business OS entities.
+
+Results should be grouped:
+
+### People
+- Employees
+- Customers
+- Partners
+
+### Business
+- Orders
+- Invoices
+- Payments
+- Projects
+- Services
+
+### Content
+- Documents
+- Policies
+- SOPs
+
+### System
+- Settings
+- Reports
+- Workflows
+
+Search must respect permissions.
+
+Do not reveal restricted records in search results.
+
+---
+
+# 16. CALENDAR / UPCOMING
+
+Add an upcoming schedule section.
+
+Show:
+
+- Meetings
+- Deadlines
+- Approvals
+- Contract expiries
+- Renewals
+- Reviews
+- Tasks
+- Events
+- Important business dates
+
+Provide:
+
+**Today**
+
+**Tomorrow**
+
+**This Week**
+
+Clicking an item opens the source record.
+
+---
+
+# 17. RECENT ACTIVITY
+
+Show the user's relevant recent activity.
+
+Examples:
+
+- Created purchase request
+- Approved expense
+- Updated partner
+- Viewed report
+- Completed task
+- Uploaded document
+- Changed setting
+
+Do not expose another employee's private activity unless the user's role permits it.
+
+---
+
+# 18. TEAM ACTIVITY
+
+For managers/authorized users, provide:
+
+### Team Activity
+
+Examples:
+
+- Team tasks completed
+- Pending work
+- Approvals waiting
+- Team workload
+- Important escalations
+- Team performance
+
+Do not expose sensitive employee information without appropriate permission.
+
+---
+
+# 19. ANNOUNCEMENTS
+
+Create an organizational announcement area.
+
+Examples:
+
+- Company announcements
+- Policy updates
+- System maintenance
+- Important operational notices
+- Security announcements
+- New Business OS features
+
+Support:
+
+- Priority
+- Audience
+- Start date
+- End date
+- Acknowledgement requirement
+
+Example:
+
+> **Scheduled System Maintenance**
+>
+> Click Business OS will undergo maintenance on Sunday.
+
+---
+
+# 20. AI DAILY BRIEFING
+
+Add a dedicated **AI Business Briefing** area.
+
+Example:
+
+> **Today's Business Briefing**
+>
+> Revenue is up 8% compared with yesterday.
+>
+> 7 approvals require attention.
+>
+> 2 partner compliance documents expire this week.
+>
+> 1 critical support escalation is unresolved.
+>
+> Finance has 3 overdue reconciliation items.
+
+The AI must only use data the current user is authorized to access.
+
+Never invent:
+
+- revenue
+- orders
+- customers
+- incidents
+- forecasts
+- employee information
+- financial data
+
+If there is insufficient data, clearly say so.
+
+---
+
+# 21. AI ACTIONS
+
+Where safe and authorized, allow AI to assist with actions.
+
+Examples:
+
+> "Show my pending approvals."
+
+> "Find overdue tasks."
+
+> "Summarize today's operations."
+
+> "Create a task for me."
+
+> "Show partner issues requiring attention."
+
+For actions that modify data, require appropriate confirmation and permission.
+
+Do not allow AI to bypass approval workflows.
+
+---
+
+# 22. BUSINESS INSIGHTS
+
+Create an insights area.
+
+This should surface useful patterns rather than simply charts.
+
+Examples:
+
+- Revenue increased
+- Support tickets increased
+- Partner cancellations increased
+- Service demand increased
+- Expense category increased
+- SLA performance decreased
+- Certain branch underperforming
+
+Each insight should show:
+
+- What changed
+- Why it matters
+- Time period
+- Source
+- Recommended next step where appropriate
+
+Avoid presenting speculation as fact.
+
+---
+
+# 23. OPPORTUNITIES
+
+Add an optional **Opportunities** section.
+
+Examples:
+
+- Growing customer category
+- Increasing service demand
+- High-performing partner
+- Underutilized service
+- Marketing opportunity
+- Expansion opportunity
+- Cost-saving opportunity
+
+Clearly distinguish:
+
+**Observed Data**
+
+from
+
+**AI Recommendation**
+
+Do not pretend an AI prediction is confirmed business information.
+
+---
+
+# 24. RISK WATCH
+
+Add a role-aware **Risk Watch** section.
+
+Examples:
+
+- Compliance expiry
+- Contract expiry
+- Security issue
+- Financial anomaly
+- Partner risk
+- Operational risk
+- Technology outage
+- SLA breach
+
+Risk should include:
+
+- Severity
+- Owner
+- Status
+- Due date
+- Source
+- Recommended action
+
+---
+
+# 25. SYSTEM STATUS
+
+For authorized users, provide a compact system health section.
+
+Examples:
+
+- API status
+- Database status
+- Payment status
+- Notification status
+- Background jobs
+- Integrations
+- Service uptime
+
+Normal employees should not necessarily see technical infrastructure details.
+
+---
+
+# 26. CLICK ECOSYSTEM SNAPSHOT
+
+For executives and authorized business users, create a high-level Click ecosystem view.
+
+Possible metrics:
+
+- Customers
+- Partners
+- Merchants
+- Drivers/field workers
+- Active services
+- Orders
+- Bookings
+- Deliveries
+- Transactions
+- Support cases
+- Active campaigns
+- Sponsored listings
+
+Do not assume Click is the supplier of every transaction.
+
+Where applicable, distinguish:
+
+- Platform transactions
+- Partner transactions
+- Click-operated transactions
+- Click-owned inventory
+- Commission revenue
+- Partner settlements
+
+This is important because Click operates as a mediator/platform in many areas.
+
+---
+
+# 27. CLICK SERVICES SNAPSHOT
+
+Because Click will provide/connect many services, authorized users should eventually be able to see:
+
+- Active services
+- Service providers
+- Service requests
+- Active bookings
+- Service completion
+- SLA
+- Complaints
+- Service revenue
+- Commission
+- Provider performance
+
+This should link to the future **Click Services** module.
+
+Do not build the full Services module now.
+
+---
+
+# 28. PARTNER SNAPSHOT
+
+Show relevant partner ecosystem information.
+
+Examples:
+
+- New applications
+- Pending verification
+- Active partners
+- Suspended partners
+- Expiring documents
+- High-performing partners
+- Low-performing partners
+- Partner complaints
+- Settlement issues
+
+Again, only authorized users should see this.
+
+---
+
+# 29. FINANCIAL SNAPSHOT
+
+Only users with financial permission should see financial information.
+
+Possible widgets:
+
+- Revenue
+- Expenses
+- Receivables
+- Payables
+- Cash
+- Pending settlements
+- Failed payments
+- Refunds
+- Commission
+
+Click should clearly distinguish:
+
+**Gross transaction value**
+
+**Click revenue**
+
+**Partner earnings**
+
+**Commission**
+
+**Platform fees**
+
+**Refunds**
+
+**Net amounts**
+
+Do not mix these into one misleading "Revenue" number.
+
+---
+
+# 30. CUSTOMIZABLE DASHBOARD
+
+Users should eventually be able to customize Home.
+
+Support:
+
+- Add widget
+- Remove widget
+- Rearrange widget
+- Resize widget
+- Pin widget
+- Hide widget
+- Save layout
+
+But:
+
+- Mandatory security alerts cannot be hidden.
+- Critical organizational announcements cannot be silently removed.
+- Permission restrictions always apply.
+
+Provide:
+
+**Reset to Default**
+
+---
+
+# 31. SAVED VIEWS
+
+Allow users to save useful Home configurations.
+
+Examples:
+
+- My Daily Work
+- Finance Overview
+- Branch Operations
+- Partner Monitoring
+- Executive View
+
+Only provide views containing data the user can access.
+
+---
+
+# 32. ROLE-BASED DEFAULT LAYOUTS
+
+Create configurable default layouts for:
+
+- Executive
+- Finance
+- HR
+- Operations
+- Sales
+- Customer Support
+- Partner Management
+- Marketing
+- Procurement
+- IT
+- Branch Manager
+- Department Manager
+- Employee
+- External Partner
+
+Do not create separate codebases for these.
+
+Use the same widget/layout engine.
+
+---
+
+# 33. MANAGER VIEW
+
+Managers should have additional authorized capabilities:
+
+- Team workload
+- Team tasks
+- Team approvals
+- Team performance
+- Team risks
+- Team announcements
+- Escalations
+
+The system should determine whether the user is a manager based on organization/role data rather than a frontend checkbox.
+
+---
+
+# 34. EXECUTIVE VIEW
+
+Authorized executives should be able to switch into an executive command view.
+
+Include:
+
+- Company KPIs
+- Revenue
+- Profitability
+- Growth
+- Customers
+- Partners
+- Operations
+- Services
+- Risks
+- Opportunities
+- Strategic initiatives
+- Major incidents
+- Critical approvals
+
+Support drill-down:
+
+**Company → Business Unit → Region → City → Branch → Department**
+
+Only where the user has permission.
+
+---
+
+# 35. TIME PERIOD CONTROLS
+
+Business widgets should support appropriate periods:
+
+- Today
+- Yesterday
+- This Week
+- Last Week
+- This Month
+- Last Month
+- Quarter
+- Year
+- Custom Range
+
+Do not force every widget to use the same time period.
+
+---
+
+# 36. DRILL-DOWN
+
+Every metric should lead to useful information.
+
+Example:
+
+**Pending Approvals: 18**
+
+Click →
+
+Approval Center
+
+↓
+
+Filter:
+
+Pending
+
+↓
+
+Relevant records.
+
+Do not create decorative metrics that lead nowhere.
+
+---
+
+# 37. DATA FRESHNESS
+
+Where real-time data is unavailable, clearly show:
+
+- Last updated
+- Data source
+- Refresh status
+
+For critical operational data, support configurable refresh intervals.
+
+Do not show stale data as if it were live.
+
+---
+
+# 38. EMPTY STATES
+
+Every Home section needs useful empty states.
+
+Example:
+
+> **No pending approvals**
+>
+> You're all caught up.
+
+Do not show blank cards.
+
+---
+
+# 39. ERROR STATES
+
+If a widget fails:
+
+> **Unable to load Finance Snapshot**
+
+Actions:
+
+- Retry
+- View Details if authorized
+
+One failed widget must not break the entire Home page.
+
+---
+
+# 40. PERFORMANCE
+
+Home must load quickly.
+
+Do not load every Business OS module's complete database when opening Home.
+
+Use:
+
+- lazy loading
+- optimized queries
+- pagination
+- caching where appropriate
+- independent widget loading
+- efficient API aggregation
+- skeleton loading
+
+A slow Home page will make the entire Business OS feel slow.
+
+---
+
+# 41. RESPONSIVE EXPERIENCE
+
+Desktop is the primary Business OS environment.
+
+Support:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile where practical
+
+On smaller screens:
+
+- stack widgets
+- collapse sidebar
+- prioritize My Work
+- prioritize Approvals
+- prioritize Alerts
+- keep Quick Actions accessible
+
+Do not simply squeeze the desktop layout into mobile.
+
+---
+
+# 42. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- focus states
+- readable typography
+- sufficient contrast
+- screen-reader-friendly controls
+- accessible tables
+- accessible dialogs
+- meaningful labels
+
+---
+
+# 43. SECURITY
+
+Home must never bypass authorization.
+
+Every widget must check:
+
+- user
+- organization
+- role
+- permissions
+- scope
+
+A user must not receive restricted information through:
+
+- dashboard
+- search
+- AI
+- notifications
+- recent activity
+- browser/network responses
+- API calls
+
+---
+
+# 44. AUDIT
+
+Important Home actions should be auditable where appropriate.
+
+Examples:
+
+- Viewed sensitive report
+- Approved request
+- Rejected request
+- Changed dashboard configuration
+- Created task
+- Performed quick action
+
+Do not log unnecessary sensitive data.
+
+---
+
+# 45. NOTIFICATION CENTER
+
+The Home notification icon should open a proper notification center.
+
+Categories:
+
+- All
+- Approvals
+- Tasks
+- Security
+- Business
+- System
+
+Support:
+
+- Mark read
+- Mark unread
+- Open
+- Clear where appropriate
+- Notification preferences
+
+---
+
+# 46. HELP
+
+Provide a Help entry containing:
+
+- Business OS Help
+- Search Help
+- Documentation
+- Contact Support
+- Report Problem
+- Keyboard Shortcuts
+- System Status where appropriate
+
+Help content should later connect to the Documents/Knowledge system.
+
+---
+
+# 47. USER EXPERIENCE PRINCIPLE
+
+Home must prioritize:
+
+### 1. Action
+
+What must I do?
+
+### 2. Attention
+
+What requires my attention?
+
+### 3. Awareness
+
+What changed?
+
+### 4. Insight
+
+What should I understand?
+
+### 5. Decision
+
+What should I consider doing?
+
+Do not fill the page with charts simply because charts look professional.
+
+---
+
+# 48. IMPORTANT: DO NOT BUILD FUTURE MODULES
+
+For this prompt, implement the Home / Command Center and its reusable infrastructure.
+
+Do NOT fully implement:
+
+- Finance
+- HR
+- Procurement
+- Inventory
+- Supply Chain
+- CRM
+- Marketing
+- Click Services
+- Partner Management
+- Legal
+- Compliance
+- Payments
+- Analytics
+- etc.
+
+Those will be built later.
+
+Create only the required integration points/placeholders.
+
+---
+
+# 49. FINAL HOME STRUCTURE
+
+The finished Home should conceptually look like:
+
+```text
+CLICK BUSINESS OS
+──────────────────────────────────────────────
+
+[Organization] [Location]     [Search] [AI] [🔔] [Profile]
+
+Home
+
+Good morning, [Name]
+Here's what needs your attention today.
+
+[Business Pulse]
+Revenue | Orders | Customers | Partners | Operations
+
+──────────────────────────────────────────────
+
+MY PRIORITIES
+• Critical task
+• Approval blocking work
+• Overdue item
+
+APPROVALS                  ALERTS & EXCEPTIONS
+• Purchase approval        • SLA breach
+• Expense approval         • Payment failure
+• Contract approval        • Security alert
+
+──────────────────────────────────────────────
+
+MY WORK                    UPCOMING
+Tasks                      Meetings
+Deadlines                  Deadlines
+Tickets                    Renewals
+
+──────────────────────────────────────────────
+
+BUSINESS INSIGHTS          AI BRIEFING
+• Revenue increased        Today's summary
+• Partner issue detected   Important changes
+• Service demand rising    Recommended attention
+
+──────────────────────────────────────────────
+
+QUICK ACTIONS
+[Create] [Approve] [Search] [Task] [Report]
+
+──────────────────────────────────────────────
+
+ANNOUNCEMENTS
+
+Company / System / Security announcements
+
+──────────────────────────────────────────────
+
+RECENT ACTIVITY
+
+Activity timeline
+```
+
+The exact visual design should be improved by the implementation rather than copying this ASCII layout literally.
+
+---
+
+# 50. FINAL QUALITY REQUIREMENT
+
+Before considering Home complete:
+
+- Test login → Home
+- Test logout
+- Test permissions
+- Test organization context
+- Test role-based widgets
+- Test manager view
+- Test executive view
+- Test employee view
+- Test external partner restrictions
+- Test global search
+- Test command palette
+- Test notifications
+- Test approvals
+- Test quick actions
+- Test loading states
+- Test empty states
+- Test error states
+- Test responsive layouts
+- Test accessibility
+- Test API failures
+- Test unauthorized access
+- Test audit events
+- Test performance
+
+Fix all console errors.
+
+Fix all broken routes.
+
+Fix all broken API calls.
+
+Do not use fake business data as if it were real production data.
+
+Where development seed data is required, clearly separate it from production data.
+
+The Home / Command Center must be ready to become the central operating surface for every future Click Business OS module.s

@@ -1,0 +1,1831 @@
+You are working on the Click. Customer App.
+
+Implement the **Wallet** feature as a complete, production-quality digital wallet experience.
+
+IMPORTANT:
+Wallet must be clearly different from the existing **Payments** feature.
+
+Do NOT turn Wallet into another Payments page.
+
+Before changing anything:
+1. Inspect the existing Click. Customer App.
+2. Inspect the existing Payments page and understand exactly what it already handles.
+3. Inspect Profile, Rewards, Offers, Orders, Bookings, Checkout, refunds, authentication, backend, database, APIs and existing wallet-related code.
+4. Inspect the shared financial architecture.
+5. Reuse existing payment, customer, transaction, notification and authentication infrastructure where appropriate.
+6. Do NOT create duplicate payment systems, transaction systems, customer systems or wallet APIs.
+7. Preserve all existing working functionality.
+8. Implement Wallet as a real financial product domain, not a visual mockup.
+9. Use React + TypeScript, Django + DRF and PostgreSQL according to the existing Click. architecture.
+10. Firebase authentication remains the authentication layer where already implemented.
+11. Do not introduce Google Cloud, Gemini, Google AI or unrelated Google services.
+
+==================================================
+1. WHAT CLICK. WALLET ACTUALLY MEANS
+==================================================
+
+Click. Wallet is the customer's **stored-value and Click-credit hub**.
+
+It should answer:
+
+"How much Click. balance do I have?"
+
+"What credits are available to me?"
+
+"Where did my balance come from?"
+
+"Where did I spend it?"
+
+"Can I use my Click. balance for this purchase?"
+
+"Did I receive a refund or cashback into Wallet?"
+
+"Can I add money?"
+
+"Can I transfer/use my eligible balance?"
+
+"What is my Wallet history?"
+
+Wallet should centralize eligible Click monetary value and credits.
+
+Examples of wallet value may include:
+
+- Wallet balance
+- Added funds
+- Cashback
+- Promotional credits
+- Refund credits
+- Click rewards converted into eligible wallet value
+- Partner credits
+- Gift/bonus credits where supported
+
+Only implement types that are actually supported by the backend/business rules.
+
+Do NOT invent financial capabilities.
+
+==================================================
+2. WALLET VS PAYMENTS — CRITICAL
+==================================================
+
+This distinction must be preserved throughout the application.
+
+### PAYMENTS
+
+Payments answers:
+
+"How do I pay?"
+
+It manages:
+
+- UPI
+- cards
+- payment methods
+- payment provider transactions
+- payment attempts
+- payment status
+- receipts
+- invoices
+- refunds
+- payment verification
+- failed payments
+- pending payments
+- payment security
+- payment history
+
+### WALLET
+
+Wallet answers:
+
+"How much Click. value do I have and how can I use it?"
+
+It manages:
+
+- Click Wallet balance
+- available credits
+- adding funds if supported
+- wallet spending
+- wallet refunds
+- cashback credits
+- promotional credits
+- wallet transactions
+- wallet ledger
+- balance history
+- eligible services
+- wallet limits
+- wallet security
+- wallet-specific support
+
+Do NOT duplicate the entire Payments page inside Wallet.
+
+For example:
+
+Customer pays ₹800 for Food using UPI.
+
+Payments:
+→ records the UPI payment of ₹800.
+
+Wallet:
+→ only shows a Wallet debit if Wallet balance was actually used.
+
+If the customer receives ₹200 eligible refund into Click Wallet:
+
+Payments:
+→ records the original payment/refund.
+
+Wallet:
+→ records +₹200 wallet credit.
+
+These are connected systems, but they are NOT the same system.
+
+==================================================
+3. WALLET PAGE IDENTITY
+==================================================
+
+Create a distinct visual identity.
+
+Wallet should feel like:
+
+DIGITAL MONEY
++
+CONTROL
++
+SECURITY
++
+VALUE
+
+Use:
+
+- deep graphite
+- dark slate
+- rich blue
+- cyan
+- subtle violet
+- controlled emerald for positive balance
+- premium glass cards
+- soft financial dashboard styling
+- subtle gradients
+- clean numbers
+- strong balance visualization
+
+Do NOT make Wallet look like:
+
+- a generic banking clone
+- a simple transaction list
+- Payments page
+- Rewards page
+
+The primary visual focus should be the customer's available Click. balance.
+
+==================================================
+4. WALLET HEADER
+==================================================
+
+Use the existing Click. global header where the architecture requires it.
+
+Do NOT create a duplicate global header.
+
+Page title:
+
+Wallet
+
+Tagline:
+
+"Your Click. value, all in one place."
+
+or another equally strong Click-specific line.
+
+Do not show the selected Home location in the global header unless the existing global system explicitly requires it.
+
+Keep the existing global bottom navigation:
+
+Home | Ride | Food | Shop | Explore
+
+where applicable.
+
+==================================================
+5. MAIN WALLET BALANCE CARD
+==================================================
+
+The first major element should be a premium Wallet balance card.
+
+Display:
+
+Click. Wallet
+
+Available Balance
+
+₹0.00
+
+or the customer's actual balance.
+
+Never hardcode a fake balance.
+
+If there is available balance:
+
+display it clearly.
+
+Include:
+
+- eye/hide balance control
+- wallet identifier if appropriate
+- last updated information if useful
+- Add Money
+- View Activity
+
+Example structure:
+
+CLICK. WALLET
+
+Available Balance
+
+₹2,450.00
+
+[Hide]
+
+[+ Add Money]    [Activity]
+
+Do not expose sensitive information.
+
+==================================================
+6. BALANCE BREAKDOWN
+==================================================
+
+Below the main balance, provide a clear breakdown where supported.
+
+For example:
+
+Available Balance
+₹2,450
+
+Cash/Added Balance
+₹1,500
+
+Cashback
+₹450
+
+Promotional Credits
+₹500
+
+Only show categories that actually exist in the wallet ledger.
+
+Do not display fabricated amounts.
+
+Explain restrictions where applicable.
+
+For example:
+
+"₹500 promotional credit — valid for eligible Click. services."
+
+==================================================
+7. ADD MONEY
+==================================================
+
+If Click. Wallet supports adding money, implement a complete Add Money flow.
+
+Button:
+
+ADD MONEY
+
+Allow customer to enter:
+
+₹100
+₹500
+₹1,000
+₹2,000
+Custom amount
+
+Validate:
+
+- minimum amount
+- maximum amount
+- daily/monthly limits
+- wallet eligibility
+- payment method
+
+Then:
+
+Amount
+→ Payment Method
+→ Review
+→ Confirm
+→ Payment Provider
+→ Server Verification
+→ Wallet Credit
+→ Success
+
+Do NOT directly increase wallet balance from the frontend.
+
+The backend must only credit the Wallet after successful verified payment.
+
+Prevent:
+
+- duplicate credits
+- double-click payments
+- replayed payment callbacks
+- fake success responses
+
+Use payment provider verification and idempotency.
+
+==================================================
+8. WALLET TOP-UP VS PAYMENT
+==================================================
+
+This distinction must be reflected in the UI.
+
+When adding money:
+
+Payments handles:
+
+"How did the customer pay for the top-up?"
+
+Wallet handles:
+
+"How much money was successfully added to Wallet?"
+
+Example:
+
+Customer adds ₹1,000 using UPI.
+
+Payments:
+UPI payment → ₹1,000 → Successful
+
+Wallet:
+Top-up → +₹1,000 → Successful
+
+Both records should be linked.
+
+==================================================
+9. WALLET USAGE
+==================================================
+
+Show where Wallet can actually be used.
+
+Create:
+
+"Use your Wallet"
+
+Examples may include:
+
+- Food
+- Groceries
+- Shop
+- Parcel
+- Services
+- Shows
+- Events
+- Hotels
+- Travel
+- other supported Click. services
+
+BUT:
+
+Only show services where Wallet payment is actually enabled.
+
+Do not claim:
+
+"Use Wallet everywhere"
+
+unless the backend truly supports it.
+
+Each service can show:
+
+Wallet supported
+
+or
+
+Wallet unavailable
+
+based on real configuration.
+
+==================================================
+10. WALLET PAYMENT AT CHECKOUT
+==================================================
+
+Integrate Wallet into the existing checkout/payment architecture.
+
+Example:
+
+Order total:
+
+₹1,200
+
+Payment options:
+
+Click Wallet
+₹800 available
+
+UPI
+Card
+etc.
+
+If Wallet is selected:
+
+Wallet balance:
+₹800
+
+Remaining amount:
+₹400
+
+If partial wallet payment is supported:
+
+Wallet:
+₹800
+
+Other payment method:
+₹400
+
+This must be handled securely by the backend.
+
+Never allow frontend manipulation of wallet balance.
+
+If partial payment is NOT supported by the current payment provider/business rules, do not display it.
+
+==================================================
+11. WALLET TRANSACTION HISTORY
+==================================================
+
+Wallet needs its own ledger/history.
+
+This is NOT a replacement for Payments transactions.
+
+Show Wallet-specific entries:
+
++ ₹1,000
+Wallet Top-up
+
+- ₹450
+Food Order
+
++ ₹200
+Refund Credit
+
++ ₹100
+Cashback
+
+- ₹300
+Hotel Booking
+
++ ₹50
+Promotional Credit
+
+Each record should display:
+
+- date
+- time
+- type
+- amount
+- direction
+- status
+- related Click service
+- reference ID
+
+Use:
+
++ for credits
+
+− for debits
+
+Clearly distinguish:
+
+Credit
+
+Debit
+
+Pending
+
+Failed
+
+Reversed
+
+Expired
+
+Locked/Restricted where applicable
+
+==================================================
+12. WALLET LEDGER
+==================================================
+
+Wallet must use a proper ledger architecture.
+
+Do NOT calculate balance by simply trusting the frontend.
+
+Every balance-affecting action should create a server-side ledger entry.
+
+Conceptually:
+
+WalletAccount
+
+WalletLedgerEntry
+
+WalletBalance
+
+WalletTopUp
+
+WalletDebit
+
+WalletCredit
+
+WalletRefund
+
+WalletCashback
+
+WalletAdjustment
+
+WalletExpiration
+
+WalletTransactionReference
+
+Use existing financial models if already available.
+
+Balance must be derived/maintained securely from server-side transactions.
+
+Do not allow customers to edit ledger entries.
+
+==================================================
+13. WALLET ACTIVITY FILTERS
+==================================================
+
+Allow users to filter:
+
+All
+
+Money Added
+
+Spent
+
+Refunds
+
+Cashback
+
+Rewards Conversion
+
+Promotional Credits
+
+Withdrawals, only if actually supported
+
+Expired
+
+Reversed
+
+Failed
+
+Use real transaction types from the backend.
+
+==================================================
+14. SEARCH WALLET ACTIVITY
+==================================================
+
+Add search where useful.
+
+Examples:
+
+"Food"
+
+"Hotel"
+
+"Refund"
+
+"₹500"
+
+"Top up"
+
+"Cashback"
+
+Search must operate on actual wallet ledger data.
+
+Do not load thousands of transactions unnecessarily.
+
+Use pagination.
+
+==================================================
+15. WALLET REFUNDS
+==================================================
+
+Wallet should support refunds that are legitimately credited to Wallet.
+
+Example:
+
+Customer cancels an eligible service.
+
+Refund method:
+
+Original payment method
+OR
+Click Wallet
+
+depending on the actual business/payment rules.
+
+If Wallet refund:
+
+Wallet:
+
++ ₹750
+
+Refund from Food Order #XXXX
+
+Display:
+
+Refund credited
+
+Refund amount
+
+Original transaction
+
+Date
+
+Reference ID
+
+Do not claim instant refunds unless actually processed instantly.
+
+Use real refund status:
+
+Refund Requested
+
+Refund Processing
+
+Refund Credited
+
+Refund Failed
+
+==================================================
+16. CASHBACK
+==================================================
+
+Integrate cashback with Wallet only when cashback is actually configured.
+
+Example:
+
+"₹100 Cashback credited to Wallet"
+
+Show:
+
+Source
+
+Order/Booking
+
+Amount
+
+Eligibility
+
+Date
+
+Expiry if applicable
+
+Cashback must not be treated as normal cash if business rules restrict its usage.
+
+Clearly indicate:
+
+Cash balance
+
+Cashback balance
+
+Promotional credit
+
+if these have different rules.
+
+==================================================
+17. REWARDS CONNECTION
+==================================================
+
+Wallet and Rewards must remain separate.
+
+Rewards:
+
+"How many reward points/benefits do I have?"
+
+Wallet:
+
+"How much eligible monetary value/credit do I have?"
+
+If Click allows:
+
+Rewards
+→ Convert eligible points
+→ Wallet credit
+
+then implement a secure conversion flow.
+
+Example:
+
+1,000 points
+
+→ Convert
+
+→ ₹100 Wallet Credit
+
+But only if this conversion is an actual Click business rule.
+
+Do NOT invent conversion rates.
+
+The Wallet page can show:
+
+"Rewards available"
+
+with a link:
+
+VIEW REWARDS
+
+rather than duplicating the Rewards page.
+
+==================================================
+18. OFFERS CONNECTION
+==================================================
+
+Offers may provide:
+
+- cashback
+- wallet credit
+- promotional wallet value
+- discounts
+
+Wallet should show the result of an offer when value is actually credited.
+
+Example:
+
+Offer:
+
+"Get ₹100 Click Wallet credit after eligible purchase."
+
+After qualification:
+
+Wallet:
+
++ ₹100
+
+Do not show promotional wallet value before eligibility is actually satisfied.
+
+==================================================
+19. WALLET EXPIRATION
+==================================================
+
+If certain credits expire, make this extremely clear.
+
+Example:
+
+Promotional Credit
+
+₹300
+
+Expires in 7 days
+
+View Details
+
+Do not allow expired credits to appear as spendable balance.
+
+Show:
+
+Available
+
+Expiring Soon
+
+Expired
+
+where applicable.
+
+==================================================
+20. WALLET LIMITS
+==================================================
+
+If applicable, provide a:
+
+Wallet Limits
+
+section.
+
+Show actual configured limits such as:
+
+Maximum balance
+
+Daily top-up limit
+
+Monthly top-up limit
+
+Transaction limit
+
+Cashback limit
+
+Promotional credit limit
+
+Do not hardcode legal/regulatory limits.
+
+These must come from backend configuration/business rules.
+
+==================================================
+21. WALLET SECURITY
+==================================================
+
+Create a Wallet Security area.
+
+Show:
+
+- wallet status
+- recent security activity
+- trusted device/session information where appropriate
+- payment verification status
+- suspicious activity reporting
+- secure logout/session controls
+
+Never show:
+
+- full card numbers
+- CVV
+- payment credentials
+- Firebase tokens
+- secrets
+- sensitive backend information
+
+If a wallet action requires stronger verification, use appropriate authentication/re-authentication.
+
+==================================================
+22. LOCK / RESTRICTION STATES
+==================================================
+
+Wallet may have states:
+
+Active
+
+Restricted
+
+Temporarily Locked
+
+Suspended
+
+Closed
+
+If Wallet is restricted:
+
+show a clear explanation and support path.
+
+Do not simply hide the balance.
+
+Example:
+
+"Your Wallet is temporarily restricted."
+
+"Some wallet activities are unavailable."
+
+"Contact Click. Support."
+
+==================================================
+23. WITHDRAWAL / TRANSFER
+==================================================
+
+DO NOT automatically add withdrawal or peer-to-peer money transfer.
+
+First inspect Click.'s actual financial/business requirements.
+
+If supported later, create a separate secure flow.
+
+If not supported:
+
+do NOT show:
+
+Withdraw
+
+Send Money
+
+Bank Transfer
+
+UPI Transfer
+
+or similar functionality.
+
+Do not invent financial capabilities simply because other wallet apps have them.
+
+==================================================
+24. WALLET SUPPORT
+==================================================
+
+Provide wallet-specific support.
+
+Examples:
+
+"I was charged but Wallet balance didn't update."
+
+"My Wallet balance is incorrect."
+
+"My top-up failed."
+
+"I didn't receive my cashback."
+
+"My refund hasn't reached Wallet."
+
+"My Wallet is restricted."
+
+"Wallet transaction I don't recognize."
+
+Support tickets should connect to the actual wallet transaction/reference.
+
+Reuse existing Help & Support architecture.
+
+Do NOT create a second support system.
+
+==================================================
+25. WALLET NOTIFICATIONS
+==================================================
+
+Reuse Click. Notifications.
+
+Examples:
+
+Wallet top-up successful
+
+Wallet top-up failed
+
+Wallet debit
+
+Wallet refund credited
+
+Cashback received
+
+Promotional credit received
+
+Credit expiring
+
+Wallet restricted
+
+Suspicious wallet activity
+
+Do not create another notification database if the shared system already exists.
+
+==================================================
+26. WALLET DASHBOARD SECTIONS
+==================================================
+
+Recommended Wallet page structure:
+
+1. Wallet Balance
+
+2. Add Money
+
+3. Balance Breakdown
+
+4. Use Wallet
+
+5. Recent Activity
+
+6. Cashback/Credits
+
+7. Expiring Credits
+
+8. Wallet Limits
+
+9. Security
+
+10. Wallet Support
+
+11. View Full Wallet Activity
+
+Keep the page visually clean.
+
+Do not turn it into a giant banking dashboard.
+
+==================================================
+27. WALLET DETAIL PAGE
+==================================================
+
+Clicking an individual Wallet transaction should open:
+
+Wallet Transaction
+
+Amount
+
+Credit/Debit
+
+Status
+
+Date
+
+Time
+
+Wallet Reference ID
+
+Related Click service
+
+Order/Booking ID
+
+Payment reference if applicable
+
+Description
+
+Balance before
+
+Balance after
+
+Refund information if applicable
+
+Support
+
+This is extremely useful for financial transparency.
+
+==================================================
+28. WALLET DATA OWNERSHIP
+==================================================
+
+Wallet belongs to the authenticated customer.
+
+Firebase UID
+
+→ Django authentication
+
+→ Customer
+
+→ WalletAccount
+
+Do not trust:
+
+customer_id
+
+wallet_id
+
+or balance
+
+sent by the frontend.
+
+Backend must determine ownership.
+
+Customer A must never access Customer B's wallet.
+
+Every wallet operation must be authorized.
+
+==================================================
+29. WALLET DATABASE ARCHITECTURE
+==================================================
+
+First inspect existing models.
+
+Reuse existing financial architecture wherever possible.
+
+Conceptually:
+
+WalletAccount
+
+WalletBalance
+
+WalletLedgerEntry
+
+WalletTopUp
+
+WalletCredit
+
+WalletDebit
+
+WalletRefund
+
+WalletCashback
+
+WalletPromotion
+
+WalletExpiration
+
+WalletTransactionReference
+
+WalletLimit
+
+WalletSecurityEvent
+
+WalletSupportCase
+
+Do not create redundant models if existing Payment/Transaction/Refund/Ledger models can safely support the domain.
+
+Wallet should have:
+
+- internal database ID
+- customer relationship
+- status
+- currency
+- balance
+- created_at
+- updated_at
+
+Use proper decimal/money handling.
+
+NEVER use floating-point numbers for monetary values.
+
+Use appropriate PostgreSQL numeric/decimal types.
+
+==================================================
+30. API ARCHITECTURE
+==================================================
+
+Reuse existing API conventions.
+
+Conceptually:
+
+GET /api/wallet
+
+GET /api/wallet/balance
+
+GET /api/wallet/activity
+
+GET /api/wallet/activity/{id}
+
+POST /api/wallet/top-up
+
+POST /api/wallet/top-up/{id}/confirm
+
+GET /api/wallet/credits
+
+GET /api/wallet/limits
+
+GET /api/wallet/eligible-services
+
+POST /api/wallet/convert-rewards
+
+GET /api/wallet/security
+
+POST /api/wallet/support
+
+Use the existing API structure if different.
+
+Never expose internal balance mutation endpoints to the frontend.
+
+All balance changes must happen through authorized server-side business logic.
+
+==================================================
+31. TOP-UP SECURITY
+==================================================
+
+This is critical.
+
+Flow:
+
+Customer requests top-up
+
+→ backend creates top-up/payment intent
+
+→ payment provider
+
+→ provider processes payment
+
+→ verified server callback/webhook
+
+→ backend validates amount/reference/idempotency
+
+→ ledger credit
+
+→ wallet balance updated
+
+→ notification
+
+→ success
+
+Never:
+
+Frontend says payment successful
+
+→ frontend directly changes wallet balance.
+
+That is prohibited.
+
+==================================================
+32. DOUBLE-SPEND PROTECTION
+==================================================
+
+Implement transaction safety.
+
+If Wallet balance is:
+
+₹500
+
+Customer tries to spend ₹400 twice simultaneously:
+
+the backend must prevent both transactions from consuming the same ₹500.
+
+Use:
+
+- database transactions
+- row locking/appropriate concurrency control
+- idempotency keys
+- atomic balance updates
+- server-side validation
+
+Wallet must be financially consistent.
+
+==================================================
+33. FAILED TRANSACTIONS
+==================================================
+
+Handle:
+
+Top-up initiated
+
+→ payment failed
+
+Wallet must NOT increase.
+
+Payment succeeds
+
+→ callback delayed
+
+Wallet should show appropriate pending state.
+
+Duplicate callback
+
+→ must not duplicate credit.
+
+Wallet debit fails
+
+→ order/payment must not incorrectly claim successful wallet payment.
+
+Network interruption
+
+→ customer should be able to safely retry/check status.
+
+==================================================
+34. CUSTOMER EXPERIENCE
+==================================================
+
+The Wallet should make customers feel:
+
+"I know exactly how much Click. value I have."
+
+"I know where it came from."
+
+"I know where I spent it."
+
+"I know what I can use it for."
+
+"I can trust the balance."
+
+Avoid unnecessary complexity.
+
+==================================================
+35. BUDDY INTEGRATION
+==================================================
+
+Buddy should be able to answer Wallet questions using actual wallet data.
+
+Examples:
+
+"How much is in my Click Wallet?"
+
+"How much cashback do I have?"
+
+"Show my recent Wallet activity."
+
+"Did I receive my refund?"
+
+"When does my promotional credit expire?"
+
+"Can I use my Wallet for this order?"
+
+"How much did I spend from Wallet this month?"
+
+Buddy must never fabricate financial information.
+
+For financial actions:
+
+"Add ₹1,000 to my Wallet."
+
+→ explain amount
+
+→ show payment method
+
+→ require appropriate confirmation
+
+→ initiate legitimate payment flow
+
+→ verify result
+
+→ update Wallet
+
+Never silently add money.
+
+==================================================
+36. ANALYTICS
+==================================================
+
+Wallet analytics should be privacy-conscious and useful.
+
+Possible summaries:
+
+Total Wallet spend
+
+Total Wallet top-ups
+
+Cashback received
+
+Refunds received
+
+Promotional credits
+
+Current balance
+
+Monthly activity
+
+Only show calculated values from actual ledger data.
+
+Do not create fake financial insights.
+
+==================================================
+37. RESPONSIVE DESIGN
+==================================================
+
+Wallet must work on:
+
+320px
+
+360px
+
+390px
+
+430px
+
+tablet
+
+laptop
+
+desktop
+
+large displays.
+
+Mobile should prioritize:
+
+Balance
+
+Add Money
+
+Activity
+
+Use Wallet
+
+Security
+
+Do not create horizontal overflow.
+
+Transaction cards must remain readable.
+
+Amounts must not clip.
+
+Buttons must remain touch-friendly.
+
+==================================================
+38. LOADING / EMPTY / ERROR STATES
+==================================================
+
+Implement polished states:
+
+Wallet loading
+
+Balance loading
+
+Activity loading
+
+Top-up processing
+
+Top-up success
+
+Top-up failure
+
+No activity
+
+No cashback
+
+No promotional credits
+
+Refund pending
+
+Wallet restricted
+
+Wallet unavailable
+
+Network error
+
+Retry
+
+Do not show blank screens.
+
+==================================================
+39. ACCESSIBILITY
+==================================================
+
+Implement:
+
+- semantic buttons
+- keyboard navigation
+- screen-reader labels
+- accessible balance hide/show
+- strong contrast
+- focus states
+- reduced motion
+- touch-friendly controls
+- meaningful financial error messages
+
+==================================================
+40. PERFORMANCE
+==================================================
+
+Do not load the entire wallet ledger at once.
+
+Use:
+
+- pagination
+- lazy loading
+- indexed queries
+- efficient aggregation
+- caching where appropriate
+- optimized API responses
+
+Balance should load quickly.
+
+Activity should paginate.
+
+==================================================
+41. SECURITY / FINANCIAL INTEGRITY
+==================================================
+
+Implement:
+
+- authenticated requests
+- authorization
+- ownership enforcement
+- server-side validation
+- secure monetary calculations
+- PostgreSQL transactions
+- concurrency protection
+- idempotency
+- payment verification
+- webhook verification
+- audit logs
+- fraud/risk hooks where appropriate
+- rate limiting
+- secure error handling
+
+Never expose:
+
+- secrets
+- tokens
+- raw payment credentials
+- full card data
+- internal financial logic unnecessarily
+
+==================================================
+42. TESTING
+==================================================
+
+Test:
+
+TEST 1 — Existing Wallet
+
+Login
+
+→ Wallet
+
+→ actual balance loads
+
+→ activity loads
+
+TEST 2 — Top-up
+
+Wallet
+
+→ Add Money
+
+→ amount
+
+→ payment
+
+→ verified success
+
+→ wallet credit
+
+TEST 3 — Failed Top-up
+
+Top-up
+
+→ payment fails
+
+→ wallet remains unchanged
+
+TEST 4 — Duplicate Callback
+
+Same payment callback twice
+
+→ only one wallet credit.
+
+TEST 5 — Wallet Spending
+
+Wallet ₹1,000
+
+→ purchase ₹400
+
+→ wallet becomes ₹600
+
+→ ledger shows -₹400.
+
+TEST 6 — Insufficient Balance
+
+Wallet ₹300
+
+→ attempt ₹500 purchase
+
+→ reject wallet payment correctly
+
+→ do not make balance negative.
+
+TEST 7 — Refund
+
+Purchase
+
+→ refund to Wallet
+
+→ wallet credit appears
+
+→ linked transaction visible.
+
+TEST 8 — Cashback
+
+Eligible transaction
+
+→ cashback processed
+
+→ wallet/credit balance updated according to business rules.
+
+TEST 9 — Expiration
+
+Promotional credit expires
+
+→ no longer spendable
+
+→ correct history/status.
+
+TEST 10 — Security
+
+Customer A
+
+→ attempt to access Customer B wallet
+
+→ denied.
+
+TEST 11 — Concurrency
+
+Two simultaneous wallet spends
+
+→ balance remains correct.
+
+TEST 12 — Payments Separation
+
+UPI payment
+
+→ appears in Payments
+
+→ does NOT create a Wallet debit unless Wallet was actually used.
+
+TEST 13 — Responsive
+
+Mobile
+
+Tablet
+
+Desktop
+
+No layout problems.
+
+==================================================
+43. EXPLORE / PROFILE CONNECTION
+==================================================
+
+Wallet must be accessible from:
+
+Profile
+
+and
+
+Explore
+
+where the existing Click. feature architecture provides those entry points.
+
+Do not create duplicate Wallet pages.
+
+Both routes should resolve to the same Wallet feature.
+
+==================================================
+44. PAYMENTS CONNECTION
+==================================================
+
+Payments and Wallet must link to each other without becoming duplicates.
+
+Example:
+
+Wallet Top-up
+
+→ Payment reference
+
+→ View Payment
+
+Example:
+
+Wallet purchase
+
+→ Related Click order
+
+→ View Payment
+
+Example:
+
+Wallet refund
+
+→ Original Payment
+
+→ Refund
+
+→ Wallet credit
+
+Create clear links between these records.
+
+==================================================
+45. FINAL DESIGN DIRECTION
+==================================================
+
+The final Wallet page should feel like:
+
+"Click. Money Center"
+
+not:
+
+"Transaction History Page"
+
+The customer should immediately see:
+
+AVAILABLE BALANCE
+
+then:
+
+ADD MONEY
+
+then:
+
+HOW CAN I USE IT?
+
+then:
+
+RECENT ACTIVITY
+
+then:
+
+CASHBACK / CREDITS
+
+then:
+
+SECURITY / SUPPORT
+
+The page should be visually premium, trustworthy and simple.
+
+Use subtle financial animations such as:
+
+- balance count-up
+- transaction insertion
+- successful credit animation
+- secure payment confirmation
+
+Do not overanimate.
+
+==================================================
+46. IMPORTANT — DO NOT INVENT FINANCIAL FEATURES
+==================================================
+
+Do not automatically implement:
+
+- bank transfers
+- peer-to-peer transfers
+- withdrawals
+- UPI money transfer
+- ATM functionality
+- virtual cards
+- physical cards
+- lending
+- interest
+- investments
+- crypto
+- insurance
+
+unless Click. has explicitly defined and legally/technically supported those products.
+
+Build the Wallet around the actual Click. business model.
+
+==================================================
+47. DEFINITION OF DONE
+==================================================
+
+Wallet is NOT complete merely because the UI exists.
+
+It is complete only when:
+
+Wallet UI
++
+Wallet state
++
+Wallet balance
++
+Wallet ledger
++
+Top-up architecture
++
+Wallet spending
++
+Refund credits
++
+Cashback/credits where supported
++
+Wallet checkout integration
++
+Payment integration
++
+Authentication
++
+Authorization
++
+Customer ownership
++
+Database
++
+Django APIs
++
+PostgreSQL migrations
++
+Notifications
++
+Support
++
+Rewards integration
++
+Offers integration
++
+Buddy integration
++
+Security
++
+Financial integrity
++
+Loading states
++
+Empty states
++
+Error states
++
+Responsive design
++
+Accessibility
++
+Tests
+
+are implemented or correctly connected to existing Click. systems.
+
+If a capability is not yet supported by the current Click. business/payment provider architecture, do not fake it. Build the correct extension point and clearly report it as a dependency.
+
+==================================================
+48. FINAL INSPECTION
+==================================================
+
+After implementation:
+
+1. Inspect all changed files.
+2. Verify Wallet is separate from Payments.
+3. Verify no duplicate financial APIs.
+4. Verify no duplicate transaction systems.
+5. Verify no duplicate notification system.
+6. Verify no duplicate customer/address systems.
+7. Verify all money calculations use safe decimal handling.
+8. Verify authentication.
+9. Verify customer ownership.
+10. Verify wallet balance cannot be manipulated from frontend.
+11. Verify top-up verification.
+12. Verify idempotency.
+13. Verify concurrency protection.
+14. Verify refund handling.
+15. Verify checkout integration.
+16. Verify Rewards connection.
+17. Verify Offers connection.
+18. Verify Profile connection.
+19. Verify Explore connection.
+20. Verify Buddy connection.
+21. Verify responsive UI.
+22. Verify loading/empty/error states.
+23. Run frontend tests/build.
+24. Run backend tests.
+25. Run database migrations/tests.
+26. Check browser console.
+27. Check API errors.
+28. Check security issues.
+29. Verify existing Click. features were not broken.
+
+At the end report:
+
+- Wallet functionality already present
+- Wallet functionality added
+- Payments integration
+- Backend APIs
+- Database changes
+- Authentication/security
+- Top-up status
+- Wallet checkout status
+- Refund status
+- Rewards/cashback status
+- Buddy integration
+- Tests performed
+- Build status
+- Local preview URL
+- Genuine remaining dependencies
+
+Do not claim financial functionality is production-ready if it is only mocked.

@@ -1,0 +1,74 @@
+CLICK PARTNER APP — STATUS (28 Nov 2026)
+=======================================
+
+1. PARTNER TYPES AND THEIR MODES
+---------------------------------
+12 partner types, 64 categories partners can pick. Every category opens one of these app modes:
+
+  Type                  Categories (examples)                                  Mode / workspace
+  --------------------  -----------------------------------------------------  ------------------------------------
+  Food                  Restaurant, Cafe, Cloud Kitchen, Bakery, Food Outlet    restaurant  — orders, menu, kitchen
+  Retail                Retail, Electronics, Fashion, Supermarket, Gen. Store   store       — orders, products, stock, hours
+  Groceries             Grocery, Vegetables & Fruits, Honey, Snacks             store
+  Local Business        Local Business, Independent Seller, Service, Other      store
+  Pharmacy              Pharmacy                                                pharmacy    — prescriptions, medicines, compliance
+  Transport             Driver, Cab, Auto, Bike                                 driver      — ride requests, trips, earnings
+  Parcel / Delivery     Parcel, Courier, Agency, Logistics, Delivery Rider      parcel      — delivery requests, preferences
+  Services              Electrician, Plumber, Cleaning, Beauty, Professional    services    — jobs, catalog, schedule, portfolio
+  Hotels & Stays        Hotel, Resort, Homestay, Lodge, Serviced Apartment      hotel       — arrivals, rooms, rates
+  Entertainment         Cinema Hall, Theatre, Live Show Venue, Ticketing        cinema      — shows, seats, entry scan, food, offers
+  Events                Planner, Decorator, Photographer, DJ, Venue, Catering   events      — quote requests, bookings (Work queue)
+                        Temple, Attraction, Sports Venue                        experiences — tickets, check-in
+  Travel                Bus Operator, Tour Operator, Travel Agency              travel      — departures, seats (Work queue)
+                        Activity Provider                                       experiences (travel words) — trips,
+                                                                                packages, closures, manifest, check-in
+  Retired (kept for history, not offered): Fleet Operator, Rental Vehicle, Transport Provider, Entertainment Provider
+  — these show a "Coming to Click" Home.
+
+Checked: an automated test opens Home, Work and the profile for every one of the 64 categories
+(backend/apps/partners/test_every_type.py). All pass. The catalogue has no duplicate categories or names.
+
+2. SIGN-IN
+----------
+- Phone + one-time code (WhatsApp first, SMS second), new-number sign-up → onboarding, existing partner → Home.
+- One phone = one account: phones are stored as +91XXXXXXXXXX; older formatted phones were converted and an
+  accidental duplicate account was merged back (users migration 0004).
+- Wrong / expired code: boxes clear for a new try. Connection problem: "Try again".
+- Staying signed in across reloads, sign-out everywhere it appears. Dev test login only when DEBUG is on.
+
+3. NEXT PHASE (NOT LIVE YET, BY DESIGN)
+---------------------------------------
+- Real OTP delivery providers (WhatsApp Business / SMS gateway): the flow, limits and screens are complete;
+  only the provider keys are missing. Development shows the code in the server log.
+- Online payments (UPI / card / net banking): when no payment provider is configured the API answers
+  "Online payment isn’t available right now" and the apps offer the other ways to pay (Click Wallet credits,
+  cash where allowed). Nothing breaks without it.
+
+4. PROTECTION IN PLACE
+----------------------
+- Sign-in limits that can't be dodged by faking the X-Forwarded-For header (real client address only).
+- OTP: hashed codes, 5-minute expiry, 30 s resend wait, 5 tries per code, 5 codes per phone and 30 per address
+  per hour. Business OS: 5 wrong passwords → 15-minute lockout, MFA.
+- API responses with personal data are never cached; strict security headers on every API response.
+- Partner web app: strict Content-Security-Policy in production builds.
+- Admin address can be moved off /admin/ (DJANGO_ADMIN_PATH).
+- Production refuses to start without DJANGO_SECRET_KEY; HTTPS redirect, HSTS, secure cookies, no framing.
+- `python manage.py check --deploy` now warns if CLICK_TRUSTED_PROXIES or DJANGO_ADMIN_PATH were left at defaults.
+
+5. BEFORE GOING LIVE
+--------------------
+  python manage.py migrate                 (users 0004, experiences 0002, bookings 0003 and others)
+  python manage.py sync_partner_catalog
+  python manage.py check --deploy          (no click.W001 / click.W002 warnings)
+  Set: DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, CORS_ALLOWED_ORIGINS, CLICK_TRUSTED_PROXIES (usually 1),
+       DJANGO_ADMIN_PATH, OTP provider keys, payment provider keys (when payments go live).
+
+6. SUGGESTIONS
+--------------
+  1. Bot check (e.g. Cloudflare Turnstile) before sending an OTP — stops SMS-cost abuse.
+  2. Daily cap on wrong codes per phone, plus an alert when one address tries many numbers.
+  3. "Devices signed in" list with "sign out everywhere" in Partner settings.
+  4. Idle sign-out on shared devices; optional app PIN for partners who handle cash.
+  5. Virus scan of uploaded documents and photos.
+  6. Daily dependency and security scan in CI; database backups with a tested restore.
+  7. WAF / rate limiting at the hosting edge, and alerts on spikes of 401 / 429 responses.

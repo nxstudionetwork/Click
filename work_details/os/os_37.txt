@@ -1,0 +1,2851 @@
+# BUSINESS OS — CLICK ADS & SPONSORED MARKETPLACE
+## Complete Production-Ready Enterprise Advertising, Sponsored Discovery, Marketplace Promotion & Monetization Module
+
+Build the **Ads & Sponsored Marketplace** module inside Click Business OS as a complete, production-ready enterprise advertising platform.
+
+This is NOT a simple banner-management page.
+
+It must support:
+
+- Advertisers
+- Advertising accounts
+- Sponsored listings
+- Sponsored products
+- Sponsored services
+- Sponsored merchants
+- Sponsored partners
+- Sponsored restaurants
+- Sponsored stores
+- Sponsored bookings
+- Sponsored experiences
+- Sponsored search results
+- Sponsored category placements
+- Sponsored recommendations
+- Featured placements
+- Display advertising
+- Native advertising
+- Search advertising
+- Marketplace advertising
+- Promotional placements
+- Campaigns
+- Ad groups
+- Creatives
+- Targeting
+- Audiences
+- Budgets
+- Bidding
+- Pricing models
+- Auctions
+- Placement inventory
+- Campaign approvals
+- Advertiser billing references
+- Spend tracking
+- Delivery
+- Impressions
+- Clicks
+- Conversions
+- Attribution
+- Quality controls
+- Fraud detection
+- Brand safety
+- Content moderation
+- Advertising compliance
+- Marketplace ranking separation
+- Advertiser reporting
+- Partner reporting
+- Revenue analytics
+- Ad inventory management
+- Sponsored marketplace governance
+- AI-assisted advertising
+
+The system must work across:
+
+- Click Customer App
+- Click Website
+- Click Marketplace
+- Click Food
+- Click Shop
+- Click Services
+- Click Ride
+- Click Bookings
+- Click Hotels
+- Click Travel
+- Click Shows
+- Click Partner ecosystem
+- Click business discovery
+- Future Click marketplace categories
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before coding, inspect the entire existing system.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- Routing
+- Authentication
+- Identity
+- Organizations
+- Customers
+- Partners
+- Suppliers
+- Merchants
+- Employees
+- Roles
+- Permissions
+- Sales & Commerce
+- CRM
+- Marketing
+- Content & Media
+- Social Media
+- Analytics & BI
+- Finance
+- Payments
+- Marketplace
+- Catalog
+- Search
+- Recommendations
+- Bookings
+- Services
+- Orders
+- Communications
+- Notifications
+- Loyalty
+- AI
+- Automation
+- Audit
+- Documents
+- Storage
+- APIs
+- Event system
+- Queues/jobs
+- Existing advertising/sponsored functionality
+
+Understand what already exists.
+
+Reuse it.
+
+Do NOT create duplicate:
+
+- Customer identity
+- Merchant identity
+- Partner identity
+- Authentication
+- Permissions
+- Customer CRM
+- Marketing campaign engine
+- Product catalog
+- Search engine
+- Recommendation engine
+- Finance
+- Payment processing
+- Analytics
+- Content management
+- Audit
+- Notifications
+- Communication
+- AI platform
+
+---
+
+# 2. CORE PURPOSE
+
+Ads & Sponsored Marketplace answers:
+
+> **Who is paying to promote what, where should it appear, who is eligible to see it, how should it compete for placement, what did it cost, what result did it generate, and how do we protect customers and marketplace integrity?**
+
+Core lifecycle:
+
+**ADVERTISER → ACCOUNT → CAMPAIGN → OBJECTIVE → BUDGET → TARGETING → CREATIVE → APPROVAL → INVENTORY → BID/PRICING → AUCTION/PLACEMENT → DELIVERY → IMPRESSION → CLICK → CONVERSION → BILLING → ATTRIBUTION → REPORTING**
+
+---
+
+# 3. MOST IMPORTANT BUSINESS SEPARATION
+
+Do not confuse:
+
+### Marketing
+
+Click's own marketing activity.
+
+### Ads & Sponsored Marketplace
+
+Paid promotion by advertisers inside Click's ecosystem.
+
+### Sales & Commerce
+
+The actual commercial transaction.
+
+### Content & Media
+
+The content and creative asset lifecycle.
+
+### Analytics & BI
+
+Certified business analytics.
+
+### Finance
+
+Accounting and financial truth.
+
+### Marketplace Search
+
+Organic discovery.
+
+### Sponsored Marketplace
+
+Paid discovery.
+
+These systems must integrate without becoming duplicates.
+
+---
+
+# 4. CLICK ADVERTISING MODEL
+
+Click may sell advertising inventory to:
+
+- Merchants
+- Restaurants
+- Shops
+- Service providers
+- Hotels
+- Travel providers
+- Cinema/show providers
+- Business partners
+- Brands
+- Manufacturers
+- Local businesses
+- Enterprise advertisers
+- Approved third-party advertisers
+
+However:
+
+**Being a Click partner does not automatically make an organization an advertiser.**
+
+An organization may separately have:
+
+- Partner relationship
+- Supplier relationship
+- Advertiser relationship
+- Customer relationship
+
+These relationships must remain distinct.
+
+---
+
+# 5. ADVERTISER ACCOUNT
+
+Create an advertiser account linked to an existing organization.
+
+Do NOT create a duplicate organization.
+
+Advertiser account contains:
+
+- Advertiser ID
+- Organization ID
+- Business name
+- Legal entity reference
+- Billing profile
+- Contact
+- Advertising status
+- Verification status
+- Industry/category
+- Approved markets
+- Payment configuration reference
+- Spending limits
+- Credit status where applicable
+- Account manager
+- Terms
+- Compliance status
+- Risk status
+
+---
+
+# 6. ADVERTISER TYPES
+
+Support:
+
+- Merchant
+- Partner
+- Brand
+- Manufacturer
+- Service provider
+- Restaurant
+- Shop
+- Hotel
+- Travel provider
+- Enterprise
+- Agency
+- Local business
+- Internal Click business unit
+- Approved external advertiser
+
+---
+
+# 7. ADVERTISER STATUS
+
+Support:
+
+- Application
+- Pending Verification
+- Active
+- Restricted
+- Suspended
+- Under Review
+- Payment Hold
+- Compliance Hold
+- Closed
+
+Suspension must not delete historical advertising records.
+
+---
+
+# 8. ADVERTISER VERIFICATION
+
+Where required, support:
+
+- Business verification
+- Identity verification
+- Tax information
+- Billing information
+- Legal entity
+- Authorized representative
+- Advertising agreement
+- Category eligibility
+- Restricted industry review
+
+Do not allow unverified advertisers into placements that require verification.
+
+---
+
+# 9. ADVERTISING ACCOUNT STRUCTURE
+
+Support:
+
+**Advertiser Organization**
+
+→ Advertising Account
+
+→ Campaign
+
+→ Ad Group
+
+→ Creative
+
+→ Placement
+
+→ Targeting
+
+→ Budget
+
+→ Bid
+
+→ Delivery
+
+→ Billing
+
+→ Reporting
+
+---
+
+# 10. ADVERTISING CAMPAIGN
+
+Campaign fields:
+
+- Campaign ID
+- Advertiser
+- Name
+- Objective
+- Type
+- Start date
+- End date
+- Budget
+- Targeting
+- Placement
+- Bid strategy
+- Creative
+- Landing destination
+- Conversion event
+- Status
+- Approval
+- Terms
+- Audit
+
+---
+
+# 11. CAMPAIGN STATUS
+
+Support:
+
+- Draft
+- Planning
+- Submitted
+- Under Review
+- Changes Required
+- Approved
+- Scheduled
+- Active
+- Paused
+- Budget Exhausted
+- Payment Hold
+- Compliance Hold
+- Completed
+- Rejected
+- Cancelled
+- Archived
+
+---
+
+# 12. CAMPAIGN OBJECTIVES
+
+Support:
+
+- Awareness
+- Reach
+- Traffic
+- App engagement
+- Product discovery
+- Service discovery
+- Store visits
+- Bookings
+- Orders
+- Leads
+- Calls
+- Sign-ups
+- Sales
+- Repeat purchase
+- Brand promotion
+
+Objective must determine relevant reporting.
+
+---
+
+# 13. AD TYPES
+
+Support:
+
+### Sponsored Search
+
+Paid search results.
+
+### Sponsored Listing
+
+Paid marketplace listing.
+
+### Sponsored Product
+
+Paid product placement.
+
+### Sponsored Service
+
+Paid service placement.
+
+### Sponsored Merchant
+
+Paid merchant discovery.
+
+### Sponsored Restaurant
+
+Paid restaurant discovery.
+
+### Sponsored Booking
+
+Paid booking placement.
+
+### Sponsored Category
+
+Featured placement within category.
+
+### Featured Business
+
+Promoted business profile.
+
+### Native Ad
+
+Advertising integrated into marketplace content.
+
+### Display Ad
+
+Banner/card/image/video advertising.
+
+### Recommendation Sponsorship
+
+Sponsored recommendation slots.
+
+### Promotional Tile
+
+Approved promotional placement.
+
+### Brand Campaign
+
+Brand-focused advertising.
+
+---
+
+# 14. SPONSORED MARKETPLACE
+
+The marketplace must clearly distinguish:
+
+### Organic Result
+
+Ranked by marketplace/search/recommendation rules.
+
+### Sponsored Result
+
+Eligible because of an advertising placement.
+
+Never secretly mix paid ranking into organic ranking.
+
+Use clear labels such as:
+
+- Sponsored
+- Ad
+- Promoted
+
+as legally and UX-appropriately required.
+
+---
+
+# 15. ORGANIC VS SPONSORED RANKING
+
+This is critical.
+
+Do NOT allow advertisers to secretly purchase organic ranking.
+
+Sponsored ranking must be governed by:
+
+- Bid
+- Eligibility
+- Relevance
+- Quality
+- Placement
+- Budget
+- Policy
+
+An advertiser with the highest bid must NOT automatically win if the ad is:
+
+- Ineligible
+- Irrelevant
+- Low quality
+- Unsafe
+- Non-compliant
+
+---
+
+# 16. AD INVENTORY
+
+Create an advertising inventory system.
+
+Inventory can include:
+
+- Search slot
+- Category slot
+- Home slot
+- Product slot
+- Service slot
+- Merchant slot
+- Restaurant slot
+- Booking slot
+- Recommendation slot
+- Banner slot
+- Video slot
+- Promotional tile
+- Sponsored carousel
+- Featured card
+
+Each inventory position must have:
+
+- Inventory ID
+- Placement
+- Surface
+- Device
+- Region
+- Audience
+- Format
+- Availability
+- Pricing model
+- Rules
+- Capacity
+- Status
+
+---
+
+# 17. PLACEMENT
+
+Placement defines:
+
+**WHERE**
+
+the advertisement appears.
+
+Examples:
+
+- Home
+- Search
+- Category
+- Product detail
+- Service detail
+- Booking page
+- Merchant page
+- Checkout
+- Post-purchase
+- Recommendations
+
+Do not allow advertising on sensitive screens unless explicitly approved.
+
+---
+
+# 18. AD FORMAT
+
+Support:
+
+- Text
+- Image
+- Video
+- Carousel
+- Product card
+- Service card
+- Business card
+- Sponsored recommendation
+- Native card
+- Banner
+- Rich media
+
+Use Content & Media for asset management.
+
+---
+
+# 19. CREATIVE
+
+Creative fields:
+
+- Creative ID
+- Advertiser
+- Campaign
+- Format
+- Headline
+- Description
+- Media asset
+- CTA
+- Destination
+- Product/service reference
+- Legal disclosure
+- Language
+- Region
+- Version
+- Approval
+- Status
+
+---
+
+# 20. CREATIVE LIFECYCLE
+
+**Draft**
+
+→
+
+**Submitted**
+
+→
+
+**Review**
+
+→
+
+**Revision Required**
+
+→
+
+**Approved**
+
+→
+
+**Scheduled**
+
+→
+
+**Published**
+
+→
+
+**Paused**
+
+→
+
+**Retired**
+
+---
+
+# 21. CREATIVE APPROVAL
+
+Review:
+
+- Brand safety
+- Legal claims
+- Copyright
+- Trademark
+- Misleading claims
+- Pricing claims
+- Product claims
+- Image quality
+- Landing page
+- Restricted products
+- Disclosures
+- Targeting
+- Destination safety
+
+---
+
+# 22. CONTENT & MEDIA INTEGRATION
+
+Content & Media owns:
+
+- Images
+- Videos
+- Creative assets
+- Asset metadata
+- Rights
+- Versions
+- Content approvals
+
+Ads & Sponsored Marketplace references approved assets.
+
+Do not duplicate the media library.
+
+---
+
+# 23. TARGETING
+
+Support targeting by:
+
+- Location
+- Region
+- City
+- Language
+- Device
+- Platform
+- Category
+- Product
+- Service
+- Customer segment
+- Loyalty tier
+- New/existing customer
+- Context
+- Search intent
+- Time
+- Day
+- Business type
+- Marketplace category
+
+---
+
+# 24. CUSTOMER DATA PROTECTION
+
+Do not expose customer identity to advertisers unless explicitly authorized and legally permitted.
+
+Advertisers should generally receive:
+
+**audience targeting capability**
+
+rather than raw customer lists.
+
+---
+
+# 25. AUDIENCE
+
+Support:
+
+- Broad audience
+- Contextual audience
+- Geographic audience
+- Category audience
+- Customer segment
+- Loyalty segment
+- Remarketing audience where legally permitted
+- First-party audience
+- Lookalike-style audience where lawful and supported
+
+---
+
+# 26. CONSENT
+
+Respect:
+
+- Privacy settings
+- Marketing consent
+- Advertising consent
+- Personalization settings
+- Opt-out
+- Sensitive-category restrictions
+
+Advertising must never bypass customer privacy controls.
+
+---
+
+# 27. SENSITIVE TARGETING
+
+Create restricted targeting categories.
+
+Do not allow advertisers to target sensitive personal characteristics or protected categories where prohibited.
+
+Require policy review for high-risk targeting.
+
+---
+
+# 28. CONTEXTUAL TARGETING
+
+Prefer contextual targeting where appropriate.
+
+Examples:
+
+Customer searches:
+
+**"laptop"**
+
+Relevant sponsored electronics products may compete.
+
+Customer searches:
+
+**"hotel in Vijayawada"**
+
+Eligible hotels may compete.
+
+This does not require exposing the customer's identity to advertisers.
+
+---
+
+# 29. BIDDING
+
+Support configurable bidding models:
+
+- CPC
+- CPM
+- CPA where supported
+- CPV
+- Fixed placement
+- Sponsored package
+- Budget-based campaign
+
+Do not hard-code one monetization model.
+
+---
+
+# 30. AUCTION
+
+Where auction-based advertising is used:
+
+Auction considers:
+
+- Advertiser eligibility
+- Bid
+- Relevance
+- Quality
+- Placement
+- Budget availability
+- Frequency
+- Policy
+- Marketplace rules
+
+Document the auction logic.
+
+---
+
+# 31. BID STRATEGIES
+
+Support:
+
+- Manual bid
+- Maximum CPC
+- Target CPA
+- Target ROAS where sufficient data exists
+- Automated bidding
+- Budget optimization
+
+Automated bidding must have configurable limits.
+
+---
+
+# 32. AD QUALITY
+
+Track:
+
+- Relevance
+- Click-through rate
+- Conversion rate
+- Landing quality
+- Customer feedback
+- Policy violations
+- Cancellation rate
+- Complaint rate
+
+Low-quality ads may be restricted.
+
+---
+
+# 33. BUDGET
+
+Support:
+
+- Campaign budget
+- Daily budget
+- Lifetime budget
+- Placement budget
+- Advertiser account budget
+- Category budget
+
+Prevent overspending.
+
+---
+
+# 34. SPEND CONTROLS
+
+Support:
+
+- Daily spend cap
+- Campaign cap
+- Account cap
+- Category cap
+- Approval threshold
+- Automatic stop
+
+---
+
+# 35. BILLING
+
+Advertising charges must be traceable.
+
+Track:
+
+- Campaign
+- Advertiser
+- Impression
+- Click
+- Conversion
+- Placement
+- Pricing model
+- Amount
+- Currency
+- Tax reference
+- Invoice reference
+
+Finance remains the accounting source of truth.
+
+---
+
+# 36. ADVERTISING REVENUE
+
+Distinguish:
+
+**Advertising spend**
+
+from:
+
+**Click advertising revenue**
+
+from:
+
+**Taxes**
+
+from:
+
+**Refunds/credits**
+
+from:
+
+**Payment gateway charges**
+
+from:
+
+**Partner revenue share**
+
+Do not classify the advertiser's total spend incorrectly.
+
+---
+
+# 37. ADVERTISING CREDIT
+
+Support:
+
+- Promotional credit
+- Prepaid advertising balance
+- Refund credit
+- Compensation credit
+
+All credits must be auditable.
+
+---
+
+# 38. ADVERTISING PAYMENT
+
+Integrate with existing Payments.
+
+Do not create another payment engine.
+
+Support:
+
+- Prepaid
+- Postpaid where approved
+- Card
+- Bank transfer
+- Other approved payment methods
+
+---
+
+# 39. ADVERTISER INVOICE
+
+Invoices should reference:
+
+- Advertiser
+- Billing period
+- Campaign
+- Charges
+- Credits
+- Taxes
+- Adjustments
+- Amount due
+- Payment status
+
+Finance owns the official accounting/invoice record.
+
+---
+
+# 40. REFUNDS & CREDITS
+
+Support:
+
+- Invalid click credit
+- Duplicate charge
+- Campaign cancellation
+- Service outage
+- Billing correction
+- Approved advertiser credit
+
+Refunds must go through Finance/Payments.
+
+---
+
+# 41. IMPRESSIONS
+
+Track:
+
+- Impression ID
+- Campaign
+- Creative
+- Placement
+- Timestamp
+- Context
+- Device
+- Region
+- Validity
+
+Do not count duplicate/replayed events as separate impressions.
+
+---
+
+# 42. CLICKS
+
+Track:
+
+- Click ID
+- Impression
+- Campaign
+- Creative
+- Placement
+- Timestamp
+- Destination
+- Device
+- Context
+
+Protect against click fraud.
+
+---
+
+# 43. CONVERSIONS
+
+Define conversion events:
+
+- Purchase
+- Booking
+- Lead
+- Signup
+- Service request
+- App install
+- Restaurant order
+- Product order
+- Subscription
+- Other configured action
+
+Conversion definitions must be explicit.
+
+---
+
+# 44. ATTRIBUTION
+
+Support:
+
+- Click-through attribution
+- View-through attribution where appropriate
+- First touch
+- Last touch
+- Multi-touch
+- Time-decay
+- Campaign-specific attribution
+
+Clearly distinguish:
+
+**Attributed conversion**
+
+from:
+
+**Actual business transaction**
+
+---
+
+# 45. AD ANALYTICS
+
+Track:
+
+### Delivery
+
+- Impressions
+- Reach
+- Frequency
+- Completion
+
+### Engagement
+
+- Clicks
+- CTR
+- Video views
+- Engagement
+
+### Commercial
+
+- Conversions
+- Conversion rate
+- Spend
+- CPC
+- CPM
+- CPA
+- ROAS
+- Attributed revenue
+
+### Marketplace
+
+- Search visibility
+- Sponsored share
+- Organic vs sponsored performance
+- Placement performance
+
+---
+
+# 46. ADVERTISER DASHBOARD
+
+Advertiser should see:
+
+- Campaigns
+- Spend
+- Budget
+- Impressions
+- Clicks
+- CTR
+- Conversions
+- CPC
+- CPA
+- ROAS
+- Creative performance
+- Placement performance
+- Audience performance
+- Billing
+- Invoices
+- Credits
+- Recommendations
+
+Only their own data.
+
+---
+
+# 47. INTERNAL BUSINESS OS DASHBOARD
+
+Business OS admins can see:
+
+- Advertising revenue
+- Active advertisers
+- Active campaigns
+- Inventory utilization
+- Fill rate
+- Spend
+- Revenue
+- CTR
+- Conversion
+- Fraud
+- Policy violations
+- Refunds
+- Credits
+- Top advertisers
+- Top categories
+- Placement performance
+- Marketplace impact
+
+---
+
+# 48. AD INVENTORY UTILIZATION
+
+Track:
+
+- Available inventory
+- Sold inventory
+- Unsold inventory
+- Fill rate
+- Utilization
+- Revenue per placement
+- Demand
+- Supply
+- Auction competition
+
+---
+
+# 49. ADVERTISER PERFORMANCE
+
+Analyze:
+
+- Spend
+- Campaign performance
+- Customer engagement
+- Conversion
+- Repeat usage
+- ROAS
+- Quality
+- Complaints
+- Policy violations
+
+---
+
+# 50. MARKETPLACE HEALTH
+
+Advertising must not damage marketplace quality.
+
+Track:
+
+- Sponsored result share
+- Organic result displacement
+- Customer complaints
+- Search quality
+- Conversion
+- Bounce
+- Cancellation
+- Low-quality advertiser rate
+
+---
+
+# 51. ORGANIC SEARCH PROTECTION
+
+Sponsored results must not permanently distort organic marketplace ranking.
+
+Organic ranking remains governed by the marketplace/search system.
+
+Advertising placement is a separate layer.
+
+---
+
+# 52. SPONSORED LABELING
+
+Every sponsored placement must be appropriately identified.
+
+Examples:
+
+- Sponsored
+- Ad
+- Promoted
+
+Do not disguise paid placement as organic content.
+
+---
+
+# 53. SPONSORED RECOMMENDATIONS
+
+Support sponsored recommendations.
+
+However:
+
+- Eligibility must be checked.
+- Relevance must be considered.
+- Sponsored status must be visible.
+- Customer experience must be protected.
+
+---
+
+# 54. MARKETPLACE CATEGORY ADVERTISING
+
+Categories can support:
+
+- Sponsored products
+- Sponsored merchants
+- Sponsored services
+- Sponsored restaurants
+- Featured businesses
+
+Use category-specific rules.
+
+---
+
+# 55. LOCAL ADVERTISING
+
+Support local businesses targeting:
+
+- City
+- Area
+- Service region
+- Store radius where appropriate
+
+Do not expose precise customer location unnecessarily.
+
+---
+
+# 56. GEO-TARGETING
+
+Support:
+
+- Country
+- State
+- City
+- Region
+- Approved geographic zones
+
+Apply privacy and policy rules.
+
+---
+
+# 57. FREQUENCY CONTROL
+
+Prevent excessive exposure.
+
+Support:
+
+- Per customer
+- Per campaign
+- Per creative
+- Per placement
+- Per day
+- Per session
+
+---
+
+# 58. AD FATIGUE
+
+Detect:
+
+- Repeated impressions
+- Declining CTR
+- Negative feedback
+- Frequency overload
+
+Recommend creative rotation.
+
+---
+
+# 59. AD SCHEDULING
+
+Support:
+
+- Start/end
+- Day of week
+- Time of day
+- Seasonal campaigns
+- Event-based campaigns
+
+---
+
+# 60. CAMPAIGN PAUSE
+
+Support:
+
+- Manual pause
+- Budget pause
+- Compliance pause
+- Fraud pause
+- Automatic performance pause
+
+Every pause must be traceable.
+
+---
+
+# 61. EMERGENCY STOP
+
+Provide controlled emergency controls:
+
+- Stop campaign
+- Stop advertiser
+- Disable placement
+- Disable creative
+- Freeze billing
+- Disable category
+
+High-risk actions require appropriate permissions.
+
+---
+
+# 62. AD FRAUD
+
+Detect:
+
+- Click spam
+- Bot traffic
+- Repeated clicks
+- Suspicious IP patterns
+- Device anomalies
+- Rapid click patterns
+- Fake conversions
+- Incentivized abuse
+- Account farming
+
+---
+
+# 63. FRAUD ACTIONS
+
+Support:
+
+- Monitor
+- Flag
+- Review
+- Invalid traffic classification
+- Credit
+- Restrict
+- Suspend
+
+Do not automatically permanently ban an advertiser solely from an AI prediction.
+
+---
+
+# 64. BRAND SAFETY
+
+Prevent ads involving prohibited or restricted content.
+
+Support policy categories for:
+
+- Illegal goods
+- Dangerous goods
+- Fraud
+- Misleading claims
+- Counterfeit products
+- Adult content where prohibited
+- Regulated services
+- Political advertising where applicable
+- Financial claims
+- Health claims
+- Gambling
+- Alcohol/nicotine
+- Other restricted categories
+
+Policies must be configurable according to applicable laws and Click policy.
+
+---
+
+# 65. ADVERTISING COMPLIANCE
+
+Check:
+
+- Required disclosures
+- Pricing claims
+- Promotional terms
+- Product claims
+- Copyright
+- Trademark
+- Licensing
+- Privacy
+- Targeting
+- Industry restrictions
+- Local requirements
+
+---
+
+# 66. AD REVIEW QUEUE
+
+Create:
+
+- New Ads
+- Re-review
+- High-risk Ads
+- Appeals
+- Policy Violations
+- Expiring Ads
+- Suspended Ads
+
+---
+
+# 67. AD APPEALS
+
+Advertisers can appeal:
+
+- Rejection
+- Suspension
+- Restriction
+- Creative removal
+- Billing dispute
+- Invalid traffic decision
+
+Maintain full review history.
+
+---
+
+# 68. ADVERTISER SELF-SERVICE
+
+Advertisers should be able to:
+
+- Create campaign
+- Select objective
+- Choose placement
+- Upload creative
+- Select audience
+- Set budget
+- Set bid
+- Preview
+- Submit
+- Track performance
+- Pause
+- Resume
+- Manage billing
+- Download reports
+
+Approval rules must still apply.
+
+---
+
+# 69. AD PREVIEW
+
+Before launch show:
+
+- Placement
+- Creative
+- Sponsored label
+- Audience
+- Budget
+- Estimated reach where available
+- Bid
+- Schedule
+- Destination
+- Terms
+
+---
+
+# 70. CAMPAIGN ESTIMATION
+
+Provide estimates such as:
+
+- Estimated impressions
+- Estimated clicks
+- Estimated spend
+- Estimated reach
+
+Clearly label estimates as estimates.
+
+Do not guarantee performance.
+
+---
+
+# 71. AD RECOMMENDATIONS
+
+AI may recommend:
+
+- Budget
+- Bid
+- Audience
+- Creative
+- Placement
+- Schedule
+- Keywords/search intent
+- Campaign structure
+
+Recommendations must be explainable enough for business users.
+
+---
+
+# 72. AI ADVERTISING ASSISTANT
+
+AI may:
+
+- Create campaign drafts
+- Generate campaign briefs
+- Suggest audiences
+- Suggest keywords
+- Draft ad copy
+- Suggest creatives
+- Analyze performance
+- Detect anomalies
+- Recommend budget changes
+- Identify poor-performing placements
+- Recommend creative rotation
+- Predict campaign trends
+- Summarize advertiser reports
+
+---
+
+# 73. AI RESTRICTIONS
+
+AI must NOT independently:
+
+- Approve advertisements
+- Publish advertisements
+- Increase budget beyond authorization
+- Spend money
+- Change billing
+- Override policy
+- Approve restricted content
+- Expose customer identity
+- Change advertiser permissions
+- Manipulate organic ranking
+- Suppress competitor ads
+- Create fake reviews
+- Create fake testimonials
+- Invent product claims
+- Guarantee performance
+- Disable fraud controls
+
+AI recommendation ≠ authorization.
+
+---
+
+# 74. COMPETITOR PROTECTION
+
+Advertisers must not be allowed to:
+
+- Manipulate organic ranking
+- Block competitors unfairly
+- Target protected/sensitive groups improperly
+- Misrepresent competitors
+- Copy protected creative
+- Use deceptive keywords
+
+---
+
+# 75. KEYWORD / SEARCH ADVERTISING
+
+Where search ads exist:
+
+Support:
+
+- Keyword
+- Match type
+- Negative keyword
+- Bid
+- Landing destination
+- Relevance
+- Search category
+- Quality
+
+Avoid irrelevant sponsored results.
+
+---
+
+# 76. SEARCH AUCTION
+
+For a sponsored search:
+
+**QUERY**
+
+→
+
+**Eligible Advertisers**
+
+→
+
+**Targeting Check**
+
+→
+
+**Policy Check**
+
+→
+
+**Relevance**
+
+→
+
+**Bid / Auction**
+
+→
+
+**Quality**
+
+→
+
+**Sponsored Placement**
+
+---
+
+# 77. MARKETPLACE RECOMMENDATION INTEGRATION
+
+Recommendation system may provide:
+
+**Organic recommendations**
+
+Advertising system may provide:
+
+**Sponsored recommendations**
+
+They must remain distinguishable.
+
+---
+
+# 78. PARTNER INTEGRATION
+
+Partners can:
+
+- Advertise
+- Sponsor listings
+- Promote products
+- Promote services
+- Promote bookings
+- Promote business profiles
+
+Partner relationship remains owned by Partners & Suppliers.
+
+Advertising relationship remains owned by Ads & Sponsored Marketplace.
+
+---
+
+# 79. MARKETING INTEGRATION
+
+Marketing owns:
+
+- Marketing strategy
+- Campaign strategy
+- Customer campaigns
+- Audience strategy
+- Brand marketing
+
+Ads module owns:
+
+- Paid ad inventory
+- Advertiser campaigns
+- Sponsored placements
+- Ad bidding
+- Ad delivery
+- Advertising billing references
+
+Marketing may use Ads as a channel.
+
+---
+
+# 80. SALES & COMMERCE INTEGRATION
+
+Sales & Commerce owns:
+
+- Product
+- Pricing
+- Orders
+- Offers
+- Transactions
+
+Ads references those objects.
+
+Ads does NOT modify product pricing directly.
+
+---
+
+# 81. CONTENT & MEDIA INTEGRATION
+
+Content & Media owns:
+
+- Creative assets
+- Media
+- Rights
+- Versions
+
+Ads owns:
+
+- Ad usage
+- Campaign association
+- Placement
+- Delivery
+
+---
+
+# 82. FINANCE INTEGRATION
+
+Finance owns:
+
+- Accounting
+- Revenue
+- Receivables
+- Tax
+- Refunds
+- Payment reconciliation
+
+Ads provides:
+
+- Billable events
+- Advertising charges
+- Credits
+- Campaign spend
+- Billing references
+
+---
+
+# 83. ANALYTICS & BI INTEGRATION
+
+Analytics owns:
+
+- Certified metrics
+- Enterprise dashboards
+- Reporting models
+
+Ads provides:
+
+- Ad delivery data
+- Campaign metrics
+- Placement metrics
+- Advertiser metrics
+
+---
+
+# 84. CRM INTEGRATION
+
+CRM provides:
+
+- Customer segments
+- Customer lifecycle
+- Customer context
+
+Ads must not expose raw CRM customer records to advertisers.
+
+---
+
+# 85. LOYALTY INTEGRATION
+
+Ads may target approved:
+
+- Loyalty tiers
+- Memberships
+- Loyalty segments
+
+Do not expose individual loyalty information unnecessarily.
+
+---
+
+# 86. BOOKING INTEGRATION
+
+Hotels/travel/events may advertise:
+
+- Availability
+- Experiences
+- Booking services
+
+Bookings remains booking source of truth.
+
+---
+
+# 87. SERVICES INTEGRATION
+
+Service providers may advertise:
+
+- Services
+- Locations
+- Availability
+- Promotions
+
+Services remains service source of truth.
+
+---
+
+# 88. CUSTOMER EXPERIENCE
+
+Customer should clearly understand:
+
+- This is sponsored
+- Why it is being shown where appropriate
+- Who is advertising
+- What is being promoted
+
+Avoid deceptive advertising.
+
+---
+
+# 89. AD PREFERENCES
+
+Where applicable provide:
+
+- Ad personalization settings
+- Privacy controls
+- Feedback
+- Hide/report ad
+- Why this ad
+- Manage preferences
+
+---
+
+# 90. REPORT AD
+
+Customers should be able to report:
+
+- Misleading ad
+- Offensive content
+- Fraud
+- Wrong product
+- Fake business
+- Unsafe service
+- Copyright concern
+- Other policy violation
+
+Reports enter review workflows.
+
+---
+
+# 91. AD QUALITY FEEDBACK
+
+Customer feedback may include:
+
+- Relevant
+- Not relevant
+- Misleading
+- Repetitive
+- Offensive
+- Not interested
+
+Use aggregated signals for quality improvement.
+
+---
+
+# 92. ADVERTISER REPORTING
+
+Provide:
+
+- Campaign report
+- Placement report
+- Creative report
+- Audience report
+- Search report
+- Conversion report
+- Billing report
+- Attribution report
+
+---
+
+# 93. REPORT EXPORT
+
+Allow approved exports:
+
+- CSV
+- XLSX
+- PDF
+
+Protect customer data.
+
+Advertiser reports should contain only authorized data.
+
+---
+
+# 94. AD DATA MODEL
+
+Create structured entities:
+
+- Advertiser
+- AdvertisingAccount
+- BillingProfileReference
+- Campaign
+- AdGroup
+- Creative
+- CreativeVersion
+- Placement
+- AdInventory
+- TargetingRule
+- Audience
+- Bid
+- Budget
+- Auction
+- Impression
+- Click
+- Conversion
+- Attribution
+- BillingEvent
+- Credit
+- InvoiceReference
+- PolicyReview
+- Violation
+- Appeal
+- FraudEvent
+- AdvertiserRestriction
+- CampaignSchedule
+- FrequencyRule
+- AdQualityScore
+- PlacementPerformance
+
+Reuse existing:
+
+- Organization
+- Customer
+- Partner
+- Merchant
+- Product
+- Service
+- Booking
+- Order
+- Content
+- Media
+- Campaign
+- Finance
+- Payment
+- Analytics
+- Audit
+
+---
+
+# 95. EVENT MODEL
+
+Support events:
+
+- advertising.account.created
+- advertising.account.verified
+- advertising.campaign.created
+- advertising.campaign.submitted
+- advertising.campaign.approved
+- advertising.campaign.rejected
+- advertising.campaign.started
+- advertising.campaign.paused
+- advertising.campaign.completed
+- advertising.creative.submitted
+- advertising.creative.approved
+- advertising.creative.rejected
+- advertising.impression.recorded
+- advertising.click.recorded
+- advertising.conversion.recorded
+- advertising.billing.created
+- advertising.credit.issued
+- advertising.policy.flagged
+- advertising.fraud.flagged
+- advertising.advertiser.suspended
+
+Events must be idempotent.
+
+---
+
+# 96. BILLING EVENT INTEGRITY
+
+Never bill twice because:
+
+- Event retried
+- Provider retries webhook
+- Browser refreshes
+- Network reconnects
+- Client submits twice
+
+Use:
+
+- Event ID
+- Idempotency key
+- Server-side validation
+- Transactional processing
+
+---
+
+# 97. AD FRAUD & BILLING RECONCILIATION
+
+Reconcile:
+
+**Delivery Events**
+
+vs
+
+**Billable Events**
+
+vs
+
+**Finance Charges**
+
+Investigate discrepancies.
+
+---
+
+# 98. MARKETPLACE FAIRNESS
+
+The advertising system must not allow:
+
+- Hidden paid ranking
+- Fake organic engagement
+- Fake reviews
+- Fake ratings
+- Competitor suppression
+- Artificial scarcity
+- Manipulated marketplace metrics
+
+---
+
+# 99. ORGANIC MARKETPLACE PROTECTION
+
+Maintain clear distinction:
+
+**Organic ranking**
+
+and
+
+**Paid sponsored ranking**
+
+Paid advertising can influence sponsored placement but should not silently rewrite organic relevance signals.
+
+---
+
+# 100. ADVERTISING POLICIES
+
+Create configurable policy framework:
+
+- Allowed
+- Restricted
+- Prohibited
+- Requires manual review
+- Requires advertiser verification
+
+Policies can vary by:
+
+- Category
+- Geography
+- Audience
+- Placement
+- Product
+- Service
+- Campaign objective
+
+---
+
+# 101. ADVERTISING GOVERNANCE
+
+Support:
+
+- Policy versioning
+- Review workflow
+- Approval authority
+- Exceptions
+- Appeals
+- Enforcement
+- Audit
+- Policy change history
+
+---
+
+# 102. ROLE-BASED ACCESS
+
+Examples:
+
+### Advertising Admin
+
+Full advertising administration.
+
+### Ad Operations
+
+Campaign delivery/placement operations.
+
+### Ad Reviewer
+
+Creative/policy review.
+
+### Finance
+
+Billing/accounting access.
+
+### Advertiser Manager
+
+Advertiser accounts.
+
+### Sales
+
+Advertiser relationship/commercial access.
+
+### Marketing
+
+Campaign coordination.
+
+### Analyst
+
+Analytics.
+
+### Support
+
+Advertiser/customer support.
+
+### Partner
+
+Own advertising data only.
+
+### Advertiser
+
+Own campaigns only.
+
+---
+
+# 103. SEGREGATION OF DUTIES
+
+Do not allow one user to:
+
+- Create advertiser
+- Approve advertiser
+- Approve restricted ad
+- Modify billing
+- Issue refund
+- Change policy
+
+without appropriate controls.
+
+High-risk activities require separation.
+
+---
+
+# 104. AUDIT
+
+Audit:
+
+- Advertiser creation
+- Verification
+- Campaign changes
+- Budget changes
+- Bid changes
+- Creative changes
+- Approvals
+- Rejections
+- Policy decisions
+- Fraud decisions
+- Billing changes
+- Credits
+- Refunds
+- Placement changes
+- Auction configuration
+- Targeting configuration
+- Admin changes
+
+---
+
+# 105. SECURITY
+
+Protect:
+
+- Advertiser billing
+- Customer audience information
+- Campaign data
+- Bid data
+- Auction logic
+- Financial information
+- Creative assets
+- API credentials
+- Provider credentials
+
+Never expose internal auction or customer targeting data unnecessarily.
+
+---
+
+# 106. API SECURITY
+
+Enforce:
+
+- Authentication
+- Authorization
+- Organization scope
+- Advertiser scope
+- Rate limiting
+- Validation
+- Idempotency
+- Audit
+- API key rotation
+- Secret protection
+
+---
+
+# 107. SEARCH
+
+Search:
+
+- Advertiser
+- Campaign
+- Ad
+- Creative
+- Placement
+- Product
+- Service
+- Merchant
+- Billing reference
+- Policy review
+- Fraud event
+
+Permission-aware.
+
+---
+
+# 108. NOTIFICATIONS
+
+Notify:
+
+- Campaign approved
+- Campaign rejected
+- Creative rejected
+- Budget low
+- Campaign paused
+- Campaign completed
+- Payment issue
+- Billing issue
+- Policy violation
+- Fraud alert
+- Appeal decision
+- Credit issued
+
+Use centralized Communications/Notifications.
+
+---
+
+# 109. PERFORMANCE
+
+The ad-serving path must be optimized.
+
+Do not perform expensive Business OS queries during every customer request.
+
+Use:
+
+- Caching
+- Precomputed eligible campaigns
+- Efficient indexing
+- Fast targeting
+- Auction optimization
+- Event queues
+- Background analytics
+- Read-optimized structures
+
+---
+
+# 110. REAL-TIME AD DELIVERY
+
+Customer-facing ad delivery must remain fast.
+
+Separate:
+
+**Ad Serving**
+
+from:
+
+**Business OS Administration**
+
+The Business OS is the control plane.
+
+The customer marketplace is the delivery surface.
+
+---
+
+# 111. RESILIENCE
+
+If advertising service fails:
+
+Marketplace must continue functioning.
+
+Do NOT make Click's core marketplace dependent on ads.
+
+If ads fail:
+
+**Organic marketplace experience continues.**
+
+---
+
+# 112. AD SERVER FAILURE
+
+Support:
+
+- Fallback
+- No-ad response
+- Timeout
+- Retry where appropriate
+- Monitoring
+- Circuit breaker
+
+Never block customer checkout or booking because an advertisement failed.
+
+---
+
+# 113. DATA RETENTION
+
+Define retention for:
+
+- Campaigns
+- Impressions
+- Clicks
+- Conversions
+- Billing events
+- Fraud events
+- Policy reviews
+- Appeals
+- Advertiser history
+
+Follow applicable legal and contractual requirements.
+
+---
+
+# 114. SEED DATA
+
+Create realistic development data.
+
+At minimum:
+
+### Advertisers
+
+20+
+
+### Campaigns
+
+30+
+
+### Ad Groups
+
+40+
+
+### Creatives
+
+50+
+
+### Placements
+
+20+
+
+### Targeting Rules
+
+50+
+
+### Impressions
+
+Hundreds/thousands for development analytics
+
+### Clicks
+
+Hundreds
+
+### Conversions
+
+Dozens
+
+### Policy Reviews
+
+20+
+
+### Fraud Events
+
+10+
+
+Do NOT use fake data in production.
+
+---
+
+# 115. TESTING
+
+Test:
+
+### Campaign
+
+Draft → Submit → Review → Approve → Schedule → Active → Complete
+
+### Rejection
+
+Submit → Reject → Revision → Resubmit
+
+### Budget
+
+Budget → Spend → Threshold → Pause
+
+### Sponsored Search
+
+Query → Eligible Ads → Auction → Sponsored Result
+
+### Billing
+
+Impression/click → Billable Event → Finance Reference
+
+### Fraud
+
+Click → Detection → Review → Invalid Traffic → Credit
+
+### Customer
+
+Sponsored result → Click → Destination → Conversion
+
+### Advertiser
+
+Advertiser A cannot access Advertiser B.
+
+### Organic
+
+Sponsored ranking does not corrupt organic ranking.
+
+### Security
+
+Unauthorized user cannot access:
+
+- Campaign
+- Billing
+- Audience
+- Customer targeting
+- Auction data
+
+---
+
+# 116. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Advertisers work
+- Advertiser verification works
+- Campaigns work
+- Ad groups work
+- Creatives work
+- Placements work
+- Inventory works
+- Targeting works
+- Audience rules work
+- Budgets work
+- Bidding works
+- Auction works
+- Sponsored search works
+- Sponsored marketplace works
+- Sponsored products work
+- Sponsored services work
+- Sponsored merchants work
+- Sponsored bookings work
+- Creative review works
+- Policy review works
+- Appeals work
+- Fraud detection works
+- Billing events work
+- Finance integration works
+- Payment integration works
+- Attribution works
+- Analytics works
+- Advertiser reporting works
+- Customer ad controls work
+- Organic ranking remains separate
+- Sponsored labels work
+- Permissions work
+- Audit works
+- Multi-tenant isolation works
+- Idempotency works
+- High-performance delivery works
+- Marketplace continues if ads fail
+- AI works with guardrails
+
+---
+
+# 117. SOURCE-OF-TRUTH MODEL
+
+### Ads & Sponsored Marketplace owns:
+
+- Advertiser advertising accounts
+- Advertising campaigns
+- Ad groups
+- Creatives used in advertising
+- Advertising placements
+- Advertising inventory
+- Targeting configuration
+- Bids
+- Budgets
+- Auction configuration
+- Sponsored delivery
+- Advertising events
+- Advertising billing references
+- Ad policy workflow
+- Advertising fraud
+- Advertising performance
+
+### Marketing owns:
+
+- Marketing strategy
+- Marketing campaigns
+- Marketing audience strategy
+- Marketing communication
+
+### Content & Media owns:
+
+- Creative assets
+- Media
+- Rights
+- Versions
+- Asset library
+
+### Sales & Commerce owns:
+
+- Products
+- Services
+- Pricing
+- Orders
+- Commercial transactions
+
+### Marketplace/Search owns:
+
+- Organic discovery
+- Organic ranking
+- Search relevance
+
+### CRM owns:
+
+- Customer relationship
+- Customer profile
+- Customer lifecycle
+
+### Finance owns:
+
+- Accounting
+- Revenue
+- Receivables
+- Tax
+- Refunds
+- Financial reconciliation
+
+### Payments owns:
+
+- Payment authorization
+- Payment processing
+- Payment status
+
+### Analytics & BI owns:
+
+- Certified enterprise metrics
+- Analytical models
+- Enterprise reporting
+
+### Partners & Suppliers owns:
+
+- Partner relationships
+- Supplier relationships
+- Partner lifecycle
+
+---
+
+# 118. CRITICAL BUSINESS RULES
+
+1. Sponsored ≠ Organic.
+2. Advertising ≠ Marketing.
+3. Advertiser ≠ Partner.
+4. Partner ≠ Advertiser.
+5. Advertiser ≠ Supplier.
+6. Advertiser ≠ Employee.
+7. Advertiser account ≠ Organization account.
+8. Campaign ≠ Creative.
+9. Creative ≠ Media Asset.
+10. Impression ≠ Click.
+11. Click ≠ Conversion.
+12. Conversion ≠ Revenue recognition.
+13. Advertiser spend ≠ Click profit.
+14. Advertising revenue ≠ transaction value.
+15. Customer purchase value ≠ advertising revenue.
+16. Partner earnings ≠ advertising revenue.
+17. Highest bid ≠ automatic winner.
+18. Sponsored result ≠ organic result.
+19. Paid placement must not secretly manipulate organic ranking.
+20. Sponsored content must be appropriately identified.
+21. Advertisers must not receive raw customer data unnecessarily.
+22. Targeting must respect privacy and applicable restrictions.
+23. Sensitive targeting must be controlled.
+24. Advertiser must not manipulate reviews or ratings.
+25. Advertiser must not suppress competitors unfairly.
+26. AI recommendation ≠ approval.
+27. AI must not independently spend advertiser money beyond authorization.
+28. AI must not approve restricted advertising.
+29. Finance remains accounting source of truth.
+30. Payments remains payment source of truth.
+31. Content & Media remains media source of truth.
+32. Marketing remains marketing campaign source of truth.
+33. CRM remains customer relationship source of truth.
+34. Sales & Commerce remains commercial transaction source of truth.
+35. Marketplace/Search remains organic ranking source of truth.
+36. Duplicate impression/click events must not duplicate billing.
+37. Failed ad delivery must not be billed incorrectly.
+38. Marketplace must continue operating if advertising fails.
+39. Historical advertising decisions must remain auditable.
+40. Suspended advertisers must not be silently deleted.
+41. Campaign changes must be version/audit traceable.
+42. Budget limits must be enforced server-side.
+43. Advertiser billing must be isolated between organizations.
+44. Partner-funded advertising must be distinguished from Click-funded advertising.
+45. Advertising credits must be auditable.
+46. Refunds must be processed through authorized financial systems.
+47. Policy violations must have review history.
+48. Appeals must preserve original enforcement records.
+49. Customer privacy must override advertiser targeting convenience.
+50. Click is not automatically the seller, supplier, advertiser, or service provider merely because an advertisement appears on Click.
+
+---
+
+# 119. FINAL ADVERTISING LIFECYCLE
+
+**ADVERTISER**
+
+↓
+
+**VERIFICATION**
+
+↓
+
+**ADVERTISING ACCOUNT**
+
+↓
+
+**CAMPAIGN**
+
+↓
+
+**OBJECTIVE**
+
+↓
+
+**BUDGET**
+
+↓
+
+**TARGETING**
+
+↓
+
+**CREATIVE**
+
+↓
+
+**POLICY REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**AD INVENTORY**
+
+↓
+
+**BID / PRICING**
+
+↓
+
+**AUCTION / PLACEMENT**
+
+↓
+
+**DELIVERY**
+
+↓
+
+**IMPRESSION**
+
+↓
+
+**CLICK**
+
+↓
+
+**CONVERSION**
+
+↓
+
+**ATTRIBUTION**
+
+↓
+
+**BILLING**
+
+↓
+
+**FINANCE**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**OPTIMIZATION**
+
+---
+
+# 120. FINAL CLICK SPONSORED MARKETPLACE MODEL
+
+The system should follow:
+
+**ADVERTISER**
+
+→
+
+**WHAT THEY WANT TO PROMOTE**
+
+→
+
+**CAMPAIGN**
+
+→
+
+**AUDIENCE**
+
+→
+
+**PLACEMENT**
+
+→
+
+**ELIGIBILITY**
+
+→
+
+**BID / PRICING**
+
+→
+
+**QUALITY + RELEVANCE**
+
+→
+
+**AUCTION**
+
+→
+
+**SPONSORED PLACEMENT**
+
+→
+
+**CUSTOMER INTERACTION**
+
+→
+
+**CONVERSION**
+
+→
+
+**ATTRIBUTION**
+
+→
+
+**BILLING**
+
+→
+
+**REVENUE**
+
+while protecting the integrity of the organic marketplace.
+
+---
+
+# 121. FINAL ARCHITECTURE PRINCIPLE
+
+**ADVERTISERS → CAMPAIGNS → TARGETING → CREATIVE → POLICY → INVENTORY → AUCTION → DELIVERY → BILLING → ATTRIBUTION → ANALYTICS**
+
+And maintain these boundaries:
+
+**MARKETING = WHY CLICK MARKETS**
+
+**ADS = WHO PAYS CLICK TO PROMOTE**
+
+**CONTENT & MEDIA = WHAT CREATIVE ASSETS EXIST**
+
+**MARKETPLACE/SEARCH = WHAT ORGANICALLY RANKS**
+
+**SALES & COMMERCE = WHAT IS SOLD**
+
+**CRM = WHO THE CUSTOMER IS**
+
+**FINANCE = WHAT THE OFFICIAL FINANCIAL IMPACT IS**
+
+**ANALYTICS & BI = WHAT THE BUSINESS LEARNS**
+
+**ADS & SPONSORED MARKETPLACE = HOW PAID DISCOVERY IS GOVERNED AND MONETIZED**
+
+Build this as a scalable advertising infrastructure for Click, capable of supporting future **self-service advertising, merchant advertising, sponsored search, sponsored marketplace listings, local advertising, brand advertising, agency accounts, automated bidding, real-time ad delivery and enterprise advertising analytics** without rebuilding the core architecture later.

@@ -67,6 +67,14 @@ class User(BaseModel, AbstractBaseUser, PermissionsMixin):
             models.UniqueConstraint(fields=["phone"], condition=models.Q(phone_verified=True), name="users_verified_phone_unique"),
         ]
 
+    def save(self, *args, **kwargs):
+        # Always E.164: phone sign-in and the one-account-per-verified-number rule match on the exact string.
+        if self.phone:
+            from .phone_cleanup import parse_indian_mobile
+
+            self.phone = parse_indian_mobile(self.phone) or self.phone.strip()
+        super().save(*args, **kwargs)
+
     def __str__(self) -> str:
         return self.email or self.phone or str(self.id)
 

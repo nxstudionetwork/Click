@@ -1,0 +1,2979 @@
+# BUSINESS OS — CLICK BILLING & SUBSCRIPTION MANAGEMENT
+## COMPLETE ENTERPRISE MODULE — PRODUCTION-READY SPECIFICATION
+
+Build the **Billing & Subscription Management** module for Click Business OS as a complete enterprise-grade billing, invoicing, subscription, recurring-charge, entitlement and customer billing management system.
+
+This is **NOT** a simple invoice page, payment page, subscription table, or SaaS-plan screen.
+
+It must support Click's wider ecosystem, including customer subscriptions, partner/business subscriptions, recurring services, memberships, usage-based billing, platform fees, service plans, add-ons, renewals, upgrades, downgrades, trials, discounts, credits, refunds, failed payments, dunning, invoices, tax references, billing schedules, metering, entitlements, billing disputes, billing adjustments, collections coordination, revenue references and subscription analytics.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before writing or changing code, inspect the entire existing application.
+
+Inspect:
+
+- frontend architecture
+- backend architecture
+- database/schema
+- routing
+- authentication
+- identity system
+- organization system
+- users
+- customers
+- partners
+- suppliers
+- employees
+- roles
+- permissions
+- approval engine
+- workflow engine
+- notifications
+- communications
+- Finance
+- Sales & Commerce
+- CRM
+- Loyalty
+- Bookings
+- Services
+- Products/Catalog
+- Marketing
+- Customer Support
+- Payments
+- Orders
+- Contracts
+- Documents
+- Analytics
+- AI
+- automation
+- audit
+- search
+- integrations
+- APIs
+- webhooks
+- jobs/queues
+- scheduled tasks
+- existing billing/payment/subscription code
+- reusable UI components
+- design system
+- loading/error/empty states
+- environment/configuration
+- storage
+
+Do NOT assume a subsystem does not already exist.
+
+If an existing billing, payment, invoice, subscription, pricing, customer, organization, finance, authentication, notification or workflow capability already exists, **reuse and extend it instead of creating a competing system**.
+
+Do not create duplicate:
+
+- users
+- customers
+- organizations
+- authentication
+- roles
+- permissions
+- approval systems
+- invoices
+- payment records
+- accounting records
+- products
+- pricing
+- orders
+- payment gateways
+- notification systems
+- audit systems
+- analytics systems
+- document systems
+- API systems
+
+Preserve the existing architecture wherever practical.
+
+---
+
+# 2. MODULE PURPOSE
+
+Billing & Subscription Management is responsible for:
+
+- subscription lifecycle
+- recurring billing
+- billing accounts
+- billing profiles
+- plans
+- pricing references
+- subscription items
+- add-ons
+- usage-based billing
+- metering references
+- billing cycles
+- invoices
+- invoice lifecycle
+- recurring charges
+- credits
+- adjustments
+- billing discounts
+- taxes references
+- payment collection coordination
+- failed payment handling
+- dunning
+- renewals
+- upgrades
+- downgrades
+- cancellations
+- trials
+- pauses
+- resumes
+- proration
+- entitlements
+- subscription access status
+- billing disputes
+- credit notes
+- debit adjustments
+- billing statements
+- payment references
+- collections coordination
+- billing notifications
+- billing analytics
+- subscription analytics
+- churn
+- retention
+- recurring revenue metrics
+- usage analytics
+- billing configuration
+- billing governance
+- auditability
+
+The module must work for both:
+
+### Customer billing
+
+and
+
+### Business/partner/enterprise billing
+
+where applicable.
+
+---
+
+# 3. CRITICAL SOURCE-OF-TRUTH BOUNDARIES
+
+This is extremely important.
+
+Do not allow Billing & Subscription Management to become a duplicate Finance or Sales system.
+
+## Billing & Subscription Management owns:
+
+- billing accounts
+- billing profiles
+- subscription records
+- subscription lifecycle
+- subscription items
+- billing schedules
+- billing cycles
+- recurring billing configuration
+- invoice generation workflow
+- billing documents/references
+- usage billing calculations
+- metering references
+- billing adjustments
+- credits
+- subscription entitlements
+- dunning workflow
+- subscription status
+- renewal lifecycle
+- proration calculations
+- subscription billing history
+- billing-specific customer communication
+- subscription analytics
+- billing configuration
+
+## Finance owns:
+
+- general ledger
+- accounting entries
+- official accounts receivable
+- official revenue recognition
+- tax accounting
+- payment accounting
+- settlement accounting
+- bank reconciliation
+- financial close
+- official financial statements
+- accounting treatment
+- receivables balances
+- write-offs
+- financial reporting
+
+Billing can create **billing events and financial references**, but it must not silently replace Finance's accounting ledger.
+
+---
+
+# 4. SALES & COMMERCE BOUNDARY
+
+Sales & Commerce owns:
+
+- commercial products
+- services
+- offers
+- pricing
+- quotes
+- sales orders
+- promotions
+- commercial transactions
+- customer purchase decisions
+- commercial agreements
+
+Billing owns:
+
+- converting approved commercial commitments into billing schedules
+- recurring charges
+- subscription invoices
+- billing cycles
+- usage charges
+- billing adjustments
+- subscription lifecycle
+- collection workflow
+
+Example:
+
+**Sales → Customer purchases subscription → Billing creates subscription → Billing generates invoice → Payment system processes payment → Finance records accounting impact**
+
+Do not duplicate the commercial transaction in Billing.
+
+---
+
+# 5. PAYMENT BOUNDARY
+
+Payment processing may be handled by an existing Payment/Gateway layer.
+
+Billing must coordinate with it.
+
+Do NOT create a second payment gateway system.
+
+Distinguish:
+
+- invoice
+- payment attempt
+- payment authorization
+- payment capture
+- payment success
+- payment failure
+- refund
+- credit
+- chargeback
+- settlement
+- accounting entry
+
+These are NOT the same thing.
+
+---
+
+# 6. CORE BILLING LIFECYCLE
+
+Implement the full lifecycle:
+
+**CUSTOMER/ORGANIZATION → BILLING ACCOUNT → PLAN → SUBSCRIPTION → SUBSCRIPTION ITEMS → BILLING SCHEDULE → USAGE/RECURRING CHARGES → INVOICE → PAYMENT ATTEMPT → PAYMENT → FINANCIAL POSTING → RENEWAL/CHANGE → RECONCILIATION → ANALYSIS**
+
+Exception flows:
+
+**PAYMENT FAILURE → RETRY → DUNNING → CUSTOMER ACTION → SUCCESS / SUSPENSION**
+
+**SUBSCRIPTION CHANGE → PRORATION → UPDATED BILLING → CONFIRMATION**
+
+**CANCELLATION → EFFECTIVE DATE → FINAL BILL → ACCESS/ENTITLEMENT CHANGE → CLOSE**
+
+**REFUND REQUEST → ELIGIBILITY → APPROVAL → PAYMENT REFUND → FINANCIAL POSTING → CUSTOMER NOTIFICATION**
+
+---
+
+# 7. MAIN NAVIGATION
+
+Create a professional Business OS navigation structure.
+
+## Billing & Subscription
+
+### Overview
+- Billing Home
+- Billing Command Center
+- Billing Health
+- Billing Alerts
+- Collection Overview
+
+### Billing Accounts
+- Billing Accounts
+- Billing Profiles
+- Customer Billing Profiles
+- Business Billing Profiles
+- Payment Methods References
+- Tax Information
+- Billing Contacts
+
+### Subscriptions
+- All Subscriptions
+- Active
+- Trial
+- Pending
+- Paused
+- Past Due
+- Suspended
+- Cancelled
+- Expired
+- Renewing
+- Subscription Changes
+- Subscription History
+
+### Plans & Pricing
+- Plans
+- Plan Versions
+- Pricing References
+- Billing Frequencies
+- Add-ons
+- Packages
+- Usage Pricing
+- Tiered Pricing
+- Entitlements
+- Plan Comparisons
+
+### Billing
+- Billing Schedules
+- Recurring Charges
+- Usage Charges
+- Invoice Runs
+- Invoices
+- Credit Notes
+- Debit Adjustments
+- Billing Adjustments
+- Statements
+- Billing Documents
+
+### Collections
+- Payment Attempts
+- Failed Payments
+- Dunning
+- Past Due
+- Collections
+- Recovery
+- Write-off Requests
+
+### Usage & Metering
+- Usage Records
+- Metered Services
+- Usage Aggregation
+- Usage Validation
+- Usage Exceptions
+- Usage Adjustments
+- Usage Analytics
+
+### Customer Billing
+- Customer Billing
+- Billing History
+- Subscription History
+- Invoice History
+- Payment History
+- Credits
+- Refund References
+- Disputes
+
+### Analytics
+- Billing Analytics
+- Subscription Analytics
+- Recurring Revenue
+- Churn
+- Retention
+- Renewals
+- Collections
+- Payment Success
+- Usage
+- Plan Performance
+- Customer Billing Analytics
+
+### Administration
+- Billing Configuration
+- Billing Cycles
+- Invoice Rules
+- Dunning Rules
+- Tax Configuration References
+- Numbering
+- Templates
+- Notifications
+- Approval Rules
+- Integration Settings
+- Billing Policies
+- Audit
+
+---
+
+# 8. BILLING HOME
+
+Create a real Billing Command Center.
+
+Show:
+
+### Billing Pulse
+- active subscriptions
+- new subscriptions
+- renewals due
+- trials ending
+- upgrades
+- downgrades
+- cancellations
+- invoices generated
+- invoices outstanding
+- past-due invoices
+- failed payments
+- recovery rate
+- payment success rate
+- recurring billing value
+- usage billing value
+- credits issued
+- refunds pending
+- billing exceptions
+
+### Subscription Health
+
+Show:
+
+- active
+- trial
+- paused
+- past due
+- suspended
+- cancelled
+- expired
+- renewal due
+- churned
+
+### Collection Health
+
+Show:
+
+- successful payments
+- failed payments
+- retry queue
+- dunning cases
+- overdue balances
+- recovery
+- collection risk
+
+### Billing Alerts
+
+Examples:
+
+- payment failure spike
+- invoice generation failure
+- unusual usage spike
+- duplicate billing detection
+- subscription renewal failure
+- tax configuration issue
+- billing integration outage
+- webhook failure
+- plan configuration conflict
+- high churn
+- abnormal refund activity
+
+---
+
+# 9. BILLING ACCOUNT
+
+A Billing Account is NOT the same thing as a Customer record.
+
+It represents the billing relationship.
+
+Support:
+
+- individual billing account
+- business billing account
+- enterprise billing account
+- organization billing account
+- partner billing account
+- multi-location billing account
+- parent/child billing accounts
+
+Fields:
+
+- Billing Account ID
+- Customer/Organization reference
+- Account type
+- Legal entity reference
+- Billing profile
+- Billing contact
+- Invoice delivery preference
+- Currency
+- Tax profile reference
+- Payment terms
+- Billing cycle
+- Collection method
+- Credit limit where applicable
+- Status
+- Effective date
+- Notes
+- Audit history
+
+---
+
+# 10. BILLING PROFILE
+
+Support:
+
+- billing name
+- billing address
+- invoice email
+- billing contact
+- tax information
+- country
+- state
+- postal code
+- currency
+- tax treatment reference
+- invoice preferences
+- language
+- invoice delivery channel
+- payment terms
+
+Sensitive information must be protected.
+
+---
+
+# 11. SUBSCRIPTION MANAGEMENT
+
+A subscription must be a first-class enterprise object.
+
+Subscription fields:
+
+- Subscription ID
+- Customer/Organization
+- Billing Account
+- Plan
+- Plan Version
+- Subscription Items
+- Start Date
+- Trial Start
+- Trial End
+- Billing Start
+- Next Billing Date
+- Renewal Date
+- Billing Frequency
+- Quantity
+- Usage Model
+- Currency
+- Discount
+- Tax Reference
+- Status
+- Cancellation Date
+- Cancellation Reason
+- Pause Date
+- Resume Date
+- Contract Reference
+- Sales Order Reference
+- Invoice Reference
+- Entitlement Reference
+- Created By
+- Updated By
+- Full History
+
+---
+
+# 12. SUBSCRIPTION STATUSES
+
+Use controlled statuses:
+
+- Draft
+- Pending Approval
+- Pending Activation
+- Trial
+- Active
+- Past Due
+- Grace Period
+- Paused
+- Suspended
+- Pending Cancellation
+- Cancelled
+- Expired
+- Completed
+
+Do not silently overwrite status history.
+
+Every major status transition must be auditable.
+
+---
+
+# 13. PLAN MANAGEMENT
+
+Support:
+
+- plan creation
+- plan versions
+- plan lifecycle
+- plan activation
+- plan retirement
+- plan comparison
+- plan eligibility
+- plan visibility
+- customer segment
+- business segment
+- partner segment
+- geography
+- currency
+- billing frequency
+
+Example frequencies:
+
+- one-time
+- daily
+- weekly
+- monthly
+- quarterly
+- half-yearly
+- annual
+- custom recurring period
+
+Do not modify historical subscription pricing simply because a new plan version is created.
+
+Existing subscriptions must reference the applicable plan version.
+
+---
+
+# 14. PLAN VERSIONING
+
+This is mandatory.
+
+Never overwrite historical commercial terms.
+
+Example:
+
+Plan:
+
+**Click Business Pro**
+
+Version 1:
+₹999/month
+
+Version 2:
+₹1,199/month
+
+Version 3:
+₹1,499/month
+
+Existing subscriptions can remain on their original version unless an authorized migration occurs.
+
+Maintain:
+
+- effective date
+- expiry date
+- pricing
+- included entitlements
+- limits
+- usage rules
+- add-ons
+- terms
+- approval history
+
+---
+
+# 15. ADD-ONS
+
+Support:
+
+- recurring add-ons
+- one-time add-ons
+- usage-based add-ons
+- quantity-based add-ons
+- location-based add-ons
+- user-based add-ons
+- service-based add-ons
+
+Example:
+
+Base Plan
++
+5 Additional Users
++
+Premium Support
++
+Extra Storage
++
+Additional Service Usage
+
+Billing must calculate each component separately and transparently.
+
+---
+
+# 16. ENTITLEMENTS
+
+Subscription billing must be connected to entitlement management.
+
+Examples:
+
+- number of users
+- number of branches
+- storage
+- API calls
+- bookings
+- transactions
+- reports
+- premium features
+- support tier
+- service limits
+- usage quotas
+
+Important:
+
+**Billing determines commercial entitlement status.**
+
+The actual application authorization system still controls access.
+
+Do not bypass Identity & Permissions.
+
+---
+
+# 17. FREE TRIALS
+
+Support:
+
+- trial duration
+- trial start
+- trial end
+- trial eligibility
+- trial extensions
+- trial conversion
+- trial cancellation
+- trial expiration
+- trial reminders
+
+Prevent abuse through integration with Trust, Safety & Fraud.
+
+Do not assume every account can repeatedly claim unlimited trials.
+
+Trial extension should be controlled and auditable.
+
+---
+
+# 18. SUBSCRIPTION CHANGES
+
+Support:
+
+### Upgrade
+
+Example:
+
+Basic → Pro
+
+### Downgrade
+
+Example:
+
+Pro → Basic
+
+### Add Quantity
+
+Example:
+
+10 users → 20 users
+
+### Remove Quantity
+
+20 users → 10 users
+
+### Add Add-on
+
+### Remove Add-on
+
+### Change Billing Frequency
+
+Monthly → Annual
+
+### Pause
+
+### Resume
+
+### Renewal Change
+
+### Cancellation
+
+Every change must preserve history.
+
+---
+
+# 19. PRORATION ENGINE
+
+Support configurable proration.
+
+Examples:
+
+- mid-cycle upgrade
+- mid-cycle downgrade
+- quantity change
+- add-on added
+- add-on removed
+- plan change
+
+Clearly display:
+
+- previous charge
+- unused amount
+- new charge
+- adjustment
+- credit
+- additional amount
+- tax impact
+- final invoice amount
+
+Never hide proration calculations.
+
+---
+
+# 20. BILLING CYCLES
+
+Support:
+
+- monthly
+- quarterly
+- annual
+- custom
+- anniversary billing
+- calendar billing
+- contract-based billing
+
+Support:
+
+- billing anchor date
+- next billing date
+- grace period
+- renewal date
+- invoice generation date
+- payment due date
+
+---
+
+# 21. USAGE-BASED BILLING
+
+Support metered billing.
+
+Examples:
+
+- API calls
+- storage usage
+- transactions
+- bookings
+- delivery volume
+- service usage
+- seats
+- distance
+- minutes
+- quantity
+- consumption
+
+Flow:
+
+**USAGE EVENT → VALIDATION → METERING → AGGREGATION → BILLING RULE → CHARGE → INVOICE**
+
+Do not trust raw usage blindly.
+
+Validate:
+
+- source
+- timestamp
+- customer
+- subscription
+- metric
+- quantity
+- unit
+- duplicate event
+- correction
+- late event
+
+---
+
+# 22. METERING
+
+Support:
+
+- meter definitions
+- units
+- aggregation
+- minimums
+- maximums
+- included usage
+- overage
+- tiered usage
+- volume pricing
+- graduated pricing
+- threshold pricing
+- free allowance
+
+Example:
+
+First 1,000 API calls = included
+
+1,001–10,000 = ₹X
+
+10,001+ = ₹Y
+
+Maintain versioned billing rules.
+
+---
+
+# 23. USAGE CORRECTIONS
+
+Usage can be corrected.
+
+Support:
+
+- correction
+- reversal
+- adjustment
+- duplicate removal
+- late usage
+- disputed usage
+
+Never silently edit historical usage.
+
+Create an auditable correction record.
+
+---
+
+# 24. INVOICE MANAGEMENT
+
+Support:
+
+- invoice generation
+- draft invoice
+- invoice review
+- invoice approval where required
+- invoice finalization
+- invoice delivery
+- invoice payment
+- invoice overdue
+- invoice void/cancellation
+- credit note
+- debit adjustment
+- invoice history
+
+Invoice statuses:
+
+- Draft
+- Pending Review
+- Approved
+- Finalized
+- Sent
+- Partially Paid
+- Paid
+- Past Due
+- Disputed
+- Void
+- Cancelled
+
+Do not allow finalized invoices to be silently edited.
+
+Use controlled adjustments.
+
+---
+
+# 25. INVOICE CONTENT
+
+Invoice should support:
+
+- invoice number
+- billing account
+- customer/organization
+- billing address
+- invoice date
+- service period
+- due date
+- currency
+- line items
+- quantity
+- unit price
+- discounts
+- credits
+- taxes
+- adjustments
+- total
+- amount paid
+- amount due
+- payment instructions
+- applicable tax information
+- subscription reference
+- usage reference
+- contract reference
+- terms
+- notes
+
+---
+
+# 26. INVOICE NUMBERING
+
+Support configurable numbering by:
+
+- legal entity
+- organization
+- business unit
+- region
+- invoice type
+- fiscal year
+
+Never reuse finalized invoice numbers.
+
+---
+
+# 27. CREDIT NOTES
+
+Support:
+
+- full credit
+- partial credit
+- subscription credit
+- billing correction
+- service recovery credit
+- pricing correction
+- tax correction
+
+Credit issuance must have:
+
+- reason
+- source
+- amount
+- approval where required
+- related invoice
+- related subscription
+- audit record
+
+---
+
+# 28. DEBIT ADJUSTMENTS
+
+Support:
+
+- underbilling correction
+- additional usage
+- additional service
+- contract adjustment
+- missed charge
+- pricing correction
+
+Every adjustment must be traceable.
+
+---
+
+# 29. DISCOUNTS
+
+Support:
+
+- percentage
+- fixed amount
+- recurring discount
+- one-time discount
+- customer-specific
+- organization-specific
+- plan-specific
+- partner-funded
+- Click-funded
+- shared-funded
+- promotional
+
+Always record discount funding.
+
+Do not assume Click pays for every discount.
+
+---
+
+# 30. PAYMENT COLLECTION
+
+Integrate with the existing payment layer.
+
+Support:
+
+- automatic collection
+- manual payment reference
+- payment method references
+- payment attempts
+- authorization
+- capture
+- failure
+- retry
+- refund
+- chargeback reference
+- settlement reference
+
+Billing must never expose sensitive payment credentials.
+
+---
+
+# 31. PAYMENT FAILURE
+
+Example lifecycle:
+
+**PAYMENT FAILURE → RETRY → NOTIFICATION → GRACE PERIOD → DUNNING → RESTRICTION/SUSPENSION → COLLECTION**
+
+Configurable:
+
+- retry schedule
+- retry count
+- grace period
+- customer notifications
+- entitlement behavior
+- suspension timing
+- recovery rules
+
+---
+
+# 32. DUNNING
+
+Create a complete dunning system.
+
+Support:
+
+- failed payment queue
+- past-due accounts
+- aging
+- automated reminders
+- retry schedules
+- escalation
+- grace periods
+- payment update prompts
+- account restrictions
+- suspension
+- recovery
+- collection handoff
+
+Do not immediately terminate a subscription after one failed payment unless policy explicitly requires it.
+
+---
+
+# 33. COLLECTIONS
+
+Support:
+
+- aging buckets
+- collection queues
+- responsible team
+- customer communication
+- collection tasks
+- promises to pay
+- disputes
+- escalation
+- write-off request
+- recovery
+
+Finance remains the source of truth for official receivables and write-offs.
+
+---
+
+# 34. REFUNDS
+
+Refund workflow:
+
+**REQUEST → ELIGIBILITY → POLICY CHECK → APPROVAL → PAYMENT ACTION → REFUND RESULT → FINANCE POSTING → CUSTOMER NOTIFICATION**
+
+Distinguish:
+
+- refund requested
+- refund approved
+- refund initiated
+- refund processing
+- refund completed
+- refund failed
+
+A refund request is NOT a completed refund.
+
+---
+
+# 35. BILLING DISPUTES
+
+Support:
+
+- disputed invoice
+- disputed charge
+- disputed usage
+- disputed subscription
+- duplicate charge
+- incorrect plan
+- incorrect tax reference
+- incorrect quantity
+- service-not-received
+- unauthorized billing claim
+
+Link disputes to:
+
+- invoice
+- subscription
+- payment
+- customer
+- order
+- service
+- usage
+- communication
+- support case
+
+---
+
+# 36. TAX
+
+Support configurable tax references.
+
+For Click's India operations, architecture should be capable of supporting applicable tax structures such as GST and related tax requirements, but do not hard-code legal assumptions.
+
+Support:
+
+- tax profile
+- tax jurisdiction
+- tax category
+- tax rate reference
+- exemptions
+- tax registration references
+- invoice tax lines
+- tax-inclusive/exclusive pricing
+- tax calculation integration
+- tax reporting references
+
+Finance remains responsible for official accounting and tax reporting.
+
+---
+
+# 37. MULTI-CURRENCY
+
+Support:
+
+- account currency
+- subscription currency
+- invoice currency
+- payment currency
+- exchange-rate reference
+- currency conversion
+- currency rounding
+
+Do not mix currencies silently.
+
+Historical billing records must preserve the currency used at the time.
+
+---
+
+# 38. PAYMENT TERMS
+
+Support:
+
+- immediate
+- due on receipt
+- Net 7
+- Net 15
+- Net 30
+- Net 45
+- Net 60
+- custom
+
+Business/enterprise customers may have negotiated payment terms.
+
+Payment terms should require appropriate approval.
+
+---
+
+# 39. CONTRACT BILLING
+
+Support billing tied to contracts.
+
+Examples:
+
+- annual enterprise agreement
+- minimum commitment
+- recurring service contract
+- milestone billing
+- usage commitment
+- volume commitment
+- negotiated pricing
+
+Contract Management remains the source of truth for the legal contract.
+
+Billing consumes approved contractual billing terms.
+
+---
+
+# 40. SUBSCRIPTION RENEWALS
+
+Support:
+
+- automatic renewal
+- manual renewal
+- renewal reminders
+- renewal quotes
+- renewal approval
+- renewal pricing
+- renewal discounts
+- renewal failure
+- renewal cancellation
+- renewal grace period
+
+Show renewal risk.
+
+---
+
+# 41. CANCELLATIONS
+
+Support:
+
+- immediate cancellation
+- end-of-period cancellation
+- scheduled cancellation
+- cancellation reason
+- cancellation effective date
+- final invoice
+- refund eligibility
+- entitlement impact
+- data retention reference
+
+Never delete subscription history after cancellation.
+
+---
+
+# 42. PAUSE / RESUME
+
+Support:
+
+- pause immediately
+- pause at cycle end
+- scheduled pause
+- pause duration
+- resume date
+- billing behavior
+- entitlement behavior
+
+All pause/resume events must be auditable.
+
+---
+
+# 43. SUBSCRIPTION MIGRATION
+
+Support controlled migration:
+
+- legacy plan → new plan
+- old pricing → new pricing
+- monthly → annual
+- grandfathered plans
+- customer-specific contracts
+
+Migration must preserve historical pricing and subscription history.
+
+---
+
+# 44. BILLING NOTIFICATIONS
+
+Integrate with Communications.
+
+Examples:
+
+- trial ending
+- subscription activated
+- invoice generated
+- invoice due
+- payment successful
+- payment failed
+- retry scheduled
+- account past due
+- subscription paused
+- subscription suspended
+- renewal upcoming
+- renewal successful
+- renewal failed
+- cancellation confirmed
+- refund completed
+- credit issued
+- usage threshold reached
+
+Billing creates the business event.
+
+Communications handles delivery.
+
+---
+
+# 45. CUSTOMER BILLING PORTAL
+
+Where applicable, provide customer-facing billing capabilities.
+
+Customer can view:
+
+- current plan
+- subscription
+- next billing date
+- invoices
+- payment history
+- usage
+- billing profile
+- billing contacts
+- payment method references
+- credits
+- subscription changes
+- renewal
+- cancellation
+- billing support
+
+Sensitive data must be protected.
+
+---
+
+# 46. BUSINESS / ENTERPRISE BILLING
+
+Support:
+
+- organization billing
+- multiple users
+- multiple locations
+- departments
+- cost centers
+- consolidated billing
+- child accounts
+- parent billing account
+- purchase orders
+- tax profiles
+- payment terms
+- invoice recipients
+- negotiated plans
+- contract pricing
+
+---
+
+# 47. CONSOLIDATED BILLING
+
+Support:
+
+Parent Account:
+
+**Click Enterprise Customer**
+
+Child Accounts:
+
+- Branch A
+- Branch B
+- Branch C
+
+Allow configurable:
+
+- separate invoices
+- consolidated invoice
+- consolidated statement
+- cost-center allocation
+
+Do not lose underlying subscription/account relationships.
+
+---
+
+# 48. BILLING ADJUSTMENTS
+
+Support controlled adjustments for:
+
+- pricing error
+- usage error
+- service failure
+- goodwill
+- contract correction
+- tax correction
+- duplicate billing
+- system error
+
+High-value or exceptional adjustments must use centralized approval workflows.
+
+---
+
+# 49. APPROVAL ENGINE
+
+Reuse the central Business OS approval engine.
+
+Approval examples:
+
+- high-value credit
+- large refund
+- unusual discount
+- manual billing adjustment
+- invoice cancellation
+- write-off request
+- exceptional subscription change
+- special enterprise pricing
+- payment-term exception
+- manual entitlement override
+- large compensation credit
+
+Approval flow:
+
+**REQUEST → VALIDATION → APPROVER → APPROVE/REJECT → NEXT LEVEL → COMPLETE → AUDIT**
+
+---
+
+# 50. BILLING FRAUD & ABUSE
+
+Integrate with Trust, Safety & Fraud.
+
+Detect:
+
+- repeated trial abuse
+- refund abuse
+- coupon abuse
+- subscription cycling
+- payment method abuse
+- unusual billing changes
+- account takeover
+- suspicious invoice changes
+- repeated failed payment patterns
+- unusual usage
+- duplicate accounts
+- suspicious enterprise billing behavior
+
+Billing should provide signals.
+
+Trust/Safety/Fraud owns fraud investigation and risk decisions.
+
+---
+
+# 51. BILLING QUALITY CONTROLS
+
+Before invoice finalization:
+
+Validate:
+
+- customer
+- billing account
+- subscription
+- plan version
+- billing period
+- quantity
+- usage
+- price
+- discount
+- tax
+- currency
+- adjustment
+- previous credits
+- previous invoice
+- duplicate invoice
+- payment status
+- contract terms
+
+Prevent duplicate billing.
+
+---
+
+# 52. BILLING RECONCILIATION
+
+Support reconciliation between:
+
+- Billing
+- Payment gateway
+- Finance
+- Subscription system
+- Usage system
+- Sales orders
+- Contracts
+
+Identify:
+
+- missing payments
+- duplicate payments
+- missing invoices
+- duplicate invoices
+- mismatched amounts
+- failed webhooks
+- unmatched refunds
+- usage mismatch
+- subscription mismatch
+
+Do not silently fix reconciliation differences.
+
+Create an auditable resolution.
+
+---
+
+# 53. WEBHOOKS & EVENTS
+
+Use idempotent event processing.
+
+Examples:
+
+- subscription.created
+- subscription.updated
+- subscription.activated
+- subscription.paused
+- subscription.resumed
+- subscription.cancelled
+- subscription.renewed
+- subscription.expired
+- invoice.created
+- invoice.finalized
+- invoice.sent
+- invoice.paid
+- invoice.past_due
+- payment.succeeded
+- payment.failed
+- payment.refunded
+- credit.created
+- usage.recorded
+- usage.corrected
+- dunning.started
+- dunning.recovered
+
+Duplicate webhook delivery must not duplicate billing records.
+
+---
+
+# 54. API INTEGRATION
+
+Expose secure APIs for approved internal/external consumers.
+
+Examples:
+
+- subscription lookup
+- plan lookup
+- billing account lookup
+- invoice lookup
+- usage submission
+- subscription creation
+- subscription update
+- cancellation
+- renewal
+- invoice status
+- payment status
+- entitlement status
+
+Use the central API & Developer Platform.
+
+Do not create a separate API authentication system.
+
+---
+
+# 55. ANALYTICS
+
+Integrate with Analytics & BI.
+
+Metrics:
+
+### Subscription
+- active subscriptions
+- new subscriptions
+- cancellations
+- churn
+- renewal rate
+- upgrade rate
+- downgrade rate
+- pause rate
+- trial conversion
+- plan adoption
+
+### Billing
+- invoices generated
+- invoices paid
+- invoices overdue
+- average invoice value
+- billing failure rate
+- collection rate
+- recovery rate
+
+### Recurring Revenue
+Where applicable and properly defined:
+
+- MRR
+- ARR
+- recurring billing value
+- expansion
+- contraction
+- churned recurring value
+- net recurring growth
+
+Do NOT automatically classify all transaction value as recurring revenue.
+
+### Usage
+- usage volume
+- included usage
+- overage
+- usage growth
+- usage anomalies
+
+### Customer
+- subscription value
+- retention
+- lifetime value references
+- payment behavior
+- billing risk
+
+---
+
+# 56. BILLING ANALYTICS DEFINITIONS
+
+Every important KPI should have:
+
+- KPI ID
+- name
+- definition
+- formula
+- owner
+- source
+- dimensions
+- time period
+- currency
+- refresh frequency
+- approved version
+
+Use Analytics & BI as the certified analytical source.
+
+---
+
+# 57. REVENUE DISTINCTION
+
+This is mandatory for Click.
+
+Never confuse:
+
+**Customer Payment**
+
+with
+
+**Transaction Value**
+
+with
+
+**Subscription Charge**
+
+with
+
+**Invoice Amount**
+
+with
+
+**Click Revenue**
+
+with
+
+**Partner Earnings**
+
+with
+
+**Commission**
+
+with
+
+**Tax**
+
+with
+
+**Gateway Fees**
+
+with
+
+**Refund**
+
+with
+
+**Accounting Revenue Recognition**
+
+These are different concepts.
+
+Finance determines official accounting treatment.
+
+---
+
+# 58. CLICK BUSINESS MODEL RULE
+
+Click is not automatically the supplier merely because it bills the customer.
+
+Every billing relationship must identify the commercial model.
+
+Examples:
+
+- Click-owned service
+- Click-operated service
+- Marketplace/mediated service
+- Partner-provided service
+- Subscription to Click software/platform
+- Partner subscription
+- Enterprise contract
+- Third-party service billing
+- Commission-based model
+- Platform-fee model
+- Hybrid model
+
+Billing must retain the commercial model reference.
+
+---
+
+# 59. PARTNER BILLING
+
+Support partner billing where applicable.
+
+Examples:
+
+- partner subscription
+- platform access fee
+- partner software fee
+- listing fee
+- service fee
+- commission settlement reference
+- advertising billing
+- API usage
+- enterprise tools
+- premium partner services
+
+But:
+
+**Partner ≠ Supplier**
+
+and
+
+**Partner earnings ≠ Click revenue.**
+
+Finance owns official settlement/accounting.
+
+---
+
+# 60. SUBSCRIPTION + LOYALTY INTEGRATION
+
+A subscription may provide:
+
+- loyalty tier
+- points multiplier
+- free delivery
+- discounts
+- premium support
+- exclusive services
+
+Billing can communicate entitlement status.
+
+Loyalty owns:
+
+- points
+- tiers
+- reward ledger
+- redemption
+
+Do not create a duplicate loyalty ledger.
+
+---
+
+# 61. SUBSCRIPTION + BOOKINGS
+
+Subscriptions may include:
+
+- discounted bookings
+- free bookings
+- booking credits
+- priority access
+
+Billing determines subscription entitlement.
+
+Bookings owns reservation lifecycle.
+
+---
+
+# 62. SUBSCRIPTION + SERVICES
+
+A subscription may include:
+
+- service credits
+- recurring service
+- premium service tier
+- usage allowance
+
+Billing owns the commercial subscription.
+
+Services owns service execution.
+
+---
+
+# 63. SUBSCRIPTION + CUSTOMER CRM
+
+CRM should display:
+
+- active plan
+- subscription status
+- renewal date
+- customer value reference
+- billing relationship
+- churn risk reference
+
+CRM remains the customer relationship source.
+
+---
+
+# 64. CUSTOMER SUPPORT INTEGRATION
+
+Support should be able to see authorized:
+
+- subscription
+- invoice
+- payment status
+- billing issue
+- failed payment
+- dunning status
+- credits
+- refunds
+
+But Support must not directly modify financial records unless authorized workflow permits it.
+
+---
+
+# 65. AI BILLING ASSISTANT
+
+Create an AI Billing Assistant.
+
+It may:
+
+- explain invoices
+- summarize subscription history
+- identify unusual billing
+- explain proration
+- predict renewal risk
+- detect billing anomalies
+- identify payment failure patterns
+- recommend collection follow-up
+- summarize billing disputes
+- identify usage anomalies
+- draft billing communications
+- recommend subscription retention actions
+- forecast billing volume
+- identify likely churn
+- answer authorized billing questions
+- compare plan performance
+- detect duplicate billing candidates
+
+AI must inherit existing permissions.
+
+AI MUST NOT independently:
+
+- approve refunds
+- approve credits
+- approve write-offs
+- change prices
+- change accounting
+- modify tax rules
+- change payment methods
+- change bank information
+- approve subscriptions
+- grant entitlements
+- cancel high-value contracts
+- bypass dunning rules
+- override Finance
+- override Trust/Safety
+- override approvals
+- expose sensitive payment data
+- invent financial results
+
+**AI recommendation ≠ authorization.**
+
+---
+
+# 66. BILLING SEARCH
+
+Global search should support:
+
+- billing account ID
+- subscription ID
+- invoice number
+- customer
+- organization
+- plan
+- invoice status
+- payment status
+- billing period
+- contract
+- transaction reference
+
+Search must respect permissions and organization scope.
+
+---
+
+# 67. DOCUMENT MANAGEMENT
+
+Invoices, credit notes, statements and billing documents should integrate with Documents & Knowledge where appropriate.
+
+Do not create a separate document storage system.
+
+Support:
+
+- invoice PDF
+- statements
+- credit notes
+- billing correspondence
+- contract references
+- tax documents
+- billing evidence
+
+---
+
+# 68. SECURITY
+
+Billing is highly sensitive.
+
+Protect:
+
+- payment references
+- billing addresses
+- tax information
+- financial information
+- invoices
+- customer billing history
+- enterprise contracts
+- pricing
+- discounts
+- credits
+- payment metadata
+
+Never expose:
+
+- payment credentials
+- CVV
+- secrets
+- gateway private keys
+- authentication tokens
+
+---
+
+# 69. PERMISSIONS
+
+Use:
+
+**MODULE → RESOURCE → ACTION → SCOPE**
+
+Actions:
+
+- View
+- Create
+- Edit
+- Generate
+- Finalize
+- Send
+- Approve
+- Reject
+- Adjust
+- Refund
+- Credit
+- Cancel
+- Export
+- Configure
+- Manage
+- Reconcile
+
+Scope:
+
+- Organization
+- Business Unit
+- Region
+- Location
+- Department
+- Customer
+- Account
+- Own Records
+
+Sensitive billing actions must have stronger controls.
+
+---
+
+# 70. SEGREGATION OF DUTIES
+
+Examples:
+
+A user who creates a billing adjustment should not automatically be able to approve the same adjustment.
+
+A user who configures payment integration should not automatically approve financial write-offs.
+
+A user who manages subscription pricing should not automatically approve exceptional credits.
+
+Use centralized SoD controls.
+
+---
+
+# 71. AUDIT
+
+Audit:
+
+- subscription creation
+- plan changes
+- price changes
+- billing adjustments
+- invoice generation
+- invoice finalization
+- invoice cancellation
+- credit issuance
+- refund actions
+- payment status
+- dunning changes
+- entitlement changes
+- manual overrides
+- approval decisions
+- configuration changes
+- tax configuration changes
+- access to sensitive billing information
+
+Audit records must preserve:
+
+- who
+- what
+- when
+- before
+- after
+- reason
+- approval
+- source
+- IP/device/context where supported
+
+---
+
+# 72. BILLING CONFIGURATION
+
+Administration should support:
+
+- billing cycles
+- grace periods
+- invoice numbering
+- invoice templates
+- payment terms
+- retry rules
+- dunning rules
+- proration rules
+- rounding
+- currency rules
+- usage rules
+- tax references
+- notification rules
+- cancellation rules
+- refund policies
+- credit policies
+- approval thresholds
+
+High-risk configuration changes require approval.
+
+---
+
+# 73. BILLING AUTOMATION
+
+Support automation for:
+
+- invoice generation
+- recurring charges
+- payment retries
+- dunning
+- renewal reminders
+- trial reminders
+- usage aggregation
+- invoice delivery
+- overdue alerts
+- subscription expiry
+- entitlement changes
+- reconciliation checks
+- anomaly detection
+
+Use the central AI & Automation engine where one exists.
+
+Do not create a duplicate automation framework.
+
+---
+
+# 74. SCHEDULED JOBS
+
+Support reliable background jobs for:
+
+- invoice runs
+- recurring billing
+- usage aggregation
+- payment retry
+- dunning
+- renewal processing
+- expiry checks
+- trial expiry
+- reconciliation
+- billing notifications
+
+Jobs must support:
+
+- retries
+- idempotency
+- monitoring
+- failure handling
+- dead-letter handling where applicable
+- audit
+- recovery
+
+---
+
+# 75. BILLING FAILURE HANDLING
+
+Never mark billing successful merely because a background job executed.
+
+Distinguish:
+
+- job started
+- calculation completed
+- invoice created
+- invoice finalized
+- invoice delivered
+- payment attempted
+- payment succeeded
+- Finance posting succeeded
+- customer notification delivered
+
+Each stage has its own state.
+
+---
+
+# 76. BILLING RECONCILIATION DASHBOARD
+
+Show:
+
+- Billing vs Payment
+- Billing vs Finance
+- Usage vs Billing
+- Subscription vs Entitlement
+- Invoice vs Payment
+- Refund vs Payment
+- Credit vs Invoice
+
+Highlight mismatches.
+
+Provide controlled resolution workflow.
+
+---
+
+# 77. CUSTOMER SELF-SERVICE
+
+Allow authorized customers to:
+
+- view plan
+- view invoices
+- download invoices
+- view billing history
+- update permitted billing details
+- request plan changes
+- cancel
+- renew
+- view usage
+- request refund/support
+- view credits
+- manage authorized billing contacts
+
+High-risk actions may require re-authentication/OTP/MFA.
+
+---
+
+# 78. BUSINESS CONTINUITY
+
+Billing must remain reliable during:
+
+- payment gateway outage
+- webhook outage
+- communication outage
+- usage service outage
+- temporary database issues
+- external provider failures
+
+Do not duplicate charges during retry/recovery.
+
+Use idempotency keys and unique billing-period constraints.
+
+---
+
+# 79. CONCURRENCY PROTECTION
+
+Protect against:
+
+- duplicate subscription creation
+- duplicate invoice creation
+- duplicate payment processing
+- duplicate webhook events
+- simultaneous plan changes
+- simultaneous cancellation
+- concurrent usage submission
+- duplicate retry jobs
+
+Use backend/database-level protection.
+
+Frontend validation alone is insufficient.
+
+---
+
+# 80. DATA MODEL
+
+Design a proper relational/domain model as appropriate.
+
+Core entities may include:
+
+- BillingAccount
+- BillingProfile
+- BillingContact
+- Subscription
+- SubscriptionVersion
+- SubscriptionItem
+- Plan
+- PlanVersion
+- PlanPrice
+- AddOn
+- AddOnPrice
+- Entitlement
+- BillingCycle
+- BillingSchedule
+- UsageMeter
+- UsageRecord
+- UsageAggregation
+- UsageCorrection
+- BillingCharge
+- BillingAdjustment
+- Invoice
+- InvoiceLine
+- CreditNote
+- DebitAdjustment
+- PaymentAttemptReference
+- PaymentReference
+- RefundReference
+- DunningCase
+- CollectionCase
+- SubscriptionChange
+- Proration
+- Renewal
+- Cancellation
+- Pause
+- Resume
+- BillingDispute
+- BillingDocument
+- TaxReference
+- CurrencyReference
+- PaymentTerm
+- BillingNotification
+- BillingRule
+- BillingApproval
+- BillingReconciliation
+- BillingAuditReference
+
+Reuse existing entities for:
+
+- User
+- Organization
+- Customer
+- Partner
+- Product
+- Service
+- Order
+- Contract
+- Payment
+- Finance
+- Communication
+- Document
+- Audit
+- Analytics
+
+Do not create duplicates.
+
+---
+
+# 81. DATA RETENTION
+
+Billing records often require long-term retention.
+
+Support:
+
+- retention policies
+- archival
+- legal hold
+- controlled deletion
+- financial record preservation
+- audit preservation
+
+Do not delete historical invoices simply because a subscription was cancelled.
+
+---
+
+# 82. MULTI-TENANCY
+
+Every record must respect organization boundaries.
+
+Ensure:
+
+- tenant isolation
+- organization isolation
+- role-based access
+- location scope
+- customer scope
+- enterprise account scope
+
+Test direct URL/API/search/export/AI access.
+
+---
+
+# 83. PERFORMANCE
+
+Design for large billing volumes.
+
+Support:
+
+- pagination
+- filtering
+- sorting
+- indexed searches
+- background invoice generation
+- batch processing
+- asynchronous usage aggregation
+- optimized queries
+- caching where appropriate
+- idempotent jobs
+- scalable queues
+
+Do not load thousands of invoices into the browser at once.
+
+---
+
+# 84. RESPONSIVE DESIGN
+
+The module must work across:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Billing operations may need responsive tables, cards, drawers and mobile-friendly approval actions.
+
+---
+
+# 85. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- semantic controls
+- screen readers
+- accessible forms
+- accessible tables
+- sufficient contrast
+- focus management
+- error announcements
+- clear labels
+- accessible dialogs
+
+---
+
+# 86. LOADING / EMPTY / ERROR STATES
+
+Every major page must have:
+
+- loading state
+- skeleton/loading indicator
+- empty state
+- error state
+- retry
+- permission-denied state
+- offline/degraded state where applicable
+
+Do not show blank pages.
+
+---
+
+# 87. NOTIFICATIONS
+
+Use the central notification system.
+
+Examples:
+
+- invoice created
+- invoice due
+- payment failed
+- subscription activated
+- subscription changed
+- renewal approaching
+- trial ending
+- cancellation
+- refund completed
+- credit issued
+- billing dispute
+- dunning started
+- suspension warning
+
+---
+
+# 88. REPORTING
+
+Provide:
+
+- billing report
+- invoice report
+- subscription report
+- renewal report
+- churn report
+- payment failure report
+- dunning report
+- collection report
+- usage report
+- credit/refund report
+- plan performance
+- customer billing report
+- enterprise billing report
+- reconciliation report
+
+Exports must respect permissions and sensitive-data policies.
+
+---
+
+# 89. SEED / DEMO DATA
+
+If the project uses mock/demo data, create realistic connected records.
+
+Include:
+
+- multiple billing accounts
+- individual customers
+- business customers
+- multiple plans
+- plan versions
+- active subscriptions
+- trial subscriptions
+- paused subscriptions
+- past-due subscriptions
+- cancelled subscriptions
+- add-ons
+- usage-based subscriptions
+- invoices
+- paid invoices
+- unpaid invoices
+- failed payments
+- credits
+- refunds
+- dunning records
+- renewals
+- billing disputes
+
+Do not use disconnected fake records.
+
+All demo data must respect the actual relationships.
+
+---
+
+# 90. TESTING
+
+Create tests for:
+
+### Subscription
+- create
+- activate
+- upgrade
+- downgrade
+- pause
+- resume
+- renew
+- cancel
+- expire
+
+### Billing
+- recurring billing
+- invoice generation
+- proration
+- usage billing
+- discount
+- tax reference
+- credit
+- debit adjustment
+
+### Payments
+- success
+- failure
+- retry
+- refund
+- duplicate event
+
+### Dunning
+- failed payment
+- retry
+- grace period
+- suspension
+- recovery
+
+### Security
+- cross-organization access
+- unauthorized invoice access
+- unauthorized refund
+- unauthorized credit
+- restricted billing information
+- API access
+- search leakage
+- export leakage
+- AI leakage
+
+### Concurrency
+- duplicate invoice
+- duplicate subscription
+- duplicate webhook
+- simultaneous cancellation
+- simultaneous upgrade
+
+---
+
+# 91. CRITICAL BUSINESS RULES
+
+These rules must be enforced in backend logic, not merely UI.
+
+1. Billing Account ≠ Customer.
+2. Subscription ≠ Customer.
+3. Subscription ≠ Order.
+4. Invoice ≠ Payment.
+5. Payment ≠ Revenue Recognition.
+6. Invoice amount ≠ Click revenue automatically.
+7. Customer payment ≠ Click revenue automatically.
+8. Partner earnings ≠ Click revenue.
+9. Commission ≠ Transaction Value.
+10. Tax ≠ Click revenue.
+11. Refund ≠ Credit Note automatically.
+12. Credit Note ≠ Refund.
+13. Payment failure ≠ subscription cancellation automatically.
+14. Subscription cancellation ≠ refund automatically.
+15. Payment success ≠ Finance posting automatically.
+16. Invoice generation ≠ invoice delivery.
+17. Invoice delivery ≠ invoice payment.
+18. Usage event ≠ billable charge automatically.
+19. Usage correction must be auditable.
+20. Plan changes must not rewrite historical subscription pricing.
+21. Finalized invoices must not be silently edited.
+22. High-value adjustments require approval.
+23. Sensitive billing information requires restricted access.
+24. Finance remains the accounting source of truth.
+25. Sales & Commerce remains the commercial transaction source of truth.
+26. Payment systems remain the payment-processing source of truth where applicable.
+27. CRM remains the customer relationship source of truth.
+28. Loyalty remains the loyalty ledger source of truth.
+29. Bookings remains the reservation source of truth.
+30. Services remains the service execution source of truth.
+31. Communications remains the communication-delivery source of truth.
+32. Trust, Safety & Fraud remains the fraud/risk investigation source of truth.
+33. AI recommendation ≠ approval.
+34. AI prediction ≠ financial fact.
+35. Partner ≠ Supplier.
+36. Partner ≠ Employee.
+37. Organization ≠ User.
+38. Subscription entitlement ≠ authorization.
+39. Suspension ≠ deletion.
+40. Cancellation must preserve history.
+41. Historical invoices must remain traceable.
+42. Duplicate billing must be prevented at backend/database level.
+43. Duplicate webhook events must be idempotent.
+44. Payment credentials must never be stored/exposed improperly.
+45. Click's role in each commercial model must be explicit.
+46. A subscription can create recurring billing, but accounting treatment remains a Finance responsibility.
+47. A billing dispute is not automatically proof that billing was incorrect.
+48. A failed payment is not automatically fraud.
+49. High usage is not automatically abuse.
+50. A refund request is not a completed refund.
+
+---
+
+# 92. CLICK-SPECIFIC COMMERCIAL MODEL
+
+Every subscription/billing relationship should identify:
+
+- Commercial Model
+- Seller/Provider
+- Billing Entity
+- Customer
+- Partner
+- Service/Product
+- Revenue Owner
+- Payment Processor
+- Settlement Model
+- Commission Model
+- Tax Responsibility
+- Refund Responsibility
+- Fulfillment Responsibility
+
+Possible commercial models:
+
+- Click-owned
+- Click-operated
+- Marketplace
+- Mediated
+- Partner-provided
+- Third-party fulfilled
+- Commission-based
+- Platform-fee
+- Subscription SaaS
+- Enterprise contract
+- Hybrid
+
+This prevents the Business OS from incorrectly treating every customer payment as Click revenue.
+
+---
+
+# 93. BILLING COMMAND CENTER FOR ADMINISTRATORS
+
+Create advanced operational views:
+
+### Today's Billing
+- invoices
+- payments
+- failures
+- retries
+- refunds
+- credits
+
+### Subscription Operations
+- activations
+- changes
+- renewals
+- cancellations
+- suspensions
+
+### Collection Operations
+- past due
+- dunning
+- recovery
+- escalations
+
+### System Health
+- invoice jobs
+- usage jobs
+- payment integrations
+- webhooks
+- queues
+- failures
+
+### Risk
+- unusual refunds
+- billing anomalies
+- duplicate billing
+- unusual subscription changes
+
+---
+
+# 94. BILLING CONFIGURATION CHANGE MANAGEMENT
+
+Every sensitive configuration change should support:
+
+**DRAFT → REVIEW → APPROVAL → SCHEDULE → APPLY → VERIFY → AUDIT**
+
+Examples:
+
+- plan price change
+- billing rule change
+- proration rule
+- retry rule
+- dunning rule
+- cancellation policy
+- refund policy
+- invoice numbering
+- tax configuration reference
+- payment integration
+
+---
+
+# 95. AI + AUTOMATION SAFETY
+
+AI and automation must never silently:
+
+- change billing rules
+- change prices
+- issue refunds
+- issue credits
+- approve adjustments
+- modify tax settings
+- change accounting
+- alter historical invoices
+- disable payment controls
+- bypass approvals
+- grant unrestricted entitlements
+
+For high-impact actions:
+
+**AI SUGGESTION → HUMAN REVIEW → APPROVAL → EXECUTION → AUDIT**
+
+---
+
+# 96. ADMINISTRATION BOUNDARY
+
+Billing-specific settings belong here.
+
+Global system settings remain in:
+
+**Administration & System Settings**
+
+Identity remains in:
+
+**Identity, Roles & Permissions**
+
+Finance remains:
+
+**Finance**
+
+Do not duplicate those administration systems.
+
+---
+
+# 97. FINAL SOURCE-OF-TRUTH ARCHITECTURE
+
+Use this model:
+
+**Identity & Permissions**
+→ Who can access billing
+
+**CRM**
+→ Who the customer is and the relationship
+
+**Sales & Commerce**
+→ What was commercially sold
+
+**Contracts**
+→ What was legally agreed
+
+**Billing & Subscription**
+→ How the commercial commitment is billed
+
+**Payment**
+→ How money was processed
+
+**Finance**
+→ How money is officially accounted for
+
+**Loyalty**
+→ Points/rewards
+
+**Bookings**
+→ Reservations
+
+**Services**
+→ Service execution
+
+**Communications**
+→ Billing communication delivery
+
+**Trust/Safety/Fraud**
+→ Billing fraud/risk investigation
+
+**Analytics & BI**
+→ Certified billing/subscription analytics
+
+**Audit**
+→ Independent audit/governance record
+
+---
+
+# 98. FINAL OPERATING MODEL
+
+The module must implement:
+
+**CUSTOMER/ORGANIZATION**
+
+↓
+
+**BILLING ACCOUNT**
+
+↓
+
+**PLAN / CONTRACT**
+
+↓
+
+**SUBSCRIPTION**
+
+↓
+
+**SUBSCRIPTION ITEMS**
+
+↓
+
+**BILLING SCHEDULE**
+
+↓
+
+**USAGE + RECURRING CHARGES**
+
+↓
+
+**PRICING + DISCOUNT + TAX REFERENCES**
+
+↓
+
+**INVOICE**
+
+↓
+
+**PAYMENT ATTEMPT**
+
+↓
+
+**PAYMENT**
+
+↓
+
+**FINANCE POSTING**
+
+↓
+
+**RENEWAL / CHANGE / CANCELLATION**
+
+↓
+
+**RECONCILIATION**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**OPTIMIZATION**
+
+---
+
+# 99. FINAL ARCHITECTURE PRINCIPLE
+
+The final module must follow:
+
+**COMMERCIAL COMMITMENT → SUBSCRIPTION → BILLING → INVOICE → COLLECTION → FINANCIAL POSTING → RECONCILIATION → CUSTOMER EXPERIENCE → ANALYSIS → IMPROVEMENT**
+
+And the strict domain separation must remain:
+
+**SALES = WHAT WAS SOLD**
+
+**BILLING = HOW IT IS BILLED**
+
+**PAYMENTS = HOW MONEY IS PROCESSED**
+
+**FINANCE = HOW MONEY IS ACCOUNTED FOR**
+
+**CRM = WHO THE CUSTOMER IS**
+
+**SUBSCRIPTIONS = WHAT RECURRING COMMITMENT IS ACTIVE**
+
+**ENTITLEMENTS = WHAT THE CUSTOMER IS ALLOWED TO USE**
+
+**ANALYTICS = WHAT THE BUSINESS LEARNS**
+
+---
+
+# 100. FINAL IMPLEMENTATION REQUIREMENT
+
+Build this as a **complete production-ready Business OS module**, not an MVP and not a visual prototype.
+
+Before coding:
+
+1. Inspect the existing architecture.
+2. Identify existing billing/payment/subscription/finance/sales/customer systems.
+3. Reuse them.
+4. Define source-of-truth boundaries.
+5. Reuse existing authentication and permissions.
+6. Reuse existing approval/workflow engines.
+7. Reuse existing notifications and communications.
+8. Reuse existing audit infrastructure.
+9. Reuse existing analytics infrastructure.
+10. Reuse existing API/integration infrastructure.
+11. Reuse existing document storage.
+12. Reuse existing design system.
+13. Build only the missing capabilities.
+14. Avoid duplicate records and duplicate business logic.
+15. Implement backend/database validation, not frontend-only validation.
+16. Add proper auditability.
+17. Add permission enforcement at API/backend/search/export/AI levels.
+18. Add loading, empty, error and permission states.
+19. Add realistic connected seed data.
+20. Test critical billing, subscription, payment, security, concurrency and reconciliation flows.
+21. Preserve existing functionality.
+22. Do not redesign unrelated modules.
+23. Do not break existing routes.
+24. Do not create duplicate APIs.
+25. Do not create duplicate payment systems.
+26. Do not create duplicate Finance records.
+27. Do not create duplicate Customer/Organization records.
+28. Keep the architecture ready for real payment gateways, production billing, enterprise contracts, usage metering and future Click services.
+
+The finished module must feel like a serious enterprise billing platform integrated into Click Business OS—not a basic SaaS subscription screen.
+
+**CORE PRINCIPLE:**
+
+> **BILLING & SUBSCRIPTION MANAGEMENT = THE CONTROLLED LAYER THAT TURNS APPROVED COMMERCIAL COMMITMENTS INTO RECURRING BILLING, INVOICES, COLLECTION WORKFLOWS AND SUBSCRIPTION ENTITLEMENTS, WHILE FINANCE REMAINS THE OFFICIAL ACCOUNTING SOURCE OF TRUTH.**
