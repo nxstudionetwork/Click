@@ -21,8 +21,8 @@ function Load({ q, children }: { q: any; children: () => React.ReactNode }) {
   if (q.error) return <QueryError error={q.error} />;
   return <>{children()}</>;
 }
-const tone = (s: string) => (['healthy', 'loyal', 'active', 'retained', 'completed', 'merged', 'positive', 'green', 'reactivated'].includes(s) ? 'approved'
-  : ['at_risk', 'churned', 'lost', 'rejected', 'negative', 'red', 'declined'].includes(s) ? 'rejected' : 'pending');
+const tone = (s: string) => (['healthy', 'stable', 'done', 'loyal', 'active', 'retained', 'completed', 'merged', 'positive', 'green', 'reactivated'].includes(s) ? 'approved'
+  : ['at_risk', 'critical', 'churned', 'lost', 'rejected', 'negative', 'red', 'declined', 'suspended', 'restricted', 'deactivated'].includes(s) ? 'rejected' : 'pending');
 function useOpen() {
   const [params, setParams] = useSearchParams();
   return { params, open: params.get('open'), show: (id: string) => setParams({ open: id }), close: () => setParams({}) };
@@ -56,7 +56,7 @@ export function Customers() {
       <select className="field__input" aria-label="Lifecycle" value={f.lifecycle} onChange={(e) => setF({ ...f, lifecycle: e.target.value, page: 1 })}><option value="">Any lifecycle</option>
         {LIFECYCLE.map((s) => <option key={s} value={s}>{humanize(s)}</option>)}</select>
       <select className="field__input" aria-label="Health" value={f.band} onChange={(e) => setF({ ...f, band: e.target.value, page: 1 })}><option value="">Any health</option>
-        {['healthy', 'watch', 'at_risk', 'unknown'].map((s) => <option key={s} value={s}>{humanize(s)}</option>)}</select>
+        {['healthy', 'stable', 'attention', 'at_risk', 'critical', 'unknown'].map((s) => <option key={s} value={s}>{humanize(s)}</option>)}</select>
       <select className="field__input" aria-label="Sort" value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })}><option value="">Newest</option><option value="value">Highest value</option></select></div>
       <Load q={q}>{() => <><DataTable rows={q.data.results} onRow={(c: any) => o.show(c.code)} empty="No customers" columns={[
         { key: 'n', label: 'Customer', render: (c: any) => <><strong>{c.name}</strong><div className="xs muted mono">{c.code} · {c.email || c.phone}</div></> },
@@ -79,13 +79,17 @@ function Customer360({ code, onClose }: { code: string; onClose: () => void }) {
     <div className="row row--wrap">{d.lifecycle && <Status value={tone(d.lifecycle)} label={humanize(d.lifecycle)} />}<Status value={tone(d.band)} label={`Health ${d.health ?? '—'}`} />
       <span className="small muted">{rev && !rev.error ? `${rev.email} · ${rev.phone}` : `${d.email} · ${d.phone}`} · joined {fmtDate(d.joined)} · {d.language}</span>
       {d.masked && !rev && <Button size="sm" variant="ghost" onClick={() => void reveal()}>Reveal contact</Button>}
+      {d.types.map((t: string) => <span key={t} className="chip">{humanize(t)}</span>)}
+      {d.relationshipStatus !== 'active' && <Status value="rejected" label={`${humanize(d.relationshipStatus)}${d.statusReason ? ` — ${d.statusReason}` : ''}`} />}
       {d.mergedInto && <span className="chip">Merged into {d.mergedInto}</span>}{d.linkedProfiles.length > 0 && <span className="chip">Linked: {d.linkedProfiles.join(', ')}</span>}</div>
     {rev?.error && <Alert tone="error">{rev.error}</Alert>}
     <Kpis items={[{ label: 'Orders', value: d.commerce.orders, hint: `${d.commerce.cancelled} cancelled · ${d.commerce.returns} returns` }, { label: 'Lifetime value', value: money(d.commerce.lifetimeValue) },
       { label: 'Last order', value: fmtDate(d.commerce.lastOrderAt) }, { label: 'Open support tickets', value: d.support.open ?? '—' }, { label: 'Reward points', value: d.rewards.points }]} />
     <Tabs value={tab} onChange={setTab} items={[{ value: 'overview', label: 'Overview' }, { value: 'timeline', label: 'Timeline' }, { value: 'relationship', label: 'Interactions & feedback' },
-      ...(d.consent ? [{ value: 'privacy', label: 'Consent & privacy' }] : [])]} />
+      { value: 'work', label: `Tasks & notes (${d.tasks.length})` }, ...(d.consent ? [{ value: 'privacy', label: 'Consent & privacy' }] : [])]} />
     {tab === 'overview' && <div className="stack">
+      <Card title={`Onboarding · ${d.onboarding.done} / ${d.onboarding.total}`}><div className="row row--wrap">{d.onboarding.steps.map((s: any) => <span key={s.key} className="chip"
+        style={{ opacity: s.done ? 1 : 0.55 }}>{s.done ? '✓' : '○'} {s.label}</span>)}</div>{d.onboarding.dropOff && <p className="xs muted">Next step: {d.onboarding.dropOff}</p>}</Card>
       <Card title="Why this health score" actions={<Button size="sm" variant="ghost" loading={recompute.isPending} onClick={() => recompute.mutate(undefined)}>Recompute</Button>}>
         {d.healthDetail ? (d.healthDetail.factors.length ? <ul className="small">{d.healthDetail.factors.map((f: any) => <li key={f.factor}>{f.points > 0 ? '+' : ''}{f.points} {f.reason} <span className="xs muted">({f.source})</span></li>)}</ul>
           : <p className="small muted">Not enough data for a score.</p>) : <p className="small muted">Not computed yet.</p>}</Card>
@@ -102,6 +106,15 @@ function Customer360({ code, onClose }: { code: string; onClose: () => void }) {
         { key: 'r', label: 'Ticket', render: (t: any) => <><span className="mono">{t.reference}</span> {t.subject}</> }, { key: 's', label: 'Status', render: (t: any) => humanize(t.status) },
         { key: 'a', label: 'Opened', render: (t: any) => fmtDate(t.at) }]} /></Card>}
     </div>}
+    {tab === 'work' && <div className="stack">
+      <div className="row row--wrap"><Button size="sm" onClick={() => setDlg('task')}>New task</Button><Button size="sm" variant="outline" onClick={() => setDlg('note')}>Add note</Button>
+        <Button size="sm" variant="outline" onClick={() => setDlg('owner')}>Assign owner</Button><Button size="sm" variant="ghost" onClick={() => setDlg('status')}>Change relationship status</Button></div>
+      {d.owners.length > 0 && <p className="small">Owners: {d.owners.map((o: any) => `${o.roleLabel}: ${o.user}`).join(' · ')}</p>}
+      <Card title="Open tasks" flush><DataTable rows={d.tasks} empty="No open tasks" columns={[{ key: 't', label: 'Task', render: (t: any) => <><strong>{t.title}</strong><div className="xs muted">{t.kindLabel}</div></> },
+        { key: 'd', label: 'Due', render: (t: any) => <span style={{ color: t.overdue ? 'var(--c-danger)' : undefined }}>{fmtDateTime(t.dueAt)}</span> }, { key: 'o', label: 'Owner', render: (t: any) => t.owner }]} /></Card>
+      <Card title="Notes" flush><DataTable rows={d.notes} empty="No notes" columns={[{ key: 'b', label: 'Note', render: (n: any) => <span className="small">{n.body}</span> },
+        { key: 'c', label: '', render: (n: any) => n.confidentiality === 'confidential' && <span className="chip">Confidential</span> },
+        { key: 'a', label: 'By', render: (n: any) => <span className="xs">{n.author} · {fmtDateTime(n.at)}</span> }]} /></Card></div>}
     {tab === 'timeline' && <Card flush><DataTable rows={d.timeline.map((e: any, i: number) => ({ ...e, id: String(i) }))} empty="Nothing yet" columns={[
       { key: 'a', label: 'When', render: (e: any) => <span className="xs">{fmtDateTime(e.at)}</span> }, { key: 'k', label: 'Type', render: (e: any) => <span className="chip">{e.kind}</span> },
       { key: 't', label: 'What', render: (e: any) => <>{e.title}<div className="xs muted">{e.detail}</div></> }]} /></Card>}
@@ -126,6 +139,13 @@ function Customer360({ code, onClose }: { code: string; onClose: () => void }) {
       {d.privacy?.length > 0 && <Card title="Privacy requests" flush><DataTable rows={d.privacy.map((p: any) => ({ ...p, id: p.number }))} columns={[
         { key: 'n', label: 'Request', render: (p: any) => <><span className="mono">{p.number}</span> {humanize(p.kind)}</> }, { key: 's', label: 'Status', render: (p: any) => humanize(p.status) },
         { key: 'd', label: 'Due', render: (p: any) => fmtDate(p.dueOn) }]} /></Card>}</div>}
+    {dlg === 'task' && <TaskForm path={`customers/${code}/tasks`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
+    {dlg === 'note' && <NoteForm path={`customers/${code}/notes`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
+    {dlg === 'owner' && <OwnerForm path={`customers/${code}/owners`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
+    {dlg === 'status' && <FormDialog title="Relationship status" onClose={() => setDlg('')} initial={{ status: d.relationshipStatus }}
+      intro={<p className="small muted">This is the CRM relationship status, not the customer's login. A reason is required and the change is recorded.</p>} fields={[
+        { name: 'status', label: 'Status', type: 'select', options: ['active', 'inactive', 'suspended', 'restricted', 'deactivated'].map((v) => ({ value: v, label: humanize(v) })) },
+        { name: 'reason', label: 'Reason', required: true }]} onSubmit={(v) => crm.post(`customers/${code}/status`, v)} onDone={() => void q.refetch()} />}
     {dlg === 'interaction' && <FormDialog title="Log interaction" onClose={() => setDlg('')} initial={{ channel: 'call', direction: 'outbound' }} fields={[
       { name: 'channel', label: 'Channel', type: 'select', half: true, options: ['call', 'email', 'chat', 'whatsapp', 'sms', 'visit', 'app', 'meeting', 'social', 'other'].map((v) => ({ value: v, label: humanize(v) })) },
       { name: 'direction', label: 'Direction', type: 'select', half: true, options: [{ value: 'outbound', label: 'Outbound' }, { value: 'inbound', label: 'Inbound' }] },
@@ -169,7 +189,17 @@ function Account360({ id, onClose }: { id: string; onClose: () => void }) {
   return <Dialog title={d ? `${d.name} · ${d.number}` : 'Account'} wide onClose={onClose}><Load q={q}>{() => <div className="stack">
     <div className="row row--wrap"><span className="small muted">{humanize(d.segment)} · {d.owner} · {d.city}</span>{d.relationships.map((r: any) => <span key={r.kind} className="chip">{r.kind}</span>)}</div>
     {d.orders && <Kpis items={[{ label: 'Sales orders', value: d.orders.count }, { label: 'Order value', value: money(d.orders.value) }, { label: 'Open opportunities', value: d.opportunities?.filter((x: any) => x.status === 'open').length ?? '—' }]} />}
-    <div className="row"><Button size="sm" onClick={() => setDlg('interaction')}>Log interaction</Button><Button size="sm" variant="outline" onClick={() => setDlg('plan')}>New account plan</Button></div>
+    <div className="row row--wrap"><Button size="sm" onClick={() => setDlg('interaction')}>Log interaction</Button><Button size="sm" variant="outline" onClick={() => setDlg('plan')}>New account plan</Button>
+      <Button size="sm" variant="outline" onClick={() => setDlg('task')}>New task</Button><Button size="sm" variant="outline" onClick={() => setDlg('note')}>Add note</Button>
+      <Button size="sm" variant="outline" onClick={() => setDlg('owner')}>Assign owner</Button></div>
+    <Card title="Relationship owners" flush><DataTable rows={[...d.owners, ...d.ownerHistory]} empty="No owners assigned" columns={[{ key: 'r', label: 'Role', render: (o: any) => o.roleLabel },
+      { key: 'u', label: 'Person', render: (o: any) => o.user }, { key: 's', label: 'Period', render: (o: any) => <span className="xs">{fmtDate(o.since)} – {o.until ? fmtDate(o.until) : 'now'}</span> }]} /></Card>
+    {d.tasks.length > 0 && <Card title="Open tasks" flush><DataTable rows={d.tasks} columns={[{ key: 't', label: 'Task', render: (t: any) => t.title }, { key: 'd', label: 'Due', render: (t: any) => fmtDateTime(t.dueAt) }]} /></Card>}
+    {d.notes.length > 0 && <Card title="Notes" flush><DataTable rows={d.notes} columns={[{ key: 'b', label: 'Note', render: (n: any) => <span className="small">{n.body}</span> },
+      { key: 'a', label: 'By', render: (n: any) => <span className="xs">{n.author}{n.confidentiality === 'confidential' ? ' · confidential' : ''}</span> }]} /></Card>}
+    {dlg === 'task' && <TaskForm path={`accounts/${id}/tasks`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
+    {dlg === 'note' && <NoteForm path={`accounts/${id}/notes`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
+    {dlg === 'owner' && <OwnerForm path={`accounts/${id}/owners`} onClose={() => setDlg('')} onDone={() => void q.refetch()} />}
     <Card title="Contacts & buying roles" flush><DataTable rows={d.contacts} empty="No contacts on the organization record" columns={[{ key: 'n', label: 'Name', render: (c: any) => <>{c.name}<div className="xs muted">{c.designation}</div></> },
       { key: 'r', label: 'Roles', render: (c: any) => <span className="xs">{c.roles.join(', ') || '—'}</span> }, { key: 'c', label: 'Contact', render: (c: any) => <span className="xs">{c.email} {c.phone}</span> }]} /></Card>
     <Card title="Account plans" flush><DataTable rows={d.plans} empty="No account plan" columns={[{ key: 't', label: 'Plan', render: (p: any) => <><strong>{p.title}</strong><div className="xs muted">{p.objectives.length} objectives</div></> },
@@ -342,7 +372,50 @@ export function Analytics() {
         <Card title="Retention outcomes" flush><DataTable rows={d.retention.map((r: any, i: number) => ({ ...r, id: String(i) }))} empty="No cases" columns={[{ key: 'k', label: 'Kind', render: (r: any) => humanize(r.kind) },
           { key: 's', label: 'Status', render: (r: any) => humanize(r.status) }, { key: 'n', label: 'Cases', num: true, render: (r: any) => r.n }]} /></Card>
         <Card title="Interactions (30 days)" flush><DataTable rows={d.interactions30d.map((r: any) => ({ ...r, id: r.channel }))} empty="None" columns={[{ key: 'c', label: 'Channel', render: (r: any) => humanize(r.channel) }, { key: 'n', label: 'Count', num: true, render: (r: any) => r.n }]} /></Card></div>
+      <Card title="Where customers struggle (30 days)" flush><DataTable rows={d.friction.map((r: any) => ({ ...r, id: r.key }))} columns={[{ key: 'l', label: 'Signal', render: (r: any) => r.label },
+        { key: 'n', label: 'Count', num: true, render: (r: any) => r.count }]} /></Card>
+      <Card title={`Health score definition (${d.scoreDefinition.version})`}><p className="small">Inputs: {d.scoreDefinition.inputs.join(', ')}.</p>
+        <p className="xs muted">Bands: {Object.entries(d.scoreDefinition.bands).map(([k, v]) => `${humanize(k)} ${v}`).join(' · ')}. {d.scoreDefinition.note}</p></Card>
       <p className="xs muted">{d.note}</p></div>; }}</Load></>;
+}
+
+function TaskForm({ path, onClose, onDone }: { path: string; onClose: () => void; onDone: () => void }) {
+  return <FormDialog title="New task" onClose={onClose} initial={{ kind: 'follow_up', priority: 'medium' }} fields={[
+    { name: 'kind', label: 'Kind', type: 'select', half: true, options: [['follow_up', 'Follow-up'], ['review', 'Customer review'], ['renewal', 'Renewal reminder'], ['risk_review', 'Risk review'],
+      ['account_review', 'Account review'], ['feedback', 'Feedback follow-up'], ['recovery', 'Service recovery'], ['onboarding', 'Onboarding']].map(([v, l]) => ({ value: v!, label: l! })) },
+    { name: 'priority', label: 'Priority', type: 'select', half: true, options: ['low', 'medium', 'high'].map((v) => ({ value: v, label: humanize(v) })) },
+    { name: 'title', label: 'Title', required: true }, { name: 'due_at', label: 'Due', type: 'datetime-local', required: true }]} onSubmit={(v) => crm.post(path, v)} onDone={onDone} />;
+}
+
+function NoteForm({ path, onClose, onDone }: { path: string; onClose: () => void; onDone: () => void }) {
+  return <FormDialog title="Add note" onClose={onClose} initial={{ confidentiality: 'normal' }} fields={[{ name: 'body', label: 'Note', type: 'textarea', required: true },
+    { name: 'confidentiality', label: 'Visibility', type: 'select', options: [{ value: 'normal', label: 'Normal' }, { value: 'confidential', label: 'Confidential (restricted)' }] }]}
+    onSubmit={(v) => crm.post(path, v)} onDone={onDone} />;
+}
+
+function OwnerForm({ path, onClose, onDone }: { path: string; onClose: () => void; onDone: () => void }) {
+  const people = useQuery<any>({ queryKey: ['os', 'people-picker'], queryFn: () => crm.get('owners-picker') });
+  return <FormDialog title="Assign owner" onClose={onClose} initial={{ role: 'primary' }}
+    intro={<p className="small muted">The previous owner in this role is ended (kept in history), not overwritten.</p>} fields={[
+      { name: 'role', label: 'Role', type: 'select', half: true, options: [['primary', 'Primary owner'], ['backup', 'Backup owner'], ['sales', 'Sales owner'], ['success', 'Customer success owner'], ['support', 'Support owner']].map(([v, l]) => ({ value: v!, label: l! })) },
+      { name: 'user_id', label: 'Person', type: 'select', required: true, half: true, options: (people.data?.results ?? []).map((u: any) => ({ value: u.id, label: u.name })) },
+      { name: 'reason', label: 'Reason' }]} onSubmit={(v) => crm.post(path, v)} onDone={onDone} />;
+}
+
+export function Tasks() {
+  const [f, setF] = useState({ status: 'open', mine: '', page: 1 });
+  const q = useC('tasks', { status: f.status, mine: f.mine || undefined, page: f.page });
+  const act = useAction((v: any) => crm.post(`tasks/${v.id}/${v.a}`, { outcome: v.outcome ?? '' }), [CK], 'Done');
+  return <>{CT('Follow-ups & calendar', 'Follow-ups, reviews, renewals and recovery tasks, in due-date order.')}
+    <div className="toolbar"><Tabs value={f.status} onChange={(v) => setF({ ...f, status: v, page: 1 })} items={[{ value: 'open', label: 'Open' }, { value: 'done', label: 'Done' }, { value: 'cancelled', label: 'Cancelled' }]} />
+      <label className="row small"><input type="checkbox" checked={!!f.mine} onChange={(e) => setF({ ...f, mine: e.target.checked ? '1' : '', page: 1 })} /> Mine only</label></div>
+    <Card flush><Load q={q}>{() => <><DataTable rows={q.data.results} empty="No tasks" columns={[
+      { key: 't', label: 'Task', render: (t: any) => <><strong>{t.title}</strong><div className="xs muted">{t.kindLabel} · {t.customer ?? t.account ?? ''}</div></> },
+      { key: 'd', label: 'Due', render: (t: any) => <span style={{ color: t.overdue ? 'var(--c-danger)' : undefined }}>{fmtDateTime(t.dueAt)}{t.overdue ? ' (overdue)' : ''}</span> },
+      { key: 'p', label: 'Priority', render: (t: any) => humanize(t.priority) }, { key: 'o', label: 'Owner', render: (t: any) => t.owner },
+      { key: 'a', label: '', render: (t: any) => t.status === 'open' && <span className="row" style={{ gap: 4 }}><Button size="sm" variant="outline" onClick={() => act.mutate({ id: t.id, a: 'done' })}>Done</Button>
+        <Button size="sm" variant="ghost" onClick={() => act.mutate({ id: t.id, a: 'cancel' })}>Cancel</Button></span> }]} />
+      <Pager page={q.data.page} hasNext={q.data.hasNext} count={q.data.count} onPage={(p) => setF({ ...f, page: p })} /></>}</Load></Card></>;
 }
 
 export function Settings() {

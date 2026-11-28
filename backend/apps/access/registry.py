@@ -161,6 +161,7 @@ MODULES: tuple[Module, ...] = (
            "live", path="/crm",
            resources=(R("customer", "Customer 360", ("view", "edit", "export")),
                       R("contact_info", "Customer contact details (unmasked)", VIEW, sensitive=True),
+                      R("note_confidential", "Confidential CRM notes", VIEW, sensitive=True),
                       R("account", "Accounts, contacts & account plans", ("view", "edit")),
                       R("activity", "Interactions & activities", ("view", "create")),
                       R("segment", "Segments", ("view", "manage")),

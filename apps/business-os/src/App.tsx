@@ -164,6 +164,7 @@ const CrPrivacy = lazyPage(pCrm, 'Privacy');
 const CrQuality = lazyPage(pCrm, 'Quality');
 const CrAnalytics = lazyPage(pCrm, 'Analytics');
 const CrSettings = lazyPage(pCrm, 'Settings');
+const CrTasks = lazyPage(pCrm, 'Tasks');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -349,6 +350,7 @@ export function App() {
           <Route path="quality" element={<RequirePerm any={['crm.quality.view']}><CrQuality /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['crm.analytics.view']}><CrAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['crm.settings.view']}><CrSettings /></RequirePerm>} />
+          <Route path="tasks" element={<RequirePerm any={['crm.activity.view']}><CrTasks /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />

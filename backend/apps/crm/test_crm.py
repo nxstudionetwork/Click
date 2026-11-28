@@ -135,3 +135,38 @@ def test_permission_boundaries(os_seed):
     assert neel.get(f"{C}/accounts").status_code == 200 and neel.get(f"{C}/privacy").status_code == 403
     assert "consent" not in ok(neel.get(f"{C}/customers/{c.customer_code}"))
     assert CustomerHealth.objects.count() >= 0
+
+
+def test_tasks_notes_owners_status_and_onboarding(os_seed):
+    from apps.crm.models import AccountOwner, CrmNote
+    from apps.sales.models import Account
+    from apps.users.models import User
+
+    c = customer_with_orders("tasks@example.com", n=1)
+    gaurav, zoya, rhea = signed_in("gaurav.mehta@click.dev"), signed_in("zoya.ahmed@click.dev"), signed_in("rhea.das@click.dev")
+    t = ok(gaurav.post(f"{C}/customers/{c.customer_code}/tasks", {"kind": "follow_up", "title": "Call back", "dueAt": "2026-12-01T10:00:00Z"}, format="json"), 201)
+    assert any(x["id"] == t["id"] for x in ok(gaurav.get(f"{C}/tasks?mine=1"))["results"])
+    ok(gaurav.post(f"{C}/tasks/{t['id']}/done", {"outcome": "Spoke to customer"}, format="json"))
+    assert gaurav.post(f"{C}/tasks/{t['id']}/done", format="json").status_code == 409
+    # confidential notes: hidden from others without the sensitive permission, visible to the author
+    ok(zoya.post(f"{C}/customers/{c.customer_code}/notes", {"body": "Sensitive context", "confidentiality": "confidential"}, format="json"), 201)
+    ok(gaurav.post(f"{C}/customers/{c.customer_code}/notes", {"body": "Prefers evenings"}, format="json"), 201)
+    seen = [n["body"] for n in ok(gaurav.get(f"{C}/customers/{c.customer_code}"))["notes"]]
+    assert "Prefers evenings" in seen and "Sensitive context" not in seen
+    assert "Sensitive context" in [n["body"] for n in ok(rhea.get(f"{C}/customers/{c.customer_code}"))["notes"]]
+    assert CrmNote.objects.count() == 2
+    # owners: history kept
+    acc = Account.objects.get(external__legal_name="Sunrise Hospitality Pvt Ltd")
+    u1, u2 = User.objects.get(email="gaurav.mehta@click.dev"), User.objects.get(email="neel.bose@click.dev")
+    ok(rhea.post(f"{C}/accounts/{acc.pk}/owners", {"role": "primary", "userId": str(u1.pk)}, format="json"), 201)
+    ok(rhea.post(f"{C}/accounts/{acc.pk}/owners", {"role": "primary", "userId": str(u2.pk), "reason": "Rebalanced"}, format="json"), 201)
+    assert AccountOwner.objects.filter(account=acc, role="primary").count() == 2
+    assert AccountOwner.objects.filter(account=acc, role="primary", ends_on__isnull=True).get().user == u2
+    # relationship status needs a reason; 360 carries onboarding, types and the score definition
+    assert gaurav.post(f"{C}/customers/{c.customer_code}/status", {"status": "restricted"}, format="json").status_code == 400
+    ok(gaurav.post(f"{C}/customers/{c.customer_code}/status", {"status": "restricted", "reason": "Disputed charges under review"}, format="json"))
+    d = ok(gaurav.get(f"{C}/customers/{c.customer_code}"))
+    assert d["relationshipStatus"] == "restricted" and d["onboarding"]["steps"][-1]["done"] is True and "individual" in d["types"]
+    assert d["scoreDefinition"]["version"] == "v2"
+    a = ok(rhea.get(f"{C}/analytics"))
+    assert {"payment_failures", "repeat_support"} <= {r["key"] for r in a["friction"]}

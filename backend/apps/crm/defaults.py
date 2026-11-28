@@ -15,7 +15,7 @@ def _actions(module, actions=None):
 
 def roles():
     allp = [(c, "organization") for c in _actions("crm")]
-    view = [(c, "organization") for c in _actions("crm", {"view"}) if c != "crm.contact_info.view"]
+    view = [(c, "organization") for c in _actions("crm", {"view"}) if c not in ("crm.contact_info.view", "crm.note_confidential.view")]  # sensitive: granted explicitly
     res = lambda *pairs: [(f"crm.{r}.{a}", "organization") for r, acts in pairs for a in acts.split(",")]  # noqa: E731
     return [
         {"key": "crm-director", "name": "Customer / CRM Director", "priority": 40, "audience": "employee",
@@ -30,7 +30,8 @@ def roles():
                        ("retention", "view,manage")), "widgets": ["my_work"]},
         {"key": "privacy-officer", "name": "Privacy Officer", "priority": 45, "audience": "employee",
          "description": "Consent records and data-subject requests; may see unmasked contact details (every reveal is recorded).",
-         "grants": res(("customer", "view"), ("contact_info", "view"), ("consent", "view,manage"), ("quality", "view")), "widgets": ["alerts"]},
+         "grants": res(("customer", "view"), ("contact_info", "view"), ("note_confidential", "view"), ("activity", "view,create"), ("consent", "view,manage"),
+                       ("quality", "view")), "widgets": ["alerts"]},
         {"key": "crm-analyst", "name": "CRM Analyst", "priority": 58, "audience": "employee",
          "description": "Analytics and segments (read) and exports with masked contacts.", "grants": view + res(("analytics", "export"), ("customer", "export")),
          "widgets": []},

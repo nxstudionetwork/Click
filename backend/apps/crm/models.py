@@ -84,7 +84,13 @@ class CustomerHealth(BaseModel):
     organization = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="+")
     customer = models.OneToOneField(CUSTOMER, on_delete=models.CASCADE, related_name="crm_health")
     score = models.PositiveSmallIntegerField(null=True, blank=True, help_text="Blank when there is not enough data.")
-    band = models.CharField(max_length=10, choices=[("healthy", "Healthy"), ("watch", "Watch"), ("at_risk", "At risk"), ("unknown", "Not enough data")], default="unknown")
+    band = models.CharField(max_length=10, choices=[("healthy", "Healthy"), ("stable", "Stable"), ("attention", "Attention needed"), ("at_risk", "At risk"),
+                                                    ("critical", "Critical"), ("unknown", "Not enough data")], default="unknown")
+    score_version = models.CharField(max_length=10, default="v2", help_text="Scoring definition used (crm.core.SCORE_DEFINITION).")
+    status = models.CharField(max_length=12, choices=[("active", "Active"), ("inactive", "Inactive"), ("suspended", "Suspended"), ("restricted", "Restricted"),
+                                                      ("deactivated", "Deactivated")], default="active",
+                              help_text="Relationship status (not the login account). Changed only with a reason; audited.")
+    status_reason = models.CharField(max_length=300, blank=True)
     lifecycle = models.CharField(max_length=12, choices=[("prospect", "Prospect"), ("new", "New"), ("active", "Active"), ("loyal", "Loyal"), ("at_risk", "At risk"),
                                                          ("churned", "Churned"), ("reactivated", "Reactivated")], default="prospect")
     previous_lifecycle = models.CharField(max_length=12, blank=True)
@@ -225,3 +231,60 @@ class AccountPlan(BaseModel):
 
     class Meta:
         ordering = ["next_review_on"]
+
+
+class CrmTask(BaseModel):
+    """Follow-ups, reviews, renewals, risk reviews and service-recovery tasks owned by a person."""
+    KINDS = [("follow_up", "Follow-up"), ("review", "Customer review"), ("renewal", "Renewal reminder"), ("risk_review", "Risk review"),
+             ("account_review", "Account review"), ("feedback", "Feedback follow-up"), ("recovery", "Service recovery"), ("onboarding", "Onboarding")]
+    organization = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="+")
+    kind = models.CharField(max_length=14, choices=KINDS)
+    title = models.CharField(max_length=200)
+    customer = models.ForeignKey(CUSTOMER, on_delete=models.CASCADE, null=True, blank=True, related_name="crm_tasks")
+    account = models.ForeignKey("sales.Account", on_delete=models.CASCADE, null=True, blank=True, related_name="crm_tasks")
+    related_type = models.CharField(max_length=40, blank=True)
+    related_id = models.CharField(max_length=64, blank=True)
+    due_at = models.DateTimeField()
+    priority = models.CharField(max_length=6, choices=[("low", "Low"), ("medium", "Medium"), ("high", "High")], default="medium")
+    status = models.CharField(max_length=10, choices=[("open", "Open"), ("done", "Done"), ("cancelled", "Cancelled")], default="open")
+    outcome = models.CharField(max_length=300, blank=True)
+    owner = models.ForeignKey(USER, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    created_by = models.ForeignKey(USER, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    done_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["due_at"]
+        indexes = [models.Index(fields=["organization", "status", "due_at"], name="crm_task_due_idx")]
+
+
+class CrmNote(BaseModel):
+    """Notes. Confidential notes are visible only to their author and people with crm.note_confidential.view."""
+    organization = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="+")
+    customer = models.ForeignKey(CUSTOMER, on_delete=models.CASCADE, null=True, blank=True, related_name="crm_notes")
+    account = models.ForeignKey("sales.Account", on_delete=models.CASCADE, null=True, blank=True, related_name="crm_notes")
+    body = models.TextField()
+    category = models.CharField(max_length=20, blank=True)
+    confidentiality = models.CharField(max_length=12, choices=[("normal", "Normal"), ("confidential", "Confidential")], default="normal")
+    related_type = models.CharField(max_length=40, blank=True)
+    related_id = models.CharField(max_length=64, blank=True)
+    author = models.ForeignKey(USER, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+class AccountOwner(BaseModel):
+    """Who owns a managed relationship. A change ends the old assignment (history kept), never overwrites it."""
+    ROLES = [("primary", "Primary owner"), ("backup", "Backup owner"), ("sales", "Sales owner"), ("success", "Customer success owner"), ("support", "Support owner")]
+    organization = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="+")
+    account = models.ForeignKey("sales.Account", on_delete=models.CASCADE, null=True, blank=True, related_name="crm_owners")
+    customer = models.ForeignKey(CUSTOMER, on_delete=models.CASCADE, null=True, blank=True, related_name="crm_owners")
+    role = models.CharField(max_length=8, choices=ROLES)
+    user = models.ForeignKey(USER, on_delete=models.PROTECT, related_name="+")
+    starts_on = models.DateField()
+    ends_on = models.DateField(null=True, blank=True)
+    assigned_by = models.ForeignKey(USER, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    reason = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["-starts_on"]

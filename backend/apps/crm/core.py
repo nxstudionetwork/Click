@@ -106,6 +106,82 @@ def _stats(customer):
             "avg_rating": customer.reviews.aggregate(r=Avg("rating"))["r"]}
 
 
+SCORE_DEFINITION = {
+    "version": "v2", "base": 50, "range": "0-100",
+    "inputs": ["recency of last order", "orders in 180 days", "other Click services used", "open support tickets", "cancellations and returns",
+               "average rating given"],
+    "bands": {"healthy": ">= 75", "stable": "60-74", "attention": "45-59", "at_risk": "30-44", "critical": "< 30", "unknown": "no orders or bookings yet"},
+    "note": "Each point carries its reason and source. A score prioritises attention; it is never a decision about the customer.",
+}
+
+
+def band_for(score):
+    if score is None:
+        return "unknown"
+    return "healthy" if score >= 75 else "stable" if score >= 60 else "attention" if score >= 45 else "at_risk" if score >= 30 else "critical"
+
+
+def customer_types(customer, h, has_subscription=False) -> list[str]:
+    """Customer types derived from records (never from the login account)."""
+    out = ["individual"]
+    if has_subscription:
+        out.append("subscriber")
+    if customer.reward_transactions.exists():
+        out.append("member")
+    if h and h.lifecycle == "prospect":
+        out.append("prospect")
+    if h and h.lifetime_value and h.lifetime_value >= 10000:
+        out.append("high_value")
+    if h and h.lifecycle == "churned":
+        out.append("dormant")
+    return out
+
+
+def onboarding(customer) -> dict:
+    u = customer.user
+    steps = [("account", "Account created", True), ("name", "Name added", bool(u.full_name)), ("phone", "Phone verified", bool(getattr(u, "phone_verified", False))),
+             ("email", "Email added", bool(u.email)), ("location", "Address saved", customer.addresses.exists()),
+             ("first_order", "First order", customer.orders.exclude(status__in=["cancelled", "awaiting_payment"]).exists())]
+    done = sum(1 for *_, ok in steps if ok)
+    return {"steps": [{"key": k, "label": label, "done": ok} for k, label, ok in steps], "done": done, "total": len(steps),
+            "drop_off": next((label for _, label, ok in steps if not ok), None)}
+
+
+def set_status(request, ctx, customer, status: str, reason: str) -> CustomerHealth:
+    ctx.require("crm.customer.edit")
+    if status not in dict(CustomerHealth._meta.get_field("status").choices):
+        raise DomainError("Unknown status.", code="validation_error")
+    if not reason.strip():
+        raise DomainError("Give the reason.", code="validation_error", details={"reason": ["Required."]})
+    h, _ = CustomerHealth.objects.get_or_create(customer=customer, defaults={"organization": ctx.organization})
+    old, h.status, h.status_reason = h.status, status, reason[:300]
+    h.save(update_fields=["status", "status_reason", "updated_at"])
+    record(request, "crm.customer.status", category="data", module="crm", resource=customer, old={"status": old}, new={"status": status, "reason": reason[:200]})
+    return h
+
+
+def assign_owner(request, ctx, *, role, user_id, account=None, customer=None, reason=""):
+    from apps.users.models import User
+
+    from .models import AccountOwner
+
+    ctx.require("crm.account.edit")
+    if role not in dict(AccountOwner.ROLES):
+        raise DomainError("Choose the owner role.", code="validation_error")
+    user = User.objects.filter(pk=user_id, os_account__isnull=False).first() if user_id else None
+    if user is None:
+        raise DomainError("Choose a Business OS user.", code="validation_error", details={"userId": ["Not found."]})
+    today = timezone.localdate()
+    with transaction.atomic():
+        current = AccountOwner.objects.filter(organization=ctx.organization, account=account, customer=customer, role=role, ends_on__isnull=True)
+        olds = [str(o.user) for o in current]
+        current.update(ends_on=today)
+        a = AccountOwner.objects.create(organization=ctx.organization, account=account, customer=customer, role=role, user=user, starts_on=today,
+                                        assigned_by=request.user, reason=reason[:300])
+    record(request, "crm.owner.assigned", category="data", module="crm", resource=account or customer, old={"owners": olds}, new={"role": role, "user": str(user)})
+    return a
+
+
 def compute_health(org, customer, pol: CrmPolicy | None = None) -> CustomerHealth:
     pol = pol or policy(org)
     s = _stats(customer)
@@ -142,7 +218,7 @@ def compute_health(org, customer, pol: CrmPolicy | None = None) -> CustomerHealt
             r = float(s["avg_rating"])
             add("satisfaction", 10 if r >= 4 else (-10 if r < 3 else 0), f"Average rating given {r:.1f}/5", "Order reviews")
         score = max(0, min(100, score))
-    band = "unknown" if score is None else ("healthy" if score >= 65 else "watch" if score >= 40 else "at_risk")
+    band = band_for(score)
     if not s["orders"]:
         life = "prospect"
     else:
@@ -162,7 +238,7 @@ def compute_health(org, customer, pol: CrmPolicy | None = None) -> CustomerHealt
         life = "reactivated"  # came back after churning
     if h.lifecycle != life:
         h.previous_lifecycle = h.lifecycle
-    h.score, h.band, h.lifecycle, h.factors = score, band, life, factors
+    h.score, h.band, h.lifecycle, h.factors, h.score_version = score, band, life, factors, SCORE_DEFINITION["version"]
     h.lifetime_value, h.orders_count, h.last_activity_at, h.computed_at = s["ltv"], s["orders"], last_any, now
     h.save()
     return h

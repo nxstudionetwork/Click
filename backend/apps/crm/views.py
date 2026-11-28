@@ -16,11 +16,12 @@ from apps.core.api.exceptions import DomainError
 from apps.finance.views import FinView, _csv, _page
 
 from . import core
-from .models import (AccountPlan, ConsentRecord, CustomerHealth, CustomerLink, DuplicateCandidate, Feedback, Interaction, PrivacyRequest, RetentionCase,
-                     Segment, SegmentMember)
+from .models import (AccountOwner, AccountPlan, ConsentRecord, CrmNote, CrmTask, CustomerHealth, CustomerLink, DuplicateCandidate, Feedback, Interaction,
+                     PrivacyRequest, RetentionCase, Segment, SegmentMember)
 
 NAV = [
-    ("overview", "Overview", [("home", "CRM home", "/crm", None), ("analytics", "Analytics", "/crm/analytics", "crm.analytics.view")]),
+    ("overview", "Overview", [("home", "CRM home", "/crm", None), ("tasks", "Follow-ups & calendar", "/crm/tasks", "crm.activity.view"),
+                              ("analytics", "Analytics", "/crm/analytics", "crm.analytics.view")]),
     ("customers", "Customers", [("customers", "Customers & 360", "/crm/customers", "crm.customer.view"), ("accounts", "Business accounts", "/crm/accounts", "crm.account.view"),
                                 ("segments", "Segments", "/crm/segments", "crm.segment.view")]),
     ("relationship", "Relationship", [("retention", "Retention & win-back", "/crm/retention", "crm.retention.view"),
@@ -168,7 +169,11 @@ def customer_360(ctx, c) -> dict:
            "retention": [{"id": str(r.pk), "kind": r.kind, "status": r.status, "reason": r.reason, "outcome": r.outcome}
                          for r in RetentionCase.objects.filter(customer_id__in=ids)[:10]],
            "segments": [{"id": str(m.segment_id), "name": m.segment.name} for m in SegmentMember.objects.filter(customer=c).select_related("segment")],
-           "timeline": _timeline(ctx, ids)}
+           "timeline": _timeline(ctx, ids), "onboarding": core.onboarding(c), "score_definition": core.SCORE_DEFINITION,
+           "relationship_status": h.status if h else "active", "status_reason": h.status_reason if h else "",
+           "tasks": [task_row(t) for t in CrmTask.objects.filter(customer_id__in=ids, status="open")[:20]],
+           "notes": [note_row(n) for n in visible_notes(ctx, CrmNote.objects.filter(customer_id__in=ids))[:30]],
+           "owners": [owner_row(o) for o in AccountOwner.objects.filter(customer=c, ends_on__isnull=True).select_related("user")]}
     if ctx.has("cx.ticket.view"):
         from apps.support.models import SupportTicket
 
@@ -180,12 +185,67 @@ def customer_360(ctx, c) -> dict:
     if ctx.has("crm.consent.view"):
         out["consent"] = core.current_consent(c)
         out["privacy"] = [{"number": p.number, "kind": p.kind, "status": p.status, "due_on": p.due_on} for p in PrivacyRequest.objects.filter(customer=c)]
-    if ctx.has("sales.customer.view") or ctx.has("sales.subscription.view"):
-        from apps.sales.models import Subscription
+    from apps.sales.models import Subscription
 
-        out["subscriptions"] = [{"number": s.number, "plan": s.plan.name, "status": s.status, "renews_on": s.renews_on}
-                                for s in Subscription.objects.filter(customer_id__in=ids).select_related("plan")]
+    subs = Subscription.objects.filter(customer_id__in=ids).select_related("plan")
+    if ctx.has("sales.customer.view") or ctx.has("sales.subscription.view"):
+        out["subscriptions"] = [{"number": s.number, "plan": s.plan.name, "status": s.status, "renews_on": s.renews_on} for s in subs]
+    out["types"] = core.customer_types(c, h, subs.filter(status__in=["active", "trial"]).exists())
     return out
+
+
+def task_row(t: CrmTask):
+    return {"id": str(t.pk), "kind": t.kind, "kind_label": t.get_kind_display(), "title": t.title, "due_at": t.due_at, "priority": t.priority, "status": t.status,
+            "outcome": t.outcome, "owner": _name(t.owner), "customer": t.customer.customer_code if t.customer_id else None,
+            "account": t.account.external.legal_name if t.account_id else None, "account_id": str(t.account_id) if t.account_id else None,
+            "overdue": t.status == "open" and t.due_at < timezone.now()}
+
+
+def note_row(n: CrmNote):
+    return {"id": str(n.pk), "body": n.body, "category": n.category, "confidentiality": n.confidentiality, "author": _name(n.author), "at": n.created_at}
+
+
+def owner_row(o: AccountOwner):
+    return {"id": str(o.pk), "role": o.role, "role_label": o.get_role_display(), "user": _name(o.user), "since": o.starts_on, "until": o.ends_on}
+
+
+def visible_notes(ctx, qs):
+    if ctx.has("crm.note_confidential.view"):
+        return qs.select_related("author")
+    return qs.filter(Q(confidentiality="normal") | Q(author=ctx.user)).select_related("author")
+
+
+def add_note(request, ctx, d, **target):
+    ctx.require("crm.activity.create")
+    body = str(d.get("body") or "").strip()
+    if not body:
+        raise DomainError("Write the note.", code="validation_error", details={"body": ["Required."]})
+    conf = d.get("confidentiality") or "normal"
+    if conf not in ("normal", "confidential"):
+        raise DomainError("Unknown confidentiality.", code="validation_error")
+    n = CrmNote.objects.create(organization=ctx.organization, body=body[:10000], category=str(d.get("category") or "")[:20], confidentiality=conf,
+                               related_type=str(d.get("related_type") or "")[:40], related_id=str(d.get("related_id") or "")[:64], author=request.user, **target)
+    record(request, "crm.note.added", category="data", module="crm", resource=n, new={"confidentiality": conf})
+    return n
+
+
+def add_task(request, ctx, d, **target):
+    ctx.require("crm.activity.create")
+    from django.utils.dateparse import parse_datetime
+
+    due = parse_datetime(str(d.get("due_at") or ""))
+    if d.get("kind") not in dict(CrmTask.KINDS) or not str(d.get("title") or "").strip() or due is None:
+        raise DomainError("Give the task a kind, title and a valid due date.", code="validation_error")
+    if timezone.is_naive(due):
+        due = timezone.make_aware(due)
+    t = CrmTask.objects.create(organization=ctx.organization, kind=d["kind"], title=str(d["title"])[:200], due_at=due, priority=d.get("priority") or "medium",
+                               related_type=str(d.get("related_type") or "")[:40], related_id=str(d.get("related_id") or "")[:64],
+                               owner_id=d.get("owner_id") or request.user.pk, created_by=request.user, **target)
+    if t.owner_id != request.user.pk:
+        from apps.workspace.notify import notify
+
+        notify(t.owner, "crm.task", f"CRM task: {t.title}", link="/crm/tasks", module="crm")
+    return t
 
 
 class CustomerDetailView(FinView):
@@ -219,6 +279,16 @@ class CustomerDetailView(FinView):
         if action == "retention":
             rc = core.open_retention(request, ctx, d, customer=c)
             return Response({"id": str(rc.pk)}, status=status.HTTP_201_CREATED)
+        if action == "status":
+            h = core.set_status(request, ctx, c, str(d.get("status") or ""), str(d.get("reason") or ""))
+            return Response({"status": h.status})
+        if action == "notes":
+            return Response(note_row(add_note(request, ctx, d, customer=c)), status=status.HTTP_201_CREATED)
+        if action == "tasks":
+            return Response(task_row(add_task(request, ctx, d, customer=c)), status=status.HTTP_201_CREATED)
+        if action == "owners":
+            return Response(owner_row(core.assign_owner(request, ctx, role=d.get("role"), user_id=d.get("user_id"), customer=c, reason=str(d.get("reason") or ""))),
+                            status=status.HTTP_201_CREATED)
         if action == "recompute":
             ctx.require("crm.customer.view")
             h = core.compute_health(ctx.organization, c)
@@ -259,7 +329,11 @@ class AccountDetailView(FinView):
                "interactions": [{"channel": i.channel, "subject": i.subject, "outcome": i.outcome, "at": i.occurred_at, "by": _name(i.owner)}
                                 for i in a.crm_interactions.select_related("owner")[:30]],
                "plans": [plan_row(p) for p in a.crm_plans.select_related("owner")],
-               "feedback": [{"source": f.source, "score": f.score, "comment": f.comment, "at": f.created_at} for f in Feedback.objects.filter(account=a)[:20]]}
+               "feedback": [{"source": f.source, "score": f.score, "comment": f.comment, "at": f.created_at} for f in Feedback.objects.filter(account=a)[:20]],
+               "owners": [owner_row(o) for o in a.crm_owners.filter(ends_on__isnull=True).select_related("user")],
+               "owner_history": [owner_row(o) for o in a.crm_owners.exclude(ends_on__isnull=True).select_related("user")[:20]],
+               "tasks": [task_row(t) for t in a.crm_tasks.filter(status="open").select_related("owner")[:20]],
+               "notes": [note_row(n) for n in visible_notes(ctx, a.crm_notes.all())[:30]]}
         if ctx.has("sales.opportunity.view"):
             out["opportunities"] = [{"id": str(o.pk), "number": o.number, "name": o.name, "stage": o.stage.name, "amount": o.amount, "status": o.status}
                                     for o in a.opportunities.select_related("stage")[:20]]
@@ -274,6 +348,13 @@ class AccountDetailView(FinView):
             return Response({"id": str(core.log_interaction(request, ctx, d, account=a).pk)}, status=status.HTTP_201_CREATED)
         if action == "feedback":
             return Response({"id": str(core.add_feedback(request, ctx, d, account=a).pk)}, status=status.HTTP_201_CREATED)
+        if action == "notes":
+            return Response(note_row(add_note(request, ctx, d, account=a)), status=status.HTTP_201_CREATED)
+        if action == "tasks":
+            return Response(task_row(add_task(request, ctx, d, account=a)), status=status.HTTP_201_CREATED)
+        if action == "owners":
+            return Response(owner_row(core.assign_owner(request, ctx, role=d.get("role"), user_id=d.get("user_id"), account=a, reason=str(d.get("reason") or ""))),
+                            status=status.HTTP_201_CREATED)
         if action == "plans":
             ctx.require("crm.success.manage")
             if not str(d.get("title") or "").strip():
@@ -538,6 +619,8 @@ class AnalyticsView(FinView):
                          "segments": [{"name": s.name, "size": s.size, "kind": s.kind} for s in Segment.objects.filter(organization=org, is_active=True)],
                          "interactions_30d": list(Interaction.objects.filter(organization=org, occurred_at__gte=timezone.now() - timedelta(days=30))
                                                   .values("channel").annotate(n=Count("pk")).order_by("-n")),
+                         "friction": friction(org),
+                         "score_definition": core.SCORE_DEFINITION,
                          "note": "Health and lifecycle are recomputed nightly (or on demand) from orders, bookings, support and reviews; blank means no data."})
 
 
@@ -577,3 +660,61 @@ class JobsView(FinView):
             core.refresh_segment(ctx.organization, s)
         record(request, "crm.recomputed", category="data", module="crm", new=out)
         return Response(out)
+
+
+
+def friction(org) -> list[dict]:
+    """Where customers struggle (last 30 days), read from the owning modules."""
+    from apps.orders.models import Order, OrderReview, ReturnRequest
+    from apps.payments.models import Payment
+    from apps.support.models import SupportTicket
+
+    since = timezone.now() - timedelta(days=30)
+    repeat = SupportTicket.objects.filter(created_at__gte=since).values("customer_id").annotate(n=Count("pk")).filter(n__gte=2).count()
+    no_order = core.customers().filter(created_at__gte=since).exclude(orders__isnull=False).count()
+    return [{"key": "payment_failures", "label": "Failed payments", "count": Payment.objects.filter(created_at__gte=since, status="failed").count()},
+            {"key": "cancellations", "label": "Cancelled orders", "count": Order.objects.filter(created_at__gte=since, status="cancelled").count()},
+            {"key": "returns", "label": "Return requests", "count": ReturnRequest.objects.filter(created_at__gte=since).count()},
+            {"key": "repeat_support", "label": "Customers contacting support 2+ times", "count": repeat},
+            {"key": "registered_no_order", "label": "New sign-ups without an order", "count": no_order},
+            {"key": "low_ratings", "label": "Order reviews rated 1-2", "count": OrderReview.objects.filter(
+                created_at__gte=since, rating__lte=2).count()}]
+
+
+class TasksView(FinView):
+    def get(self, request):
+        ctx = self.authz
+        ctx.require("crm.activity.view")
+        qs = CrmTask.objects.filter(organization=ctx.organization).select_related("owner", "customer", "account__external")
+        if not ctx.scope("crm.activity.view").org_wide or request.query_params.get("mine"):
+            qs = qs.filter(owner=ctx.user)
+        st = request.query_params.get("status") or "open"
+        qs = qs.filter(status=st)
+        if d := request.query_params.get("days"):
+            qs = qs.filter(due_at__lte=timezone.now() + timedelta(days=int(d)))
+        return _page(self, qs, task_row)
+
+    def post(self, request, pk=None, action=None):
+        ctx = self.authz
+        ctx.require("crm.activity.create")
+        if pk is None:
+            return Response(task_row(add_task(request, ctx, request.data)), status=status.HTTP_201_CREATED)
+        t = core.get(CrmTask.objects.filter(organization=ctx.organization), pk)
+        if t.owner_id != request.user.pk and not ctx.scope("crm.activity.view").org_wide:
+            raise DomainError("Only the owner completes this task.", code="permission_denied", status_code=403)
+        if action not in ("done", "cancel") or t.status != "open":
+            raise DomainError("This task isn't open.", code="invalid_state", status_code=409)
+        t.status, t.outcome, t.done_at = ("done" if action == "done" else "cancelled"), str(request.data.get("outcome") or "")[:300], timezone.now()
+        t.save()
+        record(request, f"crm.task.{t.status}", category="data", module="crm", resource=t)
+        return Response(task_row(t))
+
+
+class OwnersPickerView(FinView):
+    def get(self, request):
+        ctx = self.authz
+        ctx.require("crm.account.edit")
+        from apps.access.models import OSAccount
+
+        rows = OSAccount.objects.filter(organization=ctx.organization, kind="employee", user__is_active=True).select_related("user").order_by("user__full_name")[:500]
+        return Response({"results": [{"id": str(a.user_id), "name": a.user.full_name or a.user.email} for a in rows]})

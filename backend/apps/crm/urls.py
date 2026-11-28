@@ -27,4 +27,7 @@ urlpatterns = [
     path("analytics", v.AnalyticsView.as_view()),
     path("settings", v.SettingsView.as_view()),
     path("jobs", v.JobsView.as_view()),
+    path("tasks", v.TasksView.as_view()),
+    path("owners-picker", v.OwnersPickerView.as_view()),
+    path("tasks/<uuid:pk>/<slug:action>", v.TasksView.as_view()),
 ]
