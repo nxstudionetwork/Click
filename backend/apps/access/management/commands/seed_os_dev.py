@@ -54,7 +54,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None)], "ananya.rao@click.dev",
      "Operations Manager"),
     ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
-    ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
+    ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None), ("branch-operator", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
     ("divya.patel@click.dev", "Divya Patel", "EMP-000009", "EXEC", "OPS", "HYD-BR", [], "arjun.kumar@click.dev", "Employee - Hyderabad"),
     ("rohit.gupta@click.dev", "Rohit Gupta", "EMP-000010", "EXEC", "OPS", "DEL-BR", [], "rahul.verma@click.dev", "Employee - Delhi"),
     ("farah.khan@click.dev", "Farah Khan", "EMP-000011", "MGR", "FIN", "CORP", [("auditor", None)], "priya.menon@click.dev", "Internal Auditor"),
@@ -99,6 +99,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None)], "rhea.das@click.dev", "Privacy Officer"),
     ("neel.bose@click.dev", "Neel Bose", "EMP-000034", "EXEC", "SALES", "CORP", [("customer-success-manager", None)], "aditya.sen@click.dev",
      "Customer Success Manager"),
+    ("farhan.ali@click.dev", "Farhan Ali", "EMP-000035", "HEAD", "OPS", "CORP", [("network-director", None)], "rahul.verma@click.dev",
+     "Locations & Network Director"),
+    ("ritu.sharma@click.dev", "Ritu Sharma", "EMP-000036", "MGR", "OPS", "CORP", [("location-manager", None), ("location-compliance", None)],
+     "farhan.ali@click.dev", "Location Master Manager"),
 ]
 
 
@@ -169,7 +173,76 @@ class Command(BaseCommand):
         self._relationships(org, people)
         self._sales(org, people)
         self._crm(org, people)
+        self._locations(org, people)
         return org
+
+    def _locations(self, org, people):
+        """DEVELOPMENT places: existing warehouses and branch units linked to the place master, plus HQ, a retail branch, a
+        pickup point, a hub, a service center and a partner-operated location in different statuses. Development data only."""
+        from apps.locations import core
+        from apps.locations.models import Branch, GeoArea, Location, LocationService, LocationType, ManagerAssignment, Schedule
+
+        if Location.objects.filter(organization=org, source="dev_seed").exists():
+            return
+        ritu = people["ritu.sharma@click.dev"]
+        india, _ = GeoArea.objects.get_or_create(organization=org, code="IN", defaults={"level": "country", "name": "India", "timezone": "Asia/Kolkata"})
+        tg, _ = GeoArea.objects.get_or_create(organization=org, code="IN-TG", defaults={"level": "state", "name": "Telangana", "parent": india})
+        dl, _ = GeoArea.objects.get_or_create(organization=org, code="IN-DL", defaults={"level": "state", "name": "Delhi", "parent": india})
+        hyd, _ = GeoArea.objects.get_or_create(organization=org, code="IN-TG-HYD", defaults={"level": "city", "name": "Hyderabad", "parent": tg, "postal_prefixes": ["500"]})
+        ndl, _ = GeoArea.objects.get_or_create(organization=org, code="IN-DL-NDL", defaults={"level": "city", "name": "New Delhi", "parent": dl, "postal_prefixes": ["110"]})
+        core.link_existing(org)
+        t = {x.key: x for x in LocationType.objects.filter(organization=org)}
+        hyd_unit = OrgUnit.objects.get(organization=org, code="HYD-BR")
+        week = {d: [["09:00", "21:00"]] for d in ("mon", "tue", "wed", "thu", "fri", "sat")} | {"sun": [["10:00", "18:00"]]}
+        specs = [  # name, type, city, area, pin, lat, lng, ownership, status
+            ("Click Headquarters", "headquarters", hyd, "Hitec City", "500081", "17.4483", "78.3915", "click_leased", "active"),
+            ("Click Store Banjara Hills", "click_store", hyd, "Banjara Hills", "500034", "17.4156", "78.4347", "click_leased", "active"),
+            ("Madhapur Pickup Point", "pickup_point", hyd, "Madhapur", "500081", "17.4401", "78.3489", "click_operated", "active"),
+            ("Gachibowli Delivery Hub", "hub", hyd, "Gachibowli", "500032", "17.4401", "78.3489", "click_operated", "active"),
+            ("Kukatpally Service Center", "service_center", hyd, "Kukatpally", "500072", "17.4849", "78.4138", "click_leased", "planned"),
+            ("Spice Route Kitchen (partner)", "partner_restaurant", hyd, "Jubilee Hills", "500033", "17.4326", "78.4071", "partner_operated", "active"),
+            ("Connaught Place Pop-up", "temporary_site", ndl, "Connaught Place", "110001", "28.6315", "77.2167", "temporary", "active"),
+        ]
+        made = {}
+        from apps.partners.models import Partner
+
+        partner = Partner.objects.filter(status="active").first()
+        for name, tkey, area, locality, pin, lat, lng, own, st in specs:
+            if own.startswith("partner") and partner is None:
+                continue
+            loc = Location.objects.create(organization=org, code=core.next_code(org, "location", area.name), name=name, location_type=t[tkey], geo_area=area,
+                                          city=area.name, state=area.parent.name, area=locality, postal_code=pin, latitude=lat, longitude=lng, ownership=own,
+                                          operator_partner=partner if own.startswith("partner") else None, status=st, org_unit=hyd_unit if area == hyd else None,
+                                          address_line1=f"{locality} main road", capabilities=t[tkey].default_capabilities, source="dev_seed", owner=ritu, created_by=ritu,
+                                          approved_by=people["farhan.ali@click.dev"], effective_from=timezone.localdate(), is_temporary=own == "temporary",
+                                          temporary_until=timezone.localdate() + timedelta(days=30) if own == "temporary" else None,
+                                          notes="Development seed data")
+            if st == "active":
+                Schedule.objects.create(organization=org, location=loc, purpose="general", weekly=week)
+            made[tkey] = loc
+        for key, svc in (("click_store", "retail"), ("click_store", "returns"), ("pickup_point", "parcel_pickup"), ("pickup_point", "food_pickup"),
+                         ("hub", "delivery"), ("partner_restaurant", "food_prep")):
+            if key in made:
+                LocationService.objects.create(organization=org, location=made[key], service=svc, is_active=True, starts_on=timezone.localdate(),
+                                               service_area={"cities": [made[key].city]})
+        arjun = people["arjun.kumar@click.dev"]
+        branches = [("Banjara Hills Store", "click_store", "retail", "active"), ("Madhapur Pickup", "pickup_point", "pickup", "temporarily_closed"),
+                    ("Kukatpally Service Branch", "service_center", "service", "under_setup"), ("CP Festival Pop-up", "temporary_site", "popup", "active")]
+        for name, key, btype, st in branches:
+            if key not in made:
+                continue
+            b = Branch.objects.create(organization=org, code=core.next_code(org, "branch", made[key].city), name=name, location=made[key], branch_type=btype, status=st,
+                                      customer_status="open" if st == "active" else "closed", operational_status="operating" if st == "active" else "down",
+                                      lifecycle_stage="active" if st == "active" else "setup", is_temporary=btype == "popup",
+                                      temporary_until=made[key].temporary_until, opened_at=timezone.now() if st == "active" else None,
+                                      temp_closed_on=timezone.localdate() if st == "temporarily_closed" else None,
+                                      reopen_planned_on=timezone.localdate() + timedelta(days=7) if st == "temporarily_closed" else None,
+                                      status_reason="Renovation of the pickup counter" if st == "temporarily_closed" else "", created_by=ritu,
+                                      proposal={"justification": "Development seed data"})
+            ManagerAssignment.objects.create(organization=org, branch=b, user=arjun, role="branch_manager", kind="primary", starts_on=timezone.localdate(),
+                                             reason="Development seed")
+            if st == "under_setup":
+                core.ensure_checklist(b, "readiness")
 
     def _sales(self, org, people):
         """DEVELOPMENT sales data: a business account (on the shared organization master), leads and an opportunity in

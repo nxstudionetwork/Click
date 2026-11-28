@@ -165,6 +165,18 @@ const CrQuality = lazyPage(pCrm, 'Quality');
 const CrAnalytics = lazyPage(pCrm, 'Analytics');
 const CrSettings = lazyPage(pCrm, 'Settings');
 const CrTasks = lazyPage(pCrm, 'Tasks');
+const pLoc = () => import('./pages/locations');
+const LocationsLayout = lazyPage(pLoc, 'LocationsLayout');
+const LocationsHome = lazyPage(pLoc, 'LocationsHome');
+const LoList = lazyPage(pLoc, 'LocationsList');
+const LoBranches = lazyPage(pLoc, 'Branches');
+const LoNetwork = lazyPage(pLoc, 'Network');
+const LoCoverage = lazyPage(pLoc, 'Coverage');
+const LoRequests = lazyPage(pLoc, 'Requests');
+const LoCompliance = lazyPage(pLoc, 'Compliance');
+const LoQuality = lazyPage(pLoc, 'Quality');
+const LoAnalytics = lazyPage(pLoc, 'Analytics');
+const LoSettings = lazyPage(pLoc, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -351,6 +363,18 @@ export function App() {
           <Route path="analytics" element={<RequirePerm any={['crm.analytics.view']}><CrAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['crm.settings.view']}><CrSettings /></RequirePerm>} />
           <Route path="tasks" element={<RequirePerm any={['crm.activity.view']}><CrTasks /></RequirePerm>} />
+        </Route>
+        <Route path="/locations" element={<InShell><LocationsLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['locations.location.view']}><LocationsHome /></RequirePerm>} />
+          <Route path="list" element={<RequirePerm any={['locations.location.view']}><LoList /></RequirePerm>} />
+          <Route path="branches" element={<RequirePerm any={['locations.branch.view']}><LoBranches /></RequirePerm>} />
+          <Route path="network" element={<RequirePerm any={['locations.location.view']}><LoNetwork /></RequirePerm>} />
+          <Route path="coverage" element={<RequirePerm any={['locations.coverage.view']}><LoCoverage /></RequirePerm>} />
+          <Route path="requests" element={<RequirePerm any={['locations.location.view']}><LoRequests /></RequirePerm>} />
+          <Route path="compliance" element={<RequirePerm any={['locations.compliance.view']}><LoCompliance /></RequirePerm>} />
+          <Route path="quality" element={<RequirePerm any={['locations.location.edit']}><LoQuality /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['locations.analytics.view']}><LoAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['locations.settings.view']}><LoSettings /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />

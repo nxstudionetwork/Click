@@ -128,6 +128,7 @@ steps. All amounts are data, none are hard-coded.
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 | Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
+| Locations & branches | `LOC-<CITY>-`, `BR-<CITY>-`, `LCR-` | Business OS (same series) |
 | Sales records | `LEAD-`, `OPP-`, `QT-`, `SO-`, `ACC-`, `SUB-`, `PROMO-`, `PRC-`, `ASR-` | Business OS (same series) |
 | CRM privacy requests | `PRV-` | Business OS (same series) |
 
@@ -455,7 +456,53 @@ bookings, payments, support tickets, sales records or money.
 - **Retention & win-back** cases come from the at-risk and churned lists; offers are approved Sales promotions.
   **Feedback / VoC** covers NPS, CSAT and other channels plus app ratings, and a complaint can open a Customer Support
   ticket. Business accounts get interactions and **account plans** (objectives, stakeholders, risks, renewal, review).
+- **Follow-ups & notes:** follow-up tasks (reviews, renewals, risk reviews, service recovery, onboarding) on `/crm/tasks`.
+  Notes are normal or confidential; confidential notes are seen only by their author and people with `crm.note_confidential.view`.
+- **Owners & status:** relationship owners (primary / backup / sales / success / support) keep their history. The relationship
+  status (active / inactive / suspended / restricted / deactivated) is separate from the login and changes only with a reason.
+- Customer types are derived from records. Five health bands with a versioned score definition; onboarding progress and
+  experience-friction analytics.
 - Job: `python manage.py os_crm_jobs` daily (health, duplicates, dynamic segments).
+
+## Locations & Branches
+
+`backend/apps/locations/` (API `/api/v1/os/locations/*`), UI at `/locations`. It is the place master: where Click operates,
+what exists at each place, who is responsible, what can happen there and its status.
+
+- **Location ≠ branch.** A `Location` (`LOC-HYD-…`) is a physical place: structured address, coordinates, time zone,
+  configurable type, capabilities, capacity and coverage. A `Branch` (`BR-HYD-…`) is a business unit operating at a
+  location. Its organizational identity is the existing `OrgUnit` (one record, not a copy). A location can exist without a branch.
+- **Ownership is explicit:** Click-owned / leased / operated, partner-owned / operated (the partner is named), third
+  party, shared, temporary, public. A partner place is not a Click branch.
+- **Linked, not copied:** warehouses (Inventory), supply nodes (Supply Chain), partner sites (Partners & Suppliers) and
+  stores keep their own records and are linked to the place (`link_existing`). Stock, bins and shipments are never stored here.
+- **Hierarchies:** the geographic hierarchy (`GeoArea`: country → state → district → city → area, with PIN prefixes for
+  validation) is separate from the organizational one (`OrgUnit`).
+- **Lifecycle through approval** (someone other than the requester): new location, branch proposal (network + Finance
+  review), launch, temporary closure, reopening, permanent closure, relocation, consolidation, and address / ownership /
+  coverage / status changes.
+  - Every change is versioned in the timeline with old and new values; nothing is deleted.
+  - Relocation keeps the old site, and consolidation keeps both branch identities.
+- **Readiness:**
+  - A launch needs a complete readiness checklist (physical, technology, operations, commercial, inventory, compliance,
+    customer). Required items need evidence, and each item names the module that owns the action.
+  - A manager must be assigned, and services and hours configured.
+  - Permanent closure starts a closing checklist with an impact analysis (services, stock, fulfillments, shipments,
+    employees, POs, orders, partners, leases, alternatives).
+- **Serviceability:** a service is exposed only if every check passes:
+  - the location is active and the service is enabled and in its date range
+  - it is within the operating hours that apply (special / seasonal / standard, with holidays)
+  - no blackout applies and the branch is open
+  - required compliance is valid, the partner is active and the area is covered
+- **Managers** are role assignments with history: primary, acting (must end, so it expires automatically) and backup.
+  HR stays the employee record.
+- **Compliance:** licences, permits, inspections, insurance and leases with expiry alerts; reviewed by someone other than
+  the recorder. Leases / property / safety details need `locations.security.view`.
+- **Duplicates & data quality:** duplicates are detected by address, coordinates, name and phone. A merge archives the
+  duplicate and points it at the kept record. Quality checks cover bad PINs, missing coordinates or units, active places
+  with no hours, closed places with live assignments, services enabled at inactive places and expired temporary sites.
+- Network tree, coordinate map, service × city coverage with gaps and concentration, analytics, search, AI tools and alerts.
+- Job: `python manage.py os_location_jobs` daily.
 
 ## Business AI
 

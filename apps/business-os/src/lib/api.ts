@@ -22,6 +22,7 @@ export const supplyChain = osModuleApi(http, '/os/supply-chain');
 export const partnersOs = osModuleApi(http, '/os/partners');
 export const sales = osModuleApi(http, '/os/sales');
 export const crm = osModuleApi(http, '/os/crm');
+export const locationsApi = osModuleApi(http, '/os/locations');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
