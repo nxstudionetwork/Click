@@ -132,6 +132,25 @@ const ScRisk = lazyPage(pScMore, 'Risk');
 const ScExceptions = lazyPage(pScMore, 'Exceptions');
 const ScAnalytics = lazyPage(pScMore, 'Analytics');
 const ScSettings = lazyPage(pScMore, 'Settings');
+const pSales = () => import('./pages/sales');
+const pSalesMore = () => import('./pages/sales/more');
+const SalesLayout = lazyPage(pSales, 'SalesLayout');
+const SalesHome = lazyPage(pSales, 'SalesHome');
+const SaLeads = lazyPage(pSales, 'Leads');
+const SaOpps = lazyPage(pSales, 'Opportunities');
+const SaQuotes = lazyPage(pSales, 'Quotes');
+const SaOrders = lazyPage(pSales, 'Orders');
+const SaAccounts = lazyPage(pSales, 'Accounts');
+const SaPricing = lazyPage(pSalesMore, 'Pricing');
+const SaPromotions = lazyPage(pSalesMore, 'Promotions');
+const SaSubscriptions = lazyPage(pSalesMore, 'Subscriptions');
+const SaMarketplace = lazyPage(pSalesMore, 'Marketplace');
+const SaAfterSales = lazyPage(pSalesMore, 'AfterSales');
+const SaTargets = lazyPage(pSalesMore, 'Targets');
+const SaForecast = lazyPage(pSalesMore, 'Forecast');
+const SaAnalytics = lazyPage(pSalesMore, 'Analytics');
+const SaRisk = lazyPage(pSalesMore, 'Risk');
+const SaSettings = lazyPage(pSalesMore, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -286,6 +305,24 @@ export function App() {
           <Route path="reports" element={<RequirePerm any={['finance.report.view']}><FinReports /></RequirePerm>} />
           <Route path="controls" element={<RequirePerm any={['finance.report.view']}><FinControls /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['finance.settings.view']}><FinSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/sales" element={<InShell><SalesLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['sales.lead.view', 'sales.opportunity.view', 'sales.quote.view', 'sales.order.view', 'sales.marketplace.view']}><SalesHome /></RequirePerm>} />
+          <Route path="leads" element={<RequirePerm any={['sales.lead.view']}><SaLeads /></RequirePerm>} />
+          <Route path="opportunities" element={<RequirePerm any={['sales.opportunity.view']}><SaOpps /></RequirePerm>} />
+          <Route path="quotes" element={<RequirePerm any={['sales.quote.view']}><SaQuotes /></RequirePerm>} />
+          <Route path="orders" element={<RequirePerm any={['sales.order.view']}><SaOrders /></RequirePerm>} />
+          <Route path="accounts" element={<RequirePerm any={['sales.account.view']}><SaAccounts /></RequirePerm>} />
+          <Route path="pricing" element={<RequirePerm any={['sales.pricing.view']}><SaPricing /></RequirePerm>} />
+          <Route path="promotions" element={<RequirePerm any={['sales.promotion.view']}><SaPromotions /></RequirePerm>} />
+          <Route path="subscriptions" element={<RequirePerm any={['sales.subscription.view']}><SaSubscriptions /></RequirePerm>} />
+          <Route path="marketplace" element={<RequirePerm any={['sales.marketplace.view']}><SaMarketplace /></RequirePerm>} />
+          <Route path="after-sales" element={<RequirePerm any={['sales.aftersales.view']}><SaAfterSales /></RequirePerm>} />
+          <Route path="targets" element={<RequirePerm any={['sales.target.view']}><SaTargets /></RequirePerm>} />
+          <Route path="forecast" element={<RequirePerm any={['sales.forecast.view']}><SaForecast /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['sales.analytics.view']}><SaAnalytics /></RequirePerm>} />
+          <Route path="risk" element={<RequirePerm any={['sales.risk.view']}><SaRisk /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['sales.settings.view']}><SaSettings /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />

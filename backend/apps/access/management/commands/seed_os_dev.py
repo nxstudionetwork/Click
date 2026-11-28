@@ -42,7 +42,7 @@ UNITS = [  # code, name, type, parent code, city
     ("DEL-BR", "Delhi Branch", "branch", "NDL", "New Delhi"),
 ]
 DEPARTMENTS = [("LEAD", "Leadership"), ("FIN", "Finance"), ("HR", "People & HR"), ("OPS", "Operations"),
-               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement")]
+               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce")]
 DESIGNATIONS = [("CEO", "Chief Executive Officer", 10), ("HEAD", "Head of Department", 8), ("MGR", "Manager", 6),
                 ("ENG", "Engineer", 4), ("EXEC", "Executive", 3)]
 PERSONAS = [  # email, name, employee id, designation, department, unit, roles [(role, anchor unit)], manager email, persona label
@@ -86,6 +86,14 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Partner Onboarding Officer"),
     ("tanvi.joshi@click.dev", "Tanvi Joshi", "EMP-000026", "MGR", "PROC", "CORP", [("supplier-relationship-manager", None)], "kabir.malhotra@click.dev",
      "Supplier Relationship Manager"),
+    ("aditya.sen@click.dev", "Aditya Sen", "EMP-000027", "HEAD", "SALES", "CORP", [("sales-director", None)], "ananya.rao@click.dev",
+     "Sales & Commerce Director"),
+    ("maya.krishnan@click.dev", "Maya Krishnan", "EMP-000028", "MGR", "SALES", "HYD-BR", [("sales-manager", None)], "aditya.sen@click.dev",
+     "Sales Manager - Hyderabad"),
+    ("varun.nair@click.dev", "Varun Nair", "EMP-000029", "EXEC", "SALES", "HYD-BR", [("sales-executive", None)], "maya.krishnan@click.dev",
+     "Sales Executive - Hyderabad"),
+    ("isha.kapoor@click.dev", "Isha Kapoor", "EMP-000030", "MGR", "SALES", "CORP", [("pricing-manager", None), ("commerce-manager", None)],
+     "aditya.sen@click.dev", "Pricing & Commerce Manager"),
 ]
 
 
@@ -154,7 +162,43 @@ class Command(BaseCommand):
         self._inventory(org, people, units)
         self._supply_chain(org, people)
         self._relationships(org, people)
+        self._sales(org, people)
         return org
+
+    def _sales(self, org, people):
+        """DEVELOPMENT sales data: a business account (on the shared organization master), leads and an opportunity in
+        proposal. Clearly development data."""
+        from apps.relationships.models import ExternalOrganization
+        from apps.sales import core
+        from apps.sales.models import Account, Lead, Opportunity, PipelineStage, StageChange, Territory
+
+        varun, maya = people["varun.nair@click.dev"], people["maya.krishnan@click.dev"]
+        hyd = OrgUnit.objects.get(organization=org, code="HYD-BR")
+        terr, _ = Territory.objects.get_or_create(organization=org, code="HYD", defaults={"name": "Hyderabad", "cities": ["Hyderabad"], "states": ["Telangana"],
+                                                                                         "org_unit": hyd, "owner": maya})
+        ext = ExternalOrganization.objects.filter(organization=org, legal_name="Sunrise Hospitality Pvt Ltd").first()
+        if ext is None:
+            ext = ExternalOrganization.objects.create(organization=org, code=core.num(org, "ext_org"), legal_name="Sunrise Hospitality Pvt Ltd", org_type="company",
+                                                      industry="Hotels", city="Hyderabad", state="Telangana", email="purchase@sunrise.example", owner=varun,
+                                                      created_by=varun, address="Banjara Hills, Hyderabad")
+        acc = Account.objects.filter(external=ext).first() or Account.objects.create(
+            organization=org, number=core.num(org, "sales_account"), external=ext, segment="mid", owner=varun, org_unit=hyd, territory=terr,
+            credit_limit=Decimal("500000"), payment_terms_days=30, billing_address=ext.address)
+        if not Lead.objects.filter(organization=org).exists():
+            for name, company, src, val in [("Rekha Menon", "Lotus Cafe Chain", "website", "250000"), ("Amit Bose", "", "customer_app", "0"),
+                                            ("Salim Ali", "Metro Clinics", "partner_referral", "800000")]:
+                lead = Lead(organization=org, number=core.num(org, "lead"), name=name, company=company, source=src, expected_value=Decimal(val),
+                            lead_type="b2c" if not company else "b2b", owner=varun, org_unit=hyd, territory=terr, created_by=varun,
+                            consent_to_contact=True, email=f"{name.split()[0].lower()}@example.com", interest="Office pantry supplies")
+                lead.score, lead.score_reasons = core.score_lead(lead)
+                lead.save()
+        if not Opportunity.objects.filter(organization=org).exists():
+            st = PipelineStage.objects.get(organization=org, key="proposal")
+            opp = Opportunity.objects.create(organization=org, number=core.num(org, "opportunity"), name="Sunrise — housekeeping & pantry supplies",
+                                             account=acc, stage=st, probability=st.probability, amount=Decimal("180000"), owner=varun, org_unit=hyd, territory=terr,
+                                             expected_close=timezone.localdate() + timedelta(days=20), commercial_model="click_owned_inventory",
+                                             stage_changed_at=timezone.now(), next_action="Send revised quote")
+            StageChange.objects.create(opportunity=opp, to_stage="proposal", amount=opp.amount, actor=varun, note="Development seed")
 
     def _relationships(self, org, people):
         """DEVELOPMENT relationships: existing suppliers / partners / carriers under the organization master, one partner

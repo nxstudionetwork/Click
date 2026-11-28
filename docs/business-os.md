@@ -128,6 +128,7 @@ steps. All amounts are data, none are hard-coded.
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 | Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
+| Sales records | `LEAD-`, `OPP-`, `QT-`, `SO-`, `ACC-`, `SUB-`, `PROMO-`, `PRC-`, `ASR-` | Business OS (same series) |
 
 Employee IDs come from `people.models.next_id`, which skips values already taken, so explicit or imported IDs never
 collide. Old `CLK-E-` employee numbers were migrated to `EMP-`. An OS session is also separate from customer and
@@ -377,6 +378,54 @@ permission module (existing `partners.partner.*`, `partners.verification.*`, `pa
 - Job: `python manage.py os_relationship_jobs` daily (link new records, expire documents, refresh scorecards, detect
   anomalies).
 
+## Sales & Commerce (module 9)
+
+`backend/apps/sales/` (API `/api/v1/os/sales/*`), UI at `/sales`. It is the commercial layer only. **Transaction value ≠ partner
+earnings ≠ Click revenue ≠ commission ≠ fees ≠ profit** — each is its own number, and Click is not automatically the seller,
+supplier, inventory owner or fulfiller.
+
+- **Reuse, no copies:**
+  - Business customers are the Partners & Suppliers `ExternalOrganization`, with a Sales `Account` holding the commercial
+    profile (credit limit, payment terms, purchase limit, territory, owner, buying roles of its contacts).
+  - App customers are `customers.CustomerProfile`; consumer orders stay `orders.Order`.
+  - Products come by SKU from Inventory / Catalog.
+  - Money comes from Finance (`TransactionBreakdown`, `PartnerAgreement`, invoices).
+- **Leads → opportunities:**
+  - Leads carry an owner, a source and an explainable score (each point has a reason). Possible duplicate leads are flagged.
+  - Converting a business lead links it to an existing organization if one matches, otherwise creates one. It also creates the account.
+  - Pipeline stages are configurable; stage history is kept, and losing a deal needs a reason.
+  - Board and list views; weighted value is labelled as a forecast.
+- **Pricing & quotes:**
+  - Price rules (customer, business, volume, channel, location, time, contract…) are effective-dated and prioritised.
+    They apply only after someone other than their author approves them (`sales.pricing`).
+  - Taxes come from Finance tax rules.
+  - Quotes are versioned. A discount above the auto-approval threshold (Settings, default 10%) goes to `sales.quote`;
+    the amount is the discount value and the owner can't approve their own.
+  - Every quote records the commercial model, the seller of record, the fulfiller and who funds the discount.
+- **Sales orders:**
+  - From an accepted quote or entered directly.
+  - Confirming runs a credit check: Finance receivables + this order against the credit limit, plus the purchase limit and
+    account status. A failed check puts the order on hold.
+  - When Click sells its own stock, confirming creates an Inventory fulfillment (reservation; Inventory and Supply Chain
+    pick, pack and ship). When a partner sells, the partner fulfils and no Click stock moves.
+  - Finance raises the customer invoice only when Click is the seller of record. A partner-sold order is not invoiced by
+    Click; its commission reaches Finance through the agreement.
+  - Cancelling releases an unstarted reservation.
+- **Promotions & discounts:** every promotion states who funds it (Click / partner / shared with Click's % / sponsor /
+  supplier). The approval amount (`sales.promotion`) is Click's share of the budget. Partner offers (`StoreOffer`) are
+  shown, not copied.
+- **Marketplace:** GTV, partner earnings, commission, platform fees, Click revenue, tax, gateway cost, Click-funded and
+  partner-funded discounts, Click net and the amount owed to partners, by commercial model and by partner. All of it
+  comes from Finance. The commission simulator uses the agreement in force (illustrative; Finance posts the real one).
+- **After-sales:** cancellation / return / refund / goodwill requests can't exceed the order total. Who bears the cost
+  comes from the agreement in force. Requests are approved by someone else (`sales.refund`; Finance joins above
+  ₹25,000), executed by Finance, then completed with the Finance reference by someone other than the requester.
+- **Subscriptions** (plans, trial, pause / resume / renew / cancel with history), **targets** (actuals from Sales;
+  GTV / Click revenue targets are organization-wide), **territories**, **forecast**, **analytics**, **commercial-risk
+  flags** (patterns, never findings), search, AI tools (deals at risk, leads to contact, marketplace economics, discount
+  leakage) and alerts.
+- Job: `python manage.py os_sales_jobs` daily (expire quotes, start / end promotions, detect risk patterns).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
@@ -399,7 +448,9 @@ HR Manager, Operations Manager, Partner Manager, Branch Manager (Hyderabad), Rec
 (South), employees (one on probation), Internal Auditor, Accountant, Treasury & Controller, Procurement Manager,
 Buyer & Category Manager, Receiving & Quality (Hyderabad), Inventory Controller, Warehouse Manager
 (Hyderabad), Warehouse Supervisor (Delhi), Supply Chain Manager, Dispatcher (Hyderabad), Partner Onboarding
-Officer, Supplier Relationship Manager, and the supplier portal account `orders@kalpana.example` (sign in as “Other authorized account”). Employee numbers run
+Officer, Supplier Relationship Manager, Sales & Commerce Director, Sales Manager (Hyderabad), Sales Executive
+(Hyderabad), Pricing & Commerce Manager,
+and the supplier portal account `orders@kalpana.example` (sign in as “Other authorized account”). Employee numbers run
 EMP-000001 upwards.
 
 Production bootstrap (no default passwords):
@@ -412,7 +463,7 @@ It installs the role templates and policies and prints a one-time invitation lin
 
 ## Not built yet (by design)
 
-Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory, Supply Chain and Partners & Suppliers (Inventory, Sales, Operations, …) show an honest
+Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory, Supply Chain, Partners & Suppliers and Sales & Commerce (Inventory, Sales, Operations, …) show an honest
 "coming in a later phase" page listing their planned areas and the permissions the person already holds. Email /
 SMS / push delivery, SSO, phone-OTP sign-in for staff, meeting calendars and the payroll provider
 (`CLICK_PAYROLL_PROVIDER`) are extension points with no provider configured.

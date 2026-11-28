@@ -19,6 +19,7 @@ from apps.procurement.urls import urlpatterns as procurement_urls
 from apps.inventory.urls import urlpatterns as inventory_urls
 from apps.supplychain.urls import urlpatterns as supply_chain_urls
 from apps.relationships.urls import urlpatterns as relationships_urls
+from apps.sales.urls import urlpatterns as sales_urls
 
 from . import home_views as home
 from . import views as ws
@@ -88,6 +89,7 @@ urlpatterns = [
     path("inventory/", include(inventory_urls)),
     path("supply-chain/", include(supply_chain_urls)),
     path("partners/", include(relationships_urls)),
+    path("sales/", include(sales_urls)),
     # Approvals & tasks
     path("approvals", wf.ApprovalsView.as_view(), name="os-approvals"),
     path("approvals/policies", wf.SubmittablePoliciesView.as_view(), name="os-approval-policies"),
