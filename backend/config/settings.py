@@ -118,6 +118,7 @@ INSTALLED_APPS = [
     "apps.supplychain",
     "apps.relationships",
     "apps.sales",
+    "apps.crm",
 ]
 
 MIDDLEWARE = [

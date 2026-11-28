@@ -151,6 +151,19 @@ const SaForecast = lazyPage(pSalesMore, 'Forecast');
 const SaAnalytics = lazyPage(pSalesMore, 'Analytics');
 const SaRisk = lazyPage(pSalesMore, 'Risk');
 const SaSettings = lazyPage(pSalesMore, 'Settings');
+const pCrm = () => import('./pages/crm');
+const CrmLayout = lazyPage(pCrm, 'CrmLayout');
+const CrmHome = lazyPage(pCrm, 'CrmHome');
+const CrCustomers = lazyPage(pCrm, 'Customers');
+const CrAccounts = lazyPage(pCrm, 'Accounts');
+const CrSegments = lazyPage(pCrm, 'Segments');
+const CrRetention = lazyPage(pCrm, 'Retention');
+const CrFeedback = lazyPage(pCrm, 'Feedback');
+const CrSuccess = lazyPage(pCrm, 'Success');
+const CrPrivacy = lazyPage(pCrm, 'Privacy');
+const CrQuality = lazyPage(pCrm, 'Quality');
+const CrAnalytics = lazyPage(pCrm, 'Analytics');
+const CrSettings = lazyPage(pCrm, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -323,6 +336,19 @@ export function App() {
           <Route path="analytics" element={<RequirePerm any={['sales.analytics.view']}><SaAnalytics /></RequirePerm>} />
           <Route path="risk" element={<RequirePerm any={['sales.risk.view']}><SaRisk /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['sales.settings.view']}><SaSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/crm" element={<InShell><CrmLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['crm.customer.view']}><CrmHome /></RequirePerm>} />
+          <Route path="customers" element={<RequirePerm any={['crm.customer.view']}><CrCustomers /></RequirePerm>} />
+          <Route path="accounts" element={<RequirePerm any={['crm.account.view']}><CrAccounts /></RequirePerm>} />
+          <Route path="segments" element={<RequirePerm any={['crm.segment.view']}><CrSegments /></RequirePerm>} />
+          <Route path="retention" element={<RequirePerm any={['crm.retention.view']}><CrRetention /></RequirePerm>} />
+          <Route path="feedback" element={<RequirePerm any={['crm.feedback.view']}><CrFeedback /></RequirePerm>} />
+          <Route path="success" element={<RequirePerm any={['crm.success.view']}><CrSuccess /></RequirePerm>} />
+          <Route path="privacy" element={<RequirePerm any={['crm.consent.view']}><CrPrivacy /></RequirePerm>} />
+          <Route path="quality" element={<RequirePerm any={['crm.quality.view']}><CrQuality /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['crm.analytics.view']}><CrAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['crm.settings.view']}><CrSettings /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />

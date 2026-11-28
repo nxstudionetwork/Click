@@ -94,6 +94,11 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Sales Executive - Hyderabad"),
     ("isha.kapoor@click.dev", "Isha Kapoor", "EMP-000030", "MGR", "SALES", "CORP", [("pricing-manager", None), ("commerce-manager", None)],
      "aditya.sen@click.dev", "Pricing & Commerce Manager"),
+    ("rhea.das@click.dev", "Rhea Das", "EMP-000031", "HEAD", "CX", "CORP", [("crm-director", None)], "ananya.rao@click.dev", "Customer / CRM Director"),
+    ("gaurav.mehta@click.dev", "Gaurav Mehta", "EMP-000032", "MGR", "CX", "CORP", [("crm-manager", None)], "rhea.das@click.dev", "CRM Manager"),
+    ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None)], "rhea.das@click.dev", "Privacy Officer"),
+    ("neel.bose@click.dev", "Neel Bose", "EMP-000034", "EXEC", "SALES", "CORP", [("customer-success-manager", None)], "aditya.sen@click.dev",
+     "Customer Success Manager"),
 ]
 
 
@@ -163,6 +168,7 @@ class Command(BaseCommand):
         self._supply_chain(org, people)
         self._relationships(org, people)
         self._sales(org, people)
+        self._crm(org, people)
         return org
 
     def _sales(self, org, people):
@@ -199,6 +205,19 @@ class Command(BaseCommand):
                                              expected_close=timezone.localdate() + timedelta(days=20), commercial_model="click_owned_inventory",
                                              stage_changed_at=timezone.now(), next_action="Send revised quote")
             StageChange.objects.create(opportunity=opp, to_stage="proposal", amount=opp.amount, actor=varun, note="Development seed")
+
+    def _crm(self, org, people):
+        """DEVELOPMENT CRM data: two dynamic segments and health for customers who have orders (computed, not invented)."""
+        from apps.crm import core
+        from apps.crm.models import Segment
+
+        rhea = people["rhea.das@click.dev"]
+        for code, name, rules, purpose in [("HIGH-VALUE", "High-value customers", [{"field": "lifetime_value", "op": "gte", "value": 5000}], "Account care"),
+                                           ("LAPSED", "Lapsed 45+ days", [{"field": "days_since_last_order", "op": "gte", "value": 45},
+                                                                         {"field": "orders_count", "op": "gte", "value": 1}], "Win-back (needs consent for marketing)")]:
+            seg, _ = Segment.objects.get_or_create(organization=org, code=code, defaults={"name": name, "kind": "dynamic", "rules": rules, "purpose": purpose, "owner": rhea})
+            core.refresh_segment(org, seg)
+        core.recompute(org, limit=500)
 
     def _relationships(self, org, people):
         """DEVELOPMENT relationships: existing suppliers / partners / carriers under the organization master, one partner

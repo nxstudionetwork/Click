@@ -129,6 +129,7 @@ steps. All amounts are data, none are hard-coded.
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 | Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
 | Sales records | `LEAD-`, `OPP-`, `QT-`, `SO-`, `ACC-`, `SUB-`, `PROMO-`, `PRC-`, `ASR-` | Business OS (same series) |
+| CRM privacy requests | `PRV-` | Business OS (same series) |
 
 Employee IDs come from `people.models.next_id`, which skips values already taken, so explicit or imported IDs never
 collide. Old `CLK-E-` employee numbers were migrated to `EMP-`. An OS session is also separate from customer and
@@ -426,6 +427,36 @@ supplier, inventory owner or fulfiller.
   leakage) and alerts.
 - Job: `python manage.py os_sales_jobs` daily (expire quotes, start / end promotions, detect risk patterns).
 
+## Customer / CRM (module 10)
+
+`backend/apps/crm/` (API `/api/v1/os/crm/*`), UI at `/crm` — the relationship layer. It never duplicates identity, orders,
+bookings, payments, support tickets, sales records or money.
+
+- **Customer 360** reads each record from the module that owns it: orders, returns, rides and bookings, payments, reward
+  points, reviews, support tickets (support access only), subscriptions and sales. Each block is shown only with the
+  right permission; missing access shows "not available", never a number.
+- **Contacts are masked** unless the viewer has `crm.contact_info.view` (sensitive). Reveals are audited.
+  Exports need `crm.customer.export`, are capped (Settings) and audited, with contacts masked for most roles.
+- **Health & lifecycle:** each point of the 0–100 score has a factor, a reason and a data source (recency, frequency,
+  breadth, support, cancellations / returns, ratings). The score is blank when there is no data. Lifecycle stages:
+  prospect, new, active, loyal, at risk, churned, reactivated. Thresholds are configurable; scores are recomputed
+  nightly or on demand.
+- **Segments:**
+  - Static segments are hand-picked.
+  - Dynamic segments use a whitelist of fields (orders, lifetime spend, days since last order, lifecycle, health, city,
+    language, subscription, marketing consent) evaluated in the database.
+  - Using a segment for marketing needs consent.
+- **Consent** is append-only per purpose (the latest record wins, with evidence). **Privacy requests** (`PRV-`) are tracked
+  to their deadline. The owning modules carry them out; a deletion is completed by someone other than the person who
+  received it.
+- **Duplicates** (same phone; same name + city) are reviewed by a person. Merging needs approval (`crm.merge`) and only
+  creates a reversible link: CRM shows the secondary profile under the primary, and identities, orders and payments are
+  never rewritten.
+- **Retention & win-back** cases come from the at-risk and churned lists; offers are approved Sales promotions.
+  **Feedback / VoC** covers NPS, CSAT and other channels plus app ratings, and a complaint can open a Customer Support
+  ticket. Business accounts get interactions and **account plans** (objectives, stakeholders, risks, renewal, review).
+- Job: `python manage.py os_crm_jobs` daily (health, duplicates, dynamic segments).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
@@ -449,7 +480,7 @@ HR Manager, Operations Manager, Partner Manager, Branch Manager (Hyderabad), Rec
 Buyer & Category Manager, Receiving & Quality (Hyderabad), Inventory Controller, Warehouse Manager
 (Hyderabad), Warehouse Supervisor (Delhi), Supply Chain Manager, Dispatcher (Hyderabad), Partner Onboarding
 Officer, Supplier Relationship Manager, Sales & Commerce Director, Sales Manager (Hyderabad), Sales Executive
-(Hyderabad), Pricing & Commerce Manager,
+(Hyderabad), Pricing & Commerce Manager, Customer / CRM Director, CRM Manager, Privacy Officer, Customer Success Manager,
 and the supplier portal account `orders@kalpana.example` (sign in as “Other authorized account”). Employee numbers run
 EMP-000001 upwards.
 
@@ -463,7 +494,7 @@ It installs the role templates and policies and prints a one-time invitation lin
 
 ## Not built yet (by design)
 
-Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory, Supply Chain, Partners & Suppliers and Sales & Commerce (Inventory, Sales, Operations, …) show an honest
+Business module screens other than People & HR, Identity & Access, Finance, Procurement, Inventory, Supply Chain, Partners & Suppliers, Sales & Commerce and Customer / CRM (Inventory, Sales, Operations, …) show an honest
 "coming in a later phase" page listing their planned areas and the permissions the person already holds. Email /
 SMS / push delivery, SSO, phone-OTP sign-in for staff, meeting calendars and the payroll provider
 (`CLICK_PAYROLL_PROVIDER`) are extension points with no provider configured.
