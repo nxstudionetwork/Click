@@ -339,11 +339,35 @@ class HelpHomeView(APIView):
             n = sum(1 for a in arts if a.category == code)
             if n or code in ISSUES:
                 cats.append({"code": code, "label": label, "articles": n, "issues": ISSUES.get(code, ISSUES["other"])})
-        phone = settings.CLICK_SUPPORT_PHONE
         return Response({"categories": cats, "popular": [article_out(a) for a in arts if a.is_popular][:8],
-                         "contact": {"email": settings.CLICK_SUPPORT_EMAIL, "phone": phone, "phone_callable": phone.replace("+", "").isdigit(),
-                                     "hours": settings.CLICK_SUPPORT_HOURS or None},
+                         "contact": contact_details(),
                          "articles": [article_out(a) for a in arts]})
+
+
+def _digits(phone: str) -> str:
+    """A dialable number (digits, optional leading +), or "" for an unset / placeholder value like 9089xxxxx."""
+    raw = (phone or "").strip()
+    d = raw.replace(" ", "").replace("-", "")
+    return d if d.lstrip("+").isdigit() and len(d.lstrip("+")) >= 8 else ""
+
+
+def contact_details() -> dict:
+    """Every way to reach Click. that is actually configured (settings / environment). Unset ones are null, so the
+    app never shows a made-up number or address."""
+    s = settings
+    phone, wa, gphone = _digits(s.CLICK_SUPPORT_PHONE), _digits(s.CLICK_SUPPORT_WHATSAPP), _digits(s.CLICK_GRIEVANCE_PHONE)
+    grievance = None
+    if s.CLICK_GRIEVANCE_OFFICER or s.CLICK_GRIEVANCE_EMAIL:
+        grievance = {"name": s.CLICK_GRIEVANCE_OFFICER or None, "email": s.CLICK_GRIEVANCE_EMAIL or None, "phone": gphone or None}
+    return {
+        "email": s.CLICK_SUPPORT_EMAIL or None,
+        "phone": s.CLICK_SUPPORT_PHONE.strip() if phone else None, "phone_callable": bool(phone), "phone_dial": phone or None,
+        "whatsapp": s.CLICK_SUPPORT_WHATSAPP.strip() if wa else None,
+        "whatsapp_link": f"https://wa.me/{wa.lstrip('+')}" if wa else None,
+        "hours": s.CLICK_SUPPORT_HOURS or None,
+        "company": s.CLICK_COMPANY_NAME or None, "address": s.CLICK_SUPPORT_ADDRESS or None,
+        "grievance": grievance, "emergency": "112",
+    }
 
 
 class ArticleSearchView(APIView):

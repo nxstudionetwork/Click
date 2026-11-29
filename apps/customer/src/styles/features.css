@@ -293,3 +293,15 @@ details.faq p { margin-top: var(--s-2); color: var(--c-ink-2); font-size: var(--
 .heldpay__head h2 { font-size: var(--fs-lg); }
 .heldpay__icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; color: #b45309; background: rgb(245 158 11 / 16%); }
 :root[data-appearance='dark'] .heldpay__icon { color: #fbbf24; }
+
+/* ---- Quick-commerce touches: free-delivery progress + delivery instruction chips ---- */
+.fdbar { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-radius: 14px; background: var(--c-brand-soft); }
+.fdbar p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-sm); color: var(--c-ink); }
+.fdbar p svg { color: var(--c-brand); flex: none; }
+.fdbar__track { display: block; height: 6px; border-radius: 999px; background: rgb(127 127 127 / 18%); overflow: hidden; }
+.fdbar__fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--c-brand), #22c55e); transition: width .35s var(--ease, ease); }
+.fdbar--done { flex-direction: row; align-items: center; gap: 8px; margin: 0; color: #15803d; background: rgb(34 197 94 / 12%); font-weight: 700; font-size: var(--fs-sm); }
+:root[data-appearance='dark'] .fdbar--done { color: #4ade80; }
+.dtips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dtips__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--c-line-strong); background: var(--c-surface); color: var(--c-ink-2); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+.dtips__chip.is-on { border-color: var(--c-brand); background: var(--c-brand-soft); color: var(--c-brand); }

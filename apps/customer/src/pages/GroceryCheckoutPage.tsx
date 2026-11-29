@@ -4,6 +4,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { ApiError, type DeliveryChoice, type Substitution } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { Button, EmptyState, ErrorState, Icon, Skeleton, TextArea } from '../components/ui';
+import { DeliveryTips } from '../features/cart/DeliveryExtras';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { AddressForm } from '../features/addresses/AddressForm';
 import { useAddresses } from '../features/addresses/useAddresses';
@@ -161,7 +162,8 @@ export function GroceryCheckoutPage() {
             {c.items.some((i) => i.product.unitLabel && /kg|g\b/.test(i.product.unitLabel)) && (
               <p className="small muted"><Icon name="alert" size={14} /> Loose produce is weighed when packed. You pay the price shown, never more; if it’s lighter, the store adjusts down.</p>
             )}
-            <TextArea label="Note for the store (optional)" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+            <DeliveryTips note={note} onChange={setNote} />
+            <TextArea label="Note for the store or rider (optional)" maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
           </section>
 
           <section className="card card--pad stack" aria-labelledby="g-off">

@@ -265,7 +265,7 @@ def trips(partner, params) -> dict:
         out.append({
             "id": str(r.id), "number": r.number, "status": r.status, "status_label": r.get_status_display(),
             "ride_type": r.ride_type.name, "pickup": r.pickup_label, "drop": r.drop_label, "distance_km": float(r.distance_km),
-            "fare": money(r.total), "payment": "Cash" if r.payment_method == "cash" else "Click. Wallet",
+            "fare": money(r.total), "payment": {"cash": "Cash", "wallet": "Click. Wallet", "online": "Online (paid in the app)"}.get(r.payment_method, r.payment_method),
             "at": (r.completed_at or r.cancelled_at or r.updated_at).isoformat(), "cancel_reason": r.cancel_reason,
             "rating_received": {"stars": rating.stars, "comment": rating.comment} if rating else None,
             "rider_rated": given.stars if given else None, "can_rate_rider": r.status == RideStatus.COMPLETED and given is None,

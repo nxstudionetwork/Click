@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
 import { Button, EmptyState, ErrorState, Icon, Skeleton, useToast } from '../components/ui';
+import { FreeDeliveryBar } from '../features/cart/DeliveryExtras';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { cartKey } from '../features/cart/useCart';
 import { AddControl, GroceryImage, ProductCard, StatusPill } from '../features/groceries/parts';
@@ -103,7 +104,7 @@ export function GroceryBasketPage() {
             {s && (
               <footer className="gr-basket__foot">
                 {s.minimumRemaining && <p className="small gr-warn">Add {formatMoney(s.minimumRemaining)} more to place this order (minimum order at {grp.store.name}).</p>}
-                {s.freeDeliveryRemaining && !s.minimumRemaining && <p className="small muted">Add {formatMoney(s.freeDeliveryRemaining)} more for a lower delivery fee.</p>}
+                {!s.minimumRemaining && <FreeDeliveryBar subtotal={s.subtotal} remaining={s.freeDeliveryRemaining} store={grp.store.name} />}
                 <div className="spread small"><span>Items</span><span>{formatMoney(s.subtotal)}</span></div>
                 <div className="spread small"><span>Delivery {s.choice ? `(${s.choice.mode})` : ''}</span><span>{s.problem ? s.problem : Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : 'Free'}</span></div>
               </footer>

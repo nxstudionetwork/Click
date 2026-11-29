@@ -63,6 +63,12 @@ export interface PaymentDetail extends PaymentRow {
   refunds: RefundRow[]; breakdown: { lines: { label: string; amount: Money }[]; offer: string | null } | null; receipt: boolean;
   tickets: { id: UUID; reference: string; status: string }[]; retry: { label: string; path: string } | null;
 }
+/** Ways to reach Click. Each is null until it's configured on the server; the app shows only what exists. */
+export interface HelpContact {
+  email: string | null; phone: string | null; phoneCallable: boolean; phoneDial: string | null;
+  whatsapp: string | null; whatsappLink: string | null; hours: string | null; company: string | null; address: string | null;
+  grievance: { name: string | null; email: string | null; phone: string | null } | null; emergency: string;
+}
 export interface PaymentIntent {
   reference: string; status: 'pending' | 'succeeded' | 'failed' | 'cancelled'; amount: Money; method: string; methodLabel: string;
   orders: { id: UUID; number: string; status: string }[]; expiresAt: ISODateTime;
@@ -155,7 +161,7 @@ export interface HelpArticle extends HelpArticleSummary {
 }
 export interface HelpHome {
   categories: { code: string; label: string; articles: number; issues: string[] }[]; popular: HelpArticleSummary[];
-  contact: { email: string; phone: string; phoneCallable: boolean; hours: string | null }; articles: HelpArticleSummary[];
+  contact: HelpContact; articles: HelpArticleSummary[];
 }
 export interface SupportRelated { type: string; id: UUID; label: string; link: string; at?: ISODateTime }
 export interface SupportRequest {

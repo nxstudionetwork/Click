@@ -942,19 +942,21 @@ export interface RideDriver {
 export interface Ride {
   id: UUID; number: string; status: RideStatus; statusLabel: string; rideType: RideTypeInfo;
   pickup: RidePlace; drop: RidePlace; stops: RidePlace[]; distanceKm: string; durationMinutes: number;
-  fare: RideFare; offerTitle: string; currency: string; paymentMethod: 'cash' | 'wallet';
+  fare: RideFare; offerTitle: string; currency: string; paymentMethod: 'cash' | 'wallet' | 'online';
   payment: { method: string; status: PaymentStatus } | null; passengerName: string; scheduledFor: ISODateTime | null;
+  /** Set right after starting to pay a finished 'pay online after the ride' trip. */
+  onlinePayment?: import('./money').PaymentIntent | null;
   driver: RideDriver | null; driverAssignedAt: ISODateTime | null; startedAt: ISODateTime | null; completedAt: ISODateTime | null;
   cancelledAt: ISODateTime | null; events: { toStatus: RideStatus; createdAt: ISODateTime }[];
   rating: { stars: number; comment: string } | null; canCancel: boolean; createdAt: ISODateTime;
 }
 export interface RideSummary {
   id: UUID; number: string; status: RideStatus; statusLabel: string; rideType: RideTypeInfo; pickupLabel: string; dropLabel: string;
-  total: Money; currency: string; paymentMethod: 'cash' | 'wallet'; scheduledFor: ISODateTime | null; createdAt: ISODateTime;
+  total: Money; currency: string; paymentMethod: 'cash' | 'wallet' | 'online'; scheduledFor: ISODateTime | null; createdAt: ISODateTime;
 }
 export interface RideTripInput { pickup: RidePlace; drop: RidePlace; stops?: RidePlace[]; offerId?: string | null }
 export interface RideRequestInput extends RideTripInput {
-  rideType: string; paymentMethod: 'cash' | 'wallet'; idempotencyKey: string; scheduledFor?: ISODateTime | null;
+  rideType: string; paymentMethod: 'cash' | 'wallet' | 'online'; idempotencyKey: string; scheduledFor?: ISODateTime | null;
   passengerName?: string; passengerPhone?: string;
 }
 

@@ -24,7 +24,7 @@ from .pricing import MAX_TRIP_KM, MIN_TRIP_KM, compute_fare, duration_minutes, e
 
 audit = logging.getLogger("click.audit")
 MAX_STOPS = 2
-PAYMENT_METHODS = {PaymentMethod.CASH, PaymentMethod.WALLET}
+PAYMENT_METHODS = {PaymentMethod.CASH, PaymentMethod.WALLET, "online"}  # "online": UPI / card / net banking after the ride
 SCHEDULE_MIN_AHEAD = timedelta(minutes=30)
 SCHEDULE_MAX_AHEAD = timedelta(days=7)
 
@@ -77,7 +77,14 @@ def request_ride(*, customer, ride_type_code: str, pickup: Place, drop: Place, s
     if ride_type is None:
         raise DomainError("That ride type isn't available.", code="invalid_ride_type")
     if payment_method not in PAYMENT_METHODS:
-        raise DomainError("Choose cash or Click. Wallet for rides.", code="invalid_payment_method")
+        raise DomainError("Choose cash, Click. Wallet or pay online after the ride.", code="invalid_payment_method")
+    if payment_method == "online":
+        from apps.payments.gateway import available_methods
+
+        if not available_methods():
+            raise DomainError("Online payment isn’t available right now. Choose cash or Click. Wallet.", code="online_payment_unavailable", status_code=503)
+        if unpaid_ride(customer):  # drivers are protected: one unpaid online ride at a time
+            raise ConflictError("Pay for your last ride first, then book the next one online.", code="ride_unpaid", details={"ride": str(unpaid_ride(customer).id)})
     if scheduled_for is not None:
         now = timezone.now()
         if not (now + SCHEDULE_MIN_AHEAD <= scheduled_for <= now + SCHEDULE_MAX_AHEAD):
@@ -124,9 +131,30 @@ def _d(v: float) -> Decimal:
     return Decimal(str(round(float(v), 6)))
 
 
+def unpaid_ride(customer):
+    """A completed 'pay online after the ride' trip the customer hasn't paid yet (or None)."""
+    return (Ride.objects.filter(customer=customer, status=RideStatus.COMPLETED, payment_method="online")
+            .exclude(payments__status=Payment.Status.CAPTURED).order_by("-completed_at").first())
+
+
+@transaction.atomic
+def pay(ride: Ride, online) -> Ride:
+    """The provider confirmed the online payment for a finished ride."""
+    ride = Ride.objects.select_for_update().get(pk=ride.pk)
+    if ride.status != RideStatus.COMPLETED or ride.payment_method != "online":
+        raise ConflictError("There’s nothing to pay on this ride.", code="not_payable")
+    notify(ride.customer, NotificationCategory.PAYMENTS, f"Ride paid · {ride.number}", f"₹{online.amount:,.2f} received. Thanks for riding with Click.",
+           f"/rides/{ride.id}")
+    return ride
+
+
 def _start_payment(ride: Ride) -> None:
-    """Wallet rides are charged at booking (refunded if the ride doesn't happen); cash is collected by the driver."""
+    """Wallet rides are charged at booking (refunded if the ride doesn't happen); cash is collected by the driver;
+    'online' rides are paid in the app when the trip ends (nothing is recorded until then)."""
     from apps.wallet import services as wallet
+
+    if ride.payment_method == "online":
+        return
 
     payment = Payment.objects.create(ride=ride, method=ride.payment_method, amount=ride.total, currency=ride.currency)
     if ride.payment_method == PaymentMethod.WALLET:
@@ -180,7 +208,8 @@ def transition(ride: Ride, to_status: str, *, note: str = "") -> Ride:
         for p in ride.payments.filter(method=PaymentMethod.CASH, status=Payment.Status.PENDING):
             p.status = Payment.Status.CAPTURED  # the driver confirmed cash collected by completing the trip
             p.save(update_fields=["status", "updated_at"])
-        notify(c, NotificationCategory.RIDES, "Ride completed", f"{ride.number} · ₹{ride.total:.0f}. Rate your ride.", link)
+        notify(c, NotificationCategory.RIDES, "Ride completed",
+               f"{ride.number} · ₹{ride.total:.0f}. " + ("Pay now by UPI or card." if ride.payment_method == "online" else "Rate your ride."), link)
         record(c, "ride.completed", {"total": str(ride.total)}, obj=ride)
     elif to_status == RideStatus.NO_DRIVER:
         _refund(ride, "not matched")

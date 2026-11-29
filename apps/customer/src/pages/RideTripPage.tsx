@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, type Ride, type RideStatus } from '@click/api';
+import { ApiError, type PaymentIntent, type Ride, type RideStatus } from '@click/api';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { Button, EmptyState, ErrorState, Icon, Sheet, Skeleton, TextArea, useConfirm, useToast } from '../components/ui';
 import { RideMap } from '../features/ride/RideMap';
 import { walletKey } from '../features/wallet/useWallet';
+import { PayOnline } from '../features/payments/OnlinePay';
 import { api } from '../lib/api';
 import { formatDateTime, formatMoney, formatTime } from '../lib/format';
 
@@ -98,6 +99,7 @@ export function RideTripPage() {
             <Link to={`/help/new?category=ride`} className="btn btn--outline btn--sm">Get help</Link>
           </div>
 
+          {r.status === 'completed' && r.paymentMethod === 'online' && r.payment?.status !== 'captured' && <PayRide ride={r} onDone={() => ride.refetch()} />}
           {r.status === 'completed' && <RateRide ride={r} />}
         </div>
       </div>
@@ -210,6 +212,39 @@ function RateRide({ ride: r }: { ride: Ride }) {
       {stars >= 4 && <div className="chips" role="group" aria-label="Compliment">{COMPLIMENTS.map((c) => <button key={c.id} type="button" className="chip" aria-pressed={compliment === c.id} onClick={() => setCompliment(compliment === c.id ? '' : c.id)}>{c.label}</button>)}</div>}
       <TextArea label="Feedback (optional)" maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
       <Button disabled={!stars} loading={send.isPending} onClick={() => send.mutate()} style={{ alignSelf: 'flex-start' }}>Submit rating</Button>
+    </section>
+  );
+}
+
+/** A finished "pay online after the ride" trip: choose UPI, card or net banking and pay; it updates once confirmed. */
+function PayRide({ ride, onDone }: { ride: Ride; onDone: () => void }) {
+  const toast = useToast();
+  const [method, setMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
+  const [intent, setIntent] = useState<PaymentIntent | null>(null);
+  const pay = useMutation({
+    mutationFn: () => api.customer.rides.pay(ride.id, method),
+    onSuccess: (r) => { if (r.onlinePayment) setIntent(r.onlinePayment); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t start the payment.', 'error'),
+  });
+  return (
+    <section className="heldpay" aria-labelledby="ride-pay-now-h">
+      <div className="heldpay__head">
+        <span className="heldpay__icon"><Icon name="card" size={20} /></span>
+        <div><h2 id="ride-pay-now-h">Pay for your ride</h2><p className="small">{formatMoney(ride.fare.total, ride.currency)} · pay now to keep booking rides online.</p></div>
+      </div>
+      {intent && <PayOnline intent={intent} what="ride" onSettled={onDone} />}
+      {(!intent || intent.status !== 'pending') && <>
+        <div className="paypick" role="radiogroup" aria-label="How to pay">
+          {(['upi', 'card', 'netbanking'] as const).map((m) => (
+            <label key={m} className={`paypick__opt${method === m ? ' is-on' : ''}`}>
+              <input type="radio" name="ride-pay-method" checked={method === m} onChange={() => setMethod(m)} />
+              <span className="paypick__icon"><Icon name={m === 'upi' ? 'phone' : m === 'card' ? 'card' : 'building'} size={18} /></span>
+              <span className="paypick__text"><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong></span>
+            </label>
+          ))}
+        </div>
+        <Button block loading={pay.isPending} onClick={() => pay.mutate()}>Pay {formatMoney(ride.fare.total, ride.currency)}</Button>
+      </>}
     </section>
   );
 }

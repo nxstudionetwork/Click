@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { CartPrescription } from './PharmaPage';
 import type { Cart, CartGroup, StoreType } from '@click/api';
 import { Button, EmptyState, ErrorState, Icon, QuantityStepper, Skeleton, SmartImage, useToast } from '../components/ui';
+import { FreeDeliveryBar } from '../features/cart/DeliveryExtras';
 import { Totals } from '../features/cart/Totals';
 import { CART_SERVICES, CartTabs } from '../features/cart/CartTabs';
 import { cartKey, useCart, useCartActions } from '../features/cart/useCart';
@@ -92,7 +93,8 @@ function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartG
         </Link>
         {marketplace && <span className="small">{Number(g.deliveryFee) ? `Delivery ${formatMoney(g.deliveryFee, s.currency)}` : 'Free delivery'}</span>}
       </div>
-      {g.freeDeliveryRemaining && <p className="shop-note"><Icon name="parcel" size={16} /> Add {formatMoney(g.freeDeliveryRemaining, s.currency)} more from {s.name} for free delivery.</p>}
+      {marketplace && <FreeDeliveryBar subtotal={g.subtotal} remaining={g.freeDeliveryRemaining} currency={s.currency} store={s.name}
+        unlocked={!g.freeDeliveryRemaining && s.freeDeliveryAbove != null && Number(g.deliveryFee) === 0} />}
       {items.map((i) => (
         <div key={i.id} className="line">
           <div>

@@ -8,6 +8,7 @@ customer_urlpatterns = [
     path("rides", views.RideListCreateView.as_view(), name="rides"),
     path("rides/<uuid:pk>", views.RideDetailView.as_view(), name="ride-detail"),
     path("rides/<uuid:pk>/cancel", views.RideCancelView.as_view(), name="ride-cancel"),
+    path("rides/<uuid:pk>/pay", views.RidePayView.as_view(), name="ride-pay"),
     path("rides/<uuid:pk>/rating", views.RideRateView.as_view(), name="ride-rating"),
     path("rides/<uuid:pk>/safety", views.RideSafetyView.as_view(), name="ride-safety"),
 ]

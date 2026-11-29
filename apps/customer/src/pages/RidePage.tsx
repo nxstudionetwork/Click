@@ -10,6 +10,7 @@ import { useAddresses } from '../features/addresses/useAddresses';
 import { LocationPicker } from '../features/ride/LocationPicker';
 import { RideMap } from '../features/ride/RideMap';
 import { useWallet, walletKey } from '../features/wallet/useWallet';
+import { useOnlineMethods } from '../features/payments/OnlinePay';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 import { useDeliveryLocation } from '../location/LocationProvider';
@@ -35,7 +36,8 @@ export function RidePage() {
   const [picker, setPicker] = useState<Target | null>(null);
   const [mapPick, setMapPick] = useState<{ target: Target; point: { lat: number; lng: number } | null } | null>(null);
   const [rideType, setRideType] = useState<string | null>(null);
-  const [payment, setPayment] = useState<'cash' | 'wallet'>('cash');
+  const [payment, setPayment] = useState<'cash' | 'wallet' | 'online'>('cash');
+  const online = useOnlineMethods();
   const [offerId, setOfferId] = useState<string | null>(null);
   const [schedule, setSchedule] = useState<string | null>(null);
   const [passenger, setPassenger] = useState<{ name: string; phone: string } | null>(null);
@@ -236,6 +238,11 @@ export function RidePage() {
                     <button type="button" role="radio" aria-checked={payment === 'wallet'} className={`ride-pay__opt ${payment === 'wallet' ? 'is-on' : ''}`} onClick={() => setPayment('wallet')}>
                       <Icon name="card" size={18} /><span><strong>Click. Wallet</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : 'Charged when you book; refunded if cancelled'}</small></span>
                     </button>
+                    {online?.available && (
+                      <button type="button" role="radio" aria-checked={payment === 'online'} className={`ride-pay__opt ${payment === 'online' ? 'is-on' : ''}`} onClick={() => setPayment('online')}>
+                        <Icon name="phone" size={18} /><span><strong>UPI or card</strong><small>Pay in the app when the ride ends</small></span>
+                      </button>
+                    )}
                   </div>
                   {walletShort && <p className="loc-warn" role="status">Your wallet balance is lower than this fare. {wallet.data?.topUpAvailable ? 'Choose cash or add money to your wallet.' : 'Choose cash instead.'}</p>}
                 </section>
@@ -252,7 +259,7 @@ export function RidePage() {
                 </p>
               )}
               <div className="ride-confirm__sum">
-                <span>{chosen.rideType.name} · {payment === 'cash' ? 'Cash' : 'Wallet'}{schedule ? ` · ${new Date(schedule).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</span>
+                <span>{chosen.rideType.name} · {payment === 'cash' ? 'Cash' : payment === 'wallet' ? 'Wallet' : 'UPI / card after the ride'}{schedule ? ` · ${new Date(schedule).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</span>
                 <strong>{formatMoney(chosen.fare.total, 'INR')}</strong>
               </div>
               <Button block loading={book.isPending} disabled={!!walletShort || (passenger !== null && (!passenger.name.trim() || !INDIA.pattern.test(passenger.phone)))} onClick={() => book.mutate()}>

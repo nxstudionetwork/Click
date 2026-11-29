@@ -24,7 +24,7 @@ class TripSerializer(serializers.Serializer):
 
 class RequestRideSerializer(TripSerializer):
     ride_type = serializers.SlugField()
-    payment_method = serializers.ChoiceField(choices=["cash", "wallet"])
+    payment_method = serializers.ChoiceField(choices=["cash", "wallet", "online"])
     idempotency_key = serializers.UUIDField()
     scheduled_for = serializers.DateTimeField(required=False, allow_null=True)
     passenger_name = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { HelpContact } from '@click/api';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../auth/AuthProvider';
@@ -77,12 +78,7 @@ export function HelpPage() {
             <div className="mn-card mn-contact">
               <Link to="/help/new" className="btn btn--primary">Raise a support request</Link>
               <p className="small mn-muted">Requests are the fastest way to reach us: your order or booking is attached and replies appear in the request.</p>
-              <dl className="mn-dl">
-                <div><dt>Email</dt><dd><a href={`mailto:${home.data.contact.email}`} className="mn-link">{home.data.contact.email}</a></dd></div>
-                <div><dt>Phone</dt><dd>{home.data.contact.phoneCallable ? <a href={`tel:${home.data.contact.phone}`} className="mn-link">{home.data.contact.phone}</a> : home.data.contact.phone}</dd></div>
-                {home.data.contact.hours && <div><dt>Hours</dt><dd>{home.data.contact.hours}</dd></div>}
-              </dl>
-              <p className="small mn-muted">In an emergency during a ride, use the emergency call in the ride’s safety panel, or call 112.</p>
+              <ContactCard c={home.data.contact} />
             </div>
           </Section>
         </>
@@ -99,5 +95,37 @@ function ArticleList({ rows }: { rows: { slug: string; title: string; summary: s
       <li key={a.slug}><Link to={`/help/articles/${a.slug}`} className="mn-row"><span className="mn-row__icon"><Icon name={iconFor(a.category)} size={18} /></span>
         <span className="mn-row__text"><strong>{a.title}</strong><span className="small mn-muted">{a.summary}</span></span><Icon name="right" size={16} /></Link></li>
     ))}</ul>
+  );
+}
+
+/** Every configured way to reach Click.: quick actions first (call, WhatsApp, email), then the details. */
+function ContactCard({ c }: { c: HelpContact }) {
+  const mapLink = c.address ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(c.address)}` : null;
+  return (
+    <>
+      <div className="hc-actions">
+        {c.phoneCallable && c.phoneDial && <a className="hc-action" href={`tel:${c.phoneDial}`}><Icon name="phone" size={20} /><span>Call</span></a>}
+        {c.whatsappLink && <a className="hc-action hc-action--wa" href={c.whatsappLink} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /><span>WhatsApp</span></a>}
+        {c.email && <a className="hc-action" href={`mailto:${c.email}`}><Icon name="send" size={20} /><span>Email</span></a>}
+      </div>
+      <dl className="mn-dl">
+        {c.phone && <div><dt>Phone</dt><dd>{c.phoneCallable && c.phoneDial ? <a href={`tel:${c.phoneDial}`} className="mn-link">{c.phone}</a> : c.phone}</dd></div>}
+        {c.whatsapp && c.whatsappLink && <div><dt>WhatsApp</dt><dd><a href={c.whatsappLink} target="_blank" rel="noopener noreferrer" className="mn-link">{c.whatsapp}</a></dd></div>}
+        {c.email && <div><dt>Email</dt><dd><a href={`mailto:${c.email}`} className="mn-link">{c.email}</a></dd></div>}
+        {c.hours && <div><dt>Hours</dt><dd>{c.hours}</dd></div>}
+        {(c.company || c.address) && <div><dt>Office</dt><dd>{c.company && <strong>{c.company}</strong>}{c.company && c.address && <br />}
+          {c.address && mapLink && <a href={mapLink} target="_blank" rel="noopener noreferrer" className="mn-link">{c.address}</a>}</dd></div>}
+      </dl>
+      {c.grievance && (
+        <div className="hc-grievance">
+          <strong>Grievance Officer</strong>
+          <p className="small mn-muted">Not happy with how a complaint was handled? Write to our Grievance Officer. We acknowledge within 48 hours and resolve within 30 days.</p>
+          <p className="small">{c.grievance.name && <>{c.grievance.name}<br /></>}
+            {c.grievance.email && <a href={`mailto:${c.grievance.email}`} className="mn-link">{c.grievance.email}</a>}
+            {c.grievance.phone && <><br /><a href={`tel:${c.grievance.phone}`} className="mn-link">{c.grievance.phone}</a></>}</p>
+        </div>
+      )}
+      <p className="small mn-muted"><Icon name="alert" size={13} /> In an emergency during a ride, use the emergency call in the ride’s safety panel, or call <a href={`tel:${c.emergency}`} className="mn-link">{c.emergency}</a>.</p>
+    </>
   );
 }

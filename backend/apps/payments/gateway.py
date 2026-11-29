@@ -86,7 +86,7 @@ def owned_reference(customer, reference: str) -> bool:
 
     return Payment.objects.filter(Q(order__customer=customer) | Q(gift_card__buyer=customer) | Q(hotel_booking__customer=customer)
                                   | Q(travel_booking__customer=customer) | Q(experience_booking__customer=customer)
-                                  | Q(event_booking__customer=customer) | Q(service_booking__customer=customer) | Q(parcel__customer=customer)
+                                  | Q(event_booking__customer=customer) | Q(service_booking__customer=customer) | Q(parcel__customer=customer) | Q(ride__customer=customer)
                                   | Q(checkout__customer=str(customer.pk)), provider_reference=reference).exists()
 
 
@@ -113,13 +113,14 @@ BOOKINGS = {  # Payment field → (domain module, customer-facing path prefix, l
     "event_booking": ("apps.eventhub.lifecycle", "/events/bookings/", "event booking"),
     "service_booking": ("apps.professionals.lifecycle", "/services/bookings/", "service"),
     "parcel": ("apps.parcels.services", "/parcels/", "parcel"),
+    "ride": ("apps.rides.services", "/rides/", "ride"),
 }
 PAYABLE = ("pending_payment", "payment_pending")  # the waiting-for-payment status name differs per service
 
 
 def _booking_field(b) -> str:
     return {"HotelBooking": "hotel_booking", "TravelBooking": "travel_booking", "ExperienceBooking": "experience_booking",
-            "EventBooking": "event_booking", "ServiceBooking": "service_booking", "ParcelOrder": "parcel"}[type(b).__name__]
+            "EventBooking": "event_booking", "ServiceBooking": "service_booking", "ParcelOrder": "parcel", "Ride": "ride"}[type(b).__name__]
 
 
 def _payable(field: str, b) -> bool:
@@ -128,6 +129,8 @@ def _payable(field: str, b) -> bool:
         return b.status == "completed" and b.total is not None and not b.payments.filter(status=Payment.Status.CAPTURED).exists()
     if field == "parcel":
         return b.status == "unpaid"
+    if field == "ride":  # pay online after the ride
+        return b.status == "completed" and b.payment_method == "online" and not b.payments.filter(status=Payment.Status.CAPTURED).exists()
     return b.status in PAYABLE and b.payment_status == "pending"
 
 
@@ -269,7 +272,7 @@ def apply_result(reference: str, outcome: str, amount: Decimal, reason: str = ""
 
     rows = list(Payment.objects.select_for_update(of=("self",)).filter(provider_reference=reference, wallet_topup__isnull=True).select_related("order__store", "order__customer", "gift_card__buyer",
                                                                                                                                   "hotel_booking__customer", "travel_booking__customer", "experience_booking__customer", "event_booking__customer",
-                                                                                                                                  "service_booking__customer", "parcel__customer"))
+                                                                                                                                  "service_booking__customer", "parcel__customer", "ride__customer"))
     if not rows:
         raise DomainError("Unknown payment reference.", code="unknown_reference", status_code=404)
     if outcome == "succeeded" and all(r.status == Payment.Status.CANCELLED and (_booking_of(r)[0] or _is_seat_hold(r)) for r in rows):

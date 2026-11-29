@@ -115,6 +115,22 @@ class RideCancelView(APIView):
         return Response(RideSerializer(customer_rides(request).get(pk=pk)).data)
 
 
+class RidePayView(APIView):
+    """POST /customer/rides/<id>/pay {method} — pay a finished 'pay online after the ride' trip (UPI / card / net banking)."""
+
+    permission_classes = [IsCustomer]
+
+    def post(self, request, pk):
+        from apps.payments.gateway import start_for_booking
+
+        ride = get_object_or_404(customer_rides(request), pk=pk)
+        method = str(request.data.get("method") or "")
+        if method not in ("upi", "card", "netbanking"):
+            raise DomainError("Choose UPI, card or net banking.", code="payment_method_unavailable")
+        payment = start_for_booking(ride, method)
+        return Response({**RideSerializer(customer_rides(request).get(pk=pk)).data, "online_payment": payment})
+
+
 class RideRateView(APIView):
     permission_classes = [IsCustomer]
 

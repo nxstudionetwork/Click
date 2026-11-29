@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type PaymentMethod } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { Button, EmptyState, ErrorState, Skeleton, TextArea } from '../components/ui';
+import { DeliveryTips } from '../features/cart/DeliveryExtras';
 import { AddressForm } from '../features/addresses/AddressForm';
 import { useAddresses } from '../features/addresses/useAddresses';
 import { OfferPicker } from '../features/cart/OfferPicker';
@@ -156,7 +157,8 @@ export function CheckoutPage() {
           })}
           {marketplace && c.groups.length > 1 && <p className="small muted">Each seller ships separately, so this becomes {c.groups.length} orders you can track one by one.</p>}
           <Link to="/cart" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>Edit cart</Link>
-          <TextArea label={marketplace ? 'Delivery note (optional)' : 'Note for the restaurant (optional)'} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+          <DeliveryTips note={note} onChange={setNote} />
+          <TextArea label={marketplace ? 'Delivery note (optional)' : 'Note for the restaurant or rider (optional)'} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
         </section>
 
         <section className="card card--pad stack" aria-labelledby="offer-h">

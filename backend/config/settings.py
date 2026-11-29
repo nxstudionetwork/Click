@@ -349,8 +349,16 @@ _DEV_MAPS = DEBUG and not TESTING
 CLICK_GEOCODER_URL = os.environ.get("CLICK_GEOCODER_URL", "https://photon.komoot.io" if _DEV_MAPS else "")
 CLICK_ROUTER_URL = os.environ.get("CLICK_ROUTER_URL", "https://router.project-osrm.org" if _DEV_MAPS else "")
 CLICK_SUPPORT_EMAIL = os.environ.get("CLICK_SUPPORT_EMAIL", "click.startup2026@gmail.com")
-CLICK_SUPPORT_PHONE = os.environ.get("CLICK_SUPPORT_PHONE", "9089xxxxx")
-CLICK_SUPPORT_HOURS = os.environ.get("CLICK_SUPPORT_HOURS", "")
+CLICK_SUPPORT_PHONE = os.environ.get("CLICK_SUPPORT_PHONE", "")  # e.g. +91 98765 43210; hidden until set
+CLICK_SUPPORT_HOURS = os.environ.get("CLICK_SUPPORT_HOURS", "")  # e.g. "Every day, 8 AM – 11 PM"
+# More ways to reach Click. on the Help page; each is shown only once it's set (nothing is invented).
+CLICK_SUPPORT_WHATSAPP = os.environ.get("CLICK_SUPPORT_WHATSAPP", "")  # WhatsApp Business number, e.g. +91 98765 43210
+CLICK_COMPANY_NAME = os.environ.get("CLICK_COMPANY_NAME", "")  # registered business name
+CLICK_SUPPORT_ADDRESS = os.environ.get("CLICK_SUPPORT_ADDRESS", "")  # registered office address
+# Grievance Officer: required on the platform under India's Consumer Protection (E-Commerce) Rules, 2020.
+CLICK_GRIEVANCE_OFFICER = os.environ.get("CLICK_GRIEVANCE_OFFICER", "")
+CLICK_GRIEVANCE_EMAIL = os.environ.get("CLICK_GRIEVANCE_EMAIL", "")
+CLICK_GRIEVANCE_PHONE = os.environ.get("CLICK_GRIEVANCE_PHONE", "")
 CLICK_SUPPORT_TICKETS_PER_HOUR = int(os.environ.get("CLICK_SUPPORT_TICKETS_PER_HOUR", "5"))
 # Dotted path to an apps.ai.providers.AIProvider implementation. Default: Buddy basic mode
 # (built-in, answers only from real Click data). Set to empty to disable AI.

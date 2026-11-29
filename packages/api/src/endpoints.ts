@@ -166,6 +166,8 @@ export const customerApi = (http: HttpClient) => ({
     list: (page?: number) => http.request<Paginated<RideSummary>>('/customer/rides', { query: { page } }),
     get: (id: string) => http.request<Ride>(`/customer/rides/${id}`),
     cancel: (id: string, reason = '') => http.request<Ride>(`/customer/rides/${id}/cancel`, { method: 'POST', body: { reason } }),
+    /** Pay a finished 'pay online after the ride' trip. */
+    pay: (id: string, method: 'upi' | 'card' | 'netbanking') => http.request<Ride>(`/customer/rides/${id}/pay`, { method: 'POST', body: { method } }),
     rate: (id: string, input: { stars: number; comment?: string; compliment?: string }) =>
       http.request<Ride>(`/customer/rides/${id}/rating`, { method: 'POST', body: input }),
     safety: (id: string, kind: 'sos' | 'share' | 'report', note = '') =>
