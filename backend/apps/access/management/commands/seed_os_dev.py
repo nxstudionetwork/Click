@@ -51,7 +51,8 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
     ("sneha.iyer@click.dev", "Sneha Iyer", "EMP-000005", "HEAD", "HR", "CORP", [("hr-manager", None)], "ananya.rao@click.dev", "HR Manager"),
-    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None)], "ananya.rao@click.dev",
+    ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None),
+                                                                                  ("ops-director", None)], "ananya.rao@click.dev",
      "Operations Manager"),
     ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
     ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None), ("branch-operator", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
@@ -80,7 +81,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Warehouse Supervisor - Delhi"),
     ("deepa.menon@click.dev", "Deepa Menon", "EMP-000023", "HEAD", "OPS", "CORP", [("supply-chain-manager", None)], "rahul.verma@click.dev",
      "Supply Chain Manager"),
-    ("kiran.rao@click.dev", "Kiran Rao", "EMP-000024", "EXEC", "OPS", "HYD-BR", [("dispatcher", None), ("delivery-operator", None)], "manoj.yadav@click.dev",
+    ("kiran.rao@click.dev", "Kiran Rao", "EMP-000024", "EXEC", "OPS", "HYD-BR", [("dispatcher", None), ("delivery-operator", None), ("ops-coordinator", None)], "manoj.yadav@click.dev",
      "Dispatcher - Hyderabad"),
     ("omar.siddiqui@click.dev", "Omar Siddiqui", "EMP-000025", "EXEC", "PTN", "CORP", [("onboarding-officer", None)], "meera.nair@click.dev",
      "Partner Onboarding Officer"),
@@ -103,6 +104,11 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Locations & Network Director"),
     ("ritu.sharma@click.dev", "Ritu Sharma", "EMP-000036", "MGR", "OPS", "CORP", [("location-manager", None), ("location-compliance", None)],
      "farhan.ali@click.dev", "Location Master Manager"),
+    ("sunita.rao@click.dev", "Sunita Rao", "EMP-000037", "MGR", "OPS", "HYD-BR", [("ops-manager", None)], "rahul.verma@click.dev",
+     "Operations Manager - Hyderabad"),
+    ("vijay.kumar@click.dev", "Vijay Kumar", "EMP-000038", "EXEC", "OPS", "HYD-BR", [("field-operator", None)], "sunita.rao@click.dev",
+     "Field Operator - Hyderabad"),
+    ("leela.george@click.dev", "Leela George", "EMP-000039", "MGR", "OPS", "CORP", [("quality-manager", None)], "rahul.verma@click.dev", "Quality Manager"),
 ]
 
 
@@ -174,7 +180,41 @@ class Command(BaseCommand):
         self._sales(org, people)
         self._crm(org, people)
         self._locations(org, people)
+        self._operations(org, people)
         return org
+
+    def _operations(self, org, people):
+        """DEVELOPMENT operations: open work, a field assignment, an incident, an exception and capacity for the next days."""
+        from apps.locations.models import Location
+        from apps.operations import core
+        from apps.operations.models import CapacitySlot, ChecklistTemplate, Incident, WorkItem
+
+        if WorkItem.objects.filter(organization=org).exists():
+            return
+        sunita, vijay = people["sunita.rao@click.dev"], people["vijay.kumar@click.dev"]
+        hub = Location.objects.filter(organization=org, name="Gachibowli Delivery Hub").first()
+        store = Location.objects.filter(organization=org, name="Click Store Banjara Hills").first()
+        if hub is None or store is None:
+            return
+        now = timezone.now()
+        opening = ChecklistTemplate.objects.get(organization=org, code="OPENING")
+        field = ChecklistTemplate.objects.get(organization=org, code="FIELD")
+        rows = [("Morning opening — Banjara Hills store", "task", "branch", store, "high", opening, sunita, now + timedelta(hours=2)),
+                ("Replace pickup-counter scanner", "work_order", "maintenance", store, "medium", None, sunita, now + timedelta(days=1)),
+                ("Verify new partner kitchen setup", "field", "partner", hub, "medium", field, vijay, now + timedelta(hours=6)),
+                ("Evening dispatch wave", "service", "delivery", hub, "critical", None, vijay, now + timedelta(hours=8))]
+        for title, kind, op, loc, prio, tpl, who, due in rows:
+            checklist = [{**i, "status": "pending", "note": "", "by": None, "at": None} for i in tpl.items] if tpl else []
+            WorkItem.objects.create(organization=org, number=core.num(org, "ops_work"), kind=kind, operation_type=op, title=title, location=loc, org_unit=loc.org_unit,
+                                    priority=prio, status="assigned", owner=sunita, assignee=who, resource_type="employee", due_at=due, checklist=checklist,
+                                    planned_start=now + timedelta(hours=1), planned_end=due, instructions="Development seed data", created_by=sunita)
+        Incident.objects.create(organization=org, number=core.num(org, "ops_incident"), title="Cold-chain fridge failure at hub", category="equipment", severity="high",
+                                status="investigating", location=hub, org_unit=hub.org_unit, owner=sunita, detected_at=now - timedelta(hours=3), reported_by=vijay,
+                                impact="Chilled orders moved to the store fridge", timeline=[{"at": (now - timedelta(hours=3)).isoformat(), "by": str(vijay), "entry": "Logged"}])
+        core.raise_exception(None, org, "missing_resource", "Evening wave short of two riders", priority="medium", owner=sunita, location=hub)
+        for i in range(4):
+            CapacitySlot.objects.create(organization=org, location=hub, service="delivery", date=timezone.localdate() + timedelta(days=i), unit="orders",
+                                        available=400, reserved=120 + i * 60, used=0, expected_demand=380 + i * 40, source="dev_seed")
 
     def _locations(self, org, people):
         """DEVELOPMENT places: existing warehouses and branch units linked to the place master, plus HQ, a retail branch, a

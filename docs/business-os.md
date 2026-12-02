@@ -128,6 +128,7 @@ steps. All amounts are data, none are hard-coded.
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 | Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
+| Operations records | `OPS-`, `INC-`, `EXC-`, `OCA-`, `PLAN-`, `IMP-` | Business OS (same series) |
 | Locations & branches | `LOC-<CITY>-`, `BR-<CITY>-`, `LCR-` | Business OS (same series) |
 | Sales records | `LEAD-`, `OPP-`, `QT-`, `SO-`, `ACC-`, `SUB-`, `PROMO-`, `PRC-`, `ASR-` | Business OS (same series) |
 | CRM privacy requests | `PRV-` | Business OS (same series) |
@@ -503,6 +504,46 @@ what exists at each place, who is responsible, what can happen there and its sta
   with no hours, closed places with live assignments, services enabled at inactive places and expired temporary sites.
 - Network tree, coordinate map, service × city coverage with gaps and concentration, analytics, search, AI tools and alerts.
 - Job: `python manage.py os_location_jobs` daily.
+
+## Operations (module 12)
+
+`backend/apps/operations/` (API `/api/v1/os/operations/*`), UI at `/operations`. It is the execution and control layer:
+what needs to happen, where, when, by whom, with what capacity, by which process — and whether it is happening correctly.
+People, partners, places, stock, shipments, orders, money and support cases stay in their modules and are referenced.
+
+- **Work** (`OPS-`): tasks, work orders, service operations, field assignments, site visits and inspections.
+  - Work moves through controlled statuses: ready → assigned → accepted → in progress → blocked / pending review →
+    completed / failed / cancelled. Dependencies block the start.
+  - Required checklist items (from templates) and their evidence (photo / signature / note) must be done before completion.
+  - Work orders and inspections need a review by someone other than the doer.
+  - Evidence is append-only and hash-chained, so changes are detectable.
+  - Only approved, in-date SOP versions can be used. Work records the process version it ran under.
+- **Assignment** to an employee, team or partner:
+  - Double-booking a person is blocked unless explicitly overridden.
+  - A partner is not an employee: no user or permissions come with an assignment.
+  - Partner capacity is never counted as employee capacity.
+- **SLA & escalation:** SLA rules by work type / priority. The sweep (`os_operations_jobs`) marks work at risk / breached,
+  raises an SLA-breach exception and escalates through configurable levels (owner → manager → director, by notification only).
+- **Incidents** (`INC-`): logged → classified → assigned → investigating → contained → resolved → verified → closed → reviewed.
+  - Each incident has a timeline, a commander and recorded impact.
+  - Critical / high incidents are verified and closed by an independent reviewer.
+  - They also need a root cause (5 whys / fishbone / Pareto) and a corrective or preventive action before review.
+- **Exceptions** (`EXC-`) — late work, missing resources, failed checklists, quality failures, SLA breaches — are not incidents.
+  The resolution of a critical / high exception is approved by someone else. **Corrective / preventive actions** (`OCA-`)
+  need evidence and are verified by someone other than their owner.
+- **Processes & SOPs** are versioned. A new version (with a change reason) takes effect only after approval and retires the old one.
+- **Capacity** per location / service / day: available, reserved, used, expected demand, utilization, shortage / under-use.
+- **Plans** (`PLAN-`): daily to seasonal, launch, event and emergency / continuity plans.
+  - Launch and emergency plans carry a readiness list per owning module.
+  - Go-live needs every area ready, and plans are approved before execution.
+- **Continuous improvement** (`IMP-`): from idea to approval, implementation and result, with expected vs realised benefit.
+- **Control tower:**
+  - Combines operations, inventory fulfillment, shipments, support, stale orders and locations. Each block comes from
+    its source module and is shown only with access to it.
+  - It is labelled with its freshness (not real-time).
+- **KPIs** are configured from a fixed formula list (SLA compliance, first-time-right, completion rate, cycle time,
+  incidents, exceptions, overdue actions), with bottleneck analysis, search, AI tools and alerts.
+- Job: `python manage.py os_operations_jobs` every few minutes (SLA sweep and escalation).
 
 ## Business AI
 

@@ -177,6 +177,23 @@ const LoCompliance = lazyPage(pLoc, 'Compliance');
 const LoQuality = lazyPage(pLoc, 'Quality');
 const LoAnalytics = lazyPage(pLoc, 'Analytics');
 const LoSettings = lazyPage(pLoc, 'Settings');
+const pOps = () => import('./pages/operations');
+const OpsLayout = lazyPage(pOps, 'OpsLayout');
+const OpsHome = lazyPage(pOps, 'OpsHome');
+const OpDaily = lazyPage(pOps, 'Daily');
+const OpQueue = lazyPage(pOps, 'WorkQueue');
+const OpWorkOrders = lazyPage(pOps, 'WorkOrders');
+const OpField = lazyPage(pOps, 'Field');
+const OpIncidents = lazyPage(pOps, 'Incidents');
+const OpExceptions = lazyPage(pOps, 'Exceptions');
+const OpInspections = lazyPage(pOps, 'Inspections');
+const OpProcesses = lazyPage(pOps, 'Processes');
+const OpCapacity = lazyPage(pOps, 'Capacity');
+const OpPlans = lazyPage(pOps, 'Plans');
+const OpImprove = lazyPage(pOps, 'Improvement');
+const OpTower = lazyPage(pOps, 'ControlTower');
+const OpAnalytics = lazyPage(pOps, 'Analytics');
+const OpSettings = lazyPage(pOps, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -375,6 +392,23 @@ export function App() {
           <Route path="quality" element={<RequirePerm any={['locations.location.edit']}><LoQuality /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['locations.analytics.view']}><LoAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['locations.settings.view']}><LoSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/operations" element={<InShell><OpsLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['operations.overview.view', 'operations.task.view']}><OpsHome /></RequirePerm>} />
+          <Route path="daily" element={<RequirePerm any={['operations.overview.view']}><OpDaily /></RequirePerm>} />
+          <Route path="queue" element={<RequirePerm any={['operations.task.view']}><OpQueue /></RequirePerm>} />
+          <Route path="work-orders" element={<RequirePerm any={['operations.task.view']}><OpWorkOrders /></RequirePerm>} />
+          <Route path="field" element={<RequirePerm any={['operations.field.view']}><OpField /></RequirePerm>} />
+          <Route path="incidents" element={<RequirePerm any={['operations.incident.view']}><OpIncidents /></RequirePerm>} />
+          <Route path="exceptions" element={<RequirePerm any={['operations.exception.view']}><OpExceptions /></RequirePerm>} />
+          <Route path="inspections" element={<RequirePerm any={['operations.quality.view']}><OpInspections /></RequirePerm>} />
+          <Route path="processes" element={<RequirePerm any={['operations.process.view']}><OpProcesses /></RequirePerm>} />
+          <Route path="capacity" element={<RequirePerm any={['operations.capacity.view']}><OpCapacity /></RequirePerm>} />
+          <Route path="plans" element={<RequirePerm any={['operations.plan.view']}><OpPlans /></RequirePerm>} />
+          <Route path="improvement" element={<RequirePerm any={['operations.improvement.view']}><OpImprove /></RequirePerm>} />
+          <Route path="control-tower" element={<RequirePerm any={['operations.overview.view']}><OpTower /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['operations.analytics.view']}><OpAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['operations.settings.view']}><OpSettings /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />
