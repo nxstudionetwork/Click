@@ -417,7 +417,7 @@ export const moneyApi = (http: HttpClient) => ({
     home: () => http.request<HelpHome>('/support/help', { auth: false }),
     search: (q: string) => http.request<{ results: HelpArticleSummary[] }>('/support/articles', { query: { q }, auth: false }),
     article: (slug: string) => http.request<HelpArticle>(`/support/articles/${slug}`, { auth: false }),
-    feedback: (slug: string, helpful: boolean) => http.request<{ helpful: boolean }>(`/support/articles/${slug}/feedback`, { method: 'POST', body: { helpful } }),
+    feedback: (slug: string, helpful: boolean) => http.request<{ helpful: boolean }>(`/customer/support/articles/${slug}/feedback`, { method: 'POST', body: { helpful } }),
     list: (page = 1) => http.request<Page<SupportRequest>>('/customer/support/tickets', { query: { page } }),
     get: (id: string) => http.request<SupportRequest>(`/customer/support/tickets/${id}`),
     create: (input: SupportCreate) => http.request<SupportRequest>('/customer/support/tickets', { method: 'POST', body: input }),
