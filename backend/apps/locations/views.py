@@ -203,7 +203,7 @@ def performance(ctx, loc: Location) -> dict:
         o = Order.objects.filter(store_id=loc.store_id, created_at__gte=since)
         out["orders_30d"] = o.count()
         out["cancelled_30d"] = o.filter(status="cancelled").count()
-    if loc.warehouse_id and ctx.has("inventory.overview.view"):
+    if loc.warehouse_id and ctx.has("inventory.stock.view"):
         from apps.inventory.models import FulfillmentOrder
 
         f = FulfillmentOrder.objects.filter(warehouse_id=loc.warehouse_id, created_at__gte=since)
@@ -267,7 +267,7 @@ class LocationDetailView(FinView):
                "requests": [{"id": str(r.pk), "number": r.number, "kind": r.get_kind_display(), "status": r.status, "at": r.created_at} for r in x.requests.all()[:20]],
                "timeline": [_event(e) for e in x.events.select_related("actor", "branch")[:80]],
                "performance": performance(ctx, x)}
-        if x.warehouse_id and ctx.has("inventory.overview.view"):
+        if x.warehouse_id and ctx.has("inventory.stock.view"):
             out["inventory_link"] = {"warehouse": x.warehouse.code, "name": x.warehouse.name, "note": "Stock, zones and bins are managed in Inventory & Warehouse."}
         return Response(out)
 
@@ -589,6 +589,6 @@ class SettingsView(FinView):
             if "duplicate_radius_m" in d:
                 pol.duplicate_radius_m = max(5, int(d["duplicate_radius_m"]))
             pol.save()
-            record(request, "locations.settings.changed", category="configuration", module="locations", new={k: str(v) for k, v in d.items()})
+            record(request, "locations.settings.changed", category="config", module="locations", new={k: str(v) for k, v in d.items()})
             return Response({"ok": True})
         raise DomainError("Unknown setting.", code="validation_error")

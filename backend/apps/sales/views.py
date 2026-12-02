@@ -753,5 +753,5 @@ class SettingsView(FinView):
                 "name": str(p.get("name") or p["code"])[:120], "kind": p.get("kind") or "membership", "price": core.dec(p.get("price"), "price"),
                 "interval": p.get("interval") or "monthly", "trial_days": int(p.get("trial_days") or 0), "provider": p.get("provider") or "click",
                 "is_active": p.get("active", True) is not False})
-        record(request, "sales.settings.changed", category="configuration", module="sales", old=old, new={k: str(v) for k, v in d.items()})
+        record(request, "sales.settings.changed", category="config", module="sales", old=old, new={k: str(v) for k, v in d.items()})
         return self.get(request)

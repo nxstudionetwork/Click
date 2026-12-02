@@ -368,7 +368,7 @@ def record_consent(request, ctx, customer, purpose, granted: bool, evidence: str
         raise DomainError("Record how consent was given or withdrawn.", code="validation_error", details={"evidence": ["Required."]})
     r = ConsentRecord.objects.create(organization=ctx.organization, customer=customer, purpose=purpose, granted=granted, source="staff",
                                      evidence=evidence[:300], recorded_by=request.user)
-    record(request, "crm.consent.recorded", category="privacy", module="crm", resource=customer, new={"purpose": purpose, "granted": granted})
+    record(request, "crm.consent.recorded", category="security", module="crm", resource=customer, new={"purpose": purpose, "granted": granted})
     return r
 
 
@@ -379,7 +379,7 @@ def create_privacy_request(request, ctx, customer, kind, details="") -> PrivacyR
     pr = PrivacyRequest.objects.create(organization=ctx.organization, number=ledger.next_number(ctx.organization, "privacy_request"), customer=customer, kind=kind,
                                        details=details[:5000], due_on=timezone.localdate() + timedelta(days=policy(ctx.organization).privacy_due_days),
                                        received_by=request.user)
-    record(request, "crm.privacy.received", category="privacy", module="crm", resource=customer, new={"number": pr.number, "kind": kind})
+    record(request, "crm.privacy.received", category="security", module="crm", resource=customer, new={"number": pr.number, "kind": kind})
     return pr
 
 
@@ -398,7 +398,7 @@ def privacy_step(request, ctx, pr: PrivacyRequest, to: str, resolution="") -> Pr
     if to in ("completed", "rejected"):
         pr.completed_at = timezone.now()
     pr.save()
-    record(request, f"crm.privacy.{to}", category="privacy", module="crm", resource=pr.customer, new={"number": pr.number})
+    record(request, f"crm.privacy.{to}", category="security", module="crm", resource=pr.customer, new={"number": pr.number})
     return pr
 
 

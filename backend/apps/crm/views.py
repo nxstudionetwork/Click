@@ -262,7 +262,7 @@ class CustomerDetailView(FinView):
         ctx, c, d = self.authz, self._get(pk), request.data
         if action == "reveal":
             ctx.require("crm.contact_info.view")
-            record(request, "crm.contact.revealed", category="privacy", module="crm", resource=c, new={"reason": str(d.get("reason") or "")[:200]})
+            record(request, "crm.contact.revealed", category="security", module="crm", resource=c, new={"reason": str(d.get("reason") or "")[:200]})
             return Response({"email": c.user.email, "phone": c.user.phone})
         if action == "interactions":
             i = core.log_interaction(request, ctx, d, customer=c)
@@ -646,7 +646,7 @@ class SettingsView(FinView):
         if p.export_max_rows > 50000:
             raise DomainError("Exports are capped at 50,000 rows.", code="validation_error")
         p.save()
-        record(request, "crm.settings.changed", category="configuration", module="crm", old=old, new={f: getattr(p, f) for f in self.FIELDS})
+        record(request, "crm.settings.changed", category="config", module="crm", old=old, new={f: getattr(p, f) for f in self.FIELDS})
         return Response({f: getattr(p, f) for f in self.FIELDS})
 
 
