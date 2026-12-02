@@ -42,7 +42,7 @@ UNITS = [  # code, name, type, parent code, city
     ("DEL-BR", "Delhi Branch", "branch", "NDL", "New Delhi"),
 ]
 DEPARTMENTS = [("LEAD", "Leadership"), ("FIN", "Finance"), ("HR", "People & HR"), ("OPS", "Operations"),
-               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce")]
+               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing")]
 DESIGNATIONS = [("CEO", "Chief Executive Officer", 10), ("HEAD", "Head of Department", 8), ("MGR", "Manager", 6),
                 ("ENG", "Engineer", 4), ("EXEC", "Executive", 3)]
 PERSONAS = [  # email, name, employee id, designation, department, unit, roles [(role, anchor unit)], manager email, persona label
@@ -109,6 +109,11 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("vijay.kumar@click.dev", "Vijay Kumar", "EMP-000038", "EXEC", "OPS", "HYD-BR", [("field-operator", None)], "sunita.rao@click.dev",
      "Field Operator - Hyderabad"),
     ("leela.george@click.dev", "Leela George", "EMP-000039", "MGR", "OPS", "CORP", [("quality-manager", None)], "rahul.verma@click.dev", "Quality Manager"),
+    ("nandini.iyer@click.dev", "Nandini Iyer", "EMP-000040", "HEAD", "MKT", "CORP", [("marketing-director", None)], "ananya.rao@click.dev", "Marketing Director"),
+    ("arun.pillai@click.dev", "Arun Pillai", "EMP-000041", "MGR", "MKT", "CORP", [("campaign-manager", None)], "nandini.iyer@click.dev", "Campaign Manager"),
+    ("sara.khan@click.dev", "Sara Khan", "EMP-000042", "MGR", "MKT", "CORP", [("content-manager", None)], "nandini.iyer@click.dev", "Content & Brand Manager"),
+    ("dev.malhotra@click.dev", "Dev Malhotra", "EMP-000043", "MGR", "MKT", "CORP", [("ads-manager", None), ("marketing-analyst", None)], "nandini.iyer@click.dev",
+     "Advertising Manager"),
 ]
 
 
@@ -181,7 +186,35 @@ class Command(BaseCommand):
         self._crm(org, people)
         self._locations(org, people)
         self._operations(org, people)
+        self._marketing(org, people)
         return org
+
+    def _marketing(self, org, people):
+        """DEVELOPMENT marketing: a programme, an audience on the CRM 'High-value' segment, a draft retention campaign and
+        a creative in review. No sends are made by the seed."""
+        from apps.crm.models import Segment
+        from apps.marketing import core
+        from apps.marketing.models import Audience, Campaign, Content, Program
+
+        if Campaign.objects.filter(organization=org).exists():
+            return
+        arun, sara = people["arun.pillai@click.dev"], people["sara.khan@click.dev"]
+        today = timezone.localdate()
+        prog = Program.objects.create(organization=org, number=core.num(org, "mkt_program"), kind="program", name="Festival growth programme",
+                                      objective="Grow repeat orders through the festival season", starts_on=today, ends_on=today + timedelta(days=60),
+                                      budget=Decimal("500000"), owner=people["nandini.iyer@click.dev"], status="approved")
+        seg = Segment.objects.filter(organization=org, code="HIGH-VALUE").first()
+        aud = Audience.objects.create(organization=org, number=core.num(org, "mkt_audience"), name="High-value, not contacted recently", segment=seg,
+                                      suppressions=["internal", "contacted_recently", "active_complaint"], owner=arun)
+        content = Content.objects.create(organization=org, kind="push", title="Your festive favourites are back", body="Order again and get free delivery this week.",
+                                         owner=sara, status="internal_review", channel="push", publish_on=timezone.now() + timedelta(days=2))
+        Campaign.objects.create(organization=org, number=core.num(org, "mkt_campaign"), name="Festive repeat-order push", kind="retention",
+                                objective="Bring high-value customers back for a festive order", program=prog, audience=aud, channels=["in_app", "push"],
+                                budget=Decimal("50000"), click_contribution=Decimal("50000"), starts_at=timezone.now() + timedelta(days=2),
+                                ends_at=timezone.now() + timedelta(days=16), content=content,
+                                brief={"key_message": "Festive favourites, free delivery", "cta": "Order now", "business_problem": "Repeat orders dip after Diwali"},
+                                message={"title": "Your festive favourites are back", "body": "Order again this week — free delivery.", "link_path": "/"},
+                                owner=arun, status="planning")
 
     def _operations(self, org, people):
         """DEVELOPMENT operations: open work, a field assignment, an incident, an exception and capacity for the next days."""

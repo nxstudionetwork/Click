@@ -128,6 +128,7 @@ steps. All amounts are data, none are hard-coded.
 | Inventory documents | `WH-`, `RCV-`, `FO-`, `PKG-`, `TO-`, `CC-`, `ADJ-`, `QC-`, `RTN-`, `OB-`, `IEX-` | Business OS (same series) |
 | Supply chain documents | `SHP-`, `ASN-`, `RTE-`, `CAR-`, `NODE-`, `SCX-`, `RISK-`, `PLN-`, `SCN-` | Business OS (same series) |
 | Partner & supplier records | `ORG-`, `REL-`, `ONB-`, `CAPA-`, `RDS-` | Business OS (same series) |
+| Marketing records | `CMP-`, `MKP-`, `AUD-` | Business OS (same series) |
 | Operations records | `OPS-`, `INC-`, `EXC-`, `OCA-`, `PLAN-`, `IMP-` | Business OS (same series) |
 | Locations & branches | `LOC-<CITY>-`, `BR-<CITY>-`, `LCR-` | Business OS (same series) |
 | Sales records | `LEAD-`, `OPP-`, `QT-`, `SO-`, `ACC-`, `SUB-`, `PROMO-`, `PRC-`, `ASR-` | Business OS (same series) |
@@ -504,6 +505,56 @@ what exists at each place, who is responsible, what can happen there and its sta
   with no hours, closed places with live assignments, services enabled at inactive places and expired temporary sites.
 - Network tree, coordinate map, service × city coverage with gaps and concentration, analytics, search, AI tools and alerts.
 - Job: `python manage.py os_location_jobs` daily.
+
+## Marketing (module 11)
+
+`backend/apps/marketing/` (API `/api/v1/os/marketing/*`), UI at `/marketing`. It is the demand-generation and engagement
+layer. Marketing reuses existing records and does not copy them:
+
+| What | Comes from |
+|---|---|
+| Customers and consent | CRM |
+| Segment rules | CRM's whitelisted fields |
+| Offers, coupons and pricing | Sales promotions |
+| Leads | Sales |
+| Sponsored placements and the auction | `discover.AdCampaign` / `AdEvent` |
+| Referral and rewards ledgers | Their own apps |
+| Customer messages | The customer notification service (muted categories, WhatsApp opt-in) |
+| Money | Finance |
+
+- **Plans & programmes** (`MKP-`, approved) group **campaigns** (`CMP-`).
+  - A campaign has a structured brief, audience, channels, an optional approved Sales offer, partner co-funding
+    (Click + partner must add up to the budget), tracking (UTM), content and KPIs.
+  - Submitting needs a complete brief and message, approved creative and an approved offer. Approval
+    (`marketing.campaign`) is by someone other than the creator; Finance joins above ₹1 lakh.
+  - Material changes after approval send the campaign back for a new approval.
+  - Launch is a separate permission. Any authorised administrator can **emergency-stop** a campaign: it pauses the
+    campaign and its journeys, and a restart needs a new approval.
+- **Audiences** (`AUD-`) combine a CRM segment and nested AND / OR / NOT rules on CRM's fields, minus suppressions
+  (purchased / subscribed / contacted recently, open complaint, internal / test, restricted relationship). Only counts
+  and per-channel reachability are shown, never customer lists.
+- **Every send** goes through one path, and each attempt is logged with its reason:
+  1. Consent: email, SMS and WhatsApp need a recorded grant; push and in-app need no withdrawal.
+  2. CRM relationship status.
+  3. Weekly frequency cap.
+  4. Quiet hours.
+  5. Channel provider: a channel without one is recorded as *not sent*, never faked.
+  - Unique keys stop duplicate sends from repeated events.
+- **Content & brand:** draft → internal review → brand review → legal (when flagged) → approved → published. Reviewers
+  aren't the author, and expired usage rights can't be published.
+- **Journeys:** triggers (registered, first order, order completed, inactive N days, cart abandoned, subscription
+  expiring …), then waits / conditions / messages / goal. They are linked to an approved campaign and run once per
+  person; the job is `os_marketing_jobs`.
+- **A/B tests** use deterministic variant assignment and an indicative significance (two-proportion z-test with the
+  sample size). Deploying a winner needs approval.
+- **Sponsored placements:** advertisers' ads are reviewed here for policy and quality. Ranking, the auction and the
+  "Sponsored" label stay in Discover.
+- **Lead forms** create Sales leads (Sales owns progression) attributed to the campaign. Affiliates and influencers
+  carry tracking codes (contracts stay in Legal, payouts in Finance). Marketing events are tracked.
+- **Attribution:** first / last / linear / position / time-decay models on order transaction value. It is labelled
+  everywhere as analytical — not Finance revenue — alongside CAC, ROAS, the funnel and suppression reasons.
+- **Abuse flags** (referral bursts, repeated campaign leads, click bursts, spend spikes) open an investigation, never an accusation.
+- Job: `python manage.py os_marketing_jobs` (journeys, conversions, abuse, ending finished campaigns).
 
 ## Operations (module 12)
 

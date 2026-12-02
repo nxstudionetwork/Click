@@ -194,6 +194,19 @@ const OpImprove = lazyPage(pOps, 'Improvement');
 const OpTower = lazyPage(pOps, 'ControlTower');
 const OpAnalytics = lazyPage(pOps, 'Analytics');
 const OpSettings = lazyPage(pOps, 'Settings');
+const pMkt = () => import('./pages/marketing');
+const MktLayout = lazyPage(pMkt, 'MktLayout');
+const MktHome = lazyPage(pMkt, 'MktHome');
+const MkCampaigns = lazyPage(pMkt, 'Campaigns');
+const MkCalendar = lazyPage(pMkt, 'Calendar');
+const MkPrograms = lazyPage(pMkt, 'Programs');
+const MkAudiences = lazyPage(pMkt, 'Audiences');
+const MkContent = lazyPage(pMkt, 'Content');
+const MkJourneys = lazyPage(pMkt, 'Journeys');
+const MkAds = lazyPage(pMkt, 'Advertising');
+const MkReferrals = lazyPage(pMkt, 'Referrals');
+const MkAnalytics = lazyPage(pMkt, 'Analytics');
+const MkSettings = lazyPage(pMkt, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
@@ -409,6 +422,19 @@ export function App() {
           <Route path="control-tower" element={<RequirePerm any={['operations.overview.view']}><OpTower /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['operations.analytics.view']}><OpAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['operations.settings.view']}><OpSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />
+          <Route path="campaigns" element={<RequirePerm any={['marketing.campaign.view']}><MkCampaigns /></RequirePerm>} />
+          <Route path="calendar" element={<RequirePerm any={['marketing.campaign.view']}><MkCalendar /></RequirePerm>} />
+          <Route path="programs" element={<RequirePerm any={['marketing.plan.view']}><MkPrograms /></RequirePerm>} />
+          <Route path="audiences" element={<RequirePerm any={['marketing.audience.view']}><MkAudiences /></RequirePerm>} />
+          <Route path="content" element={<RequirePerm any={['marketing.content.view']}><MkContent /></RequirePerm>} />
+          <Route path="journeys" element={<RequirePerm any={['marketing.automation.view']}><MkJourneys /></RequirePerm>} />
+          <Route path="advertising" element={<RequirePerm any={['marketing.sponsored.view']}><MkAds /></RequirePerm>} />
+          <Route path="referrals" element={<RequirePerm any={['marketing.campaign.view']}><MkReferrals /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['marketing.analytics.view']}><MkAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['marketing.settings.view']}><MkSettings /></RequirePerm>} />
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />
