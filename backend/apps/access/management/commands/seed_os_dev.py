@@ -42,17 +42,17 @@ UNITS = [  # code, name, type, parent code, city
     ("DEL-BR", "Delhi Branch", "branch", "NDL", "New Delhi"),
 ]
 DEPARTMENTS = [("LEAD", "Leadership"), ("FIN", "Finance"), ("HR", "People & HR"), ("OPS", "Operations"),
-               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing")]
+               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing"), ("LEG", "Legal")]
 DESIGNATIONS = [("CEO", "Chief Executive Officer", 10), ("HEAD", "Head of Department", 8), ("MGR", "Manager", 6),
                 ("ENG", "Engineer", 4), ("EXEC", "Executive", 3)]
 PERSONAS = [  # email, name, employee id, designation, department, unit, roles [(role, anchor unit)], manager email, persona label
     ("ananya.rao@click.dev", "Ananya Rao", "EMP-000001", "CEO", "LEAD", "CORP", [("executive", None)], None, "CEO / Executive"),
     ("vikram.shah@click.dev", "Vikram Shah", "EMP-000002", "HEAD", "TECH", "CORP", [("os-admin", None)], "ananya.rao@click.dev", "System Administrator"),
-    ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None)], "ananya.rao@click.dev", "Finance Head"),
+    ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None), ("legal-finance-approver", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
     ("sneha.iyer@click.dev", "Sneha Iyer", "EMP-000005", "HEAD", "HR", "CORP", [("hr-manager", None)], "ananya.rao@click.dev", "HR Manager"),
     ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None),
-                                                                                  ("ops-director", None)], "ananya.rao@click.dev",
+                                                                                  ("ops-director", None), ("legal-business-approver", None)], "ananya.rao@click.dev",
      "Operations Manager"),
     ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
     ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None), ("branch-operator", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
@@ -85,9 +85,9 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Dispatcher - Hyderabad"),
     ("omar.siddiqui@click.dev", "Omar Siddiqui", "EMP-000025", "EXEC", "PTN", "CORP", [("onboarding-officer", None)], "meera.nair@click.dev",
      "Partner Onboarding Officer"),
-    ("tanvi.joshi@click.dev", "Tanvi Joshi", "EMP-000026", "MGR", "PROC", "CORP", [("supplier-relationship-manager", None)], "kabir.malhotra@click.dev",
+    ("tanvi.joshi@click.dev", "Tanvi Joshi", "EMP-000026", "MGR", "PROC", "CORP", [("supplier-relationship-manager", None), ("contract-manager", None)], "kabir.malhotra@click.dev",
      "Supplier Relationship Manager"),
-    ("aditya.sen@click.dev", "Aditya Sen", "EMP-000027", "HEAD", "SALES", "CORP", [("sales-director", None)], "ananya.rao@click.dev",
+    ("aditya.sen@click.dev", "Aditya Sen", "EMP-000027", "HEAD", "SALES", "CORP", [("sales-director", None), ("legal-business-approver", None)], "ananya.rao@click.dev",
      "Sales & Commerce Director"),
     ("maya.krishnan@click.dev", "Maya Krishnan", "EMP-000028", "MGR", "SALES", "HYD-BR", [("sales-manager", None)], "aditya.sen@click.dev",
      "Sales Manager - Hyderabad"),
@@ -97,7 +97,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "aditya.sen@click.dev", "Pricing & Commerce Manager"),
     ("rhea.das@click.dev", "Rhea Das", "EMP-000031", "HEAD", "CX", "CORP", [("crm-director", None)], "ananya.rao@click.dev", "Customer / CRM Director"),
     ("gaurav.mehta@click.dev", "Gaurav Mehta", "EMP-000032", "MGR", "CX", "CORP", [("crm-manager", None)], "rhea.das@click.dev", "CRM Manager"),
-    ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None)], "rhea.das@click.dev", "Privacy Officer"),
+    ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None), ("legal-privacy-approver", None)], "rhea.das@click.dev", "Privacy Officer"),
     ("neel.bose@click.dev", "Neel Bose", "EMP-000034", "EXEC", "SALES", "CORP", [("customer-success-manager", None)], "aditya.sen@click.dev",
      "Customer Success Manager"),
     ("farhan.ali@click.dev", "Farhan Ali", "EMP-000035", "HEAD", "OPS", "CORP", [("network-director", None)], "rahul.verma@click.dev",
@@ -117,6 +117,8 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("kavya.reddy@click.dev", "Kavya Reddy", "EMP-000044", "HEAD", "TECH", "CORP", [("pmo-director", None)], "ananya.rao@click.dev", "PMO Director"),
     ("nikhil.jain@click.dev", "Nikhil Jain", "EMP-000045", "MGR", "TECH", "CORP", [("project-manager", None)], "kavya.reddy@click.dev", "Project Manager"),
     ("tara.singh@click.dev", "Tara Singh", "EMP-000046", "ENG", "TECH", "CORP", [("project-contributor", None)], "nikhil.jain@click.dev", "Project Contributor"),
+    ("rehana.mirza@click.dev", "Rehana Mirza", "EMP-000047", "HEAD", "LEG", "CORP", [("general-counsel", None)], "ananya.rao@click.dev", "General Counsel"),
+    ("aman.verma@click.dev", "Aman Verma", "EMP-000048", "MGR", "LEG", "CORP", [("legal-counsel", None)], "rehana.mirza@click.dev", "Legal Counsel"),
 ]
 
 
@@ -191,6 +193,7 @@ class Command(BaseCommand):
         self._operations(org, people)
         self._marketing(org, people)
         self._projects(org, people)
+        self._legal(org, people)
         return org
 
     def _projects(self, org, people):
@@ -321,6 +324,165 @@ class Command(BaseCommand):
         for p in made:
             if p.status in pc.ACTIVE:
                 pp.health(p)
+
+    def _legal(self, org, people):
+        """DEVELOPMENT legal data: signatories, clauses and templates, 16 contracts across types and states (amendments,
+        a renewal, an auto-renewing lease near its notice deadline), 20+ obligations, requests, 6 matters incl. a dispute and
+        litigation, counsel and an engagement, a legal hold and IP. All marked [DEV DATA]; never production legal records."""
+        from apps.legal import core as lc
+        from apps.legal.models import (Clause, Communication, Contract, ContractType, ContractVersion, CounselFirm, Deadline, Engagement, LegalAsset, LegalEntity,
+                                       LegalHold, LegalRequest, Matter, Obligation, Signatory, Template)
+        from apps.relationships.models import ExternalOrganization
+
+        if Contract.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        today = timezone.localdate()
+        n = lambda key: lc.num(org, key)  # noqa: E731
+        ent = LegalEntity.objects.get(organization=org, code="CLICK-IN")
+        for who, limit, title in (("ananya.rao@click.dev", None, "Chief Executive Officer"), ("priya.menon@click.dev", Decimal("50000000"), "Head of Finance"),
+                                  ("rehana.mirza@click.dev", Decimal("5000000"), "General Counsel")):
+            Signatory.objects.get_or_create(organization=org, user=u(who), legal_entity=ent, defaults={"authority_limit": limit, "title": title,
+                                                                                                        "effective_from": date(2026, 1, 1), "basis": "[DEV DATA] Board resolution BR-2026-01"})
+        clauses = {}
+        for title, cat, risk in (("Limitation of liability", "liability", "high"), ("Mutual confidentiality", "confidentiality", "low"),
+                                 ("Data protection", "data_protection", "medium"), ("Termination for convenience", "termination", "medium"),
+                                 ("Governing law — India", "governing_law", "low"), ("Payment terms — 30 days", "payment", "low"), ("IP ownership", "ip", "medium")):
+            clauses[cat] = Clause.objects.create(organization=org, number=n("legal_clause"), title=title, category=cat, risk=risk, status="approved",
+                                                 text=f"[DEV DATA] Standard {title.lower()} clause.", fallback_text=f"[DEV DATA] Fallback {title.lower()} position.",
+                                                 author=u("aman.verma@click.dev"), approved_by=u("rehana.mirza@click.dev"))
+        types = {t.code: t for t in ContractType.objects.filter(organization=org)}
+        for code in ("NDA", "SUPPLIER", "PARTNER", "DPA"):
+            t = Template.objects.create(organization=org, number=n("legal_template"), name=f"{types[code].name} — standard", contract_type=types[code], status="approved",
+                                        body=f"[DEV DATA] {types[code].name} between {{click_entity}} and {{counterparty}} …", author=u("aman.verma@click.dev"),
+                                        approved_by=u("rehana.mirza@click.dev"))
+            t.clauses.set([clauses["confidentiality"], clauses["governing_law"]])
+        parties = list(ExternalOrganization.objects.filter(organization=org).order_by("legal_name")[:10])
+        party = lambda i: {"counterparty": parties[i % len(parties)]} if parties else {"counterparty_name": f"[DEV] Counterparty {i}"}  # noqa: E731
+        specs = [  # title, type, status, start offset, months, value, renewal, notice, risk, data, classification, owner
+            ("Cloud hosting SaaS", "SAAS", "active", -300, 12, 4800000, "automatic", 60, "medium", True, "internal", "vikram.shah@click.dev"),
+            ("Hyderabad hub lease", "LEASE", "active", -700, 36, 21600000, "automatic", 90, "high", False, "confidential", "farhan.ali@click.dev"),
+            ("Packaging supply", "SUPPLIER", "active", -200, 24, 3600000, "manual", 30, "low", False, "internal", "tanvi.joshi@click.dev"),
+            ("Restaurant partner standard terms", "PARTNER", "active", -400, 24, None, "manual", 30, "low", True, "internal", "meera.nair@click.dev"),
+            ("Delivery fleet services MSA", "MSA", "active", -150, 36, 12000000, "manual", 60, "medium", True, "internal", "rahul.verma@click.dev"),
+            ("Fleet services SOW 2", "SOW", "active", -60, 6, 1800000, "none", 15, "low", False, "internal", "rahul.verma@click.dev"),
+            ("Payments gateway DPA", "DPA", "active", -320, 24, None, "manual", 30, "medium", True, "confidential", "priya.menon@click.dev"),
+            ("Mutual NDA — acquisition target", "NDA", "active", -20, 24, None, "none", 0, "low", False, "privileged", "ananya.rao@click.dev"),
+            ("Enterprise customer — TechPark", "CUSTOMER", "negotiation", 20, 12, 2400000, "manual", 30, "medium", True, "internal", "aditya.sen@click.dev"),
+            ("Marketing agency retainer", "SERVICE", "pending_approval", 10, 12, 1500000, "manual", 30, "low", False, "internal", "nandini.iyer@click.dev"),
+            ("Warehouse racking supply", "SUPPLIER", "draft", 30, 12, 900000, "none", 30, "low", False, "internal", "tanvi.joshi@click.dev"),
+            ("Legacy courier agreement", "SERVICE", "expired", -800, 24, 1200000, "manual", 30, "low", False, "internal", "rahul.verma@click.dev"),
+            ("Old POS licence", "SAAS", "terminated", -500, 24, 600000, "automatic", 30, "low", False, "internal", "vikram.shah@click.dev"),
+            ("HR systems licence", "SAAS", "expiring", -340, 12, 1100000, "manual", 30, "low", True, "internal", "sneha.iyer@click.dev"),
+            ("Pharmacy partner agreement", "PARTNER", "review", 5, 24, None, "manual", 30, "medium", True, "internal", "meera.nair@click.dev"),
+        ]
+        made = []
+        lawyer = lambda cls: u("rehana.mirza@click.dev" if cls == "privileged" else "aman.verma@click.dev")  # noqa: E731  privileged → General Counsel only
+        for i, (title, code, status, off, months, value, ren, notice, risk, data, cls, owner) in enumerate(specs):
+            start = today + timedelta(days=off)
+            c = Contract.objects.create(
+                organization=org, number=n("legal_contract"), title=title, contract_type=types[code], legal_entity=ent, **party(i), owner=u(owner),
+                business_owner=u(owner), legal_owner=lawyer(cls), requested_by=u(owner), drafter=lawyer(cls),
+                purpose=f"[DEV DATA] {title}", starts_on=start, effective_on=start, ends_on=lc._add_months(start, months) - timedelta(days=1),
+                signed_on=start - timedelta(days=5) if status in ("active", "expiring", "expired", "terminated") else None, renewal_type=ren, notice_days=notice,
+                value=Decimal(value) if value else None, currency="INR", risk_level=risk, risk_confirmed_by=u("aman.verma@click.dev") if risk != "low" else None,
+                data_processing=data, classification=cls, status=status, governing_law="India", jurisdiction="Hyderabad courts",
+                liability_cap="12 months' fees" if value else "", termination={"type": "convenience", "reason": "[DEV DATA] Replaced", "status": "approved"}
+                if status == "terminated" else {})
+            body = f"[DEV DATA] {title} — agreed terms."
+            ContractVersion.objects.create(contract=c, version=1, kind="draft", body=body, sha256=lc.sha(body), author=u("aman.verma@click.dev"))
+            if status in ("active", "expiring", "expired", "terminated"):
+                fv = ContractVersion.objects.create(contract=c, version=2, kind="final", body=body, sha256=lc.sha(body), author=u("aman.verma@click.dev"))
+                ex = ContractVersion.objects.create(contract=c, version=3, kind="executed", body=body, sha256=fv.sha256, author=u("aman.verma@click.dev"),
+                                                    summary="Executed copy (dev data)")
+                c.executed_version = ex
+                c.signatures = [{"party": "click", "name": "Ananya Rao", "at": f"{c.signed_on}T10:00:00", "method": "e-signature", "reference": f"DEV-SIG-{i}",
+                                 "version": 2, "sha256": fv.sha256}, {"party": "counterparty", "name": "[DEV] Authorised signatory", "at": f"{c.signed_on}T12:00:00",
+                                                                     "method": "e-signature", "reference": f"DEV-SIG-{i}-B", "version": 2, "sha256": fv.sha256}]
+                c.save()
+            lc.assess(c)
+            made.append(c)
+        msa = made[4]
+        made[5].parent, made[5].relation = msa, "addendum"
+        made[5].save()
+        amend = Contract.objects.create(organization=org, number=n("legal_contract"), title="Amendment 1 — fleet rates", contract_type=types["MSA"], relation="amendment",
+                                        parent=msa, legal_entity=ent, counterparty=msa.counterparty, counterparty_name=msa.counterparty_name, owner=msa.owner,
+                                        business_owner=msa.business_owner, legal_owner=msa.legal_owner, requested_by=msa.owner, status="draft", value=Decimal("1500000"),
+                                        purpose="[DEV DATA] Fuel surcharge revision")
+        ContractVersion.objects.create(contract=amend, version=1, kind="redline", body="[DEV DATA] Rate card revised", sha256=lc.sha("[DEV DATA] Rate card revised"),
+                                       author=u("aman.verma@click.dev"))
+        ren = Contract.objects.create(organization=org, number=n("legal_contract"), title="Courier agreement — renewal", contract_type=types["SERVICE"], relation="renewal",
+                                      parent=made[11], legal_entity=ent, counterparty=made[11].counterparty, counterparty_name=made[11].counterparty_name,
+                                      owner=made[11].owner, business_owner=made[11].business_owner, legal_owner=made[11].legal_owner, status="review",
+                                      value=Decimal("1300000"), purpose="[DEV DATA] Renewal on revised terms")
+        for c in (amend, ren):
+            lc.assess(c)
+        lease = made[1]  # auto-renewing lease reaching its notice deadline: make the end date 120 days away
+        lease.ends_on = today + timedelta(days=lease.notice_days + 30)
+        lease.status = "expiring"
+        lease.save(update_fields=["ends_on", "status"])
+        ob_specs = [("Monthly uptime report", "reporting", "monthly", 0), ("Insurance certificate renewal", "insurance", "annual", 1),
+                    ("Quarterly quality audit", "audit", "quarterly", 2), ("Monthly settlement statement", "payment", "monthly", 3),
+                    ("SLA review", "sla", "quarterly", 4), ("Fleet safety certification", "certification", "annual", 4),
+                    ("Annual security review", "security_review", "annual", 6), ("Delete data on exit", "data_deletion", "once", 6),
+                    ("Rent escalation notice", "notice", "annual", 1), ("Maintenance schedule", "maintenance", "quarterly", 1),
+                    ("Partner compliance submission", "compliance_submission", "annual", 3), ("Return confidential information", "data_retention", "once", 7),
+                    ("Licence true-up", "payment", "annual", 13), ("SOW deliverable acceptance", "delivery", "once", 5)]
+        k = 0
+        for title, kind, freq, idx in ob_specs:
+            c = made[idx]
+            for j, due in enumerate((today - timedelta(days=12 - k % 5), today + timedelta(days=10 + k * 3))):
+                status = ("overdue" if j == 0 and k % 3 == 0 else "completed" if j == 0 else "upcoming")
+                Obligation.objects.create(organization=org, contract=c, number=n("legal_obligation"), title=title, kind=kind, frequency=freq, due_on=due,
+                                          owner=c.owner, reviewer=u("aman.verma@click.dev"), risk="high" if kind in ("insurance", "data_deletion", "security_review") else "medium",
+                                          status=status, evidence=[{"kind": "report", "reference": f"DEV-EV-{k}", "by": "dev", "at": str(today)}] if status == "completed" else [],
+                                          completed_by=u("aman.verma@click.dev") if status == "completed" else None,
+                                          completed_at=timezone.now() if status == "completed" else None, survives_termination=kind == "data_deletion")
+                k += 1
+        for kind, title, who, status in (("nda", "NDA for logistics pilot", "rahul.verma@click.dev", "new"), ("legal_advice", "Can we use partner logos in ads?", "nandini.iyer@click.dev", "assigned"),
+                                         ("contract", "Supplier agreement for cold-chain boxes", "tanvi.joshi@click.dev", "in_review"),
+                                         ("privacy", "Customer data sharing with insurer", "zoya.ahmed@click.dev", "waiting_info"),
+                                         ("employment", "Non-compete clause question", "sneha.iyer@click.dev", "resolved")):
+            LegalRequest.objects.create(organization=org, number=n("legal_request"), kind=kind, title=title, description=f"[DEV DATA] {title}", requester=u(who),
+                                        status=status, assignee=u("aman.verma@click.dev") if status != "new" else None, needed_by=today + timedelta(days=14),
+                                        resolution="Answered in writing." if status == "resolved" else "")
+        law = parties[-1] if parties else None
+        firm = CounselFirm.objects.create(organization=org, external=law, specialization=["Commercial litigation", "Arbitration"], jurisdictions=["Telangana", "Delhi"],
+                                          lawyers=["[DEV] Senior partner — lead"], rate_terms="[DEV DATA] Blended hourly", rating=4) if law else None
+        matters = []
+        for title, kind, risk, cls, status, forum in (("Unpaid invoices — courier dispute", "dispute", "medium", "confidential", "strategy", ""),
+                                                      ("Consumer complaint — district commission", "litigation", "high", "confidential", "action", "District Consumer Commission, Hyderabad"),
+                                                      ("Trademark opposition — CLICK mark", "ip", "medium", "internal", "investigation", "Trade Marks Registry"),
+                                                      ("Data protection readiness advice", "data_privacy", "medium", "privileged", "assigned", ""),
+                                                      ("Partner termination claim", "claim", "high", "privileged", "triage", "Arbitration (seat: Hyderabad)"),
+                                                      ("Shop & establishment registration query", "regulatory", "low", "internal", "closed", "Labour Department")):
+            m = Matter.objects.create(organization=org, number=n("legal_matter"), title=title, kind=kind, risk=risk, classification=cls, status=status, forum=forum,
+                                      description=f"[DEV DATA] {title}", owner=u("aman.verma@click.dev"), business_owner=u("rahul.verma@click.dev"),
+                                      counsel=firm if kind in ("dispute", "litigation", "claim") else None, contract=made[11] if kind == "dispute" else None,
+                                      amount_reference=Decimal("450000") if kind in ("dispute", "claim") else None, outcome="Registered" if status == "closed" else "",
+                                      closed_on=today - timedelta(days=10) if status == "closed" else None)
+            m.team.set([u("aman.verma@click.dev"), u("rehana.mirza@click.dev")])
+            matters.append(m)
+        lit = matters[1]
+        for title, kind, d in (("Written statement", "filing", 9), ("Hearing", "hearing", 21), ("Reply to notice", "response", -2)):
+            Deadline.objects.create(organization=org, matter=lit, kind=kind, title=title, due_on=today + timedelta(days=d), owner=u("aman.verma@click.dev"),
+                                    authority=lit.forum)
+        Deadline.objects.create(organization=org, contract=lease, kind="notice", title="Lease renewal notice", due_on=lc.notice_deadline(lease), owner=lease.owner)
+        Communication.objects.create(organization=org, matter=matters[0], direction="in", kind="notice", party=made[11].party or "Courier", subject="Demand notice",
+                                     on=today - timedelta(days=20), summary="[DEV DATA] Demand for unpaid invoices", document_reference="DEV-DOC-77")
+        if firm:
+            Engagement.objects.create(organization=org, number=n("legal_engagement"), firm=firm, matter=lit, title="Defend consumer complaint", scope="[DEV DATA] Representation",
+                                      fee_arrangement="capped", budget_reference=Decimal("300000"), conflict_check="cleared",
+                                      conflict_note="[DEV DATA] Firm confirmed no conflict by email", status="active", starts_on=today - timedelta(days=30),
+                                      requested_by=u("aman.verma@click.dev"))
+        h = LegalHold.objects.create(organization=org, number=n("legal_hold"), matter=matters[4], title="Preserve partner termination records", scope="Partner file and emails",
+                                     records=[{"type": "legal.contract", "id": str(made[14].pk)}], starts_on=today - timedelta(days=5), status="active",
+                                     instructions="[DEV DATA] Do not delete or edit partner records.")
+        h.custodians.set([u("meera.nair@click.dev")])
+        for kind, title, reg, ren in (("trademark", "CLICK (word mark)", "TM-DEV-001", 400), ("domain", "click.dev", "", 60), ("business_license", "Trade licence — Hyderabad", "TL-DEV-9", 45),
+                                      ("copyright", "Click app UI", "", None)):
+            LegalAsset.objects.create(organization=org, number=n("legal_asset"), kind=kind, title=title, owner_entity=ent, responsible=u("aman.verma@click.dev"),
+                                      jurisdiction="India", registration_number=reg, renewal_on=today + timedelta(days=ren) if ren else None, status="registered")
 
     def _marketing(self, org, people):
         """DEVELOPMENT marketing: a programme, an audience on the CRM 'High-value' segment, a draft retention campaign and

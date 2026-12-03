@@ -24,6 +24,7 @@ from apps.crm.urls import urlpatterns as crm_urls
 from apps.locations.urls import urlpatterns as locations_urls
 from apps.operations.urls import urlpatterns as operations_urls
 from apps.projects.urls import urlpatterns as projects_urls
+from apps.legal.urls import urlpatterns as legal_urls
 from apps.marketing.urls import urlpatterns as marketing_urls
 
 from . import home_views as home
@@ -99,6 +100,7 @@ urlpatterns = [
     path("locations/", include(locations_urls)),
     path("operations/", include(operations_urls)),
     path("projects/", include(projects_urls)),
+    path("legal/", include(legal_urls)),
     path("marketing/", include(marketing_urls)),
     # Approvals & tasks
     path("approvals", wf.ApprovalsView.as_view(), name="os-approvals"),

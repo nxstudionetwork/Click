@@ -19,6 +19,7 @@ EVERYONE = [
     ("workflows.request.create", "own"),
     ("finance.expense.create", "own"),
     ("procurement.request.create", "own"),
+    ("legal.request.create", "own"),  # one front door to Legal for every employee
     # Employee self-service: always limited to their own record
     ("people.leave.create", "own"), ("people.leave.view", "own"), ("people.attendance.create", "own"), ("people.attendance.view", "own"),
     ("people.request.create", "own"), ("people.document.create", "own"), ("people.goal.create", "own"), ("people.goal.view", "own"),

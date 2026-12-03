@@ -664,6 +664,69 @@ locations and operations stay in their modules; projects link to them and never 
 - Dev personas: Kavya Reddy (PMO Director), Nikhil Jain (Project Manager), Tara Singh (Contributor), Anita Desai
   (Project Finance). The seed adds 12 projects in different states, labelled `[DEV DATA]`.
 
+## Legal & Contracts (module 15)
+
+`backend/apps/legal/` (API `/api/v1/os/legal/*`), UI at `/legal`. The legal source of truth for agreements, matters
+and obligations. Counterparties come from the organization master (Partners & Suppliers); commercial terms stay in
+Procurement, Sales and Partners; Legal links to them and never copies them. Nothing in the module is legal advice:
+risk scores and AI summaries organise records and dates, and Legal confirms every classification.
+
+- **Requests** (`LRQ-`): one front door for every employee (`legal.request.create`, own scope). Requesters see only
+  their own; Legal triages, assigns, asks for information and resolves with a recorded outcome. The requester closes.
+- **Contracts** (`CTR-`): type, Click legal entity, counterparty, owners (contract manager, business owner, legal
+  owner), dates, renewal type and notice period, value (reference, hidden without `legal.contract.edit`), governing
+  law, liability cap, personal data and confidentiality (internal / confidential / highly confidential / privileged).
+  - **Visibility:** scope (unit / owner) **or** involvement (owner, business owner, legal owner, requester, drafter).
+    Confidential classes need `legal.confidential.view`; privileged needs `legal.privileged.view` or involvement.
+    The same filter is used by lists, details, search, export, AI, alerts and documents — changing an id never helps.
+  - **Versions** (draft, internal redline, counterparty markup, final, executed) are kept with a SHA-256 fingerprint
+    and a diff against the previous version.
+  - **Review:** the contract type's checklist must be completed. Risk is an explainable score (value, non-standard
+    clauses, personal data, foreign law, auto-renewal, long notice, counterparty risk from Partners & Suppliers,
+    duration, missing liability cap). Medium and above need Legal's confirmation. Negotiation points must be closed.
+  - **Sign-off:** one approval request per required sign-off, all through the central engine; every one must approve.
+    Legal and business always; Finance at or above `finance_signoff_from` (₹10 lakh); privacy when personal data is
+    processed; executive at or above `executive_signoff_from` (₹1 crore) or critical risk; plus the contract type's own.
+    A rejection or change request sends the contract back and withdraws the open sign-offs.
+  - **Segregation of duties:** from `strict_sod_from_risk` (high), the requester and drafter can't approve any
+    sign-off (the engine's `sod_exclude`) and can't sign for Click.
+  - **Signature:** Click signatories (`legal.signatories`) need current authority for the entity, value, contract type
+    and dates. The counterparty signature is recorded by the contract manager with an evidence reference. Signing
+    happens in an e-signature tool or on paper; Click records who signed which version.
+  - **Execution** checks every sign-off, both parties' signatures on the current final version and the signatories'
+    authority, then locks the executed copy. The detail screen shows whether it is still intact.
+  - **Amendments, addenda and renewals** are new contracts linked to the parent; the original is never edited. An
+    executed renewal supersedes its parent.
+  - **Termination** needs a type, reason and effective date and goes through `legal.termination`. On approval,
+    obligations that don't survive termination are cancelled.
+- **Renewals:** notice deadline = end date − notice days. Reminders go out at the configured days before it. The
+  system never renews, gives notice or terminates by itself; the decision (renew / renegotiate / do not renew) is
+  recorded on the contract.
+- **Obligations** (`OBL-`): owner, reviewer, frequency, due and notice dates, evidence. The owner attaches evidence;
+  someone else completes it. Completing a recurring obligation creates the next one. The daily job marks due and
+  overdue and escalates (manager → legal owner → business owner). A breach opens a contract matter.
+- **Matters** (`MAT-`): disputes, litigation, claims, regulatory, IP, privacy, employment and advisory, with
+  deadlines, notices and communications, counsel and spend references. Privileged matters are visible to the team.
+- **Legal holds** (`HLD-`): records in scope can't be cancelled, archived or have documents archived until the hold
+  is released with a reason. Custodians are notified.
+- **External counsel:** firms from the organization master; engagements (`ENG-`) need a conflict check and approval
+  (`legal.engagement`).
+- **Library:** clauses (`CLS-`) with fallback positions and templates (`TPL-`); only General Counsel approves.
+  Contract types define sign-offs, checklist, default notice and allowed termination types.
+- **IP & registrations** (`IP-`): trademarks, copyrights, patents, domains and licences with renewal dates.
+- **Roles:** General Counsel, Legal Counsel, Contract Manager, Contract Business / Finance / Privacy approvers, Legal
+  Requester and Legal Operations Analyst. Executives get the approve permissions automatically.
+- **Search, AI, alerts and documents:** search covers contracts and matters; AI answers renewals, obligations and a
+  contract summary (always labelled "not legal advice"); alerts fire for overdue obligations, notice deadlines and
+  missed legal deadlines (privileged records are excluded); contract, matter and obligation documents follow the
+  record's visibility, and held records can't be archived.
+- Job: `python manage.py os_legal_jobs` daily — status by date, renewal reminders, obligation due / overdue and
+  escalation, deadline reminders.
+- Dev personas: Rehana Mirza (General Counsel), Aman Verma (Legal Counsel); Tanvi Joshi gets Contract Manager, Priya
+  Menon the Finance sign-off, Zoya Ahmed the privacy sign-off, and the Sales and Supply-chain directors the business
+  sign-off. The seed adds 17 contracts (incl. an amendment, a renewal and an auto-renewing lease near its notice
+  deadline), 28 obligations, 5 requests, 6 matters, counsel, a legal hold and IP, all labelled `[DEV DATA]`.
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

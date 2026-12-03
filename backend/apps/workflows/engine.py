@@ -48,6 +48,8 @@ def _target(req: ApprovalRequest) -> dict:
 def _qualifies(ctx: AuthContext, req: ApprovalRequest, step: ApprovalStep) -> bool:
     if ctx.user.pk == req.requested_by_id:  # segregation of duties: nobody approves their own request
         return False
+    if str(ctx.user.pk) in ((req.metadata or {}).get("sod_exclude") or []):  # module-declared conflicts (e.g. the drafter of a high-risk contract)
+        return False
     # The requester stays in the target so reporting-line scopes ("my reports") match; nobody approves their own
     # request because of the segregation-of-duties check above.
     target = _target(req)

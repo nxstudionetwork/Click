@@ -209,6 +209,23 @@ const PjCapacity = lazyPage(pPrj, 'Capacity');
 const PjTime = lazyPage(pPrj, 'Time');
 const PjBenefits = lazyPage(pPrj, 'Benefits');
 const PjSettings = lazyPage(pPrj, 'Settings');
+const pLeg = () => import('./pages/legal');
+const LegalLayout = lazyPage(pLeg, 'LegalLayout');
+const LegalHome = lazyPage(pLeg, 'LegalHome');
+const LgRequests = lazyPage(pLeg, 'Requests');
+const LgContracts = lazyPage(pLeg, 'Contracts');
+const LgContract = lazyPage(pLeg, 'ContractWorkspace');
+const LgObligations = lazyPage(pLeg, 'Obligations');
+const LgRenewals = lazyPage(pLeg, 'Renewals');
+const LgMatters = lazyPage(pLeg, 'Matters');
+const LgDeadlines = lazyPage(pLeg, 'Deadlines');
+const LgHolds = lazyPage(pLeg, 'Holds');
+const LgCounsel = lazyPage(pLeg, 'Counsel');
+const LgLibrary = lazyPage(pLeg, 'Library');
+const LgEntities = lazyPage(pLeg, 'Entities');
+const LgIp = lazyPage(pLeg, 'Ip');
+const LgAnalytics = lazyPage(pLeg, 'Analytics');
+const LgSettings = lazyPage(pLeg, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -452,6 +469,23 @@ export function App() {
           <Route path="time" element={<RequirePerm any={['projects.timesheet.submit', 'projects.timesheet.approve']}><PjTime /></RequirePerm>} />
           <Route path="benefits" element={<RequirePerm any={['projects.project.view']}><PjBenefits /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['projects.settings.view']}><PjSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/legal" element={<InShell><LegalLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['legal.request.create', 'legal.contract.view', 'legal.matter.view', 'legal.obligation.view']}><LegalHome /></RequirePerm>} />
+          <Route path="requests" element={<RequirePerm any={['legal.request.create', 'legal.request.manage']}><LgRequests /></RequirePerm>} />
+          <Route path="contracts" element={<RequirePerm any={['legal.contract.view']}><LgContracts /></RequirePerm>} />
+          <Route path="contracts/:id" element={<RequirePerm any={['legal.contract.view', 'legal.request.create']}><LgContract /></RequirePerm>} />
+          <Route path="obligations" element={<RequirePerm any={['legal.obligation.view']}><LgObligations /></RequirePerm>} />
+          <Route path="renewals" element={<RequirePerm any={['legal.contract.view']}><LgRenewals /></RequirePerm>} />
+          <Route path="matters" element={<RequirePerm any={['legal.matter.view']}><LgMatters /></RequirePerm>} />
+          <Route path="deadlines" element={<RequirePerm any={['legal.matter.view']}><LgDeadlines /></RequirePerm>} />
+          <Route path="holds" element={<RequirePerm any={['legal.hold.view']}><LgHolds /></RequirePerm>} />
+          <Route path="counsel" element={<RequirePerm any={['legal.counsel.view']}><LgCounsel /></RequirePerm>} />
+          <Route path="library" element={<RequirePerm any={['legal.template.view']}><LgLibrary /></RequirePerm>} />
+          <Route path="entities" element={<RequirePerm any={['legal.entity.view']}><LgEntities /></RequirePerm>} />
+          <Route path="ip" element={<RequirePerm any={['legal.ip.view']}><LgIp /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['legal.analytics.view']}><LgAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['legal.settings.view']}><LgSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />
