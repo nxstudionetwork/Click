@@ -27,7 +27,7 @@ QUICK_ACTIONS = (
     ("search_partner", "Find partner", "store", "/search?type=partner", "partners.partner.view"),
     ("upload_document", "Upload document", "book", "/people/me?tab=documents", "people.document.create"),
     ("create_announcement", "Post announcement", "send", "/announcements?new=1", "communications.announcement.create"),
-    ("create_project", "Create project", "target", "/m/projects", "projects.project.create"),
+    ("create_project", "Create project", "target", "/projects/list?new=1", "projects.project.create"),
     ("create_campaign", "Create campaign", "tag", "/m/marketing", "marketing.campaign.create"),
     ("open_reports", "Generate report", "chart", "/m/analytics", "analytics.report.create"),
     ("invite_user", "Invite user", "user", "/settings/users?invite=1", "identity.user.create"),

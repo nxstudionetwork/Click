@@ -596,6 +596,74 @@ People, partners, places, stock, shipments, orders, money and support cases stay
   incidents, exceptions, overdue actions), with bottleneck analysis, search, AI tools and alerts.
 - Job: `python manage.py os_operations_jobs` every few minutes (SLA sweep and escalation).
 
+## Projects & Work Management (module 14)
+
+`backend/apps/projects/` (API `/api/v1/os/projects/*`), UI at `/projects`. Strategy to delivery: objectives (`OBJ-`) →
+initiatives (`INI-`) → portfolios (`PF-`) and programs (`PG-`) → projects (`PRJ-`) → work. People, money, purchases, stock,
+locations and operations stay in their modules; projects link to them and never copy them.
+
+- **Registers** come from the shared register framework (`apps/access/registers.py`, UI `components/Register.tsx`):
+  - Each module declares its fields, columns, status flow, permissions, scope and guards once.
+  - Lists, forms, history, CSV export (audited) and status actions are generated from that declaration.
+  - Every read is scope-filtered, so changing an id in the URL never reveals a record. Fields can be marked `sensitive`
+    (for example budgets): they are hidden from forms, details and edits for people without the permission.
+- **Visibility:** a person sees a project through their `projects.project.view` scope (unit / manager) **or** by being
+  its manager, sponsor, business owner or a team member.
+  - Confidential projects are visible only to members and holders of `projects.confidential.view`.
+  - External collaborators (partner / vendor accounts with the `external` team role) see only tasks marked as shared.
+    They never see budgets, health, gates, internal notes or risks.
+- **Proposal & approval:**
+  - Submission is blocked until the proposal is complete: owner, sponsor, business owner, problem, objective, scope,
+    success criteria, dates and budget (or "not applicable").
+  - The prioritization score is a weighted, explainable suggestion. An authorized person sets the priority.
+  - Approval goes through the central engine. `projects.proposal` has a business level, a Finance level at or above
+    the review threshold (setting, kept in step with the level) and a PMO level. Unbudgeted proposals use
+    `projects.proposal_nobudget`, which has no Finance level.
+  - Approval creates baseline v1 and passes gates 1–2.
+- **Baselines & change control:**
+  - Baselines are versioned and never overwritten.
+  - After the baseline, scope, dates and budget can't be edited directly. They change only through a change request
+    (`CR-`): submitted → assessing (impact on scope / schedule / budget / resources / risk / customer) → approval →
+    implemented. Implementation updates the plan and creates a new baseline version.
+  - Work added after the baseline without a change request counts as scope creep in health.
+- **Work:** phases, workstreams, deliverables, milestones (`MLS-`), tasks (`TSK-`) and more.
+  - Dependencies are FS / SS / FF / SF with lag. Loops are rejected, and an unfinished predecessor blocks completion.
+  - The critical path is calculated with float, and late critical work reports its knock-on impact.
+  - Deliverables have measurable acceptance criteria. The producer submits; someone else reviews each criterion and accepts.
+  - Requirements (`PRQ-`) trace business → functional → deliverable → test → acceptance.
+- **RAID:** risks (`PRK-`, probability × impact). A score of 15 or more is escalated to the sponsor, and a risk that
+  occurs becomes a linked issue (`ISS-`). Issue resolution is verified by someone other than the owner. The register
+  also holds decisions (`DEC-`, who / why / alternatives) and assumptions & constraints.
+- **Stage gates** (6) need every required item done *with evidence*, in order, and are approved through `projects.gate`.
+- **Health** is calculated for schedule, budget, scope, resources and risk. Each dimension has the reason behind it,
+  and a dimension with no data shows "unknown", never green. The manager's own RAG is kept next to it.
+  - Status reports snapshot the calculated health at submission.
+  - Budget figures in health are hidden without `projects.budget.view`.
+- **Financials:** actual cost comes from posted Finance journal lines on the project's cost center. Earned value
+  (CPI / SPI) is shown only when there is enough data.
+- **Resources & time:**
+  - Resource requests are approved by someone other than the requester. Fulfilment adds the person to the team.
+  - Capacity compares assignments with weekly capacity minus approved HR leave. Skill search uses HR skills only.
+  - Project time is logged only by members, never in the future and at most 24 h a day. It is approved by the project
+    manager or the person's manager, never by the person themselves. It is not payroll.
+- **Closure:** the checklist covers accepted deliverables, open tasks, risks, issues (resolved or transferred), lessons,
+  benefits owner, operational handover and customer acceptance. Closure, like cancellation, is approved through
+  `projects.closure`. Benefits are measured after delivery and confirmed by the benefits owner.
+- **Templates** (branch launch, software delivery, partner onboarding, process improvement, compliance) create a
+  draft with phases, dated tasks and standard risks. Editing a template creates a new version. Cloning copies
+  structure only: no comments, actuals, time or status.
+- **Roles:** PMO Director, Project Manager, Project Contributor, External Project Collaborator, Project Finance
+  Controller and Portfolio Analyst.
+- **Search, AI, alerts and documents:**
+  - Search covers projects and work; AI tools cover health, overdue work, capacity and pending changes.
+  - Alerts fire for red projects, high risks and late milestones.
+  - Project and task documents follow project visibility.
+- Job: `python manage.py os_project_jobs` daily. It recalculates health, sends deadline reminders, escalates work
+  3+ days overdue to the manager and warns on new red health. Each rule can be switched off in settings, and
+  none of them approves or changes plans.
+- Dev personas: Kavya Reddy (PMO Director), Nikhil Jain (Project Manager), Tara Singh (Contributor), Anita Desai
+  (Project Finance). The seed adds 12 projects in different states, labelled `[DEV DATA]`.
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

@@ -64,7 +64,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("lakshmi.rao@click.dev", "Lakshmi Rao", "EMP-000014", "EXEC", "OPS", "HYD-BR", [], "arjun.kumar@click.dev", "Employee - Hyderabad 2"),
     ("suresh.pillai@click.dev", "Suresh Pillai", "EMP-000015", "EXEC", "FIN", "CORP", [("accountant", None), ("payables-executive", None)],
      "priya.menon@click.dev", "Accountant"),
-    ("anita.desai@click.dev", "Anita Desai", "EMP-000016", "MGR", "FIN", "CORP", [("treasury-manager", None), ("financial-controller", None)],
+    ("anita.desai@click.dev", "Anita Desai", "EMP-000016", "MGR", "FIN", "CORP", [("treasury-manager", None), ("financial-controller", None), ("project-finance", None)],
      "priya.menon@click.dev", "Treasury & Controller"),
     ("kabir.malhotra@click.dev", "Kabir Malhotra", "EMP-000017", "HEAD", "PROC", "CORP", [("procurement-manager", None)], "ananya.rao@click.dev",
      "Procurement Manager"),
@@ -114,6 +114,9 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("sara.khan@click.dev", "Sara Khan", "EMP-000042", "MGR", "MKT", "CORP", [("content-manager", None)], "nandini.iyer@click.dev", "Content & Brand Manager"),
     ("dev.malhotra@click.dev", "Dev Malhotra", "EMP-000043", "MGR", "MKT", "CORP", [("ads-manager", None), ("marketing-analyst", None)], "nandini.iyer@click.dev",
      "Advertising Manager"),
+    ("kavya.reddy@click.dev", "Kavya Reddy", "EMP-000044", "HEAD", "TECH", "CORP", [("pmo-director", None)], "ananya.rao@click.dev", "PMO Director"),
+    ("nikhil.jain@click.dev", "Nikhil Jain", "EMP-000045", "MGR", "TECH", "CORP", [("project-manager", None)], "kavya.reddy@click.dev", "Project Manager"),
+    ("tara.singh@click.dev", "Tara Singh", "EMP-000046", "ENG", "TECH", "CORP", [("project-contributor", None)], "nikhil.jain@click.dev", "Project Contributor"),
 ]
 
 
@@ -187,7 +190,137 @@ class Command(BaseCommand):
         self._locations(org, people)
         self._operations(org, people)
         self._marketing(org, people)
+        self._projects(org, people)
         return org
+
+    def _projects(self, org, people):
+        """DEVELOPMENT projects: objectives -> initiatives -> 3 portfolios / 5 programs -> 12 projects in different states with
+        a WBS (60+ work items), dependencies, baselines, gates, RAID, a change request, time and a status report. Labelled dev data."""
+        from apps.projects import core as pc
+        from apps.projects import plan as pp
+        from apps.projects.models import (Benefit, ChangeRequest, Dependency, Initiative, Lesson, Objective, Portfolio, Program, Project, ProjectIssue,
+                                          ProjectMember, ProjectRisk, StatusReport, Task, Timesheet)
+
+        if Project.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        today = timezone.localdate()
+        n = lambda key: pc.num(org, key)  # noqa: E731
+        objs = [Objective.objects.create(organization=org, number=n("prj_objective"), title=t, measure=m, unit=un, baseline=b, target=tg, owner=u(o), status="active",
+                                         due_on=date(today.year, 12, 31))
+                for t, m, un, b, tg, o in (("Grow into 5 new cities", "Cities live", "cities", 2, 7, "ananya.rao@click.dev"),
+                                           ("Faster partner go-live", "Days to go-live", "days", 30, 14, "meera.nair@click.dev"),
+                                           ("Reduce cost to serve", "Cost per order", "INR", 48, 40, "priya.menon@click.dev"))]
+        ini = []
+        for t, o, ob in (("City expansion 2027", "ananya.rao@click.dev", 0), ("Partner experience", "meera.nair@click.dev", 1), ("Operational excellence", "rahul.verma@click.dev", 2)):
+            i = Initiative.objects.create(organization=org, number=n("prj_initiative"), title=t, owner=u(o), sponsor=u("ananya.rao@click.dev"), status="active")
+            i.objectives.set([objs[ob]])
+            ini.append(i)
+        pfs = [Portfolio.objects.create(organization=org, number=n("prj_portfolio"), title=t, theme=th, manager=u("kavya.reddy@click.dev"), initiative=ini[k])
+               for t, th, k in (("Growth", "Expansion & launches", 0), ("Platform & technology", "Product and systems", 1), ("Operations & compliance", "Efficiency and control", 2))]
+        prgs = [Program.objects.create(organization=org, number=n("prj_program"), title=t, portfolio=pfs[k], initiative=ini[k], manager=u(m),
+                                       sponsor=u("ananya.rao@click.dev"), status="active")
+                for t, k, m in (("South India expansion", 0, "nikhil.jain@click.dev"), ("North India expansion", 0, "nikhil.jain@click.dev"),
+                                ("Partner platform", 1, "kavya.reddy@click.dev"), ("Cost to serve", 2, "rahul.verma@click.dev"),
+                                ("Compliance readiness", 2, "kavya.reddy@click.dev"))]
+        hyd = OrgUnit.objects.filter(organization=org, code="HYD-BR").first()
+        corp = OrgUnit.objects.filter(organization=org, code="CORP").first()
+        specs = [  # title, type, program, status, start offset (days), length, budget, manager, sponsor, confidential
+            ("Chennai branch launch", "launch", 0, "active", -40, 90, 2500000, "nikhil.jain@click.dev", "ananya.rao@click.dev", False),
+            ("Bengaluru dark store", "expansion", 0, "at_risk", -60, 100, 4200000, "nikhil.jain@click.dev", "ananya.rao@click.dev", False),
+            ("Delhi NCR hub", "expansion", 1, "planned", 10, 120, 5000000, "nikhil.jain@click.dev", "ananya.rao@click.dev", False),
+            ("Partner self-onboarding portal", "software", 2, "active", -30, 75, 1800000, "kavya.reddy@click.dev", "meera.nair@click.dev", False),
+            ("Partner payouts v2", "technology", 2, "draft", 30, 60, 900000, "kavya.reddy@click.dev", "priya.menon@click.dev", False),
+            ("Route optimisation pilot", "process_improvement", 3, "active", -20, 45, 600000, "rahul.verma@click.dev", "rahul.verma@click.dev", False),
+            ("Packaging cost reduction", "process_improvement", 3, "completed", -120, 60, 300000, "rahul.verma@click.dev", "priya.menon@click.dev", False),
+            ("Food safety certification", "compliance", 4, "active", -15, 60, 400000, "kavya.reddy@click.dev", "rahul.verma@click.dev", False),
+            ("Data protection readiness", "compliance", 4, "on_hold", -50, 90, 700000, "kavya.reddy@click.dev", "ananya.rao@click.dev", False),
+            ("Annual partner summit", "event", None, "proposed", 45, 30, 1200000, "nikhil.jain@click.dev", "meera.nair@click.dev", False),
+            ("Acquisition due diligence", "strategic", None, "active", -10, 40, None, "kavya.reddy@click.dev", "ananya.rao@click.dev", True),
+            ("Warehouse safety refit", "capital", 3, "closed", -200, 80, 800000, "rahul.verma@click.dev", "rahul.verma@click.dev", False),
+        ]
+        team = ["tara.singh@click.dev", "divya.patel@click.dev", "lakshmi.rao@click.dev", "vijay.kumar@click.dev"]
+        phases = (("Plan", 0.0, 0.2), ("Prepare", 0.2, 0.6), ("Deliver", 0.6, 0.9), ("Close", 0.9, 1.0))
+        made = []
+        for i, (title, ptype, prog, status, off, length, budget, mgr, spon, conf) in enumerate(specs):
+            start = today + timedelta(days=off)
+            p = Project.objects.create(
+                organization=org, number=n("prj_project"), title=title, project_type=ptype, program=prgs[prog] if prog is not None else None,
+                portfolio=prgs[prog].portfolio if prog is not None else pfs[0], initiative=prgs[prog].initiative if prog is not None else None,
+                objective=objs[0 if ptype in ("launch", "expansion", "event") else 1 if ptype in ("software", "technology", "strategic") else 2],
+                business_problem=f"[DEV DATA] Why: {title.lower()} is needed to meet the objective.", business_objective=f"Deliver {title.lower()} on time and on budget.",
+                sponsor=u(spon), manager=u(mgr), business_owner=u(spon), benefits_owner=u(spon), org_unit=hyd if i < 2 else corp,
+                scope_in=["Plan, build and hand over"], scope_out=["Ongoing operations after handover"], success_criteria=["Live by the planned end date", "Within approved budget"],
+                starts_on=start, ends_on=start + timedelta(days=length), budget_planned=budget or 0, budget_approved=(budget or 0) if status not in ("draft", "proposed") else 0,
+                budget_not_applicable=budget is None, forecast=(Decimal(budget) * Decimal("1.12") if status == "at_risk" else Decimal(budget)) if budget else None,
+                priority="high" if i < 4 else "medium", scores={"strategic": 5 - i % 3, "customer": 3 + i % 2, "urgency": 3}, confidential=conf,
+                status=status, stage_gate=0 if status in ("draft", "proposed") else 3, progress_model="weighted", created_by=u(mgr),
+                actual_start=start if status not in ("draft", "proposed", "planned") else None,
+                actual_end=start + timedelta(days=length) if status == "closed" else None, health_override="amber" if status == "at_risk" else "")
+            p.priority_score = pc.score(p)["score"]
+            p.save(update_fields=["priority_score"])
+            for who, role, alloc in ((mgr, "manager", 50), (spon, "sponsor", 0), (team[i % 4], "contributor", 60), (team[(i + 1) % 4], "contributor", 40)):
+                ProjectMember.objects.get_or_create(project=p, user=u(who), defaults={"role": role, "allocation_pct": alloc})
+            prev = None
+            for k, (ph, a, b) in enumerate(phases):
+                parent = Task.objects.create(organization=org, project=p, number=n("prj_task"), kind="phase", title=ph, owner=u(mgr), sort=k * 100,
+                                             starts_on=start + timedelta(days=int(length * a)), due_on=start + timedelta(days=int(length * b)), status="in_progress")
+                for j, (tt, kind) in enumerate(((f"{ph}: core work", "task"), (f"{ph}: review", "review" if k else "decision"),
+                                                (f"{ph} deliverable", "deliverable") if k in (1, 2) else (f"{ph} sign-off", "milestone"))):
+                    s = start + timedelta(days=int(length * a) + j * 3)
+                    due = min(s + timedelta(days=max(3, int(length * (b - a)) - j * 3)), start + timedelta(days=length))
+                    done = status in ("completed", "closed") or due < today - timedelta(days=5)
+                    t = Task.objects.create(
+                        organization=org, project=p, parent=parent, number=n("prj_milestone" if kind == "milestone" else "prj_task"), kind=kind, title=tt,
+                        owner=u(mgr), assignee=u(team[(i + j) % 4]), reviewer=u(mgr) if kind == "deliverable" else None, sort=k * 100 + j + 1,
+                        starts_on=s, due_on=due, estimate_hours=16 + 8 * j, status="completed" if done else "in_progress" if s <= today else "assigned",
+                        progress=100 if done else 40 if s <= today else 0, acceptance_criteria=["Reviewed by the project manager", "Evidence attached"] if kind == "deliverable" else [],
+                        deliverable_status=("accepted" if done else "draft") if kind == "deliverable" else "", in_baseline=status not in ("draft", "proposed"),
+                        completed_at=timezone.now() if done else None)
+                    if prev is not None and j == 0:
+                        Dependency.objects.get_or_create(predecessor=prev, successor=t, defaults={"organization": org, "kind": "fs"})
+                    prev = t
+            if status not in ("draft", "proposed"):
+                pc.ensure_gates(p)
+                pc.make_baseline(p, "Approved plan (dev data)", u(mgr))
+                for g in p.gates.filter(sequence__lte=p.stage_gate):
+                    g.status = "passed"
+                    g.requirements = [{**r, "done": True, "evidence": "Dev data"} for r in g.requirements]
+                    g.save()
+            made.append(p)
+        late = made[1]  # Bengaluru: overdue work, a risk that occurred, a scope change waiting
+        Task.objects.filter(project=late, kind="task", status="in_progress").update(due_on=today - timedelta(days=6))
+        for p, (t, cat, pr, im, o) in zip(made[:8], [("Landlord delays handover", "schedule", 3, 4, "nikhil.jain@click.dev"),
+                                                      ("Permit for dark store refused", "compliance", 4, 4, "nikhil.jain@click.dev"),
+                                                      ("Hub lease costs rise", "budget", 3, 3, "nikhil.jain@click.dev"),
+                                                      ("Partner adoption lower than planned", "scope", 3, 3, "kavya.reddy@click.dev"),
+                                                      ("Payout provider API change", "technical", 2, 4, "kavya.reddy@click.dev"),
+                                                      ("Drivers resist new routes", "resource", 3, 2, "rahul.verma@click.dev"),
+                                                      ("Supplier can't meet spec", "quality", 2, 3, "rahul.verma@click.dev"),
+                                                      ("Audit date brought forward", "schedule", 2, 5, "kavya.reddy@click.dev")]):
+            ProjectRisk.objects.create(organization=org, project=p, number=n("prj_risk"), title=t, category=cat, probability=pr, impact=im, score=pr * im, owner=u(o),
+                                       mitigation="Weekly review with the sponsor", escalated=pr * im >= 15)
+        ProjectIssue.objects.create(organization=org, project=late, number=n("prj_issue"), title="Fit-out contractor two weeks late", severity="high",
+                                    owner=u("nikhil.jain@click.dev"), status="action", action="Second contractor engaged for electrical work")
+        ChangeRequest.objects.create(organization=org, project=late, number=n("prj_change"), title="Add cold-storage room", reason="Grocery range needs chilled stock",
+                                     scope_impact="New cold room", schedule_impact_days=14, budget_impact=450000, requested_by=u("nikhil.jain@click.dev"), status="assessing")
+        StatusReport.objects.create(organization=org, project=made[0], period_end=today - timedelta(days=today.weekday() + 1), overall="green", schedule="green", budget="green",
+                                    this_period="Site handed over; hiring started.", next_period="Equipment install.", status="submitted", submitted_by=u("nikhil.jain@click.dev"),
+                                    computed={"overall": "green"})
+        Benefit.objects.create(organization=org, project=made[6], title="Packaging cost per order down", measurement="Cost per order", unit="INR", baseline=Decimal("6"), target=Decimal("4.5"),
+                               actual=Decimal("4.8"), owner=u("priya.menon@click.dev"), status="partial", expected_on=today, realized_on=today)
+        Lesson.objects.create(organization=org, project=made[11], title="Book contractors before the lease is signed", category="vendor",
+                              problem="Refit slipped three weeks waiting for a contractor.", recommendation="Pre-qualify two contractors during site selection.",
+                              owner=u("rahul.verma@click.dev"))
+        for d in range(1, 6):
+            day = today - timedelta(days=d)
+            if day.weekday() < 5:
+                t = made[3].tasks.filter(assignee=u("tara.singh@click.dev")).exclude(kind="phase").first() or made[3].tasks.exclude(kind="phase").first()
+                Timesheet.objects.create(organization=org, user=u("tara.singh@click.dev"), project=made[3], task=t, worked_on=day, hours=6, description="Portal build",
+                                         status="approved" if d > 2 else "submitted", decided_by=u("kavya.reddy@click.dev") if d > 2 else None)
+        for p in made:
+            if p.status in pc.ACTIVE:
+                pp.health(p)
 
     def _marketing(self, org, people):
         """DEVELOPMENT marketing: a programme, an audience on the CRM 'High-value' segment, a draft retention campaign and

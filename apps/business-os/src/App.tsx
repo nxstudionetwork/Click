@@ -194,6 +194,21 @@ const OpImprove = lazyPage(pOps, 'Improvement');
 const OpTower = lazyPage(pOps, 'ControlTower');
 const OpAnalytics = lazyPage(pOps, 'Analytics');
 const OpSettings = lazyPage(pOps, 'Settings');
+const pPrj = () => import('./pages/projects');
+const PrjLayout = lazyPage(pPrj, 'PrjLayout');
+const PrjHome = lazyPage(pPrj, 'PrjHome');
+const PjMyWork = lazyPage(pPrj, 'MyWork');
+const PjList = lazyPage(pPrj, 'ProjectList');
+const PjWorkspace = lazyPage(pPrj, 'ProjectWorkspace');
+const PjTasks = lazyPage(pPrj, 'Tasks');
+const PjRaid = lazyPage(pPrj, 'Raid');
+const PjChanges = lazyPage(pPrj, 'Changes');
+const PjStrategy = lazyPage(pPrj, 'Strategy');
+const PjPortfolio = lazyPage(pPrj, 'Portfolio');
+const PjCapacity = lazyPage(pPrj, 'Capacity');
+const PjTime = lazyPage(pPrj, 'Time');
+const PjBenefits = lazyPage(pPrj, 'Benefits');
+const PjSettings = lazyPage(pPrj, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -422,6 +437,21 @@ export function App() {
           <Route path="control-tower" element={<RequirePerm any={['operations.overview.view']}><OpTower /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['operations.analytics.view']}><OpAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['operations.settings.view']}><OpSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/projects" element={<InShell><PrjLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['projects.project.view', 'projects.task.view', 'projects.timesheet.submit', 'projects.portfolio.view']}><PrjHome /></RequirePerm>} />
+          <Route path="my-work" element={<RequirePerm any={['projects.project.view', 'projects.task.view', 'projects.timesheet.submit', 'projects.portfolio.view']}><PjMyWork /></RequirePerm>} />
+          <Route path="list" element={<RequirePerm any={['projects.project.view', 'projects.task.view']}><PjList /></RequirePerm>} />
+          <Route path="p/:id" element={<RequirePerm any={['projects.project.view', 'projects.task.view', 'projects.timesheet.submit', 'projects.portfolio.view']}><PjWorkspace /></RequirePerm>} />
+          <Route path="tasks" element={<RequirePerm any={['projects.task.view']}><PjTasks /></RequirePerm>} />
+          <Route path="raid" element={<RequirePerm any={['projects.raid.view']}><PjRaid /></RequirePerm>} />
+          <Route path="changes" element={<RequirePerm any={['projects.change.view']}><PjChanges /></RequirePerm>} />
+          <Route path="strategy" element={<RequirePerm any={['projects.portfolio.view']}><PjStrategy /></RequirePerm>} />
+          <Route path="portfolio" element={<RequirePerm any={['projects.portfolio.view', 'projects.analytics.view']}><PjPortfolio /></RequirePerm>} />
+          <Route path="capacity" element={<RequirePerm any={['projects.resource.view']}><PjCapacity /></RequirePerm>} />
+          <Route path="time" element={<RequirePerm any={['projects.timesheet.submit', 'projects.timesheet.approve']}><PjTime /></RequirePerm>} />
+          <Route path="benefits" element={<RequirePerm any={['projects.project.view']}><PjBenefits /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['projects.settings.view']}><PjSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

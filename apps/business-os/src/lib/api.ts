@@ -25,6 +25,7 @@ export const crm = osModuleApi(http, '/os/crm');
 export const locationsApi = osModuleApi(http, '/os/locations');
 export const opsApi = osModuleApi(http, '/os/operations');
 export const mktApi = osModuleApi(http, '/os/marketing');
+export const prjApi = osModuleApi(http, '/os/projects');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
