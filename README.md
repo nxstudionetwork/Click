@@ -25,6 +25,7 @@ apps/
   customer/        Customer App (React + TypeScript, Vite)       ← active
   partner/         Click Partner App (React + TypeScript, Vite)   ← phase 1: sign-in → onboarding → Partner ID → Home
   business-os/     Internal Click Business OS (React + TypeScript, Vite) ← foundation: sign-in, RBAC + scopes, approvals, audit, Home
+  website/         Public Click website (React + TypeScript, Vite, prerendered) ← company site, sign in / create account (see apps/website/README.md)
 packages/
   api/             @click/api: shared typed API contract, HTTP client and session client for all apps
   ui/              @click/ui: shared UI primitives and the Click logo (each app supplies its own tokens)
@@ -77,6 +78,7 @@ infrastructure/    Local dev infrastructure (Postgres via docker compose)
   apps/audit       Business OS: append-only audit trail
   apps/workflows   Business OS: approval policies/levels/requests, delegation, escalation, tasks
   apps/workspace   Business OS: /api/v1/os/* — context, Home widgets, notifications, search, calendar, Business AI
+  apps/website     Public website: contact-form enquiries (/api/v1/site/enquiries), read in Django admin
 ```
 
 **One API, role-scoped surfaces:** `/api/v1/stores` (public), `/api/v1/auth/*` and `/api/v1/me` (shared identity),
@@ -107,6 +109,7 @@ npm install
 npm run dev:customer
 npm run dev:partner   # Click Partner App on http://localhost:5174 (see apps/partner/README.md)
 npm run dev:os        # Click Business OS on http://localhost:5177 (run `python manage.py seed_os_dev` first)
+npm run dev:web       # Public Click website on http://localhost:5178
 ```
 
 ## Customer sign-in

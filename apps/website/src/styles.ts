@@ -1,0 +1,9 @@
+import '@fontsource-variable/inter';
+import '@click/ui/ui.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/chrome.css';
+import './styles/sections.css';
+import './styles/pages.css';
+import './styles/story.css';
+import './styles/auth.css';

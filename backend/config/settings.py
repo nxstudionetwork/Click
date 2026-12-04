@@ -124,6 +124,7 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.legal",
     "apps.marketing",
+    "apps.website",
 ]
 
 MIDDLEWARE = [
@@ -230,6 +231,7 @@ REST_FRAMEWORK = {
         "buzz": os.environ.get("THROTTLE_BUZZ", "120/min"),  # Buzz likes, saves, views, reports
         "geo": os.environ.get("THROTTLE_GEO", "90/min"),  # place search, current-location address, route preview
         "os_auth": os.environ.get("THROTTLE_OS_AUTH", "20/min"),  # Business OS sign-in steps
+        "site_enquiry": os.environ.get("THROTTLE_SITE_ENQUIRY", "5/min"),  # website contact form
     },
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
     # Throttles key on the client IP; never on a client-supplied X-Forwarded-For (see CLICK_TRUSTED_PROXIES).
@@ -258,7 +260,7 @@ AUTH_REFRESH_COOKIE = {
     "domain": os.environ.get("AUTH_COOKIE_DOMAIN") or None,
 }
 
-CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174,http://localhost:5177" if DEBUG else "")
+CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:5174,http://localhost:5177,http://localhost:5178" if DEBUG else "")
 CORS_ALLOW_CREDENTIALS = True
 from corsheaders.defaults import default_headers  # noqa: E402
 

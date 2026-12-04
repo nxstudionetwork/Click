@@ -222,6 +222,7 @@ api_v1 = [
     path("offers/hub", offer_views.HubView.as_view(), name="offers-hub"),
     path("offers/item/<str:ref>", offer_views.OfferView.as_view(), name="offers-item"),
     path("support/help", support_views.HelpHomeView.as_view(), name="support-help"),
+    path("", include("apps.website.urls")),  # public website: contact form
     path("support/articles", support_views.ArticleSearchView.as_view(), name="support-articles"),
     path("support/articles/<slug:slug>", support_views.ArticleView.as_view(), name="support-article"),
     path("payments/webhooks/<slug:provider>", wallet_views.ProviderWebhookView.as_view(), name="payments-webhook"),

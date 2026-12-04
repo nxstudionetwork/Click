@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
+    "dev:web": "npm run dev -w @click/website",
     "dev:customer": "npm run dev -w @click/customer",
     "dev:partner": "npm run dev -w @click/partner",
     "dev:os": "npm run dev -w @click/business-os",

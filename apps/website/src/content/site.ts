@@ -1,0 +1,59 @@
+import { SERVICES } from './services';
+
+/**
+ * Company facts and public details used across the website. Everything here is shown to the public:
+ * keep it true and checkable. Values left empty are simply not rendered (never a placeholder on the live site).
+ */
+export const COMPANY = {
+  name: 'Click',
+  brand: 'Click.',
+  parent: 'IFX Group',
+  tagline: 'Everything you need. One Click. away.',
+  description:
+    'Click. is a startup by IFX Group: one platform that connects people with the local businesses and service partners around them, for food, groceries, rides, shopping, parcels, travel, stays, shows and help at home.',
+} as const;
+
+/** Official contact details. Leave a value empty until it is real; empty values are hidden. */
+export const CONTACT: { email: string; phone: string; address: string } = {
+  email: 'click.startup2026@gmail.com',
+  /** Full number in international form, e.g. '+91 98xxxxxxxx'. Empty until the official number is confirmed. */
+  phone: '',
+  /** Registered or office address, once it is public. */
+  address: '',
+};
+
+/** Cities where Click. is live. Add a city here when it launches; `since` is optional. */
+export interface City { name: string; region: string; since?: string }
+export const CITIES: City[] = [
+  { name: 'Hyderabad', region: 'Telangana' },
+  { name: 'Mumbai', region: 'Maharashtra' },
+];
+export const cityList = () => {
+  const n = CITIES.map((c) => c.name);
+  return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} & ${n[n.length - 1]}`;
+};
+
+/**
+ * Official social accounts. Add the full URL once an account exists; platforms without a URL are not shown.
+ * (No account is listed until it is real.)
+ */
+export type SocialId = 'instagram' | 'facebook' | 'x' | 'linkedin' | 'youtube';
+export const SOCIALS: Record<SocialId, string> = {
+  instagram: '',
+  facebook: '',
+  x: '',
+  linkedin: '',
+  youtube: '',
+};
+export const activeSocials = () => (Object.entries(SOCIALS) as [SocialId, string][]).filter(([, url]) => url);
+
+/** Store listings. Buttons appear only once a real listing URL is set here. */
+export const STORES: { android: string; ios: string } = { android: '', ios: '' };
+
+/** Product facts (counted from the platform itself, not marketing estimates). */
+export const FACTS = [
+  { value: String(SERVICES.length), label: 'everyday services' },
+  { value: '11', label: 'kinds of partner businesses' },
+  { value: String(CITIES.length), label: CITIES.length === 1 ? 'city live' : 'cities live' },
+  { value: '1', label: 'account for all of it' },
+] as const;
