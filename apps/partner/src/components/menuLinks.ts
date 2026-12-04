@@ -104,6 +104,7 @@ function allSections(mode: PartnerMode | undefined, workLabel?: string, typeSlug
     { key: 'account', title: 'Account', links: [
       { to: '/notifications', label: 'Notifications', hint: 'New work and account updates', icon: 'bell' },
       { to: '/settings', label: 'Settings', hint: 'Alerts, language, sign-in', icon: 'settings' },
+      { to: '/buddy', label: 'Ask Buddy', hint: 'Today’s work, delays, stock and bookings — your business only', icon: 'sparkle' },
       { to: '/help', label: 'Help & support', hint: 'How things work, contact Click', icon: 'help' },
     ] },
   ];

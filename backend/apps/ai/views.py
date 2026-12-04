@@ -5,6 +5,7 @@ from django.conf import settings
 from rest_framework import serializers
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 
 from apps.core.api.exceptions import DomainError
@@ -110,3 +111,30 @@ class AssistantTranscribeView(APIView):
             logger.exception("Speech provider failed")
             raise DomainError("Couldn't hear that clearly. Please try again.", code="speech_error", status_code=502)
         return Response({"text": text.strip()[:500]})
+
+
+class PartnerQuestion(serializers.Serializer):
+    question = serializers.CharField(max_length=500)
+
+
+class PartnerAssistantView(APIView):
+    """POST /partner/assistant {question} — Buddy for the Partner App: the signed-in member's own business only, within
+    their role (the partner is resolved on the server; earnings follow the Earnings page's manager rule)."""
+
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "ai"
+
+    def post(self, request):
+        from .partner_buddy import answer
+
+        s = PartnerQuestion(data=request.data)
+        s.is_valid(raise_exception=True)
+        try:
+            out = answer(request.user, s.validated_data["question"])
+        except DomainError:
+            raise
+        except Exception:
+            logger.exception("Partner Buddy failed")
+            raise DomainError("Buddy couldn't answer right now. Please try again.", code="ai_error", status_code=502)
+        logger.info("partner_buddy.query", extra={"user": str(request.user.pk), "denied": bool(out.get("denied"))})
+        return Response(out)

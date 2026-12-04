@@ -192,3 +192,25 @@ class EventsView(APIView):
         s.is_valid(raise_exception=True)
         BuddyEvent.objects.create(customer=request.user.customer_profile, **s.validated_data)
         return Response(status=204)
+
+
+class PlansView(APIView):
+    """GET /customer/assistant/plans — the customer's open Buddy Plans."""
+
+    permission_classes = [IsCustomer]
+
+    def get(self, request):
+        from . import plans
+
+        return Response({"results": plans.list_out(request.user.customer_profile)})
+
+
+class PlanDetailView(APIView):
+    """GET /customer/assistant/plans/<id> — one plan with each booked item's live status read from its own service."""
+
+    permission_classes = [IsCustomer]
+
+    def get(self, request, pk):
+        from . import plans
+
+        return Response(plans.out(plans.own_plan(request.user.customer_profile, pk)))

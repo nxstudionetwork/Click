@@ -20,7 +20,7 @@ MINE = re.compile(r"\b(my|our)\b.{0,20}\b(hotel|stay|room|reservation)s?\b")
 
 
 def wants_hotel(text: str) -> bool:
-    return bool(HOTEL.search(text) or MINE.search(text))
+    return bool(HOTEL.search(text) or MINE.search(text) or "(about hotel booking" in text)
 
 
 def _dates(text: str, today):
@@ -50,10 +50,13 @@ def reply(text: str, customer) -> BuddyReply | None:
     from apps.hotels.models import Destination, HotelBooking, Landmark
     from apps.hotels.search import inventory
 
-    if MINE.search(text) or re.search(r"\b(cancel|how much did i pay)\b.{0,30}\bhotel", text):
+    pinned = re.search(r"\(about hotel booking ([a-z0-9-]+)\)", text)
+    if MINE.search(text) or pinned or re.search(r"\b(cancel|how much did i pay)\b.{0,30}\bhotel", text):
         if customer is None:
             return BuddyReply("Sign in to see your hotel bookings.", actions=[{"label": "Sign in", "path": "/login"}])
         rows = list(HotelBooking.objects.filter(customer=customer).select_related("property__partner").order_by("-check_in")[:5])
+        if pinned:  # "Ask Buddy about this booking": the attachment (already checked to be theirs) comes first
+            rows = list(HotelBooking.objects.filter(customer=customer, number__iexact=pinned.group(1)).select_related("property__partner")) or rows
         if not rows:
             return BuddyReply("You don’t have any hotel bookings yet.", actions=[{"label": "Find a hotel", "path": "/hotels"}])
         cards = [{"type": "hotel_booking", "booking": {"id": str(b.id), "number": b.number, "property": b.property.partner.business_name,

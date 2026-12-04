@@ -268,6 +268,13 @@ class ClickBasicBuddy:
 
     def _orders(self, customer, text):
         orders, data = tools.recent_orders(customer)
+        pinned = re.search(r"\(about order ([a-z0-9-]+)\)", text)
+        if pinned and customer is not None:  # "Ask Buddy about this order": the attachment (already checked to be theirs)
+            from apps.orders.serializers import OrderSummarySerializer
+
+            o = customer.orders.filter(number__iexact=pinned.group(1)).select_related("store").first()
+            if o is not None:
+                orders, data = [o], OrderSummarySerializer([o], many=True).data
         if not orders:
             return BuddyReply("You don’t have any orders yet.", actions=[{"label": "Order food", "path": "/food"}])
         o = orders[0]

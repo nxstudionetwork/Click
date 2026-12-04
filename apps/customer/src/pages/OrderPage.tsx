@@ -105,6 +105,7 @@ export function OrderPage() {
           <div>
             <h1>{o.store.name}</h1>
             <span className="muted small">{o.number} · {formatDateTime(o.createdAt)}</span>
+            <Link to={`/buddy?q=${encodeURIComponent('Help me with this order')}&att=order:${o.id}`} className="small muted" style={{ display: 'block' }}>Ask Buddy about this order</Link>
           </div>
           <span className={`badge ${statusTone(o.status)}`}>{statusLabel(o.status, o.store.storeType)}</span>
         </div>

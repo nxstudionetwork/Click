@@ -68,6 +68,7 @@ export function HotelBookingPage() {
           <h1 className="ht-title">{b.property.name}</h1>
           <span className={`ht-status ht-status--${STATUS_TONE[b.status] ?? 'warn'}`}>{b.statusLabel}</span>
           <p className="small ht-muted">{b.address}</p>
+          <Link to={`/buddy?q=${encodeURIComponent('Help me with this hotel booking')}&att=hotel_booking:${b.id}`} className="small ht-muted">Ask Buddy about this booking</Link>
         </div>
       </header>
 

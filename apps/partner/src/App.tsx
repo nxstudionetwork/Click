@@ -81,6 +81,7 @@ const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then((m) => ({ defa
 const SupportRequestPage = lazy(() => import('./pages/SupportRequestPage').then((m) => ({ default: m.SupportRequestPage })));
 const TeamPage = lazy(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
 const HelpPage = lazy(() => import('./pages/HelpPage').then((m) => ({ default: m.HelpPage })));
+const BuddyPage = lazy(() => import('./pages/BuddyPage').then((m) => ({ default: m.BuddyPage })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 
 const SPLASH_MIN_MS = 1800;
@@ -260,6 +261,7 @@ export function App() {
             <Route path="reviews" element={<Onboarded element={<ReviewsPage />} />} />
             <Route path="help/requests/:id" element={<Onboarded element={<SupportRequestPage />} />} />
             <Route path="help" element={<Onboarded element={<HelpPage />} />} />
+            <Route path="buddy" element={<Onboarded element={<BuddyPage />} />} />
             <Route path="notifications" element={<Onboarded element={<NotificationsPage />} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

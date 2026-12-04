@@ -3,8 +3,9 @@ Buddy's action layer. The AI (or Buddy basic mode) never touches the database: i
 actions; the customer's app sends it here; this module validates every argument on the server (types, ownership,
 listing/stock/state), checks the permission tier and runs it through the same Click services the app itself uses.
 
-  safe      runs immediately            open_page, wishlist_add, cart_add, cart_remove
-  confirm   needs the customer's tap    book_service (a request; paid only after the work), cancel_order
+  safe      runs immediately            open_page, wishlist_add, cart_add, cart_remove, plan_select, plan_include
+  confirm   needs the customer's tap    book_service (a request; paid only after the work), cancel_order,
+                                        plan_execute (the chosen items of a Buddy Plan, each through its own service)
             on a summary the server
             built; expires in 10 min
   high      never through Buddy         account/security/payment-method changes — Buddy opens the page instead
@@ -202,6 +203,45 @@ def _cancel_order(customer, a):
     return {"message": f"Order {o.number} cancelled.", "navigate": f"/orders/{o.id}"}
 
 
+class PlanSelect(serializers.Serializer):
+    item_id = serializers.UUIDField()
+    option = serializers.IntegerField(min_value=0, max_value=9)
+
+
+def _plan_select(customer, a):
+    from . import plans
+
+    return plans.select(customer, a["item_id"], a["option"])
+
+
+class PlanInclude(serializers.Serializer):
+    item_id = serializers.UUIDField()
+    include = serializers.BooleanField()
+
+
+def _plan_include(customer, a):
+    from . import plans
+
+    return plans.include(customer, a["item_id"], a["include"])
+
+
+class PlanExecute(serializers.Serializer):
+    plan_id = serializers.UUIDField()
+    item_ids = serializers.ListField(child=serializers.UUIDField(), required=False, max_length=12, default=list)
+
+
+def _describe_plan(customer, a) -> str:
+    from . import plans
+
+    return plans.describe(customer, a["plan_id"], a.get("item_ids") or None)
+
+
+def _plan_execute(customer, a):
+    from . import plans
+
+    return plans.execute(customer, a["plan_id"], a.get("item_ids") or None)
+
+
 REGISTRY: dict[str, Spec] = {s.key: s for s in [
     Spec("open_page", "safe", OpenPage, _open_page),
     Spec("wishlist_add", "safe", WishlistAdd, _wishlist_add),
@@ -209,6 +249,9 @@ REGISTRY: dict[str, Spec] = {s.key: s for s in [
     Spec("cart_remove", "safe", CartRemove, _cart_remove),
     Spec("book_service", "confirm", BookService, _book_service, _describe_service),
     Spec("cancel_order", "confirm", CancelOrder, _cancel_order, _describe_cancel),
+    Spec("plan_select", "safe", PlanSelect, _plan_select),
+    Spec("plan_include", "safe", PlanInclude, _plan_include),
+    Spec("plan_execute", "confirm", PlanExecute, _plan_execute, _describe_plan),
 ]}
 HIGH_RISK = {"change_phone", "delete_account", "change_payment_method", "change_security"}
 
@@ -223,7 +266,7 @@ def request(customer, key: str, args: dict, conversation: Conversation | None = 
         raise DomainError("Buddy can’t do that.", code="unknown_action", status_code=400)
     s = spec.schema(data=args or {})
     s.is_valid(raise_exception=True)
-    clean = {k: (str(v) if isinstance(v, uuid.UUID) else v) for k, v in s.validated_data.items()}
+    clean = {k: (str(v) if isinstance(v, uuid.UUID) else [str(x) for x in v] if isinstance(v, list) else v) for k, v in s.validated_data.items()}
     if spec.tier == "confirm":
         summary = spec.describe(customer, clean)
         return ActionExecution.objects.create(customer=customer, conversation=conversation, action=key, tier="confirm", args=clean,

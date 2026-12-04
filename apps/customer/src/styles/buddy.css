@@ -230,3 +230,38 @@
 .bd-choose .bd-modes { flex: 1; align-content: center; }
 @keyframes bd-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .sheet:has(.bd-choose) { animation: none; } }
+
+/* Buddy Plan: several services, each with its own state. */
+.bd-plan { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; color: var(--c-ink);
+  background: linear-gradient(160deg, rgb(79 107 255 / 12%), transparent 55%), var(--c-surface); border: 1px solid rgb(79 107 255 / 35%); }
+.bd-plan__head { display: flex; flex-direction: column; gap: 4px; } .bd-plan__head h3 { font-size: 1.15rem; }
+.bd-plan__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bd-plan__item { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: var(--c-surface-2); border: 1px solid var(--c-line); }
+.bd-plan__item.is-booked { border-color: rgb(52 211 153 / 45%); } .bd-plan__item.is-failed { border-color: rgb(251 113 133 / 45%); }
+.bd-plan__item.is-unavailable { opacity: .8; }
+.bd-plan__item.is-skipped { flex-direction: row; align-items: center; gap: 8px; padding: 8px 12px; color: var(--c-ink-2); font-size: var(--fs-sm); }
+.bd-plan__item.is-skipped > span { flex: 1; }
+.bd-plan__row { display: flex; align-items: center; gap: 8px; } .bd-plan__row .bd-kicker { flex: 1; }
+.bd-plan__icon { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: rgb(34 211 238 / 12%); color: var(--bd-cyan-text); flex: none; }
+.bd-plan__choice { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .bd-plan__choice strong { font-size: 1rem; overflow-wrap: anywhere; }
+.bd-plan__price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; } .bd-plan__price strong { font-size: 1.05rem; }
+.bd-tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; border: 1px solid var(--c-line-strong); color: var(--c-ink-2); }
+.bd-tag--exact { color: #a7f3d0; border-color: rgb(52 211 153 / 45%); } .bd-tag--estimate, .bd-tag--from { color: #fde68a; border-color: rgb(251 191 36 / 45%); }
+.bd-state { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--c-line-strong); color: var(--c-ink-2); }
+.bd-state--ok { color: #a7f3d0; border-color: rgb(52 211 153 / 45%); background: rgb(52 211 153 / 10%); }
+.bd-state--bad { color: #fecdd3; border-color: rgb(251 113 133 / 45%); background: rgb(251 113 133 / 10%); }
+.bd-state--warn { color: #fde68a; border-color: rgb(251 191 36 / 45%); background: rgb(251 191 36 / 8%); }
+.bd-plan__error { color: #fecdd3; display: flex; gap: 4px; align-items: center; }
+.bd-plan__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .bd-plan__acts .bd-chip { min-height: 32px; padding: 0 12px; }
+.bd-plan__options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.bd-plan__opt { width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--c-ink); background: var(--c-surface); border: 1px solid var(--c-line); }
+.bd-plan__opt[aria-pressed='true'] { border-color: var(--bd-cyan-text); box-shadow: 0 0 0 1px rgb(34 211 238 / 30%) inset; cursor: default; }
+.bd-plan__opt:hover:not(:disabled) { border-color: rgb(34 211 238 / 50%); }
+.bd-plan__life summary, .bd-plan__days summary { cursor: pointer; }
+.bd-plan__totals { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; padding-top: 10px; border-top: 1px solid var(--c-line); font-size: var(--fs-sm); }
+.bd-plan__totals dd { margin: 0; text-align: right; } .bd-over { color: #fecdd3; font-weight: 700; }
+.bd-plan__days { display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm); }
+.bd-plan__day { padding: 6px 0; } .bd-plan__day ul { margin: 4px 0 0; padding-left: 16px; }
+.bd-plan__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (max-width: 480px) { .bd-plan { padding: 12px; } .bd-plan__options { grid-template-columns: 1fr; } }

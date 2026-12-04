@@ -2,12 +2,16 @@
 Buddy conversations: one place that turns a customer message into a stored exchange.
 
   1. redact likely secrets (card numbers, CVV / OTP / PIN codes) before anything is stored or sent to a provider
-  2. resolve follow-ups from the conversation's explicit context: "only vegetarian", "the cheapest one", "under 5000"
-     refine the previous search instead of starting over (context = {"topic", "query"}, nothing else)
-  3. ask the configured AI provider (apps.ai.providers — swappable; Buddy basic mode by default) with a short history
-  4. run the *safe* actions the reply asked to run automatically ("add milk to my cart") through apps.ai.actions —
+  2. understand the language: Telugu / Hindi / mixed, in script or romanised, becomes English intent text
+     (apps.ai.lang); Buddy's own phrases answer in the customer's language
+  3. multi-service planning ("plan a 3-day Chennai trip for two") and its follow-ups go to the planner
+     (apps.ai.planner → a Buddy Plan over the real services); everything else continues below
+  4. resolve follow-ups from the conversation's explicit context: "only vegetarian", "the cheapest one", "under 5000"
+     refine the previous search instead of starting over (context = {"topic", "query", "task", "lang"}, nothing else)
+  5. ask the configured AI provider (apps.ai.providers — swappable; Buddy basic mode by default) with a short history
+  6. run the *safe* actions the reply asked to run automatically ("add milk to my cart") through apps.ai.actions —
      validation and permissions there, never in the AI; confirmation-tier actions are only proposed
-  5. store both messages (with the factual cards from Click APIs), update the title and context
+  7. store both messages (with the factual cards from Click APIs), update the title and context
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ import re
 
 from django.utils import timezone
 
-from . import actions
+from . import actions, lang as lang_mod
 from .models import ActionExecution, Conversation, ConversationMessage
 from .providers import AIContext, AIMessage, BuddyReply
 
@@ -85,6 +89,9 @@ def make_title(text: str) -> str:
     for title, rx in named:
         if re.search(rx, t):
             return title
+    m = re.search(r"\b(trip|vacation|holiday|tour)\b.*\b(?:to|in) ([a-z]+)|\b(?:to|in) ([a-z]+)\b.*\b(trip|vacation|holiday|tour)\b", t)
+    if m:
+        return f"{(m.group(2) or m.group(3)).title()} Trip"
     m = re.search(r"\bhotels?\b.*\bin ([a-z]+)", t)
     if m:
         return f"Hotel in {m.group(1).title()}"
@@ -108,14 +115,28 @@ def message_out(m: ConversationMessage) -> dict:
 
 
 def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, attachment: dict | None = None, language: str = "en") -> dict:
+    from . import planner
+
     clean = redact(text)[:2000]
-    asked = effective_text(conv, clean)
-    if attachment:
-        asked = f"{asked} (about {attachment.get('label', attachment.get('kind'))})"
-    history = [AIMessage(role=m.role, content=m.content) for m in conv.messages.order_by("-created_at")[:HISTORY]][::-1]
-    reply = provider.reply([*history, AIMessage(role="user", content=asked)], _context(conv.customer, language))
-    if isinstance(reply, str):
-        reply = BuddyReply(reply)
+    detected, native = lang_mod.detect(clean)
+    ctx0 = conv.context or {}
+    if detected != "en":
+        lk = lang_mod.key_for(detected, native)
+    elif re.search(r"[a-z]{3,}", clean.lower()):
+        lk = "en"
+    else:  # "3", "₹20,000": keep answering in the language of the conversation
+        lk = ctx0.get("lang") or (language if language in ("hi", "te") else "en")
+    understood = lang_mod.normalise(clean)
+    reply = planner.handle(conv, understood, lk, conv.customer)
+    asked = understood
+    if reply is None:
+        asked = effective_text(conv, understood)
+        if attachment:
+            asked = f"{asked} (about {attachment.get('label', attachment.get('kind'))})"
+        history = [AIMessage(role=m.role, content=m.content) for m in conv.messages.order_by("-created_at")[:HISTORY]][::-1]
+        reply = provider.reply([*history, AIMessage(role="user", content=asked)], _context(conv.customer, language))
+        if isinstance(reply, str):
+            reply = BuddyReply(reply)
     ConversationMessage.objects.create(conversation=conv, role="user", content=clean, attachment=attachment or {}, via_voice=via_voice)
     # Safe actions the reply asked to run now (e.g. add to cart) go through the action layer; others stay proposals.
     results, proposals = [], []
@@ -133,12 +154,18 @@ def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, att
     cards = reply.cards + [{"type": "action_result", "result": r} for r in results]
     m = ConversationMessage.objects.create(conversation=conv, role="assistant", content=content, cards=cards, actions=proposals)
     topic, _ = topic_of(asked)
-    if reply.cards and topic:
-        conv.context = {"topic": topic, "query": asked[:300]}
+    keep = {k: v for k, v in (conv.context or {}).items() if k in ("task",)}
+    keep["lang"] = lk
+    if any(c.get("type") == "plan" for c in reply.cards):
+        conv.context = {**keep, "topic": "trip", "query": ""}
+    elif reply.cards and topic:
+        conv.context = {**keep, "topic": topic, "query": asked[:300]}
     elif topic and topic != (conv.context or {}).get("topic"):
-        conv.context = {}
+        conv.context = keep
+    else:
+        conv.context = {**(conv.context or {}), **keep}
     if not conv.title_custom and (not conv.title or conv.messages.count() <= 2):
-        conv.title = make_title(clean)
+        conv.title = make_title(understood)
     conv.last_message_at = timezone.now()
     conv.save(update_fields=["context", "title", "last_message_at", "updated_at"])
     return {"message": message_out(m), "conversation": conversation_out(conv), "understood_as": asked if asked != clean else None,

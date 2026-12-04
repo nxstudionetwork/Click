@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApiError, type BuddyActionRun, type BuddyAttachment, type BuddyMessage } from '@click/api';
 import { api } from '../../lib/api';
+import { useI18n } from '../../i18n';
 
 export type PendingAction = { run: BuddyActionRun; label: string };
 type Local = BuddyMessage & { failed?: boolean; local?: boolean };
@@ -15,6 +16,7 @@ type Local = BuddyMessage & { failed?: boolean; local?: boolean };
 export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onConversation?: (id: string) => void) {
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const { lang } = useI18n();
   const [id, setId] = useState<string | null>(initialId);
   const [messages, setMessages] = useState<Local[]>([]);
   const [title, setTitle] = useState('');
@@ -68,7 +70,7 @@ export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onCon
         const c = await api.buddy.start(mode);
         cid = c.id; setId(cid); onConversation?.(cid);
       }
-      const r = await api.buddy.say(cid, content, { ...opts, signal: ctrl.signal });
+      const r = await api.buddy.say(cid, content, { ...opts, language: lang, signal: ctrl.signal });
       setMessages((m) => [...m.filter((x) => x.id !== temp.id), { ...temp, local: false }, r.message]);
       setTitle(r.conversation.title);
       qc.invalidateQueries({ queryKey: ['buddy', 'conversations'] });
@@ -87,7 +89,7 @@ export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onCon
       }
       return null;
     } finally { setBusy(false); abort.current = null; }
-  }, [busy, id, mode, onConversation, qc, follow]);
+  }, [busy, id, mode, onConversation, qc, follow, lang]);
 
   const stop = useCallback(() => abort.current?.abort(), []);
 
@@ -103,6 +105,8 @@ export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onCon
     try {
       const run = await api.buddy.act(action, args, id);
       if (run.status === 'awaiting_confirmation') { setPending({ run, label }); return run; }
+      if (run.result.plan) qc.setQueryData(['buddy', 'plan', run.result.plan.id], run.result.plan);
+      if (run.status === 'failed') setError({ text: '', message: run.result.message || run.error || 'That didn’t work.' });
       if (run.result.navigate) navigate(run.result.navigate);
       if (action.startsWith('cart')) qc.invalidateQueries({ queryKey: ['customer', 'cart'] });
       return run;
@@ -118,6 +122,7 @@ export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onCon
     try {
       const run = await api.buddy.decide(pending.run.id, decision);
       setPending(null);
+      if (run.result.plan) qc.setQueryData(['buddy', 'plan', run.result.plan.id], run.result.plan);
       const note: Local = { id: `act-${run.id}`, role: 'assistant', content: decision === 'cancel' ? 'Okay, I didn’t do it.' : run.result.message || run.summary,
         cards: [{ type: 'action_result', result: run }], actions: [], attachment: {}, viaVoice: false, createdAt: new Date().toISOString(), local: true };
       setMessages((m) => [...m, note]);
@@ -128,7 +133,7 @@ export function useBuddyChat(mode: 'man' | 'go', initialId: string | null, onCon
       setError({ text: '', message: e instanceof ApiError ? e.message : 'That didn’t work.' });
       return null;
     } finally { setActing(false); }
-  }, [pending, navigate]);
+  }, [pending, navigate, qc]);
 
   return { id, title, messages, busy, acting, loading, error, pending, send, stop, retry, reset, load, runAction, decide, setError };
 }

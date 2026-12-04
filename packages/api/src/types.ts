@@ -588,7 +588,8 @@ export type BuddyCard =
       arrivesAt: ISODateTime; durationMinutes: number; lowest: Money | null; available: boolean; stops: number; operator: string; number: string; name: string;
       from: string; to: string; class: string } }
   | { type: 'attraction'; attraction: import('./experiences').AttractionCard }
-  | { type: 'reservation'; reservation: import('./experiences').Reservation };
+  | { type: 'reservation'; reservation: import('./experiences').Reservation }
+  | { type: 'plan'; plan: import('./buddy').BuddyPlan };
 
 export type BuddyAction = { label: string; path: string } | { label: string; prompt: string }
   /** A typed action for the server's action layer (validated and permission-checked there). */
@@ -868,9 +869,13 @@ export interface Partner {
   mode: PartnerMode;
 }
 
+export type PartnerRole = 'owner' | 'manager' | 'staff';
+
 export interface PartnerState {
   partner: Partner | null;
   onboardingStep: OnboardingStep;
+  /** The signed-in person's role in this business (server-decided; the server enforces it on every route). */
+  membership?: { role: PartnerRole; label: string; level: 1 | 2 | 3 } | null;
 }
 
 export interface PartnerProfileInput {

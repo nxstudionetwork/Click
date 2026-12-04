@@ -85,7 +85,16 @@ export interface PartnerActivity {
   activity: { kind: string; icon: string; title: string; body: string; at: string; link: string }[];
 }
 
+/** Buddy in the Partner App: answers only from this business's own workspace, within the member's role. */
+export interface PartnerBuddyAnswer {
+  answer: string;
+  items: { title: string; subtitle: string; path: string }[];
+  actions: ({ label: string; path: string } | { label: string; prompt: string })[];
+  denied?: boolean;
+}
+
 export const partnerAccountApi = (http: HttpClient) => ({
+  assistant: (question: string) => http.request<PartnerBuddyAnswer>('/partner/assistant', { method: 'POST', body: { question } }),
   profile: () => http.request<PartnerProfileView>('/partner/profile'),
   submitProfile: (body: ProfileEdit) => http.request<PartnerProfileView>('/partner/profile', { method: 'POST', body }),
   uploadImage: (file: File, kind: 'logo' | 'cover') => {

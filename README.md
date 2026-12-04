@@ -61,7 +61,7 @@ infrastructure/    Local dev infrastructure (Postgres via docker compose)
   apps/geo         Maps: place search, current-location address and road routes (OpenStreetMap engines, no Google)
   apps/streaming   Click. Live: series, episodes, films and live channels; progress and watchlist
   apps/bookings    Showtime: titles, cinemas, screens and seat layouts, showtimes, seat holds, food & drinks, offers, tickets, reviews
-  apps/ai          Buddy: provider-agnostic AI layer + customer-scoped tools (basic mode by default)
+  apps/ai          Buddy: shared intelligence layer — customer chat + trip plans, Partner and Business OS surfaces (see docs/buddy.md)
   apps/buzz        Click. Buzz: actionable discovery feed built from real offers, shows and stores
   apps/rides       rides: ride types, upfront pricing, driver matching, trip lifecycle, safety, ratings
   apps/shop        Shopping marketplace: campaigns, discovery, search interpretation, reviews, delivery estimates

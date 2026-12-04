@@ -1,5 +1,6 @@
 from django.urls import path
 
+from apps.ai.views import PartnerAssistantView
 from apps.buzz import views as BuzzViews
 from apps.bookings import partner_views as cv
 from apps.experiences import partner_views as tv
@@ -23,6 +24,7 @@ urlpatterns = [
     path("onboarding/submit", views.SubmitView.as_view(), name="partner-onboarding-submit"),
     # Partner Home / operations
     path("home", views.HomeView.as_view(), name="partner-home"),
+    path("assistant", PartnerAssistantView.as_view(), name="partner-assistant"),
     path("availability", views.AvailabilityView.as_view(), name="partner-availability"),
     path("work", views.WorkView.as_view(), name="partner-work"),
     path("work/<slug:kind>/<uuid:pk>/<slug:action>", views.WorkActionView.as_view(), name="partner-work-action"),
@@ -157,7 +159,7 @@ _S, _M, _O = STAFF, MANAGER, OWNER
 ACCESS: dict[str, tuple[str, str]] = {
     # every member: who am I, Home, the work queue and its actions, notifications
     "partner-me": (_S, _O), "partner-home": (_S, _S), "partner-work": (_S, _S), "partner-work-action": (_S, _S),
-    "partner-notifications": (_S, _S), "partner-notifications-read-all": (_S, _S), "partner-notification-read": (_S, _S),
+    "partner-notifications": (_S, _S), "partner-assistant": (_S, _S), "partner-notifications-read-all": (_S, _S), "partner-notification-read": (_S, _S),
     "partner-availability": (_S, _M), "partner-earnings": (_M, _M), "partner-activity": (_M, _M),
     "partner-settings": (_M, _O), "partner-team": (_M, _M), "partner-reviews": (_M, _M),
     "partner-support-requests": (_M, _M), "partner-support-request": (_M, _M), "partner-team-member": (_M, _M),

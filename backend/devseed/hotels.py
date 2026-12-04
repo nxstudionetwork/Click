@@ -41,6 +41,9 @@ DESTS = [
     ("vijayawada", "Vijayawada", "Andhra Pradesh", "16.5062", "80.6480", "On the Krishna, by Kanaka Durga hill", ["city", "business"], ["bezawada"],
      [("Benz Circle", "centre", "16.4999", "80.6560"), ("Vijayawada Junction", "station", "16.5181", "80.6200"),
       ("Vijayawada Airport", "airport", "16.5304", "80.7968"), ("Kanaka Durga Temple", "landmark", "16.5155", "80.6047")]),
+    ("chennai", "Chennai", "Tamil Nadu", "13.0827", "80.2707", "Marina mornings, temples and filter coffee", ["city", "beach", "business"], ["madras", "maa"],
+     [("Anna Salai", "centre", "13.0604", "80.2496"), ("Chennai International Airport", "airport", "12.9941", "80.1709"),
+      ("Chennai Central", "station", "13.0825", "80.2754"), ("Marina Beach", "beach", "13.0500", "80.2824"), ("Besant Nagar Beach", "beach", "12.9990", "80.2717")]),
 ]
 
 AMENITIES = [("wifi", "Free Wi-Fi", "device", "both"), ("parking", "Parking", "car", "property"), ("pool", "Swimming pool", "drop", "property"),
@@ -58,6 +61,10 @@ PROPS = [
     ("Hussain Sagar Residency", "hyderabad", "Tank Bund", "hotel", 3, "17.4210", "78.4800", 3600, ["wifi", "parking", "ac", "restaurant", "breakfast", "family"], ["family", "couple"], "Rooms facing Hussain Sagar", True, "#38bdf8", 2),
     ("Airport Transit Inn", "hyderabad", "Shamshabad", "hotel", 3, "17.2520", "78.4300", 3100, ["wifi", "parking", "ac", "restaurant", "airport-transfer", "room-service"], ["business", "solo"], "Ten minutes from the terminal", False, "#94a3b8", 1),
     ("Gachibowli Suites", "hyderabad", "Gachibowli", "apartment", None, "17.4401", "78.3489", 4200, ["wifi", "parking", "ac", "gym", "laundry", "family"], ["family", "business"], "Serviced apartments with kitchens", True, "#a3e635", 3),
+    ("Marina Bay Grand", "chennai", "Marina", "hotel", 5, "13.0560", "80.2790", 11200, ["wifi", "parking", "pool", "ac", "restaurant", "room-service", "gym", "spa", "breakfast", "airport-transfer", "accessible"], ["couple", "business", "family"], "Sea-facing rooms above the Marina", False, "#c9a86a", 3),
+    ("Mylapore Comfort Inn", "chennai", "Mylapore", "hotel", 3, "13.0339", "80.2676", 3900, ["wifi", "parking", "ac", "restaurant", "breakfast", "family"], ["family", "couple"], "Temple streets and filter coffee next door", True, "#fb7185", 2),
+    ("Besant Nagar Bay Stay", "chennai", "Besant Nagar", "hotel", 4, "13.0002", "80.2668", 6200, ["wifi", "parking", "ac", "restaurant", "gym", "breakfast", "laundry"], ["couple", "business"], "A short walk to Elliot's Beach", True, "#22d3ee", 2),
+    ("Egmore Budget Rooms", "chennai", "Egmore", "guest_house", None, "13.0732", "80.2609", 1700, ["wifi", "ac"], ["solo", "business"], "Clean rooms near Egmore station", True, "#a3a3a3", 1),
     ("Cubbon Grand", "bengaluru", "MG Road", "hotel", 5, "12.9740", "77.6100", 10500, ["wifi", "parking", "pool", "ac", "restaurant", "room-service", "gym", "spa", "breakfast", "accessible"], ["business", "couple"], "Five-star calm on MG Road", False, "#e2c48a", 3),
     ("Indiranagar Boutique", "bengaluru", "Indiranagar", "hotel", 3, "12.9719", "77.6412", 4300, ["wifi", "ac", "restaurant", "breakfast", "pets"], ["couple", "solo"], "Twelve rooms above the café streets", True, "#f472b6", 2),
     ("Lakeview Residency", "bengaluru", "Whitefield", "hotel", 4, "12.9860", "77.7310", 5600, ["wifi", "parking", "ac", "restaurant", "gym", "breakfast", "laundry"], ["business"], "Steps from ITPL", True, "#60a5fa", 2),

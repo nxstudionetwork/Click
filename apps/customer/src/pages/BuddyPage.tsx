@@ -60,7 +60,14 @@ export function BuddyPage() {
   // A question handed over from search / GO ("?q=") is sent once.
   const q0 = sp.get('q');
   useEffect(() => {
-    if (q0 && status === 'authenticated') { setSp(cid ? { c: cid } : {}, { replace: true }); chat.send(q0); }
+    if (q0 && status === 'authenticated') {
+      // "Ask Buddy about this order / booking": the item rides along as an attachment the server checks is yours.
+      const [kind, aid] = (sp.get('att') ?? '').split(':');
+      const att = kind && aid && ['order', 'hotel_booking', 'service_booking', 'event_booking', 'parcel'].includes(kind)
+        ? { kind: kind as BuddyAttachment['kind'], id: aid } : null;
+      setSp(cid ? { c: cid } : {}, { replace: true });
+      chat.send(q0, { attachment: att });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q0, status]);
   useEffect(() => { const t = inputRef.current; if (t) { t.style.height = 'auto'; t.style.height = `${Math.min(160, t.scrollHeight)}px`; } }, [draft]);
@@ -115,7 +122,7 @@ export function BuddyPage() {
         ) : (
           <div className="bd-stream">
             {chat.messages.map((m) => (
-              <MessageView key={m.id} m={m} acting={chat.acting} onPrompt={(t) => chat.send(t)} onAction={(a) => chat.runAction(a.action, a.args, a.label)} />
+              <MessageView key={m.id} m={m} acting={chat.acting} onPrompt={(t) => chat.send(t)} onAction={(a) => chat.runAction(a.action, a.args, a.label)} act={chat.runAction} />
             ))}
             {chat.busy && <div className="bd-msg bd-msg--buddy"><span className="bd-avatar bd-avatar--live" aria-hidden="true" /><div className="bd-thinking" aria-label="Buddy is thinking"><span /><span /><span /> <span className="small bd-muted">Checking Click…</span></div></div>}
             {chat.pending && <ConfirmCard p={chat.pending} busy={chat.acting} onDecide={(d) => chat.decide(d)} />}

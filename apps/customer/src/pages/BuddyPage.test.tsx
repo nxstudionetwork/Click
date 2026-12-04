@@ -8,7 +8,7 @@ const buddy = vi.hoisted(() => ({
   conversations: vi.fn().mockResolvedValue({ results: [], hasMore: false }), edit: vi.fn(), remove: vi.fn(),
 }));
 vi.mock('../auth/AuthProvider', () => ({ useAuth: () => ({ status: 'authenticated', user: { fullName: 'A' } }) }));
-vi.mock('../lib/api', () => ({ api: { buddy, customer: { assistant: { capabilities: vi.fn().mockResolvedValue({ mode: 'basic', voice: false, visualSearch: false }), transcribe: vi.fn() } } } }));
+vi.mock('../lib/api', () => ({ api: { buddy, money: { analytics: { send: vi.fn().mockResolvedValue(undefined) } }, customer: { assistant: { capabilities: vi.fn().mockResolvedValue({ mode: 'basic', voice: false, visualSearch: false }), transcribe: vi.fn() } } } }));
 vi.mock('../features/menu/useAddToCart', () => ({ useAddToCart: () => ({ addToCart: vi.fn(), isAdding: false }) }));
 const { BuddyPage } = await import('./BuddyPage');
 

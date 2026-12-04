@@ -11,9 +11,32 @@ export interface BuddyMessage {
 }
 export interface BuddyActionRun {
   id: UUID; action: string; tier: 'safe' | 'confirm' | 'high'; status: 'done' | 'awaiting_confirmation' | 'confirmed' | 'cancelled' | 'failed' | 'expired';
-  summary: string; result: { message?: string; navigate?: string; undo?: { action: string; args: Record<string, unknown> }; next?: { label: string; path: string }; code?: string };
+  summary: string; result: { message?: string; navigate?: string; plan?: BuddyPlan; undo?: { action: string; args: Record<string, unknown> }; next?: { label: string; path: string }; code?: string };
   error: string; expiresAt: ISODateTime | null;
 }
+/** A Buddy Plan: one view over several Click services. Each item keeps its own service lifecycle; `live` is the
+ *  underlying record's status read from that service (a hotel booking, a ride) once Buddy acted on it. */
+export type BuddyPriceKind = 'exact' | 'estimate' | 'from' | 'free' | 'unknown';
+export interface BuddyPlanOption {
+  id: string; title: string; subtitle: string; amount: string | null; priceKind: BuddyPriceKind; priceNote: string; why: string;
+  facts: string[]; path: string; execute: 'book' | 'schedule' | 'checkout' | 'open';
+}
+export type BuddyPlanItemState = 'proposed' | 'skipped' | 'unavailable' | 'booked' | 'checkout' | 'later' | 'failed';
+export interface BuddyPlanItem {
+  id: UUID; role: string; service: 'stay' | 'travel' | 'ride' | 'food' | 'activity' | 'show'; title: string; icon: string;
+  state: BuddyPlanItemState; stateLabel: string; live: { status: string; label: string; path: string; number: string } | null;
+  options: BuddyPlanOption[]; chosen: number; note: string; error: string; result: { outcome?: string; path?: string; message?: string; amount?: string };
+  lifecycle: string[];
+}
+export interface BuddyPlan {
+  id: UUID; title: string; status: 'draft' | 'partly_booked' | 'booked' | 'closed'; statusLabel: string;
+  summary: { city: string; from: string; dates: string; nights: number; people: number; style: string; mixed: Record<string, string> };
+  items: BuddyPlanItem[];
+  totals: { exact: string; estimate: string; booked: string; total: string; budget: string | null; remaining: string | null; hasEstimates: boolean };
+  days: { label: string; slots: { part: string; text: string }[] }[];
+  pending: UUID[]; updatedAt: ISODateTime;
+}
+
 export type BuddyAttachment = { kind: 'order' | 'service_booking' | 'event_booking' | 'hotel_booking' | 'parcel' | 'address'; id: string };
 export type BuddyEventKind = 'opened' | 'mode_man' | 'mode_go' | 'action_requested' | 'action_completed' | 'action_failed' | 'navigated'
   | 'voice_started' | 'voice_success' | 'voice_failed' | 'mic_denied';
@@ -33,6 +56,8 @@ export const buddyApi = (http: HttpClient) => ({
   act: (action: string, args: Record<string, unknown>, conversationId?: string | null) =>
     http.request<BuddyActionRun>('/customer/assistant/actions', { method: 'POST', body: { action, args, conversationId: conversationId ?? null } }),
   decide: (runId: string, decision: 'confirm' | 'cancel') => http.request<BuddyActionRun>(`/customer/assistant/actions/${runId}/${decision}`, { method: 'POST', body: {} }),
+  plans: () => http.request<{ results: Pick<BuddyPlan, 'id' | 'title' | 'status' | 'statusLabel' | 'updatedAt'>[] }>('/customer/assistant/plans'),
+  plan: (id: string) => http.request<BuddyPlan>(`/customer/assistant/plans/${id}`),
   track: (kind: BuddyEventKind, detail = '', latencyMs?: number) =>
     http.request<void>('/customer/assistant/events', { method: 'POST', body: { kind, detail, latencyMs: latencyMs ?? null } }).catch(() => undefined),
 });

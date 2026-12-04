@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import type { BuddyAction, BuddyCard, BuddyMessage } from '@click/api';
+import type { BuddyAction, BuddyActionRun, BuddyCard, BuddyMessage } from '@click/api';
 import { Button, Icon } from '../../components/ui';
 import { BookingCard } from '../bookings/BookingCard';
 import { EventCard } from '../bookings/EventCard';
@@ -11,6 +11,10 @@ import { ProductCard } from '../stores/ProductCard';
 import { StoreCard } from '../stores/StoreCard';
 import { formatMoney } from '../../lib/format';
 import type { PendingAction } from './useBuddyChat';
+import { PlanCard } from './PlanCard';
+
+type Act = (action: string, args: Record<string, unknown>, label: string) => Promise<BuddyActionRun | null>;
+const readOnly: Act = async () => null;
 
 export const QUICK = [
   { label: 'Find something', prompt: 'Find wireless earbuds under 2000', icon: 'search' },
@@ -21,9 +25,10 @@ export const QUICK = [
   { label: 'Find a service', prompt: 'Find a plumber near my home', icon: 'wrench' },
   { label: 'Plan an event', prompt: 'Plan a birthday party for 30 people next Saturday', icon: 'gift' },
   { label: 'Find a hotel', prompt: 'Find a hotel in Hyderabad this weekend with breakfast', icon: 'hotel' },
+  { label: 'Plan a trip', prompt: 'Plan me a trip to Chennai', icon: 'route' },
 ] as const;
 
-function Cards({ cards }: { cards: BuddyCard[] }) {
+function Cards({ cards, act = readOnly, busy = false }: { cards: BuddyCard[]; act?: Act; busy?: boolean }) {
   const { addToCart, isAdding } = useAddToCart();
   const nav = useNavigate();
   if (!cards.length) return null;
@@ -90,6 +95,7 @@ function Cards({ cards }: { cards: BuddyCard[] }) {
             </Link>
           );
         }
+        case 'plan': return <PlanCard key={i} plan={c.plan} act={act} busy={busy} />;
         case 'action_result': {
           const r = c.result;
           const ok = r.status === 'done' || r.status === 'confirmed';
@@ -107,8 +113,10 @@ function Cards({ cards }: { cards: BuddyCard[] }) {
   );
 }
 
-export function MessageView({ m, onPrompt, onAction, acting }: {
+export function MessageView({ m, onPrompt, onAction, acting, act }: {
   m: BuddyMessage & { failed?: boolean }; onPrompt: (t: string) => void; onAction: (a: Extract<BuddyAction, { action: string }>) => void; acting: boolean;
+  /** Runs a typed action for cards that edit in place (a Buddy Plan). */
+  act?: Act;
 }) {
   const nav = useNavigate();
   if (m.role === 'user') {
@@ -125,7 +133,7 @@ export function MessageView({ m, onPrompt, onAction, acting }: {
       <span className="bd-avatar" aria-hidden="true"><Icon name="sparkle" size={14} /></span>
       <div className="bd-msg__body">
         {m.content && <p>{m.content}</p>}
-        <Cards cards={m.cards} />
+        <Cards cards={m.cards} act={act} busy={acting} />
         {m.actions.length > 0 && (
           <div className="bd-actions">{m.actions.map((a, i) => (
             'path' in a ? <button key={i} type="button" className={`bd-chip${i === 0 ? ' bd-chip--primary' : ''}`} onClick={() => nav(a.path)}>{a.label} <Icon name="right" size={12} /></button>
