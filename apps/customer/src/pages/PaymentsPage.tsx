@@ -41,7 +41,7 @@ function PaymentList() {
   const [q, setQ] = useState(params.get('q') ?? '');
   const service = params.get('service') ?? '', status = params.get('status') ?? '', period = params.get('period') ?? '';
   const set = (k: string, v: string) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
-  useEffect(() => { const t = setTimeout(() => { if ((params.get('q') ?? '') !== q.trim()) set('q', q.trim()); }, 350); return () => clearTimeout(t); }); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const t = setTimeout(() => { if ((params.get('q') ?? '') !== q.trim()) set('q', q.trim()); }, 350); return () => clearTimeout(t); });
   const list = useInfiniteQuery({
     queryKey: ['payments', 'list', service, status, period, params.get('q') ?? ''],
     queryFn: ({ pageParam }) => api.money.payments.list({ service: service || undefined, status: status || undefined, period: period || undefined, q: params.get('q') || undefined, page: pageParam }),

@@ -41,6 +41,17 @@ def test_refresh_rotates_and_old_token_is_rejected(api, customer):
     r = api.post("/api/v1/auth/refresh", **CLIENT)
     assert r.status_code == 200 and r.data["access"]
     assert api.cookies["click_refresh"].value != old
+    # Two tabs refreshing with the same cookie at once: the duplicate is accepted within the short grace window, so
+    # nobody is signed out by a race.
+    api.cookies["click_refresh"] = old
+    assert api.post("/api/v1/auth/refresh", **CLIENT).status_code == 200
+    # After the window, a rotated token is rejected (a stolen old cookie can't be replayed).
+    from datetime import timedelta
+
+    from django.utils import timezone
+    from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
+
+    BlacklistedToken.objects.update(blacklisted_at=timezone.now() - timedelta(minutes=5))
     api.cookies["click_refresh"] = old
     assert api.post("/api/v1/auth/refresh", **CLIENT).status_code == 401
 

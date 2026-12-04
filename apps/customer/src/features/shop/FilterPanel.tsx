@@ -33,7 +33,7 @@ export function FilterPanel({ facets, params, update, hideCategories = false }: 
         </Group>
       )}
       <Group title="Price">
-        <form className="shop-filters__price" onSubmit={(e) => { e.preventDefault(); update((p) => { min ? p.set('min_price', min) : p.delete('min_price'); max ? p.set('max_price', max) : p.delete('max_price'); }); }}>
+        <form className="shop-filters__price" onSubmit={(e) => { e.preventDefault(); update((p) => { if (min) p.set('min_price', min); else p.delete('min_price'); if (max) p.set('max_price', max); else p.delete('max_price'); }); }}>
           <input inputMode="numeric" pattern="[0-9]*" aria-label="Minimum price" placeholder={facets.price.min ? `₹${Math.floor(Number(facets.price.min))}` : 'Min'} value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))} />
           <span aria-hidden="true">–</span>
           <input inputMode="numeric" pattern="[0-9]*" aria-label="Maximum price" placeholder={facets.price.max ? `₹${Math.ceil(Number(facets.price.max))}` : 'Max'} value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ''))} />

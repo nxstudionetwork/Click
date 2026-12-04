@@ -113,14 +113,56 @@ class RefreshView(AuthView):
             old = RefreshToken(raw)
             user = User.objects.get(id=old["user_id"], is_active=True)
             old.blacklist()
-        except (TokenError, User.DoesNotExist, KeyError):
-            response = Response(
-                {"error": {"code": "session_expired", "message": "Your session has expired. Please sign in again."}},
-                status=status.HTTP_401_UNAUTHORIZED,
-            )
-            _clear_refresh_cookie(response)
-            return response
+        except TokenError:
+            # Two refreshes with the same cookie at once (two tabs opening, a retried request) must not sign the person
+            # out: a token rotated a moment ago is accepted once more within a short grace window.
+            user = _recently_rotated_user(raw)
+            if user is None:
+                return _expired_session_response()
+        except (User.DoesNotExist, KeyError):
+            return _expired_session_response()
         return _session_response(user)
+
+
+REFRESH_GRACE_SECONDS = 20
+
+
+def _recently_rotated_user(raw: str):
+    """The user of a refresh token that is valid (signature, expiry) but was rotated within the grace window, else None."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+    from rest_framework_simplejwt.exceptions import TokenBackendError
+    from rest_framework_simplejwt.state import token_backend
+    from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
+
+    try:
+        payload = token_backend.decode(raw, verify=True)
+    except TokenBackendError:  # bad signature / expired: no grace
+        return None
+    if payload.get("token_type") != "refresh" or not payload.get("jti"):
+        return None
+
+    cutoff = timezone.now() - timedelta(seconds=REFRESH_GRACE_SECONDS)
+    retired = BlacklistedToken.objects.filter(token__jti=payload["jti"], blacklisted_at__gte=cutoff).first()
+    if retired is None:
+        return None
+    # Only a rotation qualifies: it issued a newer token that is still active. Sign-out retires the token without a
+    # successor, so a signed-out token never comes back.
+    successor = OutstandingToken.objects.filter(user_id=payload.get("user_id"), created_at__gte=retired.blacklisted_at - timedelta(seconds=2),
+                                                blacklistedtoken__isnull=True).exclude(jti=payload["jti"]).exists()
+    if not successor:
+        return None
+    return User.objects.filter(id=payload.get("user_id"), is_active=True).first()
+
+
+def _expired_session_response():
+    response = Response(
+        {"error": {"code": "session_expired", "message": "Your session has expired. Please sign in again."}},
+        status=status.HTTP_401_UNAUTHORIZED,
+    )
+    _clear_refresh_cookie(response)
+    return response
 
 
 class LogoutView(AuthView):

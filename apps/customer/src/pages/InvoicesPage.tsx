@@ -19,7 +19,7 @@ export function InvoicesPage() {
   const [q, setQ] = useState(params.get('q') ?? '');
   const service = params.get('service') ?? '', status = params.get('status') ?? '', from = params.get('from') ?? '', to = params.get('to') ?? '';
   const set = (k: string, v: string) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
-  useEffect(() => { const t = setTimeout(() => { if ((params.get('q') ?? '') !== q.trim()) set('q', q.trim()); }, 350); return () => clearTimeout(t); }); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const t = setTimeout(() => { if ((params.get('q') ?? '') !== q.trim()) set('q', q.trim()); }, 350); return () => clearTimeout(t); });
   const list = useQuery({ queryKey: ['invoices', service, status, params.get('q') ?? '', from, to], queryFn: () => api.money.invoices.list({ service, status, q: params.get('q') ?? '', from, to }) });
   return (
     <div className="mn-page">

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthProvider';
 import { themeForPath, type Theme } from '../../config/services';
@@ -104,7 +104,7 @@ export function AppShell() {
         {!online && <div className="offline-bar" role="status">{t('common.offline')}</div>}
         <main className="main" id="main">
           <div key={pathname} className="route">
-            <Outlet />
+            <Suspense fallback={<PageLoading />}><Outlet /></Suspense>
           </div>
         </main>
 
@@ -140,4 +140,15 @@ function useOnline() {
     return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
   }, []);
   return online;
+}
+
+/** Shown inside the shell while a page's code loads (header and navigation stay put). */
+function PageLoading() {
+  return (
+    <div className="page-loading" role="status" aria-label="Loading">
+      <div className="skeleton" style={{ height: 180, borderRadius: 24 }} />
+      <div className="skeleton" style={{ height: 96, borderRadius: 20 }} />
+      <div className="skeleton" style={{ height: 96, borderRadius: 20 }} />
+    </div>
+  );
 }

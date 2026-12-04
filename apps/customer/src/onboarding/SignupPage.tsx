@@ -167,7 +167,7 @@ function AddressDraftForm({ draft, onSave, onCancel }: { draft: Draft; onSave: (
     e.preventDefault();
     const req: (keyof AddressInput)[] = ['recipientName', 'phone', 'line1', 'city', 'postalCode'];
     const err = Object.fromEntries(req.filter((k) => !String(d[k] ?? '').trim()).map((k) => [k, 'Required']));
-    if (d.phone && !/^\+?[0-9 \-]{7,20}$/.test(d.phone)) err.phone = 'Enter a valid phone number.';
+    if (d.phone && !/^\+?[0-9 -]{7,20}$/.test(d.phone)) err.phone = 'Enter a valid phone number.';
     setErrors(err);
     if (!Object.keys(err).length) onSave(d);
   }
