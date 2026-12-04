@@ -1,0 +1,2752 @@
+# BUSINESS OS — CLICK WEBSITE & DIGITAL PLATFORMS
+## Complete Production-Ready Enterprise Web, Digital Experience, Website Management & Digital Platform Operations Module
+
+Build the **Website & Digital Platforms** module inside Click Business OS as a complete, production-ready enterprise system.
+
+This is NOT simply a website builder or CMS.
+
+It must manage Click's complete digital-property ecosystem, including:
+
+- Corporate websites
+- Business websites
+- Marketplace websites
+- Customer web applications
+- Partner portals
+- Business portals
+- Admin portals
+- Landing pages
+- Microsites
+- Campaign websites
+- Event websites
+- Product/service websites
+- Location/branch pages
+- Partner/merchant pages
+- Documentation portals
+- Help portals
+- Community web platforms
+- Public digital experiences
+- Authenticated digital platforms
+- Progressive web applications where applicable
+- Domain management
+- Subdomains
+- DNS configuration references
+- SSL/TLS certificates
+- Environments
+- Deployments
+- Releases
+- Website versions
+- Page management
+- Navigation
+- Structured content integration
+- SEO
+- Search engine visibility
+- Analytics
+- Performance monitoring
+- Accessibility
+- Security
+- Availability
+- Digital platform governance
+- Third-party integrations
+- Webhooks
+- APIs
+- Forms
+- Digital lead capture
+- Digital conversion journeys
+- Platform health
+- Incident references
+- Change management
+
+The module must integrate with the rest of Click Business OS without duplicating existing systems.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before coding, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- Routing
+- Authentication
+- Identity
+- Organization
+- Users
+- Employees
+- Customers
+- Partners
+- Merchants
+- Suppliers
+- Roles
+- Permissions
+- Finance
+- Payments
+- Sales & Commerce
+- CRM
+- Marketing
+- Content & Media
+- Social Media & Digital Presence
+- Ads & Sponsored Marketplace
+- Analytics & BI
+- Communications
+- Notifications
+- Documents & Knowledge
+- AI & Automation
+- Projects & Work Management
+- Operations
+- Locations
+- Support
+- Risk
+- Compliance
+- Security
+- Audit
+- Search
+- APIs
+- Integrations
+- Storage
+- CDN
+- DNS
+- Deployment
+- Monitoring
+- Existing websites
+- Existing portals
+- Existing CMS
+- Existing page builder
+
+Understand the current architecture before making changes.
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- Authentication
+- Customer identity
+- Partner identity
+- Employee identity
+- Organization
+- Roles
+- Permissions
+- Finance
+- Payment processing
+- CRM
+- Marketing campaigns
+- Content library
+- Media library
+- Search
+- Analytics
+- Notifications
+- Communications
+- Documents
+- AI
+- Audit
+
+---
+
+# 2. CORE PURPOSE
+
+Website & Digital Platforms answers:
+
+> **What digital properties does Click operate, who owns them, what experience do they provide, what content and functionality do they expose, how are they published and maintained, how are they secured and monitored, and how do they perform?**
+
+Core lifecycle:
+
+**PLAN → DEFINE → DESIGN → BUILD → CONFIGURE → TEST → APPROVE → DEPLOY → PUBLISH → MONITOR → OPTIMIZE → VERSION → RETIRE**
+
+---
+
+# 3. MOST IMPORTANT ARCHITECTURAL SEPARATION
+
+### Website & Digital Platforms owns:
+
+- Digital properties
+- Websites
+- Web applications
+- Portals
+- Microsites
+- Landing pages
+- Page structure
+- Navigation
+- Digital platform configuration
+- Domains
+- Subdomains
+- Environment references
+- Deployment/release lifecycle
+- Web platform configuration
+- Digital platform health
+- SEO technical configuration
+- Web performance
+- Accessibility status
+- Digital experience governance
+
+### Content & Media owns:
+
+- Content
+- Media
+- Creative assets
+- Content versions
+- Rights
+- Media library
+
+### Marketing owns:
+
+- Marketing strategy
+- Campaigns
+- Audiences
+- Marketing programs
+- Marketing attribution
+
+### Ads & Sponsored Marketplace owns:
+
+- Paid advertising
+- Sponsored placements
+- Advertiser campaigns
+- Ad inventory
+
+### Social Media & Digital Presence owns:
+
+- Social accounts
+- Social publishing
+- Social engagement
+- Social reputation
+
+### Analytics & BI owns:
+
+- Certified metrics
+- Enterprise analytics
+- Analytical models
+- Dashboards
+
+### Identity & Permissions owns:
+
+- Users
+- Authentication
+- Roles
+- Permissions
+
+Website & Digital Platforms integrates with all of these.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create:
+
+## Website & Digital Platforms Home
+
+- Digital Platform Command Center
+- Platform Pulse
+- Websites
+- Web Applications
+- Portals
+- Landing Pages
+- Microsites
+- Domains
+- Pages
+- Navigation
+- Releases & Deployments
+- Environments
+- SEO
+- Performance
+- Accessibility
+- Security
+- Integrations
+- Forms
+- Digital Journeys
+- Analytics
+- Incidents
+- Administration
+
+---
+
+# 5. DIGITAL PLATFORM COMMAND CENTER
+
+Display:
+
+- Total digital properties
+- Active websites
+- Active web applications
+- Active portals
+- Active microsites
+- Domains
+- SSL certificate status
+- Deployment status
+- Platform availability
+- Performance health
+- Core Web Vitals
+- Traffic
+- Conversion references
+- Broken links
+- SEO issues
+- Accessibility issues
+- Security alerts
+- Expiring domains
+- Expiring certificates
+- Failed deployments
+- Pending releases
+- Platform incidents
+- Integration failures
+
+---
+
+# 6. DIGITAL PROPERTY
+
+Every website/platform must have a structured record.
+
+Fields:
+
+- Digital Property ID
+- Name
+- Property type
+- Owner
+- Organization
+- Business unit
+- Purpose
+- Audience
+- Domain
+- Subdomains
+- Repository reference
+- Technology stack
+- Environment
+- Status
+- Region
+- Language
+- SEO status
+- Accessibility status
+- Security status
+- Analytics reference
+- Content reference
+- Deployment reference
+- Integration references
+- Launch date
+- Retirement date
+- Business criticality
+- Support owner
+- Technical owner
+
+---
+
+# 7. DIGITAL PROPERTY TYPES
+
+Support:
+
+### Corporate Website
+
+Click corporate/public information.
+
+### Product Website
+
+Specific Click product/service.
+
+### Marketplace
+
+Customer discovery and commerce.
+
+### Customer Web App
+
+Authenticated customer experience.
+
+### Partner Portal
+
+Partner-facing platform.
+
+### Business Portal
+
+Business/merchant-facing platform.
+
+### Employee Portal
+
+Internal employee experience.
+
+### Admin Portal
+
+Business OS or operational administration.
+
+### Landing Page
+
+Campaign/conversion page.
+
+### Microsite
+
+Special-purpose digital property.
+
+### Event Website
+
+Event-specific experience.
+
+### Documentation Portal
+
+Technical/product documentation.
+
+### Help Portal
+
+Customer/partner assistance.
+
+### Community Platform
+
+Community interaction.
+
+### Public API Portal
+
+Developer-facing experience.
+
+---
+
+# 8. DIGITAL PROPERTY STATUS
+
+Support:
+
+- Planned
+- Design
+- Development
+- Testing
+- Approval
+- Staged
+- Published
+- Maintenance
+- Suspended
+- Deprecated
+- Retired
+- Archived
+
+Do not delete historical platform records.
+
+---
+
+# 9. WEBSITE OWNERSHIP
+
+Every digital property must have:
+
+- Business owner
+- Product owner where applicable
+- Technical owner
+- Content owner
+- Security owner where required
+- Support owner
+
+Avoid websites with no accountable owner.
+
+---
+
+# 10. WEBSITE STRUCTURE
+
+Each website can contain:
+
+**Website**
+
+→
+
+**Sections**
+
+→
+
+**Pages**
+
+→
+
+**Components**
+
+→
+
+**Content**
+
+→
+
+**Media**
+
+→
+
+**Forms**
+
+→
+
+**Integrations**
+
+→
+
+**SEO**
+
+→
+
+**Analytics**
+
+---
+
+# 11. PAGE MANAGEMENT
+
+Support:
+
+- Page ID
+- URL path
+- Title
+- Description
+- Page type
+- Template
+- Content reference
+- Media references
+- SEO metadata
+- Navigation
+- Access level
+- Language
+- Region
+- Status
+- Version
+- Publish date
+- Expiry
+- Owner
+
+---
+
+# 12. PAGE TYPES
+
+Support:
+
+- Home
+- About
+- Product
+- Service
+- Category
+- Merchant
+- Partner
+- Location
+- Branch
+- Blog
+- Article
+- Campaign
+- Landing
+- Contact
+- FAQ
+- Help
+- Documentation
+- Pricing
+- Careers
+- Legal
+- Policy
+- Community
+- Event
+- Custom
+
+---
+
+# 13. PAGE LIFECYCLE
+
+**Draft**
+
+→
+
+**Review**
+
+→
+
+**Approval**
+
+→
+
+**Scheduled**
+
+→
+
+**Published**
+
+→
+
+**Updated**
+
+→
+
+**Archived**
+
+→
+
+**Retired**
+
+---
+
+# 14. PAGE VERSIONING
+
+Never silently overwrite important published pages.
+
+Maintain:
+
+- Version
+- Author
+- Changes
+- Approval
+- Publication date
+- Previous version
+- Current version
+
+Support rollback where technically appropriate.
+
+---
+
+# 15. CONTENT INTEGRATION
+
+Content & Media owns content.
+
+Website module references:
+
+- Headline
+- Body
+- Images
+- Video
+- Audio
+- Documents
+- CTA
+- Structured content
+
+Do not create a second content repository.
+
+---
+
+# 16. STRUCTURED CONTENT
+
+Support content independent from presentation.
+
+Example:
+
+One product/service description can be reused across:
+
+- Website
+- Customer App
+- Partner Portal
+- Marketplace
+- Landing page
+- Campaign
+
+Avoid copying content manually into multiple systems.
+
+---
+
+# 17. WEBSITE COMPONENTS
+
+Support reusable components:
+
+- Hero
+- Banner
+- Card
+- Carousel
+- Product grid
+- Service grid
+- Search
+- CTA
+- FAQ
+- Testimonials
+- Pricing
+- Form
+- Map
+- Video
+- Image gallery
+- Reviews
+- Partner showcase
+- Location list
+- Booking widget
+- Order widget
+
+Components must respect permissions and data ownership.
+
+---
+
+# 18. DESIGN SYSTEM
+
+Reuse the existing Click design system.
+
+Manage:
+
+- Typography
+- Spacing
+- Components
+- Buttons
+- Forms
+- Cards
+- Navigation
+- Accessibility
+- Responsive breakpoints
+- Brand assets
+- Theme
+- Dark/light mode where supported
+
+Do not create a separate design system if one already exists.
+
+---
+
+# 19. PAGE TEMPLATES
+
+Support reusable templates for:
+
+- Corporate page
+- Product page
+- Service page
+- Merchant page
+- Partner page
+- Location page
+- Blog
+- Campaign landing page
+- Event
+- Documentation
+- Help
+- Careers
+
+Templates must be versioned.
+
+---
+
+# 20. NAVIGATION MANAGEMENT
+
+Support:
+
+- Header
+- Footer
+- Main navigation
+- Secondary navigation
+- Breadcrumbs
+- Mega menus
+- Mobile navigation
+- Contextual navigation
+- Footer links
+
+Navigation must be permission- and locale-aware where required.
+
+---
+
+# 21. URL MANAGEMENT
+
+Support:
+
+- Clean URLs
+- URL aliases
+- Redirects
+- Canonical URLs
+- Slugs
+- Localization
+- Legacy URLs
+- Redirect mapping
+
+Prevent broken links during migrations.
+
+---
+
+# 22. REDIRECT MANAGEMENT
+
+Support:
+
+- 301
+- Temporary redirects where appropriate
+- Redirect chains detection
+- Broken redirect detection
+- Redirect ownership
+- Expiration
+
+Do not create redirect loops.
+
+---
+
+# 23. DOMAINS
+
+Manage domain records:
+
+- Domain
+- Owner
+- Property
+- Registrar reference
+- Expiry
+- Renewal
+- Status
+- DNS reference
+- SSL status
+- Verification
+- Environment
+
+Do not store registrar passwords or secrets insecurely.
+
+---
+
+# 24. SUBDOMAINS
+
+Support:
+
+- www
+- app
+- partner
+- business
+- admin
+- help
+- docs
+- api
+- status
+- campaign
+
+Use controlled domain naming.
+
+---
+
+# 25. DNS
+
+Provide configuration references for:
+
+- A
+- AAAA
+- CNAME
+- TXT
+- MX
+- NS
+- CAA
+
+Do not expose DNS secrets.
+
+Use secure provider integrations where available.
+
+---
+
+# 26. SSL/TLS
+
+Track:
+
+- Certificate
+- Domain
+- Provider
+- Issue date
+- Expiry
+- Renewal
+- Status
+
+Alert before expiry.
+
+Example:
+
+30 days
+
+14 days
+
+7 days
+
+1 day
+
+---
+
+# 27. ENVIRONMENTS
+
+Support:
+
+- Local
+- Development
+- Testing
+- Staging
+- Production
+
+Do not allow uncontrolled production changes.
+
+---
+
+# 28. ENVIRONMENT CONFIGURATION
+
+Manage references to:
+
+- API base URL
+- Database/service endpoints
+- Storage
+- CDN
+- Authentication
+- Analytics
+- Feature flags
+- External integrations
+
+Secrets must remain in secure secret-management infrastructure.
+
+Never expose secrets in frontend code.
+
+---
+
+# 29. DEPLOYMENT
+
+Support:
+
+- Build
+- Test
+- Package
+- Deploy
+- Verify
+- Monitor
+- Rollback
+
+Deployment history must be auditable.
+
+---
+
+# 30. RELEASE MANAGEMENT
+
+Release record:
+
+- Release ID
+- Property
+- Version
+- Changes
+- Developer
+- Reviewer
+- Approval
+- Environment
+- Deployment time
+- Result
+- Rollback reference
+
+---
+
+# 31. RELEASE STATUS
+
+- Draft
+- Ready
+- Approved
+- Deploying
+- Successful
+- Failed
+- Rolled Back
+- Cancelled
+
+---
+
+# 32. DEPLOYMENT APPROVAL
+
+Production deployments may require:
+
+- Code review
+- QA approval
+- Business approval
+- Security approval
+- Change approval
+
+depending on risk.
+
+---
+
+# 33. ROLLBACK
+
+Support safe rollback.
+
+Rollback must:
+
+- Restore approved version
+- Preserve audit
+- Record reason
+- Record operator
+- Verify health
+
+Do not delete failed release history.
+
+---
+
+# 34. CHANGE MANAGEMENT
+
+Major changes should follow:
+
+**REQUEST → IMPACT → REVIEW → APPROVAL → IMPLEMENT → TEST → DEPLOY → VERIFY → CLOSE**
+
+Integrate with Projects & Work Management where required.
+
+---
+
+# 35. FEATURE FLAGS
+
+Support:
+
+- Enable/disable
+- Environment
+- Organization
+- Region
+- User segment
+- Percentage rollout
+
+Feature flags must have:
+
+- Owner
+- Purpose
+- Created date
+- Expiry/review date
+
+Avoid permanent abandoned flags.
+
+---
+
+# 36. BLUE/GREEN OR CANARY RELEASE
+
+Where infrastructure supports it, allow:
+
+- Canary
+- Percentage rollout
+- Blue/green
+- Staged deployment
+
+Monitor before full rollout.
+
+---
+
+# 37. PLATFORM HEALTH
+
+Monitor:
+
+- Availability
+- Response time
+- Error rate
+- Server errors
+- Client errors
+- API latency
+- Database latency
+- CDN
+- Storage
+- External integrations
+
+---
+
+# 38. PERFORMANCE
+
+Track:
+
+- Page load
+- First Contentful Paint
+- Largest Contentful Paint
+- Interaction responsiveness
+- Cumulative Layout Shift
+- Time to first byte
+- API latency
+- Asset loading
+- Bundle size
+
+Use appropriate modern web performance metrics.
+
+---
+
+# 39. CORE WEB VITALS
+
+Monitor:
+
+- LCP
+- INP
+- CLS
+
+Do not treat these as the only measure of performance.
+
+---
+
+# 40. MOBILE PERFORMANCE
+
+Monitor:
+
+- Mobile load
+- Network efficiency
+- Image optimization
+- JavaScript size
+- Touch responsiveness
+- Mobile layout
+- Offline behavior where supported
+
+---
+
+# 41. CDN
+
+Where appropriate support:
+
+- Static asset delivery
+- Image delivery
+- Video delivery
+- Cache
+- Cache invalidation
+- Edge delivery
+- Compression
+
+---
+
+# 42. CACHE MANAGEMENT
+
+Support:
+
+- Browser cache
+- CDN cache
+- Application cache
+
+Do not serve stale critical information indefinitely.
+
+---
+
+# 43. WEBSITE SECURITY
+
+Support:
+
+- HTTPS
+- Secure headers
+- CSP
+- HSTS
+- X-Content-Type-Options
+- Referrer Policy
+- Permissions Policy
+- CSRF protection where applicable
+- XSS protection
+- Input validation
+- Output encoding
+- Rate limiting
+
+Security configuration must be appropriate to the technology stack.
+
+---
+
+# 44. WEB APPLICATION SECURITY
+
+Protect:
+
+- Authentication
+- Sessions
+- APIs
+- Forms
+- Uploads
+- Admin routes
+- Customer routes
+- Partner routes
+- Payment interfaces
+- Webhooks
+
+---
+
+# 45. WAF / EDGE SECURITY
+
+Where infrastructure supports it:
+
+- WAF
+- Bot protection
+- Rate limiting
+- DDoS protection
+- IP rules
+- Geo restrictions
+
+---
+
+# 46. SECURITY MONITORING
+
+Track:
+
+- Suspicious traffic
+- Failed authentication
+- API abuse
+- Bot activity
+- Vulnerability findings
+- Malware
+- Configuration changes
+
+Integrate with Risk, Compliance & Security.
+
+---
+
+# 47. ACCESS CONTROL
+
+Website access can be:
+
+- Public
+- Customer authenticated
+- Partner authenticated
+- Employee authenticated
+- Admin restricted
+- Organization restricted
+- Role restricted
+
+Do not rely only on frontend hiding.
+
+Enforce access server-side.
+
+---
+
+# 48. CUSTOMER AUTHENTICATION
+
+Use the existing centralized Identity & Access system.
+
+Do not create separate customer accounts for every website.
+
+---
+
+# 49. PARTNER PORTALS
+
+Partner portal should integrate with:
+
+- Partner identity
+- Partner organization
+- Permissions
+- Partner data
+- Catalog
+- Orders
+- Bookings
+- Support
+- Communications
+- Finance references
+
+Partner sees only authorized data.
+
+---
+
+# 50. BUSINESS PORTALS
+
+Business customers can access:
+
+- Account
+- Orders
+- Services
+- Bookings
+- Invoices
+- Support
+- Users
+- Permissions
+- Reports
+
+Integrate with existing Business/CRM/Finance systems.
+
+---
+
+# 51. PUBLIC WEBSITE
+
+Support:
+
+- Corporate information
+- Products
+- Services
+- Locations
+- Partners
+- News
+- Careers
+- Contact
+- Legal
+- Support
+- SEO content
+
+---
+
+# 52. CUSTOMER WEB EXPERIENCE
+
+Support:
+
+- Search
+- Browse
+- Product/service discovery
+- Orders
+- Bookings
+- Profile
+- Loyalty
+- Support
+- Notifications
+- Checkout
+
+Reuse existing customer systems.
+
+---
+
+# 53. FORMS
+
+Support:
+
+- Contact forms
+- Lead forms
+- Registration
+- Partner application
+- Supplier application
+- Event registration
+- Feedback
+- Support request
+- Newsletter
+
+Forms must have:
+
+- Validation
+- Spam protection
+- Consent
+- Data destination
+- Owner
+- Retention
+- Audit
+
+---
+
+# 54. FORM SUBMISSION
+
+Do not simply email form data.
+
+Create structured records where appropriate.
+
+Example:
+
+Website lead
+
+→
+
+CRM Lead
+
+rather than:
+
+Website lead
+
+→
+
+random email
+
+---
+
+# 55. FORM SECURITY
+
+Protect against:
+
+- Spam
+- Bot submissions
+- Injection
+- Abuse
+- Duplicate submissions
+- Automated attacks
+
+---
+
+# 56. DIGITAL JOURNEYS
+
+Support journeys such as:
+
+### Customer
+
+Visit
+
+→
+
+Search
+
+→
+
+Product
+
+→
+
+Cart
+
+→
+
+Checkout
+
+→
+
+Order
+
+### Service
+
+Visit
+
+→
+
+Search
+
+→
+
+Service
+
+→
+
+Availability
+
+→
+
+Booking
+
+### Partner
+
+Landing page
+
+→
+
+Application
+
+→
+
+Verification
+
+→
+
+Onboarding
+
+### Advertiser
+
+Advertising page
+
+→
+
+Advertiser signup
+
+→
+
+Verification
+
+→
+
+Campaign creation
+
+---
+
+# 57. CONVERSION TRACKING
+
+Track authorized events:
+
+- Page view
+- Search
+- CTA click
+- Form submission
+- Signup
+- Product view
+- Add to cart
+- Checkout
+- Purchase
+- Booking
+- Lead
+- Application
+
+Analytics owns certified analytics.
+
+Website module owns technical event integration.
+
+---
+
+# 58. SEO
+
+Support technical SEO:
+
+- Title
+- Meta description
+- Canonical
+- Robots
+- Sitemap
+- Structured data
+- Open Graph
+- Social metadata
+- URL structure
+- Redirects
+- Indexation
+- Internal linking
+
+---
+
+# 59. SEO GOVERNANCE
+
+Track:
+
+- Missing metadata
+- Duplicate titles
+- Duplicate descriptions
+- Broken links
+- Crawl issues
+- Redirect issues
+- Indexation issues
+- Slow pages
+- Missing structured data
+
+---
+
+# 60. SITEMAPS
+
+Support:
+
+- XML sitemap
+- Image sitemap where appropriate
+- Video sitemap where appropriate
+- Local sitemap where appropriate
+
+Generate dynamically where required.
+
+---
+
+# 61. ROBOTS
+
+Manage:
+
+- robots.txt
+- Environment-specific rules
+
+Production must not accidentally block legitimate indexing.
+
+Development/staging should generally prevent unintended indexing.
+
+---
+
+# 62. STRUCTURED DATA
+
+Support appropriate schema types for:
+
+- Organization
+- Product
+- Service
+- Local business
+- Event
+- FAQ where appropriate
+- Article
+- Breadcrumb
+
+Only publish accurate structured data.
+
+---
+
+# 63. LOCAL DIGITAL PRESENCE
+
+Integrate with Locations & Branches.
+
+Support:
+
+- Location pages
+- Branch pages
+- Address
+- Hours
+- Services
+- Contact
+- Maps
+- Reviews references
+
+Locations remains official location source of truth.
+
+---
+
+# 64. MULTI-LANGUAGE
+
+Support:
+
+- Language
+- Locale
+- Translation
+- Localized URL
+- Localized metadata
+- Localized navigation
+
+Do not mix languages incorrectly.
+
+---
+
+# 65. LOCALIZATION
+
+Support:
+
+- Currency
+- Date
+- Time
+- Number formats
+- Time zones
+- Legal content
+- Regional availability
+
+---
+
+# 66. ACCESSIBILITY
+
+Target appropriate accessibility standards such as WCAG.
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Alt text
+- Captions
+- Transcripts
+- Semantic HTML
+- Focus management
+- Accessible forms
+- Color contrast
+- Reduced motion
+- Error messaging
+
+Accessibility must be tested, not merely claimed.
+
+---
+
+# 67. WEBSITE ANALYTICS
+
+Integrate with Analytics & BI.
+
+Track:
+
+- Traffic
+- Users
+- Sessions
+- Page views
+- Engagement
+- Conversion
+- Search
+- Forms
+- Performance
+- Errors
+
+---
+
+# 68. DIGITAL FUNNEL
+
+Support:
+
+**VISIT**
+
+→
+
+**ENGAGE**
+
+→
+
+**SEARCH**
+
+→
+
+**DISCOVER**
+
+→
+
+**INTENT**
+
+→
+
+**ACTION**
+
+→
+
+**CONVERSION**
+
+→
+
+**RETENTION**
+
+---
+
+# 69. A/B TESTING
+
+Where supported:
+
+- Page variant
+- CTA
+- Layout
+- Headline
+- Content
+- Navigation
+
+Testing must have:
+
+- Experiment ID
+- Hypothesis
+- Variants
+- Audience
+- Start/end
+- Metric
+- Approval
+- Results
+
+---
+
+# 70. PERSONALIZATION
+
+Support controlled personalization based on approved context:
+
+- Language
+- Region
+- Customer lifecycle
+- Business segment
+- Device
+- Context
+
+Do not expose sensitive personal information.
+
+---
+
+# 71. DIGITAL EXPERIENCE
+
+Monitor:
+
+- Search success
+- Navigation success
+- Form completion
+- Error rates
+- Abandonment
+- Page performance
+- Conversion
+
+---
+
+# 72. SEARCH
+
+Website search may integrate with central Search.
+
+Support:
+
+- Full-text search
+- Filters
+- Categories
+- Suggestions
+- Typo handling
+- Synonyms
+- Ranking
+
+Do not create a separate search engine unless necessary.
+
+---
+
+# 73. DIGITAL PLATFORM SEARCH
+
+Search across authorized:
+
+- Pages
+- Products
+- Services
+- Articles
+- Locations
+- Events
+- Help content
+
+Respect permissions.
+
+---
+
+# 74. INTEGRATIONS
+
+Support integrations with:
+
+- CRM
+- Sales & Commerce
+- Marketing
+- Ads
+- Content & Media
+- Customer Support
+- Bookings
+- Services
+- Loyalty
+- Payments
+- Finance
+- Analytics
+- Communications
+- Identity
+- Search
+- Maps
+- External APIs
+
+---
+
+# 75. API MANAGEMENT
+
+Track website integrations:
+
+- API
+- Owner
+- Purpose
+- Environment
+- Authentication
+- Version
+- Rate limits
+- Status
+- Dependency
+- Health
+
+Do not expose secrets.
+
+---
+
+# 76. WEBHOOKS
+
+Support:
+
+- Incoming webhook
+- Outgoing webhook
+- Signature verification
+- Retry
+- Idempotency
+- Event logging
+- Failure monitoring
+
+---
+
+# 77. THIRD-PARTY DEPENDENCIES
+
+Track:
+
+- Provider
+- Service
+- Purpose
+- Criticality
+- Environment
+- SLA
+- Health
+- Fallback
+- Renewal
+- Owner
+
+---
+
+# 78. DIGITAL PLATFORM INCIDENTS
+
+When website fails:
+
+**Detect**
+
+→
+
+**Alert**
+
+→
+
+**Triage**
+
+→
+
+**Incident**
+
+→
+
+**Mitigate**
+
+→
+
+**Restore**
+
+→
+
+**Verify**
+
+→
+
+**Post-Incident Review**
+
+Integrate with Support/Risk/Security/Operations as appropriate.
+
+---
+
+# 79. STATUS PAGE
+
+Where appropriate support a public/private status page showing:
+
+- Website
+- API
+- Login
+- Marketplace
+- Payments
+- Bookings
+- Other major services
+
+Do not expose security-sensitive internal information.
+
+---
+
+# 80. ERROR MONITORING
+
+Track:
+
+- 404
+- 400
+- 401
+- 403
+- 429
+- 500
+- 502
+- 503
+- 504
+- JavaScript errors
+- API errors
+
+---
+
+# 81. BROKEN LINK MONITORING
+
+Detect:
+
+- Internal broken links
+- External broken links
+- Redirect chains
+- Redirect loops
+- Missing pages
+
+---
+
+# 82. DIGITAL PLATFORM HEALTH SCORE
+
+Create health dimensions:
+
+- Availability
+- Performance
+- Security
+- Accessibility
+- SEO
+- Content freshness
+- Integration health
+- Deployment health
+
+Do not reduce the entire platform to one unexplained score.
+
+Allow drill-down.
+
+---
+
+# 83. CONTENT FRESHNESS
+
+Track pages/content with:
+
+- Last update
+- Owner
+- Review date
+- Expiry
+- Outdated flag
+
+Content ownership remains with Content & Media.
+
+---
+
+# 84. LEGAL & COMPLIANCE
+
+Ensure websites can reference:
+
+- Privacy policy
+- Terms
+- Cookie policy
+- Refund policy
+- Service terms
+- Advertising disclosures
+- Regional legal notices
+
+Legal & Contracts owns official legal content/agreements.
+
+Website publishes approved versions.
+
+---
+
+# 85. COOKIE / TRACKING GOVERNANCE
+
+Where applicable support:
+
+- Consent
+- Cookie categories
+- Analytics consent
+- Advertising consent
+- Preference center
+- Third-party tracking inventory
+
+Do not load restricted trackers before required consent.
+
+---
+
+# 86. DIGITAL PRIVACY
+
+Support:
+
+- Data minimization
+- Consent
+- Privacy requests
+- Data export references
+- Data deletion references
+- Tracking preferences
+
+Privacy/legal source of truth remains the relevant governance system.
+
+---
+
+# 87. DIGITAL PLATFORM BACKUP
+
+Support backup references for:
+
+- Configuration
+- Database
+- Content references
+- Media references
+- Deployment configuration
+- Critical platform settings
+
+Do not assume backup equals disaster recovery.
+
+---
+
+# 88. DISASTER RECOVERY
+
+Track:
+
+- RTO
+- RPO
+- Backup status
+- Recovery plan
+- Failover
+- Recovery test
+- Owner
+
+Critical platforms require documented recovery procedures.
+
+---
+
+# 89. DOMAIN CONTINUITY
+
+Alert for:
+
+- Domain expiry
+- Certificate expiry
+- DNS failures
+- Registrar issues
+
+Critical domains must have ownership and renewal responsibility.
+
+---
+
+# 90. DIGITAL ASSET INVENTORY
+
+Maintain inventory of:
+
+- Domains
+- Websites
+- Apps
+- Portals
+- APIs
+- Certificates
+- Integrations
+- Repositories
+- Environments
+
+---
+
+# 91. DIGITAL PLATFORM COST
+
+Track references to:
+
+- Hosting
+- CDN
+- Storage
+- Domains
+- SaaS services
+- Monitoring
+- APIs
+- Email/SMS
+- Infrastructure
+
+Finance remains accounting source of truth.
+
+---
+
+# 92. PLATFORM GOVERNANCE
+
+Each property should have:
+
+- Owner
+- Criticality
+- Environment
+- Security classification
+- Data classification
+- SLA
+- Support model
+- Recovery plan
+- Lifecycle status
+
+---
+
+# 93. WEBSITE GOVERNANCE
+
+Require review for:
+
+- Production deployment
+- Domain changes
+- Authentication changes
+- Payment changes
+- Sensitive tracking
+- Major SEO changes
+- Legal content
+- Security configuration
+- High-risk integrations
+
+---
+
+# 94. AI WEBSITE ASSISTANT
+
+AI may:
+
+- Draft page structures
+- Suggest navigation
+- Detect broken links
+- Suggest SEO improvements
+- Summarize analytics
+- Identify performance problems
+- Suggest accessibility improvements
+- Suggest content reuse
+- Analyze conversion funnels
+- Recommend A/B tests
+- Generate technical documentation
+- Explain deployment failures
+
+---
+
+# 95. AI RESTRICTIONS
+
+AI must NOT independently:
+
+- Deploy production code
+- Change DNS
+- Modify SSL
+- Change authentication
+- Disable security controls
+- Publish legal content
+- Expose secrets
+- Delete websites
+- Change payment configuration
+- Change customer permissions
+- Modify production database
+- Disable privacy controls
+- Approve high-risk changes
+
+AI recommendation ≠ authorization.
+
+---
+
+# 96. ADMINISTRATION
+
+Administration can configure:
+
+- Property types
+- Page templates
+- Environment policies
+- Deployment policies
+- SEO defaults
+- Security defaults
+- Domain alerts
+- Certificate alerts
+- Performance thresholds
+- Accessibility requirements
+- Integration policies
+- Feature flags
+
+Module-specific configuration should remain within this module.
+
+Global platform configuration belongs in Administration & System Settings.
+
+---
+
+# 97. ROLE-BASED ACCESS
+
+Support:
+
+### Digital Platform Admin
+
+Full platform administration.
+
+### Web Operations
+
+Deployment/platform operations.
+
+### Web Developer
+
+Development/release permissions.
+
+### Content Manager
+
+Content/page management.
+
+### SEO Manager
+
+SEO configuration.
+
+### Marketing
+
+Campaign/landing page coordination.
+
+### Security
+
+Security monitoring.
+
+### Analyst
+
+Analytics.
+
+### Support
+
+Incident/support access.
+
+### Business Owner
+
+Business-level property management.
+
+### External Agency
+
+Restricted project/property access.
+
+---
+
+# 98. SEGREGATION OF DUTIES
+
+Do not allow one person to unrestrictedly:
+
+- Develop
+- Approve
+- Deploy
+- Change DNS
+- Modify security
+- Publish legal content
+
+for critical production systems without appropriate controls.
+
+---
+
+# 99. AUDIT
+
+Audit:
+
+- Website creation
+- Domain changes
+- DNS changes
+- SSL changes
+- Page publication
+- Page deletion
+- Navigation changes
+- Deployment
+- Rollback
+- Environment changes
+- Feature flags
+- SEO changes
+- Integration changes
+- Security changes
+- Access changes
+
+---
+
+# 100. SECURITY TESTING
+
+Test unauthorized access through:
+
+- URL
+- API
+- Admin routes
+- Search
+- Forms
+- Direct object IDs
+- Customer routes
+- Partner routes
+- Deployment controls
+- Domain controls
+- Export
+
+---
+
+# 101. PERFORMANCE & SCALE
+
+The system must support:
+
+- Multiple websites
+- Multiple domains
+- Multiple environments
+- Large page counts
+- High traffic
+- Large media references
+- Multiple regions
+- Multiple languages
+- High concurrent users
+
+Use:
+
+- CDN
+- caching
+- background jobs
+- optimized APIs
+- database indexing
+- lazy loading
+- image optimization
+- code splitting
+
+where appropriate.
+
+---
+
+# 102. MOBILE
+
+All major website/platform management interfaces must be responsive.
+
+Customer-facing web properties must support:
+
+- Mobile
+- Tablet
+- Desktop
+
+---
+
+# 103. ACCESSIBILITY OF ADMIN UI
+
+Business OS interfaces must support:
+
+- Keyboard navigation
+- Screen readers
+- Focus states
+- Accessible forms
+- Error states
+- Responsive layouts
+- Reduced motion
+
+---
+
+# 104. LOADING / EMPTY / ERROR STATES
+
+Every page must have:
+
+- Loading
+- Empty
+- Error
+- Success
+- Retry
+
+Do not show blank screens.
+
+---
+
+# 105. SEED DATA
+
+Create realistic development data.
+
+At minimum:
+
+### Digital Properties
+
+20+
+
+### Websites
+
+10+
+
+### Web Apps
+
+5+
+
+### Portals
+
+5+
+
+### Domains
+
+20+
+
+### Pages
+
+100+
+
+### Deployments
+
+50+
+
+### Releases
+
+50+
+
+### Integrations
+
+30+
+
+### Forms
+
+20+
+
+### SEO issues
+
+30+
+
+### Performance issues
+
+20+
+
+### Incidents
+
+20+
+
+---
+
+# 106. TESTING
+
+Test:
+
+### Website lifecycle
+
+Plan → Build → Test → Approve → Deploy → Publish → Monitor
+
+### Deployment
+
+Build → Deploy → Verify → Rollback
+
+### Domain
+
+Domain → DNS → SSL → Verification
+
+### Page
+
+Draft → Review → Approval → Publish → Update → Archive
+
+### SEO
+
+Page → Metadata → Sitemap → Indexation
+
+### Form
+
+Submit → Validate → Store/Route → Notify → Audit
+
+### Authentication
+
+Public → Login → Permission → Protected content
+
+### Failure
+
+API failure → graceful fallback
+
+---
+
+# 107. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Digital properties work
+- Websites work
+- Web apps work
+- Portals work
+- Landing pages work
+- Microsites work
+- Pages work
+- Templates work
+- Navigation works
+- Domains work
+- DNS references work
+- SSL monitoring works
+- Environments work
+- Deployments work
+- Releases work
+- Rollback works
+- Feature flags work
+- SEO works
+- Sitemap works
+- Redirects work
+- Analytics integration works
+- Performance monitoring works
+- Accessibility monitoring works
+- Security monitoring works
+- Forms work
+- Digital journeys work
+- Integrations work
+- Webhooks work
+- Incidents work
+- Status monitoring works
+- Content integration works
+- Marketing integration works
+- Ads integration works
+- CRM integration works
+- Sales integration works
+- Bookings integration works
+- Services integration works
+- Customer authentication works
+- Partner authentication works
+- Permissions work
+- Audit works
+- Multi-tenant isolation works
+- AI works with guardrails
+- Production deployment is controlled
+
+---
+
+# 108. SOURCE-OF-TRUTH MODEL
+
+### Website & Digital Platforms owns:
+
+- Digital properties
+- Website configuration
+- Page structure
+- Navigation
+- Templates
+- Domains
+- Subdomains
+- Environment references
+- Deployment/release lifecycle
+- Web platform configuration
+- Technical SEO configuration
+- Web performance
+- Digital accessibility status
+- Platform health
+- Web integrations
+- Digital journey technical orchestration
+
+### Content & Media owns:
+
+- Content
+- Media
+- Creative assets
+- Rights
+- Content versions
+
+### Marketing owns:
+
+- Marketing campaigns
+- Audience strategy
+- Marketing programs
+- Campaign attribution
+
+### Ads & Sponsored Marketplace owns:
+
+- Advertising
+- Sponsored placements
+- Advertiser campaigns
+
+### Social Media & Digital Presence owns:
+
+- Social accounts
+- Social publishing
+- Social engagement
+- Social reputation
+
+### Sales & Commerce owns:
+
+- Products
+- Services
+- Pricing
+- Orders
+- Commercial transactions
+
+### CRM owns:
+
+- Customer relationship
+- Customer profile
+- Customer lifecycle
+
+### Identity & Permissions owns:
+
+- Identity
+- Authentication
+- Roles
+- Permissions
+
+### Finance owns:
+
+- Accounting
+- Revenue
+- Payment
+- Tax
+- Financial reconciliation
+
+### Analytics & BI owns:
+
+- Certified analytics
+- Analytical models
+- Enterprise reporting
+
+### Locations & Branches owns:
+
+- Official location/branch records
+
+### Legal & Contracts owns:
+
+- Official legal agreements
+- Contracts
+- Legal obligations
+
+### Risk, Compliance & Security owns:
+
+- Security governance
+- Compliance
+- Enterprise risk
+
+---
+
+# 109. CRITICAL BUSINESS RULES
+
+1. Website ≠ Content.
+2. Website ≠ Media Library.
+3. Website ≠ Marketing Campaign.
+4. Website ≠ Advertisement.
+5. Website ≠ Social Media.
+6. Website ≠ CRM.
+7. Website ≠ Product Catalog.
+8. Website ≠ Customer Identity.
+9. Website ≠ Finance.
+10. Page ≠ Content Asset.
+11. Media Asset ≠ Page.
+12. Domain ≠ Website.
+13. Domain ≠ Hosting account.
+14. Deployment ≠ Release approval.
+15. Staging ≠ Production.
+16. Published ≠ Permanently approved.
+17. AI recommendation ≠ production authorization.
+18. Marketing cannot bypass website governance.
+19. Ads cannot silently alter organic website ranking.
+20. Content cannot be published without required rights/approval.
+21. Legal content must use approved legal sources.
+22. Customer data must not be exposed through public pages.
+23. Partner data must remain tenant-isolated.
+24. Secrets must never be exposed to frontend clients.
+25. Production configuration must be protected.
+26. DNS changes must be audited.
+27. SSL expiry must be monitored.
+28. Failed deployment must not appear successful.
+29. Failed integration must not silently appear healthy.
+30. Broken links must be detectable.
+31. SEO metadata must be accurate.
+32. Structured data must represent real content.
+33. Staging/test systems must not accidentally become publicly indexed.
+34. Website failure must not stop core Click transactions unless technically unavoidable.
+35. Advertising failure must not break the marketplace.
+36. Analytics failure must not break customer checkout or booking.
+37. Historical releases must remain auditable.
+38. Rollback must preserve history.
+39. Domain ownership must be explicit.
+40. Every critical digital property must have an accountable owner.
+41. Website & Digital Platforms is the digital delivery/control layer, not the owner of every business record displayed on the website.
+
+---
+
+# 110. FINAL DIGITAL PLATFORM LIFECYCLE
+
+**IDEA**
+
+↓
+
+**BUSINESS REQUIREMENT**
+
+↓
+
+**DIGITAL PROPERTY**
+
+↓
+
+**ARCHITECTURE**
+
+↓
+
+**DESIGN**
+
+↓
+
+**CONTENT + DATA + COMPONENTS**
+
+↓
+
+**DEVELOPMENT**
+
+↓
+
+**TESTING**
+
+↓
+
+**SECURITY / ACCESSIBILITY / SEO REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**RELEASE**
+
+↓
+
+**DEPLOYMENT**
+
+↓
+
+**PUBLISH**
+
+↓
+
+**MONITOR**
+
+↓
+
+**OPTIMIZE**
+
+↓
+
+**VERSION**
+
+↓
+
+**MAINTAIN**
+
+↓
+
+**RETIRE**
+
+---
+
+# 111. FINAL CLICK DIGITAL ARCHITECTURE
+
+The complete relationship should be:
+
+**DIGITAL PROPERTY**
+
+→
+
+**DOMAIN**
+
+→
+
+**ENVIRONMENT**
+
+→
+
+**APPLICATION / WEBSITE**
+
+→
+
+**PAGE**
+
+→
+
+**COMPONENT**
+
+→
+
+**CONTENT + MEDIA**
+
+→
+
+**BUSINESS DATA**
+
+→
+
+**INTEGRATIONS**
+
+→
+
+**USER JOURNEY**
+
+→
+
+**ANALYTICS**
+
+→
+
+**SECURITY**
+
+→
+
+**PERFORMANCE**
+
+→
+
+**DEPLOYMENT**
+
+→
+
+**MONITORING**
+
+→
+
+**OPTIMIZATION**
+
+while each specialized Business OS module remains the source of truth for its own data.
+
+---
+
+# 112. FINAL PRINCIPLE
+
+The architecture must preserve this separation:
+
+**WEBSITE & DIGITAL PLATFORMS = WHERE CLICK'S DIGITAL EXPERIENCES LIVE AND HOW THEY ARE OPERATED**
+
+**CONTENT & MEDIA = WHAT CONTENT AND MEDIA CLICK MANAGES**
+
+**MARKETING = WHY AND TO WHOM CLICK PROMOTES**
+
+**ADS & SPONSORED MARKETPLACE = WHO PAYS FOR PAID PROMOTION**
+
+**SOCIAL MEDIA & DIGITAL PRESENCE = WHERE CLICK'S SOCIAL PRESENCE IS MANAGED**
+
+**CRM = WHO THE CUSTOMER IS AND THE RELATIONSHIP**
+
+**SALES & COMMERCE = WHAT CLICK SELLS AND WHAT TRANSACTIONS OCCUR**
+
+**BOOKINGS = WHAT IS RESERVED**
+
+**SERVICES = WHAT SERVICE IS PROVIDED**
+
+**FINANCE = WHAT THE OFFICIAL FINANCIAL IMPACT IS**
+
+**ANALYTICS & BI = WHAT THE BUSINESS LEARNS**
+
+**IDENTITY & PERMISSIONS = WHO CAN ACCESS WHAT**
+
+The Website & Digital Platforms module must therefore become the **digital delivery, governance, deployment, experience and operational control layer** for Click's entire web ecosystem, without becoming a duplicate of the business systems behind those digital experiences.

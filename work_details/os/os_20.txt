@@ -1,0 +1,2759 @@
+# MODULE — AI & AUTOMATION
+
+Build the **AI & Automation** module as the centralized intelligence, automation, orchestration, and decision-support layer of the Click Business OS.
+
+This is an **enterprise-grade AI + automation platform**, not a simple chatbot page and not a collection of hard-coded automations.
+
+The module must work across the entire Business OS while respecting each module's source of truth, permissions, approval authority, security policies, audit requirements, and business rules.
+
+---
+
+## 1. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before making any changes:
+
+Inspect the entire existing Business OS and understand:
+
+- frontend architecture
+- backend architecture
+- routing
+- authentication
+- identity system
+- organization structure
+- roles
+- permissions
+- approval engine
+- database
+- database schema
+- API architecture
+- reusable services
+- notification system
+- search
+- audit system
+- file/document system
+- workflow system
+- event system
+- analytics
+- existing AI functionality
+- existing automation functionality
+- integrations
+- environment/configuration
+- background jobs
+- scheduled jobs
+- queues/workers
+- webhooks
+- logging
+- error handling
+- existing design system
+- reusable UI components
+- responsive architecture
+
+Do NOT rebuild systems that already exist.
+
+Reuse the existing:
+
+- authentication
+- users
+- organizations
+- roles
+- permissions
+- approval engine
+- notifications
+- audit
+- search
+- APIs
+- database infrastructure
+- event infrastructure
+- workflow infrastructure
+- analytics
+- document storage
+- settings
+- UI components
+
+Do not create duplicate:
+
+- AI authentication
+- user tables
+- permission systems
+- notification systems
+- workflow engines
+- audit systems
+- organization systems
+- API layers
+- database connections
+- settings systems
+
+---
+
+# 2. PURPOSE OF AI & AUTOMATION
+
+AI & Automation should answer two major questions:
+
+### AI
+
+> "What can the system understand, predict, recommend, summarize, detect, or help people decide?"
+
+### Automation
+
+> "What business process can safely happen automatically when defined conditions are met?"
+
+The module should combine:
+
+**Data → Context → AI/Rules → Recommendation/Decision → Approval if required → Automation → Execution → Monitoring → Audit → Outcome**
+
+---
+
+# 3. IMPORTANT AI PRINCIPLE
+
+Never treat AI as an unrestricted administrator.
+
+AI must operate within:
+
+- identity
+- organization
+- role
+- permission
+- data scope
+- field-level security
+- approval authority
+- business rules
+- compliance policies
+- security policies
+- audit requirements
+
+AI must never bypass authorization.
+
+If a user cannot access a record normally, AI must not reveal it through:
+
+- chat
+- summaries
+- recommendations
+- reports
+- search
+- exports
+- notifications
+- generated documents
+- automation
+- APIs
+
+---
+
+# 4. AI & AUTOMATION HOME
+
+Create a dedicated **AI & Automation Home**.
+
+Show:
+
+### AI Overview
+
+- AI requests today
+- AI users
+- AI-assisted actions
+- AI recommendations
+- AI-approved actions
+- AI automation executions
+- automation success rate
+- automation failures
+- pending approvals
+- AI alerts
+- AI anomalies
+- AI-generated insights
+- AI cost/usage where applicable
+- AI service health
+
+### Automation Overview
+
+- active automations
+- scheduled automations
+- running automations
+- failed automations
+- paused automations
+- awaiting approval
+- recently completed
+- automation success rate
+- average execution time
+- top automations
+- failed automation reasons
+
+### AI Insights
+
+Show:
+
+- opportunities
+- risks
+- anomalies
+- unusual activity
+- operational bottlenecks
+- customer risks
+- financial anomalies
+- procurement opportunities
+- inventory warnings
+- supply-chain risks
+- project delays
+- employee/workforce patterns where authorized
+- marketing opportunities
+- partner performance issues
+
+---
+
+# 5. MAIN NAVIGATION
+
+Use a clear enterprise navigation structure:
+
+## AI
+
+- AI Home
+- AI Assistant
+- Ask Business OS
+- AI Analyst
+- AI Insights
+- AI Recommendations
+- AI Predictions
+- AI Agents
+- AI Knowledge
+- AI Models
+- AI Usage
+
+## Automation
+
+- Automation Home
+- Automation Builder
+- Workflows
+- Rules
+- Triggers
+- Actions
+- Schedules
+- Approvals
+- Automation Runs
+- Exceptions
+- Templates
+
+## Intelligence
+
+- Decision Support
+- Forecasting
+- Anomaly Detection
+- Risk Intelligence
+- Opportunity Detection
+- Process Intelligence
+- Recommendations
+
+## Governance
+
+- AI Governance
+- Automation Governance
+- AI Policies
+- Data Access
+- Model Permissions
+- Prompt/Instruction Management
+- Approval Policies
+- Human Oversight
+- AI Audit
+- Automation Audit
+
+## Administration
+
+- AI Providers
+- Models
+- Integrations
+- Credentials
+- Usage Limits
+- Cost Controls
+- Environments
+- Logs
+- Monitoring
+- Settings
+
+---
+
+# 6. AI ASSISTANT
+
+Build a centralized **AI Assistant**.
+
+The assistant should understand the user's authorized Business OS context.
+
+For example:
+
+- organization
+- business unit
+- department
+- location
+- role
+- permissions
+- current module
+- current page
+- selected records
+- current date/time
+- approved business knowledge
+
+The assistant can answer questions such as:
+
+- "What needs my attention today?"
+- "Show pending approvals."
+- "Why did sales decrease this month?"
+- "Which suppliers have declining performance?"
+- "Which projects are at risk?"
+- "Which branches have unusual expenses?"
+- "Which customers are at risk of churn?"
+- "Summarize this project."
+- "Compare this month's procurement spend with last month."
+- "Show delayed shipments."
+- "Explain this KPI."
+
+But every response must respect permissions.
+
+---
+
+# 7. ASK BUSINESS OS
+
+Create a natural-language interface called:
+
+**Ask Business OS**
+
+Users should be able to ask questions using normal language.
+
+Examples:
+
+> "Show me all pending procurement approvals."
+
+> "Which branches exceeded their monthly budget?"
+
+> "Which projects are delayed?"
+
+> "Show customers who have not purchased in 60 days."
+
+> "Which partners have SLA violations?"
+
+> "What caused the increase in delivery delays?"
+
+The system should translate natural language into governed queries against approved analytical/operational data.
+
+Never allow arbitrary AI-generated database access without security controls.
+
+---
+
+# 8. AI ANALYST
+
+Create an **AI Analyst** capable of:
+
+- KPI analysis
+- trend analysis
+- variance analysis
+- comparison
+- segmentation
+- forecasting
+- anomaly detection
+- root-cause exploration
+- correlation analysis
+- operational analysis
+- financial analysis
+- customer analysis
+- sales analysis
+- marketing analysis
+- inventory analysis
+- supply-chain analysis
+- project analysis
+- workforce analysis
+
+Example:
+
+User:
+
+> "Why did revenue decrease?"
+
+AI should not simply guess.
+
+It should analyze approved data and explain:
+
+1. What changed
+2. When it changed
+3. Where it changed
+4. Which segments changed
+5. Which products/services changed
+6. Which locations changed
+7. Possible contributing factors
+8. Confidence/limitations
+9. Supporting metrics
+10. Recommended next steps
+
+Clearly distinguish:
+
+**Observed fact**
+
+from
+
+**AI inference**
+
+from
+
+**Recommendation**
+
+---
+
+# 9. AI INSIGHTS
+
+Create an AI-generated insights engine.
+
+Insight types:
+
+### Opportunity
+
+Examples:
+
+- underserved location
+- high-demand product
+- cross-selling opportunity
+- customer reactivation opportunity
+- supplier savings opportunity
+
+### Risk
+
+Examples:
+
+- cash-flow pressure
+- supplier concentration
+- project delay
+- customer churn
+- compliance deadline
+- security anomaly
+
+### Anomaly
+
+Examples:
+
+- unusual spending
+- unusual refund rate
+- unusual discount
+- unusual login
+- abnormal inventory movement
+- unusual supplier pricing
+
+### Performance
+
+Examples:
+
+- declining branch performance
+- increasing delivery time
+- falling conversion
+- increasing support volume
+
+Each insight should contain:
+
+- title
+- category
+- severity
+- affected module
+- affected entity
+- evidence
+- metrics
+- detected time
+- confidence
+- recommended action
+- owner
+- status
+- acknowledgement
+- resolution
+- audit trail
+
+---
+
+# 10. AI RECOMMENDATIONS
+
+AI can recommend:
+
+- next actions
+- workflow improvements
+- supplier alternatives
+- inventory replenishment
+- customer retention actions
+- marketing opportunities
+- project interventions
+- operational improvements
+- staffing considerations
+- cost-saving opportunities
+- risk mitigation
+- process improvements
+
+But:
+
+**AI recommendation ≠ approval**
+
+**AI recommendation ≠ execution**
+
+unless the configured automation policy explicitly permits automatic execution.
+
+---
+
+# 11. AI PREDICTIONS
+
+Create predictive intelligence for appropriate areas.
+
+Examples:
+
+### Sales
+
+- sales forecast
+- demand forecast
+- conversion prediction
+
+### Customers
+
+- churn probability
+- customer lifetime value estimation
+- reactivation probability
+
+### Inventory
+
+- demand forecast
+- stockout risk
+- overstock risk
+
+### Supply Chain
+
+- delivery delay risk
+- capacity risk
+- route/service risk
+
+### Finance
+
+- cash-flow forecast
+- expense anomaly
+- budget variance prediction
+
+### Projects
+
+- delay prediction
+- resource overload
+- budget overrun risk
+
+### HR
+
+Only where legally and ethically appropriate:
+
+- workforce trends
+- attrition patterns
+- staffing capacity
+
+Do NOT make sensitive employment decisions automatically.
+
+---
+
+# 12. AI AGENTS
+
+Build an **AI Agent framework**, but keep agents permission-controlled.
+
+An agent is an AI capability that can:
+
+1. Understand a goal
+2. Gather authorized information
+3. Analyze
+4. Recommend an action
+5. Request approval when required
+6. Execute approved actions
+7. Monitor results
+8. Report completion
+
+Examples:
+
+### Finance Agent
+
+Can:
+
+- summarize financial anomalies
+- identify unusual transactions
+- prepare reconciliation suggestions
+- prepare reports
+
+Cannot:
+
+- independently transfer money
+- change bank details
+- approve payments
+- bypass finance controls
+
+### Procurement Agent
+
+Can:
+
+- detect purchase patterns
+- draft purchase requests
+- compare quotations
+- identify supplier risks
+- prepare sourcing recommendations
+
+Cannot:
+
+- independently approve procurement
+- select a supplier where approval is required
+- modify supplier banking details
+
+### Customer Agent
+
+Can:
+
+- summarize customer history
+- identify churn risk
+- suggest follow-up
+
+Cannot:
+
+- expose restricted customer information
+- change consent
+- issue unauthorized refunds
+
+### Project Agent
+
+Can:
+
+- summarize project health
+- identify delays
+- suggest task priorities
+- prepare status reports
+
+Cannot:
+
+- change approved project scope without authorization
+
+---
+
+# 13. AGENT PERMISSION MODEL
+
+Every AI agent must have:
+
+- Agent ID
+- Agent name
+- purpose
+- owner
+- allowed modules
+- allowed resources
+- allowed actions
+- allowed scopes
+- data access
+- tools
+- approval requirements
+- execution limits
+- rate limits
+- budget limits
+- time limits
+- environment
+- status
+- audit policy
+
+Use the same underlying permission architecture as the Business OS.
+
+Never create a separate permission system for AI.
+
+---
+
+# 14. HUMAN-IN-THE-LOOP
+
+Critical operations must support human approval.
+
+Examples requiring approval depending on policy:
+
+- payments
+- refunds above threshold
+- supplier creation
+- supplier bank changes
+- major procurement
+- high-value discounts
+- contract changes
+- employee access changes
+- termination-related actions
+- customer data exports
+- deletion
+- financial posting
+- security actions
+- compliance decisions
+- major marketing campaigns
+
+Flow:
+
+**AI proposes → system validates → approval request → authorized person approves/rejects → execution → audit**
+
+---
+
+# 15. AUTOMATION BUILDER
+
+Create a visual **Automation Builder**.
+
+Users should be able to create:
+
+**Trigger → Conditions → Actions → Approvals → Notifications → Follow-up → Outcome**
+
+Support:
+
+### Triggers
+
+- record created
+- record updated
+- status changed
+- field changed
+- threshold reached
+- approval requested
+- approval completed
+- document uploaded
+- payment received
+- payment failed
+- order created
+- order completed
+- customer inactive
+- inventory below threshold
+- project milestone missed
+- contract nearing expiry
+- scheduled time
+- webhook
+- API event
+- system event
+- AI insight detected
+
+---
+
+# 16. CONDITIONS
+
+Support:
+
+- equals
+- not equals
+- greater than
+- less than
+- contains
+- starts with
+- date comparison
+- amount comparison
+- status
+- role
+- organization
+- location
+- department
+- customer segment
+- partner type
+- supplier category
+- multiple conditions
+- AND
+- OR
+- NOT
+- nested conditions
+
+---
+
+# 17. ACTIONS
+
+Support:
+
+- create record
+- update record
+- assign task
+- assign owner
+- send notification
+- send email
+- send SMS where integrated
+- send push notification
+- create approval
+- create task
+- create case
+- create project task
+- generate document
+- generate report
+- update status
+- schedule follow-up
+- call approved API
+- trigger another workflow
+- request human review
+- generate AI analysis
+- create AI recommendation
+- create alert
+- log activity
+
+Financial or high-risk actions must respect approval policies.
+
+---
+
+# 18. AUTOMATION EXAMPLES
+
+### Example 1 — Contract Expiry
+
+Trigger:
+
+Contract expires in 90 days.
+
+Actions:
+
+- notify contract owner
+- notify responsible department
+- create renewal task
+- create risk alert
+- notify procurement/legal where applicable
+
+---
+
+### Example 2 — Inventory
+
+Trigger:
+
+Stock falls below reorder point.
+
+Actions:
+
+- create replenishment recommendation
+- notify inventory manager
+- create procurement request if policy permits
+- require approval if threshold requires it
+
+---
+
+### Example 3 — Customer
+
+Trigger:
+
+Customer becomes high churn risk.
+
+Actions:
+
+- create CRM task
+- notify account owner
+- generate AI recommended next action
+- optionally initiate approved retention workflow
+
+---
+
+### Example 4 — Project
+
+Trigger:
+
+Milestone becomes overdue.
+
+Actions:
+
+- notify project manager
+- create escalation
+- update project risk
+- request recovery plan
+- notify sponsor if escalation threshold is reached
+
+---
+
+### Example 5 — Finance
+
+Trigger:
+
+Expense exceeds configured threshold.
+
+Actions:
+
+- flag transaction
+- notify responsible manager
+- create review task
+- escalate if required
+
+Do not automatically approve or pay.
+
+---
+
+# 19. WORKFLOW ENGINE
+
+Automation should support long-running workflows.
+
+Example:
+
+**Purchase Request**
+
+Request created
+
+→ budget validation
+
+→ approval
+
+→ sourcing
+
+→ quotation
+
+→ supplier selection
+
+→ PO
+
+→ receipt
+
+→ invoice
+
+→ three-way match
+
+→ Finance AP
+
+→ payment
+
+→ reconciliation
+
+The AI & Automation module orchestrates the workflow.
+
+However, each specialist module remains the source of truth for its own records.
+
+---
+
+# 20. HUMAN TASKS
+
+Automation must be able to create human tasks.
+
+Every task should have:
+
+- task ID
+- title
+- description
+- owner
+- department
+- priority
+- due date
+- SLA
+- related record
+- related module
+- approval requirement
+- status
+- escalation
+- comments
+- attachments
+- history
+
+Support:
+
+- My Tasks
+- Team Tasks
+- Overdue
+- Escalated
+- Waiting
+- Completed
+
+---
+
+# 21. APPROVAL INTEGRATION
+
+Do not build a separate approval engine.
+
+Use the centralized Business OS approval engine.
+
+Automation should support:
+
+- approval thresholds
+- multiple approvers
+- sequential approval
+- parallel approval
+- delegated approval
+- escalation
+- rejection
+- comments
+- approval expiry
+- approval history
+
+---
+
+# 22. SCHEDULED AUTOMATION
+
+Support:
+
+- once
+- hourly
+- daily
+- weekly
+- monthly
+- yearly
+- custom recurrence
+- business days
+- timezone-aware execution
+- start/end dates
+- blackout periods
+
+Examples:
+
+- daily financial summary
+- weekly management report
+- monthly KPI report
+- contract expiry check
+- inactive customer check
+- inventory health check
+
+---
+
+# 23. EVENT-DRIVEN AUTOMATION
+
+Build an event architecture where appropriate.
+
+Events can originate from:
+
+- CRM
+- Sales
+- Commerce
+- Finance
+- Procurement
+- Inventory
+- Supply Chain
+- Operations
+- Projects
+- HR
+- Marketing
+- Support
+- Partners
+- Locations
+- Risk
+- Compliance
+- Security
+- Audit
+
+Example:
+
+**Order Completed**
+
+can trigger:
+
+- customer loyalty update
+- CRM activity
+- notification
+- analytics event
+- marketing eligibility
+- settlement workflow
+
+Only the appropriate module should actually own each resulting record.
+
+---
+
+# 24. AUTOMATION RUNS
+
+Create a detailed execution monitor.
+
+Every run should show:
+
+- automation ID
+- run ID
+- trigger
+- start time
+- end time
+- duration
+- steps
+- inputs
+- outputs
+- status
+- errors
+- retries
+- approval events
+- affected records
+- executor
+- system/service identity
+- environment
+- audit reference
+
+Statuses:
+
+- Queued
+- Running
+- Waiting
+- Waiting for Approval
+- Completed
+- Failed
+- Partially Completed
+- Cancelled
+- Timed Out
+- Retrying
+
+---
+
+# 25. EXCEPTION MANAGEMENT
+
+Automation must not silently fail.
+
+Create:
+
+**Automation Exceptions**
+
+Show:
+
+- failure reason
+- affected process
+- affected record
+- failed step
+- retry availability
+- owner
+- severity
+- SLA
+- escalation
+- resolution
+- root cause
+- audit trail
+
+Support:
+
+- retry
+- resume
+- cancel
+- manual completion
+- reassign
+- escalate
+
+Never retry dangerous financial/security actions blindly.
+
+---
+
+# 26. AUTOMATION TEMPLATES
+
+Create reusable templates.
+
+Examples:
+
+- approval workflow
+- onboarding workflow
+- contract renewal
+- invoice review
+- purchase request
+- inventory replenishment
+- customer follow-up
+- lead assignment
+- project escalation
+- employee onboarding
+- employee offboarding
+- campaign approval
+- support escalation
+- partner onboarding
+- supplier renewal
+- compliance reminder
+
+Templates should be configurable rather than hard-coded.
+
+---
+
+# 27. AI + AUTOMATION TOGETHER
+
+This is one of the most important parts.
+
+AI should be able to identify opportunities for automation.
+
+Example:
+
+AI detects:
+
+> "Purchase requests below ₹50,000 from approved suppliers follow the same approval pattern."
+
+AI can recommend:
+
+**Create Automation**
+
+But the system should require authorized user approval before activating the automation.
+
+Another example:
+
+AI detects:
+
+> "Contracts approaching expiry frequently require the same renewal process."
+
+AI suggests:
+
+**Create Contract Renewal Workflow**
+
+The user reviews:
+
+- trigger
+- conditions
+- actions
+- approval
+- notifications
+
+Then activates it.
+
+---
+
+# 28. AI-ASSISTED AUTOMATION BUILDER
+
+Allow users to describe automation in natural language.
+
+Example:
+
+> "Whenever an approved supplier's contract is 60 days from expiry, notify the owner, create a renewal task, and notify Legal."
+
+AI converts this into a draft workflow:
+
+**Trigger**
+
+Contract expiry = 60 days
+
+↓
+
+**Condition**
+
+Supplier status = Approved
+
+↓
+
+**Action**
+
+Create renewal task
+
+↓
+
+**Action**
+
+Notify owner
+
+↓
+
+**Action**
+
+Notify Legal
+
+The user must review before activation.
+
+AI must clearly show:
+
+**Drafted by AI — Not Active**
+
+until authorized activation.
+
+---
+
+# 29. AI-RECOMMENDED AUTOMATIONS
+
+Create a section showing:
+
+- repetitive processes
+- manual processes
+- slow processes
+- error-prone processes
+- high-volume processes
+- expensive processes
+- processes suitable for automation
+
+For every suggestion show:
+
+- current process
+- estimated frequency
+- estimated effort
+- potential benefit
+- risk
+- recommended automation
+- required permissions
+- approval requirement
+
+---
+
+# 30. PROCESS INTELLIGENCE
+
+Add process analysis.
+
+Analyze:
+
+- process duration
+- bottlenecks
+- approval delays
+- repeated manual work
+- failed steps
+- rework
+- handoffs
+- SLA breaches
+- exception rates
+- automation opportunities
+
+Example:
+
+> Procurement approval takes an average of 4.2 days because 38% of requests wait for a second-level approval.
+
+AI can recommend:
+
+- routing optimization
+- delegation
+- threshold review
+- notification improvement
+
+But policy changes require authorized approval.
+
+---
+
+# 31. KNOWLEDGE & AI CONTEXT
+
+Create **AI Knowledge**.
+
+Support:
+
+- policies
+- SOPs
+- manuals
+- procedures
+- product documentation
+- internal knowledge
+- approved FAQs
+- contracts where authorized
+- training documents
+- process documentation
+
+AI should answer using approved knowledge.
+
+Show source/context where appropriate.
+
+Do not allow unrestricted access to confidential documents.
+
+---
+
+# 32. AI MODEL MANAGEMENT
+
+Create an AI Model Administration area.
+
+Support:
+
+- model/provider configuration
+- model capability
+- version
+- status
+- approved use cases
+- cost
+- limits
+- latency
+- availability
+- fallback model
+- data handling policy
+- retention policy
+- environment
+
+Do not hard-code a single AI provider.
+
+Build a provider abstraction so the system can support approved AI providers later.
+
+---
+
+# 33. AI MODEL ROUTING
+
+Support intelligent model selection based on:
+
+- task type
+- complexity
+- sensitivity
+- cost
+- latency
+- availability
+- organization policy
+
+Example:
+
+Simple classification → lower-cost model
+
+Complex analysis → stronger model
+
+Sensitive data → approved model/environment only
+
+The routing system must respect organizational AI policies.
+
+---
+
+# 34. AI USAGE & COST
+
+Track:
+
+- AI requests
+- users
+- departments
+- models
+- tokens/usage where applicable
+- estimated cost
+- latency
+- failures
+- top use cases
+- automation usage
+- agent usage
+
+Support:
+
+- budgets
+- quotas
+- rate limits
+- alerts
+- department allocation
+- cost controls
+
+---
+
+# 35. AI GOVERNANCE
+
+Create a dedicated governance framework.
+
+Track:
+
+- approved AI use cases
+- prohibited use cases
+- model approvals
+- AI owners
+- data classification
+- risk level
+- human oversight
+- retention
+- audit
+- monitoring
+- incident management
+- evaluation status
+
+Every AI capability should have:
+
+- owner
+- purpose
+- risk level
+- approved scope
+- data sources
+- permissions
+- model
+- version
+- status
+- review date
+
+---
+
+# 36. AI RISK LEVELS
+
+Classify AI use cases:
+
+### Low Risk
+
+Examples:
+
+- summarization
+- drafting
+- formatting
+- internal search assistance
+
+### Medium Risk
+
+Examples:
+
+- forecasting
+- recommendations
+- anomaly detection
+- operational prioritization
+
+### High Risk
+
+Examples:
+
+- employment decisions
+- financial decisions
+- security actions
+- compliance decisions
+- customer eligibility
+- legal decisions
+
+High-risk AI must require stronger human oversight and appropriate policy controls.
+
+---
+
+# 37. AI SAFETY CONTROLS
+
+Implement:
+
+- prompt protection
+- data access control
+- output validation
+- sensitive-data filtering
+- hallucination safeguards
+- grounding
+- source references
+- confidence indicators
+- human review
+- rate limiting
+- abuse detection
+- prompt injection defenses
+- tool-use restrictions
+- action confirmation
+- model monitoring
+
+Never allow AI to directly execute unrestricted code or unrestricted database operations.
+
+---
+
+# 38. AI TOOL ACCESS
+
+Agents should use approved tools only.
+
+Example tools:
+
+- search
+- analytics
+- CRM
+- projects
+- procurement
+- inventory
+- finance reporting
+- document retrieval
+- notifications
+- task creation
+- workflow execution
+
+Each tool must define:
+
+- tool ID
+- purpose
+- input schema
+- output schema
+- permission requirements
+- allowed agents
+- allowed roles
+- approval requirements
+- audit requirements
+
+---
+
+# 39. AI ACTION SAFETY
+
+Classify actions:
+
+### Read
+
+Usually lower risk.
+
+### Recommend
+
+AI suggests.
+
+### Draft
+
+AI prepares content.
+
+### Request Approval
+
+AI asks a human.
+
+### Execute
+
+Automation performs an approved action.
+
+### High-Risk Execute
+
+Requires explicit authorization and stronger controls.
+
+Never allow AI to silently convert:
+
+**recommendation → execution**
+
+---
+
+# 40. AUTOMATION GOVERNANCE
+
+Every automation should have:
+
+- automation ID
+- name
+- owner
+- purpose
+- trigger
+- conditions
+- actions
+- approvals
+- affected modules
+- affected data
+- risk level
+- execution limits
+- SLA
+- retry policy
+- failure policy
+- version
+- status
+- created by
+- approved by
+- activated by
+- last modified
+- review date
+
+Lifecycle:
+
+**Draft → Review → Approved → Active → Paused → Deprecated → Retired**
+
+---
+
+# 41. VERSION CONTROL
+
+Never overwrite important workflow logic without history.
+
+Maintain:
+
+- version
+- change summary
+- changed fields
+- previous version
+- new version
+- author
+- reviewer
+- approver
+- activation time
+
+Support rollback where safe.
+
+---
+
+# 42. TEST / SIMULATION MODE
+
+Before activating an automation, provide:
+
+**Test Automation**
+
+Show:
+
+- sample trigger
+- conditions
+- expected actions
+- affected records
+- approvals
+- notifications
+- expected result
+
+Use:
+
+**Dry Run / Simulation**
+
+where possible.
+
+The user should be able to verify what would happen before activation.
+
+---
+
+# 43. AUTOMATION SAFETY LIMITS
+
+Support:
+
+- maximum executions
+- maximum records per run
+- rate limits
+- cooldown period
+- duplicate prevention
+- recursion prevention
+- loop detection
+- timeout
+- retry limits
+- financial limits
+- approval thresholds
+- emergency stop
+
+Prevent:
+
+**Automation A triggers B → B triggers A → infinite loop**
+
+---
+
+# 44. EMERGENCY STOP
+
+Create an emergency control for authorized administrators:
+
+**Pause Automation**
+
+and:
+
+**Emergency Stop**
+
+Allow stopping:
+
+- individual automation
+- workflow
+- agent
+- model
+- integration
+- automation category
+
+Record:
+
+- who stopped it
+- why
+- time
+- affected runs
+- recovery action
+
+---
+
+# 45. NOTIFICATIONS
+
+Integrate with the central notification system.
+
+Notify for:
+
+- AI insight
+- recommendation
+- approval request
+- automation failure
+- automation completion
+- SLA breach
+- security event
+- high-risk AI action
+- agent failure
+- model failure
+- unusual AI usage
+
+Do not build a second notification system.
+
+---
+
+# 46. AI AUDIT
+
+Every important AI activity must be auditable.
+
+Record:
+
+- user
+- organization
+- role
+- AI capability
+- agent
+- model
+- version
+- request
+- relevant context
+- data sources
+- tools used
+- recommendation
+- action
+- approval
+- result
+- timestamp
+- outcome
+
+Where privacy/security policy requires it, apply appropriate masking and retention.
+
+---
+
+# 47. AUTOMATION AUDIT
+
+Audit:
+
+- created
+- edited
+- approved
+- activated
+- paused
+- resumed
+- executed
+- failed
+- retried
+- cancelled
+- retired
+
+Never allow audit history to be silently deleted.
+
+Use the central Audit module as the authoritative audit system if already implemented.
+
+---
+
+# 48. SECURITY
+
+Enforce the existing identity and permission model.
+
+Check access through:
+
+- UI
+- URL
+- API
+- search
+- AI
+- agent
+- automation
+- notifications
+- exports
+- reports
+- scheduled reports
+- integrations
+
+Prevent unauthorized data access through AI.
+
+Example:
+
+A Finance employee without HR compensation permission must not be able to ask:
+
+> "Show me employee salaries."
+
+and receive the data through AI.
+
+---
+
+# 49. DATA PRIVACY
+
+Respect:
+
+- data classification
+- personal data
+- financial data
+- employee data
+- customer data
+- partner data
+- legal data
+- security data
+- confidential documents
+
+AI should use the minimum necessary data.
+
+Support:
+
+- masking
+- restricted fields
+- purpose limitation
+- retention policies
+- deletion policies where applicable
+- access logs
+
+---
+
+# 50. AI + BUSINESS OS SOURCE-OF-TRUTH RULE
+
+AI & Automation is **NOT** the source of truth for every business record.
+
+Instead:
+
+### Finance
+
+Owns accounting and financial posting.
+
+### HR
+
+Owns employee records.
+
+### Identity & Access
+
+Owns identity and permissions.
+
+### Procurement
+
+Owns purchase requests and purchase orders.
+
+### Inventory
+
+Owns stock quantities and inventory movements.
+
+### Supply Chain
+
+Owns logistics and shipment execution.
+
+### Partners & Suppliers
+
+Owns external organization relationships.
+
+### Sales & Commerce
+
+Owns commercial transactions, pricing, orders and sales processes.
+
+### CRM
+
+Owns customer relationship data.
+
+### Marketing
+
+Owns campaigns and marketing execution.
+
+### Operations
+
+Owns operational execution.
+
+### Projects
+
+Owns project/work management.
+
+### Risk / Compliance / Security
+
+Own their respective controls and records.
+
+### Audit
+
+Owns audit engagements, findings and audit records.
+
+### Analytics & BI
+
+Owns governed analytical models, semantic definitions and certified metrics.
+
+### AI & Automation
+
+Owns:
+
+- AI capabilities
+- AI agents
+- AI configurations
+- AI recommendations
+- AI models
+- AI governance
+- automation definitions
+- workflow orchestration
+- automation execution metadata
+- AI/automation monitoring
+
+AI must retrieve and act on authoritative records from the correct module.
+
+---
+
+# 51. CROSS-MODULE EXAMPLES
+
+### Finance + AI
+
+AI detects unusual expense.
+
+→ creates insight
+
+→ Finance user reviews
+
+→ approval if required
+
+→ Finance remains source of truth.
+
+---
+
+### Procurement + AI
+
+AI compares supplier quotations.
+
+→ recommendation
+
+→ authorized procurement user reviews
+
+→ supplier selection approval
+
+→ Procurement records decision.
+
+---
+
+### Inventory + Automation
+
+Stock below reorder point.
+
+→ automation creates purchase request
+
+→ approval
+
+→ Procurement continues process.
+
+---
+
+### CRM + AI
+
+Customer becomes high churn risk.
+
+→ AI recommendation
+
+→ CRM task
+
+→ customer owner follows up.
+
+---
+
+### Marketing + Automation
+
+Customer enters approved segment.
+
+→ marketing journey starts
+
+→ consent checked
+
+→ campaign action executed through Marketing.
+
+---
+
+### Projects + AI
+
+Project becomes high-risk.
+
+→ AI detects delay
+
+→ project risk updated
+
+→ project manager notified
+
+→ recovery plan requested.
+
+---
+
+# 52. CLICK-SPECIFIC RULES
+
+Because Click is a marketplace/platform/mediator in many scenarios, AI must understand the commercial model.
+
+AI must not assume:
+
+- Click is the supplier
+- Click owns partner inventory
+- Click employs partners
+- partner revenue = Click revenue
+- customer payment = Click revenue
+- carrier = Click employee
+- partner = supplier
+- supplier = partner
+
+The AI should use the transaction's actual:
+
+- commercial model
+- ownership
+- fulfillment responsibility
+- revenue model
+- commission
+- platform fee
+- settlement model
+- inventory ownership
+- supplier relationship
+- partner relationship
+
+---
+
+# 53. BUSINESS CONTEXT ENGINE
+
+Create a centralized context layer for AI.
+
+Context may include:
+
+- organization
+- business unit
+- location
+- department
+- role
+- permissions
+- current module
+- selected record
+- business period
+- user preferences
+- approved knowledge
+- relevant metrics
+- relevant workflows
+
+Do not send unnecessary data to AI.
+
+---
+
+# 54. AI MEMORY
+
+If implementing AI memory, separate:
+
+### Session Context
+
+Current conversation.
+
+### User Preferences
+
+Approved persistent preferences.
+
+### Business Knowledge
+
+Approved organizational knowledge.
+
+### Operational Context
+
+Current authorized business records.
+
+Never allow AI memory to become an uncontrolled shadow database.
+
+Users/admins should have appropriate controls for stored AI context.
+
+---
+
+# 55. AI SEARCH
+
+Integrate AI with the existing global search.
+
+Support:
+
+- semantic search
+- natural-language search
+- document search
+- business record search
+- knowledge search
+
+But search results must obey existing permissions.
+
+---
+
+# 56. AI DOCUMENT INTELLIGENCE
+
+Support authorized document processing:
+
+- summarize
+- classify
+- extract fields
+- compare documents
+- identify missing information
+- detect expiry dates
+- generate structured metadata
+- create review tasks
+
+Examples:
+
+- contracts
+- invoices
+- procurement documents
+- employee documents
+- compliance documents
+- project documents
+
+Extracted information must be validated before becoming authoritative business data.
+
+---
+
+# 57. AI EMAIL / COMMUNICATION ASSISTANCE
+
+Where integrated and authorized:
+
+- summarize
+- draft replies
+- classify messages
+- extract tasks
+- identify urgency
+- create follow-ups
+
+AI should draft by default for sensitive communications.
+
+Do not automatically send sensitive communications without configured authorization.
+
+---
+
+# 58. AI + NOTIFICATION INTELLIGENCE
+
+Use AI to reduce notification overload.
+
+Support:
+
+- priority ranking
+- duplicate detection
+- grouping
+- summarization
+- urgency detection
+
+Do not suppress legally or operationally critical notifications.
+
+---
+
+# 59. AI + ANALYTICS
+
+Integrate tightly with Analytics & BI.
+
+AI should be able to:
+
+- explain KPIs
+- summarize dashboards
+- identify anomalies
+- generate insights
+- forecast
+- answer questions
+- explain variance
+- recommend actions
+
+Use certified metrics rather than inventing calculations.
+
+---
+
+# 60. AI + AUDIT
+
+Audit should be able to identify:
+
+- unusual automation activity
+- unusual AI access
+- repeated failed automation
+- suspicious agent behavior
+- unauthorized attempts
+- policy violations
+- excessive AI usage
+
+AI must never modify audit records.
+
+---
+
+# 61. AI + RISK / COMPLIANCE / SECURITY
+
+AI may assist with:
+
+- risk detection
+- control monitoring
+- compliance reminders
+- anomaly detection
+- policy analysis
+- security event summarization
+
+But AI should not independently make final legal/compliance/security decisions unless explicitly permitted by policy and appropriate human oversight exists.
+
+---
+
+# 62. AUTOMATION MARKETPLACE / LIBRARY
+
+Create an internal automation library.
+
+Categories:
+
+- Finance
+- HR
+- Procurement
+- Inventory
+- Supply Chain
+- Sales
+- CRM
+- Marketing
+- Operations
+- Projects
+- Support
+- Legal
+- Compliance
+- Security
+- Risk
+- Audit
+- Administration
+
+Each template should show:
+
+- purpose
+- trigger
+- actions
+- risk
+- required permissions
+- approvals
+- estimated benefit
+- owner
+- version
+
+---
+
+# 63. AI CAPABILITY LIBRARY
+
+Create reusable AI capabilities:
+
+- Summarizer
+- Classifier
+- Extractor
+- Translator
+- Predictor
+- Anomaly Detector
+- Recommender
+- Forecast Assistant
+- Document Analyzer
+- Data Analyst
+- Report Generator
+- Email Assistant
+- Knowledge Assistant
+- Process Analyst
+
+These should be reusable services rather than duplicated AI implementations inside every module.
+
+---
+
+# 64. OBSERVABILITY
+
+Monitor:
+
+### AI
+
+- latency
+- availability
+- errors
+- usage
+- cost
+- model performance
+- hallucination/quality evaluation where measurable
+- failed requests
+
+### Automation
+
+- execution rate
+- failure rate
+- retry rate
+- duration
+- queue depth
+- bottlenecks
+- SLA breaches
+
+### Agents
+
+- tool usage
+- actions
+- failures
+- approval requests
+- policy violations
+
+---
+
+# 65. AI QUALITY EVALUATION
+
+Create evaluation capabilities.
+
+Test:
+
+- factual accuracy
+- groundedness
+- permission compliance
+- data leakage
+- prompt injection resistance
+- tool safety
+- response consistency
+- policy compliance
+- latency
+- cost
+
+Maintain test cases and evaluation history.
+
+---
+
+# 66. ENVIRONMENTS
+
+Support:
+
+- Development
+- Testing
+- Staging
+- Production
+
+Never allow experimental AI agents or automations to execute production actions accidentally.
+
+Require explicit deployment/activation controls.
+
+---
+
+# 67. ADMINISTRATION
+
+Administration should include:
+
+- AI providers
+- models
+- model versions
+- agents
+- tools
+- prompts/instructions
+- knowledge sources
+- automation templates
+- workflows
+- rules
+- schedules
+- credentials
+- integrations
+- limits
+- budgets
+- policies
+- permissions
+- monitoring
+- audit
+- retention
+- environment settings
+
+---
+
+# 68. PERFORMANCE
+
+The module must be designed for scale.
+
+Use:
+
+- asynchronous processing
+- queues
+- workers
+- retries
+- idempotency
+- caching where appropriate
+- pagination
+- lazy loading
+- background processing
+- event-driven architecture
+- rate limiting
+- concurrency controls
+
+Never block the entire application waiting for a long AI operation.
+
+---
+
+# 69. RESPONSIVE EXPERIENCE
+
+The module must work across:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+The most important experiences should be accessible on mobile:
+
+- AI Assistant
+- approvals
+- notifications
+- tasks
+- automation monitoring
+- AI insights
+
+---
+
+# 70. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader support
+- focus management
+- proper labels
+- accessible forms
+- sufficient contrast
+- reduced-motion support
+- clear validation
+- meaningful error messages
+
+---
+
+# 71. LOADING / EMPTY / ERROR STATES
+
+Every AI and automation page must have proper:
+
+### Loading
+
+- skeletons
+- progress indicators
+- background execution status
+
+### Empty
+
+Explain what the user can do next.
+
+### Error
+
+Explain:
+
+- what failed
+- why it may have failed
+- whether retry is safe
+- what the user can do
+
+Never show blank screens.
+
+---
+
+# 72. SEARCH
+
+Global search should support:
+
+- AI agents
+- AI insights
+- automations
+- workflows
+- rules
+- templates
+- execution runs
+- tasks
+- policies
+- knowledge sources
+
+Respect permissions.
+
+---
+
+# 73. NOTIFICATIONS
+
+Integrate with the existing notification engine.
+
+Examples:
+
+- AI insight detected
+- automation failed
+- automation completed
+- approval required
+- AI agent requires approval
+- policy violation
+- model unavailable
+- scheduled report completed
+- workflow escalated
+
+---
+
+# 74. DATA MODEL
+
+Use proper normalized entities.
+
+Examples:
+
+- AIProvider
+- AIModel
+- AIModelVersion
+- AICapability
+- AIAgent
+- AITool
+- AIKnowledgeSource
+- AIKnowledgeDocument
+- AIRequest
+- AIResponse
+- AIInsight
+- AIRecommendation
+- AIPrediction
+- AIPolicy
+- AIEvaluation
+- AIUsage
+- AIIncident
+
+Automation:
+
+- Automation
+- AutomationVersion
+- AutomationTrigger
+- AutomationCondition
+- AutomationAction
+- AutomationApproval
+- AutomationSchedule
+- AutomationRun
+- AutomationStepRun
+- AutomationException
+- AutomationTemplate
+- Workflow
+- WorkflowVersion
+- WorkflowInstance
+- WorkflowTask
+
+Do not duplicate existing generic task, approval, user, organization, notification, audit or document tables where those already exist.
+
+---
+
+# 75. IDENTIFIERS
+
+Use stable IDs such as:
+
+- AI-000001
+- AIA-000001
+- INS-000001
+- REC-000001
+- AUTO-000001
+- WF-000001
+- RUN-000001
+- AGT-000001
+
+Use the project's existing ID conventions if already established.
+
+---
+
+# 76. SECURITY TESTING
+
+Explicitly test:
+
+### Authentication
+
+Unauthenticated users cannot access AI/automation.
+
+### Authorization
+
+Users cannot access unauthorized AI data.
+
+### Scope
+
+Users cannot access another organization/location/department's restricted data.
+
+### AI
+
+AI cannot bypass permissions.
+
+### Agents
+
+Agents cannot use unauthorized tools.
+
+### Automation
+
+Automation cannot execute unauthorized actions.
+
+### API
+
+Direct API calls must enforce the same permissions.
+
+### Search
+
+Restricted records must not appear.
+
+### Notifications
+
+Restricted data must not leak.
+
+### Export
+
+Unauthorized export must fail.
+
+### Scheduled jobs
+
+Scheduled automation must execute using the correct service identity and scope.
+
+### Audit
+
+AI and automation activity must be traceable.
+
+---
+
+# 77. SEED DATA
+
+Create realistic development/test data for:
+
+- AI models
+- agents
+- capabilities
+- insights
+- recommendations
+- automation templates
+- active automations
+- workflows
+- runs
+- failed runs
+- approval requests
+- AI usage
+- AI policies
+
+Do not use meaningless fake records.
+
+Clearly identify development/demo data.
+
+---
+
+# 78. TESTING
+
+Test:
+
+- AI permissions
+- AI responses
+- tool access
+- agent execution
+- automation triggers
+- conditions
+- actions
+- approvals
+- retries
+- failures
+- duplicate prevention
+- recursion prevention
+- scheduled execution
+- event execution
+- API execution
+- audit
+- notification
+- security
+- data isolation
+- AI data leakage
+- model failure
+- integration failure
+- rollback
+- emergency stop
+
+---
+
+# 79. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- AI Assistant works
+- Ask Business OS works
+- AI Analyst works
+- AI Insights work
+- AI Recommendations work
+- AI Agents are permission-controlled
+- AI Knowledge works
+- AI model management works
+- AI governance works
+- AI usage tracking works
+- Automation Builder works
+- workflow engine integration works
+- triggers work
+- conditions work
+- actions work
+- approvals work
+- scheduled automation works
+- event-driven automation works
+- automation monitoring works
+- exceptions work
+- retry controls work
+- emergency stop works
+- automation versioning works
+- AI-to-automation recommendations work
+- process intelligence works
+- audit works
+- security enforcement works
+- permissions work
+- notifications work
+- search works
+- analytics integration works
+- responsive UI works
+- loading/empty/error states work
+- production architecture is scalable
+
+---
+
+# 80. FINAL BUSINESS OS PRINCIPLE
+
+The architecture must ultimately follow:
+
+**BUSINESS DATA**
+
+↓
+
+**AUTHORIZED CONTEXT**
+
+↓
+
+**AI / RULES / EVENT**
+
+↓
+
+**UNDERSTANDING**
+
+↓
+
+**INSIGHT / RECOMMENDATION**
+
+↓
+
+**VALIDATION**
+
+↓
+
+**APPROVAL WHEN REQUIRED**
+
+↓
+
+**AUTOMATION**
+
+↓
+
+**EXECUTION**
+
+↓
+
+**MONITORING**
+
+↓
+
+**AUDIT**
+
+↓
+
+**OUTCOME**
+
+↓
+
+**MEASUREMENT**
+
+↓
+
+**IMPROVEMENT**
+
+---
+
+# 81. MOST IMPORTANT RULES
+
+Implement these as hard business rules:
+
+1. **AI is not a replacement for business ownership.**
+
+2. **AI recommendation is not approval.**
+
+3. **AI recommendation is not execution.**
+
+4. **Automation cannot bypass permissions.**
+
+5. **Automation cannot bypass approval policies.**
+
+6. **AI cannot reveal data a user cannot access.**
+
+7. **AI cannot become an uncontrolled shadow database.**
+
+8. **Finance remains the accounting source of truth.**
+
+9. **Specialist modules remain the source of truth for their business records.**
+
+10. **AI & Automation orchestrates and assists; it does not silently take ownership of other modules' records.**
+
+11. **High-risk actions require appropriate human oversight.**
+
+12. **Every important AI action and automation execution must be auditable.**
+
+13. **Every automation must have an owner.**
+
+14. **Every AI capability must have an owner.**
+
+15. **Every production automation must be versioned.**
+
+16. **Every critical automation must support safe failure and recovery.**
+
+17. **Every agent must have explicit tool permissions.**
+
+18. **Every automated action must have an identifiable execution identity.**
+
+19. **AI-generated data must not automatically become authoritative business data without validation where required.**
+
+20. **Click's role must always be determined from the actual commercial and operational model; AI must never assume Click is the supplier, seller, employer, inventory owner, or fulfillment provider.**
+
+The finished module should feel like the **central intelligence and orchestration layer of Click Business OS**, connecting the organization's people, data, processes, workflows and systems while keeping humans, permissions, approvals, source-of-truth ownership and auditability firmly in control.

@@ -1,0 +1,1500 @@
+# CLICK PARTNER APP — SHOP / RETAIL PARTNER MODE
+
+## ROLE
+
+You are building the **Shop / Retail Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a separate shopping application.
+
+It is one partner mode inside the Click Partner App and must connect directly with:
+
+**Click Customer App ↔ Click Backend/API ↔ Click Partner App ↔ Click Business OS**
+
+The partner type is:
+
+**SHOP / RETAIL**
+
+This mode is for businesses that sell physical products through Click.
+
+Examples may include:
+
+- Grocery stores
+- Supermarkets
+- Clothing stores
+- Electronics stores
+- Beauty stores
+- Home & kitchen stores
+- Mobile/accessory stores
+- Stationery stores
+- Pharmacy/health stores where legally permitted
+- Specialty stores
+- Local retailers
+- Multi-category shops
+
+The exact product categories should be controlled by Click's backend/business configuration rather than hard-coded.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing Partner App.
+2. Inspect Firebase OTP authentication.
+3. Inspect partner-type selection.
+4. Inspect routing/navigation.
+5. Inspect backend/API architecture.
+6. Inspect database models.
+7. Inspect Customer App shopping flow.
+8. Inspect existing cart/checkout/order architecture.
+9. Inspect Driver Mode.
+10. Inspect Restaurant Mode.
+11. Inspect Show/Cinema Mode.
+12. Inspect shared Buzz.
+13. Inspect Offers.
+14. Inspect Earnings.
+15. Inspect Notifications.
+16. Inspect Support.
+17. Inspect Business OS integration.
+18. Inspect shared UI/components.
+19. Inspect responsive architecture.
+
+Determine what already exists and extend it.
+
+### DO NOT:
+
+- rebuild the entire application
+- duplicate Firebase authentication
+- create duplicate order APIs
+- create duplicate payment systems
+- create duplicate notification systems
+- create duplicate Buzz systems
+- create duplicate earnings systems
+- create duplicate Customer App shopping logic
+
+Reuse existing Click architecture wherever possible.
+
+---
+
+# 2. SHOP PARTNER TYPE ISOLATION
+
+When a partner selects:
+
+**SHOP / RETAIL**
+
+the entire Partner App experience must switch to Shop mode.
+
+The partner must NOT see irrelevant features from:
+
+- Driver
+- Restaurant
+- Hotel
+- Travel
+- Cinema
+
+The backend must also enforce this isolation.
+
+Frontend hiding alone is NOT sufficient.
+
+A shop partner must only be authorized to access their own:
+
+- Store
+- Products
+- Inventory
+- Orders
+- Customers where permitted
+- Offers
+- Buzz posts
+- Earnings
+- Staff
+- Settings
+- Business data
+
+---
+
+# 3. SHOP ONBOARDING
+
+Create a complete shop onboarding flow.
+
+## Business Information
+
+Collect:
+
+- Shop/business name
+- Owner/business name
+- Phone
+- Email
+- Business description
+- Business category
+- Subcategory
+- Store logo
+- Cover image
+- Store photos
+
+## Location
+
+Collect:
+
+- Address
+- City
+- State
+- PIN code
+- Map location
+- Delivery service area
+
+## Business Information
+
+Where applicable:
+
+- Business registration details
+- GST/tax information
+- Required licenses
+- Bank/settlement details
+- Verification documents
+
+Do not request unnecessary information.
+
+---
+
+# 4. SHOP VERIFICATION
+
+Use a proper verification lifecycle:
+
+**Draft → Submitted → Under Review → Verified / Rejected → Active**
+
+Show:
+
+- Verification status
+- Missing information
+- Required documents
+- Rejection reason
+- Resubmission option
+
+Only verified shops should be allowed to accept production orders if Click's business rules require verification.
+
+---
+
+# 5. SHOP PROFILE
+
+Create a customer-facing shop profile.
+
+Customers should be able to see:
+
+- Shop name
+- Logo
+- Cover image
+- Description
+- Category
+- Location
+- Opening hours
+- Delivery availability
+- Store photos
+- Products
+- Offers
+- Ratings/reviews
+- Buzz posts
+- Delivery estimate
+- Minimum order where applicable
+
+The profile should have a clear:
+
+**Shop Now**
+
+action.
+
+---
+
+# 6. SHOP HOME DASHBOARD
+
+The Shop Home screen should answer:
+
+> **What is happening in my store right now?**
+
+Do not make it just a collection of statistics.
+
+Show:
+
+### Today
+
+- Orders
+- Pending orders
+- Preparing orders
+- Ready orders
+- Completed orders
+- Cancelled orders
+- Sales
+- Pending settlement
+
+### Quick Actions
+
+- Add Product
+- Manage Inventory
+- View Orders
+- Create Offer
+- Create Buzz Post
+- Update Store
+- View Earnings
+
+### Alerts
+
+Examples:
+
+- Low-stock products
+- Out-of-stock products
+- New order
+- Order requiring attention
+- Product rejected
+- Offer expiring
+- Verification issue
+- Settlement issue
+
+Prioritize operational actions over vanity metrics.
+
+---
+
+# 7. STORE OPEN / CLOSED STATUS
+
+Allow partners to control store availability.
+
+States:
+
+- Open
+- Closed
+- Temporarily unavailable
+- Busy
+- Delivery paused
+- Pickup paused
+
+When closed, customers should see the correct status.
+
+Do not accept orders when the store cannot fulfill them.
+
+Allow temporary closure with a reason/duration where appropriate.
+
+---
+
+# 8. BUSINESS HOURS
+
+Allow configuration of:
+
+- Opening time
+- Closing time
+- Different hours by day
+- Holidays
+- Temporary closures
+- Special hours
+
+Support future scheduled availability.
+
+---
+
+# 9. PRODUCT CATALOG
+
+Create a powerful product management system.
+
+Products should support:
+
+- Product name
+- Description
+- Images
+- Category
+- Subcategory
+- Brand
+- SKU
+- Barcode where applicable
+- Unit
+- Price
+- Discount price
+- Tax configuration
+- Stock quantity
+- Low-stock threshold
+- Product status
+- Variants
+- Attributes
+
+Examples of variants:
+
+**T-Shirt**
+- Size: S/M/L/XL
+- Color: Black/White/Blue
+
+**Rice**
+- 1 kg
+- 5 kg
+- 10 kg
+
+Do not force every product into the same structure.
+
+---
+
+# 10. PRODUCT CATEGORIES
+
+Allow shops to organize products into categories.
+
+Examples:
+
+- Groceries
+- Electronics
+- Fashion
+- Beauty
+- Home
+- Stationery
+- Accessories
+
+Categories should be configurable based on the shop type.
+
+Use the shared Click product/catalog architecture if one already exists.
+
+---
+
+# 11. PRODUCT IMAGES
+
+Allow multiple product images.
+
+Support:
+
+- Main image
+- Additional images
+- Product gallery
+
+Images should be:
+
+- compressed
+- optimized
+- responsive
+- properly cropped
+- stored using the existing Click media architecture
+
+Do not store unnecessarily huge images.
+
+---
+
+# 12. PRODUCT APPROVAL
+
+If Click Business OS requires product moderation, support:
+
+**Draft → Submitted → Approved → Published**
+
+Rejected products should show the reason.
+
+Do not allow restricted products to bypass Click's business rules.
+
+---
+
+# 13. INVENTORY MANAGEMENT
+
+This is one of the most important Shop features.
+
+Create a dedicated inventory system.
+
+Show:
+
+- Product
+- Current stock
+- Reserved stock
+- Available stock
+- Low stock
+- Out of stock
+
+Example:
+
+**Available Stock = Physical Stock − Reserved Stock**
+
+Do not calculate stock only on the frontend.
+
+Inventory changes must be controlled by the backend.
+
+---
+
+# 14. STOCK ACTIONS
+
+Allow authorized partners to:
+
+- Add stock
+- Remove stock
+- Adjust stock
+- Mark damaged stock
+- Mark expired stock where relevant
+- Update stock quantity
+- Set low-stock threshold
+
+Every important inventory adjustment should have an audit record.
+
+---
+
+# 15. LOW STOCK ALERTS
+
+Automatically notify partners when products reach their configured threshold.
+
+Example:
+
+**Milk — 8 units remaining**
+
+**Low stock**
+
+Allow the partner to quickly update inventory.
+
+---
+
+# 16. OUT-OF-STOCK HANDLING
+
+When stock reaches zero:
+
+- Automatically mark product unavailable where appropriate
+- Remove it from purchasable inventory
+- Keep product page if useful
+- Allow restocking
+
+Never allow customers to successfully order unavailable inventory.
+
+---
+
+# 17. ORDER FLOW
+
+The Customer App flow should be:
+
+**Discover Shop → Browse Products → Product Details → Add to Cart → Checkout → Payment → Order Confirmation**
+
+Partner flow should be:
+
+**New Order → Accept → Prepare/Pick → Ready → Handoff → Completed**
+
+The exact workflow should adapt to whether the shop supports:
+
+- Delivery
+- Pickup
+- Both
+
+---
+
+# 18. NEW ORDER SCREEN
+
+When a new order arrives, show:
+
+- Order ID
+- Customer information permitted by privacy rules
+- Items
+- Quantities
+- Order value
+- Payment status
+- Delivery/pickup type
+- Delivery address where operationally required
+- Special instructions
+- Expected fulfillment time
+
+Provide clear actions:
+
+**Accept**
+**Reject**
+
+Do not expose unnecessary customer information.
+
+---
+
+# 19. ORDER STATUS
+
+Support a clear order lifecycle.
+
+For delivery:
+
+**Placed → Accepted → Preparing → Ready → Assigned → Picked Up → Delivered → Completed**
+
+For pickup:
+
+**Placed → Accepted → Preparing → Ready for Pickup → Collected → Completed**
+
+For cancellation:
+
+**Cancelled**
+
+For refund:
+
+**Refund Pending → Refunded**
+
+Do not allow arbitrary status changes that break the order lifecycle.
+
+---
+
+# 20. ORDER QUEUE
+
+Create a dedicated Orders page.
+
+Tabs/filters:
+
+- New
+- Preparing
+- Ready
+- Active
+- Completed
+- Cancelled
+- Refunded
+
+Search by:
+
+- Order ID
+- Product
+- Customer
+- Date
+
+Use clear priority indicators.
+
+---
+
+# 21. ORDER DETAILS
+
+Clicking an order should show:
+
+- Complete item list
+- Product images
+- Quantities
+- Pricing
+- Discounts
+- Taxes/fees where applicable
+- Total
+- Payment status
+- Fulfillment status
+- Delivery/pickup information
+- Timeline
+- Customer instructions
+- Cancellation/refund information
+
+---
+
+# 22. CLICK DELIVERY INTEGRATION
+
+If the customer chooses delivery, connect the order to Click's delivery/driver ecosystem.
+
+Flow:
+
+**Customer places order → Shop accepts → Shop prepares → Order becomes ready → Driver/delivery partner is assigned → Driver picks up → Customer receives order**
+
+The shop should be able to see:
+
+- Driver assigned
+- Driver status
+- Pickup status
+- Delivery progress where appropriate
+
+Do not create a separate driver system.
+
+Use the existing Click Partner Driver infrastructure.
+
+---
+
+# 23. PICKUP ORDERS
+
+Support customer pickup.
+
+Show:
+
+- Pickup order
+- Ready time
+- Pickup code/order code
+- Customer arrival
+- Handoff confirmation
+
+Prevent duplicate pickup completion.
+
+---
+
+# 24. ORDER REJECTION
+
+If a shop rejects an order, require an appropriate reason.
+
+Examples:
+
+- Item unavailable
+- Store closed
+- Operational issue
+- Unable to fulfill
+- Other permitted reason
+
+Customer should receive the correct update.
+
+If payment already occurred, connect to the existing refund system.
+
+---
+
+# 25. CANCELLATION & REFUNDS
+
+Support controlled cancellation workflows.
+
+Show:
+
+- Cancellation reason
+- Who cancelled
+- Timestamp
+- Refund amount
+- Refund status
+
+Do not let partners manually mark an order as refunded without backend/payment confirmation.
+
+---
+
+# 26. RETURNS
+
+For eligible product categories, support returns.
+
+Customer request:
+
+**Return Requested → Partner Review → Approved/Rejected → Pickup/Drop-off → Received → Refund/Replacement**
+
+Return policy must be configurable according to Click business rules.
+
+Do not apply the same return policy to every product category.
+
+---
+
+# 27. REPLACEMENTS
+
+Where appropriate, allow:
+
+- Replacement requested
+- Approved
+- Replacement prepared
+- Replacement dispatched
+- Completed
+
+Connect this to the order history.
+
+---
+
+# 28. PRODUCT VARIANTS
+
+Make variants properly functional.
+
+Examples:
+
+### Shoes
+
+Size:
+- 7
+- 8
+- 9
+- 10
+
+Color:
+- Black
+- White
+
+Each variant may have its own:
+
+- SKU
+- Price
+- Stock
+- Image
+
+Do not treat all variants as one stock quantity when separate inventory is required.
+
+---
+
+# 29. PRICING
+
+Support:
+
+- Base price
+- Sale price
+- Variant-specific price
+- Tax
+- Discounts
+- Offers
+- Minimum order rules
+
+Final price must be calculated by the backend.
+
+Never trust a customer-provided price from the frontend.
+
+---
+
+# 30. SHOP OFFERS
+
+Create a Shop-specific Offers system using the shared Click Offers architecture.
+
+Examples:
+
+- First order discount
+- Percentage discount
+- Flat discount
+- Buy X Get Y
+- Product-specific offer
+- Category offer
+- Minimum order offer
+- Weekend offer
+- Festival offer
+- Free delivery promotion where applicable
+
+Offer configuration:
+
+- Name
+- Code
+- Discount type
+- Value
+- Validity
+- Eligible products
+- Eligible categories
+- Minimum order
+- Maximum discount
+- Usage limit
+- Customer eligibility
+
+Backend must validate every offer.
+
+---
+
+# 31. SHOP BUZZ
+
+Reuse Click Buzz.
+
+Shop partners can create:
+
+- New product announcements
+- New arrivals
+- Discounts
+- Festival offers
+- Store updates
+- Product videos
+- Product demonstrations
+- Styling ideas
+- Shopping tips
+- Limited-time promotions
+
+Example:
+
+**"New arrivals are here — shop now"**
+
+Customer should be able to move directly from the Buzz post to:
+
+**Product → Add to Cart → Checkout**
+
+Buzz should drive actual commerce, not become disconnected social media.
+
+---
+
+# 32. CUSTOMER DISCOVERY
+
+Customers should be able to discover shops through:
+
+- Search
+- Categories
+- Location
+- Product
+- Buzz
+- Offers
+- Recommendations
+- Shop profiles
+
+The shop partner should be able to maintain a strong public storefront.
+
+---
+
+# 33. SHOP RATINGS & REVIEWS
+
+If Click's shared review system exists, connect it.
+
+Show:
+
+- Overall rating
+- Product ratings
+- Store ratings
+- Recent reviews
+- Customer feedback
+
+Allow partners to respond where permitted.
+
+Do not allow partners to manipulate legitimate ratings.
+
+---
+
+# 34. EARNINGS
+
+Create a complete Shop Earnings page.
+
+Show:
+
+- Gross sales
+- Product sales
+- Discounts
+- Refunds
+- Returns
+- Platform fees
+- Delivery-related charges where applicable
+- Taxes/adjustments where applicable
+- Net earnings
+- Pending settlement
+- Completed settlement
+
+Views:
+
+- Today
+- Week
+- Month
+- Custom range
+
+Include transaction-level details.
+
+---
+
+# 35. ANALYTICS
+
+Create useful Shop analytics.
+
+### Sales
+
+- Revenue
+- Orders
+- Average order value
+- Units sold
+
+### Products
+
+- Best-selling products
+- Slow-moving products
+- Out-of-stock products
+- Low-stock products
+
+### Customers
+
+- New customers
+- Repeat customers
+- Returning rate where available
+
+### Offers
+
+- Offer usage
+- Discount amount
+- Orders generated
+- Revenue generated
+
+### Operations
+
+- Order acceptance rate
+- Cancellation rate
+- Fulfillment time
+- Return rate
+
+Do not fabricate analytics.
+
+Empty states must be handled correctly when data is unavailable.
+
+---
+
+# 36. INVENTORY INSIGHTS
+
+Use actual inventory data to provide useful insights.
+
+Examples:
+
+> "5 products are below your low-stock threshold."
+
+> "This product has sold 42 units this week."
+
+> "This product has had no sales for 30 days."
+
+Do not generate recommendations from fake data.
+
+---
+
+# 37. AI SHOP ASSISTANT
+
+Use Click's shared AI layer.
+
+Partner can ask:
+
+> "What are my best-selling products this month?"
+
+> "Which products are low in stock?"
+
+> "Which products should I promote?"
+
+> "How much did I sell today?"
+
+> "Create a Buzz post for my new arrivals."
+
+> "Create an offer for products in this category."
+
+AI responses must use authorized real backend data.
+
+Never invent sales numbers, stock levels, or customers.
+
+---
+
+# 38. AI PRODUCT CONTENT
+
+Allow AI to help generate:
+
+- Product descriptions
+- Short descriptions
+- Promotional copy
+- Buzz posts
+- Offer descriptions
+- Category descriptions
+
+Partner must review generated content before publishing.
+
+Do not automatically publish AI-generated content without appropriate confirmation.
+
+---
+
+# 39. SHOP STAFF
+
+Prepare the architecture for multiple staff accounts.
+
+Potential roles:
+
+- Owner
+- Manager
+- Inventory Staff
+- Order Staff
+- Packing Staff
+- Finance
+- Marketing
+
+Permissions must be role-based.
+
+For example:
+
+Inventory Staff should not automatically access:
+
+- Bank/settlement information
+- Business ownership settings
+- Sensitive analytics
+
+---
+
+# 40. MULTI-BRANCH SUPPORT
+
+Design the data model so a business can eventually operate:
+
+**One Business → Multiple Stores/Branches**
+
+Each branch can have:
+
+- Separate inventory
+- Separate orders
+- Separate staff
+- Separate opening hours
+- Separate delivery area
+- Separate performance
+
+Do not force multi-branch functionality into the first UI if the existing system is not ready, but the architecture should not prevent it.
+
+---
+
+# 41. STORE DELIVERY AREA
+
+Allow shops to configure where they can deliver.
+
+Depending on Click's delivery architecture, support:
+
+- Service radius
+- Supported PIN codes
+- Delivery zones
+- Minimum order
+- Delivery availability
+
+Do not promise delivery to locations outside supported areas.
+
+---
+
+# 42. NOTIFICATIONS
+
+Useful partner notifications:
+
+- New order
+- Order accepted
+- Cancellation
+- Return request
+- Low stock
+- Out of stock
+- New review
+- Offer expiring
+- Product approval
+- Settlement completed
+- Verification update
+- Support update
+
+Avoid unnecessary notification spam.
+
+---
+
+# 43. SUPPORT
+
+Reuse Click Support.
+
+Categories:
+
+- Orders
+- Payments
+- Refunds
+- Returns
+- Products
+- Inventory
+- Delivery
+- Account
+- Verification
+- Technical issue
+- Business issue
+
+Do not create a second support backend.
+
+---
+
+# 44. BUSINESS OS INTEGRATION
+
+The Click Business OS should be able to manage/monitor:
+
+- Shop partners
+- Store branches
+- Product catalogs
+- Categories
+- Product approvals
+- Inventory
+- Orders
+- Returns
+- Offers
+- Buzz
+- Reviews
+- Earnings
+- Settlements
+- Complaints
+- Performance
+
+Partner App = **run the shop**
+
+Business OS = **manage the Click commerce ecosystem**
+
+Keep these responsibilities separate.
+
+---
+
+# 45. CUSTOMER APP INTEGRATION
+
+The complete commerce loop must work:
+
+**Customer**
+
+Discover → Browse → Product → Cart → Checkout → Payment → Order → Tracking → Delivery/Pickup → Review
+
+**Shop Partner**
+
+Receive → Accept → Prepare → Ready → Handoff → Complete → Settlement
+
+**Business OS**
+
+Monitor → Manage → Support → Analyze → Control
+
+All must use the same authoritative Click backend.
+
+---
+
+# 46. CART & CHECKOUT COMPATIBILITY
+
+The Shop Partner Mode must work correctly with the existing Click Customer App cart and checkout.
+
+Do not create a separate checkout system.
+
+Ensure:
+
+- Correct product prices
+- Correct variant
+- Correct quantity
+- Correct stock
+- Correct discount
+- Correct taxes/fees
+- Correct delivery fee
+- Correct final total
+
+are validated by the backend.
+
+---
+
+# 47. INVENTORY RESERVATION
+
+During checkout/payment, support inventory reservation where appropriate.
+
+Example:
+
+Customer attempts to purchase the last 2 units.
+
+The backend should temporarily reserve them.
+
+If payment succeeds:
+
+**Reserved → Sold**
+
+If payment fails/times out:
+
+**Reserved → Available**
+
+This must prevent overselling.
+
+---
+
+# 48. SECURITY & DATA ISOLATION
+
+A Shop partner must never be able to access:
+
+- Another shop's products
+- Another shop's inventory
+- Another shop's orders
+- Another shop's earnings
+- Another shop's customers
+- Another shop's staff
+- Another shop's private business information
+
+Enforce this server-side/database-side.
+
+Do not rely only on frontend route protection.
+
+---
+
+# 49. AUDIT LOG
+
+Important actions should be traceable.
+
+Examples:
+
+- Product created
+- Product edited
+- Price changed
+- Stock adjusted
+- Order accepted
+- Order rejected
+- Order cancelled
+- Refund initiated
+- Offer created
+- Staff permission changed
+
+Record:
+
+- Who
+- What
+- When
+
+Use the existing audit architecture if available.
+
+---
+
+# 50. PERFORMANCE
+
+The Shop mode may eventually contain thousands of products and orders.
+
+Design for:
+
+- Pagination
+- Search
+- Filtering
+- Lazy loading
+- Image optimization
+- Efficient API requests
+- Debounced search
+- Proper caching
+- Incremental data loading
+
+Do not load the entire catalog on every page.
+
+---
+
+# 51. ERROR & NETWORK HANDLING
+
+Every important action needs:
+
+- Loading state
+- Success state
+- Error state
+- Empty state
+- Retry
+- Confirmation where destructive
+- Network failure handling
+
+Never leave the partner with an unexplained spinner.
+
+Do not show "Order completed" until the backend confirms it.
+
+---
+
+# 52. RESPONSIVE DESIGN
+
+The Shop Partner App must work properly on:
+
+- Mobile
+- Tablet
+- Desktop
+
+Mobile should prioritize:
+
+- Orders
+- Inventory
+- Quick actions
+- Notifications
+
+Desktop can provide richer:
+
+- Catalog management
+- Analytics
+- Inventory tables
+- Order management
+
+Do not simply stretch one layout across all devices.
+
+---
+
+# 53. NAVIGATION
+
+Recommended Shop navigation:
+
+**Home**
+**Orders**
+**Products**
+**Inventory**
+**Buzz**
+**Earnings**
+**More**
+
+Inside More:
+
+- Store Profile
+- Offers
+- Analytics
+- Reviews
+- Staff
+- Documents
+- Support
+- Settings
+
+If the existing Partner App navigation system differs, extend it rather than replacing it.
+
+---
+
+# 54. SHOP-SPECIFIC DIFFERENTIATION
+
+Do not make Shop mode look like Restaurant mode with products instead of food.
+
+The core operating model must be:
+
+**Catalog → Inventory → Order → Fulfillment → Delivery/Pickup → Customer → Settlement**
+
+Restaurant is:
+
+**Menu → Kitchen → Order → Preparation → Handoff**
+
+Driver is:
+
+**Availability → Ride Request → Trip → Completion**
+
+Shop must have its own identity and workflows.
+
+---
+
+# 55. FUTURE-READY CAPABILITIES
+
+Structure the system so Click can later support:
+
+- Multiple branches
+- Large retailers
+- Wholesale
+- B2B ordering
+- Subscription products
+- Scheduled delivery
+- Pre-orders
+- Product bundles
+- Gift wrapping
+- Gift cards
+- Loyalty
+- Memberships
+- Store pickup
+- Same-day delivery
+- Scheduled delivery
+- Flash sales
+- Inventory transfers between branches
+- Purchase orders
+- Suppliers
+- Stock receiving
+- Barcode scanning
+- POS integration
+
+Do not implement unnecessary complexity just for appearance, but do not architect the current system in a way that blocks these capabilities.
+
+---
+
+# 56. DATA MODEL
+
+Use proper relational/entity relationships according to the existing backend architecture.
+
+Conceptually support:
+
+- Partner
+- Business
+- Store
+- StoreBranch
+- Product
+- ProductCategory
+- ProductVariant
+- ProductImage
+- Inventory
+- InventoryAdjustment
+- Order
+- OrderItem
+- Fulfillment
+- Delivery
+- Return
+- Refund
+- Offer
+- BuzzPost
+- Review
+- Settlement
+- StaffMember
+- Notification
+- AuditLog
+
+Reuse existing Click models where they already exist.
+
+Do not blindly create duplicate models.
+
+---
+
+# 57. REAL DATA ONLY
+
+Do not use fake production data.
+
+If development seed data is necessary:
+
+- isolate it as development/test data
+- clearly identify it
+- make it removable
+- never mix it with production data
+
+Production must correctly support empty stores, empty inventory, and zero orders.
+
+---
+
+# 58. TEST THE COMPLETE SYSTEM
+
+Test:
+
+### Partner
+
+Login → Select Shop → Onboarding → Verification → Store Setup → Add Product → Set Inventory → Create Offer → Create Buzz → Receive Order → Accept → Prepare → Ready → Delivery/Pickup → Complete → Settlement.
+
+### Customer
+
+Discover Shop → Browse → Select Variant → Add to Cart → Checkout → Payment → Order → Tracking → Delivery/Pickup → Review.
+
+### Inventory
+
+Stock available → Customer orders → Stock reserved → Payment success → Stock reduced.
+
+Also test:
+
+Payment failure → reservation released.
+
+Two customers attempting to buy the final unit → only valid inventory allocation succeeds.
+
+### Returns
+
+Return request → Partner action → Pickup/return → Refund/replacement.
+
+### Integration
+
+Customer App ↔ Partner App ↔ Backend ↔ Driver ↔ Business OS must remain synchronized.
+
+---
+
+# 59. IMPORTANT IMPLEMENTATION RULES
+
+Do NOT:
+
+- rebuild existing Click architecture
+- duplicate APIs
+- duplicate authentication
+- duplicate checkout
+- create fake production orders
+- create fake inventory numbers
+- fabricate analytics
+- trust frontend prices
+- trust frontend stock
+- allow overselling
+- expose private customer data
+- allow cross-partner data access
+- create disconnected delivery systems
+
+DO:
+
+- reuse shared Click systems
+- use Firebase OTP already implemented
+- connect Firebase UID to the Click backend partner identity
+- use the Click backend as the business-data source of truth
+- enforce backend authorization
+- maintain strict partner isolation
+- synchronize inventory correctly
+- connect Customer App shopping with Partner App operations
+- connect Driver delivery where required
+- connect Business OS
+- maintain responsive design
+- provide production-quality loading/error/empty states
+- optimize catalog and inventory performance
+- test real end-to-end workflows
+
+---
+
+# 60. DEFINITION OF DONE
+
+Do not consider Shop mode complete merely because the pages exist.
+
+It is complete only when:
+
+- Shop onboarding works
+- Verification works
+- Store profile works
+- Business hours work
+- Product catalog works
+- Product variants work
+- Product images work
+- Inventory works
+- Low-stock alerts work
+- Out-of-stock logic works
+- Orders work
+- Order lifecycle works
+- Delivery integration works
+- Pickup works
+- Returns work
+- Refunds work
+- Offers work
+- Buzz works
+- Reviews work
+- Earnings work
+- Analytics work
+- Notifications work
+- Staff permissions are prepared
+- Business OS integration works
+- Customer App integration works
+- Backend authorization works
+- Partner data isolation works
+- Inventory reservation prevents overselling
+- Responsive layouts work
+- Loading/error/empty states work
+- No critical console/API/database errors remain.
+
+---
+
+# 61. FINAL IMPLEMENTATION REPORT
+
+After implementation, report:
+
+1. What existing architecture you inspected.
+2. What shared systems you reused.
+3. What files/components you changed.
+4. What backend APIs were added/extended.
+5. What database models/migrations were added/extended.
+6. What Shop pages were created.
+7. What Customer App integration was implemented.
+8. What Driver/delivery integration was implemented.
+9. What Business OS integration was implemented.
+10. What authorization/security was implemented.
+11. What tests were performed.
+12. Any remaining issues.
+13. Exact commands required to run/test the application.
+
+Do not claim functionality is complete if it is only visually mocked.
+
+Build the **complete functional Shop / Retail Partner Mode**, not an MVP and not a collection of static screens.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { REFERRAL_KEY, readReferral } from '../pages/ReferralsPage';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ApiError, type AddressInput, type AddressLabel } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
@@ -68,8 +69,9 @@ export function SignupPage() {
     try {
       const session = await api.auth.completeSignup({
         signupToken: signup!.token, fullName: name.trim(), email: email.trim(),
-        addresses: addresses.map(({ key: _k, ...a }) => a),
+        addresses: addresses.map(({ key: _k, ...a }) => a), ...(readReferral() ? { referralCode: readReferral() } : {}),
       });
+      try { sessionStorage.removeItem(REFERRAL_KEY); } catch { /* ignore */ }
       startSession(session);
       onboarding.clear();
       // Photo is optional: if the upload fails the account still works and it can be added from Settings.
@@ -165,7 +167,7 @@ function AddressDraftForm({ draft, onSave, onCancel }: { draft: Draft; onSave: (
     e.preventDefault();
     const req: (keyof AddressInput)[] = ['recipientName', 'phone', 'line1', 'city', 'postalCode'];
     const err = Object.fromEntries(req.filter((k) => !String(d[k] ?? '').trim()).map((k) => [k, 'Required']));
-    if (d.phone && !/^\+?[0-9 \-]{7,20}$/.test(d.phone)) err.phone = 'Enter a valid phone number.';
+    if (d.phone && !/^\+?[0-9 -]{7,20}$/.test(d.phone)) err.phone = 'Enter a valid phone number.';
     setErrors(err);
     if (!Object.keys(err).length) onSave(d);
   }

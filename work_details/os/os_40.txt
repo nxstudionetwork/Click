@@ -1,0 +1,3589 @@
+# BUSINESS OS — CLICK FIELD WORKFORCE & SERVICE PERSONNEL
+## Complete Production-Ready Enterprise Field Workforce, Workforce Dispatch, Service Personnel & Mobile Operations Module
+
+Build the **Field Workforce & Service Personnel** module inside Click Business OS as a complete enterprise-grade system for planning, assigning, dispatching, supporting, monitoring, evaluating, and governing people who perform work outside conventional office environments.
+
+This is NOT a simple employee directory.
+
+It is NOT only a technician-tracking system.
+
+It is NOT only a GPS/map page.
+
+It is NOT a duplicate HR module.
+
+It is NOT a duplicate Operations module.
+
+It is NOT a duplicate Services module.
+
+It is the centralized **field-work execution and workforce orchestration layer** for Click.
+
+It must support people performing work:
+
+- At customer locations
+- At partner/merchant locations
+- At Click locations
+- At branches
+- At warehouses
+- At service centers
+- At farms/sites
+- At homes
+- On roads
+- During deliveries
+- During installations
+- During inspections
+- During maintenance
+- During field visits
+- During bookings
+- During events
+- During projects
+- During service appointments
+- During emergency/priority work
+
+The system must support both Click employees and approved external service personnel where applicable.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before coding anything, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- API architecture
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization
+- Employees
+- HR
+- Partners
+- Suppliers
+- Customer
+- CRM
+- Customer Support
+- Services
+- Operations
+- Bookings
+- Sales & Commerce
+- Orders
+- Inventory
+- Supply Chain
+- Locations & Branches
+- Projects & Work Management
+- Finance
+- Payments
+- Procurement
+- Quality
+- Trust, Safety & Fraud
+- Risk, Compliance & Security
+- Communications
+- Notifications
+- Documents & Knowledge
+- Content & Media
+- Analytics & BI
+- AI & Automation
+- Administration
+- Audit
+- Search
+- Maps/location integrations
+- Scheduling
+- Existing workforce systems
+- Existing task systems
+- Existing mobile systems
+- Existing dispatch systems
+- Existing attendance systems
+- Existing route systems
+- Existing notification systems
+- Existing integrations
+
+Understand the existing architecture before changing anything.
+
+Reuse existing systems.
+
+DO NOT create duplicate:
+
+- Authentication
+- User identity
+- Employee master
+- Partner master
+- Customer master
+- Organization hierarchy
+- Permissions
+- Approval engine
+- Workflow engine
+- Notification engine
+- Communications
+- Audit
+- Finance
+- Payroll
+- Customer records
+- Service definitions
+- Booking records
+- Project records
+- Location records
+- Analytics infrastructure
+
+---
+
+# 2. CORE PURPOSE
+
+Field Workforce & Service Personnel answers:
+
+> **Who is available to perform this work, what are they qualified to do, where are they allowed to work, when are they available, what work has been assigned to them, what is happening in the field, and was the work completed safely, correctly, and on time?**
+
+Core lifecycle:
+
+**PLAN → QUALIFY → SCHEDULE → ASSIGN → DISPATCH → TRAVEL → ARRIVE → START → PERFORM → COMPLETE → VERIFY → CLOSE → ANALYZE → IMPROVE**
+
+---
+
+# 3. IMPORTANT ARCHITECTURAL BOUNDARY
+
+### Field Workforce & Service Personnel owns:
+
+- Field workforce profiles/reference
+- Field personnel capabilities
+- Skills
+- Certifications
+- Service eligibility
+- Availability
+- Rosters
+- Shifts
+- Workforce capacity
+- Workforce scheduling
+- Dispatch
+- Assignment
+- Field work status
+- Mobile work execution
+- Attendance/work presence references
+- Location/travel references where permitted
+- Field task execution
+- Check-in/check-out references
+- Service visit execution
+- Workforce workload
+- Assignment history
+- Field performance
+- Workforce utilization
+- Workforce operational analytics
+- Field operational exceptions
+- Service personnel compliance readiness
+- Field-work communications
+- Workforce alerts
+
+### HR owns:
+
+- Employee master
+- Employment relationship
+- Employment lifecycle
+- Compensation
+- Leave
+- Payroll
+- Benefits
+- Employee personal records
+
+### Partners & Suppliers owns:
+
+- Partner organization
+- External provider relationship
+- Supplier relationship
+- Commercial relationship
+
+### Services owns:
+
+- Service definition
+- Service requirements
+- Service package
+- Service execution definition
+
+### Bookings owns:
+
+- Booking
+- Reservation
+- Appointment reservation
+- Customer booking lifecycle
+
+### Operations owns:
+
+- Business operational execution
+
+### Projects owns:
+
+- Project
+- Project governance
+- Project structure
+- Project work management
+
+### Finance owns:
+
+- Accounting
+- Payments
+- Payroll accounting
+- Expenses
+- Revenue
+- Settlement
+
+### Trust, Safety & Fraud owns:
+
+- Safety incidents
+- Fraud
+- Trust decisions
+- Protective risk decisions
+
+### Locations & Branches owns:
+
+- Official locations
+- Branches
+- Facilities
+- Location master
+
+Field Workforce orchestrates the **people performing the work**.
+
+---
+
+# 4. WORKFORCE TYPES
+
+Support configurable personnel types:
+
+### Click Employee
+
+Direct Click employee.
+
+### Field Employee
+
+Employee whose primary work occurs in the field.
+
+### Technician
+
+Technical service personnel.
+
+### Service Professional
+
+Professional service provider.
+
+### Driver / Operator
+
+Transportation or field movement personnel.
+
+### Delivery Personnel
+
+Delivery-focused workforce.
+
+### Installer
+
+Installation personnel.
+
+### Inspector
+
+Inspection personnel.
+
+### Auditor / Assessor
+
+Field assessment personnel.
+
+### Maintenance Personnel
+
+Maintenance/repair personnel.
+
+### Event Personnel
+
+Event-based field workforce.
+
+### Project Field Worker
+
+Project-assigned field worker.
+
+### Contractor
+
+External individual contracted through an approved relationship.
+
+### Partner Personnel
+
+Personnel belonging to an approved partner organization.
+
+### Agency Workforce
+
+Personnel supplied through an approved staffing/workforce agency.
+
+### Temporary Workforce
+
+Temporary field personnel.
+
+### Specialist
+
+Personnel with specialized qualifications.
+
+Do not assume all field personnel are employees.
+
+---
+
+# 5. PERSONNEL RELATIONSHIP
+
+Every field worker must have a clearly defined relationship:
+
+- Employee
+- Contractor
+- Partner Personnel
+- Agency Personnel
+- Temporary Worker
+- Other approved relationship
+
+Do not mix employment and commercial relationships.
+
+---
+
+# 6. FIELD WORKFORCE HOME
+
+Create:
+
+## Field Workforce Command Center
+
+Display:
+
+- Total field personnel
+- Available now
+- Assigned
+- En route
+- On site
+- Working
+- Completed
+- Offline
+- Unavailable
+- On leave
+- Suspended
+- Expired certification
+- Certification expiring
+- Unassigned work
+- Overdue work
+- SLA risks
+- Dispatch exceptions
+- Safety alerts
+- Workforce capacity
+- Utilization
+- Open assignments
+- Emergency work
+- High-priority work
+
+---
+
+# 7. WORKFORCE COMMAND CENTER
+
+Provide operational views:
+
+### People View
+
+Who is available and where.
+
+### Work View
+
+What work needs personnel.
+
+### Assignment View
+
+Who is assigned to what.
+
+### Dispatch View
+
+Who is traveling to what.
+
+### Map View
+
+Authorized real-time operational location.
+
+### Capacity View
+
+Where workforce capacity exists.
+
+### Skills View
+
+Where qualified personnel exist.
+
+### Exception View
+
+Where work is delayed or blocked.
+
+---
+
+# 8. PERSONNEL PROFILE
+
+Create a Field Personnel 360 profile.
+
+Tabs:
+
+- Overview
+- Identity Reference
+- Employment/Relationship
+- Skills
+- Certifications
+- Qualifications
+- Service Eligibility
+- Availability
+- Schedule
+- Assignments
+- Work History
+- Attendance Reference
+- Locations
+- Performance
+- Safety
+- Training
+- Equipment
+- Documents
+- Communications
+- Expenses Reference
+- Activity
+- Audit
+
+Do not duplicate HR personal information.
+
+Show authorized references to HR records instead.
+
+---
+
+# 9. PERSONNEL ID
+
+Each field personnel record should have a unique ID.
+
+Example:
+
+`FW-000001`
+
+The ID must not replace:
+
+- Employee ID
+- Partner ID
+- Contractor ID
+- Organization ID
+
+It is the Field Workforce record identifier.
+
+---
+
+# 10. SKILLS
+
+Support:
+
+- Technical skills
+- Service skills
+- Product skills
+- Equipment skills
+- Vehicle skills
+- Language skills
+- Customer service skills
+- Industry skills
+- Location-specific skills
+- Safety skills
+- Emergency skills
+
+Each skill should support:
+
+- Skill
+- Level
+- Verification
+- Issued date
+- Expiry where applicable
+- Evidence
+- Assessor
+- Status
+
+---
+
+# 11. SKILL LEVELS
+
+Configurable levels:
+
+- Beginner
+- Basic
+- Intermediate
+- Advanced
+- Expert
+- Certified Specialist
+
+Do not treat self-declared skills as equivalent to verified qualifications.
+
+---
+
+# 12. CERTIFICATIONS
+
+Track:
+
+- Certification
+- Issuer
+- Certificate number/reference
+- Issue date
+- Expiry
+- Verification
+- Evidence
+- Renewal
+- Status
+
+Statuses:
+
+- Valid
+- Expiring
+- Expired
+- Suspended
+- Revoked
+- Pending Verification
+
+---
+
+# 13. QUALIFICATION MATRIX
+
+Create a matrix:
+
+**Service → Skill → Certification → Experience → Location Eligibility → Equipment Eligibility → Safety Requirement**
+
+This determines whether a person can perform specific work.
+
+---
+
+# 14. SERVICE ELIGIBILITY
+
+A field worker may be eligible for:
+
+- Certain services
+- Certain service categories
+- Certain locations
+- Certain customers
+- Certain equipment
+- Certain job complexity
+- Certain operating hours
+
+Eligibility must be configurable.
+
+---
+
+# 15. RESTRICTIONS
+
+Support restrictions such as:
+
+- Cannot perform service type
+- Cannot operate equipment
+- Cannot work location
+- Certification expired
+- Temporary restriction
+- Safety restriction
+- Partner restriction
+- Administrative restriction
+
+Do not expose sensitive reasons unnecessarily.
+
+---
+
+# 16. WORKFORCE AVAILABILITY
+
+Track:
+
+- Available
+- Busy
+- Assigned
+- On Break
+- Offline
+- On Leave
+- Unavailable
+- Suspended
+- Training
+- Travel
+- Emergency
+
+Availability must be time-based.
+
+---
+
+# 17. WORKFORCE SCHEDULING
+
+Support:
+
+- Shifts
+- Rosters
+- Availability
+- Time windows
+- Breaks
+- Working hours
+- Overtime references
+- Holidays
+- Leave integration
+- Training
+- Meetings
+- Travel
+- Reserved capacity
+
+HR remains source of truth for employee leave/attendance records where applicable.
+
+---
+
+# 18. SHIFT MANAGEMENT
+
+Support:
+
+- Shift template
+- Date
+- Start
+- End
+- Location
+- Team
+- Supervisor
+- Capacity
+- Assigned personnel
+- Status
+
+Statuses:
+
+- Draft
+- Published
+- Assigned
+- Active
+- Completed
+- Cancelled
+
+---
+
+# 19. ROSTERING
+
+Support:
+
+- Daily roster
+- Weekly roster
+- Monthly roster
+- Team roster
+- Location roster
+- Service roster
+- Emergency roster
+- On-call roster
+
+---
+
+# 20. ON-CALL WORKFORCE
+
+Support:
+
+- On-call personnel
+- On-call schedule
+- Escalation sequence
+- Response expectation
+- Backup personnel
+
+---
+
+# 21. CAPACITY PLANNING
+
+Calculate:
+
+- Required workforce
+- Available workforce
+- Skill capacity
+- Location capacity
+- Service capacity
+- Peak demand
+- Underutilization
+- Overload
+
+---
+
+# 22. DEMAND FORECASTING
+
+Integrate demand from:
+
+- Services
+- Bookings
+- Orders
+- Projects
+- Operations
+- Events
+- Locations
+- Seasonal demand
+
+Do not duplicate demand records.
+
+---
+
+# 23. WORK REQUEST
+
+Create a standard field work request.
+
+Fields:
+
+- Work Request ID
+- Source
+- Work type
+- Service
+- Customer
+- Partner
+- Location
+- Required skills
+- Required certification
+- Priority
+- SLA
+- Preferred time
+- Estimated duration
+- Equipment
+- Materials
+- Notes
+- Attachments
+- Safety requirements
+
+---
+
+# 24. WORK REQUEST SOURCES
+
+Work may originate from:
+
+- Customer booking
+- Customer order
+- Service request
+- Support case
+- Partner request
+- Operations
+- Project
+- Maintenance
+- Inspection
+- Installation
+- Delivery
+- Event
+- Internal request
+
+The originating module remains source of truth for the original business record.
+
+---
+
+# 25. ASSIGNMENT ENGINE
+
+Match work to personnel using:
+
+- Skills
+- Certification
+- Availability
+- Location
+- Distance
+- Service area
+- Workload
+- Priority
+- SLA
+- Shift
+- Experience
+- Customer requirements
+- Equipment
+- Language
+- Cost where appropriate
+- Safety eligibility
+
+---
+
+# 26. ASSIGNMENT LIFECYCLE
+
+**UNASSIGNED**
+
+→
+
+**MATCHING**
+
+→
+
+**PROPOSED**
+
+→
+
+**ASSIGNED**
+
+→
+
+**ACCEPTED**
+
+→
+
+**DISPATCHED**
+
+→
+
+**EN ROUTE**
+
+→
+
+**ON SITE**
+
+→
+
+**IN PROGRESS**
+
+→
+
+**COMPLETED**
+
+→
+
+**VERIFIED**
+
+→
+
+**CLOSED**
+
+---
+
+# 27. MANUAL ASSIGNMENT
+
+Authorized dispatchers can manually assign work.
+
+Manual override must require:
+
+- Reason
+- User
+- Timestamp
+- Audit
+
+---
+
+# 28. AUTO-ASSIGNMENT
+
+Support configurable automated assignment.
+
+Never assign someone who:
+
+- Lacks required certification
+- Is unavailable
+- Is suspended
+- Is outside permitted service area
+- Has a hard safety restriction
+- Cannot legally/operationally perform the work
+
+---
+
+# 29. DISPATCH CENTER
+
+Create:
+
+## Dispatch Command Center
+
+Show:
+
+- Unassigned jobs
+- Pending jobs
+- Assigned jobs
+- En-route jobs
+- Active jobs
+- Delayed jobs
+- SLA risks
+- Personnel availability
+- Map
+- Routes
+- Exceptions
+
+---
+
+# 30. DISPATCH PRIORITY
+
+Priority levels:
+
+- Emergency
+- Critical
+- High
+- Normal
+- Low
+- Scheduled
+
+Priority rules must be configurable.
+
+---
+
+# 31. ROUTING
+
+Integrate with approved maps/routing systems.
+
+Support:
+
+- Estimated travel time
+- Distance
+- Route
+- Traffic reference where available
+- Multiple stops
+- Travel sequence
+- Service area
+
+Do not build a duplicate maps platform.
+
+---
+
+# 32. MULTI-STOP WORK
+
+Support:
+
+- Multiple jobs
+- Route optimization
+- Sequence
+- Travel time
+- Appointment windows
+- Capacity
+- Priority
+
+---
+
+# 33. FIELD MOBILE EXPERIENCE
+
+Create a dedicated mobile-ready field experience.
+
+Field worker should see:
+
+- Today's work
+- Upcoming work
+- Current assignment
+- Route
+- Customer/service information
+- Location
+- Instructions
+- Required equipment
+- Required documents
+- Safety requirements
+- Checklist
+- Start work
+- Pause
+- Resume
+- Complete
+- Upload evidence
+- Notes
+- Customer confirmation
+- Escalate
+- Help
+
+---
+
+# 34. FIELD WORKFLOW
+
+### Before Work
+
+- Review assignment
+- Review customer/service
+- Review location
+- Review requirements
+- Confirm readiness
+- Confirm equipment
+
+### Travel
+
+- Start travel
+- Route
+- ETA
+- Arrival
+
+### On Site
+
+- Check in
+- Verify required conditions
+- Start work
+
+### During Work
+
+- Checklist
+- Measurements
+- Photos
+- Notes
+- Materials
+- Parts
+- Customer interaction
+- Exceptions
+
+### Completion
+
+- Complete checklist
+- Record result
+- Upload evidence
+- Capture customer confirmation where appropriate
+- Submit completion
+
+---
+
+# 35. CHECK-IN
+
+Support configurable check-in methods:
+
+- App check-in
+- QR
+- OTP
+- Location confirmation
+- Customer confirmation
+- Partner confirmation
+
+Do not require GPS for every job by default.
+
+---
+
+# 36. LOCATION PRIVACY
+
+Location tracking must be:
+
+- Purpose-based
+- Limited
+- Transparent
+- Permission-controlled
+- Configurable
+- Retained appropriately
+
+Do not continuously track people when operationally unnecessary.
+
+---
+
+# 37. GEO-FENCING
+
+Where appropriate, support:
+
+- Service location boundary
+- Arrival detection
+- Departure detection
+- Restricted area
+- Worksite boundary
+
+Geofence events are signals, not automatically proof of work completion.
+
+---
+
+# 38. WORK STATUS
+
+Support:
+
+- Assigned
+- Accepted
+- Dispatched
+- En Route
+- Arrived
+- Checked In
+- In Progress
+- Paused
+- Blocked
+- Escalated
+- Completed
+- Verification Required
+- Verified
+- Closed
+- Cancelled
+- Failed
+- Rescheduled
+
+---
+
+# 39. PAUSE / BLOCKED
+
+Personnel should be able to report:
+
+- Customer unavailable
+- Location inaccessible
+- Missing equipment
+- Missing material
+- Safety concern
+- Technical issue
+- Wrong address
+- Weather/environmental issue
+- Service dependency
+- Customer request
+- Other approved reason
+
+---
+
+# 40. FIELD CHECKLISTS
+
+Support configurable checklists for:
+
+- Installation
+- Maintenance
+- Inspection
+- Delivery
+- Cleaning
+- Repair
+- Service visit
+- Quality inspection
+- Safety inspection
+- Event setup
+- Field survey
+- Project work
+
+---
+
+# 41. CHECKLIST TYPES
+
+Support:
+
+- Required
+- Optional
+- Conditional
+- Numeric
+- Yes/No
+- Text
+- Photo
+- Signature
+- Scan
+- Measurement
+
+---
+
+# 42. EVIDENCE
+
+Field personnel may upload:
+
+- Photos
+- Videos
+- Documents
+- Measurements
+- Signatures
+- QR scans
+- Barcode scans
+- Completion evidence
+
+Use existing Content/Media and Documents infrastructure where applicable.
+
+---
+
+# 43. BEFORE / AFTER EVIDENCE
+
+Support:
+
+- Before photo
+- During photo
+- After photo
+
+Maintain timestamps and work references.
+
+---
+
+# 44. CUSTOMER CONFIRMATION
+
+Where appropriate:
+
+- OTP
+- Signature
+- Digital confirmation
+- Rating
+- Completion acknowledgment
+
+Customer confirmation must not automatically override internal quality/safety requirements.
+
+---
+
+# 45. SERVICE COMPLETION
+
+A worker marking work complete does NOT necessarily mean the business service is finally complete.
+
+Support:
+
+**Worker Completed**
+
+→
+
+**Supervisor/Quality Verification where required**
+
+→
+
+**Service Completion**
+
+→
+
+**Commercial/Finance processing where applicable**
+
+---
+
+# 46. QUALITY INTEGRATION
+
+Quality may require:
+
+- Inspection
+- Checklist
+- Evidence
+- Supervisor review
+- Rework
+- CAPA
+
+Quality owns quality decisions.
+
+---
+
+# 47. REWORK
+
+If work fails quality verification:
+
+**Failed Verification**
+
+→
+
+**Rework Required**
+
+→
+
+**Reassignment**
+
+→
+
+**Corrective Work**
+
+→
+
+**Verification**
+
+---
+
+# 48. CUSTOMER SERVICE INTEGRATION
+
+Customer Support may receive:
+
+- Assignment status
+- ETA
+- Arrival
+- Completion
+- Exception
+- Evidence reference
+- Service result
+
+Support remains source of truth for support cases.
+
+---
+
+# 49. BOOKING INTEGRATION
+
+Bookings provides:
+
+- Appointment
+- Time
+- Customer
+- Service
+- Location
+
+Field Workforce provides:
+
+- Assigned personnel
+- Dispatch
+- Arrival
+- Work execution
+- Completion
+
+Do not duplicate the booking.
+
+---
+
+# 50. SERVICES INTEGRATION
+
+Services owns:
+
+- Service definition
+- Service requirements
+- Service package
+- Service type
+
+Field Workforce determines:
+
+- Who can perform it
+- Who is assigned
+- How field execution occurs
+
+---
+
+# 51. PROJECT INTEGRATION
+
+Projects may provide:
+
+- Work package
+- Task
+- Milestone
+- Site
+- Required personnel
+
+Field Workforce provides field execution.
+
+---
+
+# 52. OPERATIONS INTEGRATION
+
+Operations owns operational process.
+
+Field Workforce provides the personnel execution layer.
+
+---
+
+# 53. PARTNER PERSONNEL
+
+Support external partner personnel.
+
+Each person must link to:
+
+- Partner organization
+- Relationship
+- Qualification
+- Eligibility
+- Assigned work
+
+Do not turn partner personnel into Click employees.
+
+---
+
+# 54. CONTRACTORS
+
+Contractor records must link to approved commercial/legal relationships.
+
+Do not duplicate contracts.
+
+---
+
+# 55. AGENCY WORKFORCE
+
+Support:
+
+- Agency
+- Personnel
+- Assignment
+- Qualification
+- Rate reference
+- Availability
+- Compliance
+
+Procurement/Partners/Finance remain owners of the commercial relationship.
+
+---
+
+# 56. EQUIPMENT
+
+Track equipment references:
+
+- Assigned equipment
+- Vehicle
+- Tools
+- Devices
+- Safety equipment
+
+Asset Management/Inventory remains source of truth for physical assets.
+
+---
+
+# 57. MATERIALS
+
+Work may require:
+
+- Parts
+- Materials
+- Consumables
+- Products
+
+Inventory remains source of truth for stock.
+
+Field Workforce records consumption/reference.
+
+---
+
+# 58. VEHICLES
+
+Where relevant:
+
+- Vehicle assignment
+- Vehicle availability
+- Driver eligibility
+- Maintenance status reference
+- Trip/work reference
+
+Fleet/Asset management remains source of truth where such a module exists.
+
+---
+
+# 59. TRAINING
+
+Display required training:
+
+- Service training
+- Safety training
+- Product training
+- Equipment training
+- Customer handling
+- Emergency procedures
+
+HR/Learning remains source of truth for training records.
+
+---
+
+# 60. CERTIFICATION EXPIRY
+
+Create alerts:
+
+- 90 days
+- 60 days
+- 30 days
+- 7 days
+- Expired
+
+Configurable by certification type.
+
+---
+
+# 61. WORKFORCE COMPLIANCE
+
+Before assignment, check:
+
+- Qualification
+- Certification
+- Eligibility
+- Required training
+- Service authorization
+- Location authorization
+- Safety restrictions
+
+---
+
+# 62. SAFETY
+
+Integrate with Trust, Safety & Fraud.
+
+Support:
+
+- Worker safety alert
+- Customer safety alert
+- Unsafe site
+- Emergency escalation
+- Incident reference
+- Check-in monitoring where appropriate
+- Emergency contact workflow
+
+Trust & Safety owns safety incidents.
+
+---
+
+# 63. WORKER SAFETY
+
+Support:
+
+- Safety checklist
+- PPE requirement
+- Hazard warning
+- Site risk
+- Emergency procedure
+- Emergency contact
+- Escalation
+
+Do not collect unnecessary sensitive information.
+
+---
+
+# 64. SERVICE AREA
+
+Each personnel record can have:
+
+- Home/base location reference
+- Service region
+- Allowed zones
+- Travel radius
+- Preferred areas
+- Restricted areas
+
+Do not expose private home address unnecessarily.
+
+---
+
+# 65. WORKFORCE UTILIZATION
+
+Measure:
+
+- Available hours
+- Assigned hours
+- Working hours
+- Travel hours
+- Idle time
+- Capacity
+- Utilization
+
+Do not treat long working hours as automatically good performance.
+
+---
+
+# 66. PERFORMANCE
+
+Track operational metrics such as:
+
+- Completion rate
+- On-time rate
+- SLA compliance
+- Rework rate
+- Customer rating
+- Quality pass rate
+- Attendance reference
+- Response time
+- Travel efficiency
+- Workload
+
+Avoid unfair performance decisions from a single metric.
+
+---
+
+# 67. CUSTOMER RATING
+
+Customer ratings may be displayed as one input.
+
+Do not automatically punish personnel based solely on ratings.
+
+Consider:
+
+- Job type
+- Customer behavior
+- Service difficulty
+- Quality
+- Safety
+- Complaints
+- Repeat patterns
+
+---
+
+# 68. WORKER SCORECARD
+
+Create a balanced scorecard:
+
+- Reliability
+- Quality
+- Timeliness
+- Safety
+- Customer experience
+- Skill readiness
+- Completion
+- Rework
+- Compliance
+
+---
+
+# 69. WORKLOAD MANAGEMENT
+
+Prevent:
+
+- Over-assignment
+- Impossible schedules
+- Excessive travel
+- Certification mismatch
+- Shift conflicts
+
+---
+
+# 70. OVERTIME
+
+Do not independently calculate payroll.
+
+Provide work-time references to HR/Payroll/Finance.
+
+---
+
+# 71. ATTENDANCE
+
+Field Workforce may capture operational presence:
+
+- Check-in
+- Check-out
+- Work start
+- Work end
+
+HR remains source of truth for official attendance where applicable.
+
+---
+
+# 72. EXPENSES
+
+Support expense references:
+
+- Travel
+- Fuel
+- Parking
+- Materials
+- Other approved expenses
+
+Finance owns official accounting and reimbursement.
+
+---
+
+# 73. FIELD COMMUNICATION
+
+Integrate with Communications for:
+
+- Dispatcher ↔ worker
+- Customer ↔ worker
+- Supervisor ↔ worker
+- Team communication
+- Assignment updates
+- Emergency alerts
+
+Do not create a second messaging platform.
+
+---
+
+# 74. NOTIFICATIONS
+
+Notify workers about:
+
+- New assignment
+- Assignment change
+- Cancellation
+- Schedule change
+- Customer update
+- Route change
+- Certification expiry
+- Training
+- Emergency
+- Supervisor message
+
+---
+
+# 75. CUSTOMER ETA
+
+Where appropriate, provide:
+
+- Assigned
+- En route
+- ETA
+- Arrived
+- In progress
+- Completed
+
+Do not expose unnecessary personnel information.
+
+---
+
+# 76. CUSTOMER PRIVACY
+
+Workers should only see customer information required for the job.
+
+Do not expose:
+
+- Unnecessary financial information
+- Sensitive CRM information
+- Internal fraud information
+- Unrelated orders
+- Private customer notes
+
+---
+
+# 77. PERSONNEL PRIVACY
+
+Customers should only see appropriate:
+
+- First name
+- Professional profile
+- Service role
+- Relevant qualification
+- Rating where approved
+- ETA
+- Work status
+
+Do not expose:
+
+- Private phone number
+- Home address
+- Personal identity documents
+- Internal employee information
+
+---
+
+# 78. DISPATCH EXCEPTIONS
+
+Detect:
+
+- No available worker
+- Worker rejects assignment
+- Late arrival
+- Route delay
+- Customer unavailable
+- Skill mismatch
+- Certification issue
+- Equipment missing
+- Safety issue
+- Work exceeds estimated time
+
+---
+
+# 79. ESCALATION
+
+Escalation levels:
+
+- Worker
+- Team lead
+- Dispatcher
+- Supervisor
+- Operations manager
+- Safety team
+- Support
+- Emergency workflow
+
+---
+
+# 80. REASSIGNMENT
+
+Support reassignment because of:
+
+- Unavailability
+- Skill mismatch
+- Emergency
+- Customer request
+- Delay
+- Safety
+- Equipment
+- Operational priority
+
+Preserve original assignment history.
+
+---
+
+# 81. ASSIGNMENT HISTORY
+
+Never overwrite assignment history.
+
+Track:
+
+- Original worker
+- Reassigned worker
+- Reason
+- Timestamp
+- Dispatcher
+- Status
+
+---
+
+# 82. FIELD WORK HISTORY
+
+Personnel should have a history of:
+
+- Assignments
+- Services
+- Locations
+- Work types
+- Completion
+- Rework
+- Quality
+- Customer feedback
+- Training
+- Certifications
+
+Sensitive records require restricted access.
+
+---
+
+# 83. SUPERVISOR VIEW
+
+Supervisor should see:
+
+- Team
+- Availability
+- Assignments
+- Workload
+- Exceptions
+- Quality
+- SLA
+- Safety
+- Training
+- Certification
+
+---
+
+# 84. TEAM MANAGEMENT
+
+Support:
+
+- Teams
+- Team leads
+- Supervisors
+- Regions
+- Branches
+- Service groups
+- Skill groups
+
+---
+
+# 85. WORKFORCE POOLS
+
+Create pools:
+
+- General
+- Specialist
+- Emergency
+- Regional
+- Partner
+- Contractor
+- On-call
+
+---
+
+# 86. FIELD WORKFORCE PLANNING
+
+Support:
+
+- Workforce demand
+- Workforce supply
+- Skill gaps
+- Geographic gaps
+- Peak periods
+- Seasonal planning
+- Hiring requirement references
+- Partner workforce requirement
+
+HR owns workforce hiring lifecycle.
+
+---
+
+# 87. WORKFORCE GAP ANALYSIS
+
+Show:
+
+- Required skill
+- Available personnel
+- Required capacity
+- Current capacity
+- Gap
+- Location
+- Time period
+
+---
+
+# 88. AI WORKFORCE ASSISTANT
+
+AI may help:
+
+- Forecast workforce demand
+- Recommend assignments
+- Optimize schedules
+- Identify skill gaps
+- Detect overload
+- Predict SLA risk
+- Suggest route improvements
+- Summarize field operations
+- Detect repeated operational failures
+- Recommend training
+- Recommend capacity changes
+
+---
+
+# 89. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Hire
+- Fire
+- Suspend employees
+- Make employment decisions
+- Change payroll
+- Assign unsafe work
+- Ignore certifications
+- Override safety restrictions
+- Override HR leave
+- Change financial records
+- Permanently block personnel
+- Falsify attendance
+- Fabricate completion evidence
+
+**AI recommendation ≠ workforce decision.**
+
+---
+
+# 90. ROUTE OPTIMIZATION AI
+
+AI may recommend:
+
+- Work sequence
+- Route
+- Worker
+- Schedule
+
+But final assignment must respect:
+
+- Skill
+- Certification
+- Availability
+- Safety
+- Working time
+- Service area
+- Business rules
+
+---
+
+# 91. FIELD WORK AI
+
+AI can summarize:
+
+- Job instructions
+- Customer requirements
+- Previous service history
+- Checklist
+- Completion notes
+
+It must not invent service history.
+
+---
+
+# 92. OFFLINE MODE
+
+Field workers may operate in areas with poor connectivity.
+
+Support:
+
+- Cached assigned work
+- Offline checklist
+- Offline notes
+- Offline evidence queue
+- Offline status
+- Sync later
+
+Clearly show synchronization state.
+
+---
+
+# 93. SYNC CONFLICTS
+
+Handle:
+
+- Duplicate completion
+- Multiple updates
+- Assignment changed while offline
+- Cancelled work
+- Reassigned worker
+- Expired assignment
+
+Never silently overwrite important data.
+
+---
+
+# 94. GPS / LOCATION
+
+Location data must be:
+
+- Permission controlled
+- Purpose limited
+- Secure
+- Retained appropriately
+
+Support operational events:
+
+- En route
+- Arrived
+- Departed
+
+Do not treat location alone as proof of work quality.
+
+---
+
+# 95. TIME TRACKING
+
+Track:
+
+- Travel start
+- Travel end
+- Work start
+- Work pause
+- Work resume
+- Work completion
+
+Use HR/Finance integration for official payroll implications.
+
+---
+
+# 96. FIELD QUALITY
+
+Quality integration should support:
+
+- Required checklist
+- Inspection
+- Evidence
+- Supervisor review
+- Rework
+- CAPA reference
+
+---
+
+# 97. SERVICE FAILURE
+
+If work cannot be completed:
+
+- Record reason
+- Capture evidence
+- Notify relevant team
+- Escalate if required
+- Reschedule/reassign
+- Preserve history
+
+---
+
+# 98. CUSTOMER UNAVAILABLE
+
+Support:
+
+- Arrival
+- Attempted contact
+- Waiting time
+- Customer notification
+- Reschedule
+- Cancellation according to policy
+
+Do not automatically mark the customer as responsible without appropriate evidence/policy.
+
+---
+
+# 99. SERVICE COMPLETION EVIDENCE
+
+Required evidence may include:
+
+- Checklist
+- Photo
+- Measurement
+- Customer confirmation
+- Signature
+- Technician notes
+
+Requirements must be configurable by service type.
+
+---
+
+# 100. SERVICE PERSONNEL DOCUMENTS
+
+Support references to:
+
+- Certifications
+- Licenses
+- Training
+- ID verification
+- Agreements
+- Safety documents
+
+Sensitive identity documents must be access-controlled.
+
+---
+
+# 101. EXPIRATION ALERTS
+
+Alert:
+
+- Worker
+- Supervisor
+- Workforce administrator
+
+for upcoming:
+
+- Certification expiry
+- License expiry
+- Training expiry
+- Agreement expiry
+
+---
+
+# 102. PERFORMANCE ANALYTICS
+
+Create:
+
+### Workforce
+
+- Utilization
+- Capacity
+- Availability
+- Absence reference
+- Skill coverage
+
+### Dispatch
+
+- Assignment time
+- Acceptance rate
+- Dispatch time
+- Travel time
+- Arrival time
+
+### Service
+
+- Completion
+- SLA
+- Rework
+- Quality
+- Customer experience
+
+### Workforce Cost Reference
+
+- Labor cost reference
+- Travel cost reference
+- Overtime reference
+- Contractor cost reference
+
+Finance remains source of truth for financial values.
+
+---
+
+# 103. LOCATION ANALYTICS
+
+Analyze:
+
+- Workforce coverage
+- Demand
+- Capacity
+- Response time
+- Travel
+- Service density
+- Skill gaps
+
+---
+
+# 104. SERVICE ANALYTICS
+
+Analyze:
+
+- Service volume
+- Personnel demand
+- Completion
+- SLA
+- Rework
+- Skill requirement
+- Location demand
+
+---
+
+# 105. WORKFORCE FORECASTING
+
+Forecast:
+
+- Personnel requirement
+- Skill requirement
+- Location requirement
+- Seasonal demand
+- Peak demand
+
+---
+
+# 106. WORKFORCE COST ANALYSIS
+
+Provide references for:
+
+- Employee workforce cost
+- Contractor cost
+- Agency cost
+- Travel
+- Overtime
+- Equipment
+
+Do not duplicate Finance accounting.
+
+---
+
+# 107. FIELD OPERATIONS DASHBOARD
+
+Create views for:
+
+- Today
+- Tomorrow
+- This week
+- This month
+
+Metrics:
+
+- Jobs
+- Workers
+- Assignments
+- SLA
+- Completion
+- Delays
+- Safety
+- Quality
+- Capacity
+
+---
+
+# 108. SEARCH
+
+Search:
+
+- Personnel
+- Skills
+- Certifications
+- Assignments
+- Jobs
+- Locations
+- Teams
+- Services
+- Status
+- Dates
+
+Respect permissions.
+
+---
+
+# 109. GLOBAL SEARCH INTEGRATION
+
+Search results may show authorized references from:
+
+- HR
+- Services
+- Bookings
+- Projects
+- Operations
+- Customers
+- Partners
+
+Do not duplicate underlying records.
+
+---
+
+# 110. NOTIFICATION INTEGRATION
+
+Use centralized Notifications.
+
+Do not build a second notification engine.
+
+---
+
+# 111. DOCUMENT INTEGRATION
+
+Use Documents & Knowledge for official documents.
+
+Use Content & Media for operational media where appropriate.
+
+---
+
+# 112. AUDIT
+
+Audit:
+
+- Assignment
+- Reassignment
+- Dispatch
+- Check-in
+- Check-out
+- Completion
+- Override
+- Qualification change
+- Eligibility change
+- Restriction
+- Workforce configuration
+- Schedule change
+- Location access
+- Sensitive record access
+
+---
+
+# 113. SECURITY
+
+Protect:
+
+- Personnel data
+- Location data
+- Customer data
+- Service data
+- Workforce schedules
+- Internal notes
+- Safety information
+- Documents
+
+Use:
+
+- RBAC
+- Scope controls
+- Field-level security
+- Encryption
+- Audit
+- Secure APIs
+- Session controls
+
+---
+
+# 114. ROLE-BASED ACCESS
+
+### Workforce Administrator
+
+Full workforce administration.
+
+### Workforce Planner
+
+Capacity and planning.
+
+### Dispatcher
+
+Assignments and dispatch.
+
+### Supervisor
+
+Team management.
+
+### Field Worker
+
+Own assignments/work.
+
+### Partner Manager
+
+Approved partner personnel visibility.
+
+### Operations Manager
+
+Operational oversight.
+
+### HR
+
+Authorized employee references.
+
+### Support
+
+Limited assignment/service context.
+
+### Executive
+
+Aggregated analytics.
+
+---
+
+# 115. FIELD WORKER ACCESS
+
+A worker should generally access:
+
+- Own profile
+- Own schedule
+- Own assignments
+- Own work history
+- Required instructions
+- Required customer information
+- Required service information
+- Required safety information
+
+They should not automatically access other workers' private information.
+
+---
+
+# 116. CUSTOMER ACCESS
+
+Customers may see:
+
+- Assigned service personnel information permitted by policy
+- ETA
+- Service status
+- Relevant qualification
+- Completion
+- Evidence appropriate for customer viewing
+
+---
+
+# 117. PARTNER ACCESS
+
+Partners may see:
+
+- Their authorized personnel
+- Their assignments
+- Their schedules
+- Their service work
+- Performance
+- Required compliance information
+
+They cannot see other organizations' confidential data.
+
+---
+
+# 118. ADMINISTRATION
+
+Configure:
+
+- Workforce types
+- Skill types
+- Skill levels
+- Certifications
+- Eligibility rules
+- Service areas
+- Shift templates
+- Assignment rules
+- Dispatch rules
+- SLA
+- Checklists
+- Completion requirements
+- Escalations
+- Location rules
+- Workforce status
+- Performance metrics
+
+Global system configuration remains in Administration & System Settings.
+
+---
+
+# 119. INTEGRATIONS
+
+Integrate with:
+
+### HR
+
+Employee/contractor/leave/training references.
+
+### Identity
+
+Authentication and access.
+
+### Services
+
+Service definitions.
+
+### Bookings
+
+Appointments.
+
+### Operations
+
+Operational work.
+
+### Projects
+
+Project tasks/work packages.
+
+### Customers / CRM
+
+Customer context.
+
+### Partners
+
+Partner personnel.
+
+### Locations
+
+Official location records.
+
+### Inventory
+
+Materials/equipment.
+
+### Supply Chain
+
+Delivery/logistics.
+
+### Quality
+
+Inspection/rework.
+
+### Trust & Safety
+
+Safety incidents and restrictions.
+
+### Communications
+
+Worker/customer communication.
+
+### Finance
+
+Expense/payroll/cost references.
+
+### Analytics
+
+Workforce analytics.
+
+---
+
+# 120. EVENT MODEL
+
+Support events such as:
+
+- workforce.personnel.created
+- workforce.personnel.updated
+- workforce.skill.updated
+- workforce.certification.expiring
+- workforce.certification.expired
+- workforce.availability.updated
+- workforce.shift.created
+- workforce.assignment.created
+- workforce.assignment.accepted
+- workforce.assignment.rejected
+- workforce.assignment.reassigned
+- workforce.dispatched
+- workforce.en_route
+- workforce.arrived
+- workforce.checked_in
+- workforce.started
+- workforce.paused
+- workforce.blocked
+- workforce.completed
+- workforce.verification_required
+- workforce.verified
+- workforce.cancelled
+- workforce.safety_alerted
+- workforce.rework_required
+
+Use idempotency.
+
+Duplicate events must not create duplicate assignments or completions.
+
+---
+
+# 121. API DESIGN
+
+Provide secure APIs for:
+
+- Personnel
+- Skills
+- Certifications
+- Availability
+- Shifts
+- Work requests
+- Assignments
+- Dispatch
+- Check-in
+- Field execution
+- Evidence
+- Completion
+- Reassignment
+- Workforce analytics
+
+All APIs must enforce permissions.
+
+---
+
+# 122. MOBILE API
+
+Mobile endpoints must support:
+
+- Offline synchronization
+- Delta sync
+- Assignment updates
+- Status updates
+- Evidence uploads
+- Location events
+- Notifications
+
+---
+
+# 123. WEBHOOKS
+
+Support secure provider/webhook integrations.
+
+Validate:
+
+- Signature
+- Timestamp
+- Event ID
+- Idempotency
+
+---
+
+# 124. PERFORMANCE
+
+Optimize for:
+
+- Large workforce
+- High assignment volume
+- Real-time dispatch
+- Mobile sync
+- Large evidence files
+- Map data
+- Concurrent assignments
+
+Use:
+
+- Indexing
+- Background jobs
+- Queues
+- Caching
+- Pagination
+- Efficient geospatial queries
+- Async processing
+
+---
+
+# 125. ERROR STATES
+
+Every major screen must support:
+
+- Loading
+- Empty
+- Error
+- Retry
+- Offline
+- Partial data
+- Permission denied
+- Expired assignment
+- Assignment changed
+- Sync pending
+
+---
+
+# 126. RESPONSIVE DESIGN
+
+Support:
+
+- Desktop dispatcher interface
+- Tablet supervisor interface
+- Mobile field-worker interface
+
+The field-worker interface should prioritize large touch targets and fast actions.
+
+---
+
+# 127. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible forms
+- High contrast
+- Clear status indicators
+- Reduced motion
+- Large touch targets
+
+---
+
+# 128. OFFLINE SAFETY
+
+If offline:
+
+- Clearly show offline state
+- Do not falsely report synchronized completion
+- Queue updates
+- Preserve timestamps
+- Sync securely
+- Handle conflicts
+
+---
+
+# 129. DATA MODEL
+
+Create or integrate entities such as:
+
+- FieldPersonnel
+- PersonnelRelationship
+- Skill
+- PersonnelSkill
+- Certification
+- Qualification
+- ServiceEligibility
+- Availability
+- Shift
+- Roster
+- WorkforcePool
+- WorkRequest
+- Assignment
+- AssignmentHistory
+- Dispatch
+- RouteReference
+- FieldVisit
+- CheckIn
+- CheckOut
+- WorkExecution
+- Checklist
+- ChecklistResponse
+- EvidenceReference
+- CustomerConfirmation
+- Exception
+- Reassignment
+- WorkforceRestriction
+- WorkforceCapacity
+- WorkforceForecast
+- PerformanceSnapshot
+- WorkforceAlert
+
+Reuse existing:
+
+- Employee
+- Partner
+- Customer
+- Organization
+- Service
+- Booking
+- Project
+- Order
+- Location
+- Asset
+- Inventory
+- Communication
+- Document
+- Audit
+
+---
+
+# 130. DATA OWNERSHIP
+
+Never duplicate the full employee record.
+
+Never duplicate the full partner record.
+
+Never duplicate the full customer record.
+
+Never duplicate the full service record.
+
+Never duplicate the booking.
+
+Never duplicate the project.
+
+Create references and field-work-specific records.
+
+---
+
+# 131. CRITICAL BUSINESS RULES
+
+1. Field Personnel ≠ Employee automatically.
+2. Contractor ≠ Employee.
+3. Partner Personnel ≠ Click Employee.
+4. Field Workforce ≠ HR.
+5. Field Workforce ≠ Operations.
+6. Field Workforce ≠ Services.
+7. Field Workforce ≠ Bookings.
+8. Field Workforce ≠ Projects.
+9. Field Workforce ≠ Finance.
+10. Assignment ≠ Booking.
+11. Assignment ≠ Service.
+12. Worker completion ≠ final business completion automatically.
+13. Check-in ≠ proof of quality.
+14. GPS presence ≠ proof of work quality.
+15. Customer confirmation ≠ automatic quality approval.
+16. Certification ≠ unlimited eligibility.
+17. Skill ≠ certification.
+18. Self-declared skill ≠ verified qualification.
+19. Availability ≠ permission to perform work.
+20. Location proximity ≠ suitability.
+21. AI recommendation ≠ assignment authorization.
+22. Customer rating ≠ complete performance assessment.
+23. Long working hours ≠ better performance.
+24. Reassignment must preserve history.
+25. Cancellation must preserve assignment history.
+26. Offline completion must not falsely appear synchronized.
+27. Location tracking must be purpose-limited.
+28. Customer private information must be minimized.
+29. Worker private information must be protected.
+30. HR remains source of truth for employment.
+31. Finance remains source of truth for accounting.
+32. Inventory remains source of truth for stock.
+33. Quality remains source of truth for quality decisions.
+34. Trust & Safety remains source of truth for safety/fraud decisions.
+35. Locations remains source of truth for official locations.
+36. Partners remains source of truth for external organization relationships.
+37. Services remains source of truth for service definitions.
+38. Bookings remains source of truth for reservations.
+39. Projects remains source of truth for project governance.
+40. Field Workforce owns the **people + assignment + dispatch + field execution layer**.
+
+---
+
+# 132. EXAMPLE END-TO-END FLOW
+
+## Customer books a service
+
+**Customer**
+
+→
+
+**Booking**
+
+→
+
+**Service Requirement**
+
+→
+
+**Field Work Request**
+
+→
+
+**Skill/Certification Matching**
+
+→
+
+**Availability Check**
+
+→
+
+**Assignment**
+
+→
+
+**Worker Accepts**
+
+→
+
+**Dispatch**
+
+→
+
+**Travel**
+
+→
+
+**Arrival**
+
+→
+
+**Check-In**
+
+→
+
+**Work Execution**
+
+→
+
+**Checklist**
+
+→
+
+**Evidence**
+
+→
+
+**Customer Confirmation**
+
+→
+
+**Quality Verification if required**
+
+→
+
+**Completion**
+
+→
+
+**Service/Order Update**
+
+→
+
+**Finance/Commercial Processing**
+
+→
+
+**Analytics**
+
+---
+
+# 133. EXAMPLE PROJECT FLOW
+
+**Project**
+
+→
+
+**Work Package**
+
+→
+
+**Field Task**
+
+→
+
+**Required Skill**
+
+→
+
+**Personnel Assignment**
+
+→
+
+**Dispatch**
+
+→
+
+**Field Execution**
+
+→
+
+**Evidence**
+
+→
+
+**Supervisor Verification**
+
+→
+
+**Task Completion**
+
+→
+
+**Project Update**
+
+---
+
+# 134. EXAMPLE MAINTENANCE FLOW
+
+**Maintenance Request**
+
+→
+
+**Work Request**
+
+→
+
+**Qualification Check**
+
+→
+
+**Assignment**
+
+→
+
+**Dispatch**
+
+→
+
+**Site Arrival**
+
+→
+
+**Inspection**
+
+→
+
+**Repair**
+
+→
+
+**Parts Reference**
+
+→
+
+**Testing**
+
+→
+
+**Evidence**
+
+→
+
+**Completion**
+
+→
+
+**Quality Verification**
+
+→
+
+**Close**
+
+---
+
+# 135. EXAMPLE PARTNER WORKFORCE FLOW
+
+**Partner Organization**
+
+→
+
+**Partner Personnel**
+
+→
+
+**Qualification**
+
+→
+
+**Service Eligibility**
+
+→
+
+**Available Workforce**
+
+→
+
+**Click Assignment**
+
+→
+
+**Partner Acceptance**
+
+→
+
+**Field Execution**
+
+→
+
+**Completion**
+
+→
+
+**Performance**
+
+→
+
+**Partner Management**
+
+→
+
+**Commercial/Settlement**
+
+Finance remains source of truth for financial settlement.
+
+---
+
+# 136. WORKFORCE ALERTS
+
+Create alerts for:
+
+- No worker available
+- Certification expiring
+- Certification expired
+- Assignment rejected
+- Assignment unaccepted
+- Late arrival
+- SLA risk
+- Worker overloaded
+- Customer unavailable
+- Safety concern
+- Equipment unavailable
+- Missing material
+- Work blocked
+- Rework
+- Excessive travel
+- Route disruption
+
+---
+
+# 137. MANAGEMENT ANALYTICS
+
+Create:
+
+### Workforce Dashboard
+
+- Headcount reference
+- Field workforce
+- Available
+- Utilized
+- Capacity
+- Skill coverage
+
+### Dispatch Dashboard
+
+- Assignment time
+- Acceptance
+- Dispatch
+- Arrival
+- Delays
+
+### Service Dashboard
+
+- Completion
+- SLA
+- Rework
+- Quality
+- Customer experience
+
+### Geographic Dashboard
+
+- Demand
+- Workforce
+- Coverage
+- Response
+
+### Capacity Dashboard
+
+- Required
+- Available
+- Gap
+- Forecast
+
+---
+
+# 138. FIELD WORKFORCE KPIs
+
+Track:
+
+- Assignment acceptance rate
+- Assignment time
+- Dispatch time
+- Arrival time
+- Travel time
+- Work duration
+- On-time completion
+- SLA compliance
+- First-time completion
+- Rework rate
+- Utilization
+- Capacity
+- Skill coverage
+- Certification compliance
+- Safety incidents
+- Customer satisfaction
+- Workforce availability
+- Unassigned work
+- Cancellation due to workforce shortage
+
+---
+
+# 139. AI ANALYTICS
+
+AI may identify:
+
+- Workforce shortage
+- Skill gaps
+- Demand peaks
+- Assignment bottlenecks
+- SLA risk
+- Excess travel
+- Rework patterns
+- Training needs
+- Coverage gaps
+- Capacity imbalance
+
+AI must provide reasoning/reference data where appropriate.
+
+---
+
+# 140. NO SURVEILLANCE-FIRST DESIGN
+
+The system must not become a tool for excessive employee surveillance.
+
+Operational location and activity data should have:
+
+- Clear purpose
+- Appropriate access
+- Retention limits
+- Policy controls
+- Audit
+
+Use workforce data to improve:
+
+- Service
+- Safety
+- Planning
+- Capacity
+- Customer experience
+
+not simply to maximize monitoring.
+
+---
+
+# 141. ADMINISTRATION
+
+Provide configuration for:
+
+- Workforce types
+- Skills
+- Certification
+- Qualification
+- Eligibility
+- Service areas
+- Shift rules
+- Assignment rules
+- Dispatch rules
+- SLA
+- Checklists
+- Completion rules
+- Location rules
+- Safety requirements
+- Workforce statuses
+- Performance metrics
+
+---
+
+# 142. AUDIT REQUIREMENTS
+
+Maintain complete history for:
+
+- Personnel eligibility
+- Certification
+- Assignment
+- Reassignment
+- Dispatch
+- Location event where retained
+- Check-in
+- Completion
+- Verification
+- Override
+- Restriction
+- Schedule changes
+- Manual actions
+
+---
+
+# 143. SECURITY TESTING
+
+Test:
+
+- Unauthorized worker access
+- Cross-partner access
+- Cross-location access
+- Customer data leakage
+- Personnel data leakage
+- Direct URL access
+- API access
+- Search leakage
+- Notification leakage
+- AI leakage
+- Export leakage
+- Evidence leakage
+- Location leakage
+
+---
+
+# 144. ACCEPTANCE TESTS
+
+### Test 1
+
+Worker without required certification:
+
+→ Cannot be assigned.
+
+### Test 2
+
+Expired certification:
+
+→ Assignment blocked or routed for review according to policy.
+
+### Test 3
+
+Worker unavailable:
+
+→ Cannot receive incompatible assignment.
+
+### Test 4
+
+Worker accepts:
+
+→ Assignment becomes accepted.
+
+### Test 5
+
+Worker travels:
+
+→ En-route status.
+
+### Test 6
+
+Worker arrives:
+
+→ Arrival/check-in.
+
+### Test 7
+
+Worker completes work:
+
+→ Completion evidence captured.
+
+### Test 8
+
+Quality fails:
+
+→ Rework workflow.
+
+### Test 9
+
+Worker reassigned:
+
+→ Original assignment history preserved.
+
+### Test 10
+
+Offline worker:
+
+→ Data queued and synchronized later.
+
+### Test 11
+
+Customer:
+
+→ Cannot see private worker data.
+
+### Test 12
+
+Partner:
+
+→ Cannot see another partner's workforce.
+
+### Test 13
+
+AI:
+
+→ Cannot override certification or safety restriction.
+
+### Test 14
+
+HR:
+
+→ Employee data remains in HR.
+
+### Test 15
+
+Finance:
+
+→ Accounting remains in Finance.
+
+---
+
+# 145. SEED DATA
+
+Create realistic synthetic development data:
+
+- 50+ field personnel
+- 10+ teams
+- 20+ skills
+- 20+ certifications
+- 30+ service eligibility records
+- 20+ shifts
+- 100+ work requests
+- 100+ assignments
+- 50+ completed jobs
+- 20+ reassignments
+- 20+ field exceptions
+- 20+ checklists
+- 50+ evidence references
+- 20+ SLA alerts
+
+Use clearly synthetic data.
+
+---
+
+# 146. FINAL SOURCE-OF-TRUTH MODEL
+
+**HR**
+
+→ Employee / employment / leave / payroll / training
+
+**Identity & Permissions**
+
+→ Identity / authentication / access
+
+**Partners & Suppliers**
+
+→ External organization / partner relationship
+
+**Services**
+
+→ Service definition
+
+**Bookings**
+
+→ Booking / appointment / reservation
+
+**Operations**
+
+→ Operational process
+
+**Projects**
+
+→ Project / project work
+
+**Locations**
+
+→ Official location
+
+**Inventory**
+
+→ Stock / materials
+
+**Assets**
+
+→ Equipment / vehicles
+
+**Quality**
+
+→ Quality decision
+
+**Trust, Safety & Fraud**
+
+→ Safety / fraud / protective decisions
+
+**Finance**
+
+→ Accounting / payments / payroll accounting / expenses
+
+**Communications**
+
+→ Calls / messages / communication
+
+**CRM**
+
+→ Customer relationship
+
+**Field Workforce & Service Personnel**
+
+→ **Personnel assignment + workforce capacity + scheduling + dispatch + field execution + field status + field operational performance**
+
+---
+
+# 147. FINAL OPERATING MODEL
+
+## WORKFORCE
+
+**PERSON**
+
+→
+
+**RELATIONSHIP**
+
+→
+
+**SKILL**
+
+→
+
+**CERTIFICATION**
+
+→
+
+**ELIGIBILITY**
+
+→
+
+**AVAILABILITY**
+
+→
+
+**CAPACITY**
+
+## WORK
+
+**REQUEST**
+
+→
+
+**MATCH**
+
+→
+
+**ASSIGN**
+
+→
+
+**ACCEPT**
+
+→
+
+**DISPATCH**
+
+→
+
+**TRAVEL**
+
+→
+
+**ARRIVE**
+
+→
+
+**CHECK-IN**
+
+→
+
+**EXECUTE**
+
+→
+
+**EVIDENCE**
+
+→
+
+**VERIFY**
+
+→
+
+**COMPLETE**
+
+→
+
+**CLOSE**
+
+## IMPROVEMENT
+
+**EXECUTION DATA**
+
+→
+
+**QUALITY**
+
+→
+
+**PERFORMANCE**
+
+→
+
+**ANALYTICS**
+
+→
+
+**FORECAST**
+
+→
+
+**CAPACITY PLANNING**
+
+→
+
+**WORKFORCE IMPROVEMENT**
+
+---
+
+# 148. FINAL CLICK FIELD WORKFORCE ARCHITECTURE
+
+**PEOPLE**
+
+→
+
+**SKILLS**
+
+→
+
+**QUALIFICATIONS**
+
+→
+
+**ELIGIBILITY**
+
+→
+
+**AVAILABILITY**
+
+→
+
+**DEMAND**
+
+→
+
+**CAPACITY**
+
+→
+
+**WORK REQUEST**
+
+→
+
+**MATCHING**
+
+→
+
+**ASSIGNMENT**
+
+→
+
+**DISPATCH**
+
+→
+
+**TRAVEL**
+
+→
+
+**ARRIVAL**
+
+→
+
+**FIELD EXECUTION**
+
+→
+
+**EVIDENCE**
+
+→
+
+**VERIFICATION**
+
+→
+
+**COMPLETION**
+
+→
+
+**QUALITY**
+
+→
+
+**CUSTOMER EXPERIENCE**
+
+→
+
+**PERFORMANCE**
+
+→
+
+**ANALYTICS**
+
+→
+
+**WORKFORCE PLANNING**
+
+---
+
+# 149. FINAL PRINCIPLE
+
+**FIELD WORKFORCE & SERVICE PERSONNEL = THE PEOPLE EXECUTION LAYER OF CLICK'S PHYSICAL OPERATIONS.**
+
+It connects:
+
+**PEOPLE + SKILLS + AVAILABILITY + DEMAND + LOCATION + WORK + DISPATCH + EXECUTION + QUALITY + SAFETY + CUSTOMER EXPERIENCE**
+
+without replacing the specialized systems that own:
+
+**HR + SERVICES + BOOKINGS + OPERATIONS + PROJECTS + FINANCE + QUALITY + TRUST & SAFETY + PARTNERS + INVENTORY + LOCATIONS**
+
+The fundamental rule is:
+
+> **The originating business module owns WHAT the work is. Field Workforce owns WHO performs it, WHEN they perform it, WHERE they perform it, HOW it is dispatched, and WHAT happened during field execution.**
+
+**PLAN → QUALIFY → SCHEDULE → ASSIGN → DISPATCH → EXECUTE → VERIFY → COMPLETE → MEASURE → IMPROVE**

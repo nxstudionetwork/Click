@@ -1,0 +1,771 @@
+# CLICK PARTNER APP — PARTNER TYPE SELECTION
+## Official Partner Type Selection for Click
+
+You are working on the **CLICK PARTNER APP**.
+
+This is the **Partner App**, NOT the Customer App.
+
+The purpose of this screen is to identify **what type of Click partner the user/business is becoming**, based strictly on the services and categories that customers can actually use inside the Click Customer App.
+
+This Partner Type selection is extremely important because it will later determine:
+
+- Partner Home
+- Work/operations
+- Available features
+- Partner navigation
+- Customer requests received
+- Orders/bookings/rides/jobs
+- Partner capabilities
+- Earnings
+- Business OS management
+- Partner analytics
+- Customer ↔ Partner connections
+
+Do not treat this as a cosmetic signup field.
+
+It is a core part of the Click platform architecture.
+
+---
+
+# 1. FIRST INSPECT THE EXISTING PROJECT
+
+Before implementing anything:
+
+1. Inspect the existing Partner App.
+2. Inspect the existing Login → Firebase OTP flow.
+3. Inspect the existing Partner profile/onboarding flow.
+4. Inspect the Customer App if it exists in the same repository/project or is accessible through the existing architecture.
+5. Identify the services/categories already implemented or defined for customers.
+6. Identify existing backend models/API/database structures.
+7. Identify existing Partner Type/Category models if any.
+8. Reuse existing architecture.
+9. Do NOT create duplicate category systems.
+10. Do NOT create a second source of truth.
+
+The **Customer App service categories and the corresponding Partner Types must remain logically connected**.
+
+---
+
+# 2. IMPORTANT: ONLY CUSTOMER-FACING PARTNER TYPES
+
+Do NOT show a giant generic business-category list.
+
+Do NOT add unrelated categories simply because they could theoretically become partners.
+
+The Partner Type selection must contain **only the partner types required to provide the services/features available to customers in the Click Customer App**.
+
+The exact list must be derived from the Click Customer App's actual service structure.
+
+The currently established core examples are:
+
+- Restaurants
+- Drivers / Rides
+- Travel
+- Hotels
+- Parcel / Logistics
+- Cinema / Entertainment
+- Shops / Retail
+- Services
+- Other customer-facing marketplace categories already implemented in Click
+
+Before finalizing the selectable list, inspect the existing Customer App and preserve its actual terminology.
+
+If the Customer App uses a specific name, use that exact name instead of inventing a new one.
+
+---
+
+# 3. DO NOT MIX PARTNER TYPE WITH SUBCATEGORY
+
+Keep the architecture clear.
+
+For example:
+
+### Partner Type
+**Restaurant**
+
+Possible future subcategories/capabilities:
+- Restaurant
+- Cafe
+- Bakery
+- Cloud Kitchen
+- Food Outlet
+
+Another example:
+
+### Partner Type
+**Driver / Rides**
+
+Possible subcategories:
+- Car
+- Auto
+- Bike
+- Other supported ride vehicle
+
+Another:
+
+### Partner Type
+**Travel**
+
+Possible capabilities:
+- Travel booking
+- Tour services
+- Ticket-related services
+- Other supported travel offerings
+
+Do NOT turn every subcategory into a top-level Partner Type.
+
+---
+
+# 4. PARTNER TYPE SELECTION SCREEN
+
+Create a premium onboarding screen.
+
+Header:
+
+**What do you provide on Click?**
+
+Supporting text:
+
+**Choose the service or business type you want to offer to Click customers.**
+
+Make the purpose immediately understandable.
+
+---
+
+# 5. PARTNER TYPE CARDS
+
+Display each available Partner Type as a clean, professional selectable card.
+
+Each card should contain:
+
+- appropriate icon
+- optional category image/visual
+- Partner Type name
+- short description
+- selection indicator
+
+Example:
+
+### 🍽️ Restaurants
+**Accept and manage customer food orders.**
+
+### 🚗 Rides
+**Provide rides and transport services to Click customers.**
+
+### ✈️ Travel
+**Offer travel-related bookings and services.**
+
+### 🏨 Hotels
+**Manage stays, rooms and customer bookings.**
+
+### 📦 Parcel
+**Provide parcel pickup, delivery and logistics services.**
+
+### 🎬 Cinema
+**Manage shows, bookings and customer check-ins.**
+
+### 🛍️ Shops
+**Sell products and manage customer orders.**
+
+### 🛠️ Services
+**Provide customer-requested services through Click.**
+
+Use the actual Click terminology where it already exists.
+
+---
+
+# 6. VISUAL STYLE
+
+This is the **Partner App**, so the design must feel different from the Customer App while still belonging to the Click brand.
+
+Use:
+
+- premium Click branding
+- modern cards
+- clean typography
+- subtle depth
+- polished icons
+- professional imagery
+- smooth selection animations
+- responsive layout
+- clear visual hierarchy
+
+Do NOT make it look like a generic admin dashboard.
+
+Do NOT overuse:
+
+- gradients
+- glassmorphism
+- glowing effects
+- 3D decoration
+- unnecessary animations
+
+The Partner should immediately understand:
+
+> "I am selecting what I provide to customers."
+
+---
+
+# 7. USE REAL CATEGORY VISUALS
+
+Where appropriate, use real high-quality visuals representing the partner type.
+
+Examples:
+
+Restaurants:
+- food preparation
+- restaurant environment
+
+Rides:
+- vehicle/driving
+
+Travel:
+- travel/transport experience
+
+Hotels:
+- hotel/hospitality
+
+Parcel:
+- parcel handling/logistics
+
+Cinema:
+- cinema/theatre
+
+Shops:
+- retail/products
+
+Services:
+- professional service work
+
+Do not use random unrelated stock images.
+
+Do not use AI-generated people pretending to be actual Click partners.
+
+If the existing project already has approved assets, reuse them.
+
+---
+
+# 8. SELECTION BEHAVIOR
+
+Only ONE primary Partner Type should be selected during this onboarding step unless the existing Click architecture explicitly supports multiple partner types.
+
+The selected card should have a clear selected state.
+
+For example:
+
+```text
+┌─────────────────────────────┐
+│ 🍽️                          │
+│ Restaurants                 │
+│ Accept customer food orders │
+│                         ✓   │
+└─────────────────────────────┘
+```
+
+Selection should be obvious but elegant.
+
+---
+
+# 9. CONTINUE BUTTON
+
+At the bottom:
+
+**Continue**
+
+The button should remain disabled until a valid Partner Type is selected.
+
+After selection:
+
+**Continue →**
+
+Proceed to the next Partner onboarding step.
+
+Do not submit the Partner Type only to local browser state.
+
+It must eventually be persisted through the proper backend/onboarding flow.
+
+---
+
+# 10. DATA MODEL
+
+The selected Partner Type must be stored as structured data.
+
+Do NOT store only a display string.
+
+Prefer an architecture similar to:
+
+```text
+partner
+   id
+   firebase_uid
+   partner_type
+   partner_category
+   capabilities
+   status
+   profile
+```
+
+The exact schema must follow the existing project's architecture.
+
+Do not create duplicate Partner models if one already exists.
+
+---
+
+# 11. CUSTOMER ↔ PARTNER CONNECTION
+
+This selection must determine what kind of customer activity this Partner can receive.
+
+For example:
+
+```text
+Customer App
+      │
+      │ Restaurant Order
+      ↓
+Click Backend
+      │
+      ↓
+Restaurant Partners
+      │
+      ↓
+Partner App
+```
+
+And:
+
+```text
+Customer App
+      │
+      │ Ride Request
+      ↓
+Click Backend
+      │
+      ↓
+Eligible Ride Partners
+      │
+      ↓
+Partner App
+```
+
+And:
+
+```text
+Customer App
+      │
+      │ Hotel Booking
+      ↓
+Click Backend
+      │
+      ↓
+Hotel Partners
+      │
+      ↓
+Partner App
+```
+
+The Partner Type is therefore part of the routing/eligibility system.
+
+---
+
+# 12. BUSINESS OS CONNECTION
+
+The same Partner Type must also be available to the Click Business OS.
+
+Business OS should eventually be able to:
+
+- view Partner Type
+- filter Partners by Type
+- verify Partners
+- manage Partner categories
+- manage capabilities
+- manage services
+- monitor transactions
+- view performance
+- manage Partner status
+- manage commissions
+- manage operational workflows
+
+Do not create separate Partner Type definitions for Business OS.
+
+Use the same central data model.
+
+---
+
+# 13. FUTURE CAPABILITY MODEL
+
+Do not make Partner Type overly restrictive.
+
+A Partner Type identifies the primary service/business.
+
+Capabilities can later define exactly what the Partner can do.
+
+For example:
+
+```text
+Partner Type:
+Restaurant
+
+Capabilities:
+- Food Orders
+- Pickup
+- Delivery
+- Dine-in
+```
+
+Or:
+
+```text
+Partner Type:
+Driver
+
+Capabilities:
+- Ride
+- Parcel Delivery
+```
+
+Or:
+
+```text
+Partner Type:
+Hotel
+
+Capabilities:
+- Room Booking
+- Venue Booking
+```
+
+This allows Click to expand without redesigning the Partner identity system.
+
+---
+
+# 14. CATEGORY-SPECIFIC ONBOARDING
+
+After selecting the Partner Type, the next onboarding screens should be dynamically determined.
+
+For example:
+
+### Restaurant
+
+Ask for relevant information such as:
+- restaurant/business name
+- address
+- operating hours
+- food/service information
+- required verification details
+
+### Driver
+
+Ask for:
+- driver information
+- vehicle information
+- service area
+- required verification details
+
+### Hotel
+
+Ask for:
+- hotel name
+- location
+- rooms/venue information
+- operating details
+- required verification
+
+### Travel
+
+Ask for:
+- travel business information
+- services offered
+- operating location
+- required verification
+
+### Parcel
+
+Ask for:
+- logistics/service information
+- operating area
+- vehicle/fleet information if applicable
+- required verification
+
+Do not ask irrelevant questions.
+
+The onboarding flow should adapt to the selected Partner Type.
+
+---
+
+# 15. PARTNER HOME CONNECTION
+
+After onboarding, the Partner Home must also use this Partner Type.
+
+For example:
+
+```text
+Partner Type = Restaurant
+        ↓
+Restaurant Home configuration
+        ↓
+Orders
+Kitchen
+Menu
+Inventory
+Sales
+```
+
+While:
+
+```text
+Partner Type = Driver
+        ↓
+Driver Home configuration
+        ↓
+Ride Requests
+Active Ride
+Availability
+Trips
+Earnings
+```
+
+And:
+
+```text
+Partner Type = Hotel
+        ↓
+Hotel Home configuration
+        ↓
+Bookings
+Rooms
+Check-ins
+Check-outs
+Revenue
+```
+
+The Partner Type must therefore become a core configuration value throughout the Partner App.
+
+---
+
+# 16. DO NOT ALLOW INVALID CATEGORY ACCESS
+
+A Partner should never be able to manually change their Partner Type from the frontend and suddenly gain access to another business's functionality.
+
+Changing Partner Type, where supported, must require the correct backend authorization and potentially Business OS approval.
+
+For example:
+
+A Restaurant Partner must not be able to simply change:
+
+```text
+Restaurant → Driver
+```
+
+and gain access to driver functionality.
+
+The backend must enforce this.
+
+---
+
+# 17. SECURITY
+
+Use Firebase Authentication for identity.
+
+Link:
+
+```text
+Firebase UID
+      ↓
+Click Partner Record
+      ↓
+Partner Type
+      ↓
+Capabilities
+```
+
+Every backend request must verify the authenticated Partner.
+
+Do not trust a frontend-supplied Partner ID or Partner Type.
+
+Do not allow one Partner to access another Partner's information.
+
+---
+
+# 18. RESPONSIVE DESIGN
+
+The selection screen must work correctly on:
+
+- small mobile
+- mobile
+- tablet
+- desktop
+
+Mobile:
+
+Use a clean vertical card layout.
+
+Tablet:
+
+Use 2-column cards where appropriate.
+
+Desktop:
+
+Use a balanced grid without making cards excessively large.
+
+Do not create a desktop-only layout.
+
+---
+
+# 19. ACCESSIBILITY
+
+Ensure:
+
+- selectable cards are keyboard accessible
+- proper focus states
+- clear selected state
+- screen-reader labels
+- sufficient contrast
+- touch-friendly controls
+- no information conveyed only by color
+
+---
+
+# 20. LOADING / ERROR STATES
+
+If the Partner Type list is loaded from the backend/configuration:
+
+Show proper loading state.
+
+If it fails:
+
+**Couldn't load partner types.**
+
+**Try again**
+
+Do not silently show an empty screen.
+
+If the selected Partner Type cannot be saved:
+
+Show a useful error and allow retry.
+
+Never show fake success.
+
+---
+
+# 21. IMPORTANT ARCHITECTURE RULE
+
+The Customer App should remain the source of truth for:
+
+> What services customers can actually access.
+
+The Partner App should provide the corresponding:
+
+> Partner types required to deliver those services.
+
+The Business OS should manage:
+
+> Partners + services + operations + platform administration.
+
+Therefore:
+
+```text
+                  CLICK PLATFORM
+                       │
+              ┌────────┴────────┐
+              │                 │
+        CUSTOMER APP       PARTNER APP
+              │                 │
+       What customers      Who provides
+          can use           those services
+              │                 │
+              └────────┬────────┘
+                       │
+                 CLICK BACKEND
+                       │
+                BUSINESS OS
+```
+
+Keep these relationships consistent.
+
+---
+
+# 22. DO NOT ADD UNRELATED PARTNER TYPES
+
+Do NOT add categories merely because they are common in other marketplace applications.
+
+For example, do not automatically add:
+
+- Gym
+- School
+- Clinic
+- Electrician
+- Plumber
+- Beauty salon
+- Fitness trainer
+- Agriculture
+- Consultant
+- etc.
+
+unless that service actually exists as a customer-facing Click service.
+
+If Click later introduces such a service, Business OS should be able to add/enable the corresponding Partner Type and capability.
+
+---
+
+# 23. FINAL VALIDATION
+
+After implementing the Partner Type Selection:
+
+Verify that:
+
+1. Only valid Click customer-facing Partner Types appear.
+2. Each Partner Type has correct terminology.
+3. Each Partner Type has a unique internal identifier.
+4. Selection works.
+5. Continue works.
+6. Selected type is persisted correctly.
+7. Firebase UID remains linked to the Partner record.
+8. Partner Home can read the selected type.
+9. Category-specific features can use the selected type.
+10. Customer requests can be routed according to the type/capability.
+11. Business OS can identify the Partner Type.
+12. No duplicate category systems were created.
+13. No existing Login/OTP functionality was broken.
+14. Mobile/tablet/desktop layouts work correctly.
+15. No fake production data was introduced.
+16. No console/runtime errors remain.
+
+---
+
+# 24. FINAL EXPECTED FLOW
+
+The Partner onboarding should ultimately follow:
+
+```text
+LOGIN
+   ↓
+FIREBASE OTP
+   ↓
+IDENTIFY EXISTING / NEW PARTNER
+   ↓
+PARTNER TYPE SELECTION
+   ↓
+CATEGORY-SPECIFIC INFORMATION
+   ↓
+LOCATION / BUSINESS DETAILS
+   ↓
+VERIFICATION
+   ↓
+PARTNER ID
+   ↓
+PARTNER PROFILE / PARTNER CARD
+   ↓
+PARTNER HOME
+   ↓
+CATEGORY-SPECIFIC WORK
+```
+
+The most important rule is:
+
+**Do not treat Partner Type as just a UI selection.**
+
+It is a core platform relationship connecting:
+
+**Customer App → Click Backend → Partner App → Business OS**
+
+Implement it using the existing project architecture and make it production-ready.

@@ -1,0 +1,3445 @@
+# BUSINESS OS — CLICK TRUST, SAFETY & FRAUD
+## Complete Production-Ready Enterprise Trust, Safety, Fraud Prevention, Abuse Detection & Investigation Module
+
+Build the **Trust, Safety & Fraud** module inside Click Business OS as a complete, enterprise-grade protection and risk-decision system.
+
+This must NOT be a simple fraud dashboard.
+
+It must operate as Click's centralized system for:
+
+- Trust management
+- Fraud prevention
+- Fraud detection
+- Abuse prevention
+- Safety operations
+- User protection
+- Partner/merchant protection
+- Marketplace integrity
+- Transaction risk
+- Account abuse
+- Payment abuse
+- Promotion abuse
+- Refund abuse
+- Chargeback abuse
+- Identity abuse
+- Fake account detection
+- Account takeover detection
+- Bot/automation abuse
+- Collusion detection
+- Review/rating manipulation
+- Marketplace manipulation
+- Booking abuse
+- Service abuse
+- Communication abuse
+- Harassment/safety escalation
+- Suspicious activity detection
+- Risk scoring
+- Rules
+- Risk signals
+- Case management
+- Investigations
+- Evidence
+- Holds
+- Restrictions
+- Appeals
+- Recovery
+- Fraud loss analysis
+- Safety incidents
+- Trust metrics
+- Fraud analytics
+- Safety analytics
+- Risk intelligence
+- Automated protection
+- Human review
+- Auditability
+
+The system must protect Click without unnecessarily blocking legitimate customers, partners, merchants, employees, suppliers, or transactions.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before coding anything, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- API architecture
+- Authentication
+- Identity
+- Customer accounts
+- Partner accounts
+- Merchant accounts
+- Employee accounts
+- Organization
+- Roles
+- Permissions
+- Finance
+- Payments
+- Sales & Commerce
+- CRM
+- Marketing
+- Ads
+- Loyalty
+- Gift Cards
+- Bookings
+- Services
+- Orders
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Customer Support
+- Communications
+- Content & Media
+- Website & Digital Platforms
+- Analytics & BI
+- AI & Automation
+- Risk, Compliance & Security
+- Legal
+- Audit
+- Projects
+- Locations
+- Notifications
+- Search
+- Documents
+- Storage
+- Payment providers
+- Authentication providers
+- Maps/location integrations
+- Device/session systems
+- Webhooks
+- Event infrastructure
+- Monitoring
+- Existing fraud systems
+- Existing safety systems
+
+Understand what already exists.
+
+Reuse existing systems.
+
+DO NOT create duplicate:
+
+- Authentication
+- Customer identity
+- Partner identity
+- Employee identity
+- Organization
+- Roles
+- Permissions
+- Payment ledger
+- Accounting
+- Customer profile
+- Support cases
+- Audit
+- Notifications
+- Communications
+- Analytics
+- Document storage
+- Search
+- AI infrastructure
+- Risk infrastructure where already available
+
+---
+
+# 2. CORE PURPOSE
+
+Trust, Safety & Fraud answers:
+
+> **Can Click trust this identity, account, organization, transaction, interaction, activity, device, relationship, or event — and what protective action should happen when something appears unsafe, abusive, fraudulent, or suspicious?**
+
+Core lifecycle:
+
+**IDENTIFY → SIGNAL → ASSESS → SCORE → DETECT → PREVENT → REVIEW → INVESTIGATE → ACT → APPEAL → RESOLVE → LEARN → IMPROVE**
+
+For safety:
+
+**REPORT → TRIAGE → PROTECT → INVESTIGATE → RESOLVE → FOLLOW-UP → LEARN**
+
+---
+
+# 3. MOST IMPORTANT ARCHITECTURAL BOUNDARY
+
+### Trust, Safety & Fraud owns:
+
+- Fraud detection
+- Fraud prevention
+- Abuse detection
+- Trust signals
+- Risk signals
+- Fraud/risk scoring
+- Safety signals
+- Safety cases
+- Fraud cases
+- Investigations
+- Evidence
+- Rules
+- Detection models
+- Risk decisions
+- Protective actions
+- Holds
+- Restrictions
+- Suspensions
+- Verification challenges
+- Appeals
+- Fraud recovery workflows
+- Safety escalation
+- Fraud analytics
+- Safety analytics
+- Trust intelligence
+
+### Risk, Compliance & Security owns:
+
+- Enterprise risk
+- Security governance
+- Security controls
+- Compliance programs
+- Regulatory risk
+- Security incidents
+- Enterprise policies
+
+### Finance owns:
+
+- Accounting
+- Financial ledger
+- Official payment accounting
+- Refund accounting
+- Chargeback accounting
+- Settlement accounting
+
+### Identity & Permissions owns:
+
+- Identity
+- Authentication
+- Authorization
+- Roles
+- Permissions
+
+### Customer Support owns:
+
+- Customer service cases
+
+Trust, Safety & Fraud may create or link protective/fraud/safety cases, but must not duplicate the entire support system.
+
+---
+
+# 4. TRUST, SAFETY & FRAUD COMMAND CENTER
+
+Create:
+
+## Trust, Safety & Fraud Home
+
+Display:
+
+- Trust health
+- Safety health
+- Fraud health
+- Active fraud cases
+- Active safety cases
+- Critical alerts
+- High-risk transactions
+- Suspicious accounts
+- Suspicious partners
+- Suspicious merchants
+- Suspicious devices
+- Account takeover alerts
+- Payment fraud alerts
+- Promotion abuse
+- Refund abuse
+- Chargeback trends
+- Booking abuse
+- Marketplace abuse
+- Communication abuse
+- Review manipulation
+- Bot activity
+- Coordinated activity
+- Current holds
+- Current restrictions
+- Appeals
+- Investigation backlog
+- Fraud losses
+- Prevented losses
+- False-positive rate
+- Detection rate
+- Safety response SLA
+- Fraud investigation SLA
+
+Do not expose sensitive case details to unauthorized users.
+
+---
+
+# 5. TRUST CENTER
+
+Create a dedicated Trust area.
+
+Support:
+
+- Trust signals
+- Identity trust
+- Account trust
+- Partner trust
+- Merchant trust
+- Transaction trust
+- Device trust
+- Interaction trust
+- Marketplace trust
+- Reputation signals
+- Verification status
+- Trust history
+- Trust changes
+- Risk factors
+
+Do NOT reduce trust to one unexplained number.
+
+Where a trust score exists, show:
+
+- Score
+- Factors
+- Confidence
+- Time
+- Source
+- Model/rule version
+- Explanation appropriate to the viewer
+
+---
+
+# 6. TRUST SIGNALS
+
+Possible signals include:
+
+- Account age
+- Verification status
+- Authentication strength
+- Device history
+- Session behavior
+- Login anomalies
+- Payment behavior
+- Order behavior
+- Booking behavior
+- Refund behavior
+- Chargeback behavior
+- Promotion behavior
+- Location consistency
+- Velocity
+- Interaction patterns
+- Partner history
+- Merchant history
+- Service completion history
+- Dispute history
+- Abuse history
+- Confirmed fraud history
+
+Do NOT use protected or sensitive attributes improperly.
+
+Trust signals must be lawful, explainable where required, and governed.
+
+---
+
+# 7. FRAUD COMMAND CENTER
+
+Create:
+
+- Fraud Overview
+- Live Risk Alerts
+- High-Risk Transactions
+- Suspicious Accounts
+- Suspicious Devices
+- Suspicious Payments
+- Payment Abuse
+- Refund Abuse
+- Chargeback Abuse
+- Promotion Abuse
+- Marketplace Fraud
+- Booking Fraud
+- Service Fraud
+- Identity Fraud
+- Account Takeover
+- Collusion
+- Synthetic/Coordinated Activity
+- Investigations
+- Fraud Cases
+- Recovery
+- Analytics
+
+---
+
+# 8. SAFETY COMMAND CENTER
+
+Create:
+
+- Safety Overview
+- Active Safety Alerts
+- Safety Reports
+- Customer Safety
+- Partner Safety
+- Merchant Safety
+- Employee Safety
+- Service Safety
+- Communication Safety
+- Location/Trip Safety where applicable
+- Threat Escalations
+- Critical Incidents
+- Protective Actions
+- Investigations
+- Follow-Up
+- Safety Analytics
+
+---
+
+# 9. TRUST & SAFETY OBJECT MODEL
+
+Every important event should be traceable.
+
+Create records such as:
+
+### Trust Signal
+
+- Signal ID
+- Entity
+- Signal type
+- Source
+- Value
+- Timestamp
+- Confidence
+- Expiry
+- Version
+
+### Risk Assessment
+
+- Assessment ID
+- Entity
+- Context
+- Risk score
+- Factors
+- Rule/model
+- Decision
+- Timestamp
+- Version
+
+### Fraud Alert
+
+- Alert ID
+- Entity
+- Trigger
+- Severity
+- Status
+- Evidence
+- Owner
+- Created
+- Resolved
+
+### Safety Report
+
+- Report ID
+- Reporter
+- Subject
+- Context
+- Severity
+- Description
+- Evidence
+- Status
+- Assigned team
+- Action
+- Resolution
+
+---
+
+# 10. RISK SCORE
+
+Support configurable risk scoring.
+
+Example dimensions:
+
+- Identity risk
+- Account risk
+- Payment risk
+- Transaction risk
+- Device risk
+- Behavior risk
+- Promotion risk
+- Booking risk
+- Partner risk
+- Marketplace risk
+- Safety risk
+
+Risk scoring must be contextual.
+
+The same account may have:
+
+- Low account risk
+- High transaction risk
+- Medium payment risk
+- Low safety risk
+
+Do NOT use one global number for everything.
+
+---
+
+# 11. RISK DECISION
+
+Support decisions such as:
+
+- Allow
+- Allow with monitoring
+- Step-up verification
+- Manual review
+- Hold
+- Limit
+- Decline
+- Cancel
+- Restrict
+- Suspend
+- Escalate
+- Block
+
+Risk decisions must have reasons and audit trails.
+
+---
+
+# 12. RISK DECISION LIFECYCLE
+
+**EVENT**
+
+→
+
+**SIGNALS**
+
+→
+
+**RISK ASSESSMENT**
+
+→
+
+**DECISION**
+
+→
+
+**ACTION**
+
+→
+
+**MONITOR**
+
+→
+
+**REVIEW**
+
+→
+
+**RESOLVE**
+
+---
+
+# 13. REAL-TIME RISK
+
+Where technically appropriate, support real-time evaluation for:
+
+- Login
+- Signup
+- OTP verification
+- Payment
+- Checkout
+- Order
+- Booking
+- Refund
+- Coupon
+- Gift card
+- Loyalty
+- Partner onboarding
+- Merchant onboarding
+- Account changes
+- Bank/payment changes
+- High-risk actions
+
+Real-time decisions must be performant.
+
+---
+
+# 14. VELOCITY CONTROLS
+
+Detect abnormal frequency:
+
+- Login attempts
+- OTP requests
+- OTP failures
+- Account creation
+- Payments
+- Orders
+- Bookings
+- Refund requests
+- Coupon use
+- Gift card activity
+- Loyalty redemptions
+- Partner applications
+- Reviews
+- Support requests
+
+Use configurable windows.
+
+Example:
+
+- Per minute
+- Per hour
+- Per day
+- Rolling period
+
+---
+
+# 15. ACCOUNT ABUSE
+
+Detect:
+
+- Fake accounts
+- Duplicate accounts
+- Account farming
+- Credential abuse
+- OTP abuse
+- Referral farming
+- Promotion farming
+- Multi-account abuse
+- Dormant account takeover
+- Suspicious profile changes
+
+Do not automatically ban solely from weak signals.
+
+---
+
+# 16. ACCOUNT TAKEOVER
+
+Monitor:
+
+- New device
+- New location
+- Password/credential change
+- Phone change
+- Email change
+- Payment method change
+- Address change
+- Unusual login
+- Impossible/abnormal session behavior
+- High-value action after login
+
+Protect with:
+
+- Step-up verification
+- Temporary hold
+- Session revocation
+- Account lock
+- User notification
+- Manual review
+
+---
+
+# 17. IDENTITY FRAUD
+
+Support detection of:
+
+- Duplicate identity
+- Fake identity
+- Synthetic identity
+- Stolen identity indicators
+- Verification inconsistencies
+- Suspicious identity changes
+
+Identity verification itself should integrate with the Identity/Verification system.
+
+Do not duplicate identity records.
+
+---
+
+# 18. PAYMENT FRAUD
+
+Detect:
+
+- Card testing
+- Rapid payment attempts
+- Multiple cards on one account
+- One card across suspicious accounts
+- Abnormal payment patterns
+- Payment instrument mismatch
+- High-risk transactions
+- Suspicious refunds
+- Payment reversal patterns
+
+Finance and payment providers remain financial sources of truth.
+
+---
+
+# 19. REFUND ABUSE
+
+Detect:
+
+- Repeated refund requests
+- Excessive refunds
+- Refund immediately after purchase
+- Refund farming
+- Repeated “not received” claims
+- Suspicious refund destination changes
+- Refund velocity
+- Cross-account refund patterns
+
+Do not automatically deny legitimate customers.
+
+---
+
+# 20. CHARGEBACK ABUSE
+
+Track:
+
+- Chargeback rate
+- Reason
+- Transaction
+- Customer
+- Payment method
+- Partner/merchant
+- Evidence
+- Representment status
+- Recovery
+- Financial impact
+
+Finance owns official financial records.
+
+---
+
+# 21. PROMOTION ABUSE
+
+Protect:
+
+- Coupons
+- Referral bonuses
+- Signup bonuses
+- First-order discounts
+- Cashback
+- Promotional credits
+
+Detect:
+
+- Multi-account farming
+- Referral loops
+- Self-referrals
+- Device/account networks
+- Coupon stacking abuse
+- Automated redemption
+- Geographic anomalies
+
+---
+
+# 22. GIFT CARD FRAUD
+
+Integrate with Loyalty/Rewards/Gift Cards.
+
+Detect:
+
+- Bulk creation abuse
+- Suspicious purchase patterns
+- Stolen gift card usage
+- Rapid redemption
+- Account takeover
+- Gift card draining
+- Resale abuse
+- Balance manipulation
+
+Never modify gift card balances directly outside the owning ledger/system.
+
+---
+
+# 23. LOYALTY ABUSE
+
+Detect:
+
+- Point farming
+- Referral abuse
+- Fake transactions
+- Self-referrals
+- Multi-account farming
+- Reward manipulation
+- Suspicious redemptions
+
+Loyalty owns the official points/reward ledger.
+
+---
+
+# 24. BOOKING ABUSE
+
+Detect:
+
+- Fake bookings
+- Slot hoarding
+- Repeated cancellation abuse
+- No-show abuse
+- Reservation farming
+- Automated booking
+- Capacity manipulation
+- Suspicious group bookings
+
+Bookings remains source of truth for reservations.
+
+---
+
+# 25. MARKETPLACE FRAUD
+
+Protect:
+
+- Customers
+- Partners
+- Merchants
+- Service providers
+- Click
+
+Detect:
+
+- Fake sellers
+- Fake listings
+- Counterfeit indicators
+- Off-platform transaction attempts
+- Manipulated ratings
+- Fake reviews
+- Payment diversion
+- Delivery manipulation
+- Order fraud
+- Collusion
+
+---
+
+# 26. PARTNER / MERCHANT TRUST
+
+Support trust profiles for:
+
+- Partner
+- Merchant
+- Service provider
+- Driver/operator
+- Restaurant
+- Business
+- Seller
+
+Signals:
+
+- Verification
+- Tenure
+- Complaint history
+- Quality history
+- Cancellation
+- Fraud history
+- Fulfillment
+- Dispute history
+- Customer reports
+- Policy violations
+
+Do not automatically treat low performance as fraud.
+
+---
+
+# 27. PARTNER FRAUD
+
+Detect:
+
+- Fake partner accounts
+- Duplicate businesses
+- Collusive accounts
+- Fake transactions
+- Self-orders
+- Incentive manipulation
+- Commission manipulation
+- Fake bookings
+- Fake reviews
+- Customer/partner collusion
+- Settlement manipulation
+
+Partner Management remains the source of truth for partner relationships.
+
+---
+
+# 28. COLLUSION DETECTION
+
+Detect suspicious relationships between:
+
+- Customer ↔ Partner
+- Customer ↔ Merchant
+- Partner ↔ Partner
+- Customer ↔ Customer
+- Employee ↔ Partner
+- Employee ↔ Customer
+- Merchant ↔ Merchant
+
+Signals may include:
+
+- Shared devices
+- Shared payment instruments
+- Repeated addresses
+- Unusual transaction patterns
+- Referral relationships
+- Repeated interactions
+- Coordinated behavior
+
+Treat these as signals, not automatic proof.
+
+---
+
+# 29. REVIEW & RATING FRAUD
+
+Detect:
+
+- Review bombing
+- Fake reviews
+- Coordinated ratings
+- Incentivized manipulation
+- Duplicate reviews
+- Bot reviews
+- Review exchange
+
+Do not automatically delete legitimate negative reviews.
+
+---
+
+# 30. COMMUNICATION ABUSE
+
+Protect:
+
+- Customers
+- Partners
+- Employees
+
+Detect:
+
+- Spam
+- Harassment
+- Threats
+- Phishing
+- Scam attempts
+- Repeated unwanted contact
+- Malicious links
+- Account impersonation
+
+Integrate with Communications and Support.
+
+---
+
+# 31. SAFETY REPORTING
+
+Allow authorized users to report:
+
+- Harassment
+- Threats
+- Violence concerns
+- Unsafe behavior
+- Fraud
+- Scam
+- Suspicious activity
+- Property damage
+- Service safety issue
+- Driver/operator concern
+- Partner concern
+- Customer concern
+- Workplace safety concern
+
+Provide clear emergency escalation where applicable.
+
+---
+
+# 32. SAFETY REPORT FLOW
+
+**REPORT**
+
+→
+
+**ACKNOWLEDGE**
+
+→
+
+**TRIAGE**
+
+→
+
+**SEVERITY**
+
+→
+
+**PROTECT**
+
+→
+
+**ASSIGN**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ACTION**
+
+→
+
+**FOLLOW-UP**
+
+→
+
+**RESOLVE**
+
+→
+
+**LEARN**
+
+---
+
+# 33. SAFETY SEVERITY
+
+Use configurable levels:
+
+### Critical
+
+Immediate serious danger.
+
+### High
+
+Significant safety risk.
+
+### Medium
+
+Meaningful concern requiring investigation.
+
+### Low
+
+Non-critical report.
+
+Severity must be determined using documented criteria.
+
+---
+
+# 34. PROTECTIVE ACTIONS
+
+Possible actions:
+
+- Contact user
+- Restrict interaction
+- Suspend account
+- Pause transaction
+- Hold booking
+- Restrict partner
+- Escalate to specialist
+- Notify authorized safety team
+- Preserve evidence
+- Reassign service
+- Cancel where policy allows
+- Trigger emergency process
+
+Do not invent emergency powers that Click cannot legally or operationally exercise.
+
+---
+
+# 35. EMERGENCY ESCALATION
+
+Critical safety events require:
+
+- Immediate escalation
+- Dedicated queue
+- Clear ownership
+- Timestamp
+- Response SLA
+- Communication procedure
+- Evidence preservation
+- Follow-up
+
+Where an immediate physical emergency exists, the system should direct the user to appropriate local emergency services rather than pretending Click can replace them.
+
+---
+
+# 36. FRAUD CASE MANAGEMENT
+
+Each case should include:
+
+- Case ID
+- Case type
+- Severity
+- Subject
+- Related entities
+- Trigger
+- Signals
+- Evidence
+- Timeline
+- Investigator
+- Actions
+- Decisions
+- Notes
+- Communication
+- Outcome
+- Recovery
+- Appeal
+- Closure reason
+
+---
+
+# 37. INVESTIGATION WORKSPACE
+
+Investigators should see:
+
+- Entity profile
+- Risk history
+- Transaction history
+- Device relationships
+- Account relationships
+- Alerts
+- Cases
+- Evidence
+- Timeline
+- Previous decisions
+- Appeals
+- Related entities
+
+Access must be strictly permission-controlled.
+
+---
+
+# 38. EVIDENCE MANAGEMENT
+
+Support:
+
+- Transaction records
+- Screenshots
+- Documents
+- Communication records
+- Call references
+- Device signals
+- Authentication events
+- Payment references
+- Booking references
+- Order references
+- Partner records
+- Audit records
+
+Preserve original evidence.
+
+Do not silently modify evidence.
+
+---
+
+# 39. EVIDENCE CHAIN
+
+Track:
+
+- Evidence ID
+- Source
+- Timestamp
+- Collector
+- Hash/integrity reference where appropriate
+- Related case
+- Access
+- Changes
+- Retention
+
+---
+
+# 40. CASE STATUS
+
+Support:
+
+- New
+- Triage
+- Assigned
+- Investigating
+- Awaiting Information
+- Action Required
+- Action Taken
+- Appeal
+- Resolved
+- Closed
+- Reopened
+
+---
+
+# 41. CASE ASSIGNMENT
+
+Support:
+
+- Team
+- Investigator
+- Skill
+- Region
+- Severity
+- Workload
+- SLA
+
+---
+
+# 42. SLA
+
+Track:
+
+- Detection time
+- Assignment time
+- First response
+- Investigation start
+- Action time
+- Resolution
+- Follow-up
+
+Critical safety cases should have stricter SLAs.
+
+---
+
+# 43. FRAUD RULE ENGINE
+
+Support configurable rules.
+
+Example:
+
+**IF**
+
+high transaction value
+
+AND
+
+new account
+
+AND
+
+abnormal device activity
+
+**THEN**
+
+step-up verification / manual review.
+
+Rules must be:
+
+- Versioned
+- Tested
+- Approved
+- Audited
+- Environment-controlled
+
+---
+
+# 44. RULE MANAGEMENT
+
+Each rule requires:
+
+- Rule ID
+- Name
+- Purpose
+- Condition
+- Action
+- Severity
+- Owner
+- Version
+- Effective date
+- Expiry/review date
+- Approval
+- Test results
+
+---
+
+# 45. RULE TESTING
+
+Before production:
+
+- Historical replay
+- Test scenarios
+- False-positive analysis
+- False-negative analysis
+- Performance testing
+- Impact analysis
+
+---
+
+# 46. MODEL MANAGEMENT
+
+Where ML/AI models are used, track:
+
+- Model
+- Version
+- Purpose
+- Training/reference data
+- Owner
+- Evaluation
+- Precision
+- Recall
+- False-positive rate
+- False-negative rate
+- Drift
+- Approval
+- Deployment
+- Retirement
+
+---
+
+# 47. AI FRAUD DETECTION
+
+AI may help:
+
+- Detect anomalies
+- Identify patterns
+- Cluster suspicious activity
+- Prioritize cases
+- Summarize investigations
+- Detect relationships
+- Suggest rules
+- Identify coordinated behavior
+- Forecast fraud trends
+
+AI must not automatically determine guilt.
+
+---
+
+# 48. AI SAFETY ASSISTANT
+
+AI may:
+
+- Summarize safety reports
+- Classify reports for triage
+- Detect duplicate reports
+- Identify urgency signals
+- Recommend escalation
+- Summarize evidence
+- Suggest follow-up questions
+- Detect patterns
+
+AI must not independently make irreversible safety decisions in high-impact situations.
+
+---
+
+# 49. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Ban users permanently
+- Declare someone a criminal
+- Declare someone fraudulent as a final legal conclusion
+- Make emergency decisions without human governance where required
+- Expose private evidence
+- Reveal protected data
+- Change financial records
+- Release funds
+- Modify permissions
+- Delete cases
+- Delete evidence
+- Suppress safety reports
+- Override appeals
+- Bypass verification
+- Disable fraud controls
+
+**AI recommendation ≠ final decision.**
+
+---
+
+# 50. HUMAN REVIEW
+
+Require human review for configurable high-impact actions such as:
+
+- Permanent account termination
+- High-value financial holds
+- Critical partner suspension
+- Major merchant restriction
+- Serious safety action
+- Legal escalation
+- High-confidence fraud conclusion
+- Large recovery action
+
+---
+
+# 51. STEP-UP VERIFICATION
+
+Support:
+
+- OTP
+- MFA
+- Identity verification
+- Device verification
+- Payment verification
+- Additional confirmation
+
+Do not unnecessarily add friction to low-risk activity.
+
+---
+
+# 52. HOLDS
+
+Support temporary holds on:
+
+- Transactions
+- Orders
+- Refunds
+- Withdrawals
+- Payouts
+- Bookings
+- Promotions
+- Partner onboarding
+
+A hold must have:
+
+- Reason
+- Owner
+- Start
+- Expiry/review
+- Status
+- Audit
+
+---
+
+# 53. RESTRICTIONS
+
+Support scoped restrictions:
+
+- Account
+- Payment
+- Promotion
+- Booking
+- Marketplace
+- Communication
+- Partner capability
+- Merchant capability
+
+Avoid unnecessarily blocking unrelated services.
+
+---
+
+# 54. SUSPENSION
+
+Suspension must be distinct from deletion.
+
+Preserve:
+
+- Account
+- History
+- Evidence
+- Transactions
+- Cases
+- Audit
+
+---
+
+# 55. APPEALS
+
+Users/partners must be able to appeal eligible decisions.
+
+Appeal includes:
+
+- Decision
+- Reason
+- Submitted by
+- Evidence
+- Review
+- Decision
+- Reviewer
+- Timestamp
+
+---
+
+# 56. APPEAL OUTCOMES
+
+- Confirmed
+- Modified
+- Reversed
+- Escalated
+- More information required
+
+---
+
+# 57. FALSE POSITIVE MANAGEMENT
+
+Track:
+
+- Blocked legitimate activity
+- Incorrect alerts
+- Incorrect holds
+- Incorrect suspensions
+- Incorrect model predictions
+- Incorrect rules
+
+Use this data to improve detection.
+
+---
+
+# 58. FRAUD LOSS
+
+Track:
+
+- Attempted fraud
+- Prevented fraud
+- Confirmed fraud
+- Actual loss
+- Recovered loss
+- Unrecoverable loss
+- Prevention value
+
+Do not count prevented fraud as accounting revenue.
+
+---
+
+# 59. FRAUD ECONOMICS
+
+Metrics:
+
+- Fraud rate
+- Fraud loss rate
+- Fraud prevention rate
+- Detection rate
+- False-positive rate
+- Cost per investigation
+- Recovery rate
+- Chargeback rate
+- Abuse rate
+- Manual review rate
+
+---
+
+# 60. SAFETY METRICS
+
+Track:
+
+- Reports
+- Critical reports
+- Response time
+- Resolution time
+- Repeat incidents
+- Safety complaints
+- Escalations
+- Protective actions
+- Follow-up completion
+
+Do not treat fewer reports automatically as better safety.
+
+---
+
+# 61. TRUST METRICS
+
+Track:
+
+- Verified accounts
+- Verification success
+- Account integrity
+- Partner trust
+- Merchant trust
+- Transaction trust
+- Dispute rate
+- Fraud rate
+- Safety incidents
+- Repeat abuse
+- Appeal reversal rate
+
+---
+
+# 62. DEVICE INTELLIGENCE
+
+Where legally and technically appropriate:
+
+- Device ID/reference
+- Device history
+- Account associations
+- Risk signals
+- Session history
+- Anomaly signals
+
+Protect device information as sensitive security data.
+
+---
+
+# 63. NETWORK ANALYSIS
+
+Support relationship analysis across:
+
+- Accounts
+- Devices
+- Payment references
+- Addresses
+- Partners
+- Merchants
+- Transactions
+- Bookings
+- Promotions
+
+Use graphs/network views for authorized investigators.
+
+---
+
+# 64. COORDINATED ABUSE
+
+Detect patterns such as:
+
+- Account clusters
+- Shared devices
+- Shared payment methods
+- Shared addresses
+- Coordinated orders
+- Coordinated reviews
+- Referral rings
+- Promotion rings
+
+Do not treat shared household/location information as proof of wrongdoing.
+
+---
+
+# 65. BOT / AUTOMATION ABUSE
+
+Detect:
+
+- Excessive requests
+- Automation patterns
+- Credential stuffing
+- Scraping
+- Checkout automation
+- Booking automation
+- Coupon automation
+- Account farming
+
+Use:
+
+- Rate limits
+- CAPTCHA/challenges where appropriate
+- Bot detection
+- WAF
+- Device/session controls
+
+---
+
+# 66. PHISHING / SCAM PROTECTION
+
+Monitor:
+
+- Suspicious links
+- Impersonation
+- Fake Click communications
+- Fake partner communications
+- Payment redirection
+- Off-platform payment requests
+
+Communications owns communication delivery.
+
+Trust & Safety owns abuse detection and response.
+
+---
+
+# 67. OFF-PLATFORM ABUSE
+
+Detect attempts to move transactions outside Click when prohibited by legitimate platform policy:
+
+- Phone/email sharing
+- Payment redirection
+- Fake links
+- External payment requests
+
+Do not prohibit legitimate communication where policy allows it.
+
+---
+
+# 68. CUSTOMER PROTECTION
+
+Protect against:
+
+- Fraudulent sellers
+- Fake services
+- Payment fraud
+- Scam messages
+- Account takeover
+- Unsafe interactions
+- Fake reviews
+- Misleading transactions
+
+---
+
+# 69. PARTNER PROTECTION
+
+Protect partners from:
+
+- Fraudulent customers
+- Chargeback abuse
+- Fake bookings
+- Fake complaints
+- Harassment
+- Payment abuse
+- Review manipulation
+
+---
+
+# 70. EMPLOYEE PROTECTION
+
+Protect employees from:
+
+- Threats
+- Harassment
+- Fraud attempts
+- Account abuse
+- Social engineering
+
+Integrate with HR, Security and Communications.
+
+---
+
+# 71. MERCHANT PROTECTION
+
+Protect merchants against:
+
+- Fake orders
+- Payment abuse
+- Refund abuse
+- Review manipulation
+- Competitor abuse
+- Coordinated fraud
+
+---
+
+# 72. MARKETPLACE INTEGRITY
+
+Monitor:
+
+- Seller quality
+- Fake listings
+- Fake transactions
+- Price manipulation
+- Review manipulation
+- Search manipulation
+- Sponsored placement abuse
+- Collusion
+
+Ads & Sponsored Marketplace remains owner of ad inventory and commercial advertising.
+
+---
+
+# 73. SAFETY BY SERVICE TYPE
+
+Create configurable safety controls for:
+
+- Ride
+- Food
+- Services
+- Parcel
+- Hotels
+- Travel
+- Cinema
+- Events
+- Home services
+- Marketplace
+- Delivery
+- Business services
+
+Do not force the same safety workflow onto every service.
+
+---
+
+# 74. RIDE / TRAVEL SAFETY WHERE APPLICABLE
+
+Where Click operates transportation-related services, support appropriate features such as:
+
+- Trip safety references
+- Driver/partner verification
+- Emergency assistance
+- Trip sharing
+- Route anomaly detection
+- Unsafe behavior reports
+- Driver/customer reports
+
+Do not claim Click can provide emergency response beyond its actual operational capabilities.
+
+---
+
+# 75. LOCATION-BASED RISK
+
+Where lawful and necessary:
+
+- Unusual location
+- Impossible travel
+- Location mismatch
+- High-risk activity region
+- Service area anomalies
+
+Location is a signal, not proof of fraud.
+
+---
+
+# 76. CUSTOMER SUPPORT INTEGRATION
+
+Support may see authorized:
+
+- Fraud case reference
+- Safety case reference
+- Restrictions
+- Resolution status
+
+Support must not receive sensitive investigation details unless authorized.
+
+---
+
+# 77. COMMUNICATION INTEGRATION
+
+Use Communications for:
+
+- Verification
+- Safety notifications
+- Fraud alerts
+- Account warnings
+- Case updates
+- Appeal decisions
+
+Do not duplicate messaging infrastructure.
+
+---
+
+# 78. FINANCE INTEGRATION
+
+Trust & Safety may create:
+
+- Fraud holds
+- Fraud references
+- Recovery requests
+- Payment risk decisions
+
+Finance remains responsible for:
+
+- Ledger
+- Accounting
+- Refund accounting
+- Chargeback accounting
+- Settlement
+- Revenue
+
+---
+
+# 79. SALES & COMMERCE INTEGRATION
+
+Risk decisions can affect:
+
+- Checkout
+- Order
+- Coupon
+- Refund
+- Promotion
+- Marketplace transaction
+
+Sales & Commerce remains source of truth for commercial transactions.
+
+---
+
+# 80. BOOKINGS INTEGRATION
+
+Risk decisions can affect:
+
+- Booking
+- Hold
+- Cancellation
+- Check-in
+- Provider confirmation
+
+Bookings remains source of truth for reservations.
+
+---
+
+# 81. PARTNER INTEGRATION
+
+Partner Management remains source of truth for:
+
+- Partner organization
+- Relationship
+- Onboarding
+- Commercial relationship
+- Partner lifecycle
+
+Trust & Safety provides:
+
+- Trust signals
+- Fraud alerts
+- Restrictions
+- Safety findings
+- Risk assessments
+
+---
+
+# 82. QUALITY INTEGRATION
+
+Quality may provide:
+
+- Defects
+- Complaints
+- Quality issues
+
+Trust & Safety may identify:
+
+- Fraudulent quality reports
+- Manipulated complaints
+- Abuse patterns
+
+Neither system should replace the other.
+
+---
+
+# 83. LEGAL / COMPLIANCE INTEGRATION
+
+Support:
+
+- Legal escalation
+- Regulatory requests
+- Preservation
+- Compliance referrals
+- Policy review
+
+Do not make unsupported legal conclusions.
+
+---
+
+# 84. AUDIT INTEGRATION
+
+Every high-impact trust/safety/fraud decision must be auditable.
+
+Record:
+
+- Who
+- What
+- When
+- Why
+- Evidence
+- Rule/model
+- Decision
+- Action
+- Approval
+- Appeal
+- Outcome
+
+---
+
+# 85. DATA PRIVACY
+
+Trust & Safety may handle highly sensitive security/fraud/safety information.
+
+Apply:
+
+- Least privilege
+- Purpose limitation
+- Data minimization
+- Encryption
+- Retention controls
+- Access logging
+- Field-level protection
+- Masking
+- Restricted exports
+
+---
+
+# 86. INVESTIGATOR ACCESS
+
+Investigators should not automatically have unrestricted access.
+
+Use:
+
+- Case-based access
+- Role-based access
+- Need-to-know
+- Sensitive evidence controls
+- Temporary elevated access
+- Full audit
+
+---
+
+# 87. EVIDENCE RETENTION
+
+Retention must support:
+
+- Legal requirements
+- Investigation needs
+- Appeals
+- Disputes
+- Regulatory requirements
+
+Legal hold must prevent premature deletion where applicable.
+
+---
+
+# 88. DATA SEPARATION
+
+Separate:
+
+- Customer-visible information
+- Support-visible information
+- Investigator information
+- Security information
+- Legal information
+
+Do not leak internal fraud rules to customers.
+
+---
+
+# 89. CUSTOMER-FACING EXPLANATIONS
+
+When restricting activity, provide appropriate explanations without exposing:
+
+- Detection thresholds
+- Anti-fraud rules
+- Security-sensitive signals
+- Other users' data
+- Investigation evidence
+
+Example:
+
+“Your activity requires additional verification.”
+
+rather than revealing the exact fraud rule.
+
+---
+
+# 90. RULE EVASION PROTECTION
+
+Do not expose detailed internal:
+
+- Thresholds
+- Device rules
+- Detection formulas
+- Risk model logic
+- Investigator notes
+
+to unauthorized users.
+
+---
+
+# 91. FRAUD RULE CHANGE CONTROL
+
+Production rule changes require:
+
+- Owner
+- Testing
+- Impact analysis
+- Approval
+- Versioning
+- Deployment
+- Monitoring
+- Rollback
+
+---
+
+# 92. MODEL CHANGE CONTROL
+
+AI/ML risk model changes require:
+
+- Validation
+- Performance comparison
+- Bias/fairness review where appropriate
+- Security review
+- Approval
+- Monitoring
+- Rollback
+
+---
+
+# 93. RISK THRESHOLDS
+
+Support configurable:
+
+- Low risk
+- Medium risk
+- High risk
+- Critical risk
+
+Thresholds should be versioned.
+
+---
+
+# 94. RISK DECISION EXPLANATION
+
+For internal authorized users show:
+
+- Trigger
+- Signals
+- Rules
+- Model
+- Evidence
+- Confidence
+- Decision reason
+
+For customers show only safe, appropriate explanations.
+
+---
+
+# 95. MONITORING
+
+Monitor:
+
+- Rule performance
+- Model performance
+- Fraud spikes
+- Safety spikes
+- False positives
+- False negatives
+- Case backlog
+- Response SLA
+- Provider failures
+- Data quality
+- Event pipeline health
+
+---
+
+# 96. ANOMALY DETECTION
+
+Detect:
+
+- Fraud spikes
+- Transaction anomalies
+- Booking anomalies
+- Account anomalies
+- Promotion anomalies
+- Partner anomalies
+- Merchant anomalies
+- Safety report spikes
+
+---
+
+# 97. EARLY WARNING SYSTEM
+
+Alert on:
+
+- Emerging fraud pattern
+- New scam
+- New attack vector
+- Coordinated abuse
+- Sudden partner complaints
+- Sudden chargebacks
+- Payment anomalies
+- Account takeover spike
+- Safety incident cluster
+
+---
+
+# 98. FRAUD INTELLIGENCE
+
+Maintain:
+
+- Fraud typologies
+- Attack patterns
+- Indicators
+- Historical cases
+- Confirmed methods
+- Emerging threats
+- Mitigation strategies
+
+---
+
+# 99. CASE KNOWLEDGE
+
+Investigators should be able to link:
+
+- Previous cases
+- Similar patterns
+- Known fraud methods
+- Related entities
+- Previous decisions
+
+---
+
+# 100. PLAYBOOKS
+
+Create configurable playbooks:
+
+### Account Takeover Playbook
+
+Detect → Verify → Protect → Review → Restore
+
+### Payment Fraud Playbook
+
+Detect → Hold → Verify → Review → Release/Decline
+
+### Promotion Abuse Playbook
+
+Detect → Restrict → Review → Recover → Close
+
+### Safety Report Playbook
+
+Report → Triage → Protect → Escalate → Investigate → Resolve
+
+### Partner Fraud Playbook
+
+Alert → Restrict → Investigate → Decision → Appeal → Reinstatement/Exit
+
+---
+
+# 101. AUTOMATION
+
+Automate low-risk operational actions such as:
+
+- Alert creation
+- Queue assignment
+- Notification
+- Case creation
+- Evidence linking
+- SLA reminders
+- Temporary challenge
+- Duplicate detection
+
+High-impact actions require appropriate controls.
+
+---
+
+# 102. AUTOMATION GUARDRAILS
+
+Never allow automation to:
+
+- Permanently ban based solely on weak evidence
+- Delete evidence
+- Hide reports
+- Modify accounting
+- Release money
+- Change permissions
+- Bypass legal holds
+- Disable security
+- Override appeals
+
+---
+
+# 103. APPEALS QUALITY
+
+Measure:
+
+- Appeal volume
+- Appeal success
+- Reversal rate
+- Review time
+- Decision consistency
+
+High reversal rates should trigger rule/model review.
+
+---
+
+# 104. FAIRNESS & BIAS MONITORING
+
+Where automated decision systems affect people, monitor for:
+
+- Disparate error rates
+- False-positive differences
+- Inconsistent treatment
+- Proxy risks
+- Unjustified exclusions
+
+Do not use protected attributes for improper discrimination.
+
+---
+
+# 105. FRAUD RECOVERY
+
+Track:
+
+- Fraud amount
+- Recovery request
+- Recovery amount
+- Recovery status
+- Responsible party
+- Finance reference
+
+Finance remains the accounting source of truth.
+
+---
+
+# 106. TRUST SCORE GOVERNANCE
+
+Never allow:
+
+- Hidden permanent blacklists
+- Unexplained permanent risk labels
+- Unreviewable decisions
+- Automatic punishment from a single weak signal
+
+Support:
+
+- Expiry
+- Reassessment
+- Appeals
+- Correction
+- Human review
+
+---
+
+# 107. CUSTOMER DATA CORRECTION
+
+If a customer disputes incorrect fraud/trust information, provide a controlled correction/review process.
+
+Do not permit users to directly edit security decisions.
+
+---
+
+# 108. FRAUD / SAFETY CASE SEARCH
+
+Search by:
+
+- Case ID
+- Customer
+- Partner
+- Merchant
+- Transaction
+- Order
+- Booking
+- Device
+- Payment reference
+- Phone/email where authorized
+- Date
+- Severity
+- Status
+- Investigator
+- Fraud type
+- Safety type
+
+Search must respect permissions.
+
+---
+
+# 109. TRUST GRAPH
+
+Provide authorized investigators with relationship visualization:
+
+**CUSTOMER**
+
+↔
+
+**ACCOUNT**
+
+↔
+
+**DEVICE**
+
+↔
+
+**PAYMENT**
+
+↔
+
+**ORDER**
+
+↔
+
+**BOOKING**
+
+↔
+
+**PARTNER**
+
+↔
+
+**MERCHANT**
+
+↔
+
+**REVIEW**
+
+↔
+
+**CASE**
+
+This must be evidence-based, not speculative.
+
+---
+
+# 110. FRAUD ANALYTICS
+
+Create dashboards for:
+
+- Fraud rate
+- Fraud losses
+- Prevented losses
+- Detection rate
+- False positives
+- Chargebacks
+- Refund abuse
+- Promotion abuse
+- Account takeover
+- Marketplace fraud
+- Booking fraud
+- Partner fraud
+- Customer fraud
+- Device risk
+- Fraud typology
+
+---
+
+# 111. SAFETY ANALYTICS
+
+Track:
+
+- Safety reports
+- Severity
+- Category
+- Service
+- Location
+- Response time
+- Resolution time
+- Repeat incidents
+- Escalations
+- Protective actions
+- Outcome
+
+---
+
+# 112. TRUST ANALYTICS
+
+Track:
+
+- Verification
+- Disputes
+- Fraud
+- Safety
+- Partner integrity
+- Merchant integrity
+- Review integrity
+- Customer confidence indicators
+
+---
+
+# 113. BUSINESS IMPACT
+
+Track:
+
+- Fraud prevented
+- Fraud loss
+- Customer friction
+- False positives
+- Conversion impact
+- Manual review cost
+- Partner impact
+- Safety response performance
+
+The goal is not “block as much as possible.”
+
+The goal is:
+
+**MAXIMIZE TRUST AND SAFETY WHILE MINIMIZING UNNECESSARY FRICTION.**
+
+---
+
+# 114. TRUST & SAFETY BALANCE
+
+Optimize for:
+
+**Protection**
+
++
+
+**Fairness**
+
++
+
+**Customer Experience**
+
++
+
+**Partner Experience**
+
++
+
+**Business Continuity**
+
++
+
+**Legal/Policy Compliance**
+
+---
+
+# 115. NOT EVERYTHING SUSPICIOUS IS FRAUD
+
+The system must distinguish:
+
+- Fraud
+- Abuse
+- Mistake
+- Operational failure
+- Customer dissatisfaction
+- Policy violation
+- Safety concern
+- Technical anomaly
+
+Do not automatically classify every anomaly as fraud.
+
+---
+
+# 116. NOT EVERY SAFETY REPORT IS PROVEN
+
+Safety reports should have statuses such as:
+
+- Reported
+- Under Review
+- Substantiated
+- Unsubstantiated
+- Inconclusive
+- Resolved
+
+Do not treat allegations as proven facts.
+
+---
+
+# 117. PARTNER SUSPENSION
+
+Partner suspension should require appropriate:
+
+- Evidence
+- Policy basis
+- Authorization
+- Audit
+- Communication
+- Appeal path
+
+---
+
+# 118. CUSTOMER SUSPENSION
+
+Customer restrictions should be:
+
+- Scoped
+- Proportionate
+- Explainable where appropriate
+- Auditable
+- Reviewable
+
+---
+
+# 119. EMPLOYEE ACCESS
+
+Employee trust/safety investigators require:
+
+- Restricted role
+- Case assignment
+- Need-to-know
+- Audit
+
+HR records remain in HR.
+
+---
+
+# 120. ADMINISTRATION
+
+Configure:
+
+- Fraud types
+- Safety types
+- Severity
+- Risk thresholds
+- Rules
+- Models
+- Playbooks
+- SLAs
+- Queues
+- Actions
+- Restrictions
+- Appeal policies
+- Evidence policies
+- Retention
+- Notifications
+- Escalation
+
+Global security configuration remains in Administration & System Settings.
+
+---
+
+# 121. ROLE MODEL
+
+### Trust & Safety Admin
+
+Full trust/safety configuration.
+
+### Fraud Analyst
+
+Fraud detection/investigation.
+
+### Safety Specialist
+
+Safety cases.
+
+### Investigator
+
+Case investigation.
+
+### Trust Analyst
+
+Trust signals/health.
+
+### Risk Analyst
+
+Risk analytics.
+
+### Fraud Operations
+
+Fraud workflow.
+
+### Safety Operations
+
+Safety workflow.
+
+### Reviewer
+
+Decision review.
+
+### Appeals Specialist
+
+Appeals.
+
+### Manager
+
+Team oversight.
+
+### Executive
+
+Aggregated reporting.
+
+### Support Agent
+
+Limited case context.
+
+---
+
+# 122. SEGREGATION OF DUTIES
+
+Where appropriate, separate:
+
+- Detection
+- Investigation
+- Decision
+- Appeal
+- Financial recovery
+
+A person should not be able to manipulate their own case outcome without controls.
+
+---
+
+# 123. AUDIT
+
+Audit every high-impact action:
+
+- Risk decision
+- Hold
+- Restriction
+- Suspension
+- Case assignment
+- Evidence access
+- Evidence modification
+- Rule change
+- Model change
+- Appeal decision
+- Recovery
+- Case closure
+
+---
+
+# 124. NOTIFICATIONS
+
+Notify appropriate users about:
+
+- Account protection
+- Suspicious activity
+- Verification
+- Holds
+- Restrictions
+- Appeals
+- Safety reports
+- Case updates
+
+Do not reveal sensitive investigation information.
+
+---
+
+# 125. CUSTOMER NOTIFICATION SECURITY
+
+Fraud alerts must avoid giving attackers useful information.
+
+Example:
+
+Good:
+
+“Your account requires additional verification.”
+
+Avoid:
+
+“Your account triggered Rule F-284 because your device matched another account.”
+
+---
+
+# 126. API ARCHITECTURE
+
+Expose controlled APIs for:
+
+- Risk assessment
+- Fraud alerts
+- Safety reports
+- Case management
+- Trust signals
+- Restrictions
+- Verification
+- Appeals
+- Investigations
+
+Use:
+
+- Authentication
+- Authorization
+- Rate limits
+- Idempotency
+- Audit
+- Validation
+
+---
+
+# 127. EVENT ARCHITECTURE
+
+Support events such as:
+
+- account.created
+- account.login
+- account.authentication_failed
+- account.security_changed
+- payment.attempted
+- payment.completed
+- payment.failed
+- order.created
+- order.completed
+- order.cancelled
+- refund.requested
+- refund.completed
+- booking.created
+- booking.cancelled
+- coupon.redeemed
+- loyalty.redeemed
+- giftcard.redeemed
+- partner.created
+- partner.updated
+- review.created
+- safety.reported
+- fraud.alerted
+- risk.assessed
+- case.created
+- restriction.applied
+- appeal.created
+
+Use idempotency.
+
+Duplicate events must not create duplicate cases/actions.
+
+---
+
+# 128. REAL-TIME EVENT PIPELINE
+
+Architecture:
+
+**BUSINESS EVENT**
+
+→
+
+**SIGNALS**
+
+→
+
+**RISK ENGINE**
+
+→
+
+**DECISION**
+
+→
+
+**ACTION**
+
+→
+
+**AUDIT**
+
+→
+
+**ANALYTICS**
+
+---
+
+# 129. FAILURE HANDLING
+
+If the risk engine fails:
+
+Do NOT automatically assume:
+
+- Allow everything
+- Block everything
+
+Use configured fail-open/fail-closed behavior appropriate to the specific operation.
+
+High-risk payment/security operations may require stricter behavior than low-risk analytics.
+
+---
+
+# 130. SYSTEM RESILIENCE
+
+Support:
+
+- Retry
+- Queue
+- Dead-letter handling
+- Idempotency
+- Monitoring
+- Alerting
+- Failover
+
+---
+
+# 131. DATA MODEL
+
+Create or integrate with entities such as:
+
+- TrustSignal
+- TrustAssessment
+- RiskAssessment
+- RiskDecision
+- RiskRule
+- RiskRuleVersion
+- RiskModel
+- FraudAlert
+- SafetyReport
+- SafetyIncident
+- FraudCase
+- Investigation
+- Evidence
+- EvidenceLink
+- Restriction
+- Hold
+- Suspension
+- VerificationChallenge
+- Appeal
+- Recovery
+- FraudTypology
+- SafetyPlaybook
+- FraudPlaybook
+- RiskEvent
+- DeviceRiskReference
+- RelationshipSignal
+- AbusePattern
+- CaseAction
+- CaseTimeline
+- CaseNote
+- DecisionReview
+
+Reuse existing:
+
+- User
+- Customer
+- Partner
+- Merchant
+- Employee
+- Organization
+- Order
+- Booking
+- Payment
+- Transaction
+- Communication
+- Support Case
+- Audit
+- Document
+
+---
+
+# 132. DATA RETENTION
+
+Support configurable retention for:
+
+- Alerts
+- Cases
+- Evidence
+- Risk decisions
+- Safety reports
+- Investigation notes
+- Audit records
+
+Respect:
+
+- Legal hold
+- Regulatory requirements
+- Privacy requirements
+
+---
+
+# 133. SECURITY
+
+Protect the module itself from:
+
+- Insider abuse
+- Evidence tampering
+- Unauthorized access
+- Data exfiltration
+- Rule manipulation
+- Model manipulation
+- Case manipulation
+
+Trust & Safety must be one of the most tightly protected modules in Business OS.
+
+---
+
+# 134. SECURITY OF SECURITY DATA
+
+Never expose:
+
+- Fraud rules
+- Secret thresholds
+- Internal risk signals
+- Investigator notes
+- Sensitive evidence
+- Security credentials
+- API secrets
+
+through:
+
+- Public APIs
+- Customer search
+- Partner search
+- AI
+- Notifications
+- Exports
+- Analytics
+- URLs
+
+---
+
+# 135. TESTING
+
+Test:
+
+### Legitimate customer
+
+→
+
+Low risk
+
+→
+
+Allow
+
+### Suspicious login
+
+→
+
+Step-up verification
+
+### High-risk payment
+
+→
+
+Hold/review
+
+### Confirmed fraud
+
+→
+
+Restriction
+
+→
+
+Case
+
+### False positive
+
+→
+
+Appeal
+
+→
+
+Reversal
+
+### Safety report
+
+→
+
+Triage
+
+→
+
+Protection
+
+→
+
+Investigation
+
+### Duplicate event
+
+→
+
+One case only
+
+### Rule change
+
+→
+
+Approval
+
+→
+
+Version
+
+→
+
+Deployment
+
+### Unauthorized investigator
+
+→
+
+Access denied
+
+### Customer
+
+→
+
+Cannot see internal evidence
+
+### AI
+
+→
+
+Cannot bypass authorization
+
+---
+
+# 136. SEED DATA
+
+Create realistic development data:
+
+- 100+ trust assessments
+- 100+ risk events
+- 50+ fraud alerts
+- 50+ safety reports
+- 30+ investigations
+- 30+ fraud cases
+- 20+ appeals
+- 20+ restrictions
+- 20+ fraud typologies
+- 20+ risk rules
+- 10+ safety playbooks
+- 10+ fraud playbooks
+
+Use realistic but clearly synthetic development data.
+
+---
+
+# 137. PERFORMANCE
+
+The system must support:
+
+- High-volume events
+- Real-time risk checks
+- Large case history
+- Large evidence references
+- Network analysis
+- Concurrent investigations
+
+Use:
+
+- Indexed queries
+- Event queues
+- Caching where appropriate
+- Background processing
+- Partitioning where needed
+- Efficient relationship queries
+
+---
+
+# 138. MOBILE / RESPONSIVE
+
+Investigator and operations interfaces should be responsive.
+
+Critical alerts must be accessible on smaller screens.
+
+Do not compromise security for mobile convenience.
+
+---
+
+# 139. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible tables
+- Clear severity indicators
+- Accessible forms
+- Focus states
+- Reduced motion
+
+Do not communicate severity through color alone.
+
+---
+
+# 140. FINAL SOURCE-OF-TRUTH MODEL
+
+### Trust, Safety & Fraud
+
+Owns:
+
+- Trust signals
+- Risk assessments
+- Fraud alerts
+- Safety reports
+- Fraud/safety cases
+- Investigations
+- Evidence references
+- Fraud rules
+- Risk models
+- Restrictions
+- Holds
+- Appeals
+- Fraud recovery workflow
+- Safety workflow
+- Trust/Fraud/Safety analytics
+
+### Identity & Permissions
+
+Owns:
+
+- Identity
+- Authentication
+- Roles
+- Permissions
+
+### Finance
+
+Owns:
+
+- Accounting
+- Payment accounting
+- Refund accounting
+- Chargeback accounting
+- Settlement
+
+### Sales & Commerce
+
+Owns:
+
+- Pricing
+- Orders
+- Commercial transactions
+- Promotions
+
+### Bookings
+
+Owns:
+
+- Reservations
+- Availability
+- Booking lifecycle
+
+### Loyalty
+
+Owns:
+
+- Points
+- Rewards
+- Loyalty ledger
+
+### Gift Cards
+
+Owns:
+
+- Gift card issuance
+- Gift card balance
+- Gift card redemption ledger
+
+### Partners & Suppliers
+
+Owns:
+
+- External organization
+- Partner relationship
+- Supplier relationship
+- Partner lifecycle
+
+### CRM
+
+Owns:
+
+- Customer relationship
+
+### Customer Support
+
+Owns:
+
+- Support cases
+
+### Communications
+
+Owns:
+
+- Calls
+- Messages
+- Emails
+- Communication delivery
+
+### Risk, Compliance & Security
+
+Owns:
+
+- Enterprise risk
+- Security governance
+- Compliance
+- Security controls
+
+### Audit
+
+Owns:
+
+- Audit engagements
+- Audit findings
+- Audit evidence
+
+---
+
+# 141. CRITICAL BUSINESS RULES
+
+1. Suspicious ≠ fraudulent.
+2. Fraud alert ≠ confirmed fraud.
+3. Safety report ≠ proven incident.
+4. Risk score ≠ final truth.
+5. AI prediction ≠ human determination.
+6. Anomaly ≠ abuse.
+7. Customer complaint ≠ fraud.
+8. Negative review ≠ fake review.
+9. High refund rate ≠ fraud automatically.
+10. Shared device ≠ fraud automatically.
+11. Shared address ≠ fraud automatically.
+12. Shared payment instrument ≠ fraud automatically.
+13. Location anomaly ≠ fraud automatically.
+14. Partner underperformance ≠ fraud automatically.
+15. Safety allegation ≠ guilt.
+16. Suspension ≠ deletion.
+17. Hold ≠ final decision.
+18. Restriction must be scoped where possible.
+19. High-impact actions require appropriate authorization.
+20. Appeals must be possible where applicable.
+21. Historical evidence must remain auditable.
+22. Evidence must not be silently modified.
+23. Fraud rules must be versioned.
+24. Risk models must be versioned.
+25. Rule changes must be controlled.
+26. AI must not bypass permissions.
+27. AI must not reveal protected fraud logic.
+28. Customers must not see internal investigation evidence unless authorized.
+29. Partners must not see other partners' confidential risk information.
+30. Investigators must follow need-to-know access.
+31. Finance remains financial source of truth.
+32. Identity remains identity source of truth.
+33. Loyalty remains points source of truth.
+34. Gift Cards remains gift-card ledger source of truth.
+35. Bookings remains booking source of truth.
+36. Sales & Commerce remains commercial transaction source of truth.
+37. Trust & Safety provides protective risk decisions but does not replace domain ownership.
+38. Click must not automatically assume a customer, partner, merchant, supplier, or employee is malicious based on a single weak signal.
+39. Protection must be proportionate to the risk.
+40. The objective is not maximum blocking; it is maximum legitimate trust and safety with minimum unnecessary friction.
+
+---
+
+# 142. FINAL OPERATING MODEL
+
+## TRUST
+
+**IDENTITY**
+
+→
+
+**VERIFICATION**
+
+→
+
+**SIGNALS**
+
+→
+
+**ASSESSMENT**
+
+→
+
+**TRUST DECISION**
+
+→
+
+**MONITORING**
+
+## FRAUD
+
+**EVENT**
+
+→
+
+**SIGNALS**
+
+→
+
+**RISK ASSESSMENT**
+
+→
+
+**DETECTION**
+
+→
+
+**PREVENTION**
+
+→
+
+**REVIEW**
+
+→
+
+**INVESTIGATION**
+
+→
+
+**ACTION**
+
+→
+
+**APPEAL**
+
+→
+
+**RESOLUTION**
+
+→
+
+**LEARNING**
+
+## SAFETY
+
+**REPORT**
+
+→
+
+**TRIAGE**
+
+→
+
+**PROTECT**
+
+→
+
+**ESCALATE**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ACTION**
+
+→
+
+**FOLLOW-UP**
+
+→
+
+**RESOLVE**
+
+→
+
+**IMPROVE**
+
+---
+
+# 143. FINAL CLICK TRUST ARCHITECTURE
+
+The complete system should operate as:
+
+**IDENTITY**
+
+→
+
+**ACCOUNT**
+
+→
+
+**DEVICE / SESSION**
+
+→
+
+**BUSINESS EVENT**
+
+→
+
+**TRUST SIGNALS**
+
+→
+
+**RISK SIGNALS**
+
+→
+
+**RISK ASSESSMENT**
+
+→
+
+**DECISION**
+
+→
+
+**PROTECTIVE ACTION**
+
+→
+
+**CASE / INVESTIGATION**
+
+→
+
+**EVIDENCE**
+
+→
+
+**APPEAL**
+
+→
+
+**RESOLUTION**
+
+→
+
+**ANALYTICS**
+
+→
+
+**LEARNING**
+
+→
+
+**CONTROL IMPROVEMENT**
+
+---
+
+# 144. FINAL PRINCIPLE
+
+**TRUST, SAFETY & FRAUD = PROTECT THE CLICK ECOSYSTEM WITHOUT DESTROYING LEGITIMATE USER EXPERIENCE.**
+
+It must balance:
+
+**SECURITY**
+
++
+
+**SAFETY**
+
++
+
+**FRAUD PREVENTION**
+
++
+
+**FAIRNESS**
+
++
+
+**PRIVACY**
+
++
+
+**CUSTOMER EXPERIENCE**
+
++
+
+**PARTNER EXPERIENCE**
+
++
+
+**BUSINESS CONTINUITY**
+
++
+
+**AUDITABILITY**
+
+The system must be **evidence-based, proportionate, explainable where appropriate, appealable, privacy-aware, highly auditable, and resistant to manipulation**.
+
+Most importantly:
+
+**DETECT → PROTECT → INVESTIGATE → DECIDE → APPEAL → LEARN**
+
+must become the operating foundation of Click's Trust, Safety & Fraud layer.

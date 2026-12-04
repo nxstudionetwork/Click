@@ -1,0 +1,2284 @@
+# Click Business OS — Module 11: Marketing
+
+## 1. MODULE OBJECTIVE
+
+Build an enterprise-grade **Marketing** module for Click Business OS.
+
+This module must manage Click's complete marketing lifecycle:
+
+- Marketing strategy
+- Marketing planning
+- Campaigns
+- Marketing programs
+- Audiences
+- Segmentation
+- Customer acquisition
+- Customer engagement
+- Retention campaigns
+- Reactivation
+- Brand management
+- Content
+- Creative assets
+- Promotions
+- Offers
+- Coupons
+- Referral programs
+- Loyalty campaign integration
+- Email marketing
+- SMS marketing
+- Push notifications
+- In-app campaigns
+- Social media
+- Search marketing
+- Display advertising
+- Sponsored placements
+- Partner/merchant marketing
+- Affiliate/referral marketing
+- Influencer campaigns
+- Events
+- Lead generation
+- Marketing automation
+- Attribution
+- Marketing analytics
+- Marketing budgets
+- ROI/ROAS analysis
+- Experimentation
+- Customer journey orchestration
+
+This must be a **full enterprise Marketing system**, not a simple campaign page or social-media scheduler.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything:
+
+1. Inspect the entire existing Click Business OS project.
+2. Understand the existing:
+   - Frontend
+   - Backend
+   - Database
+   - API architecture
+   - Authentication
+   - Identity
+   - Roles
+   - Permissions
+   - Organization hierarchy
+   - Customer / CRM
+   - Sales & Commerce
+   - Partners & Suppliers
+   - Finance
+   - Orders
+   - Catalog
+   - Loyalty
+   - Subscriptions
+   - Notifications
+   - Documents
+   - Search
+   - Audit
+   - AI
+   - Analytics
+   - Content/media systems
+3. Reuse existing systems.
+4. Do NOT create duplicate:
+   - Customers
+   - Users
+   - Partners
+   - Products
+   - Orders
+   - Finance records
+   - CRM records
+   - Authentication
+   - Permissions
+   - Notifications
+   - Document storage
+   - Audit logs
+   - Search
+   - Loyalty ledger
+5. Marketing should orchestrate marketing activity using these systems rather than becoming a second version of them.
+
+---
+
+# 3. MARKETING'S POSITION IN THE BUSINESS OS
+
+Marketing sits between:
+
+### Market
+
+Customers
+↓
+Audience
+↓
+Awareness
+↓
+Engagement
+↓
+Consideration
+↓
+Conversion
+↓
+Retention
+↓
+Loyalty
+↓
+Advocacy
+
+### Business OS
+
+CRM
+→ Marketing
+
+Marketing
+→ Sales & Commerce
+
+Marketing
+→ Customer Support
+
+Marketing
+→ Partners
+
+Marketing
+→ Finance
+
+Marketing
+→ Catalog
+
+Marketing
+→ Loyalty
+
+Marketing
+→ Notifications
+
+Marketing
+→ Content/Media
+
+Marketing
+→ Analytics
+
+---
+
+# 4. CRITICAL SOURCE-OF-TRUTH BOUNDARIES
+
+### Customer / CRM
+
+Source of truth for:
+
+- Customer identity
+- Customer profile
+- Customer lifecycle
+- Customer relationships
+- Customer segmentation data where CRM owns it
+- Customer health
+- Customer relationship history
+
+Marketing consumes authorized customer information.
+
+### Sales & Commerce
+
+Source of truth for:
+
+- Products/services being sold
+- Pricing
+- Orders
+- Commercial transactions
+- Sales pipeline
+- Promotions where Commerce owns final commercial rules
+
+Marketing can create campaign/promotional proposals and orchestrate approved offers, but must not duplicate transaction records.
+
+### Finance
+
+Source of truth for:
+
+- Marketing accounting
+- Actual expenses
+- Payments
+- Financial postings
+- Official revenue
+- Budget accounting
+
+Marketing tracks campaign budgets and performance; Finance remains accounting authority.
+
+### Partners & Suppliers
+
+Source of truth for:
+
+- Partner organizations
+- Partner relationships
+- Partner status
+
+Marketing may manage partner marketing participation.
+
+### Catalog
+
+Source of truth for:
+
+- Products
+- Services
+- Categories
+- Product information
+
+### Loyalty
+
+Source of truth for:
+
+- Points
+- Rewards
+- Loyalty balances
+- Tier/ledger
+
+Marketing can create loyalty campaigns but must not duplicate the loyalty ledger.
+
+### Customer Support
+
+Source of truth for:
+
+- Customer cases
+- Complaints
+- Support resolution
+
+Marketing can use aggregated feedback and authorized insights.
+
+---
+
+# 5. MARKETING HOME / COMMAND CENTER
+
+Create a dedicated Marketing Command Center.
+
+It should answer:
+
+> What campaigns are running?
+> What is planned?
+> What is performing?
+> What is spending?
+> Which audiences are responding?
+> Which channels work?
+> What is generating leads?
+> What is generating conversions?
+> What is generating profitable business?
+> What needs attention?
+
+### Marketing Pulse
+
+Show configurable metrics:
+
+- Active campaigns
+- Scheduled campaigns
+- Campaign spend
+- Leads generated
+- Customer acquisition
+- Conversion rate
+- Engagement rate
+- Reach
+- Impressions
+- Clicks
+- CTR
+- Cost per lead
+- Cost per acquisition
+- Revenue attributed
+- ROAS
+- Marketing ROI
+- Customer reactivation
+- Retention campaign performance
+- Promotion performance
+- Channel performance
+
+Do not present marketing-attributed revenue as official accounting revenue.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create dedicated Marketing navigation.
+
+## Overview
+
+- Marketing Home
+- Marketing Pulse
+- My Work
+- Campaign Calendar
+- Alerts
+- Approvals
+
+## Strategy & Planning
+
+- Marketing Strategy
+- Marketing Plans
+- Annual Plans
+- Quarterly Plans
+- Marketing Programs
+- Objectives
+- KPIs
+- Campaign Calendar
+
+## Campaigns
+
+- Campaigns
+- Campaign Builder
+- Campaign Templates
+- Campaign Briefs
+- Campaign Approvals
+- Campaign Performance
+
+## Audiences
+
+- Audience Overview
+- Audience Builder
+- Customer Segments
+- Behavioral Audiences
+- Lookalike Audiences where supported
+- Suppression Lists
+- Exclusion Rules
+
+## Content & Creative
+
+- Content Library
+- Creative Assets
+- Brand Assets
+- Campaign Content
+- Landing Pages
+- Templates
+- Copy
+- Media
+
+## Channels
+
+- Email
+- SMS
+- Push
+- In-App
+- Website
+- Social Media
+- Search
+- Display
+- Affiliate
+- Influencer
+- Partner Channels
+
+## Promotions
+
+- Offers
+- Coupons
+- Promo Codes
+- Referral Programs
+- Promotional Campaigns
+- Sponsored Placements
+- Partner Promotions
+
+## Automation
+
+- Marketing Journeys
+- Triggers
+- Workflows
+- Customer Journeys
+- Lifecycle Automation
+- Event-Based Campaigns
+
+## Acquisition
+
+- Lead Generation
+- Landing Pages
+- Forms
+- Referral Acquisition
+- Affiliate Acquisition
+- Campaign Leads
+
+## Brand
+
+- Brand Management
+- Brand Guidelines
+- Assets
+- Brand Monitoring
+- Brand Campaigns
+
+## Analytics
+
+- Marketing Analytics
+- Channel Analytics
+- Campaign Analytics
+- Attribution
+- Customer Acquisition
+- Conversion
+- Retention
+- ROI / ROAS
+- Cohort Analysis
+- Funnel Analytics
+
+## Administration
+
+- Marketing Settings
+- Channel Configuration
+- Templates
+- Approval Rules
+- Consent Rules
+- Tracking Configuration
+- UTM/Tracking Rules
+- Budget Controls
+- Integrations
+
+---
+
+# 7. MARKETING STRATEGY
+
+Create a strategic marketing planning capability.
+
+Support:
+
+- Business objective
+- Marketing objective
+- Target audience
+- Market
+- Product/service
+- Positioning
+- Campaign strategy
+- Channel strategy
+- Budget
+- Timeline
+- KPIs
+- Expected outcomes
+- Owner
+- Approvals
+
+Example objectives:
+
+- Acquire customers
+- Launch a new service
+- Increase orders
+- Increase repeat usage
+- Reactivate dormant customers
+- Increase subscriptions
+- Promote partners
+- Build brand awareness
+- Enter a new market
+- Promote a Click service
+
+---
+
+# 8. MARKETING PLANS
+
+Support:
+
+### Annual plan
+
+- Business objectives
+- Marketing priorities
+- Budget
+- Major campaigns
+- Seasonal calendar
+- Launches
+
+### Quarterly plan
+
+- Campaigns
+- Channels
+- Audience
+- Budget
+- KPIs
+
+### Monthly plan
+
+- Execution schedule
+- Campaigns
+- Content
+- Promotions
+- Events
+
+Plans must connect to actual campaigns.
+
+---
+
+# 9. MARKETING PROGRAMS
+
+A program groups related campaigns.
+
+Example:
+
+**Festival Growth Program**
+
+→ Awareness Campaign  
+→ App Acquisition Campaign  
+→ Food Promotion  
+→ Ride Promotion  
+→ Referral Campaign  
+→ Retention Campaign
+
+Track:
+
+- Program objective
+- Owner
+- Budget
+- Campaigns
+- Results
+
+---
+
+# 10. CAMPAIGN MANAGEMENT
+
+Campaign lifecycle:
+
+Draft
+→ Brief
+→ Planning
+→ Audience
+→ Creative
+→ Budget
+→ Approval
+→ Scheduled
+→ Active
+→ Paused
+→ Completed
+→ Archived
+
+Every campaign should contain:
+
+- Campaign ID
+- Name
+- Objective
+- Program
+- Audience
+- Channel
+- Product/service
+- Partner where applicable
+- Offer
+- Budget
+- Timeline
+- Owner
+- KPIs
+- Creative
+- Tracking
+- Approval
+- Results
+
+---
+
+# 11. CAMPAIGN TYPES
+
+Support:
+
+- Brand awareness
+- Product launch
+- Service launch
+- Customer acquisition
+- Lead generation
+- Conversion
+- Retention
+- Reactivation
+- Referral
+- Subscription
+- Cross-selling
+- Upselling
+- Seasonal
+- Festival
+- Local marketing
+- Partner marketing
+- Co-marketing
+- Sponsored marketplace
+- Content marketing
+- Event marketing
+- Influencer
+- Affiliate
+- Corporate/B2B
+
+---
+
+# 12. CAMPAIGN BRIEF
+
+Create a structured campaign brief.
+
+Include:
+
+- Objective
+- Business problem
+- Target audience
+- Customer insight
+- Key message
+- Offer
+- Product/service
+- Channel
+- Budget
+- Timeline
+- Creative requirements
+- CTA
+- KPI
+- Tracking requirements
+- Legal/compliance requirements
+- Approvers
+
+This should become the source document for campaign execution.
+
+---
+
+# 13. AUDIENCE MANAGEMENT
+
+Marketing needs a powerful audience system.
+
+Audiences may be based on:
+
+- Customer lifecycle
+- Location
+- Service usage
+- Purchase behavior
+- Frequency
+- Recency
+- Customer value
+- Subscription
+- Loyalty
+- Engagement
+- Business customer type
+- Customer preferences
+- Campaign interaction
+
+Use CRM/customer data with authorization.
+
+Do not create a duplicate customer database.
+
+---
+
+# 14. AUDIENCE BUILDER
+
+Build a visual audience builder.
+
+Example:
+
+Customers
+AND
+Active in last 30 days
+AND
+Used Food
+AND
+Location = Hyderabad
+AND
+Not subscribed
+
+→ Audience
+
+Support:
+
+- AND
+- OR
+- NOT
+- Nested conditions
+- Date ranges
+- Frequency
+- Value
+- Service usage
+
+Show estimated audience size before activation where technically possible.
+
+---
+
+# 15. SUPPRESSION / EXCLUSION
+
+Support exclusion rules.
+
+Examples:
+
+- Already purchased
+- Already subscribed
+- Unsubscribed
+- Opted out
+- Recently contacted
+- Active complaint
+- Fraud/risk restricted where appropriate
+- Internal/test accounts
+
+Never send marketing communications to customers who have withdrawn the applicable marketing consent.
+
+---
+
+# 16. CONSENT MANAGEMENT
+
+Marketing must respect centralized consent.
+
+Track:
+
+- Marketing consent
+- Email consent
+- SMS consent
+- Push consent
+- Channel preference
+- Consent timestamp
+- Consent source
+- Policy/version
+- Withdrawal
+
+Marketing cannot override consent.
+
+---
+
+# 17. CAMPAIGN CHANNELS
+
+Support:
+
+### Email
+
+- Templates
+- Subject
+- Preview
+- Personalization
+- Scheduling
+- Tracking
+
+### SMS
+
+- Templates
+- Personalization
+- Scheduling
+- Delivery tracking
+
+### Push
+
+- Title
+- Message
+- Deep link
+- Scheduling
+
+### In-App
+
+- Banners
+- Cards
+- Modals
+- Home placements
+- Contextual messages
+
+### Website
+
+- Banners
+- Landing pages
+- Promotional sections
+
+### Social
+
+- Content scheduling
+- Publishing integrations
+- Performance tracking
+
+### Search
+
+- Search campaigns
+- Keyword tracking where integrated
+
+### Display
+
+- Digital advertising integrations
+
+---
+
+# 18. MARKETING CONTENT
+
+Create a central marketing content workspace.
+
+Support:
+
+- Copy
+- Headlines
+- Descriptions
+- CTAs
+- Images
+- Videos
+- Banners
+- Social posts
+- Email content
+- Push content
+- Landing page content
+- Campaign assets
+
+Use centralized media/document infrastructure where available.
+
+---
+
+# 19. CREATIVE ASSET LIBRARY
+
+Manage:
+
+- Logos
+- Brand assets
+- Images
+- Videos
+- Banners
+- Templates
+- Campaign creatives
+
+Each asset should support:
+
+- Version
+- Owner
+- Campaign
+- Status
+- Approval
+- Usage rights where applicable
+- Expiry
+- Tags
+
+---
+
+# 20. BRAND MANAGEMENT
+
+Create brand governance.
+
+Support:
+
+- Brand identity
+- Logo rules
+- Typography
+- Colors
+- Voice
+- Messaging
+- Approved templates
+- Brand assets
+- Campaign standards
+
+Prevent unauthorized use of outdated brand assets.
+
+---
+
+# 21. MARKETING CONTENT CALENDAR
+
+Create a visual calendar.
+
+Track:
+
+- Campaign
+- Channel
+- Content
+- Audience
+- Owner
+- Publish date
+- Status
+- Approval
+
+Views:
+
+- Month
+- Week
+- List
+- Campaign
+- Channel
+
+---
+
+# 22. MARKETING AUTOMATION
+
+Build workflow automation.
+
+Example:
+
+Customer registers
+→ wait 1 day
+→ send onboarding communication
+→ customer makes first order
+→ stop acquisition campaign
+→ start retention journey
+
+Another:
+
+Customer inactive 30 days
+→ check consent
+→ create reactivation audience
+→ send campaign
+→ track response
+→ update CRM engagement
+
+Automation must be configurable.
+
+---
+
+# 23. CUSTOMER JOURNEYS
+
+Support visual journey building.
+
+Example:
+
+New Customer
+↓
+Welcome
+↓
+First Purchase
+↓
+Product Education
+↓
+Second Purchase
+↓
+Loyalty Offer
+↓
+Subscription
+↓
+Advocacy
+
+Support:
+
+- Trigger
+- Condition
+- Delay
+- Action
+- Branch
+- Goal
+- Exit condition
+
+---
+
+# 24. EVENT-BASED MARKETING
+
+Marketing should react to approved platform events.
+
+Examples:
+
+- Customer registered
+- First order
+- Order completed
+- Subscription started
+- Subscription expiring
+- Customer inactive
+- Cart abandoned
+- Service used
+- Review submitted
+- Loyalty milestone
+- Referral completed
+
+Do not create duplicate event systems.
+
+---
+
+# 25. CART ABANDONMENT
+
+Where supported:
+
+Customer adds items
+→ cart created
+→ no checkout
+→ wait
+→ eligibility check
+→ consent check
+→ reminder
+
+Track:
+
+- Abandoned carts
+- Recovery rate
+- Revenue recovered
+
+Do not send inappropriate reminders where consent or policy prevents it.
+
+---
+
+# 26. PROMOTIONS
+
+Marketing may plan and orchestrate promotions.
+
+Promotion types:
+
+- Discount
+- Coupon
+- Promo code
+- Bundle
+- Cashback
+- Referral
+- Free delivery
+- Membership offer
+- Partner offer
+- Seasonal offer
+
+Final commercial pricing and transaction logic remains with Sales & Commerce.
+
+Marketing must not create a second pricing engine.
+
+---
+
+# 27. PARTNER MARKETING
+
+Support marketing for Click partners.
+
+Examples:
+
+- Restaurant promotion
+- Hotel promotion
+- Shop promotion
+- Service provider promotion
+- Local business promotion
+
+Track:
+
+- Partner
+- Campaign
+- Contribution
+- Audience
+- Budget
+- Offer
+- Performance
+- Commercial agreement
+
+Partner data comes from Partners & Suppliers.
+
+---
+
+# 28. CO-MARKETING
+
+Support campaigns funded jointly by Click and a partner.
+
+Track:
+
+- Total campaign budget
+- Click contribution
+- Partner contribution
+- Funding percentage
+- Campaign objective
+- Attribution
+- Results
+
+Finance records actual accounting treatment.
+
+---
+
+# 29. SPONSORED DISCOVERY / MARKETPLACE ADVERTISING
+
+Click's Discovery/Explore ecosystem should support a proper advertising capability.
+
+Businesses may be able to purchase sponsored placements such as:
+
+- Search placement
+- Explore placement
+- Category placement
+- Featured business
+- Featured product
+- Sponsored offer
+- Local promoted listing
+
+Support:
+
+- Campaign
+- Advertiser
+- Budget
+- Bid
+- Placement
+- Targeting
+- Start/end date
+- Impression
+- Click
+- Conversion
+- Spend
+- Ranking
+- Performance
+
+Important:
+
+Do not let advertising override safety, legal, marketplace or content-quality rules.
+
+Sponsored content must be clearly identifiable where required.
+
+---
+
+# 30. ADVERTISING AUCTION
+
+Where programmatic sponsored placement is implemented, support:
+
+- Campaign budget
+- Bid
+- Targeting
+- Placement
+- Eligibility
+- Ranking
+- Auction
+- Spend
+- Impression
+- Click
+- Conversion
+
+Do not simply sell a guaranteed top position without a defined commercial and policy model.
+
+Support configurable auction logic.
+
+---
+
+# 31. ADVERTISER MANAGEMENT
+
+Businesses should be able to have:
+
+- Advertiser account
+- Campaigns
+- Budget
+- Billing reference
+- Creative
+- Targeting
+- Performance
+
+Advertiser may be:
+
+- Partner
+- Supplier
+- External business
+- Click internal business unit
+
+Do not assume every advertiser is a partner.
+
+---
+
+# 32. LEAD GENERATION
+
+Support:
+
+- Landing pages
+- Forms
+- Lead capture
+- Lead source
+- Campaign
+- Audience
+- Product/service
+- Consent
+
+Leads should flow into Sales & Commerce/CRM where appropriate.
+
+Do not create a second lead master if Sales already owns the lead record.
+
+Marketing owns **lead acquisition and attribution**; Sales owns **sales progression**.
+
+---
+
+# 33. REFERRAL MARKETING
+
+Support referral programs.
+
+Example:
+
+Customer A
+→ Referral link/code
+→ Customer B registers
+→ Customer B completes qualifying action
+→ Referral reward triggered
+
+Track:
+
+- Referrer
+- Referred customer
+- Campaign
+- Code
+- Qualification
+- Reward
+- Status
+
+Loyalty/Finance systems handle actual reward/financial ledger where applicable.
+
+---
+
+# 34. AFFILIATE MARKETING
+
+Support:
+
+- Affiliate
+- Affiliate ID
+- Tracking link
+- Campaign
+- Clicks
+- Leads
+- Conversions
+- Commission
+- Performance
+
+Finance should remain the source of truth for actual payable accounting.
+
+---
+
+# 35. INFLUENCER MARKETING
+
+Support:
+
+- Influencer
+- Campaign
+- Platform
+- Audience
+- Contract reference
+- Creative
+- Deliverables
+- Timeline
+- Tracking
+- Performance
+- Cost
+
+Contract and Finance systems remain authoritative for contracts and payments.
+
+---
+
+# 36. SOCIAL MEDIA MANAGEMENT
+
+Support integrations where available.
+
+Functions:
+
+- Content planning
+- Post creation
+- Scheduling
+- Publishing
+- Content calendar
+- Performance
+- Engagement metrics
+
+Do not store passwords or sensitive credentials directly in ordinary business records.
+
+Use secure integration credentials.
+
+---
+
+# 37. EVENTS
+
+Support marketing events:
+
+- Launches
+- Community events
+- Business events
+- Partner events
+- Webinars
+- Workshops
+- Promotions
+
+Track:
+
+- Event
+- Audience
+- Registration
+- Attendance
+- Leads
+- Cost
+- Campaign
+- Results
+
+---
+
+# 38. LOCAL MARKETING
+
+Because Click may operate across many cities and regions, support:
+
+- City campaigns
+- Area campaigns
+- Branch campaigns
+- Local partner campaigns
+- Local offers
+- Location-based audiences
+
+Use centralized geographic/location data.
+
+---
+
+# 39. MARKETING BUDGETS
+
+Track:
+
+- Annual budget
+- Program budget
+- Campaign budget
+- Channel budget
+- Partner-funded budget
+- Click-funded budget
+- Actual spend
+- Committed spend
+- Remaining budget
+
+Finance remains the accounting source of truth.
+
+Marketing budget tracking must reconcile with Finance.
+
+---
+
+# 40. MARKETING APPROVALS
+
+Use centralized approval workflows.
+
+Examples:
+
+- Campaign approval
+- Large budget
+- New channel
+- Large discount
+- Sensitive audience
+- Influencer contract
+- Sponsored advertising
+- Brand exception
+- Customer communication
+- Partner-funded campaign
+
+Do not create a separate approval engine.
+
+---
+
+# 41. MARKETING COMPLIANCE
+
+Support controls for:
+
+- Consent
+- Opt-out
+- Unsubscribe
+- Brand guidelines
+- Advertising policies
+- Promotion rules
+- Required disclosures
+- Partner agreements
+- Content review
+- Restricted audiences
+
+Marketing must be configurable for applicable legal/regulatory requirements.
+
+Do not hard-code assumptions that may differ by country or channel.
+
+---
+
+# 42. MARKETING ANALYTICS
+
+Create comprehensive analytics.
+
+### Campaign
+
+- Reach
+- Impressions
+- Clicks
+- CTR
+- Engagement
+- Leads
+- Conversions
+- Cost
+- Revenue attribution
+- ROAS
+
+### Channel
+
+- Email performance
+- SMS performance
+- Push performance
+- Social performance
+- Search performance
+- Display performance
+- In-app performance
+
+### Audience
+
+- Audience size
+- Engagement
+- Conversion
+- Retention
+- Value
+
+### Customer
+
+- Acquisition
+- Retention
+- Reactivation
+- Cross-service adoption
+
+---
+
+# 43. MARKETING FUNNEL
+
+Track:
+
+Awareness
+→ Engagement
+→ Visit
+→ Lead
+→ Registration
+→ First Action
+→ Conversion
+→ Repeat
+→ Retention
+→ Advocacy
+
+Allow funnel customization per campaign.
+
+---
+
+# 44. ATTRIBUTION
+
+Implement configurable attribution.
+
+Support:
+
+- First touch
+- Last touch
+- Linear
+- Position-based
+- Time-decay
+- Campaign-specific attribution
+
+Clearly label attribution as an analytical model.
+
+Do not treat marketing attribution as the same thing as official accounting revenue.
+
+---
+
+# 45. MARKETING ROI
+
+Track:
+
+Campaign Cost
+vs
+Attributed Business Value
+
+Possible metrics:
+
+- ROI
+- ROAS
+- CAC
+- CPL
+- CPA
+- Revenue per customer
+- Incremental conversion
+
+Clearly distinguish:
+
+**Marketing-attributed value**
+
+from
+
+**Finance-recognized revenue**.
+
+---
+
+# 46. CUSTOMER ACQUISITION COST
+
+Support:
+
+CAC by:
+
+- Channel
+- Campaign
+- Region
+- Product/service
+- Customer segment
+- Acquisition source
+
+Where possible:
+
+CAC
+=
+Marketing + relevant acquisition costs
+/
+New customers acquired
+
+The exact accounting definition should remain configurable and aligned with Finance.
+
+---
+
+# 47. EXPERIMENTATION
+
+Create A/B testing capabilities.
+
+Test:
+
+- Creative
+- Copy
+- Offer
+- Landing page
+- Push notification
+- Email subject
+- CTA
+- Pricing presentation where approved
+
+Track:
+
+- Variant
+- Audience
+- Conversion
+- Statistical confidence where appropriate
+- Winner
+- Test period
+
+Do not automatically deploy a winner without the configured approval process.
+
+---
+
+# 48. PERSONALIZATION
+
+Support authorized personalization:
+
+- Customer name
+- Preferred language
+- Relevant services
+- Recent activity
+- Customer segment
+- Location
+- Relevant offers
+
+Do not expose sensitive information through marketing content.
+
+---
+
+# 49. RECOMMENDATION ENGINE INTEGRATION
+
+Marketing may consume product/service recommendations from the centralized AI/recommendation system.
+
+Examples:
+
+- Recommended food
+- Recommended service
+- Recommended offer
+- Recommended partner
+- Recommended subscription
+
+Marketing should not create a separate recommendation engine if one exists.
+
+---
+
+# 50. MARKETING AI
+
+Use the shared Click AI foundation.
+
+AI may help with:
+
+- Campaign ideas
+- Campaign briefs
+- Audience suggestions
+- Copy generation
+- Content variations
+- Subject lines
+- Creative suggestions
+- Campaign summaries
+- Performance analysis
+- Anomaly detection
+- Attribution insights
+- Customer segment insights
+- Churn campaign suggestions
+- Next-best campaign
+- Budget recommendations
+- A/B test ideas
+- Marketing forecasting
+
+AI must NOT independently:
+
+- Send mass marketing without authorization
+- Override consent
+- Change campaign budget
+- Approve campaigns
+- Change financial records
+- Change customer permissions
+- Expose private customer information
+- Bypass content policies
+- Change partner commercial agreements
+
+---
+
+# 51. MARKETING ASSISTANT
+
+Create an AI Marketing Assistant capable of answering:
+
+- Which campaigns are underperforming?
+- Which audience is responding best?
+- What campaigns are scheduled this week?
+- What is our CAC by channel?
+- Which customers are eligible for reactivation?
+- Which promotions are generating the best conversion?
+- Which partner campaigns are performing?
+- Where is marketing spending increasing?
+- Which campaigns have exceeded budget?
+- What should we test next?
+
+Every answer must respect permissions and data scope.
+
+---
+
+# 52. CAMPAIGN WORKFLOW
+
+Standard campaign workflow:
+
+Idea
+→ Brief
+→ Strategy
+→ Audience
+→ Creative
+→ Budget
+→ Compliance Review
+→ Approval
+→ Schedule
+→ Launch
+→ Monitor
+→ Optimize
+→ Complete
+→ Analyze
+→ Archive
+
+Campaign changes after approval should create an audit trail.
+
+---
+
+# 53. MARKETING CALENDAR
+
+Create one central marketing calendar.
+
+Show:
+
+- Campaign launches
+- Content
+- Promotions
+- Events
+- Social posts
+- Email
+- Push
+- Partner campaigns
+- Sponsored campaigns
+- Major seasonal dates
+
+Use color/status indicators based on existing design system rather than hard-coded visual conventions.
+
+---
+
+# 54. CAMPAIGN ASSET APPROVAL
+
+Creative workflow:
+
+Draft
+→ Internal Review
+→ Brand Review
+→ Legal/Compliance if required
+→ Final Approval
+→ Published
+
+Do not allow unauthorized users to publish protected campaign assets.
+
+---
+
+# 55. MARKETING WORKFLOWS & AUTOMATION
+
+Support:
+
+- Trigger
+- Condition
+- Audience
+- Action
+- Delay
+- Branch
+- Goal
+- Exit
+- Retry
+- Failure handling
+
+Automation must have:
+
+- Owner
+- Version
+- Status
+- Audit
+- Execution history
+
+---
+
+# 56. MARKETING INTEGRATION WITH CRM
+
+CRM provides:
+
+- Customer
+- Customer segment
+- Lifecycle
+- Preferences
+- Engagement
+- Health
+- Customer relationship history
+
+Marketing provides:
+
+- Campaign exposure
+- Campaign engagement
+- Acquisition source
+- Marketing touchpoints
+- Campaign response
+
+This creates a two-way relationship without duplicating customer records.
+
+---
+
+# 57. MARKETING INTEGRATION WITH SALES & COMMERCE
+
+Marketing sends:
+
+- Leads
+- Campaign source
+- Campaign attribution
+- Audience information
+- Promotional context
+
+Sales sends back:
+
+- Conversion
+- Opportunity
+- Order
+- Commercial result
+
+Do not duplicate Sales records.
+
+---
+
+# 58. MARKETING INTEGRATION WITH FINANCE
+
+Marketing should receive:
+
+- Budget availability
+- Approved budget
+- Actual spend
+- Financial status where permitted
+
+Marketing provides:
+
+- Campaign budget
+- Planned spend
+- Campaign references
+- Expected business value
+
+Finance remains the source of truth for:
+
+- Actual accounting
+- Payments
+- Expenses
+- Revenue
+- Financial reporting
+
+---
+
+# 59. MARKETING INTEGRATION WITH PARTNERS
+
+Support:
+
+- Partner campaigns
+- Co-marketing
+- Sponsored campaigns
+- Partner promotions
+- Partner-funded campaigns
+- Partner performance
+
+Use Partner & Supplier records.
+
+Do not create duplicate partner profiles.
+
+---
+
+# 60. MARKETING INTEGRATION WITH CUSTOMER SUPPORT
+
+Marketing may use:
+
+- Aggregated feedback
+- Customer experience trends
+- Common complaints
+- Campaign-related support issues
+
+Do not use marketing campaigns to hide or suppress legitimate customer complaints.
+
+---
+
+# 61. MARKETING INTEGRATION WITH LOYALTY
+
+Support:
+
+- Loyalty campaigns
+- Reward campaigns
+- Tier campaigns
+- Referral campaigns
+- Membership campaigns
+
+Loyalty remains responsible for the actual points/reward ledger.
+
+---
+
+# 62. MARKETING INTEGRATION WITH CONTENT / MEDIA
+
+If Click has a dedicated Content/Media module:
+
+Marketing requests and uses approved assets.
+
+Content/Media manages:
+
+- Production
+- Media library
+- Editorial content
+- Publishing assets
+
+Marketing manages:
+
+- Campaign purpose
+- Audience
+- Distribution
+- Campaign performance
+
+---
+
+# 63. MARKETING INTEGRATION WITH ADVERTISING / DISCOVERY
+
+Marketing should control campaign strategy and advertiser relationships.
+
+Discovery/advertising infrastructure should handle:
+
+- Placement
+- Auction
+- Ranking
+- Delivery
+- Impression
+- Click
+
+Marketing analyzes performance and manages campaign objectives.
+
+---
+
+# 64. MARKETING MASTER DATA
+
+Use centralized records for:
+
+- Customer
+- Partner
+- Product
+- Service
+- Organization
+- Employee
+- Location
+
+Marketing-specific master data may include:
+
+- Campaign
+- Program
+- Audience
+- Creative
+- Marketing channel
+- Marketing objective
+- Campaign template
+- Attribution model
+
+---
+
+# 65. MARKETING EVENT MODEL
+
+Support events such as:
+
+- CampaignCreated
+- CampaignApproved
+- CampaignLaunched
+- CampaignPaused
+- CampaignCompleted
+- AudienceCreated
+- LeadGenerated
+- CampaignClicked
+- CampaignConverted
+- CustomerAcquired
+- CustomerReactivated
+- PromotionStarted
+- PromotionEnded
+- SubscriptionStarted
+- CampaignBudgetExceeded
+
+Use the existing event architecture.
+
+---
+
+# 66. SECURITY & PERMISSIONS
+
+Use Module 3 — Identity, Roles & Permissions.
+
+Potential roles:
+
+- Chief Marketing Officer
+- Marketing Director
+- Marketing Manager
+- Campaign Manager
+- Growth Manager
+- Performance Marketing Manager
+- Content Manager
+- Brand Manager
+- Social Media Manager
+- CRM Marketing User
+- Marketing Analyst
+- Advertising Manager
+- Partner Marketing Manager
+- Executive
+- Administrator
+
+Permissions:
+
+- View campaigns
+- Create campaigns
+- Edit campaigns
+- Approve campaigns
+- Launch campaigns
+- Pause campaigns
+- Manage audiences
+- Manage content
+- Manage promotions
+- Manage budgets
+- Manage advertising
+- Export analytics
+- Manage settings
+
+Scopes:
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Brand
+- Channel
+- Campaign
+- Assigned records
+
+---
+
+# 67. SEGREGATION OF DUTIES
+
+Do not allow one user to independently:
+
+- Create a large campaign
+- Approve the budget
+- Approve the campaign
+- Launch it
+- Modify financial records
+
+Use centralized approval and financial controls.
+
+---
+
+# 68. MARKETING FRAUD / ABUSE DETECTION
+
+Detect and flag:
+
+- Fake leads
+- Click manipulation
+- Referral abuse
+- Coupon abuse
+- Promotional abuse
+- Artificial conversions
+- Suspicious affiliate activity
+- Repeated campaign manipulation
+- Unusual advertising spend
+- Fake engagement
+
+Do not automatically accuse users or partners.
+
+Create investigation workflows.
+
+---
+
+# 69. AUDIT TRAIL
+
+Audit:
+
+- Campaign creation
+- Campaign edits
+- Audience changes
+- Budget changes
+- Creative changes
+- Approvals
+- Launch
+- Pause
+- Promotion changes
+- Tracking changes
+- Targeting changes
+- Consent configuration
+- User access
+- Export
+
+Audit must be immutable to normal users.
+
+---
+
+# 70. REPORTING
+
+Reports should include:
+
+- Campaign performance
+- Channel performance
+- Audience performance
+- Acquisition
+- Retention
+- Engagement
+- Conversion
+- CAC
+- CPL
+- CPA
+- ROAS
+- ROI
+- Attribution
+- Partner marketing
+- Sponsored advertising
+- Referral
+- Affiliate
+- Content performance
+
+Reports must support:
+
+- Date range
+- Organization
+- Business unit
+- Region
+- Campaign
+- Channel
+- Product
+- Service
+- Partner
+- Audience
+
+---
+
+# 71. EXPORT CONTROLS
+
+Marketing exports may contain customer data.
+
+Therefore:
+
+- Restrict export permissions
+- Mask sensitive data
+- Log exports
+- Apply organizational scope
+- Apply consent restrictions
+- Prevent unrestricted bulk customer exports
+
+---
+
+# 72. PERFORMANCE & SCALE
+
+Design for:
+
+- Millions of customers
+- Large audiences
+- Large campaign volumes
+- High event volumes
+- Large analytics datasets
+
+Use:
+
+- Pagination
+- Indexed querying
+- Batch processing
+- Queues/background jobs
+- Caching where appropriate
+- Event processing
+- Efficient aggregation
+- Async campaign execution
+
+Never load millions of customer records into the browser.
+
+---
+
+# 73. RELIABILITY
+
+Marketing automation must support:
+
+- Retry
+- Failure logging
+- Dead-letter/error handling where applicable
+- Duplicate prevention
+- Idempotency
+- Campaign pause
+- Emergency stop
+- Delivery monitoring
+
+Critical requirement:
+
+> Provide an emergency **Stop/Pause Campaign** control for authorized administrators.
+
+---
+
+# 74. RATE LIMITS & SEND CONTROLS
+
+Marketing communications must support:
+
+- Frequency limits
+- Channel limits
+- Quiet periods where applicable
+- Duplicate prevention
+- Customer-level suppression
+- Campaign-level caps
+- Daily/monthly limits
+
+Do not repeatedly message customers because of duplicate events.
+
+---
+
+# 75. CUSTOMER-FACING COMMUNICATION SAFETY
+
+Before sending:
+
+1. Verify audience.
+2. Verify consent.
+3. Verify suppression rules.
+4. Verify content.
+5. Verify campaign approval.
+6. Verify sender/channel.
+7. Verify schedule.
+8. Verify budget if applicable.
+9. Execute.
+10. Track delivery.
+11. Track response.
+12. Log result.
+
+---
+
+# 76. DEVELOPMENT / TEST DATA
+
+If seed data is required:
+
+Include realistic development data for:
+
+- Campaigns
+- Audiences
+- Channels
+- Creatives
+- Programs
+- Promotions
+- Leads
+- Performance
+
+Clearly identify development data.
+
+Do not use fake metrics in production.
+
+---
+
+# 77. TESTING
+
+### Campaign
+
+Test:
+
+- Create
+- Edit
+- Approve
+- Schedule
+- Launch
+- Pause
+- Complete
+- Archive
+
+### Audience
+
+Test:
+
+- Segment rules
+- Inclusion
+- Exclusion
+- Consent
+- Suppression
+
+### Automation
+
+Test:
+
+- Triggers
+- Conditions
+- Delays
+- Branching
+- Duplicate prevention
+- Failure/retry
+
+### Integration
+
+Test:
+
+Marketing
+→ CRM
+
+Marketing
+→ Sales
+
+Marketing
+→ Commerce
+
+Marketing
+→ Finance
+
+Marketing
+→ Partners
+
+Marketing
+→ Loyalty
+
+Marketing
+→ Notifications
+
+Marketing
+→ Content
+
+### Security
+
+Test:
+
+- Unauthorized campaign access
+- Unauthorized audience access
+- Customer data leakage
+- Export leakage
+- AI leakage
+- Direct API access
+- Cross-organization access
+
+---
+
+# 78. FINAL ACCEPTANCE CRITERIA
+
+The Marketing module is complete only when:
+
+- It has a dedicated Marketing Command Center.
+- It supports marketing strategy and planning.
+- It supports programs and campaigns.
+- It supports audience management.
+- It supports segmentation.
+- It supports campaign automation.
+- It supports customer journeys.
+- It supports content and creative management.
+- It supports multi-channel marketing.
+- It supports email/SMS/push/in-app integrations where configured.
+- It supports social media integration.
+- It supports lead generation.
+- It supports referral marketing.
+- It supports affiliate marketing.
+- It supports influencer campaigns.
+- It supports partner marketing.
+- It supports co-marketing.
+- It supports sponsored marketplace/discovery advertising.
+- It supports promotions and coupons without duplicating Commerce's transaction logic.
+- It supports marketing budgets.
+- It supports approvals.
+- It supports consent and privacy controls.
+- It supports attribution.
+- It supports CAC.
+- It supports ROI/ROAS.
+- It supports experimentation.
+- It supports AI assistance.
+- It integrates with CRM.
+- It integrates with Sales & Commerce.
+- It integrates with Finance.
+- It integrates with Partners & Suppliers.
+- It integrates with Loyalty.
+- It integrates with Customer Support.
+- It integrates with Content/Media.
+- It uses centralized Identity & Access.
+- It uses centralized Notifications.
+- It uses centralized Audit.
+- It uses centralized Documents.
+- It uses centralized Search.
+- It does not create duplicate customer, partner, product, order or financial systems.
+- It respects consent and privacy.
+- It supports large-scale campaign execution.
+- It has emergency campaign controls.
+- It is production-ready and scalable.
+
+# MOST IMPORTANT MARKETING RULE
+
+Marketing is the **demand-generation and customer-engagement layer**.
+
+It should answer:
+
+> **Who should we reach, what should we tell them, through which channel, at what time, with what offer/content, and what business result did the activity produce?**
+
+CRM answers:
+
+> **Who is this customer and what is our relationship with them?**
+
+Sales & Commerce answers:
+
+> **What are we selling and what commercial transaction is taking place?**
+
+Finance answers:
+
+> **What is the official financial impact?**
+
+Customer Support answers:
+
+> **What customer issue is being handled?**
+
+Catalog answers:
+
+> **What products/services exist?**
+
+Loyalty answers:
+
+> **What points, rewards and membership balances does the customer have?**
+
+Keep these boundaries intact throughout implementation.

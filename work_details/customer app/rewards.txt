@@ -1,0 +1,2341 @@
+# CLICK. CUSTOMER APP — REWARDS PAGE
+## Build the complete, production-quality Rewards experience
+
+You are working on the **Click. Customer App**, a serious startup-scale multi-service super-app.
+
+This is NOT an MVP, static loyalty page, fake points dashboard, or simple “points = number” screen.
+
+Before changing anything, inspect the existing repository, frontend architecture, routing, authentication, shared components, API layer, backend, PostgreSQL models, customer identity, Wallet, Payments, Offers, Activity, Notifications, Orders, Bookings, service systems, existing loyalty/reward logic, and design system.
+
+Reuse existing architecture wherever possible.
+
+Do NOT create duplicate reward systems, duplicate wallet systems, duplicate transaction systems, duplicate APIs, duplicate components, duplicate routes, or disconnected mock functionality.
+
+The Rewards system must become a **central Click. loyalty layer** connected to the entire ecosystem.
+
+---
+
+# 1. WHAT REWARDS MEANS IN CLICK.
+
+Rewards is Click.'s **customer loyalty and benefits ecosystem**.
+
+It answers:
+
+> **“What have I earned, what can I unlock, and what can I do with my Click. rewards?”**
+
+Rewards should allow customers to:
+
+- earn Click. Points
+- see their current points
+- understand why they earned points
+- view their complete rewards history
+- redeem eligible rewards
+- unlock benefits
+- complete missions/challenges
+- participate in campaigns
+- earn bonus points
+- maintain loyalty levels/tiers
+- discover reward opportunities
+- use points where supported
+- track expiring points
+- understand reward rules
+- connect rewards with Offers
+- connect rewards with Wallet
+- connect rewards with Orders
+- connect rewards with Rides
+- connect rewards with Food
+- connect rewards with Shop
+- connect rewards with Groceries
+- connect rewards with Travel
+- connect rewards with Hotels
+- connect rewards with Shows
+- connect rewards with Events
+- connect rewards with Services
+- connect rewards with Parcel
+- connect rewards with Streaming
+
+Rewards is NOT:
+
+- Wallet
+- Payments
+- Offers
+- Activity
+- Wishlist
+
+These systems must remain separate.
+
+---
+
+# 2. VERY IMPORTANT PRODUCT SEPARATION
+
+## Rewards
+
+**Earn → Progress → Unlock → Redeem → Benefit**
+
+## Wallet
+
+**Store value → Spend → Receive cashback/refund → Track balance**
+
+## Payments
+
+**Pay → Manage payment methods → Track transactions/refunds**
+
+## Offers
+
+**Discover discounts → Claim → Apply → Redeem**
+
+## Activity
+
+**See what you did across Click.**
+
+Do NOT merge these concepts.
+
+Example:
+
+A customer buys food.
+
+The Food order creates:
+
+- Order record → Food
+- Payment → Payments
+- Wallet debit → Wallet if used
+- Points earned → Rewards
+- Activity event → Activity
+- Notification → Notifications
+- Eligible coupon → Offers
+
+These are separate domain records connected to the same transaction.
+
+---
+
+# 3. CORE REWARDS EXPERIENCE
+
+The Rewards page should feel like:
+
+**Click. Loyalty Center + Progress System + Benefits Hub**
+
+It should be exciting enough that customers want to return.
+
+It should NOT look like a boring banking statement.
+
+It should also NOT look like a casino or gambling system.
+
+Use:
+
+- premium cards
+- progress indicators
+- reward badges
+- achievement visuals
+- tier cards
+- missions
+- reward tiles
+- subtle animation
+- service-specific accents
+- clean hierarchy
+
+---
+
+# 4. EXISTING CLICK. VISUAL LANGUAGE
+
+Use the existing Click. design system.
+
+Base:
+
+- deep graphite
+- charcoal
+- dark slate
+- soft glass surfaces
+
+Rewards accent:
+
+- gold
+- amber
+- warm yellow
+- subtle orange
+- violet/cyan secondary accents
+
+Do NOT make the entire page gold.
+
+Use gold/amber primarily to communicate:
+
+- points
+- achievements
+- premium status
+- rewards
+- milestones
+
+Use other service colors where relevant.
+
+Professional icons only.
+
+Do NOT use emoji as primary UI icons.
+
+Use 3D visuals only where genuinely useful.
+
+---
+
+# 5. GLOBAL NAVIGATION
+
+Reuse the existing Click. customer navigation.
+
+Unless the current architecture specifically requires otherwise:
+
+Global header:
+
+- Click. branding
+- Buddy
+- Notifications
+- Profile
+
+Bottom navigation:
+
+**Home | Ride | Food | Shop | Explore**
+
+Do NOT create duplicate navigation.
+
+Rewards should be accessible through:
+
+- Profile → Rewards
+- Explore → Rewards
+- Home reward widgets
+- Offers
+- notifications
+- Buddy
+
+---
+
+# 6. REWARDS PAGE HEADER
+
+Page title:
+
+# Rewards
+
+Tagline:
+
+**“Earn more. Unlock more. Click. more.”**
+
+Alternative supporting text:
+
+**“Every meaningful Click. moment can take you closer to something better.”**
+
+Keep the header clean and premium.
+
+---
+
+# 7. MAIN REWARD HERO
+
+The top of the page should immediately show the customer's loyalty status.
+
+Create a premium:
+
+## **Your Rewards**
+
+card.
+
+Show:
+
+- current Click. Points
+- points available
+- current tier
+- progress toward next tier
+- points needed for next tier
+- reward status
+- optional member since date if actually stored
+
+Example:
+
+```text
+YOUR REWARDS
+
+12,480
+Click. Points
+
+GOLD MEMBER
+
+██████████████░░░░
+2,520 points to Platinum
+
+[VIEW REWARD HISTORY]
+```
+
+Do NOT invent numbers.
+
+For a new customer:
+
+```text
+0
+Click. Points
+
+START EARNING
+
+Complete your first Click. activity to begin earning rewards.
+
+[SEE HOW TO EARN]
+```
+
+---
+
+# 8. POINTS MUST HAVE A CLEAR MEANING
+
+Do not simply show:
+
+**12,480 points**
+
+Customers should understand:
+
+- how they earned them
+- what they are worth if applicable
+- where they can be used
+- whether they expire
+- whether they are locked
+- whether they are promotional
+- whether they are pending
+
+If Click. has a defined conversion rate, display it clearly.
+
+Example:
+
+**100 Points = ₹X reward value**
+
+Only display this if the actual backend/business rules define it.
+
+Do NOT invent a conversion rate.
+
+If points cannot currently be converted directly to cash/value, do NOT imply that they can.
+
+---
+
+# 9. POINTS BREAKDOWN
+
+Under the main balance, create a compact breakdown:
+
+- Available
+- Pending
+- Expiring soon
+- Earned this month
+- Redeemed
+
+Only show categories supported by the actual reward ledger.
+
+Example:
+
+```text
+Available       12,480
+Pending          1,200
+Expiring soon      850
+Earned this month 3,420
+```
+
+These must come from real reward records.
+
+---
+
+# 10. “HOW TO EARN”
+
+Create a major section:
+
+## **Ways to earn**
+
+This is one of the most important sections.
+
+Show actions that legitimately earn points.
+
+Examples:
+
+### Order Food
+Earn points on eligible Food orders.
+
+### Ride with Click.
+Earn eligible ride points.
+
+### Shop
+Earn points on qualifying purchases.
+
+### Groceries
+Earn points on eligible grocery orders.
+
+### Travel
+Earn points on eligible bookings.
+
+### Hotels
+Earn points on eligible stays/bookings.
+
+### Shows
+Earn points on eligible ticket bookings.
+
+### Events
+Earn points on eligible bookings.
+
+### Services
+Earn points on eligible service bookings.
+
+### Parcel
+Earn points on eligible parcel orders.
+
+### Streaming
+Earn points on eligible plans/content if supported.
+
+### Referrals
+Earn points when a legitimate referral qualifies.
+
+### Reviews
+Earn points only if the business rules explicitly allow it.
+
+### Missions
+Earn bonus points by completing defined challenges.
+
+Do not display an action as reward-earning unless the backend defines it.
+
+---
+
+# 11. SERVICE REWARD CARDS
+
+Each earning opportunity should have:
+
+- service icon
+- service name
+- reward amount/rule
+- condition
+- progress if applicable
+- CTA
+
+Example:
+
+```text
+FOOD
+
+Earn up to 200 Points
+
+on eligible orders
+
+[ORDER FOOD]
+```
+
+Do not use “up to” unless the actual reward rule supports a variable amount.
+
+---
+
+# 12. “BOOST YOUR POINTS”
+
+Create a section:
+
+## **Boost your rewards**
+
+Show legitimate multipliers and bonuses.
+
+Examples:
+
+**2× Points**
+
+“On selected Food orders this weekend”
+
+**Bonus 500 Points**
+
+“Complete your first Hotel booking”
+
+**3× Points**
+
+“Use Click. Wallet on eligible purchases”
+
+Each boost must show:
+
+- exact eligibility
+- start time
+- end time
+- service
+- maximum bonus if applicable
+- terms
+
+Do NOT create fake multiplier claims.
+
+---
+
+# 13. REWARD MISSIONS
+
+Introduce a major Click. feature:
+
+# **Missions**
+
+Missions should encourage meaningful ecosystem engagement.
+
+Examples:
+
+### First Ride
+Complete your first eligible Ride.
+
+**+100 Points**
+
+### Food Explorer
+Order from 3 different restaurants.
+
+**+300 Points**
+
+### Click. Traveller
+Complete an eligible Travel booking.
+
+**+500 Points**
+
+### Weekend Explorer
+Use 3 Click. services this weekend.
+
+**+250 Points**
+
+### Shop & Earn
+Complete 2 eligible Shop purchases.
+
+**+200 Points**
+
+### Complete Your Profile
+Finish eligible profile information.
+
+**+50 Points**
+
+Only implement missions that can actually be verified by backend data.
+
+Do NOT award points based on frontend button clicks.
+
+---
+
+# 14. MISSION CARD
+
+Mission cards should show:
+
+- mission name
+- description
+- progress
+- target
+- reward
+- expiry
+- status
+
+Example:
+
+```text
+FOOD EXPLORER
+
+Try 3 different restaurants
+
+2 / 3
+
+████████████░░░
+
+Reward
++300 Points
+
+Ends in 4 days
+
+[EXPLORE FOOD]
+```
+
+When complete:
+
+**COMPLETED ✓**
+
+Do not allow the customer to claim the same mission multiple times unless the mission is explicitly repeatable.
+
+---
+
+# 15. MISSION TYPES
+
+Support:
+
+- one-time missions
+- recurring missions
+- daily missions
+- weekly missions
+- monthly missions
+- campaign missions
+- service-specific missions
+- cross-service missions
+- seasonal missions
+
+The backend must define:
+
+- start
+- end
+- target
+- progress calculation
+- reward
+- eligibility
+- repeatability
+
+Do not hardcode missions into frontend code.
+
+---
+
+# 16. CROSS-SERVICE MISSIONS
+
+This can make Click. Rewards unique.
+
+Examples:
+
+## **Click. Explorer**
+
+Use 4 different Click. services.
+
+**+500 Points**
+
+## **Weekend Mission**
+
+Food + Ride + Shop
+
+**+300 Points**
+
+## **Complete the Journey**
+
+Travel + Hotel
+
+**+750 Points**
+
+## **Event Night**
+
+Ride + Shows + Food
+
+**+400 Points**
+
+These should use actual domain events.
+
+Do not fake progress.
+
+---
+
+# 17. LOYALTY TIERS
+
+Create a tier system if the business rules support it.
+
+Example:
+
+**BRONZE**
+
+**SILVER**
+
+**GOLD**
+
+**PLATINUM**
+
+Potentially:
+
+**CLICK. ELITE**
+
+But do not assume these exact tiers are final if the existing product/business rules define different levels.
+
+Each tier can define:
+
+- required points/activity
+- benefits
+- earning multiplier
+- priority support
+- exclusive offers
+- special campaigns
+- early access
+- other legitimate benefits
+
+Do NOT promise benefits that are not implemented.
+
+---
+
+# 18. TIER PROGRESS
+
+Show:
+
+```text
+GOLD
+
+Current status
+
+██████████████░░
+
+2,520 points to Platinum
+```
+
+Provide:
+
+**How to reach the next tier**
+
+Then show qualifying actions.
+
+Example:
+
+- +500 points from eligible Travel
+- +300 points from Food mission
+- +200 points from Shop
+- +100 points from Ride
+
+Only calculate from actual eligible rules.
+
+---
+
+# 19. TIER BENEFITS
+
+Create:
+
+## **Your Gold benefits**
+
+Examples:
+
+- bonus points
+- exclusive offers
+- special campaigns
+- priority support
+- early access
+- partner benefits
+
+Each benefit should have:
+
+- icon
+- title
+- description
+- availability/status
+
+If a benefit is not active, do not display it as active.
+
+---
+
+# 20. REWARD CATALOG
+
+Create:
+
+# **Redeem your points**
+
+This is where points can actually be used, if Click. supports redemption.
+
+Possible reward types:
+
+- Click. Wallet credit
+- discount vouchers
+- service credits
+- partner rewards
+- Food rewards
+- Shop rewards
+- Travel benefits
+- Hotel benefits
+- Shows benefits
+- event benefits
+- exclusive experiences
+
+Only show rewards that Click. actually supports.
+
+Do NOT invent physical merchandise, gift cards, or cash withdrawals unless implemented.
+
+---
+
+# 21. REWARD CARD
+
+Each reward card should show:
+
+- image/icon
+- reward name
+- points required
+- benefit/value
+- availability
+- expiration if relevant
+- eligibility
+- Redeem CTA
+
+Example:
+
+```text
+[REWARD IMAGE]
+
+₹100 Click. Credit
+
+1,000 Points
+
+Available
+
+[REDEEM]
+```
+
+If it is unavailable:
+
+**Currently unavailable**
+
+Do not allow redemption.
+
+---
+
+# 22. REDEMPTION FLOW
+
+When customer taps Redeem:
+
+1. Show reward details
+2. Show points required
+3. Show current points
+4. Show remaining points
+5. Show terms
+6. Confirm redemption
+7. Server validates
+8. Atomic points deduction
+9. Reward issued
+10. Confirmation shown
+11. Reward added to correct destination
+
+Example:
+
+```text
+Redeem ₹100 Click. Credit
+
+Cost
+1,000 Points
+
+Your balance
+12,480 Points
+
+After redemption
+11,480 Points
+
+[CONFIRM REDEMPTION]
+```
+
+Do NOT deduct points from the frontend.
+
+---
+
+# 23. REDEMPTION SUCCESS
+
+After successful redemption:
+
+```text
+REWARD UNLOCKED ✓
+
+₹100 Click. Credit
+
+1,000 Points used
+
+Your reward is ready to use.
+
+[VIEW REWARD]
+[CONTINUE EXPLORING]
+```
+
+The backend must be the source of truth.
+
+---
+
+# 24. REDEMPTION FAILURE
+
+Handle:
+
+- insufficient points
+- expired reward
+- unavailable reward
+- account restriction
+- duplicate redemption
+- network failure
+- backend failure
+
+Example:
+
+**Not enough points**
+
+“You need 320 more points to redeem this reward.”
+
+[KEEP EARNING]
+
+Do not silently fail.
+
+---
+
+# 25. REWARD HISTORY
+
+Create:
+
+## **Reward activity**
+
+This is NOT the same as the global Activity page.
+
+Rewards history should specifically show:
+
+- points earned
+- points redeemed
+- bonus points
+- expired points
+- reversed points
+- mission rewards
+- referral rewards
+- campaign rewards
+- tier changes
+
+Example:
+
+```text
++250 Points
+Food order reward
+Today · 8:42 PM
+
++500 Points
+Weekend Explorer mission
+Yesterday
+
+-1,000 Points
+Redeemed ₹100 Click. Credit
+2 Nov
+```
+
+Each reward ledger item should be traceable to the underlying domain event where appropriate.
+
+---
+
+# 26. REWARD DETAIL
+
+Clicking a reward history entry should show:
+
+- reward transaction ID
+- type
+- points
+- source
+- related order/booking/mission
+- date/time
+- status
+- expiry
+- reversal information if applicable
+
+Do not create fake transaction IDs.
+
+---
+
+# 27. EXPIRING POINTS
+
+Create:
+
+## **Points expiring soon**
+
+Only display points that genuinely have an expiration date.
+
+Example:
+
+```text
+850 Points
+
+Expire in 12 days
+
+[USE POINTS]
+```
+
+Provide a clear explanation of which points expire and why.
+
+Do not create urgency if points do not expire.
+
+---
+
+# 28. EXPIRY RULES
+
+If Click. implements expiry:
+
+Backend must track:
+
+- points issued
+- issue date
+- expiration date
+- remaining balance
+- expiration event
+- reversal/refund logic
+
+Do NOT simply overwrite the customer's total balance.
+
+Use a proper reward ledger.
+
+---
+
+# 29. REWARD LEDGER ARCHITECTURE
+
+Rewards must use a ledger-like model.
+
+Conceptually:
+
+```text
+RewardAccount
+RewardBalance
+RewardLedgerEntry
+RewardEarnEvent
+RewardRedeemEvent
+RewardExpiryEvent
+RewardAdjustment
+RewardReversal
+RewardMission
+RewardMissionProgress
+RewardTier
+RewardTierProgress
+RewardBenefit
+RewardCatalogItem
+RewardRedemption
+RewardCampaign
+RewardMultiplier
+```
+
+Reuse existing models if they already exist.
+
+Do not create an entirely new reward architecture if a valid one already exists.
+
+---
+
+# 30. POINTS INTEGRITY
+
+This is extremely important.
+
+Points must never be controlled solely by frontend state.
+
+For example:
+
+The frontend must NOT be able to send:
+
+```text
+points = 5000
+```
+
+and have the backend accept it.
+
+The backend calculates legitimate points from verified domain events.
+
+Example:
+
+Order completed
+
+↓
+
+Eligibility checked
+
+↓
+
+Reward rule evaluated
+
+↓
+
+Points calculated
+
+↓
+
+Ledger entry created
+
+↓
+
+Balance updated atomically
+
+↓
+
+Notification created
+
+↓
+
+Activity optionally created
+
+---
+
+# 31. ORDER/BOOKING INTEGRATION
+
+Rewards should integrate with completed transactions.
+
+Possible sources:
+
+- Food order completed
+- Ride completed
+- Grocery order completed
+- Shop order completed
+- Travel booking completed
+- Hotel stay completed where applicable
+- Shows booking completed
+- Event booking completed
+- Service completed
+- Parcel completed
+- Streaming subscription/payment where applicable
+
+Do not award points merely because an order was created if the business rule requires completion/payment.
+
+Do not award points for failed/cancelled transactions unless explicitly defined.
+
+---
+
+# 32. REFUNDS / CANCELLATIONS
+
+Reward logic must handle reversals.
+
+Example:
+
+Customer earns:
+
+**+500 points**
+
+Then order is fully refunded.
+
+If the reward is reversible:
+
+**-500 points**
+
+or equivalent business-defined reversal.
+
+If points have already been redeemed:
+
+Handle according to the reward policy.
+
+Never allow reward balances to become inconsistent.
+
+---
+
+# 33. OFFERS INTEGRATION
+
+Offers and Rewards must cooperate.
+
+Examples:
+
+**Earn 2× Points with this offer**
+
+**Redeem points for this offer**
+
+**Bonus points campaign**
+
+But:
+
+Offers own promotional eligibility.
+
+Rewards owns loyalty points.
+
+Do not merge the databases conceptually.
+
+---
+
+# 34. WALLET INTEGRATION
+
+Rewards may issue:
+
+- Wallet credit
+- Cashback
+- promotional balance
+
+But Wallet remains responsible for the stored-value ledger.
+
+Example:
+
+Rewards:
+
+**Redeemed 1,000 points**
+
+↓
+
+Wallet:
+
+**+₹100 promotional credit**
+
+The two records must be linked.
+
+Do not treat reward points as Wallet money unless the business rules explicitly define them that way.
+
+---
+
+# 35. PAYMENTS INTEGRATION
+
+Rewards may be earned from eligible payment behavior.
+
+Example:
+
+**Pay using Click Wallet → earn bonus points**
+
+But Payments remains responsible for:
+
+- payment methods
+- transactions
+- refunds
+- provider status
+
+Rewards only records the reward consequence.
+
+---
+
+# 36. NOTIFICATIONS
+
+Create legitimate notifications for:
+
+- points earned
+- bonus points earned
+- mission completed
+- tier upgraded
+- reward redeemed
+- points expiring
+- campaign started
+- reward reversed
+- special benefit unlocked
+
+Respect notification settings.
+
+Do not spam customers.
+
+---
+
+# 37. ACTIVITY INTEGRATION
+
+Meaningful reward actions can appear in global Activity.
+
+Examples:
+
+- reward earned
+- reward redeemed
+- mission completed
+- tier upgraded
+
+But do not duplicate the entire reward ledger into Activity.
+
+Activity should link to the reward detail where appropriate.
+
+---
+
+# 38. HOME INTEGRATION
+
+Home can show:
+
+```text
+YOUR REWARDS
+
+12,480 Points
+GOLD MEMBER
+
+[VIEW REWARDS]
+```
+
+Or:
+
+**+250 Points earned today**
+
+The data must come from the Rewards API.
+
+Do not maintain a separate Home reward balance.
+
+---
+
+# 39. EXPLORE INTEGRATION
+
+Explore should link to:
+
+**Rewards**
+
+The feature must be registered through the central feature registry.
+
+Do not create another Rewards implementation inside Explore.
+
+---
+
+# 40. PROFILE INTEGRATION
+
+Profile → Rewards must open the dedicated Rewards page.
+
+Profile may show a compact summary:
+
+- points
+- tier
+- progress
+
+But the full experience belongs to Rewards.
+
+---
+
+# 41. BUDDY INTEGRATION
+
+Buddy must understand Rewards.
+
+Examples:
+
+> “How many points do I have?”
+
+> “How did I earn these points?”
+
+> “What can I redeem?”
+
+> “How many points do I need for Gold?”
+
+> “What rewards expire soon?”
+
+> “What can I do to earn 500 points?”
+
+> “Show me rewards I can afford.”
+
+Buddy must query real Rewards data.
+
+Never invent balances, tiers, rewards, expiry, or eligibility.
+
+Buddy can recommend actions.
+
+For actual redemption:
+
+Customer must explicitly confirm the action.
+
+---
+
+# 42. REWARD RECOMMENDATIONS
+
+Create:
+
+## **Recommended for you**
+
+Examples:
+
+- reward affordable with current points
+- mission close to completion
+- tier benefit
+- expiring points
+- relevant service reward
+- personalized campaign
+
+Recommendations must use legitimate customer data.
+
+Do not expose sensitive internal segmentation.
+
+---
+
+# 43. “ALMOST THERE”
+
+Create a motivational section.
+
+Example:
+
+## **You're almost there**
+
+**720 / 1,000 points**
+
+**280 more points to unlock your next reward.**
+
+Then show legitimate ways to earn those points.
+
+This creates a clear progression loop.
+
+---
+
+# 44. ACHIEVEMENTS
+
+Optional but recommended if implemented properly.
+
+Create:
+
+## **Achievements**
+
+Examples:
+
+**First Click.**
+
+First completed Click. transaction.
+
+**Food Explorer**
+
+Completed eligible orders across 5 restaurants.
+
+**Road Warrior**
+
+Completed 10 eligible rides.
+
+**Traveller**
+
+Completed first Travel booking.
+
+**Click. Explorer**
+
+Used 8 Click. services.
+
+Achievements should be permanent milestones.
+
+Do not confuse achievements with missions.
+
+### Mission
+Temporary goal with a reward.
+
+### Achievement
+Long-term milestone/badge.
+
+---
+
+# 45. BADGES
+
+Use premium badges for:
+
+- loyalty tier
+- achievements
+- campaign participation
+- special status
+- completed milestones
+
+Examples:
+
+**GOLD**
+
+**TOP EXPLORER**
+
+**FOODIE**
+
+**TRAVELER**
+
+**EARLY CLICKER**
+
+Only show badges based on real rules.
+
+Do not randomly assign personality labels.
+
+---
+
+# 46. STREAKS
+
+Optional but recommended only if the product/business rules support them.
+
+Examples:
+
+**3-week Click. streak**
+
+“Complete one eligible activity this week.”
+
+Do not create unhealthy engagement pressure.
+
+Streaks must have clearly defined qualifying actions.
+
+If implemented:
+
+- current streak
+- longest streak
+- next milestone
+- reset conditions
+
+---
+
+# 47. REFERRALS
+
+If Click. has referral functionality:
+
+Create:
+
+## **Invite & Earn**
+
+Show:
+
+- referral code/link
+- reward amount
+- conditions
+- successful referrals
+- pending referrals
+- earned rewards
+- share button
+
+Do not award referral points simply when a link is clicked.
+
+Reward only after backend-defined qualifying action.
+
+---
+
+# 48. CAMPAIGNS
+
+Rewards should support campaigns such as:
+
+- festival bonuses
+- double points weekend
+- new service launch
+- partner campaigns
+- anniversary
+- seasonal events
+- Click. milestones
+
+Campaign card:
+
+```text
+DOUBLE POINTS WEEKEND
+
+Earn 2× points on eligible Food orders.
+
+12 Nov – 14 Nov
+
+[EXPLORE]
+```
+
+Start/end times must come from backend campaign data.
+
+---
+
+# 49. REWARD MULTIPLIERS
+
+Support:
+
+- 2×
+- 3×
+- bonus points
+- tier multiplier
+
+Only if the reward rules support them.
+
+The backend calculates final points.
+
+Do NOT trust frontend calculations.
+
+---
+
+# 50. REWARD TERMS
+
+Every redeemable reward should provide:
+
+**Terms & Conditions**
+
+Include:
+
+- eligibility
+- points required
+- expiry
+- usage limits
+- applicable services
+- exclusions
+- cancellation/refund treatment
+- redemption restrictions
+
+Keep the primary UI clean, but allow customers to expand details.
+
+---
+
+# 51. SEARCH
+
+Optional page-specific search:
+
+**Search rewards**
+
+Examples:
+
+- “wallet”
+- “food”
+- “500 points”
+- “hotel”
+- “rewards under 1000”
+- “expiring”
+
+Do NOT create another global Click search system.
+
+---
+
+# 52. FILTERS
+
+Reward catalog filters:
+
+- All
+- Available
+- Affordable
+- Food
+- Ride
+- Shop
+- Travel
+- Hotels
+- Shows
+- Events
+- Services
+- Wallet
+- Partner
+- Exclusive
+
+Additional filters:
+
+- points required
+- reward type
+- expiry
+- tier eligibility
+
+Mobile filters should use a bottom sheet.
+
+---
+
+# 53. SORTING
+
+Useful options:
+
+- Recommended
+- Lowest points
+- Highest value
+- Newest
+- Ending soon
+- Most popular
+
+Only use ranking metrics supported by the backend.
+
+---
+
+# 54. EMPTY STATES
+
+### New customer
+
+**Your rewards journey starts here**
+
+“Complete your first eligible Click. activity to start earning points.”
+
+[SEE HOW TO EARN]
+
+### No redeemable rewards
+
+**Nothing to redeem yet**
+
+“Keep earning points and new rewards will unlock here.”
+
+[WAYS TO EARN]
+
+### No missions
+
+**No missions right now**
+
+“New challenges will appear here.”
+
+### No history
+
+**No reward activity yet**
+
+“Your earned and redeemed points will appear here.”
+
+---
+
+# 55. ERROR STATES
+
+Handle:
+
+- API failure
+- reward unavailable
+- redemption failure
+- insufficient points
+- expired reward
+- mission unavailable
+- account restriction
+- network failure
+- server error
+
+Always provide:
+
+**Retry**
+
+or an appropriate navigation action.
+
+---
+
+# 56. LOADING STATES
+
+Use premium skeletons for:
+
+- reward balance
+- tier card
+- mission cards
+- catalog
+- reward history
+- achievements
+
+Do not show fake values while loading.
+
+---
+
+# 57. RESPONSIVE DESIGN
+
+Support:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+- large displays
+
+Mobile:
+
+- stacked hero
+- horizontally scrollable reward categories
+- compact mission cards
+- touch-friendly CTAs
+- bottom-sheet filters
+- no horizontal page overflow
+
+Desktop:
+
+- strong hero
+- multi-column missions/rewards
+- balanced content width
+- optional side panel for reward summary
+
+---
+
+# 58. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- visible focus
+- semantic buttons
+- screen-reader labels
+- accessible progress indicators
+- non-color-only status
+- adequate contrast
+- reduced motion
+- accessible countdown/expiry information
+
+---
+
+# 59. PERFORMANCE
+
+Implement:
+
+- pagination/cursor pagination
+- indexed reward ledger
+- efficient balance queries
+- cached reward catalog where appropriate
+- no N+1 queries
+- lazy-loaded images
+- efficient mission progress queries
+- no duplicate API requests
+- optimized mobile performance
+
+Do not calculate the customer's entire lifetime reward history on every page load.
+
+---
+
+# 60. SECURITY
+
+Protect:
+
+- reward balance
+- reward ledger
+- customer ownership
+- redemption
+- referral abuse
+- mission manipulation
+- point injection
+- duplicate redemption
+- race conditions
+- reward reversal
+- tier manipulation
+
+The frontend must never be authoritative for:
+
+- points
+- tier
+- reward price
+- eligibility
+- redemption
+- mission completion
+- cashback
+- wallet credit
+
+---
+
+# 61. DEVELOPMENT DATA
+
+For development, create realistic seed data for:
+
+- points
+- reward transactions
+- missions
+- achievements
+- tiers
+- reward catalog
+- campaigns
+- multipliers
+- expiring points
+- referral examples if supported
+
+Use approximately **20 realistic records per relevant development data type** where practical.
+
+But:
+
+- isolate seed data
+- do not expose mock labels
+- do not pollute production accounts
+- do not fake real financial value
+- do not create fake completed transactions for production
+
+Use the same data shape the real APIs will use.
+
+---
+
+# 62. API ARCHITECTURE
+
+Follow the existing project conventions.
+
+Conceptually:
+
+```text
+GET    /api/rewards
+GET    /api/rewards/balance
+GET    /api/rewards/history
+GET    /api/rewards/catalog
+GET    /api/rewards/catalog/{id}
+GET    /api/rewards/missions
+GET    /api/rewards/missions/{id}
+GET    /api/rewards/achievements
+GET    /api/rewards/tiers
+GET    /api/rewards/campaigns
+GET    /api/rewards/recommended
+GET    /api/rewards/expiring
+POST   /api/rewards/{id}/redeem
+GET    /api/rewards/redemptions
+GET    /api/rewards/redemptions/{id}
+GET    /api/rewards/referrals
+```
+
+Use existing endpoint conventions if different.
+
+Do not create duplicate endpoints where existing infrastructure can be reused.
+
+---
+
+# 63. BACKEND REWARD ENGINE
+
+The reward engine should evaluate legitimate business events.
+
+Example:
+
+```text
+Order completed
+        ↓
+Reward eligibility checked
+        ↓
+Reward rule evaluated
+        ↓
+Base points calculated
+        ↓
+Tier multiplier calculated
+        ↓
+Campaign bonus calculated
+        ↓
+Final points calculated
+        ↓
+Reward ledger entry
+        ↓
+Atomic balance update
+        ↓
+Notification
+        ↓
+Activity integration
+```
+
+This calculation belongs on the backend.
+
+---
+
+# 64. POINT CALCULATION
+
+Do NOT hardcode:
+
+```text
+orderAmount / 10 = points
+```
+
+unless this is the actual configured business rule.
+
+Reward rules should be configurable.
+
+Potential rule inputs:
+
+- service
+- order value
+- customer tier
+- campaign
+- product/category
+- payment method
+- partner
+- location
+- date/time
+- customer eligibility
+
+The Business OS should eventually be able to manage these rules.
+
+---
+
+# 65. REWARD RULE ENGINE
+
+Conceptually support:
+
+```text
+RewardRule
+RewardRuleCondition
+RewardRuleAction
+RewardMultiplier
+RewardCampaign
+RewardEligibility
+```
+
+Example:
+
+```text
+IF
+completed Food order
+AND
+order total >= ₹500
+AND
+campaign active
+
+THEN
+award 100 points
+```
+
+Do not hardcode every campaign into frontend/backend source code.
+
+---
+
+# 66. IDEMPOTENCY
+
+Reward awarding must be idempotent.
+
+If the same order completion event is processed twice:
+
+Customer must NOT receive points twice.
+
+Use a unique source reference such as:
+
+```text
+reward_source_type
+reward_source_id
+reward_rule_id
+```
+
+with appropriate database constraints.
+
+---
+
+# 67. CONCURRENCY
+
+Prevent:
+
+- double redemption
+- negative point balance
+- duplicate mission completion
+- duplicate referral rewards
+- simultaneous redemptions exceeding balance
+
+Use database transactions and row-level locking/appropriate concurrency controls where required.
+
+---
+
+# 68. REFUND/REVERSAL ENGINE
+
+Reward reversals must be traceable.
+
+Never edit the original ledger entry silently.
+
+Instead create a reversal/adjustment entry linked to the original.
+
+Example:
+
+```text
++500 Points
+Food Order #123
+
+-500 Points
+Reward Reversal
+Order refunded
+```
+
+This creates an auditable history.
+
+---
+
+# 69. CUSTOMER OWNERSHIP
+
+Firebase UID/token
+
+↓
+
+Django authentication
+
+↓
+
+Customer
+
+↓
+
+RewardAccount
+
+The backend must derive the authenticated customer.
+
+Do not trust:
+
+```text
+customer_id
+```
+
+from the frontend.
+
+---
+
+# 70. BUSINESS OS FUTURE COMPATIBILITY
+
+Design Rewards so Business OS can eventually manage:
+
+- reward rules
+- point rates
+- campaigns
+- tiers
+- benefits
+- missions
+- achievements
+- redemption catalog
+- partner rewards
+- expiration rules
+- customer segments
+- fraud detection
+- reward adjustments
+- analytics
+
+Do not build Business OS screens now unless already required.
+
+---
+
+# 71. PARTNER APP FUTURE COMPATIBILITY
+
+Partners may eventually participate through:
+
+- bonus points
+- partner rewards
+- partner campaigns
+- tier benefits
+- reward-funded promotions
+
+But customer rewards must remain centrally controlled.
+
+Do not let a partner directly modify a customer's point balance.
+
+---
+
+# 72. ANALYTICS
+
+Track legitimate events:
+
+- reward page view
+- reward catalog view
+- reward click
+- mission started
+- mission completed
+- points earned
+- points redeemed
+- reward redeemed
+- tier upgrade
+- campaign participation
+- reward expiry
+- referral conversion
+
+Do not collect unnecessary personal data.
+
+---
+
+# 73. CUSTOMER SAVINGS VS REWARD VALUE
+
+Be extremely clear.
+
+If the customer has:
+
+**12,000 Points**
+
+Do NOT automatically display:
+
+**₹12,000**
+
+unless the actual conversion is 1:1.
+
+If the value is:
+
+**12,000 Points = ₹1,200**
+
+show that accurately.
+
+If points have no direct monetary conversion, simply show:
+
+**12,000 Click. Points**
+
+and explain redemption value within each reward.
+
+Never mislead customers.
+
+---
+
+# 74. REWARD VALUE EXPLANATION
+
+When useful, show:
+
+**What can I get with my points?**
+
+Example:
+
+```text
+12,480 Points
+
+You can currently redeem:
+
+₹100 Click. Credit — 1,000 Points
+₹250 Food Reward — 2,500 Points
+Hotel Reward — 8,000 Points
+```
+
+Only show actual available catalog items.
+
+---
+
+# 75. “USE MY POINTS” EXPERIENCE
+
+Create a strong CTA:
+
+**USE MY POINTS**
+
+It should open the redeemable reward catalog filtered to rewards the customer can currently afford.
+
+This makes the page actionable.
+
+---
+
+# 76. “EARN MORE” EXPERIENCE
+
+Create:
+
+**EARN MORE**
+
+It opens the Ways to Earn/Missions section.
+
+The customer should have a clear loop:
+
+```text
+Earn
+ ↓
+Progress
+ ↓
+Unlock
+ ↓
+Redeem
+ ↓
+Benefit
+ ↓
+Earn again
+```
+
+---
+
+# 77. REWARD PAGE STRUCTURE
+
+Recommended final page order:
+
+```text
+HEADER
+
+YOUR REWARDS
+Points + Tier + Progress
+
+QUICK ACTIONS
+Earn More | Use Points | History
+
+EXPIRING SOON
+if applicable
+
+BOOST YOUR REWARDS
+
+MISSIONS
+
+WAYS TO EARN
+
+RECOMMENDED FOR YOU
+
+REDEEM YOUR POINTS
+
+YOUR TIER / BENEFITS
+
+ACHIEVEMENTS
+
+REFERRALS
+if supported
+
+REWARD ACTIVITY
+
+HOW CLICK. REWARDS WORK
+
+TERMS
+```
+
+Do not force empty sections onto the page.
+
+The layout should dynamically adapt based on available data.
+
+---
+
+# 78. QUICK ACTIONS
+
+Create premium action buttons:
+
+**Earn More**
+
+**Use Points**
+
+**History**
+
+**Benefits**
+
+**How It Works**
+
+These should navigate to real sections/routes.
+
+---
+
+# 79. HOW CLICK. REWARDS WORK
+
+Add an educational section.
+
+Example:
+
+### 1. Use Click.
+Complete eligible Click. activities.
+
+### 2. Earn
+Receive points according to the applicable reward rules.
+
+### 3. Progress
+Complete missions and move through loyalty tiers.
+
+### 4. Redeem
+Use your points for eligible rewards.
+
+### 5. Enjoy
+Use your unlocked benefits.
+
+Keep this simple and understandable.
+
+---
+
+# 80. NO GAMBLING-LIKE DESIGN
+
+Rewards must NOT look like:
+
+- casino
+- slot machine
+- gambling wheel
+- random prize spinner
+- loot boxes
+
+Avoid artificial gambling mechanics.
+
+Rewards should be transparent and earned through legitimate actions.
+
+---
+
+# 81. FINAL TESTING
+
+Test:
+
+### Balance
+Correct balance
+
+### Earning
+Completed eligible order → points
+
+### Failed order
+No points if not eligible
+
+### Cancellation
+Correct reward treatment
+
+### Refund
+Correct reversal if applicable
+
+### Mission
+Progress updates correctly
+
+### Mission completion
+Reward awarded once
+
+### Tier
+Progress calculated correctly
+
+### Tier upgrade
+Benefit unlocked correctly
+
+### Redemption
+Points deducted atomically
+
+### Insufficient points
+Correct rejection
+
+### Duplicate redemption
+Blocked
+
+### Expired reward
+Unavailable
+
+### Expiring points
+Correctly displayed
+
+### Referral
+Reward only after qualifying event
+
+### Offers
+Reward campaign integration
+
+### Wallet
+Wallet credit correctly linked
+
+### Payments
+Payment source correctly linked
+
+### Activity
+Meaningful reward event appears
+
+### Notifications
+Correct reward notification
+
+### Buddy
+Real reward data returned
+
+### Ownership
+Customer A cannot access Customer B's rewards
+
+### Logout/login
+Correct reward account loaded
+
+### Responsive
+Mobile/tablet/desktop
+
+### Accessibility
+Keyboard/screen reader/focus
+
+### Performance
+No excessive API calls/N+1 queries
+
+---
+
+# 82. FINAL QUALITY STANDARD
+
+Do not finish when the page merely looks good.
+
+Finish only when the complete feature works:
+
+**UI**
+→ **React state**
+→ **API**
+→ **Django**
+→ **PostgreSQL**
+→ **Firebase customer identity**
+→ **Reward engine**
+→ **Reward ledger**
+→ **Missions**
+→ **Tiers**
+→ **Benefits**
+→ **Redemption**
+→ **Wallet/Offers/Payments integration**
+→ **Activity**
+→ **Notifications**
+→ **Buddy**
+→ **Partner architecture**
+→ **Business OS architecture**
+→ **Security**
+→ **Testing**
+
+---
+
+# 83. FINAL UX GOAL
+
+When a customer opens Rewards, they should immediately understand:
+
+**How many points do I have?**
+
+**What tier am I?**
+
+**What can I unlock?**
+
+**How can I earn more?**
+
+**What can I redeem right now?**
+
+**What is expiring?**
+
+**What benefits do I have?**
+
+And most importantly:
+
+> **“Using Click. more actually gives me more value.”**
+
+Build Rewards as a genuine long-term loyalty system for the entire Click. ecosystem — not as a decorative points page.
+
+Inspect first → reuse existing systems → design → implement → connect backend → test → review → document → report.

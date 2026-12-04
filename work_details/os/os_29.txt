@@ -1,0 +1,3331 @@
+Build the **Call Assistance & Communications** module for Click Business OS as a complete enterprise-grade communications, contact-center, assisted-service, and business communication platform.
+
+This must NOT be a simple phone dialer, call-log page, chat page, or generic communication screen.
+
+It must support the complete communication lifecycle:
+
+**IDENTITY → CONTACT → ROUTING → CONVERSATION → ASSISTANCE → ACTION → ESCALATION → RESOLUTION → FOLLOW-UP → RECORD → ANALYSIS → IMPROVEMENT**
+
+The module must support:
+
+- inbound calls
+- outbound calls
+- callbacks
+- call queues
+- IVR
+- intelligent routing
+- agent assistance
+- call history
+- call recording where legally permitted
+- call transcription where legally permitted
+- call summaries
+- dispositions
+- follow-ups
+- customer communication
+- partner communication
+- employee communication
+- internal communications
+- announcements
+- messaging
+- email integration
+- SMS integration
+- voice communication
+- business conversations
+- communication templates
+- communication campaigns where authorized
+- communication analytics
+- communication quality
+- escalation
+- service coordination
+- communication governance
+
+Do not turn this into a replacement for every other communication or business system. It must operate as a governed communication layer across the Business OS.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING CLICK BUSINESS OS
+
+Before writing or changing code, thoroughly inspect the existing project.
+
+Inspect:
+
+- frontend architecture
+- backend architecture
+- database/schema
+- routing
+- authentication
+- identity
+- organization hierarchy
+- users
+- employees
+- customers
+- partners
+- suppliers
+- roles
+- permissions
+- approval engine
+- workflow engine
+- notifications
+- support/service desk
+- CRM
+- Sales & Commerce
+- Marketing
+- HR
+- Projects
+- Operations
+- Risk/Compliance/Security
+- Legal
+- Documents & Knowledge
+- Analytics & BI
+- AI
+- automation
+- audit
+- search
+- file storage
+- existing messaging
+- existing email infrastructure
+- existing SMS infrastructure
+- existing voice/call integrations
+- existing meeting/conferencing integrations
+- existing notification infrastructure
+- existing communication preferences
+- existing consent/privacy systems
+- existing customer/partner portals
+- reusable components
+- API architecture
+- event system
+- queue/background-job system
+- design system
+
+Do NOT create duplicate:
+
+- authentication
+- users
+- customers
+- partners
+- organizations
+- permissions
+- notifications
+- audit
+- CRM
+- support cases
+- documents
+- knowledge
+- workflows
+- approvals
+- search
+- analytics
+- AI infrastructure
+
+Reuse existing architecture wherever possible.
+
+---
+
+# 2. MODULE PURPOSE
+
+Call Assistance & Communications should answer:
+
+- Who is communicating?
+- Who are they communicating with?
+- Why are they communicating?
+- Which channel is being used?
+- What business context is connected to the communication?
+- Who should receive it?
+- Which team should handle it?
+- Is this communication inbound or outbound?
+- Is this a support interaction?
+- Is this a sales interaction?
+- Is this a partner interaction?
+- Is this an internal communication?
+- Is this a critical incident communication?
+- Does consent allow this communication?
+- Does the recipient have communication preferences?
+- Is the communication authorized?
+- What happened during the conversation?
+- What action resulted from it?
+- Does the communication require follow-up?
+- Does it create a service case, task, lead, opportunity, incident, or other business record?
+
+---
+
+# 3. CRITICAL SOURCE-OF-TRUTH BOUNDARY
+
+Call Assistance & Communications owns:
+
+- communication channels
+- communication sessions
+- calls
+- call routing
+- call queues
+- IVR configuration
+- communication workflows
+- communication templates
+- call dispositions
+- call outcomes
+- communication logs
+- conversation records
+- agent communication workspace
+- communication preferences integration
+- communication quality
+- communication analytics
+- communication governance
+- communication escalation
+- channel configuration
+
+It does NOT become the source of truth for other business records.
+
+### CRM
+
+CRM owns:
+
+- customer identity/profile
+- customer relationship
+- customer lifecycle
+- customer segmentation
+- customer health
+
+Communications may display CRM context.
+
+### Support & Service Desk
+
+Support owns:
+
+- cases
+- incidents
+- service requests
+- problems
+- complaints
+- SLA
+
+A call may create or update a support case.
+
+The call itself remains a communication record.
+
+### Sales & Commerce
+
+Sales & Commerce owns:
+
+- leads
+- opportunities
+- quotes
+- orders
+- pricing
+- commercial transactions
+
+A sales call may be linked to these records.
+
+### Marketing
+
+Marketing owns:
+
+- campaigns
+- audiences
+- marketing programs
+- campaign attribution
+
+Communication infrastructure executes approved campaigns but does not replace Marketing's campaign management.
+
+### HR
+
+HR owns:
+
+- employee records
+- employment lifecycle
+- HR data
+
+Communications may support internal employee communication.
+
+### Finance
+
+Finance owns:
+
+- accounting
+- payments
+- official financial transactions
+
+Communication must never directly modify accounting without authorized integration.
+
+### Legal / Compliance
+
+Legal and Compliance own:
+
+- legal matters
+- privacy requirements
+- regulatory requirements
+- communication policies
+
+### Risk / Security
+
+Risk/Security owns:
+
+- security incidents
+- security controls
+- security investigations
+
+### Documents & Knowledge
+
+Documents & Knowledge owns:
+
+- documents
+- records
+- knowledge articles
+
+Communication may link to these.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create a professional workspace with:
+
+## Communications
+
+- Communications Home
+- Unified Inbox
+- Conversations
+- Calls
+- Messages
+- Emails
+- SMS
+- Notifications
+- Internal Communications
+- Announcements
+
+## Call Center
+
+- Call Center Home
+- Live Calls
+- Call Queues
+- Agent Workspace
+- IVR
+- Call Routing
+- Callbacks
+- Outbound Calls
+- Dispositions
+- Call History
+- Call Recordings
+- Transcripts
+
+## Assisted Service
+
+- Assistance Desk
+- Customer Assistance
+- Partner Assistance
+- Employee Assistance
+- Escalations
+- Follow-Ups
+- Communication Tasks
+
+## Contact Management
+
+- Contacts
+- Communication Context
+- Communication Preferences
+- Contact History
+- Blocked / Restricted Contacts
+
+## Campaign & Outreach
+
+- Outreach
+- Approved Communication Campaigns
+- Templates
+- Message Variants
+- Audience Integration
+- Scheduling
+
+Marketing remains the source of truth for campaign strategy and campaign management.
+
+## Quality
+
+- Call Quality
+- Interaction Reviews
+- Agent Coaching
+- Compliance Reviews
+- Customer Feedback
+
+## Analytics
+
+- Communication Analytics
+- Call Analytics
+- Queue Analytics
+- Agent Analytics
+- Channel Analytics
+- SLA/Response Analytics
+- Contact Rate
+- Resolution Analytics
+- Campaign Communication Analytics
+
+## Administration
+
+- Channel Configuration
+- Telephony
+- IVR Configuration
+- Routing Rules
+- Queues
+- Skills
+- Templates
+- Business Hours
+- Holidays
+- Recording Policies
+- Retention
+- Communication Policies
+- Permissions
+- Audit
+
+---
+
+# 5. COMMUNICATIONS HOME
+
+Create a command center.
+
+Show:
+
+### Communication Pulse
+
+- active calls
+- inbound calls
+- outbound calls
+- missed calls
+- waiting calls
+- callbacks
+- open conversations
+- unread messages
+- pending follow-ups
+- escalations
+
+### Service Health
+
+- queue health
+- waiting time
+- abandonment
+- SLA risk
+- communication failures
+- channel availability
+
+### Agent/Team Workload
+
+- available agents
+- busy agents
+- offline agents
+- waiting cases
+- pending callbacks
+- overdue follow-ups
+
+### Management Attention
+
+- long waiting queues
+- repeated missed calls
+- critical communications
+- communication failures
+- high-value customer escalations
+- major incident communications
+
+---
+
+# 6. UNIFIED COMMUNICATION MODEL
+
+Create a unified communication record.
+
+A communication may contain:
+
+- Communication ID
+- organization
+- channel
+- sender
+- recipient
+- direction
+- timestamp
+- duration
+- subject
+- content
+- related customer
+- related partner
+- related employee
+- related organization
+- related case
+- related order
+- related booking
+- related project
+- related incident
+- related campaign
+- agent
+- team
+- queue
+- disposition
+- outcome
+- attachments
+- recording
+- transcript
+- follow-up
+- audit
+
+Do not duplicate the underlying business record.
+
+---
+
+# 7. COMMUNICATION CHANNELS
+
+Support a configurable channel architecture.
+
+### Voice
+
+- inbound calls
+- outbound calls
+- callbacks
+- IVR
+- queue calls
+- transfers
+- conference calls
+
+### Messaging
+
+- in-app messaging
+- SMS
+- approved messaging integrations
+- internal messaging
+
+### Email
+
+- inbound email
+- outbound email
+- email threading
+- templates
+- attachments
+
+### Notifications
+
+- push
+- in-app
+- email
+- SMS where permitted
+
+### Meetings
+
+Where integrated:
+
+- meetings
+- conference links
+- participants
+- meeting records
+
+Do not build a competing full video-conferencing platform if an existing integration is available.
+
+---
+
+# 8. CALL CENTER HOME
+
+Create a real contact-center workspace.
+
+Show:
+
+- live calls
+- queue status
+- agents available
+- agents busy
+- agents away
+- calls waiting
+- longest waiting call
+- average wait
+- abandoned calls
+- SLA status
+- callbacks
+- escalations
+
+Allow authorized managers to monitor operational performance.
+
+---
+
+# 9. INBOUND CALL FLOW
+
+Support:
+
+**Incoming Call**
+
+↓
+
+**Number / Identity Recognition**
+
+↓
+
+**Customer/Partner Lookup**
+
+↓
+
+**Consent / Privacy Checks**
+
+↓
+
+**IVR**
+
+↓
+
+**Service Selection**
+
+↓
+
+**Queue Selection**
+
+↓
+
+**Skill Routing**
+
+↓
+
+**Agent**
+
+↓
+
+**Assistance**
+
+↓
+
+**Resolution / Action**
+
+↓
+
+**Disposition**
+
+↓
+
+**Follow-Up**
+
+↓
+
+**Case / Task / Record Link**
+
+↓
+
+**Close**
+
+---
+
+# 10. CALLER IDENTIFICATION
+
+Where legally and technically permitted, identify callers using:
+
+- phone number
+- authenticated account
+- customer ID
+- partner ID
+- employee ID
+- case reference
+- order reference
+
+Never expose private information merely because a phone number matches a record.
+
+Use appropriate authentication/verification before revealing sensitive information.
+
+---
+
+# 11. CALL AUTHENTICATION
+
+For sensitive requests, support verification such as:
+
+- authenticated session
+- OTP
+- secure verification questions
+- account verification
+- transaction-specific verification
+
+Do NOT use insecure static personal information as the only authentication mechanism for high-risk actions.
+
+---
+
+# 12. IVR
+
+Build configurable IVR.
+
+Support:
+
+- welcome message
+- language selection
+- service selection
+- account verification
+- order lookup
+- case lookup
+- queue selection
+- business hours
+- holiday routing
+- emergency routing
+- callback request
+- self-service
+- human transfer
+
+Example:
+
+"Press 1 for Orders"
+
+"Press 2 for Payments"
+
+"Press 3 for Partner Support"
+
+"Press 4 for Technical Assistance"
+
+"Press 0 for an agent"
+
+Configuration must be dynamic.
+
+Do not hard-code the IVR tree.
+
+---
+
+# 13. MULTILINGUAL IVR
+
+Support configurable languages.
+
+The system should use the organization's supported language configuration.
+
+Do not assume one language.
+
+Where Click operates across regions, support:
+
+- language selection
+- language-based routing
+- multilingual templates
+- multilingual knowledge
+- multilingual agent skills
+
+---
+
+# 14. CALL ROUTING
+
+Support:
+
+- queue routing
+- skill-based routing
+- language routing
+- location routing
+- business-unit routing
+- priority routing
+- customer-tier routing where permitted
+- service routing
+- availability routing
+- workload routing
+
+Do not route sensitive cases to unauthorized teams.
+
+---
+
+# 15. SKILL-BASED ROUTING
+
+Agents may have skills such as:
+
+- language
+- service
+- product
+- technical
+- payments
+- logistics
+- partner support
+- customer support
+- escalation
+- specialized assistance
+
+Support:
+
+- skill level
+- certification
+- availability
+- queue membership
+
+Do not duplicate employee master data from HR.
+
+---
+
+# 16. QUEUES
+
+Create queues with:
+
+- queue name
+- service
+- owner
+- members
+- skills
+- business hours
+- SLA
+- priority
+- escalation
+- routing policy
+- fallback queue
+
+Queue states:
+
+- operational
+- paused
+- degraded
+- unavailable
+
+---
+
+# 17. QUEUE MANAGEMENT
+
+Show:
+
+- calls waiting
+- average waiting
+- longest waiting
+- available agents
+- busy agents
+- abandoned calls
+- callback requests
+- SLA risk
+
+Support real-time monitoring.
+
+---
+
+# 18. AGENT WORKSPACE
+
+Create a professional agent console.
+
+### Left
+
+- queue
+- incoming interaction
+- priority
+- SLA
+
+### Center
+
+- live conversation
+- call controls
+- transcript where available
+- notes
+- disposition
+
+### Right
+
+- customer/partner context
+- related cases
+- orders
+- services
+- knowledge
+- previous communications
+- actions
+
+Actions:
+
+- mute
+- hold
+- transfer
+- conference
+- callback
+- create case
+- update existing case
+- create task
+- send message
+- send approved template
+- escalate
+- disposition
+- resolve
+
+Sensitive actions must require proper authorization.
+
+---
+
+# 19. CALL CONTROLS
+
+Support where the telephony provider allows:
+
+- answer
+- reject
+- mute
+- hold
+- resume
+- transfer
+- warm transfer
+- blind transfer
+- conference
+- park
+- callback
+- end call
+
+Do not implement controls unsupported by the selected telephony provider.
+
+---
+
+# 20. WARM TRANSFER
+
+Support:
+
+**Agent A → Agent B**
+
+Agent A should be able to provide context before transfer.
+
+Preserve:
+
+- customer identity
+- reason
+- case
+- notes
+- relevant context
+
+Avoid forcing the customer to repeat the entire problem.
+
+---
+
+# 21. BLIND TRANSFER
+
+Support direct transfer where policy allows.
+
+Record:
+
+- original agent
+- receiving queue/agent
+- timestamp
+- reason where required
+
+---
+
+# 22. CONFERENCE
+
+Support multi-party communication where permitted.
+
+Participants may include:
+
+- customer
+- support agent
+- specialist
+- manager
+- partner
+
+Clearly record participants.
+
+---
+
+# 23. CALLBACK
+
+Create callback management.
+
+Support:
+
+- customer-requested callback
+- scheduled callback
+- missed callback
+- retry policy
+- callback priority
+- callback owner
+- callback time window
+
+Do not repeatedly call a user after reasonable retry limits.
+
+---
+
+# 24. OUTBOUND CALLS
+
+Support:
+
+- customer callbacks
+- partner calls
+- service follow-up
+- incident communication
+- approved sales outreach
+- approved marketing outreach
+- operational communication
+- internal calls
+
+Every outbound call should have a valid purpose/context.
+
+---
+
+# 25. OUTBOUND COMMUNICATION GOVERNANCE
+
+Before outbound communication:
+
+check:
+
+- consent
+- communication preference
+- do-not-contact restrictions
+- legal restrictions
+- campaign authorization
+- time restrictions
+- frequency limits
+- applicable policies
+
+Do not allow users to bypass communication preferences.
+
+---
+
+# 26. CALL DISPOSITION
+
+After every completed call where appropriate, support disposition.
+
+Examples:
+
+- Resolved
+- Information Provided
+- Callback Required
+- Case Created
+- Escalated
+- Order Issue
+- Payment Issue
+- Technical Issue
+- Complaint
+- Sales Inquiry
+- Partner Support
+- No Answer
+- Wrong Number
+- Spam
+- Follow-Up Required
+
+Disposition lists must be configurable.
+
+---
+
+# 27. CALL OUTCOME
+
+Separate:
+
+**Disposition**
+
+from:
+
+**Outcome**
+
+Example:
+
+Disposition:
+
+Payment Issue
+
+Outcome:
+
+Payment successfully resolved.
+
+or:
+
+Outcome:
+
+Escalated to Finance.
+
+---
+
+# 28. CALL NOTES
+
+Support:
+
+### Internal Notes
+
+Visible only to authorized internal users.
+
+### Communication Summary
+
+A controlled summary that may be shared with relevant business teams.
+
+### Customer-visible Follow-Up
+
+Separate from internal notes.
+
+Never mix them.
+
+---
+
+# 29. CALL RECORDING
+
+Where legally permitted and technically supported:
+
+support:
+
+- recording
+- recording status
+- recording consent
+- recording retention
+- restricted access
+- playback authorization
+- audit
+- deletion/retention policy
+
+Recording must NOT be enabled indiscriminately.
+
+Follow applicable:
+
+- consent requirements
+- privacy policies
+- retention rules
+- legal requirements
+- organizational policies
+
+If recording is unavailable, the system must continue functioning without assuming a recording exists.
+
+---
+
+# 30. CALL RECORDING SECURITY
+
+Recordings may contain sensitive information.
+
+Protect with:
+
+- encryption
+- access control
+- retention
+- restricted playback
+- audit
+- download controls
+- masking where supported
+
+Do not expose recordings through unrestricted search.
+
+---
+
+# 31. TRANSCRIPTION
+
+Where permitted, support:
+
+- live transcription
+- post-call transcription
+- transcript search
+- timestamps
+- speaker identification where supported
+
+Clearly mark transcript accuracy limitations.
+
+Do not treat automated transcription as perfect evidence.
+
+---
+
+# 32. CALL SUMMARY
+
+Generate structured summaries:
+
+- reason for call
+- issue
+- important facts
+- actions taken
+- commitments
+- next steps
+- follow-up date
+- unresolved items
+
+AI-generated summaries must be clearly identified where required.
+
+---
+
+# 33. AI CALL ASSISTANCE
+
+Build an AI assistant for agents.
+
+During or after a call, AI may:
+
+- summarize conversation
+- suggest knowledge
+- suggest troubleshooting
+- identify likely intent
+- suggest next action
+- draft notes
+- suggest disposition
+- detect missing information
+- identify escalation
+- highlight SLA risk
+- identify follow-up
+- translate supported languages
+- create structured case summaries
+
+AI MUST NOT independently:
+
+- approve refunds
+- alter financial records
+- change customer identity
+- change permissions
+- make legal decisions
+- make compliance decisions
+- promise compensation without authorization
+- close critical incidents
+- override policies
+- bypass consent
+- expose restricted information
+- fabricate conversation content
+- invent customer history
+
+AI recommendation ≠ authorization.
+
+---
+
+# 34. REAL-TIME AGENT ASSIST
+
+Where technically supported, AI can provide:
+
+- knowledge suggestions
+- next-best-action suggestions
+- policy reminders
+- required-information reminders
+- escalation warnings
+- call summary draft
+
+Do not overwhelm agents with excessive suggestions.
+
+Allow agents to ignore suggestions.
+
+---
+
+# 35. AI PERMISSION INHERITANCE
+
+AI must operate under the requesting user's permissions.
+
+If the agent cannot access:
+
+- Finance data
+- HR information
+- security incidents
+- legal information
+- confidential partner data
+
+AI cannot expose it.
+
+Test AI through:
+
+- live assistance
+- summaries
+- search
+- transcript analysis
+- suggested replies
+- knowledge recommendations
+
+---
+
+# 36. COMMUNICATION HISTORY
+
+Create a unified communication timeline.
+
+Show authorized:
+
+- calls
+- emails
+- SMS
+- messages
+- notifications
+- meetings
+- internal communication
+- follow-ups
+
+Use filters:
+
+- channel
+- date
+- direction
+- user
+- agent
+- purpose
+- business context
+
+---
+
+# 37. EMAIL
+
+Support integration with approved email infrastructure.
+
+Support:
+
+- inbound emails
+- outbound emails
+- threading
+- attachments
+- templates
+- signatures
+- routing
+- queue assignment
+- case linking
+- delivery status
+- bounce/failure status
+
+Do not create a separate email mailbox system if an existing provider integration exists.
+
+---
+
+# 38. SMS
+
+Where supported:
+
+- inbound SMS
+- outbound SMS
+- templates
+- verification
+- support communication
+- status
+- opt-out
+- consent
+- delivery status
+
+Respect applicable messaging rules.
+
+---
+
+# 39. INTERNAL COMMUNICATIONS
+
+Support internal business communication such as:
+
+- announcements
+- team communications
+- operational updates
+- emergency notifications
+- policy communications
+- service alerts
+- maintenance notifications
+
+Do not replace the dedicated employee/HR system.
+
+---
+
+# 40. ANNOUNCEMENTS
+
+Create governed announcements.
+
+Each announcement:
+
+- title
+- message
+- audience
+- organization
+- priority
+- start date
+- end date
+- channel
+- owner
+- approval
+- status
+
+Statuses:
+
+- Draft
+- Review
+- Approved
+- Scheduled
+- Active
+- Expired
+- Archived
+
+---
+
+# 41. EMERGENCY COMMUNICATION
+
+Support emergency communications.
+
+Examples:
+
+- major service outage
+- security incident
+- office emergency
+- critical operational disruption
+- major platform issue
+
+Support:
+
+- approved audience
+- emergency template
+- escalation
+- acknowledgement
+- delivery tracking
+- follow-up
+
+Emergency communication must remain governed.
+
+---
+
+# 42. SERVICE STATUS COMMUNICATION
+
+Integrate with Operations/Technology.
+
+Show:
+
+- service operational
+- degraded
+- unavailable
+- maintenance
+
+Allow authorized teams to publish service updates.
+
+Do not allow support agents to falsely declare a service operational.
+
+---
+
+# 43. COMMUNICATION CAMPAIGNS
+
+Support communication campaigns where authorized.
+
+However:
+
+**Marketing owns marketing campaigns.**
+
+This module provides communication execution infrastructure.
+
+Campaign-related communications must contain:
+
+- campaign reference
+- audience
+- channel
+- template
+- consent
+- schedule
+- frequency
+- delivery
+- failure
+- opt-out
+
+---
+
+# 44. COMMUNICATION PREFERENCES
+
+Centralize access to user communication preferences.
+
+Support:
+
+- email
+- SMS
+- phone
+- push
+- in-app
+- marketing
+- service
+- transactional
+- emergency
+
+Preferences may be:
+
+- allowed
+- restricted
+- opted out
+- required
+- unavailable
+
+Do not override legal/mandatory communications rules without authorized policy.
+
+---
+
+# 45. DO-NOT-CONTACT
+
+Support:
+
+- global DNC
+- channel-specific DNC
+- campaign-specific suppression
+- temporary suppression
+- legal suppression
+
+Always check suppression before outbound communication where applicable.
+
+---
+
+# 46. CONSENT
+
+Support consent records:
+
+- consent type
+- channel
+- purpose
+- timestamp
+- source
+- version
+- withdrawal
+- evidence
+
+Do not treat a generic account registration as blanket consent for every communication type.
+
+---
+
+# 47. COMMUNICATION TEMPLATES
+
+Create reusable templates.
+
+Support:
+
+- email
+- SMS
+- notification
+- call script
+- IVR prompt
+- announcement
+- support response
+- incident update
+
+Templates should support variables such as:
+
+- name
+- case ID
+- order ID
+- service
+- appointment
+- date
+- support contact
+
+Do not allow unsafe dynamic variables to expose restricted data.
+
+---
+
+# 48. CALL SCRIPTS
+
+Create configurable call scripts.
+
+Support:
+
+- greeting
+- verification
+- required questions
+- troubleshooting
+- policy statements
+- escalation
+- closure
+
+Scripts should be context-aware.
+
+Do not force agents to read irrelevant scripts.
+
+---
+
+# 49. CALL SCRIPT GOVERNANCE
+
+Scripts should support:
+
+- owner
+- version
+- approval
+- effective date
+- expiry
+- language
+- service
+- audience
+
+Critical policy scripts should require approval.
+
+---
+
+# 50. COMMUNICATION ESCALATION
+
+Support:
+
+### Agent → Senior Agent
+
+### Queue → Specialist
+
+### Support → Operations
+
+### Support → Finance
+
+### Support → Security
+
+### Support → Legal
+
+### Support → Quality
+
+### Support → Management
+
+### Incident → Executive Communication
+
+Escalation must preserve context.
+
+---
+
+# 51. FOLLOW-UP MANAGEMENT
+
+A communication may create:
+
+- callback
+- task
+- support case
+- sales task
+- customer success task
+- partner action
+- operational action
+
+Use existing task/workflow systems where possible.
+
+Do not create duplicate task engines.
+
+---
+
+# 52. COMMUNICATION-TO-CASE CREATION
+
+A call/email/message can create a Support case.
+
+Capture:
+
+- source communication
+- summary
+- requester
+- reason
+- category
+- priority
+- related records
+
+The Support module owns the case after creation.
+
+---
+
+# 53. COMMUNICATION-TO-SALES
+
+A communication may create/link:
+
+- lead
+- opportunity
+- sales activity
+
+Sales & Commerce remains authoritative for sales records.
+
+---
+
+# 54. COMMUNICATION-TO-CRM
+
+Every authorized customer interaction can be referenced in CRM.
+
+CRM should be able to show:
+
+- communication history
+- important interactions
+- customer preferences
+- support interactions
+
+Do not duplicate communication records in CRM.
+
+---
+
+# 55. COMMUNICATION-TO-PARTNER
+
+Partner interactions may link to:
+
+- partner profile
+- support case
+- contract
+- settlement issue
+- operational issue
+- quality issue
+- compliance issue
+
+Partners & Suppliers remains the source of truth for partner relationships.
+
+---
+
+# 56. COMMUNICATION-TO-ORDERS
+
+Allow communication to reference:
+
+- order
+- booking
+- ride
+- food order
+- parcel
+- hotel
+- travel
+- pharmacy
+- service
+- shopping
+
+Do not duplicate order data.
+
+---
+
+# 57. COMMUNICATION-TO-INCIDENT
+
+For service disruptions:
+
+**Communication → Incident**
+
+and:
+
+**Incident → Communication**
+
+This allows incident teams to communicate updates while preserving the incident as the source of truth.
+
+---
+
+# 58. COMMUNICATION-TO-PROJECT
+
+For project-related communication:
+
+link to existing Project/Work Management records.
+
+Do not create duplicate project records.
+
+---
+
+# 59. CONTACT DIRECTORY
+
+Provide authorized directory search.
+
+Support:
+
+- employee
+- customer
+- partner
+- supplier
+- business organization
+- team
+- queue
+- service
+
+Respect privacy and permissions.
+
+Do not expose private phone numbers or personal contact details without authorization.
+
+---
+
+# 60. INTERNAL DIRECTORY
+
+Employees should be able to find authorized:
+
+- colleagues
+- departments
+- teams
+- offices
+- support queues
+- business contacts
+
+Sensitive employee information must remain restricted.
+
+---
+
+# 61. COMMUNICATION ANALYTICS
+
+Create:
+
+### Call Metrics
+
+- inbound
+- outbound
+- answered
+- missed
+- abandoned
+- average duration
+- average wait
+- hold time
+- transfer rate
+- callback rate
+
+### Service Metrics
+
+- first response
+- resolution
+- escalation
+- SLA
+- repeat contact
+
+### Agent Metrics
+
+- workload
+- availability
+- handling time
+- quality
+- resolution
+- transfer
+- adherence where legally/organizationally appropriate
+
+### Channel Metrics
+
+- voice
+- email
+- SMS
+- messaging
+- notifications
+
+---
+
+# 62. CONTACT CENTER METRICS
+
+Support:
+
+- AHT
+- ASA
+- service level
+- abandonment rate
+- occupancy
+- utilization
+- first contact resolution
+- transfer rate
+- hold time
+- wrap-up time
+- callback completion
+- queue wait
+
+Definitions must be consistent and documented.
+
+---
+
+# 63. AGENT PERFORMANCE
+
+Do not judge agents only by call duration.
+
+Consider:
+
+- resolution
+- quality
+- customer satisfaction
+- SLA
+- correct disposition
+- documentation
+- escalation quality
+- first-contact resolution
+- adherence to approved processes
+
+Avoid incentives that encourage:
+
+- premature call termination
+- unnecessary transfers
+- fake resolution
+- avoidance of difficult customers
+
+---
+
+# 64. CALL QUALITY MANAGEMENT
+
+Support quality reviews.
+
+Review:
+
+- greeting
+- authentication
+- understanding
+- accuracy
+- policy compliance
+- communication
+- resolution
+- documentation
+- closing
+
+Support:
+
+- scorecard
+- reviewer
+- evidence
+- coaching
+- corrective action
+
+---
+
+# 65. CALL COACHING
+
+Managers can identify:
+
+- training needs
+- policy gaps
+- communication issues
+- technical gaps
+- knowledge gaps
+
+Do not expose confidential employee coaching records to unauthorized users.
+
+---
+
+# 66. CUSTOMER FEEDBACK
+
+After communication where appropriate:
+
+- CSAT
+- feedback
+- complaint
+- survey
+
+Link feedback to communication and relevant support case.
+
+---
+
+# 67. COMMUNICATION ANALYTICS BY SERVICE
+
+For each service show:
+
+- call volume
+- message volume
+- response
+- wait
+- resolution
+- escalation
+- satisfaction
+- recurring issues
+
+This can reveal operational problems.
+
+---
+
+# 68. COMMUNICATION ANALYTICS BY PARTNER
+
+Where appropriate:
+
+- partner contact volume
+- support calls
+- operational issues
+- complaints
+- escalations
+- response
+
+Do not use communication volume alone as a partner quality score.
+
+---
+
+# 69. COMMUNICATION ANALYTICS BY CUSTOMER
+
+Authorized users may see:
+
+- contact frequency
+- preferred channel
+- unresolved communication
+- repeated contact
+- service interaction history
+
+Avoid creating invasive or unnecessary profiling.
+
+---
+
+# 70. COMMUNICATION ANALYTICS BY CHANNEL
+
+Compare:
+
+- voice
+- email
+- SMS
+- chat
+- in-app
+- notification
+
+Show:
+
+- volume
+- success
+- response
+- resolution
+- cost where available
+- satisfaction
+
+---
+
+# 71. COMMUNICATION COST
+
+Where financial data is available, show:
+
+- call cost
+- SMS cost
+- email cost
+- provider cost
+- communication cost by service
+- communication cost by campaign
+
+Finance remains authoritative for actual accounting.
+
+---
+
+# 72. PROVIDER MANAGEMENT
+
+Support integration with external communication providers.
+
+Examples of provider categories:
+
+- telephony
+- SMS
+- email
+- push
+- messaging
+- conferencing
+
+Store provider configuration securely.
+
+Never expose API keys/secrets in the frontend.
+
+---
+
+# 73. PROVIDER FAILOVER
+
+Where supported, provide:
+
+- primary provider
+- secondary provider
+- health status
+- failure detection
+- fallback
+
+Do not silently switch providers when contractual or compliance requirements prevent it.
+
+---
+
+# 74. WEBHOOKS / EVENTS
+
+Support secure events such as:
+
+- call started
+- call answered
+- call ended
+- recording available
+- transcription available
+- message sent
+- message delivered
+- message failed
+- email received
+- email sent
+- callback scheduled
+- callback completed
+
+Validate webhook signatures where supported.
+
+Prevent duplicate event processing.
+
+---
+
+# 75. EVENT IDEMPOTENCY
+
+Communication events must be idempotent.
+
+If the same provider event is received twice, do not:
+
+- create duplicate calls
+- create duplicate cases
+- send duplicate messages
+- create duplicate tasks
+
+---
+
+# 76. COMMUNICATION FAILURE HANDLING
+
+Clearly handle:
+
+- provider unavailable
+- call failed
+- SMS failed
+- email bounced
+- message undelivered
+- recording unavailable
+- transcript unavailable
+- callback failed
+
+Do not mark a communication as successful when provider confirmation says otherwise.
+
+---
+
+# 77. BUSINESS HOURS
+
+Support:
+
+- business hours
+- holidays
+- regional hours
+- service-specific hours
+- emergency hours
+
+Routing should consider business hours.
+
+---
+
+# 78. AFTER-HOURS
+
+Support:
+
+- voicemail
+- callback
+- emergency routing
+- self-service
+- knowledge
+- next-business-day response
+- after-hours escalation
+
+Do not promise immediate response when service hours do not support it.
+
+---
+
+# 79. VOICEMAIL
+
+Where supported:
+
+- voicemail
+- transcription
+- caller
+- timestamp
+- queue
+- assignment
+- callback
+- case creation
+
+Protect voicemail content as sensitive communication.
+
+---
+
+# 80. SPAM / ABUSE
+
+Support:
+
+- spam detection
+- abusive communication flagging
+- suspicious call patterns
+- repeated automated calls
+- malicious messages
+- block/suppress controls
+
+Do not automatically block legitimate customers solely because AI predicts spam.
+
+High-impact blocking should have review/appeal controls.
+
+---
+
+# 81. COMMUNICATION SECURITY
+
+Protect:
+
+- call recordings
+- transcripts
+- messages
+- emails
+- phone numbers
+- addresses
+- customer information
+- partner information
+- employee information
+- internal communications
+
+Use:
+
+- encryption
+- access controls
+- audit
+- retention
+- masking
+- secure storage
+
+---
+
+# 82. DATA RETENTION
+
+Configure retention by communication type:
+
+- call recordings
+- transcripts
+- emails
+- SMS
+- messages
+- notifications
+- internal communications
+
+Support:
+
+- retention
+- archival
+- deletion
+- legal hold
+- regulatory hold
+
+Legal hold must override normal deletion.
+
+---
+
+# 83. RECORDING RETENTION
+
+Do not assume all recordings should be retained forever.
+
+Support configurable:
+
+- retention period
+- automatic deletion
+- restricted archive
+- legal hold
+- exception
+
+Every deletion must follow approved policy and audit requirements.
+
+---
+
+# 84. PRIVACY
+
+Support:
+
+- consent
+- communication preferences
+- access controls
+- data minimization
+- masking
+- retention
+- deletion
+- legal hold
+
+Do not expose sensitive communication through search, AI, exports, or notifications.
+
+---
+
+# 85. EXPORT CONTROLS
+
+Communication data can be highly sensitive.
+
+Restrict export of:
+
+- recordings
+- transcripts
+- messages
+- customer contact details
+- employee communication
+- partner communications
+
+Require appropriate permission.
+
+Audit exports.
+
+---
+
+# 86. SEARCH
+
+Global search should support authorized:
+
+- calls
+- conversations
+- messages
+- emails
+- SMS
+- announcements
+- contacts
+- communication templates
+- queues
+- recordings
+- transcripts
+- related cases
+
+Search must respect access permissions.
+
+---
+
+# 87. AI SEARCH
+
+AI can answer questions such as:
+
+"Show unresolved customer communications for this service."
+
+"Summarize today's major customer communication issues."
+
+But AI must respect:
+
+- user permissions
+- organizational scope
+- privacy
+- retention
+- legal hold
+- restricted records
+
+---
+
+# 88. COMMUNICATION TEMPLATES GOVERNANCE
+
+Templates should have:
+
+- owner
+- version
+- language
+- audience
+- channel
+- approval
+- effective date
+- expiry
+- status
+
+Critical communications should require approval.
+
+---
+
+# 89. COMMUNICATION APPROVALS
+
+Use centralized approval engine for:
+
+- mass communication
+- emergency communication
+- sensitive customer communication
+- legal/regulatory messaging
+- major incident messaging
+- high-risk outbound communication
+- certain campaign communications
+
+Do not build a separate approval system.
+
+---
+
+# 90. MASS COMMUNICATION
+
+Support authorized mass communication.
+
+Before sending:
+
+- audience validation
+- consent validation
+- suppression
+- duplicate prevention
+- frequency check
+- approval
+- template validation
+- channel validation
+- scheduling
+
+Support:
+
+- test send
+- preview
+- approval
+- schedule
+- pause
+- cancel
+- delivery monitoring
+
+---
+
+# 91. EMERGENCY STOP
+
+Provide an emergency communication stop where authorized.
+
+Allow authorized administrators to:
+
+- pause outbound communication
+- stop a campaign
+- disable a faulty template
+- disable a provider
+- stop automated messages
+
+Every emergency stop must be audited.
+
+---
+
+# 92. COMMUNICATION FREQUENCY CONTROL
+
+Prevent:
+
+- duplicate messages
+- repeated calls
+- excessive notifications
+- excessive campaign contact
+
+Support configurable:
+
+- daily limit
+- weekly limit
+- campaign limit
+- service limit
+
+Mandatory transactional communications may follow different rules.
+
+---
+
+# 93. COMMUNICATION JOURNEY
+
+Support communication journeys such as:
+
+**Event → Eligibility → Communication → Response → Follow-Up → Outcome**
+
+Example:
+
+Order delayed
+
+↓
+
+Customer notification
+
+↓
+
+Customer contacts support
+
+↓
+
+Call
+
+↓
+
+Resolution
+
+↓
+
+Follow-up message
+
+↓
+
+Survey
+
+Do not duplicate the order or support case.
+
+---
+
+# 94. CUSTOMER PREFERRED CHANNEL
+
+Where allowed, respect:
+
+- preferred language
+- preferred communication channel
+- preferred contact time
+
+Do not override explicit restrictions.
+
+---
+
+# 95. COMMUNICATION CONTEXT
+
+Every communication should have business context where possible.
+
+Examples:
+
+- Customer
+- Partner
+- Employee
+- Supplier
+- Order
+- Booking
+- Service
+- Case
+- Incident
+- Project
+- Campaign
+- Contract
+
+This prevents isolated communication records.
+
+---
+
+# 96. COMMUNICATION THREADS
+
+Messages belonging to the same interaction should form a thread.
+
+Support:
+
+- parent communication
+- replies
+- forwarded messages
+- attachments
+- participants
+- channel transitions
+
+Example:
+
+Email → Call → SMS → Case
+
+All can remain connected through one interaction context.
+
+---
+
+# 97. CROSS-CHANNEL CONTINUITY
+
+If a customer starts through:
+
+- chat
+
+then continues by:
+
+- phone
+
+then receives:
+
+- email
+
+the system should preserve context where technically possible.
+
+Do not create three unrelated interactions.
+
+---
+
+# 98. CALL-TO-CALLBACK CONTINUITY
+
+A callback should preserve:
+
+- original reason
+- previous agent
+- case
+- notes
+- customer context
+- requested time
+
+---
+
+# 99. COMMUNICATION RECORD IMMUTABILITY
+
+Do not allow ordinary users to silently edit historical communication events.
+
+Corrections should create:
+
+- correction record
+- reason
+- actor
+- timestamp
+
+Original event history should remain traceable.
+
+---
+
+# 100. INTERNAL COMMUNICATION SECURITY
+
+Internal communications may include:
+
+- strategy
+- finance
+- HR
+- legal
+- security
+- customer data
+
+Use strict access controls.
+
+Do not assume "internal" means everyone can see everything.
+
+---
+
+# 101. ORGANIZATION / TENANT ISOLATION
+
+Every communication must respect:
+
+- organization
+- business unit
+- region
+- location
+- department
+- team
+
+Users should not automatically see communication from another organization.
+
+---
+
+# 102. EMPLOYEE COMMUNICATION
+
+Support:
+
+- announcements
+- emergency messages
+- team communications
+- operational notices
+- internal service communications
+
+HR remains authoritative for employee identity and employment records.
+
+---
+
+# 103. PARTNER COMMUNICATION
+
+Support:
+
+- partner announcements
+- operational updates
+- support communications
+- settlement communication references
+- compliance notices
+- service updates
+
+Do not expose internal confidential information.
+
+---
+
+# 104. CUSTOMER COMMUNICATION
+
+Support:
+
+- transactional
+- service
+- support
+- incident
+- informational
+- approved marketing communication
+
+Clearly distinguish transactional/service communication from marketing communication.
+
+---
+
+# 105. SUPPLIER COMMUNICATION
+
+Support supplier communications where required by procurement or supply chain.
+
+Do not make this module the source of truth for supplier relationships.
+
+---
+
+# 106. LEGAL / REGULATORY COMMUNICATION
+
+Allow authorized teams to send:
+
+- legal notices
+- regulatory notices
+- policy updates
+- compliance communications
+
+But these must follow Legal/Compliance approval and recordkeeping requirements.
+
+---
+
+# 107. MEETING INTEGRATION
+
+Where integrated with a meeting provider:
+
+support:
+
+- meeting creation
+- participants
+- agenda
+- communication context
+- meeting notes
+- follow-up tasks
+
+Do not build an unnecessary standalone video conferencing platform.
+
+---
+
+# 108. INTERNAL CHAT
+
+If internal chat already exists, integrate with it.
+
+If not, create only the minimum communication layer necessary.
+
+Support:
+
+- one-to-one
+- group
+- team
+- business-unit
+- contextual conversation
+
+Do not duplicate an existing messaging platform.
+
+---
+
+# 109. ANNOUNCEMENT ACKNOWLEDGEMENT
+
+For important internal communications, support:
+
+- delivered
+- viewed
+- acknowledged
+- required acknowledgement
+- overdue acknowledgement
+
+Examples:
+
+- safety policy
+- security notice
+- major operational update
+
+---
+
+# 110. COMMUNICATION TASKS
+
+A communication may create:
+
+- callback
+- follow-up
+- approval
+- support task
+- sales task
+- project task
+- operational task
+
+Use existing work/task infrastructure.
+
+---
+
+# 111. COMMUNICATION ANALYTICS QUALITY
+
+Analytics must distinguish:
+
+- attempted
+- connected
+- completed
+- failed
+- delivered
+- undelivered
+- opened where available
+- acknowledged
+- responded
+
+Do not treat "sent" as "delivered."
+
+Do not treat "delivered" as "read."
+
+Do not treat "read" as "understood."
+
+---
+
+# 112. CALL ANALYTICS
+
+Support:
+
+- call volume
+- answer rate
+- abandonment
+- average speed of answer
+- average handle time
+- hold time
+- transfer rate
+- callback completion
+- resolution
+- repeat calls
+- queue performance
+
+---
+
+# 113. COMMUNICATION QUALITY ANALYTICS
+
+Support:
+
+- customer satisfaction
+- communication quality
+- response quality
+- policy adherence
+- resolution quality
+- repeat contact
+- complaint rate
+
+---
+
+# 114. EXECUTIVE COMMUNICATION DASHBOARD
+
+Provide:
+
+- communication volume
+- customer contact
+- partner contact
+- internal communication
+- service incidents
+- major incidents
+- response
+- SLA
+- customer satisfaction
+- communication failures
+- provider health
+- cost where available
+
+---
+
+# 115. AI COMMUNICATION ANALYTICS
+
+AI may detect:
+
+- recurring themes
+- sentiment trends
+- emerging complaints
+- communication spikes
+- repeated service failures
+- knowledge gaps
+- escalation patterns
+- customer frustration trends
+
+AI insights must include evidence and confidence.
+
+Do not treat sentiment analysis as definitive truth.
+
+---
+
+# 116. QUALITY REVIEW
+
+Allow authorized reviewers to inspect:
+
+- calls
+- recordings
+- transcripts
+- messages
+- agent notes
+- dispositions
+
+Use configurable review scorecards.
+
+---
+
+# 117. COACHING
+
+Create coaching records:
+
+- interaction
+- observation
+- issue
+- recommendation
+- action
+- follow-up
+- outcome
+
+Keep coaching information restricted.
+
+---
+
+# 118. PERFORMANCE & INCENTIVE SAFETY
+
+Do not optimize agents purely for:
+
+- shortest call
+- highest calls per hour
+- lowest average handle time
+
+These can create bad customer outcomes.
+
+Balance:
+
+- quality
+- resolution
+- satisfaction
+- compliance
+- SLA
+- efficiency
+
+---
+
+# 119. COMMUNICATION INCIDENTS
+
+If communication infrastructure itself fails:
+
+Examples:
+
+- telephony provider outage
+- SMS provider failure
+- email failure
+- IVR failure
+
+Create/link an operational incident.
+
+Do not hide provider outages as ordinary call failures.
+
+---
+
+# 120. PROVIDER AUDIT
+
+Track:
+
+- provider
+- service
+- API event
+- status
+- error
+- retry
+- fallback
+- timestamp
+
+Sensitive provider credentials must never appear in logs.
+
+---
+
+# 121. RETRY POLICY
+
+For failed communications:
+
+support configurable retry behavior.
+
+But avoid:
+
+- infinite retries
+- duplicate calls
+- duplicate SMS
+- duplicate emails
+
+Use idempotency keys.
+
+---
+
+# 122. RATE LIMITING
+
+Protect the communication system from:
+
+- abuse
+- spam
+- accidental mass sends
+- API loops
+- repeated retries
+
+Apply:
+
+- per-user
+- per-organization
+- per-channel
+- per-provider
+- per-recipient
+
+limits.
+
+---
+
+# 123. DATA MODEL
+
+Use proper relationships.
+
+Potential entities:
+
+- Communication
+- CommunicationParticipant
+- CommunicationThread
+- Call
+- CallParticipant
+- CallEvent
+- CallRecording
+- CallTranscript
+- CallDisposition
+- CallOutcome
+- Callback
+- Queue
+- QueueMember
+- RoutingRule
+- Skill
+- IVRFlow
+- IVRNode
+- CommunicationTemplate
+- Message
+- EmailMessage
+- SMSMessage
+- Announcement
+- CommunicationCampaignReference
+- CommunicationPreference
+- ConsentReference
+- ContactRestriction
+- CommunicationTask
+- CommunicationReview
+- CommunicationCoaching
+- CommunicationProvider
+- ProviderEvent
+- CommunicationAudit
+
+Reuse existing:
+
+- User
+- Employee
+- Customer
+- Partner
+- Organization
+- Service
+- SupportCase
+- Order
+- Booking
+- Project
+- Incident
+- Document
+- Audit
+- Notification
+
+---
+
+# 124. IDENTIFIERS
+
+Use the existing enterprise ID framework.
+
+If no suitable identifier exists, create stable IDs such as:
+
+- COM-XXXXXXXX
+- CALL-XXXXXXXX
+- MSG-XXXXXXXX
+- CB-XXXXXXXX
+
+Do not create conflicting ID systems.
+
+---
+
+# 125. API ARCHITECTURE
+
+Use the centralized API architecture.
+
+All communication operations must enforce:
+
+- authentication
+- authorization
+- organization scope
+- rate limits
+- validation
+- audit
+- idempotency where applicable
+
+Do not expose provider credentials to frontend clients.
+
+---
+
+# 126. WEBHOOK SECURITY
+
+For provider callbacks:
+
+- verify signatures
+- validate timestamps where supported
+- prevent replay
+- validate event IDs
+- implement idempotency
+- log failures safely
+
+---
+
+# 127. MOBILE
+
+Support mobile-friendly workflows for:
+
+- calls
+- callbacks
+- communication history
+- notifications
+- quick responses
+- agent availability
+- follow-ups
+
+Do not expose restricted call recordings on mobile without proper permissions.
+
+---
+
+# 128. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- screen readers
+- accessible call controls
+- accessible tables
+- semantic labels
+- focus management
+- accessible alerts
+- non-color-only status indicators
+
+---
+
+# 129. PERFORMANCE
+
+Optimize:
+
+- live call dashboard
+- queue updates
+- communication timeline
+- search
+- transcripts
+- message history
+- large communication datasets
+- analytics
+
+Use:
+
+- pagination
+- lazy loading
+- server-side search
+- indexing
+- caching
+- event-driven updates where appropriate
+
+Do not load entire communication history into the browser.
+
+---
+
+# 130. ERROR / EMPTY / LOADING STATES
+
+Every page must support:
+
+### Loading
+Proper skeleton/loading states.
+
+### Empty
+Explain why there is no communication.
+
+### Error
+Provide recovery.
+
+### Provider Failure
+Clearly show provider availability.
+
+### Permission Denied
+Do not leak communication details.
+
+### Recording Unavailable
+Do not pretend a recording exists.
+
+### Transcript Unavailable
+Clearly indicate unavailable transcript.
+
+---
+
+# 131. SEED DATA
+
+Create realistic development seed data:
+
+- inbound calls
+- outbound calls
+- callbacks
+- queues
+- agents
+- customers
+- partners
+- employee communications
+- emails
+- SMS
+- announcements
+- incidents
+- support cases
+- dispositions
+- recordings metadata
+- transcripts metadata
+- communication templates
+- communication preferences
+- escalation records
+
+Do not use random disconnected records.
+
+---
+
+# 132. TESTING
+
+Test:
+
+### Calls
+- inbound
+- outbound
+- transfer
+- conference
+- callback
+- queue
+- IVR
+
+### Communications
+- email
+- SMS
+- messaging
+- notifications
+- announcements
+
+### Routing
+- skill
+- language
+- location
+- availability
+- priority
+
+### Security
+- restricted communication
+- recordings
+- transcripts
+- internal notes
+- customer information
+- partner information
+
+### Consent
+- opt-out
+- DNC
+- communication preference
+- marketing suppression
+
+### Provider
+- webhook
+- duplicate event
+- provider failure
+- retry
+- failover
+
+### AI
+- permission enforcement
+- hallucination prevention
+- restricted data
+- summary accuracy
+- human approval
+
+### Audit
+- communication creation
+- modification
+- export
+- playback
+- deletion
+
+### Regression
+Ensure existing Business OS modules remain functional.
+
+---
+
+# 133. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- inbound calls work
+- outbound calls work
+- callbacks work
+- queues work
+- IVR works
+- routing works
+- agent workspace works
+- call controls work where provider supports them
+- communication history works
+- email integration works
+- SMS integration works
+- internal communications work
+- announcements work
+- communication preferences work
+- consent controls work
+- DNC controls work
+- templates work
+- call dispositions work
+- call outcomes work
+- follow-ups work
+- support case linking works
+- CRM linking works
+- sales linking works
+- incident linking works
+- project linking works
+- provider events work
+- provider failures are handled
+- recording security works
+- transcript security works
+- AI assistance works within permissions
+- quality review works
+- analytics work
+- audit works
+- search works
+- permissions work
+- organization isolation works
+- retention works
+- responsive design works
+- accessibility works
+- loading/empty/error states work
+- no duplicate communication records are created
+- existing modules are not duplicated or broken
+
+---
+
+# 134. CRITICAL BUSINESS RULES
+
+Implement these rules throughout the system:
+
+1. Communication ≠ Customer.
+2. Communication ≠ Support Case.
+3. Communication ≠ Order.
+4. Communication ≠ Sales Opportunity.
+5. Communication ≠ Incident.
+6. Communication ≠ Project.
+7. A communication may link to those records without replacing them.
+8. CRM owns customer relationships.
+9. Support owns support cases.
+10. Sales & Commerce owns commercial transactions.
+11. Finance owns accounting.
+12. HR owns employee records.
+13. Partners & Suppliers owns partner/supplier relationships.
+14. Marketing owns marketing campaigns.
+15. Operations owns operational execution.
+16. Risk/Security owns formal security incidents.
+17. Legal owns legal matters.
+18. Communication infrastructure executes authorized communication.
+19. Marketing communication must respect marketing consent and suppression.
+20. Transactional/service communications must be distinguished from marketing.
+21. DNC restrictions must be respected.
+22. Communication preferences must be respected.
+23. Sensitive calls require appropriate identity verification.
+24. Internal notes must never be exposed externally.
+25. Recordings must be protected.
+26. Transcripts must be protected.
+27. AI must inherit user permissions.
+28. AI recommendation ≠ authorization.
+29. AI must not fabricate communication history.
+30. AI must not invent call content.
+31. "Sent" ≠ "Delivered."
+32. "Delivered" ≠ "Read."
+33. "Read" ≠ "Understood."
+34. A successful call connection does not mean successful resolution.
+35. A short call is not automatically a good call.
+36. An agent must not be rewarded solely for minimizing call duration.
+37. SLA must not be manipulated.
+38. Communication history must remain auditable.
+39. Historical communication must not be silently edited.
+40. Duplicate provider events must not create duplicate records.
+41. Provider credentials must never be exposed.
+42. Failed communication must not be marked successful.
+43. Mass communication requires appropriate authorization.
+44. Emergency communication must remain governed.
+45. Legal hold overrides ordinary retention/deletion.
+46. Click is not automatically the supplier, seller, service provider, or owner of the service simply because Click facilitates communication.
+47. Partner ≠ Supplier.
+48. Partner ≠ Employee.
+49. Customer ≠ Partner.
+50. Supplier ≠ Partner.
+51. Customer transaction value ≠ Click revenue.
+52. Communication must preserve the correct business context.
+53. High-risk communication actions require appropriate authorization.
+54. AI and automation must never bypass organizational policy.
+
+---
+
+# 135. FINAL OPERATING MODEL
+
+The completed system should represent:
+
+**PERSON / ORGANIZATION**
+
+↓
+
+**IDENTITY + AUTHENTICATION**
+
+↓
+
+**COMMUNICATION CHANNEL**
+
+↓
+
+**INBOUND / OUTBOUND**
+
+↓
+
+**CONTACT IDENTIFICATION**
+
+↓
+
+**CONSENT + PREFERENCE + SECURITY CHECK**
+
+↓
+
+**ROUTING / IVR / QUEUE**
+
+↓
+
+**AGENT / ASSISTANT / SELF-SERVICE**
+
+↓
+
+**CONVERSATION**
+
+↓
+
+**BUSINESS CONTEXT**
+
+↓
+
+**ACTION**
+
+↓
+
+**CASE / TASK / ORDER / SALES / INCIDENT / OTHER LINK**
+
+↓
+
+**ESCALATION IF REQUIRED**
+
+↓
+
+**RESOLUTION / OUTCOME**
+
+↓
+
+**DISPOSITION**
+
+↓
+
+**FOLLOW-UP**
+
+↓
+
+**RECORD + AUDIT**
+
+↓
+
+**QUALITY**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**INSIGHT**
+
+↓
+
+**CONTINUOUS IMPROVEMENT**
+
+---
+
+# 136. FINAL ARCHITECTURAL PRINCIPLE
+
+Call Assistance & Communications should become the **communication infrastructure and assisted-service layer of Click Business OS**.
+
+It should allow a customer, partner, employee, supplier, or business contact to communicate with the appropriate Click team through the appropriate channel while preserving:
+
+- identity
+- context
+- consent
+- security
+- authorization
+- continuity
+- accountability
+- auditability
+- service quality
+
+The system must connect communications to the rest of Click without turning communication records into duplicate versions of:
+
+- customers
+- employees
+- partners
+- suppliers
+- orders
+- finance
+- support
+- projects
+- incidents
+- campaigns
+
+The final architecture should therefore be:
+
+**IDENTITY → CONTACT → CHANNEL → ROUTING → CONVERSATION → ASSISTANCE → BUSINESS CONTEXT → ACTION → ESCALATION → OUTCOME → FOLLOW-UP → AUDIT → ANALYTICS → IMPROVEMENT**
+
+Build this as a **production-ready enterprise communications and assisted-service platform**, not an MVP, simple call-log system, basic chat application, or collection of disconnected communication pages.

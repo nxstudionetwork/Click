@@ -41,6 +41,17 @@ def test_refresh_rotates_and_old_token_is_rejected(api, customer):
     r = api.post("/api/v1/auth/refresh", **CLIENT)
     assert r.status_code == 200 and r.data["access"]
     assert api.cookies["click_refresh"].value != old
+    # Two tabs refreshing with the same cookie at once: the duplicate is accepted within the short grace window, so
+    # nobody is signed out by a race.
+    api.cookies["click_refresh"] = old
+    assert api.post("/api/v1/auth/refresh", **CLIENT).status_code == 200
+    # After the window, a rotated token is rejected (a stolen old cookie can't be replayed).
+    from datetime import timedelta
+
+    from django.utils import timezone
+    from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
+
+    BlacklistedToken.objects.update(blacklisted_at=timezone.now() - timedelta(minutes=5))
     api.cookies["click_refresh"] = old
     assert api.post("/api/v1/auth/refresh", **CLIENT).status_code == 401
 
@@ -79,3 +90,9 @@ def test_session_refresh_has_its_own_throttle_scope():
 
     assert LoginView.throttle_scope == RegisterView.throttle_scope == "auth"
     assert RefreshView.throttle_scope == "auth_session"
+
+
+def test_name_update_requires_letters(auth_api):
+    assert auth_api.patch("/api/v1/me", {"fullName": "12345"}, format="json").status_code == 400
+    r = auth_api.patch("/api/v1/me", {"fullName": "  Asha   Rao "}, format="json")
+    assert r.status_code == 200 and r.json()["fullName"] == "Asha Rao"

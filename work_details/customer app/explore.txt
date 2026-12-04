@@ -1,0 +1,1772 @@
+# CLICK. CUSTOMER APP — EXPLORE
+## FULL PRODUCTION IMPLEMENTATION PROMPT
+
+You are now building the **Explore** page of the Click. Customer App.
+
+IMPORTANT:
+
+The feature previously called **Menu** is now officially called:
+
+# Explore
+
+Do not use "Menu" anywhere in the customer-facing UI for this feature.
+
+Explore is NOT a traditional hamburger menu.
+
+It is Click.’s **discovery and access hub** where customers can discover and open the services and important areas available throughout Click.
+
+This is part of the full production Click. application.
+
+This is NOT an MVP, prototype, static mockup, or design-only task.
+
+---
+
+# 1. INSPECT FIRST
+
+Before changing anything, inspect the existing project.
+
+Inspect:
+
+- React frontend
+- TypeScript
+- routing
+- Customer App
+- existing bottom navigation
+- current Explore/Menu implementation
+- Home page
+- authentication
+- Firebase integration
+- customer profile
+- Django backend
+- PostgreSQL
+- API services
+- shared components
+- icon system
+- theme/design system
+- assets folder
+- existing service routes
+- existing Wallet
+- Rewards
+- Activity
+- Offers
+- Payments
+- Settings
+- Help & Support
+- Addresses
+- Buzz
+- Buddy
+- notifications
+- tests
+- Git status
+
+Do NOT rebuild working architecture.
+
+Do NOT create duplicate:
+
+- components
+- routes
+- APIs
+- services
+- database models
+- navigation
+- CSS
+- state systems
+
+Reuse existing functionality.
+
+If a destination already exists, connect Explore to that destination.
+
+---
+
+# 2. CORE IDEA
+
+Explore should answer one question immediately:
+
+> **"What can I do with Click.?"**
+
+The customer should open Explore and immediately see:
+
+1. A changing Click. banner
+2. All major Click. services
+3. Important personal shortcuts
+4. Account controls
+5. Click. branding/tagline
+6. IFX Group venture attribution
+
+It should feel:
+
+**premium + simple + organized + discoverable + attractive**
+
+but never overwhelming.
+
+---
+
+# 3. EXPLORE MUST OPEN FROM BOTTOM NAVIGATION
+
+The existing bottom navigation is:
+
+```text
+Home
+Ride
+Food
+Explore
+Profile
+```
+
+When the customer taps:
+
+**Explore**
+
+it must open the Explore page.
+
+Do not create a separate hamburger menu.
+
+Do not open Explore as an unrelated modal.
+
+Use the existing routing/navigation architecture.
+
+If the current application already uses a route for Menu/Explore, migrate it safely to the official Explore naming without breaking existing navigation.
+
+---
+
+# 4. ACTIVE EXPLORE NAVIGATION STATE
+
+When Explore is selected in the bottom navigation:
+
+- Explore icon becomes highlighted
+- use its own Explore visual identity
+- subtle glow
+- active indicator
+- smooth transition
+- label remains visible
+- other navigation items remain in their inactive theme states
+
+The transition should feel premium.
+
+Do not use excessive animation.
+
+Support:
+
+```text
+prefers-reduced-motion
+```
+
+---
+
+# 5. OVERALL EXPLORE STRUCTURE
+
+The page should follow this structure:
+
+```text
+┌─────────────────────────────────────────┐
+│              EXPLORE                    │
+│                                         │
+│        DYNAMIC CLICK. BANNER            │
+│                                         │
+├─────────────────────────────────────────┤
+│                                         │
+│        CLICK. FEATURES                  │
+│                                         │
+│  All Click. services / features         │
+│  in clean alphabetical order            │
+│                                         │
+├─────────────────────────────────────────┤
+│                                         │
+│        YOUR CLICK.                      │
+│                                         │
+│  Wallet   Rewards   Activity   Offers   │
+│                                         │
+├─────────────────────────────────────────┤
+│                                         │
+│        ACCOUNT                          │
+│                                         │
+│ Payments                                │
+│ Settings                                │
+│ Help & Support                          │
+│ Addresses                               │
+│                                         │
+├─────────────────────────────────────────┤
+│                                         │
+│        Click. tagline                   │
+│                                         │
+│        A venture of IFX Group           │
+│                                         │
+└─────────────────────────────────────────┘
+
+BOTTOM NAVIGATION
+Home | Ride | Food | Explore | Profile
+```
+
+Do not make this feel like a boring settings screen.
+
+---
+
+# 6. EXPLORE PAGE THEME
+
+Explore should use the Click. premium dark design system established for Home.
+
+Base:
+
+- deep charcoal
+- near-black
+- graphite
+- dark slate
+
+Use controlled accent colors.
+
+Do NOT make the whole page pure black.
+
+Use:
+
+- subtle gradients
+- soft card surfaces
+- glass effects where appropriate
+- clean borders
+- premium typography
+- subtle glow
+- service-specific colors
+
+The page must remain readable and fast.
+
+---
+
+# 7. HEADER
+
+At the top:
+
+```text
+Explore
+```
+
+Use the official Click. typography and design system.
+
+Do not create a giant header.
+
+The page should give the customer enough context to understand where they are.
+
+If the existing app already has a standardized secondary page header, reuse it.
+
+Do not duplicate headers unnecessarily.
+
+---
+
+# 8. DYNAMIC EXPLORE BANNER
+
+This is one of the most important parts of Explore.
+
+At the top, immediately below the header, show a large attractive **Click. banner**.
+
+The banner should communicate the ecosystem.
+
+Examples of messaging:
+
+```text
+Everything you need.
+One Click. away.
+
+Food. Rides. Shopping.
+Entertainment. Services. More.
+```
+
+Other possible messages:
+
+```text
+One app.
+Countless possibilities.
+
+Discover more with Click.
+```
+
+```text
+Your world.
+Connected by Click.
+```
+
+Use the approved Click. brand voice.
+
+---
+
+# 9. BANNER MUST CHANGE WHEN EXPLORE OPENS
+
+IMPORTANT:
+
+Every time the user opens the Explore page from the bottom navigation, the banner should be capable of showing a different banner/message.
+
+Do NOT simply show the same banner every time.
+
+Use a controlled rotation system.
+
+For example:
+
+```text
+Open 1:
+Everything you need. One Click. away.
+
+Open 2:
+Discover more. Do more.
+
+Open 3:
+Food. Rides. Shopping. More.
+
+Open 4:
+Your world. Connected by Click.
+
+Open 5:
+There’s always something new on Click.
+```
+
+The rotation should be deterministic and controlled.
+
+Do NOT use random nonsense.
+
+Do NOT change the banner every few seconds just for animation.
+
+The banner changes when Explore is opened/refreshed according to the defined rotation logic.
+
+---
+
+# 10. BANNER CONTENT
+
+The banner can contain:
+
+- Click. branding
+- real supplied images
+- real partner/service imagery
+- approved graphics
+- subtle 3D visual
+- service icons
+- abstract brand visuals
+- short tagline
+- CTA where useful
+
+Use the supplied `assets/` folder.
+
+Use REAL images.
+
+Do NOT use AI-generated images.
+
+Do NOT use random stock images if appropriate supplied assets already exist.
+
+Do not distort the Click. logo.
+
+---
+
+# 11. BANNER ROTATION ARCHITECTURE
+
+Do not hard-code banner selection directly inside JSX.
+
+Create a clean data-driven structure.
+
+For example conceptually:
+
+```text
+ExploreBanner
+├── id
+├── title
+├── subtitle
+├── image
+├── accent
+├── action
+└── route
+```
+
+The banner system should be easy to extend later.
+
+Potential future backend support:
+
+- seasonal campaigns
+- partner promotions
+- personalized campaigns
+- offers
+- new services
+- announcements
+
+Do not over-engineer this now.
+
+---
+
+# 12. BANNER INTERACTION
+
+If a banner has an action:
+
+Clicking it must open the correct destination.
+
+Examples:
+
+```text
+Food campaign → Food
+Ride campaign → Ride
+Movie campaign → Entertainment
+Offer campaign → Offers
+New service → relevant service
+```
+
+Do not create dead CTAs.
+
+If no action exists, the banner can simply be informational.
+
+---
+
+# 13. FEATURE DISCOVERY
+
+After the banner, create:
+
+# Click. Features
+
+This is the main part of Explore.
+
+The user wants **all Click. features/services visible**, not artificially divided into many category sections.
+
+Do NOT create:
+
+```text
+Food Category
+Shopping Category
+Entertainment Category
+Services Category
+...
+```
+
+unless there is a genuine usability reason.
+
+Instead create **one continuous discovery experience**.
+
+---
+
+# 14. FEATURE ORDER
+
+The primary feature list should be ordered alphabetically.
+
+Example concept:
+
+```text
+Activity
+Buzz
+Events
+Food
+Groceries
+Movies
+Parcel
+Ride
+Services
+Shopping
+Tickets
+...
+```
+
+However, use the **actual final Click. feature list from the existing project**, not this example as a fixed list.
+
+If existing feature names differ, preserve the actual product terminology.
+
+The alphabetical ordering should be based on the customer-facing feature name.
+
+---
+
+# 15. DO NOT HIDE FEATURES
+
+Every currently implemented Customer App service that belongs in Explore should be represented.
+
+Explore should become the central place where customers can discover Click.’s capabilities.
+
+Include applicable features such as:
+
+- Activity
+- Buzz
+- Food
+- Groceries
+- Movies
+- Offers
+- Parcels
+- Ride
+- Rewards
+- Services
+- Shopping
+- Tickets
+- Wallet
+- and other actual Click. services already implemented
+
+Do NOT invent services that do not exist.
+
+Do NOT show unfinished features as if they are fully available.
+
+---
+
+# 16. FEATURE ICONS
+
+Every feature must have a proper professional icon.
+
+Do NOT use emoji as the primary feature icon.
+
+Use the project's existing icon system if one exists.
+
+Maintain consistent:
+
+- stroke width
+- icon size
+- alignment
+- visual weight
+
+Each feature can have its own subtle theme color.
+
+Examples:
+
+Food → orange
+
+Ride → blue
+
+Shopping → indigo
+
+Groceries → green
+
+Movies → purple
+
+Parcels → violet
+
+Services → teal
+
+Rewards → gold
+
+Wallet → deep blue
+
+Buzz → magenta
+
+---
+
+# 17. FEATURE CARD DESIGN
+
+Use clean feature tiles/cards.
+
+Example:
+
+```text
+┌────────────────────┐
+│      [ ICON ]      │
+│                    │
+│      Food          │
+└────────────────────┘
+```
+
+Cards should have:
+
+- subtle dark surface
+- service-colored icon
+- service-colored accent
+- clean label
+- subtle hover/tap interaction
+
+Do not make every card strongly colored.
+
+Keep the page premium.
+
+---
+
+# 18. RESPONSIVE FEATURE GRID
+
+Mobile:
+
+- 2-column or appropriate responsive grid
+- comfortable touch targets
+
+Tablet:
+
+- 3–4 columns depending on width
+
+Desktop:
+
+- 4–6 columns depending on available width
+
+Do not force one fixed number of columns.
+
+Use responsive CSS/grid.
+
+---
+
+# 19. FEATURE INTERACTION
+
+Every feature tile must navigate to the correct route.
+
+Example:
+
+```text
+Food → /food
+Ride → /ride
+Shopping → /shopping
+Groceries → /groceries
+Buzz → /buzz
+Wallet → /wallet
+Rewards → /rewards
+Activity → /activity
+```
+
+Use the existing project's actual route names.
+
+Do not create duplicate routes.
+
+Do not create dead buttons.
+
+---
+
+# 20. FEATURE AVAILABILITY
+
+If a feature exists in the product but is temporarily unavailable:
+
+show a clear state such as:
+
+```text
+Coming soon
+```
+
+ONLY if that feature is genuinely not launched.
+
+Do not use "Coming soon" as an excuse for unfinished development.
+
+If the feature already works, make the tile fully functional.
+
+---
+
+# 21. CONTINUOUS DISCOVERY
+
+The feature area should feel like one connected collection.
+
+Avoid:
+
+- giant gaps
+- unnecessary section dividers
+- excessive headings
+- artificial category blocks
+- too much empty space
+
+The user should be able to scroll naturally and discover Click.’s ecosystem.
+
+---
+
+# 22. YOUR CLICK.
+
+After the main feature discovery area, create a separate section:
+
+# Your Click.
+
+This is for the customer's personal utilities and frequently used areas.
+
+Use attractive compact badges/cards.
+
+Required items:
+
+### Wallet
+
+### Rewards
+
+### Activity
+
+### Offers
+
+These should be visually recognizable.
+
+---
+
+# 23. YOUR CLICK. BADGES
+
+Use a horizontal layout where appropriate.
+
+Example:
+
+```text
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│  Wallet  │ │ Rewards  │ │ Activity │ │  Offers  │
+│   💳     │ │   ⭐     │ │   ↗      │ │   %      │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
+```
+
+Replace emoji with professional icons.
+
+Each badge should have its own subtle theme.
+
+Wallet → blue
+
+Rewards → gold
+
+Activity → cyan/neutral
+
+Offers → orange/pink
+
+---
+
+# 24. WALLET
+
+Wallet badge opens the real Wallet page.
+
+Display a useful summary if real data is available.
+
+For example:
+
+```text
+Wallet
+₹••••
+```
+
+Do not expose sensitive information unnecessarily.
+
+Do not fake the balance.
+
+---
+
+# 25. REWARDS
+
+Rewards badge opens Rewards.
+
+If actual points exist, display them.
+
+Example:
+
+```text
+Rewards
+1,250 pts
+```
+
+Otherwise:
+
+```text
+Rewards
+View rewards
+```
+
+Do not fabricate reward balances.
+
+---
+
+# 26. ACTIVITY
+
+Activity opens the customer's activity/history.
+
+It may include:
+
+- orders
+- rides
+- bookings
+- purchases
+- services
+- other customer activity
+
+Use the existing backend data model.
+
+Do not create fake activity records for production.
+
+---
+
+# 27. OFFERS
+
+Offers opens the Click. Offers page.
+
+It should connect to real offer data.
+
+Do not create fake discount claims.
+
+---
+
+# 28. ACCOUNT SECTION
+
+After "Your Click.", create:
+
+# Account
+
+This section contains:
+
+### Payments
+
+### Settings
+
+### Help & Support
+
+### Addresses
+
+These are account-management functions, not service categories.
+
+---
+
+# 29. ACCOUNT DESIGN
+
+Use clean list rows rather than large feature cards.
+
+Example:
+
+```text
+Payments                         >
+Manage your payment methods
+
+Settings                         >
+Preferences and account controls
+
+Help & Support                   >
+Get help from Click.
+
+Addresses                        >
+Manage saved locations
+```
+
+Each row should have:
+
+- icon
+- title
+- optional description
+- right arrow
+- subtle divider
+- tap animation
+
+---
+
+# 30. PAYMENTS
+
+Payments opens the real Payments area.
+
+It should eventually manage:
+
+- payment methods
+- saved cards
+- UPI/payment options where supported
+- payment history where appropriate
+
+Do not store sensitive payment credentials in the frontend.
+
+Do not expose secrets.
+
+Use the existing secure payment architecture.
+
+---
+
+# 31. SETTINGS
+
+Settings should navigate to the existing Settings page.
+
+Settings can contain:
+
+- account preferences
+- notifications
+- privacy
+- security
+- language
+- appearance
+- app preferences
+
+Do not create a second Settings system.
+
+---
+
+# 32. HELP & SUPPORT
+
+Help & Support must be a proper support destination.
+
+It should connect to the existing support system.
+
+Potential capabilities:
+
+- search help
+- FAQ
+- issue categories
+- support tickets
+- contact support
+- order-related help
+- ride-related help
+- payment help
+
+Do not create a fake support chat.
+
+---
+
+# 33. ADDRESSES
+
+Addresses should open the customer's saved locations.
+
+Support:
+
+- Home
+- Work
+- Other
+- Add address
+- Edit
+- Delete
+- Default location
+
+Use actual backend customer location data.
+
+---
+
+# 34. CLICK. TAGLINE
+
+At the bottom of Explore, create a small premium brand area.
+
+Do not make it huge.
+
+Use a strong Click. tagline.
+
+Suggested:
+
+> **Everything you need. One Click. away.**
+
+or another approved Click. tagline from the existing brand.
+
+Use subtle typography.
+
+---
+
+# 35. IFX GROUP ATTRIBUTION
+
+Below the tagline, clearly display:
+
+**A venture of IFX Group**
+
+This must appear exactly as written.
+
+Keep it subtle and professional.
+
+Do not turn it into a large promotional banner.
+
+---
+
+# 36. BRAND FOOTER
+
+Possible final layout:
+
+```text
+Everything you need.
+One Click. away.
+
+A venture of IFX Group
+```
+
+Use:
+
+- muted text
+- proper spacing
+- premium finish
+
+No unnecessary footer links.
+
+---
+
+# 37. EXPLORE PAGE SHOULD NOT FEEL LIKE SETTINGS
+
+This is important.
+
+The upper part is:
+
+**DISCOVERY**
+
+The middle is:
+
+**YOUR CLICK.**
+
+The lower part is:
+
+**ACCOUNT**
+
+The page should visually communicate this hierarchy.
+
+Do not make every section look like the same list.
+
+---
+
+# 38. PERSONALIZATION SUGGESTION
+
+Where appropriate, Explore can later personalize the top banner or feature ordering based on:
+
+- frequently used services
+- recent activity
+- location
+- offers
+- customer preferences
+
+However:
+
+Do not falsely claim personalization exists.
+
+Build the architecture so it can be added cleanly later.
+
+---
+
+# 39. SEARCH IN EXPLORE — OPTIONAL ENHANCEMENT
+
+Do NOT add another large search bar if the global Click. search is already accessible from the Home/global header.
+
+Avoid redundant UI.
+
+Instead, if useful, provide a small:
+
+**Find a Click. feature**
+
+control that opens the existing global search.
+
+Only add this if it improves navigation without duplicating the Home search.
+
+---
+
+# 40. BUZZ INTEGRATION
+
+Buzz should have strong visual identity inside Explore.
+
+The feature tile should use the Buzz theme.
+
+Clicking Buzz opens the full Buzz experience.
+
+Do not create a separate Buzz implementation.
+
+---
+
+# 41. BUDDY INTEGRATION
+
+If Buddy is already available globally through the header, do not duplicate a huge Buddy interface in Explore.
+
+However, Buddy can be represented as a feature tile if it belongs to the official feature list.
+
+Clicking it should open the existing Buddy experience.
+
+---
+
+# 42. NOTIFICATIONS
+
+Notifications should not unnecessarily become a duplicate feature tile if they are already represented in the global header.
+
+Use good product judgment.
+
+Explore should focus on discovery and account utilities.
+
+---
+
+# 43. ANIMATION
+
+Use subtle premium animations:
+
+- banner transition
+- card hover
+- tile press
+- icon movement
+- active navigation
+- section entrance
+- smooth scrolling
+
+Do not animate everything.
+
+The page should feel fast.
+
+---
+
+# 44. BANNER TRANSITION
+
+When the Explore banner changes:
+
+use a smooth transition such as:
+
+- fade
+- subtle slide
+- crossfade
+
+Do not use a flashy carousel animation.
+
+The user should notice a new banner without feeling interrupted.
+
+---
+
+# 45. DARK THEME
+
+Explore must match the Click. dark-first visual language from Home.
+
+Do not introduce a completely different theme.
+
+Use service-specific accent colors.
+
+Keep:
+
+- text readable
+- contrast accessible
+- surfaces consistent
+- icons consistent
+
+---
+
+# 46. REAL IMAGES
+
+Use real supplied assets.
+
+Inspect:
+
+```text
+assets/
+```
+
+before implementing.
+
+Use:
+
+- Click. brand assets
+- real promotional images
+- real service imagery
+- real partner imagery
+- real videos where applicable
+
+Do NOT use AI-generated imagery.
+
+Do NOT fabricate partner photographs.
+
+Do NOT use meaningless placeholder stock photos when real supplied assets are available.
+
+---
+
+# 47. PERFORMANCE
+
+Explore should load quickly.
+
+Do not load huge banner images unnecessarily.
+
+Use:
+
+- responsive images
+- lazy loading
+- optimized assets
+- efficient rendering
+- minimal dependencies
+
+The banner system must not load every banner image simultaneously if unnecessary.
+
+---
+
+# 48. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- focus states
+- screen reader labels
+- touch targets
+- contrast
+- reduced motion
+- semantic buttons/links
+
+Icons must have accessible labels.
+
+Do not make an icon-only control inaccessible.
+
+---
+
+# 49. EMPTY / ERROR STATES
+
+If dynamic data fails:
+
+show a useful message.
+
+Example:
+
+```text
+We couldn't load this right now.
+
+Try again
+```
+
+Do not expose technical errors.
+
+For missing offers/rewards/activity:
+
+show useful empty states.
+
+Example:
+
+```text
+No offers yet.
+
+Check back soon for something useful.
+```
+
+Do not fabricate content.
+
+---
+
+# 50. AUTHENTICATION
+
+Explore is available only to authenticated customers.
+
+Use the existing Firebase authentication flow.
+
+Do not create another authentication mechanism.
+
+Backend must resolve the authenticated customer correctly.
+
+---
+
+# 51. SECURITY
+
+Do not trust customer IDs supplied by the frontend.
+
+Use authenticated Firebase UID/token and backend customer resolution.
+
+Protect:
+
+- wallet data
+- payment information
+- rewards
+- activity
+- addresses
+- profile information
+
+---
+
+# 52. API ARCHITECTURE
+
+Use existing centralized API service.
+
+Do not write API URLs directly inside components.
+
+If Explore needs backend data:
+
+use clean endpoints/services.
+
+Potential data:
+
+- customer summary
+- wallet summary
+- rewards
+- activity
+- offers
+- account information
+- feature availability
+- dynamic banners
+
+---
+
+# 53. DATABASE
+
+Do not create a giant `explore_data` JSON field.
+
+Explore is a presentation layer.
+
+Use existing domain models.
+
+For banners, if backend-managed campaigns are needed later, create a clean campaign/banner model rather than putting everything into one JSON blob.
+
+Do not over-engineer this if a frontend-controlled banner configuration is sufficient at this stage.
+
+---
+
+# 54. ROUTING
+
+Use the existing route architecture.
+
+Expected conceptual route:
+
+```text
+/explore
+```
+
+If the current application uses another route, preserve the existing convention and safely migrate Menu → Explore.
+
+Do not break:
+
+- Home
+- Ride
+- Food
+- Profile
+- authentication
+- deep links
+
+---
+
+# 55. RESPONSIVE LAYOUT
+
+Mobile:
+
+- compact header
+- large banner
+- feature grid
+- horizontal Your Click. badges where useful
+- account list
+- bottom navigation
+
+Tablet:
+
+- wider grid
+- larger cards
+- balanced spacing
+
+Desktop:
+
+- centered content
+- wider feature grid
+- comfortable spacing
+- premium composition
+
+Do not stretch everything edge-to-edge.
+
+---
+
+# 56. FEATURE ORDERING LOGIC
+
+Implement alphabetical ordering programmatically.
+
+For example:
+
+```text
+features
+  → filter available
+  → sort by customer-facing name
+  → render
+```
+
+Do not manually maintain alphabetical order in JSX.
+
+This makes future features easier to add.
+
+Use locale-aware sorting if appropriate.
+
+---
+
+# 57. FEATURE CONFIGURATION
+
+Use a structured feature configuration.
+
+Conceptually:
+
+```text
+Feature
+├── id
+├── name
+├── icon
+├── accent
+├── route
+├── enabled
+├── description
+└── availability
+```
+
+Do not scatter feature metadata throughout the code.
+
+This makes Explore maintainable.
+
+---
+
+# 58. NO DUPLICATE FEATURE DATA
+
+If the application already has a central feature registry/configuration:
+
+reuse it.
+
+Do not create a second feature list only for Explore.
+
+Explore should consume the central Click. feature definitions where possible.
+
+---
+
+# 59. HOME ↔ EXPLORE
+
+The relationship should be clear:
+
+Home:
+
+**personalized action/discovery feed**
+
+Explore:
+
+**complete Click. ecosystem discovery hub**
+
+Do not duplicate the entire Home page inside Explore.
+
+---
+
+# 60. EXPLORE ↔ PROFILE
+
+Profile:
+
+**personal identity and personal account**
+
+Explore:
+
+**feature discovery + important account shortcuts**
+
+Keep these responsibilities separate.
+
+---
+
+# 61. EXPLORE ↔ BUZZ
+
+Explore discovers Buzz.
+
+Buzz itself remains a dedicated content experience.
+
+Do not put the entire Buzz feed inside Explore.
+
+---
+
+# 62. EXPLORE ↔ BUDDY
+
+Explore can expose Buddy.
+
+Buddy remains its own intelligent assistant experience.
+
+Do not duplicate Buddy chat inside Explore.
+
+---
+
+# 63. PREMIUM UX DETAILS
+
+Use subtle details such as:
+
+- rounded but not excessive corners
+- consistent 12–20px spacing system
+- soft borders
+- restrained shadows
+- subtle gradient backgrounds
+- service-color glows
+- clean typography
+- smooth transitions
+- polished pressed states
+
+Do not make everything glassmorphism.
+
+Do not make everything neon.
+
+Do not make everything gradient.
+
+Premium design comes from restraint.
+
+---
+
+# 64. CLICK. BRAND EXPERIENCE
+
+The customer should feel that:
+
+**Food, Ride, Shopping, Wallet, Rewards, Buzz, Services and everything else belong to one Click. ecosystem.**
+
+The feature colors can differ.
+
+The brand system must remain unified.
+
+---
+
+# 65. TESTING
+
+Test:
+
+### Navigation
+
+- bottom Explore opens page
+- active state works
+- Home → Explore
+- Explore → Home
+- Explore → every feature
+
+### Banner
+
+- loads
+- changes on Explore opening
+- correct images
+- correct CTA
+- responsive
+- no broken assets
+
+### Features
+
+- all enabled features appear
+- alphabetical order
+- correct icons
+- correct colors
+- correct routes
+
+### Your Click.
+
+- Wallet
+- Rewards
+- Activity
+- Offers
+
+### Account
+
+- Payments
+- Settings
+- Help & Support
+- Addresses
+
+### Footer
+
+- Click. tagline
+- A venture of IFX Group
+
+### Responsive
+
+Test:
+
+```text
+320px
+360px
+390px
+414px
+768px
+1024px
+1440px+
+```
+
+### Accessibility
+
+- keyboard
+- screen reader labels
+- contrast
+- reduced motion
+
+---
+
+# 66. NO FAKE FUNCTIONALITY
+
+Do not create fake:
+
+- wallet balance
+- reward points
+- activity
+- offers
+- payment methods
+- addresses
+- support tickets
+- customer information
+
+Use actual backend data.
+
+Temporary development seed data may be used only when required for testing and must remain isolated from production.
+
+---
+
+# 67. DO NOT BREAK EXISTING HOME
+
+After implementing Explore:
+
+verify that Home still works.
+
+Verify:
+
+- bottom navigation
+- header
+- Buddy
+- notifications
+- profile
+- location
+- authentication
+
+remain functional.
+
+---
+
+# 68. DO NOT REBUILD THE APP
+
+This task is specifically:
+
+**Explore page + required integration.**
+
+Do not rewrite the entire Customer App.
+
+Do not replace the established architecture.
+
+Do not migrate technologies.
+
+Do not introduce Next.js if the project is already React + TypeScript.
+
+Do not replace Django.
+
+Do not replace PostgreSQL.
+
+Do not replace Firebase Phone Authentication.
+
+---
+
+# 69. GIT SAFETY
+
+Before changes:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never use:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Do not delete unrelated work.
+
+Review changed files before committing.
+
+---
+
+# 70. IMPLEMENTATION ORDER
+
+Follow this order:
+
+### STEP 1
+Inspect project and current Menu/Explore.
+
+### STEP 2
+Inspect assets.
+
+### STEP 3
+Identify all current Click. customer features.
+
+### STEP 4
+Identify existing routes and central feature definitions.
+
+### STEP 5
+Rename/migrate Menu → Explore safely if necessary.
+
+### STEP 6
+Build premium Explore shell.
+
+### STEP 7
+Build dynamic banner.
+
+### STEP 8
+Build feature registry/rendering.
+
+### STEP 9
+Implement alphabetical ordering.
+
+### STEP 10
+Implement feature icons/colors/routes.
+
+### STEP 11
+Build Your Click. badges.
+
+### STEP 12
+Build Account section.
+
+### STEP 13
+Build Click. tagline and IFX attribution.
+
+### STEP 14
+Connect all real destinations.
+
+### STEP 15
+Add loading/empty/error states where dynamic data exists.
+
+### STEP 16
+Responsive testing.
+
+### STEP 17
+Accessibility testing.
+
+### STEP 18
+Performance review.
+
+### STEP 19
+Frontend/backend validation.
+
+### STEP 20
+Git review.
+
+---
+
+# 71. FINAL REPORT
+
+After implementation, provide:
+
+```text
+CLICK. EXPLORE — COMPLETED
+
+Explore:
+- ...
+
+Banner:
+- ...
+
+Feature discovery:
+- ...
+
+Alphabetical ordering:
+- ...
+
+Feature icons:
+- ...
+
+Your Click.:
+- Wallet
+- Rewards
+- Activity
+- Offers
+
+Account:
+- Payments
+- Settings
+- Help & Support
+- Addresses
+
+Branding:
+- Click. tagline
+- A venture of IFX Group
+
+Routes:
+- ...
+
+Backend/API:
+- ...
+
+Database:
+- ...
+
+Responsive:
+- ...
+
+Accessibility:
+- ...
+
+Testing:
+- ...
+
+Build:
+- ...
+
+Git:
+- ...
+
+Remaining blockers:
+- ...
+
+Next recommended Customer App page:
+- ...
+```
+
+Do not claim completion for functionality that is only visually mocked.
+
+---
+
+# FINAL PRODUCT STANDARD
+
+Explore should feel like:
+
+**Click.’s complete discovery center.**
+
+Not:
+
+**a hamburger menu.**
+
+Not:
+
+**a settings page.**
+
+Not:
+
+**a collection of random buttons.**
+
+The customer should open Explore and immediately understand:
+
+> **"This is everything Click. can do for me."**
+
+The experience should be:
+
+**Premium.**
+**Simple.**
+**Organized.**
+**Discoverable.**
+**Fast.**
+**Connected.**
+**Production-ready.**
+
+And at the bottom, the brand should finish with:
+
+**Everything you need. One Click. away.**
+
+**A venture of IFX Group**

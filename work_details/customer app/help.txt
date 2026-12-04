@@ -1,0 +1,1440 @@
+Implement and complete the **Click. Customer App → Help & Support** page as a production-quality, fully functional customer support center.
+
+This must be a **real Help & Support system**, not a static FAQ page and not just an email/phone contact page.
+
+Use these official Click. support contact details wherever appropriate:
+
+**Email:** click.startup2026@gmail.com  
+**Phone:** 9089xxxxx
+
+Do not expose any additional phone number or email address unless it already exists in the project and is confirmed as an official Click. support contact.
+
+Before changing anything:
+
+1. Inspect the existing Click. customer app.
+2. Inspect routing.
+3. Inspect the existing global header and bottom navbar.
+4. Inspect existing support/help components, APIs, ticket models, contact forms, notifications, Buddy, Activity, Orders, Bookings, Payments, Wallet and service detail pages.
+5. Reuse existing architecture and components.
+6. Do not create duplicate support systems, duplicate APIs, duplicate headers, duplicate forms, or dead CSS.
+7. Preserve working functionality.
+8. If support backend infrastructure does not exist, implement the proper Django + PostgreSQL foundation rather than building a frontend-only fake support page.
+
+---
+
+# 1. PURPOSE OF HELP & SUPPORT
+
+Help & Support should answer:
+
+> **“I need help with something in Click. What can I do?”**
+
+The customer should be able to:
+
+- quickly find an answer
+- identify the correct Click. service
+- get help with an order
+- get help with a ride
+- get help with a hotel booking
+- get help with travel
+- get help with shows/tickets
+- get help with events
+- get help with services
+- get help with parcels
+- get help with payments
+- get help with Wallet
+- report a problem
+- raise a support ticket
+- attach evidence
+- communicate with support
+- track the support request
+- contact Click. directly
+- see previous support requests
+- get relevant help from the exact transaction/order/booking
+
+This page should feel like a **modern support command center**, not a generic FAQ page.
+
+---
+
+# 2. IMPORTANT SEPARATION
+
+Do not confuse Help & Support with:
+
+### Notifications
+
+Notifications tell the customer something happened.
+
+### Activity
+
+Activity shows what the customer did.
+
+### Orders
+
+Orders manage orders.
+
+### Bookings
+
+Bookings manage Travel/Hotels/Shows/Events/Services bookings.
+
+### Payments
+
+Payments manages payment methods and payment transactions.
+
+### Wallet
+
+Wallet manages Click. stored value.
+
+### Help & Support
+
+Help & Support solves problems, answers questions and connects the customer with Click. support.
+
+These systems can link to one another but must remain separate.
+
+---
+
+# 3. GLOBAL CLICK. HEADER
+
+Reuse the existing Click. global customer header.
+
+Do NOT create a duplicate header.
+
+Header must remain fixed/sticky where the current Click. architecture uses the global header.
+
+Do not allow content to hide behind the header.
+
+The existing notification/profile controls should continue to work.
+
+---
+
+# 4. BOTTOM NAVIGATION
+
+Keep the existing customer bottom navigation:
+
+**Home | Ride | Food | Shop | Explore**
+
+Do not create a second bottom navbar.
+
+Verify all five routes continue working.
+
+Explore must continue opening the existing Explore bottom sheet.
+
+---
+
+# 5. PAGE IDENTITY
+
+Page title:
+
+**Help & Support**
+
+Supporting line:
+
+**We're here when you need us.**
+
+Use a premium Click. support-center design.
+
+Visual direction:
+
+- deep graphite
+- charcoal
+- dark slate
+- subtle glass surfaces
+- cyan/blue support accents
+- violet secondary accents
+- soft gradients
+- professional support imagery/icons
+- subtle animations
+
+Do not make it look like a generic banking FAQ.
+
+---
+
+# 6. TOP SUPPORT HERO
+
+Create a prominent but compact support hero.
+
+Headline:
+
+**How can we help?**
+
+Supporting text:
+
+**Find answers, solve an issue, or contact Click. Support.**
+
+Include a dedicated support search field:
+
+**Search help, orders, payments, rides and more**
+
+Search should actually work.
+
+It should search the Click. knowledge/help content.
+
+Do not use the global Click. search component for this.
+
+---
+
+# 7. QUICK HELP ACTIONS
+
+Immediately below the hero, create a compact quick-action section.
+
+Suggested actions:
+
+### Track a Support Request
+
+View existing support requests.
+
+### Report a Problem
+
+Create a new support request.
+
+### My Orders
+
+Get help with food, groceries and shopping orders.
+
+### My Bookings
+
+Get help with Travel, Hotels, Shows, Events and Services.
+
+### Payments
+
+Resolve payment-related issues.
+
+### Wallet
+
+Get help with wallet credits, debits, cashback or refunds.
+
+Use professional icons.
+
+Make every card functional.
+
+Do not create buttons that lead nowhere.
+
+---
+
+# 8. SERVICE-SPECIFIC SUPPORT
+
+Create a horizontal service support rail or responsive grid.
+
+Categories:
+
+**Food**
+
+**Ride**
+
+**Groceries**
+
+**Shop**
+
+**Parcel**
+
+**Travel**
+
+**Hotels**
+
+**Shows**
+
+**Events**
+
+**Services**
+
+**Streaming**
+
+**Payments**
+
+**Wallet**
+
+**Rewards**
+
+**Account**
+
+Each category should open relevant support content.
+
+For example:
+
+### Ride
+
+- Driver didn't arrive
+- Wrong pickup/drop
+- Fare/payment issue
+- Ride cancellation
+- Safety concern
+- Lost item
+- Trip issue
+
+### Food
+
+- Order delayed
+- Wrong item
+- Missing item
+- Damaged item
+- Restaurant issue
+- Delivery issue
+- Payment issue
+- Cancellation/refund
+
+### Hotels
+
+- Booking issue
+- Cancellation
+- Refund
+- Property issue
+- Room issue
+- Check-in problem
+- Payment issue
+
+Do not display unsupported issue types.
+
+---
+
+# 9. SUPPORT SEARCH
+
+Search should be intelligent enough to find relevant help articles.
+
+Example:
+
+Customer searches:
+
+**“refund”**
+
+Results may include:
+
+- How Click. refunds work
+- Refund for cancelled order
+- Payment refund
+- Wallet refund
+- Hotel refund
+- Travel cancellation refund
+
+Customer searches:
+
+**“driver”**
+
+Results may include:
+
+- Driver hasn't arrived
+- Contacting your driver
+- Ride cancellation
+- Ride safety
+- Lost item
+
+Customer searches:
+
+**“wallet”**
+
+Results may include:
+
+- Adding money to Wallet
+- Wallet debit
+- Cashback
+- Refund credited to Wallet
+- Wallet security
+
+Search results must come from actual support content.
+
+Do not fabricate articles dynamically.
+
+---
+
+# 10. FAQ / HELP ARTICLES
+
+Create a proper help knowledge base.
+
+Use categories such as:
+
+### Getting Started
+
+- Creating a Click. account
+- Customer ID
+- Profile
+- Addresses
+- Login and OTP
+
+### Orders
+
+- Food
+- Groceries
+- Shop
+- Order cancellation
+- Refunds
+- Missing/damaged items
+
+### Rides
+
+- Booking
+- Pickup/drop
+- Driver
+- Fare
+- Cancellation
+- Safety
+
+### Travel
+
+- Tickets
+- Cancellation
+- Changes
+- Refunds
+
+### Hotels
+
+- Booking
+- Check-in
+- Cancellation
+- Refunds
+- Property issues
+
+### Shows
+
+- Tickets
+- Seats
+- Cancellation
+- Show changes
+
+### Events
+
+- Event booking
+- Event planning
+- Provider/team
+- Quotes
+- Cancellation
+
+### Services
+
+- Professional booking
+- Quotes
+- Provider
+- Job issues
+- Cancellation
+
+### Parcel
+
+- Booking
+- Pickup
+- Tracking
+- Delivery
+- Failed delivery
+- Support
+
+### Payments
+
+- Payment failed
+- Pending payment
+- Refund
+- Receipt
+- Transaction
+
+### Wallet
+
+- Balance
+- Add Money
+- Cashback
+- Refund credit
+- Wallet security
+
+### Rewards
+
+- Points
+- Redemption
+- Expiration
+
+### Account & Security
+
+- Profile
+- Phone number
+- Email
+- Password/PIN if applicable
+- Logout
+- Account security
+
+Only show articles that are actually implemented in the system.
+
+---
+
+# 11. ARTICLE DETAIL PAGE
+
+When a customer opens an article:
+
+Show:
+
+- article title
+- category
+- clear explanation
+- step-by-step instructions where useful
+- relevant screenshots/illustrations if legitimate assets exist
+- related articles
+- “Was this helpful?” control
+- Yes / No
+- Report an issue / Need more help
+
+If the customer selects:
+
+**No**
+
+offer:
+
+**Contact Support**
+
+or:
+
+**Create Support Request**
+
+Do not force the customer through an endless FAQ loop.
+
+---
+
+# 12. "MY SUPPORT REQUESTS"
+
+Create a dedicated support request section.
+
+Show:
+
+**My Support Requests**
+
+Each request card should include:
+
+- Support ID
+- subject
+- category
+- related service
+- created date
+- latest update
+- status
+
+Statuses:
+
+**Open**
+
+**Waiting for Click.**
+
+**Waiting for Customer**
+
+**In Progress**
+
+**Resolved**
+
+**Closed**
+
+**Reopened**
+
+Only use statuses supported by the backend.
+
+Do not fake support agent responses.
+
+---
+
+# 13. SUPPORT REQUEST DETAIL
+
+Clicking a support request opens its detailed support conversation.
+
+Show:
+
+### Header
+
+Support ID
+
+Status
+
+### Conversation
+
+Customer messages
+
+Click. Support responses
+
+timestamps
+
+attachments where applicable
+
+### Bottom
+
+Message input:
+
+**Write a message...**
+
+Attachment button
+
+Send button
+
+Do not create a generic chat disconnected from the support ticket.
+
+Every message must belong to the support request.
+
+---
+
+# 14. CREATE SUPPORT REQUEST
+
+Create a proper support form.
+
+Title:
+
+**Tell us what happened**
+
+Fields:
+
+### Category
+
+Food / Ride / Shop / Groceries / Parcel / Travel / Hotels / Shows / Events / Services / Payments / Wallet / Account / Other
+
+### Issue Type
+
+Dynamically change based on category.
+
+Example:
+
+Food:
+
+- Missing item
+- Wrong item
+- Late delivery
+- Damaged item
+- Cancellation
+- Refund
+- Other
+
+Ride:
+
+- Driver issue
+- Pickup issue
+- Fare issue
+- Cancellation
+- Safety
+- Lost item
+- Other
+
+### Related Item
+
+Allow customer to select a relevant:
+
+- order
+- ride
+- booking
+- payment
+- wallet transaction
+- parcel
+- service booking
+
+Only show records belonging to the authenticated customer.
+
+### Subject
+
+Short issue title.
+
+### Description
+
+Large text area:
+
+**Describe the issue**
+
+### Attachments
+
+Allow supported image/document attachments where appropriate.
+
+Examples:
+
+- screenshot
+- receipt
+- damaged item photo
+- booking document
+
+Validate:
+
+- file type
+- file size
+- upload failure
+- malicious file handling
+
+### Submit
+
+**Create Support Request**
+
+---
+
+# 15. SMART RELATED-ITEM SUPPORT
+
+This is important.
+
+When a customer opens Help & Support from an existing service detail page, pass the relevant context.
+
+Example:
+
+Food Order Details
+→ Help & Support
+
+The support form should already know:
+
+**Service: Food**
+
+**Order: #CLK-ORD-XXXXX**
+
+Customer only needs to select the issue.
+
+Similarly:
+
+Ride Details
+→ Help & Support
+
+Hotel Booking
+→ Help & Support
+
+Payment Transaction
+→ Help & Support
+
+Wallet Transaction
+→ Help & Support
+
+Parcel Tracking
+→ Help & Support
+
+This creates a much better support experience.
+
+Do not make the customer manually type an order ID when the system already knows it.
+
+---
+
+# 16. SUPPORT CONTACT OPTIONS
+
+Create a clear **Contact Click. Support** section.
+
+Display:
+
+### Email Support
+
+**click.startup2026@gmail.com**
+
+Clicking it should open the customer's configured mail application using a proper mail action.
+
+Do not merely display text if an actionable mail link can be implemented.
+
+### Phone Support
+
+**9089xxxxx**
+
+Provide a call action where the platform supports it.
+
+Do not invent additional digits.
+
+Do not display a different number elsewhere.
+
+---
+
+# 17. CONTACT SUPPORT AVAILABILITY
+
+Do not claim:
+
+“24/7 support”
+
+unless the backend/business actually supports 24/7 support.
+
+Instead, if operating hours are not configured, use neutral language such as:
+
+**Contact Click. Support**
+
+and show the actual response/availability information only when configured.
+
+If support hours are later implemented, retrieve them from backend configuration rather than hardcoding them into multiple pages.
+
+---
+
+# 18. SUPPORT PRIORITY / URGENT ISSUES
+
+Create an appropriate urgent-help pathway.
+
+For issues involving:
+
+- account security
+- unauthorized payment
+- suspicious wallet activity
+- safety-related ride concerns
+
+show a prominent appropriate action.
+
+Example:
+
+**Security or safety concern?**
+
+**Contact Click. Support immediately.**
+
+Do not pretend Click. provides emergency services.
+
+For genuine emergencies, provide appropriate general emergency guidance only where legally/operationally appropriate.
+
+Do not turn normal customer support into an emergency hotline.
+
+---
+
+# 19. PAYMENT / WALLET SUPPORT
+
+Payment support must connect to the actual Payments system.
+
+Example:
+
+Payment failed
+
+→ Help & Support
+
+→ Payment selected automatically
+
+→ issue type:
+
+- Payment failed
+- Payment pending
+- Charged but order failed
+- Duplicate charge
+- Refund missing
+- Other
+
+Wallet:
+
+- Wallet top-up issue
+- Wrong balance
+- Cashback missing
+- Refund missing
+- Wallet debit issue
+- Security concern
+
+Do not allow frontend users to manually change financial records.
+
+Support can create a case; financial corrections must happen through authorized backend processes.
+
+---
+
+# 20. REFUND SUPPORT
+
+If a customer asks about a refund:
+
+Do not simply tell them to contact support.
+
+First show actual information when available:
+
+- original transaction
+- refund status
+- refund amount
+- refund date
+- destination
+- reference ID
+
+Then provide:
+
+**Need help with this refund?**
+
+→ Create Support Request
+
+This should link to the actual payment/refund record.
+
+Do not invent refund status.
+
+---
+
+# 21. SUPPORT NOTIFICATIONS
+
+When Click. Support replies to a ticket:
+
+Create a notification:
+
+**Click. Support replied to your request**
+
+Clicking it:
+
+→ Support Request Details
+
+Do not create notifications from the frontend manually.
+
+Use the backend notification system established for the Notifications page.
+
+---
+
+# 22. ACTIVITY INTEGRATION
+
+Support request creation and meaningful support actions can appear in Activity where appropriate.
+
+Example:
+
+**Support request created**
+
+**Support request resolved**
+
+But do not record every message typing event as Activity.
+
+Notifications and Activity should remain separate.
+
+---
+
+# 23. BUDDY INTEGRATION
+
+Buddy should be able to help customers find support.
+
+Examples:
+
+Customer:
+
+**“I have a problem with my hotel booking.”**
+
+Buddy:
+
+→ identifies the customer's actual hotel booking
+→ explains available options
+→ offers Help & Support
+→ can navigate to the relevant support flow
+
+Customer:
+
+**“Show my open support requests.”**
+
+Buddy:
+
+→ retrieves actual support requests
+→ summarizes them
+
+Customer:
+
+**“My payment failed.”**
+
+Buddy:
+
+→ checks actual payment status
+→ explains what happened
+→ offers the correct support route
+
+Buddy must NEVER:
+
+- invent support tickets
+- invent agent responses
+- invent refunds
+- invent payment status
+- claim an issue is resolved when it is not
+
+---
+
+# 24. SUPPORT HOME LAYOUT
+
+Recommended page structure:
+
+### HEADER
+
+Click. global header
+
+### HERO
+
+**How can we help?**
+
+Support search
+
+### QUICK HELP
+
+Track Request | Report Problem | Orders | Bookings | Payments | Wallet
+
+### SERVICE SUPPORT
+
+Food | Ride | Groceries | Shop | Parcel | Travel | Hotels | Shows | Events | Services | Streaming
+
+### POPULAR HELP
+
+Most common legitimate articles
+
+### MY SUPPORT REQUESTS
+
+Open/recent requests
+
+### CONTACT CLICK. SUPPORT
+
+Email + Phone
+
+### SUPPORT INFORMATION
+
+Response information / support hours only when configured
+
+This should be vertically scrollable and responsive.
+
+---
+
+# 25. DIFFERENT VISUAL EXPERIENCE
+
+Do NOT make this page look like:
+
+- a normal settings page
+- a basic FAQ page
+- a simple contact page
+- a boring list
+
+Give it its own identity.
+
+Use subtle visual elements such as:
+
+- connected support nodes
+- conversation/message motifs
+- subtle route/connection lines
+- floating support cards
+- soft cyan/violet glow
+- clean glass surfaces
+- premium typography
+
+Do not overdo 3D.
+
+The page should communicate:
+
+**“If something goes wrong, Click. has a clear path to fix it.”**
+
+---
+
+# 26. SUPPORT SEARCH UX
+
+Search should support:
+
+- autocomplete
+- relevant article results
+- category labels
+- related services
+- no-result state
+
+No-result example:
+
+**We couldn't find an answer**
+
+Try another search or contact Click. Support.
+
+Buttons:
+
+**Create Support Request**
+
+**Email Support**
+
+Do not fabricate search results.
+
+---
+
+# 27. SUPPORT REQUEST PRIORITY
+
+Allow the backend to classify requests appropriately.
+
+Possible levels:
+
+**Normal**
+
+**Important**
+
+**Urgent**
+
+Do not let customers abuse an urgent label to bypass the support system.
+
+Certain issue types can automatically receive higher priority based on legitimate rules.
+
+---
+
+# 28. SUPPORT ASSIGNMENT
+
+Backend should support support-team workflows.
+
+Conceptually:
+
+SupportRequest
+
+- id
+- customer
+- category
+- issue_type
+- subject
+- description
+- related_entity_type
+- related_entity_id
+- priority
+- status
+- assigned_team
+- assigned_agent
+- created_at
+- updated_at
+- resolved_at
+
+SupportMessage
+
+- id
+- support_request
+- sender_type
+- sender_id
+- message
+- attachments
+- created_at
+
+SupportAttachment
+
+- id
+- support_request/message
+- file
+- type
+- size
+- created_at
+
+Do not expose internal agent information unless intentionally supported.
+
+---
+
+# 29. DATABASE / API
+
+Use existing backend conventions.
+
+Conceptually:
+
+`GET /api/support`
+
+`GET /api/support/requests`
+
+`POST /api/support/requests`
+
+`GET /api/support/requests/{id}`
+
+`POST /api/support/requests/{id}/messages`
+
+`POST /api/support/requests/{id}/attachments`
+
+`POST /api/support/articles/search`
+
+`GET /api/support/articles/{id}`
+
+`POST /api/support/articles/{id}/feedback`
+
+Use the project's existing API naming conventions if different.
+
+Every endpoint must require proper authentication where appropriate.
+
+---
+
+# 30. SECURITY
+
+Support contains potentially sensitive customer information.
+
+Enforce:
+
+Firebase authentication
+→ Firebase UID/token
+→ Django authentication
+→ Customer
+→ PostgreSQL
+
+Customer A must never see:
+
+- Customer B's support tickets
+- Customer B's orders
+- Customer B's payment information
+- Customer B's bookings
+- Customer B's attachments
+- Customer B's conversations
+
+Do not trust customer IDs supplied by the frontend.
+
+Backend must derive the authenticated customer.
+
+Validate attachments.
+
+Protect against:
+
+- unauthorized access
+- malicious uploads
+- XSS
+- SQL injection
+- CSRF where applicable
+- oversized files
+- unsupported file types
+- spam ticket creation
+- message abuse
+
+---
+
+# 31. RATE LIMITING / ABUSE
+
+Prevent customers from creating hundreds of duplicate support tickets.
+
+Use appropriate backend protections.
+
+Examples:
+
+- rate limit support creation
+- detect duplicate submissions
+- disable repeated submit while request is processing
+- idempotency where appropriate
+
+Do not make support inaccessible because of overly aggressive limits.
+
+---
+
+# 32. LOADING STATES
+
+Implement proper skeleton/loading states for:
+
+- support home
+- articles
+- search
+- support requests
+- request details
+- message sending
+- attachments
+
+Never leave the page blank during loading.
+
+---
+
+# 33. EMPTY STATES
+
+Examples:
+
+### No support requests
+
+**No support requests yet**
+
+If you ever need help, your requests will appear here.
+
+### No search results
+
+**No matching help articles**
+
+Try a different search or contact Click. Support.
+
+### No articles
+
+**Help content is currently unavailable**
+
+Contact Click. Support.
+
+---
+
+# 34. ERROR STATES
+
+Example:
+
+**Something went wrong**
+
+We couldn't load Help & Support right now.
+
+**Try Again**
+
+Also provide a contact fallback where appropriate.
+
+Do not silently fail.
+
+---
+
+# 35. RESPONSIVE DESIGN
+
+Support:
+
+**320px mobile → tablet → laptop → desktop**
+
+Mobile:
+
+- compact hero
+- horizontally scrollable support categories
+- full-width cards
+- large touch targets
+- bottom navbar remains functional
+
+Desktop:
+
+- comfortable max-width
+- multi-column support cards where appropriate
+- support requests and quick actions can use wider layouts
+
+No horizontal overflow.
+
+---
+
+# 36. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader labels
+- focus states
+- sufficient contrast
+- accessible form labels
+- touch-friendly controls
+- reduced-motion support
+- meaningful button labels
+
+Do not rely only on icons.
+
+---
+
+# 37. CONTACT FALLBACK
+
+Even if the support API is temporarily unavailable, the page should still make the official contact methods accessible:
+
+**Email:** click.startup2026@gmail.com
+
+**Phone:** 9089xxxxx
+
+Do not create fake online-chat availability if no support-chat system exists.
+
+---
+
+# 38. SUPPORT CHAT
+
+If an actual support-chat backend already exists, integrate it.
+
+If it does not exist, do NOT fake a live agent chat.
+
+Instead use:
+
+**Create Support Request**
+
+and provide email/phone contact.
+
+A future support chat can be added through the same SupportRequest architecture.
+
+---
+
+# 39. TESTING
+
+Test:
+
+### Search
+
+Search help articles.
+
+Verify relevant results.
+
+### Article
+
+Open article.
+
+Verify content and feedback.
+
+### Support Request
+
+Create request.
+
+Verify backend record.
+
+### Related Order
+
+Create support request from an actual order.
+
+Verify correct order is attached.
+
+### Related Payment
+
+Create support request from a payment.
+
+Verify correct transaction is attached.
+
+### Message
+
+Send message.
+
+Verify persistence and notification.
+
+### Ownership
+
+Customer A cannot access Customer B's ticket.
+
+### Contact
+
+Email action opens correctly.
+
+Phone action opens correctly where supported.
+
+### Status
+
+Open → In Progress → Waiting for Customer → Resolved → Closed.
+
+Only backend-authorized roles may change support status.
+
+### Notifications
+
+Support reply generates notification.
+
+### Activity
+
+Meaningful support actions integrate correctly without recording micro-events.
+
+### Responsive
+
+Test mobile, tablet and desktop.
+
+### Error
+
+Test failed API, failed attachment, failed message and retry.
+
+---
+
+# 40. FINAL DEFINITION OF DONE
+
+Do not consider Help & Support complete until the following work:
+
+- [ ] Existing Click. global header reused
+- [ ] Existing bottom navbar works
+- [ ] Dedicated Help & Support identity
+- [ ] Working support search
+- [ ] Help categories
+- [ ] Real help articles
+- [ ] Article details
+- [ ] Article feedback
+- [ ] Quick support actions
+- [ ] Service-specific support
+- [ ] My Support Requests
+- [ ] Support request creation
+- [ ] Related order/booking/payment linking
+- [ ] Support conversation
+- [ ] Attachments
+- [ ] Correct support statuses
+- [ ] Email: click.startup2026@gmail.com
+- [ ] Phone: 9089xxxxx
+- [ ] Working email/call actions
+- [ ] Notifications integration
+- [ ] Activity integration where appropriate
+- [ ] Buddy integration
+- [ ] Authentication
+- [ ] Customer ownership enforcement
+- [ ] Backend APIs
+- [ ] PostgreSQL persistence
+- [ ] Validation
+- [ ] Security
+- [ ] Rate limiting/duplicate protection
+- [ ] Loading states
+- [ ] Empty states
+- [ ] Error states
+- [ ] Responsive design
+- [ ] Accessibility
+- [ ] Tests
+- [ ] No fake support functionality
+- [ ] No duplicate APIs/components
+- [ ] No dead CSS
+- [ ] No broken existing Click. features
+
+---
+
+# 41. FINAL CODEBASE REVIEW
+
+After implementation, inspect the complete feature again.
+
+Verify:
+
+1. Help & Support opens from Profile.
+2. Help & Support can be reached from relevant service pages.
+3. Global header works.
+4. Bottom navbar works.
+5. Search works.
+6. Articles open correctly.
+7. Support requests are persisted.
+8. Related entities are correctly attached.
+9. Customer ownership is enforced.
+10. Support messages persist.
+11. Attachments are secured.
+12. Support replies generate Notifications.
+13. Contact email is exactly `click.startup2026@gmail.com`.
+14. Contact phone is exactly `9089xxxxx`.
+15. No unsupported contact details are shown.
+16. Payment/wallet issues link to the correct underlying records.
+17. No fake refund/payment/support status is displayed.
+18. Mobile layout works.
+19. Desktop layout works.
+20. No duplicate support architecture was introduced.
+
+Then report:
+
+- files changed
+- routes added/updated
+- backend changes
+- database migrations
+- APIs
+- support article architecture
+- support request architecture
+- authentication/authorization
+- notification integration
+- tests performed
+- remaining limitations, if any
+
+Do not claim the system is production-ready if any core support functionality is still mocked.

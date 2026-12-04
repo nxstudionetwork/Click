@@ -1,0 +1,3100 @@
+# CLICK BUSINESS OS
+## MODULE 4 — FINANCE
+### Enterprise Financial Management, Accounting, Revenue, Payments, Settlements, Budgets, Tax, Controls & Financial Intelligence
+
+---
+
+# 0. IMPORTANT — BUILD FINANCE AS THE CENTRAL FINANCIAL SYSTEM
+
+Build **Module 4: Finance** as the centralized financial operating system for Click Business OS.
+
+This is NOT just:
+
+- income and expense tracking
+- a simple accounting page
+- a payment history page
+- an invoice generator
+- a revenue dashboard
+
+Finance must manage the complete financial lifecycle of Click:
+
+```text
+Planning
+    ↓
+Budgeting
+    ↓
+Procurement
+    ↓
+Purchase
+    ↓
+Payables
+    ↓
+Operations
+    ↓
+Sales / Orders / Bookings
+    ↓
+Revenue
+    ↓
+Commissions / Platform Fees
+    ↓
+Payments
+    ↓
+Refunds
+    ↓
+Settlements
+    ↓
+Receivables
+    ↓
+Taxes
+    ↓
+Accounting
+    ↓
+Reconciliation
+    ↓
+Financial Reporting
+    ↓
+Forecasting
+```
+
+It must connect to all relevant Click Business OS modules without duplicating their core data.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before making changes:
+
+Inspect the complete existing project.
+
+Identify:
+
+- frontend architecture
+- routing
+- authentication
+- identity system
+- organizations
+- business units
+- branches
+- departments
+- roles
+- permissions
+- approval workflows
+- audit logs
+- notifications
+- API architecture
+- database/schema
+- existing financial models
+- orders
+- customers
+- partners
+- products
+- services
+- bookings
+- payments
+- refunds
+- commissions
+- subscriptions
+- invoices
+- procurement
+- inventory
+- payroll
+- reports
+- analytics
+- reusable tables
+- forms
+- charts
+- dialogs
+- search
+- design system
+- environment configuration
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- users
+- authentication
+- organizations
+- roles
+- permissions
+- approvals
+- notifications
+- audit logs
+- search
+- API clients
+- customer records
+- partner records
+- order records
+- product records
+- inventory records
+
+If an existing finance implementation exists, evaluate it carefully and extend/refactor it instead of creating a parallel financial system.
+
+---
+
+# 2. CRITICAL CLICK BUSINESS MODEL
+
+This rule must be built into the Finance architecture.
+
+**Click is primarily a technology platform/mediator connecting customers with participating partners, merchants, businesses, and service providers. Click is NOT automatically the supplier of every product or service transacted through the ecosystem.**
+
+Therefore every financial transaction must identify its commercial relationship.
+
+Support models such as:
+
+```text
+Marketplace / Mediator
+Commission-Based Partner
+Agency Relationship
+Click-Operated Service
+Click-Owned Inventory
+Third-Party Fulfillment
+Subscription
+Advertising
+Service Fee
+Platform Fee
+Partner Fee
+Other Approved Commercial Model
+```
+
+Do NOT assume:
+
+```text
+Customer Payment = Click Revenue
+```
+
+Instead distinguish:
+
+```text
+Gross Transaction Value
+Customer Payment
+Partner Share
+Click Commission
+Platform Fee
+Service Fee
+Taxes
+Payment Gateway Charges
+Refund
+Discount
+Promotion Cost
+Partner Settlement
+Click Net Revenue
+```
+
+This distinction is fundamental.
+
+---
+
+# 3. FINANCE PRINCIPLES
+
+Finance must follow:
+
+### Accuracy
+Financial records must be reliable.
+
+### Traceability
+Every important amount must be traceable to its source.
+
+### Auditability
+Financial changes must be recorded.
+
+### Separation of Duties
+Financial creation and approval must be appropriately separated.
+
+### Least Privilege
+Users receive only necessary financial access.
+
+### Reconciliation
+Financial records must be matched against external/internal sources.
+
+### Controlled Corrections
+Do not silently edit historical financial transactions.
+
+### Multi-Entity Support
+Support multiple business entities if Click expands.
+
+### Multi-Location Support
+Support branches, centers, regions and business units.
+
+### Scalability
+Architecture must support growth from startup scale to enterprise scale.
+
+---
+
+# 4. FINANCE HOME / COMMAND CENTER
+
+Create a dedicated Finance Home.
+
+It should answer:
+
+> “What is happening financially, what requires attention, what is due, what is at risk, and what decisions need to be made?”
+
+Do not fill the page with decorative charts.
+
+---
+
+## Finance Pulse
+
+Show:
+
+```text
+Cash & Bank Position
+Accounts Receivable
+Accounts Payable
+Revenue
+Expenses
+Gross Transaction Value
+Click Net Revenue
+Partner Payables
+Pending Settlements
+Pending Refunds
+Taxes Payable
+Outstanding Receivables
+Outstanding Payables
+```
+
+---
+
+## Financial Alerts
+
+Examples:
+
+```text
+Overdue invoices
+Failed payments
+Unreconciled transactions
+Settlement delays
+Unexpected expense increase
+Budget exceeded
+Low cash position
+Tax deadline approaching
+Duplicate payment detected
+Unusual refund activity
+Partner settlement exception
+Failed bank reconciliation
+```
+
+---
+
+## My Finance Work
+
+Show:
+
+- approvals
+- pending payments
+- pending refunds
+- invoice approvals
+- purchase approvals
+- budget requests
+- reconciliation exceptions
+- settlement approvals
+- tax tasks
+
+Use the centralized approval system from Module 3.
+
+---
+
+# 5. FINANCE NAVIGATION
+
+Create a proper finance workspace.
+
+## Finance
+
+### Overview
+- Finance Home
+- Financial Pulse
+- Alerts
+- Cash Position
+
+### Accounting
+- Chart of Accounts
+- General Ledger
+- Journal Entries
+- Accounts Receivable
+- Accounts Payable
+- Trial Balance
+- Financial Periods
+
+### Revenue
+- Revenue
+- Platform Fees
+- Commissions
+- Service Fees
+- Subscriptions
+- Advertising Revenue
+- Other Revenue
+
+### Payments
+- Payment Transactions
+- Payment Methods
+- Payment Gateways
+- Payment Failures
+- Payment Reconciliation
+
+### Receivables
+- Customer Receivables
+- Partner Receivables
+- Outstanding Invoices
+- Collections
+- Aging
+
+### Payables
+- Vendor Payables
+- Partner Payables
+- Bills
+- Expenses
+- Payment Runs
+- Aging
+
+### Partner Finance
+- Partner Statements
+- Commission
+- Partner Deductions
+- Settlements
+- Settlement Batches
+- Disputes
+
+### Refunds
+- Refund Requests
+- Refunds
+- Partial Refunds
+- Refund Exceptions
+
+### Expenses
+- Expense Claims
+- Corporate Expenses
+- Operational Expenses
+- Recurring Expenses
+- Expense Policies
+
+### Procurement Finance
+- Purchase Orders
+- Vendor Bills
+- Purchase Commitments
+- Procurement Spend
+
+### Budgeting
+- Budgets
+- Forecasts
+- Variance
+- Budget Approvals
+
+### Assets
+- Fixed Assets
+- Asset Register
+- Depreciation
+- Asset Disposal
+
+### Tax
+- Tax Configuration
+- Tax Transactions
+- Tax Reports
+- Tax Reconciliation
+- Filing Support
+
+### Reconciliation
+- Bank Reconciliation
+- Payment Gateway Reconciliation
+- Partner Reconciliation
+- Ledger Reconciliation
+- Exceptions
+
+### Reporting
+- P&L
+- Balance Sheet
+- Cash Flow
+- Revenue Reports
+- Expense Reports
+- Settlement Reports
+- Tax Reports
+- Management Reports
+
+### Controls
+- Financial Controls
+- Approval Limits
+- Segregation of Duties
+- Audit
+- Period Close
+
+### Settings
+- Finance Configuration
+- Fiscal Year
+- Currencies
+- Tax Rules
+- Payment Methods
+- Chart of Accounts
+- Accounting Rules
+- Approval Policies
+
+---
+
+# 6. MULTI-ENTITY FINANCE
+
+Do not assume Click will always operate as one legal/business entity.
+
+Support:
+
+```text
+Organization
+    ↓
+Legal Entity
+    ↓
+Business Unit
+    ↓
+Region
+    ↓
+Location / Branch
+```
+
+A transaction must be associated with the appropriate financial entity.
+
+This is important if Click later operates:
+
+- multiple companies
+- subsidiaries
+- regional entities
+- separate ventures
+- different business lines
+
+---
+
+# 7. CHART OF ACCOUNTS
+
+Create a centralized Chart of Accounts.
+
+Support categories such as:
+
+```text
+Assets
+Liabilities
+Equity
+Revenue
+Cost of Revenue
+Operating Expenses
+Other Income
+Other Expenses
+Tax Accounts
+```
+
+Example:
+
+```text
+1000 Assets
+1100 Cash
+1200 Bank
+1300 Accounts Receivable
+1400 Inventory
+1500 Fixed Assets
+
+2000 Liabilities
+2100 Accounts Payable
+2200 Taxes Payable
+2300 Partner Payables
+
+3000 Equity
+
+4000 Revenue
+4100 Platform Commission
+4200 Service Fees
+4300 Subscription Revenue
+4400 Advertising Revenue
+
+5000 Cost of Revenue
+
+6000 Operating Expenses
+6100 Salaries
+6200 Technology
+6300 Marketing
+6400 Rent
+6500 Utilities
+```
+
+Do not blindly use these exact account numbers if the existing accounting architecture or jurisdiction requires another structure.
+
+Make the Chart of Accounts configurable.
+
+---
+
+# 8. GENERAL LEDGER
+
+Build a proper General Ledger.
+
+Each financial posting should contain:
+
+```text
+Transaction ID
+Date
+Financial Entity
+Account
+Debit
+Credit
+Currency
+Reference
+Source Module
+Source Transaction
+Description
+Cost Center
+Business Unit
+Location
+Tax Information
+Created By
+Approved By
+Audit Metadata
+```
+
+Financial transactions must have traceability back to their source.
+
+Example:
+
+```text
+Customer Order
+      ↓
+Payment
+      ↓
+Commission Calculation
+      ↓
+Partner Payable
+      ↓
+Click Revenue
+      ↓
+Ledger Posting
+```
+
+---
+
+# 9. DOUBLE-ENTRY ACCOUNTING
+
+Use proper double-entry principles where accounting records are required.
+
+Example:
+
+```text
+Payment received:
+
+Debit:
+Cash / Bank
+
+Credit:
+Customer Receivable
+```
+
+Example:
+
+```text
+Click commission earned:
+
+Debit:
+Partner Receivable / Settlement Account
+
+Credit:
+Commission Revenue
+```
+
+Actual account mappings must be configurable.
+
+Do not create financial records that cannot be reconciled.
+
+---
+
+# 10. JOURNAL ENTRIES
+
+Support:
+
+- manual journal entries
+- system-generated journal entries
+- recurring journals
+- adjusting entries
+- accruals
+- reversals
+- closing entries
+
+Manual journals should require appropriate permissions.
+
+High-risk journals should require approval.
+
+---
+
+# 11. FINANCIAL PERIODS
+
+Create financial period management.
+
+Support:
+
+```text
+Open
+Soft Closed
+Closed
+Locked
+```
+
+Once a period is closed:
+
+- prevent unauthorized changes
+- require controlled reopening
+- record who reopened it
+- require reason
+- audit all changes
+
+Do not allow users to silently modify closed-period financial data.
+
+---
+
+# 12. REVENUE ENGINE
+
+Create a centralized revenue classification system.
+
+Revenue types:
+
+```text
+Platform Commission
+Marketplace Fee
+Service Fee
+Delivery/Convenience Fee
+Subscription
+Advertising
+Sponsored Placement
+Booking Fee
+Transaction Fee
+Partner Fee
+Membership
+Other Approved Revenue
+```
+
+Revenue must be linked to its source.
+
+Example:
+
+```text
+Order
+ ↓
+Commercial Model
+ ↓
+Fee/Commission Rule
+ ↓
+Revenue Recognition
+ ↓
+Accounting
+```
+
+---
+
+# 13. COMMISSION ENGINE
+
+Because Click operates as a platform/mediator, commission management is critical.
+
+Support:
+
+```text
+Partner
+Commercial Model
+Commission Type
+Commission Rate
+Fixed Fee
+Tiered Commission
+Category
+Location
+Service
+Product
+Effective Date
+Expiry Date
+Tax Treatment
+```
+
+Examples:
+
+```text
+10% commission
+5% platform fee
+₹20 transaction fee
+Tiered commission
+Category-specific commission
+Location-specific commission
+Partner-specific agreement
+```
+
+Do not hard-code commission percentages into frontend pages.
+
+---
+
+# 14. PARTNER FINANCIAL AGREEMENTS
+
+Finance must integrate with Partner Management.
+
+A partner agreement may define:
+
+```text
+Commission
+Platform Fee
+Settlement Frequency
+Payment Terms
+Refund Responsibility
+Cancellation Responsibility
+Tax Responsibility
+Promotion Funding
+Advertising Charges
+Service Charges
+Penalties
+Deductions
+Minimum Guarantee
+Other Commercial Terms
+```
+
+Finance should calculate transactions according to the active agreement.
+
+Historical transactions must retain the commercial rule used at the time.
+
+---
+
+# 15. GROSS TRANSACTION VALUE VS REVENUE
+
+This distinction must appear throughout the system.
+
+Example:
+
+```text
+Customer pays:
+₹1,000
+
+Partner share:
+₹900
+
+Click commission:
+₹100
+
+Payment gateway fee:
+₹20
+
+Refund:
+₹0
+```
+
+Do not automatically report:
+
+```text
+₹1,000 = Click Revenue
+```
+
+Instead show appropriate financial classifications.
+
+Dashboard should distinguish:
+
+```text
+Gross Transaction Value
+Click Revenue
+Partner Earnings
+Platform Fees
+Taxes
+Payment Costs
+Refunds
+Net Revenue
+```
+
+---
+
+# 16. CUSTOMER PAYMENTS
+
+Support:
+
+```text
+Cash
+Card
+UPI
+Net Banking
+Wallet
+Payment Gateway
+COD
+Other Approved Methods
+```
+
+Payment records should include:
+
+```text
+Payment ID
+Order/Booking ID
+Customer
+Amount
+Currency
+Payment Method
+Gateway
+Gateway Transaction ID
+Status
+Timestamp
+Refund Status
+Settlement Status
+```
+
+Never store sensitive payment credentials directly unless legally and technically appropriate.
+
+Use secure payment-provider integrations.
+
+---
+
+# 17. PAYMENT STATES
+
+Support:
+
+```text
+Initiated
+Pending
+Authorized
+Captured
+Partially Captured
+Completed
+Failed
+Cancelled
+Refund Pending
+Partially Refunded
+Refunded
+Disputed
+Chargeback
+Reconciled
+```
+
+Do not treat every payment as completed merely because an order exists.
+
+---
+
+# 18. PAYMENT GATEWAY RECONCILIATION
+
+Support reconciliation between:
+
+```text
+Click Transaction
+Payment Gateway
+Bank
+Ledger
+```
+
+Detect:
+
+- missing transactions
+- duplicate transactions
+- amount mismatch
+- fee mismatch
+- settlement delay
+- failed capture
+- unexpected refund
+- chargeback
+
+Create reconciliation exceptions.
+
+---
+
+# 19. REFUNDS
+
+Build a proper refund lifecycle.
+
+```text
+Refund Requested
+      ↓
+Eligibility Check
+      ↓
+Approval if required
+      ↓
+Refund Initiated
+      ↓
+Gateway Processing
+      ↓
+Refund Completed
+      ↓
+Ledger Adjustment
+      ↓
+Settlement Adjustment
+```
+
+Support:
+
+- full refund
+- partial refund
+- cancellation refund
+- partner-funded refund
+- Click-funded refund
+- shared refund responsibility
+
+Every refund must identify who bears the financial impact.
+
+---
+
+# 20. CHARGEBACKS & DISPUTES
+
+Add:
+
+```text
+Chargebacks
+Payment Disputes
+Customer Disputes
+Partner Disputes
+Gateway Disputes
+Settlement Disputes
+```
+
+Track:
+
+```text
+Case
+Amount
+Party
+Reason
+Evidence
+Owner
+Status
+Deadline
+Resolution
+Financial Impact
+```
+
+---
+
+# 21. PARTNER SETTLEMENTS
+
+This is one of the most important Click Finance capabilities.
+
+Create:
+
+```text
+Partner Settlement Center
+```
+
+Workflow:
+
+```text
+Transactions
+      ↓
+Eligible Transactions
+      ↓
+Commission Calculation
+      ↓
+Fees / Deductions
+      ↓
+Refunds
+      ↓
+Taxes
+      ↓
+Adjustments
+      ↓
+Net Partner Payable
+      ↓
+Settlement Approval
+      ↓
+Payment
+      ↓
+Reconciliation
+```
+
+---
+
+# 22. PARTNER STATEMENT
+
+Every partner should have a financial statement.
+
+Show:
+
+```text
+Opening Balance
+Sales / Transactions
+Commission
+Platform Fees
+Taxes
+Refunds
+Adjustments
+Penalties
+Promotions
+Other Deductions
+Payments
+Closing Balance
+```
+
+Allow authorized finance users to drill down to transaction level.
+
+---
+
+# 23. SETTLEMENT BATCHES
+
+Support settlement batching.
+
+Example:
+
+```text
+Settlement Period:
+01–07 Dec
+
+Partners:
+250
+
+Gross Partner Amount:
+₹X
+
+Deductions:
+₹X
+
+Refund Adjustments:
+₹X
+
+Net Payable:
+₹X
+```
+
+Workflow:
+
+```text
+Draft
+Calculated
+Reviewed
+Approved
+Processing
+Paid
+Reconciled
+Exception
+```
+
+---
+
+# 24. PARTNER PAYABLE VS CLICK REVENUE
+
+Do not mix these.
+
+For every transaction distinguish:
+
+```text
+Partner Payable
+Click Revenue
+Taxes
+Payment Costs
+Other Liabilities
+```
+
+This is essential for accurate financial reporting.
+
+---
+
+# 25. ACCOUNTS RECEIVABLE
+
+Support:
+
+```text
+Customer Receivables
+Partner Receivables
+Corporate Receivables
+Advertising Receivables
+Subscription Receivables
+```
+
+Track:
+
+```text
+Invoice
+Due Date
+Amount
+Paid
+Outstanding
+Overdue
+Disputed
+```
+
+---
+
+# 26. RECEIVABLE AGING
+
+Provide:
+
+```text
+Current
+1–30 days
+31–60 days
+61–90 days
+91–120 days
+120+ days
+```
+
+Show:
+
+- amount
+- customer/partner
+- owner
+- risk
+- collection status
+
+---
+
+# 27. ACCOUNTS PAYABLE
+
+Support:
+
+```text
+Vendor Bills
+Partner Payables
+Operating Expenses
+Technology Vendors
+Marketing Vendors
+Service Providers
+Rent
+Utilities
+Other Approved Payables
+```
+
+Workflow:
+
+```text
+Bill Received
+ ↓
+Validation
+ ↓
+Three-Way Match where applicable
+ ↓
+Approval
+ ↓
+Payment Scheduling
+ ↓
+Payment
+ ↓
+Reconciliation
+```
+
+---
+
+# 28. THREE-WAY MATCHING
+
+For procurement-related purchases:
+
+```text
+Purchase Order
+        +
+Goods/Service Receipt
+        +
+Vendor Invoice
+        ↓
+Three-Way Match
+```
+
+If mismatched:
+
+```text
+Exception
+```
+
+Do not allow automatic payment when mandatory matching fails unless an authorized exception policy exists.
+
+---
+
+# 29. EXPENSE MANAGEMENT
+
+Support employee/company expenses.
+
+Expense record:
+
+```text
+Employee
+Date
+Category
+Amount
+Currency
+Business Purpose
+Cost Center
+Project
+Receipt
+Tax
+Approval
+Payment Status
+```
+
+Support:
+
+- mileage
+- travel
+- meals
+- office expenses
+- software
+- subscriptions
+- field expenses
+- marketing
+- other operational expenses
+
+---
+
+# 30. EXPENSE POLICY
+
+Create configurable policies.
+
+Examples:
+
+```text
+Travel limit
+Meal limit
+Hotel limit
+Daily allowance
+Mileage rate
+Approval threshold
+Receipt requirement
+```
+
+The system should flag violations.
+
+Do not silently reject without explaining the policy.
+
+---
+
+# 31. CORPORATE CARDS / SPEND CONTROL
+
+If integrated later, support:
+
+```text
+Corporate Cards
+Cardholders
+Spending Limits
+Merchant Categories
+Transactions
+Reconciliation
+Approval
+```
+
+Keep payment-card credentials outside the application unless handled by a compliant provider.
+
+---
+
+# 32. BUDGETING
+
+Create enterprise budgeting.
+
+Support:
+
+```text
+Annual Budget
+Quarterly Budget
+Monthly Budget
+Department Budget
+Business Unit Budget
+Location Budget
+Project Budget
+Marketing Budget
+Technology Budget
+Operations Budget
+```
+
+Budget workflow:
+
+```text
+Draft
+ ↓
+Department Review
+ ↓
+Finance Review
+ ↓
+Executive Approval
+ ↓
+Approved
+ ↓
+Active
+```
+
+---
+
+# 33. BUDGET VS ACTUAL
+
+Every major budget should show:
+
+```text
+Budget
+Actual
+Committed
+Forecast
+Variance
+Variance %
+```
+
+Example:
+
+```text
+Technology
+
+Budget:
+₹10,00,000
+
+Actual:
+₹7,50,000
+
+Committed:
+₹1,50,000
+
+Forecast:
+₹10,50,000
+
+Variance:
+-₹50,000
+```
+
+---
+
+# 34. FORECASTING
+
+Support:
+
+```text
+Revenue Forecast
+Expense Forecast
+Cash Forecast
+Partner Settlement Forecast
+Tax Forecast
+Runway Forecast
+```
+
+Show assumptions.
+
+AI forecasts must be clearly labeled as forecasts, not confirmed financial facts.
+
+---
+
+# 35. CASH FLOW
+
+Create:
+
+```text
+Cash Flow Statement
+Cash Inflows
+Cash Outflows
+Operating Cash Flow
+Investing Cash Flow
+Financing Cash Flow
+Projected Cash
+```
+
+Include:
+
+```text
+Expected Payments
+Expected Receipts
+Partner Settlements
+Payroll
+Taxes
+Vendor Payments
+Refunds
+```
+
+---
+
+# 36. CASH POSITION
+
+Support:
+
+```text
+Bank Accounts
+Cash Accounts
+Payment Gateway Balances
+Wallet/Stored Value where legally supported
+Pending Settlements
+Restricted Funds
+```
+
+Do not incorrectly treat pending gateway funds as immediately available cash.
+
+---
+
+# 37. BANK ACCOUNTS
+
+Support:
+
+```text
+Bank Account
+Financial Institution
+Account Type
+Currency
+Opening Balance
+Current Balance
+Reconciliation Status
+```
+
+Never store banking credentials insecurely.
+
+Use secure banking integrations where available.
+
+---
+
+# 38. BANK RECONCILIATION
+
+Workflow:
+
+```text
+Bank Statement
+      ↓
+Import / Integration
+      ↓
+Transaction Matching
+      ↓
+Automatic Match
+      ↓
+Exception Review
+      ↓
+Manual Match
+      ↓
+Reconciled
+```
+
+Detect:
+
+- duplicates
+- missing entries
+- amount mismatch
+- date mismatch
+- unknown transactions
+
+---
+
+# 39. TAX MANAGEMENT
+
+Create a tax workspace.
+
+Support configurable tax concepts appropriate to the jurisdictions where Click operates.
+
+For India, architecture should be capable of supporting applicable concepts such as:
+
+```text
+GST
+CGST
+SGST
+IGST
+UTGST
+TDS
+TCS
+Other Applicable Taxes
+```
+
+Do NOT hard-code tax rates permanently.
+
+Tax rules must be configurable and versioned.
+
+Actual tax treatment must be reviewed with qualified accounting/tax professionals before production use.
+
+---
+
+# 40. TAX TRANSACTION RECORD
+
+Each applicable transaction should be able to capture:
+
+```text
+Tax Type
+Tax Rate
+Taxable Amount
+Tax Amount
+Jurisdiction
+Tax Category
+Tax Registration
+Invoice
+Transaction
+```
+
+---
+
+# 41. TAX RECONCILIATION
+
+Support reconciliation between:
+
+```text
+Sales
+Purchase
+Tax Ledger
+Tax Returns/Reports
+Payments
+Accounting
+```
+
+Flag discrepancies.
+
+---
+
+# 42. INVOICING
+
+Create an invoice system.
+
+Invoice types may include:
+
+```text
+Customer Invoice
+Partner Invoice
+Vendor Invoice
+Service Invoice
+Subscription Invoice
+Advertising Invoice
+Credit Note
+Debit Note
+```
+
+Each invoice should include:
+
+```text
+Invoice Number
+Entity
+Customer/Partner/Vendor
+Issue Date
+Due Date
+Line Items
+Taxes
+Discounts
+Total
+Payment Status
+Source Transaction
+Terms
+```
+
+Invoice numbering must be controlled and configurable.
+
+---
+
+# 43. CREDIT NOTES & DEBIT NOTES
+
+Support:
+
+```text
+Credit Note
+Debit Note
+Reason
+Original Invoice
+Adjustment
+Tax Impact
+Approval
+Accounting Impact
+```
+
+Never modify an issued invoice silently when an accounting adjustment is required.
+
+---
+
+# 44. SUBSCRIPTIONS
+
+Support Click's own recurring revenue where applicable.
+
+Examples:
+
+```text
+Business Subscription
+Partner Subscription
+Premium Membership
+Advertising Subscription
+Software Service
+```
+
+Track:
+
+```text
+Plan
+Price
+Billing Cycle
+Discount
+Tax
+Renewal
+Cancellation
+Proration
+Payment
+Revenue
+```
+
+---
+
+# 45. ADVERTISING FINANCE
+
+Click may allow businesses to pay for:
+
+- sponsored placement
+- discovery promotion
+- advertising campaigns
+- featured listings
+
+Finance must connect advertising spend/revenue to:
+
+```text
+Advertiser
+Campaign
+Placement
+Impressions/clicks where applicable
+Billing
+Payment
+Tax
+Refund
+Revenue Recognition
+```
+
+Do not mix advertiser spend with Click marketing expenses.
+
+---
+
+# 46. PROMOTIONS & DISCOUNTS
+
+Financially distinguish:
+
+```text
+Partner-funded Discount
+Click-funded Discount
+Shared Discount
+Coupon
+Voucher
+Campaign Credit
+Customer Wallet Credit
+```
+
+Track who bears the cost.
+
+Example:
+
+```text
+Order:
+₹1,000
+
+Partner-funded:
+₹100
+
+Click-funded:
+₹50
+
+Customer pays:
+₹850
+```
+
+Financial reporting must retain these distinctions.
+
+---
+
+# 47. WALLET / STORED VALUE
+
+If Click implements wallet functionality, create a controlled financial ledger.
+
+Track:
+
+```text
+Credit
+Debit
+Refund
+Promotional Credit
+Cashback
+Expiry
+Adjustment
+```
+
+Do not treat promotional credits as unrestricted cash.
+
+Ensure the implementation follows applicable legal/regulatory requirements.
+
+---
+
+# 48. PAYROLL INTEGRATION
+
+Finance should integrate with People & HR.
+
+Do NOT create a second employee/payroll master.
+
+Finance receives appropriate payroll outputs from HR/payroll systems.
+
+Support:
+
+```text
+Payroll Payable
+Salary Expense
+Benefits
+Taxes
+Employer Contributions
+Reimbursements
+Final Settlement
+```
+
+Sensitive salary information must follow Module 3 access controls and HR permissions.
+
+---
+
+# 49. PROCUREMENT FINANCE
+
+Connect with Procurement.
+
+Financial lifecycle:
+
+```text
+Purchase Request
+ ↓
+Approval
+ ↓
+Purchase Order
+ ↓
+Goods/Service Receipt
+ ↓
+Vendor Invoice
+ ↓
+Three-Way Match
+ ↓
+Accounts Payable
+ ↓
+Payment
+ ↓
+Reconciliation
+```
+
+Finance should track financial commitments before cash is actually paid.
+
+---
+
+# 50. INVENTORY FINANCE
+
+Where Click owns inventory, integrate inventory with Finance.
+
+Track:
+
+```text
+Inventory Value
+Purchase Cost
+Cost of Goods Sold
+Adjustments
+Damaged Stock
+Expired Stock
+Shrinkage
+Stock Transfers
+```
+
+Do not create duplicate inventory quantities.
+
+Inventory remains managed by the Inventory/Operations module while Finance receives the appropriate financial impact.
+
+---
+
+# 51. FIXED ASSETS
+
+Create an Asset Register.
+
+Examples:
+
+```text
+Computers
+Servers
+Office Equipment
+Vehicles
+Furniture
+Infrastructure
+Other Capital Assets
+```
+
+Track:
+
+```text
+Asset ID
+Category
+Purchase Date
+Purchase Cost
+Location
+Owner/Department
+Useful Life
+Depreciation
+Current Book Value
+Disposal
+```
+
+---
+
+# 52. PROJECT / COST CENTER ACCOUNTING
+
+Support:
+
+```text
+Cost Centers
+Profit Centers
+Projects
+Departments
+Business Units
+Locations
+Campaigns
+```
+
+Example:
+
+```text
+Project:
+Click Customer App
+
+Cost Center:
+Technology
+
+Department:
+Engineering
+
+Budget:
+₹20,00,000
+```
+
+This enables management accounting.
+
+---
+
+# 53. PROFITABILITY ANALYSIS
+
+Support profitability views by:
+
+```text
+Business Unit
+Service
+Product Category
+Partner
+Location
+Region
+Customer Segment
+Campaign
+Project
+Channel
+```
+
+For Click, distinguish:
+
+```text
+Transaction Value
+Revenue
+Direct Costs
+Partner Costs
+Payment Costs
+Refunds
+Operating Costs
+Contribution Margin
+```
+
+Do not call gross transaction value “profit.”
+
+---
+
+# 54. UNIT ECONOMICS
+
+Add a dedicated unit economics section.
+
+Possible metrics:
+
+```text
+Revenue per Transaction
+Commission %
+Contribution Margin
+Payment Cost
+Refund Rate
+Customer Acquisition Cost
+Partner Acquisition Cost
+Average Order Value
+Repeat Rate
+Cost per Delivery/Service
+Partner Earnings
+Click Earnings
+```
+
+Only show metrics where reliable source data exists.
+
+---
+
+# 55. CASH RUNWAY
+
+For management users, support:
+
+```text
+Cash Available
+Average Monthly Burn
+Committed Spend
+Expected Revenue
+Expected Funding
+Projected Runway
+```
+
+Clearly label assumptions and forecast periods.
+
+---
+
+# 56. FINANCIAL CLOSE
+
+Create month-end/period-end close workflow.
+
+```text
+Period Close Checklist
+        ↓
+Bank Reconciliation
+        ↓
+Receivables Review
+        ↓
+Payables Review
+        ↓
+Partner Settlements
+        ↓
+Tax Review
+        ↓
+Accruals
+        ↓
+Depreciation
+        ↓
+Adjustments
+        ↓
+Financial Review
+        ↓
+Close
+        ↓
+Lock
+```
+
+Track responsible owner and completion status.
+
+---
+
+# 57. CLOSE CHECKLIST
+
+Support tasks such as:
+
+```text
+Bank reconciliation complete
+Payment gateway reconciliation complete
+Partner settlements complete
+AR reviewed
+AP reviewed
+Tax reviewed
+Expenses reviewed
+Accruals posted
+Fixed assets updated
+Payroll posted
+Intercompany reconciled
+Management review complete
+```
+
+---
+
+# 58. INTERCOMPANY ACCOUNTING
+
+If multiple legal entities exist, support:
+
+```text
+Entity A
+      ↓
+Intercompany Transaction
+      ↓
+Entity B
+```
+
+Track:
+
+- receivable
+- payable
+- elimination
+- reconciliation
+
+Do not implement until multi-entity requirements justify it, but keep the architecture extensible.
+
+---
+
+# 59. FINANCIAL CONTROLS
+
+Create a dedicated Controls workspace.
+
+Controls should include:
+
+```text
+Approval Limits
+Segregation of Duties
+Payment Controls
+Refund Controls
+Vendor Controls
+Partner Settlement Controls
+Journal Controls
+Period Controls
+Export Controls
+Bank Controls
+```
+
+---
+
+# 60. APPROVAL LIMITS
+
+Use the centralized approval engine from Module 3.
+
+Examples:
+
+```text
+Expense < ₹10,000
+Manager
+
+₹10,000–₹1,00,000
+Department Manager
+
+₹1,00,000–₹10,00,000
+Finance Director
+
+> ₹10,00,000
+CFO / Authorized Executive
+```
+
+These are examples only.
+
+Make limits configurable.
+
+---
+
+# 61. PAYMENT RUNS
+
+Create controlled payment batches.
+
+Example:
+
+```text
+Vendor Payments
+Partner Settlements
+Employee Reimbursements
+Tax Payments
+Other Payables
+```
+
+Workflow:
+
+```text
+Draft
+ ↓
+Validated
+ ↓
+Approved
+ ↓
+Payment Initiated
+ ↓
+Processing
+ ↓
+Completed
+ ↓
+Reconciled
+```
+
+High-value payment runs should require appropriate approval.
+
+---
+
+# 62. PAYMENT SECURITY
+
+For sensitive payment actions:
+
+- require elevated permissions
+- require re-authentication where appropriate
+- record audit events
+- separate creator and approver where policy requires
+- detect duplicate payments
+- prevent unauthorized bank-account changes
+- notify relevant administrators
+
+---
+
+# 63. VENDOR MANAGEMENT INTEGRATION
+
+Finance should consume approved vendor information from the relevant Procurement/Vendor module.
+
+Track:
+
+```text
+Vendor
+Payment Terms
+Banking Details
+Tax Details
+Outstanding Amount
+Bills
+Payments
+Disputes
+```
+
+Do not create duplicate vendor master data.
+
+---
+
+# 64. PARTNER BANKING INFORMATION
+
+Partner payout details must be highly restricted.
+
+Support:
+
+```text
+Payout Account
+Verification Status
+Effective Date
+Change History
+Verification
+Approval
+```
+
+A bank-account change should trigger enhanced verification and audit controls.
+
+---
+
+# 65. FRAUD & FINANCIAL RISK
+
+Add financial risk monitoring.
+
+Detect patterns such as:
+
+```text
+Repeated refunds
+Unusual refund amounts
+Duplicate payments
+Rapid account changes
+Unusual settlement changes
+Unexpected commission changes
+Suspicious expense claims
+Repeated failed payments
+Abnormal discounts
+Unusual partner activity
+```
+
+Flag for investigation.
+
+Do not automatically label a user or partner as fraudulent without appropriate review.
+
+---
+
+# 66. FINANCE DISPUTE CENTER
+
+Create a unified financial dispute workspace.
+
+Types:
+
+```text
+Customer Payment Dispute
+Partner Settlement Dispute
+Vendor Billing Dispute
+Refund Dispute
+Commission Dispute
+Tax Dispute
+Invoice Dispute
+Chargeback
+```
+
+Track:
+
+```text
+Case
+Amount
+Parties
+Evidence
+Owner
+Deadline
+Status
+Resolution
+Financial Adjustment
+```
+
+---
+
+# 67. FINANCE DOCUMENTS
+
+Support financial document management.
+
+Examples:
+
+```text
+Invoices
+Receipts
+Bills
+Contracts
+Purchase Orders
+Credit Notes
+Debit Notes
+Tax Documents
+Bank Statements
+Settlement Statements
+Expense Receipts
+```
+
+Use the centralized document/storage architecture.
+
+Do not create another document management system.
+
+---
+
+# 68. FINANCIAL REPORTING
+
+Create professional reports.
+
+### Core Reports
+
+```text
+Profit & Loss
+Balance Sheet
+Cash Flow
+Trial Balance
+General Ledger
+Accounts Receivable Aging
+Accounts Payable Aging
+```
+
+### Click Platform Reports
+
+```text
+Gross Transaction Value
+Click Revenue
+Commission Revenue
+Partner Earnings
+Platform Fees
+Refunds
+Payment Costs
+Settlement Liability
+Net Revenue
+```
+
+### Operational Reports
+
+```text
+Expense
+Budget vs Actual
+Cash Position
+Settlement
+Refund
+Payment Failure
+Reconciliation
+```
+
+### Management Reports
+
+```text
+Profitability
+Unit Economics
+Runway
+Forecast
+Business Unit Performance
+Partner Economics
+Location Performance
+```
+
+---
+
+# 69. REPORT DRILL-DOWN
+
+Every major financial number should be traceable.
+
+Example:
+
+```text
+Revenue ₹50,00,000
+      ↓
+Business Unit
+      ↓
+Category
+      ↓
+Partner
+      ↓
+Transaction
+      ↓
+Payment
+      ↓
+Ledger Entry
+```
+
+Avoid dashboards where numbers cannot be investigated.
+
+---
+
+# 70. FINANCIAL DATA EXPORT
+
+Support controlled export:
+
+```text
+CSV
+Excel
+PDF
+Accounting-compatible formats
+```
+
+Exports must respect:
+
+- identity permissions
+- field-level permissions
+- organization scope
+- financial period restrictions
+- audit requirements
+
+---
+
+# 71. FINANCE AUDIT
+
+Integrate with the centralized Audit system.
+
+Audit:
+
+```text
+Financial Transaction Created
+Transaction Modified
+Journal Posted
+Invoice Created
+Invoice Approved
+Payment Approved
+Payment Executed
+Refund Approved
+Commission Changed
+Settlement Created
+Settlement Approved
+Bank Account Changed
+Tax Rule Changed
+Budget Changed
+Period Closed
+Period Reopened
+```
+
+Never silently overwrite important financial history.
+
+---
+
+# 72. CORRECTION MODEL
+
+Do not simply edit historical accounting transactions.
+
+Use controlled mechanisms such as:
+
+```text
+Reversal
+Adjustment
+Credit Note
+Debit Note
+Corrective Journal
+Correction Transaction
+```
+
+depending on the transaction type.
+
+---
+
+# 73. FINANCE PERMISSIONS
+
+Use Module 3 centralized authorization.
+
+Examples:
+
+```text
+Finance → View
+Finance → Create
+Finance → Edit
+Finance → Approve
+Finance → Execute Payment
+Finance → Manage Settlement
+Finance → Manage Tax
+Finance → Close Period
+Finance → Reopen Period
+Finance → Export
+Finance → Configure
+```
+
+Apply scope:
+
+```text
+Organization
+Business Unit
+Region
+Location
+Department
+Cost Center
+Own Records
+```
+
+Do not create a separate finance permission system.
+
+---
+
+# 74. FINANCE ROLE EXAMPLES
+
+Examples:
+
+```text
+CFO
+Finance Director
+Finance Manager
+Accountant
+Accounts Receivable Executive
+Accounts Payable Executive
+Treasury Manager
+Tax Manager
+Financial Controller
+Finance Analyst
+Settlement Executive
+Billing Executive
+Audit User
+```
+
+Roles must be configurable through Module 3.
+
+---
+
+# 75. SEGREGATION OF DUTIES — FINANCE
+
+Examples of conflicts:
+
+```text
+Create Vendor
++
+Approve Vendor
+
+Create Payment
++
+Approve Payment
+
+Create Refund
++
+Approve Refund
+
+Create Journal
++
+Approve Journal
+
+Change Partner Bank Account
++
+Approve Settlement
+
+Create Invoice
++
+Approve Credit Note
+```
+
+Use the central SoD engine.
+
+---
+
+# 76. AI FOR FINANCE
+
+Provide controlled AI capabilities.
+
+Examples:
+
+```text
+"Why did expenses increase this month?"
+
+"Which budgets are at risk?"
+
+"Show overdue receivables."
+
+"Why is this partner settlement different from last month?"
+
+"Explain this financial variance."
+
+"Find unreconciled transactions."
+
+"Summarize this month's finance performance."
+
+"Show transactions requiring attention."
+
+"Forecast cash position."
+```
+
+AI must:
+
+- use authorized data only
+- cite underlying internal records where possible
+- distinguish facts from forecasts
+- never invent financial values
+- never make unauthorized accounting changes
+- require approval for financial actions
+
+---
+
+# 77. AI FINANCIAL ACTIONS
+
+AI may assist with:
+
+```text
+Draft invoice
+Draft journal
+Draft payment batch
+Prepare reconciliation suggestions
+Prepare budget forecast
+Explain variance
+Identify anomalies
+```
+
+But high-risk actions must require human authorization.
+
+Example:
+
+```text
+AI:
+"Prepared payment batch of ₹8,40,000."
+
+User:
+Review
+
+Authorized Finance User:
+Approve
+
+System:
+Execute
+```
+
+---
+
+# 78. FINANCIAL DATA SECURITY
+
+Highly sensitive fields must be protected.
+
+Examples:
+
+```text
+Bank account information
+Tax identifiers
+Salary
+Payment details
+Financial credentials
+Partner payout information
+Corporate financial information
+```
+
+Use:
+
+- field-level permissions
+- encryption where appropriate
+- masking
+- audit logging
+- restricted exports
+- secure document storage
+
+---
+
+# 79. MULTI-CURRENCY
+
+Design for multiple currencies.
+
+Support:
+
+```text
+Transaction Currency
+Base Currency
+Exchange Rate
+Exchange Rate Source
+Exchange Rate Date
+Converted Amount
+FX Gain/Loss
+```
+
+Do not assume all future Click operations will use INR.
+
+---
+
+# 80. FX MANAGEMENT
+
+Support:
+
+```text
+FX Rate
+Manual Override where authorized
+Rate History
+Currency Conversion
+FX Gain
+FX Loss
+```
+
+---
+
+# 81. FINANCIAL DATA RETENTION
+
+Financial records must follow configured retention policies and applicable legal/accounting requirements.
+
+Do not delete historical financial records merely because a user/account is removed.
+
+---
+
+# 82. PERFORMANCE & SCALE
+
+Finance must be designed for high transaction volume.
+
+Do not load millions of transactions into a browser table.
+
+Use:
+
+- pagination
+- server-side filtering
+- server-side sorting
+- indexed queries
+- aggregation
+- caching where appropriate
+- background processing
+- asynchronous reconciliation
+- efficient ledger queries
+
+Financial totals must remain accurate.
+
+---
+
+# 83. DATABASE ARCHITECTURE
+
+Conceptually support entities such as:
+
+```text
+FinancialEntity
+ChartOfAccount
+Account
+LedgerEntry
+Journal
+JournalLine
+FinancialPeriod
+Invoice
+InvoiceLine
+CreditNote
+DebitNote
+Payment
+PaymentMethod
+PaymentGateway
+PaymentFee
+Refund
+Chargeback
+Receivable
+Payable
+Expense
+ExpenseClaim
+VendorBill
+PurchaseCommitment
+Budget
+BudgetLine
+Forecast
+BankAccount
+BankTransaction
+Reconciliation
+ReconciliationException
+RevenueRule
+CommissionRule
+PartnerSettlement
+SettlementLine
+PartnerStatement
+TaxTransaction
+TaxRule
+TaxRate
+FixedAsset
+DepreciationEntry
+CostCenter
+ProfitCenter
+ProjectFinancial
+FinancialAdjustment
+FinancialDispute
+FinancialAudit
+```
+
+Use existing models wherever available.
+
+---
+
+# 84. SOURCE-OF-TRUTH RULE
+
+Every financial amount must have a clear source.
+
+For example:
+
+```text
+Order Amount
+→ Order System
+
+Partner
+→ Partner System
+
+Customer
+→ Customer System
+
+Product
+→ Catalog/Inventory System
+
+Employee
+→ People & HR System
+
+Permission
+→ Identity & Access System
+
+Financial Posting
+→ Finance System
+```
+
+Finance should not duplicate ownership of other domains.
+
+Finance records the financial consequences and accounting relationships.
+
+---
+
+# 85. CROSS-MODULE INTEGRATION
+
+Finance must integrate with:
+
+```text
+Home
+Identity & Access
+People & HR
+Customers
+Partners
+Orders
+Products
+Inventory
+Procurement
+Services
+Bookings
+Marketing
+Advertising
+Subscriptions
+Support
+Legal
+Compliance
+Technology
+Projects
+Analytics
+AI
+```
+
+Do not build fake duplicate records simply to demonstrate the page.
+
+Use APIs and shared database architecture correctly.
+
+---
+
+# 86. FINANCE EVENT ARCHITECTURE
+
+Where appropriate, financial actions should be triggered by business events.
+
+Examples:
+
+```text
+Order Completed
+Payment Captured
+Order Cancelled
+Refund Completed
+Partner Settlement Approved
+Invoice Issued
+Invoice Paid
+Purchase Order Approved
+Goods Received
+Vendor Bill Approved
+Employee Reimbursement Approved
+Subscription Renewed
+Advertising Campaign Completed
+```
+
+Each event can generate the appropriate financial workflow/posting.
+
+---
+
+# 87. ERROR HANDLING
+
+Create clear states:
+
+### Payment Failed
+Explain status and retry/reconciliation options.
+
+### Reconciliation Failed
+Create an exception.
+
+### Approval Required
+Do not execute automatically.
+
+### Period Closed
+Prevent unauthorized changes.
+
+### Insufficient Authority
+Explain that approval is required.
+
+### Missing Accounting Mapping
+Do not silently post incorrect accounting data.
+
+### Integration Failure
+Mark transaction appropriately and allow controlled retry.
+
+---
+
+# 88. NO SILENT FINANCIAL CHANGES
+
+Never silently:
+
+- change commission
+- change settlement amount
+- alter invoice totals
+- change tax
+- delete payments
+- delete ledger entries
+- change closed-period records
+- modify bank details
+- alter historical transaction calculations
+
+Use controlled corrections and audit trails.
+
+---
+
+# 89. FINANCE HOME — RECOMMENDED LAYOUT
+
+Design the page around:
+
+```text
+Financial Health
+      ↓
+Cash Position
+      ↓
+Revenue / Transaction Activity
+      ↓
+Receivables / Payables
+      ↓
+Partner Settlements
+      ↓
+Budget & Forecast
+      ↓
+Alerts & Exceptions
+      ↓
+My Approvals
+      ↓
+Close / Compliance Tasks
+```
+
+Use charts only where they help decisions.
+
+---
+
+# 90. QUALITY CHECK — BEFORE MARKING COMPLETE
+
+Test:
+
+### Accounting
+- double-entry
+- ledger
+- journals
+- periods
+- adjustments
+
+### Revenue
+- commissions
+- platform fees
+- subscriptions
+- advertising
+
+### Payments
+- successful payment
+- failed payment
+- partial payment
+- refund
+- chargeback
+
+### Partner Finance
+- commission
+- settlement
+- deductions
+- partner statements
+
+### AP/AR
+- invoice
+- bill
+- payment
+- aging
+- collections
+
+### Budget
+- budget
+- actual
+- committed
+- forecast
+- variance
+
+### Tax
+- tax calculation
+- tax reporting
+- reconciliation
+
+### Reconciliation
+- bank
+- gateway
+- settlement
+- ledger
+
+### Security
+- permission checks
+- approval limits
+- SoD
+- audit
+- sensitive data protection
+
+### Multi-Entity
+- organization isolation
+- business-unit isolation
+- location scope
+
+### Integration
+- HR
+- Partners
+- Orders
+- Procurement
+- Inventory
+- Payments
+- Analytics
+
+---
+
+# 91. SECURITY TESTING
+
+Explicitly test:
+
+```text
+Unauthorized user cannot view Finance.
+
+Finance employee cannot access restricted HR salary data.
+
+Partner cannot view another partner's financial records.
+
+Branch user cannot access another branch's restricted financial records.
+
+Employee cannot approve their own restricted expense when policy forbids it.
+
+Payment creator cannot approve their own payment where SoD requires separation.
+
+User cannot bypass permissions through direct URL.
+
+User cannot bypass permissions through direct API.
+
+AI cannot reveal unauthorized financial information.
+
+Search cannot expose restricted transactions.
+
+Export cannot bypass field-level permissions.
+
+Closed-period transactions cannot be silently modified.
+
+Expired temporary access cannot continue working.
+```
+
+---
+
+# 92. FINAL ACCEPTANCE CRITERIA
+
+Module 4 is complete only when:
+
+- Finance Home works.
+- Chart of Accounts works.
+- General Ledger works.
+- Double-entry accounting is supported.
+- Journal entries work.
+- Financial periods work.
+- Accounts Receivable works.
+- Accounts Payable works.
+- Invoicing works.
+- Credit/Debit Notes work.
+- Payments work.
+- Payment reconciliation works.
+- Refunds work.
+- Chargebacks/disputes work.
+- Commission engine works.
+- Partner settlements work.
+- Partner statements work.
+- Revenue classification works.
+- Budgeting works.
+- Forecasting works.
+- Cash flow works.
+- Bank reconciliation works.
+- Expense management works.
+- Procurement finance works.
+- Tax architecture works.
+- Fixed assets work.
+- Cost centers work.
+- Profitability analysis works.
+- Unit economics work.
+- Financial close works.
+- Financial controls work.
+- Approval limits work.
+- Segregation of Duties works.
+- Financial audit works.
+- Multi-entity architecture is supported.
+- Multi-currency architecture is supported.
+- Sensitive financial data is protected.
+- AI respects Finance permissions.
+- Search respects Finance permissions.
+- Reports respect Finance permissions.
+- Exports respect Finance permissions.
+- Partner/customer/employee data boundaries work.
+- No duplicate identity/permission/approval/audit systems exist.
+
+---
+
+# 93. MOST IMPORTANT ARCHITECTURAL RULE
+
+Finance must become the **financial source of truth**, but it must not become the source of truth for every other business domain.
+
+Use this principle:
+
+```text
+CUSTOMER
+    ↓
+Customer System
+
+PARTNER
+    ↓
+Partner System
+
+ORDER
+    ↓
+Order System
+
+PRODUCT / INVENTORY
+    ↓
+Catalog / Inventory System
+
+EMPLOYEE
+    ↓
+People & HR
+
+IDENTITY / PERMISSION
+    ↓
+Identity & Access
+
+FINANCIAL CONSEQUENCE
+    ↓
+FINANCE
+```
+
+Finance connects these domains through reliable references and financial events.
+
+---
+
+# 94. FINAL CLICK FINANCE FLOW
+
+The complete Click financial ecosystem should eventually support:
+
+```text
+CUSTOMER
+     ↓
+ORDER / BOOKING / SERVICE
+     ↓
+COMMERCIAL MODEL
+     ↓
+PRICE / DISCOUNT / TAX
+     ↓
+PAYMENT
+     ↓
+PAYMENT RECONCILIATION
+     ↓
+COMMISSION / PLATFORM FEE
+     ↓
+PARTNER SHARE
+     ↓
+REFUND / ADJUSTMENT IF REQUIRED
+     ↓
+PARTNER SETTLEMENT
+     ↓
+CLICK REVENUE
+     ↓
+ACCOUNTING / GENERAL LEDGER
+     ↓
+BANK / CASH
+     ↓
+TAX
+     ↓
+REPORTING
+     ↓
+FORECASTING
+     ↓
+MANAGEMENT DECISION
+```
+
+And for company spending:
+
+```text
+BUDGET
+   ↓
+PURCHASE REQUEST
+   ↓
+APPROVAL
+   ↓
+PURCHASE ORDER
+   ↓
+RECEIPT
+   ↓
+VENDOR BILL
+   ↓
+THREE-WAY MATCH
+   ↓
+ACCOUNTS PAYABLE
+   ↓
+PAYMENT
+   ↓
+BANK RECONCILIATION
+   ↓
+GENERAL LEDGER
+   ↓
+FINANCIAL REPORTING
+```
+
+Build this as the **enterprise financial foundation for Click**, capable of supporting the customer app, partner ecosystem, Business OS, multiple business models, multiple locations, future legal entities, high transaction volume, and future integrations without requiring a complete financial architecture rebuild.
+
+Do not mark the module complete merely because the screens exist. Validate the actual data relationships, calculations, authorization, accounting logic, approval workflows, reconciliation, auditability, and cross-module integration.

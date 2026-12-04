@@ -1,0 +1,3074 @@
+# Click Business OS — Module 17: Audit
+
+## 1. MODULE OBJECTIVE
+
+Build a complete, enterprise-grade **Audit Management & Assurance** module for Click Business OS.
+
+This module must manage the complete audit lifecycle across Click:
+
+- Audit planning
+- Annual audit plans
+- Audit universe
+- Risk-based audit planning
+- Audit engagements
+- Internal audits
+- External audits
+- Regulatory audits
+- Financial audits
+- Operational audits
+- IT audits
+- Cybersecurity audits
+- Compliance audits
+- Process audits
+- Partner/third-party audits
+- Supplier audits
+- Branch/location audits
+- Project audits
+- Control testing
+- Audit programs
+- Audit procedures
+- Evidence
+- Working papers
+- Interviews
+- Walkthroughs
+- Sampling
+- Findings
+- Recommendations
+- Management responses
+- Corrective actions
+- Follow-up
+- Validation
+- Closure
+- Audit reports
+- Audit committee reporting
+- Audit analytics
+- Auditor management
+- Audit quality assurance
+- Audit history
+
+This must be a **full enterprise Audit Management system**, not merely a checklist or findings page.
+
+---
+
+# 2. CORE PURPOSE
+
+Audit answers:
+
+> **Are Click's governance, processes, controls and operations designed appropriately, operating effectively, and producing reliable results?**
+
+The system must support the complete assurance lifecycle:
+
+**Audit Universe**
+
+→ Risk Assessment
+
+→ Audit Plan
+
+→ Audit Engagement
+
+→ Scope
+
+→ Planning
+
+→ Audit Program
+
+→ Fieldwork
+
+→ Evidence
+
+→ Testing
+
+→ Findings
+
+→ Management Response
+
+→ Corrective Action
+
+→ Follow-up
+
+→ Validation
+
+→ Closure
+
+→ Audit Report
+
+→ Executive / Audit Committee Reporting
+
+---
+
+# 3. CRITICAL DISTINCTION FROM OTHER MODULES
+
+Audit must remain independent from the systems it audits.
+
+### Risk, Compliance & Security
+
+Owns:
+
+- Risks
+- Controls
+- Compliance requirements
+- Control monitoring
+- Security governance
+- Findings/remediation governance
+
+### Audit
+
+Owns:
+
+- Audit planning
+- Audit engagements
+- Audit procedures
+- Independent testing
+- Audit evidence
+- Audit findings
+- Audit opinions/conclusions
+- Audit reports
+- Follow-up validation
+- Audit history
+- Assurance reporting
+
+### Finance
+
+Owns:
+
+- Accounting
+- Ledger
+- Financial transactions
+
+Audit may audit Finance without becoming the Finance source of truth.
+
+### HR
+
+Owns:
+
+- Employee records
+
+Audit may audit HR processes.
+
+### Procurement
+
+Owns:
+
+- Procurement transactions
+
+Audit may audit procurement controls.
+
+### Legal
+
+Owns:
+
+- Legal matters
+- Contracts
+
+Audit may audit legal processes and contractual controls where authorized.
+
+### Operations
+
+Owns:
+
+- Operational execution
+
+Audit independently assesses operational effectiveness.
+
+---
+
+# 4. INSPECT EXISTING SYSTEM FIRST
+
+Before writing new code:
+
+Inspect the complete existing Click Business OS.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- APIs
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization hierarchy
+- Finance
+- HR
+- Risk
+- Compliance
+- Security
+- Legal & Contracts
+- Procurement
+- Partners & Suppliers
+- Inventory
+- Supply Chain
+- Operations
+- Locations
+- Projects
+- Sales & Commerce
+- CRM
+- Marketing
+- Documents
+- Notifications
+- Approvals
+- Workflow engine
+- Search
+- AI
+- Audit trail
+- Existing audit functionality
+
+Reuse existing infrastructure.
+
+Do not create duplicate:
+
+- Users
+- Employees
+- Organizations
+- Permissions
+- Documents
+- Notifications
+- Approvals
+- Workflow engines
+- Risk records
+- Control records
+- Compliance requirements
+- Security incidents
+- Financial records
+
+Where existing audit logs exist for system activity, keep them as the platform audit trail.
+
+This module is for **business assurance and formal audits**, not a replacement for technical audit logging.
+
+---
+
+# 5. MAIN NAVIGATION
+
+Create a dedicated Audit workspace.
+
+## Overview
+
+- Audit Command Center
+- Audit Plan
+- Active Engagements
+- Upcoming Audits
+- Open Findings
+- Overdue Actions
+- Follow-ups
+- High-risk Findings
+- Audit Coverage
+- Audit Committee Items
+
+## Audit Universe
+
+- Processes
+- Business Units
+- Departments
+- Locations
+- Systems
+- Applications
+- Projects
+- Partners
+- Suppliers
+- Third Parties
+- Risk Areas
+
+## Audit Planning
+
+- Annual Audit Plan
+- Risk Assessment
+- Audit Priorities
+- Audit Calendar
+- Resource Planning
+
+## Engagements
+
+- All Audits
+- Internal Audits
+- External Audits
+- Regulatory Audits
+- Financial Audits
+- Operational Audits
+- IT Audits
+- Security Audits
+- Compliance Audits
+- Process Audits
+- Third-Party Audits
+
+## Fieldwork
+
+- Audit Programs
+- Procedures
+- Testing
+- Evidence
+- Working Papers
+- Sampling
+- Interviews
+- Walkthroughs
+- Requests
+
+## Findings
+
+- Findings
+- Recommendations
+- Management Responses
+- Corrective Actions
+- Follow-up
+- Validation
+- Closed Findings
+
+## Reports
+
+- Draft Reports
+- Final Reports
+- Executive Reports
+- Audit Committee Reports
+
+## Auditors
+
+- Internal Auditors
+- External Auditors
+- Audit Teams
+- Skills
+- Independence
+- Assignments
+
+## Analytics
+
+- Audit Coverage
+- Findings
+- Remediation
+- Audit Performance
+- Risk Coverage
+- Control Assurance
+
+## Administration
+
+- Audit Types
+- Methodologies
+- Templates
+- Rating Scales
+- Workflows
+- Sampling Rules
+- Permissions
+- Settings
+
+---
+
+# 6. AUDIT COMMAND CENTER
+
+Create an Audit Home dashboard.
+
+Show:
+
+### Audit Plan
+
+- Planned audits
+- In progress
+- Completed
+- Delayed
+- Cancelled
+
+### Engagements
+
+- Active
+- Planning
+- Fieldwork
+- Reporting
+- Follow-up
+
+### Findings
+
+- Critical
+- High
+- Medium
+- Low
+- Open
+- Overdue
+
+### Actions
+
+- Due
+- Overdue
+- Pending validation
+- Closed
+
+### Coverage
+
+- High-risk areas audited
+- High-risk areas not audited
+- Control coverage
+- Business-unit coverage
+- Location coverage
+
+### Management
+
+- Audit Committee items
+- Executive attention
+- Escalations
+
+---
+
+# 7. AUDIT UNIVERSE
+
+Create a structured **Audit Universe**.
+
+The audit universe should represent everything that could potentially be audited.
+
+Include:
+
+- Business processes
+- Departments
+- Business units
+- Legal entities
+- Locations
+- Branches
+- Products
+- Services
+- Applications
+- Systems
+- Infrastructure
+- Projects
+- Partners
+- Suppliers
+- Third parties
+- Financial processes
+- Operational processes
+- Security processes
+- Compliance areas
+
+Do not create duplicate master records.
+
+Reference authoritative modules.
+
+---
+
+# 8. AUDITABLE ENTITY
+
+Each auditable entity should contain:
+
+- Entity
+- Type
+- Owner
+- Organization
+- Business unit
+- Risk profile
+- Criticality
+- Last audit
+- Next planned audit
+- Open findings
+- Control coverage
+- Audit history
+
+---
+
+# 9. RISK-BASED AUDIT PLANNING
+
+Audit planning must be risk-based.
+
+Use:
+
+- Risk level
+- Risk trend
+- Control effectiveness
+- Previous findings
+- Regulatory importance
+- Financial exposure
+- Security exposure
+- Operational importance
+- Business criticality
+- Management request
+- Incident history
+- Previous audit history
+
+Do not simply audit every department equally.
+
+---
+
+# 10. AUDIT PRIORITY
+
+Support configurable priority:
+
+- Critical
+- High
+- Medium
+- Low
+
+Priority should be explainable.
+
+---
+
+# 11. ANNUAL AUDIT PLAN
+
+Create annual audit plans.
+
+Each plan contains:
+
+- Audit year
+- Objective
+- Audit universe
+- Risk assessment
+- Planned engagements
+- Resources
+- Timeline
+- Budget reference
+- Priority
+- Approval
+- Status
+
+---
+
+# 12. AUDIT PLAN LIFECYCLE
+
+Draft
+
+→ Risk Assessment
+
+→ Planning
+
+→ Management Review
+
+→ Approval
+
+→ Scheduled
+
+→ Active
+
+→ Updated
+
+→ Completed
+
+→ Year-End Review
+
+---
+
+# 13. AUDIT PLAN APPROVAL
+
+Use the centralized approval engine.
+
+Approval may involve:
+
+- Chief Audit / Audit Lead
+- Executive Management
+- Audit Committee where applicable
+
+Do not hard-code organizational titles.
+
+---
+
+# 14. AUDIT PLAN CHANGES
+
+Allow:
+
+- Add audit
+- Remove audit
+- Reschedule
+- Change scope
+- Change priority
+- Change resources
+
+Every major change must have:
+
+- Reason
+- Approver
+- Date
+- Audit trail
+
+---
+
+# 15. AUDIT TYPES
+
+Support configurable audit types:
+
+### Internal
+
+- Operational
+- Financial
+- Process
+- IT
+- Security
+- Compliance
+- HR
+- Procurement
+- Supply Chain
+- Customer
+- Project
+
+### External
+
+- External audit
+- Certification audit
+- Regulatory audit
+- Partner audit
+- Supplier audit
+
+---
+
+# 16. AUDIT ENGAGEMENT
+
+Every audit engagement receives a unique ID.
+
+Example:
+
+`AUD-2026-0001`
+
+Record:
+
+- Audit ID
+- Audit title
+- Type
+- Objective
+- Scope
+- Organization
+- Auditable entity
+- Audit owner
+- Audit manager
+- Audit team
+- Start date
+- End date
+- Risk
+- Status
+- Methodology
+- Related risks
+- Related controls
+- Related requirements
+- Related incidents
+- Related projects
+- Related contracts
+
+---
+
+# 17. AUDIT LIFECYCLE
+
+Support:
+
+- Proposed
+- Approved
+- Scheduled
+- Planning
+- Fieldwork
+- Review
+- Draft Report
+- Management Response
+- Final Report
+- Follow-up
+- Closed
+- Cancelled
+
+---
+
+# 18. AUDIT OBJECTIVE
+
+Every audit must have a clear objective.
+
+Examples:
+
+- Evaluate control effectiveness
+- Assess process efficiency
+- Verify compliance
+- Assess security controls
+- Review financial controls
+- Evaluate supplier governance
+- Review operational risk
+
+---
+
+# 19. AUDIT SCOPE
+
+Capture:
+
+- Included processes
+- Excluded processes
+- Locations
+- Systems
+- Departments
+- Period
+- Transactions
+- Population
+- Limitations
+
+Scope changes must be recorded.
+
+---
+
+# 20. AUDIT PERIOD
+
+Support:
+
+- Current period
+- Previous period
+- Custom date range
+- Event-based period
+
+Do not assume an audit always covers a calendar year.
+
+---
+
+# 21. AUDIT TEAM
+
+Assign:
+
+- Audit Lead
+- Auditor
+- Reviewer
+- Specialist
+- External Auditor
+
+Each person must have appropriate permissions.
+
+---
+
+# 22. AUDITOR INDEPENDENCE
+
+Before assignment, capture potential:
+
+- Conflict of interest
+- Previous ownership
+- Previous operational involvement
+- Personal relationship
+- Other independence concerns
+
+An auditor should not independently audit an area they directly manage where independence would be compromised.
+
+Support independence declaration.
+
+---
+
+# 23. AUDITOR SKILLS
+
+Track auditor capabilities:
+
+- Finance
+- IT
+- Cybersecurity
+- Compliance
+- Procurement
+- Operations
+- Data
+- Legal
+- HR
+- Supply Chain
+- Project Management
+
+Use this for staffing recommendations.
+
+---
+
+# 24. EXTERNAL AUDITOR
+
+Support controlled external auditor access.
+
+External auditors should only access:
+
+- Assigned engagement
+- Approved evidence
+- Approved documents
+- Approved findings
+
+Never grant unrestricted Business OS access.
+
+---
+
+# 25. AUDIT PLANNING WORKSPACE
+
+Each audit should have:
+
+- Objective
+- Scope
+- Risks
+- Controls
+- Requirements
+- Audit criteria
+- Team
+- Timeline
+- Procedures
+- Evidence requests
+- Sampling
+- Deliverables
+
+---
+
+# 26. AUDIT CRITERIA
+
+Every audit should define what is being assessed against:
+
+- Policy
+- Regulation
+- Contract
+- Standard
+- Procedure
+- Control
+- Internal requirement
+- Approved business process
+
+---
+
+# 27. AUDIT PROGRAM
+
+Create an audit program.
+
+Each program contains:
+
+- Procedure
+- Objective
+- Criteria
+- Responsible auditor
+- Evidence required
+- Sample
+- Result
+- Conclusion
+
+---
+
+# 28. AUDIT PROCEDURES
+
+Support procedures such as:
+
+- Inquiry
+- Observation
+- Inspection
+- Re-performance
+- Analytical review
+- Sampling
+- Walkthrough
+- Configuration review
+- Data analysis
+- Control test
+
+---
+
+# 29. WALKTHROUGH
+
+Support:
+
+Process
+
+→ Person responsible
+
+→ System
+
+→ Input
+
+→ Activity
+
+→ Control
+
+→ Output
+
+→ Evidence
+
+→ Exceptions
+
+---
+
+# 30. PROCESS MAPPING
+
+Auditors should be able to view:
+
+- Process
+- Owner
+- Inputs
+- Outputs
+- Controls
+- Systems
+- Risks
+- Suppliers
+- Customers
+- Exceptions
+
+Reference the relevant module instead of duplicating process masters.
+
+---
+
+# 31. CONTROL TESTING
+
+Integrate with Risk, Compliance & Security.
+
+Audit should be able to:
+
+- Select control
+- Review control objective
+- Review previous testing
+- Test independently
+- Record result
+- Attach evidence
+- Identify exception
+- Create finding
+
+Do not overwrite the authoritative control record.
+
+---
+
+# 32. AUDIT TEST RESULT
+
+Statuses:
+
+- Pass
+- Pass with Exception
+- Fail
+- Not Applicable
+- Unable to Test
+
+Require explanation for exceptions/failures.
+
+---
+
+# 33. AUDIT EVIDENCE
+
+Evidence may include:
+
+- Documents
+- Reports
+- System exports
+- Screenshots
+- Interviews
+- Logs
+- Transaction samples
+- Configuration
+- Approvals
+- Contracts
+- Policies
+
+Use the centralized Documents infrastructure.
+
+---
+
+# 34. EVIDENCE INDEX
+
+Each evidence item should have:
+
+- Evidence ID
+- Audit
+- Procedure
+- Source
+- Date
+- Owner
+- Classification
+- Description
+- Version
+- Status
+
+---
+
+# 35. EVIDENCE INTEGRITY
+
+Do not allow ordinary users to silently modify audit evidence.
+
+Track:
+
+- Upload
+- Replacement
+- Access
+- Download
+- Review
+- Approval
+
+Where appropriate, maintain immutable evidence versions.
+
+---
+
+# 36. WORKING PAPERS
+
+Provide a structured working-paper system.
+
+Working papers may include:
+
+- Planning notes
+- Test sheets
+- Analysis
+- Interviews
+- Calculations
+- Evidence references
+- Conclusions
+- Reviewer comments
+
+Working papers should be restricted to authorized audit users.
+
+---
+
+# 37. AUDIT REQUESTS
+
+Auditors can request evidence from business owners.
+
+Request:
+
+- Item
+- Owner
+- Due date
+- Priority
+- Description
+- Evidence required
+
+---
+
+# 38. AUDIT REQUEST STATUS
+
+- Requested
+- Acknowledged
+- In Progress
+- Submitted
+- Under Review
+- Accepted
+- Rejected
+- Resubmission Required
+- Closed
+
+---
+
+# 39. OVERDUE EVIDENCE
+
+If evidence is overdue:
+
+→ Notify owner
+
+→ Escalate
+
+→ Notify audit lead
+
+Do not automatically mark a finding without auditor assessment.
+
+---
+
+# 40. AUDIT SAMPLING
+
+Support sampling.
+
+Capture:
+
+- Population
+- Population size
+- Sample size
+- Sampling method
+- Selection method
+- Sample period
+- Selected items
+- Results
+
+---
+
+# 41. SAMPLING METHODS
+
+Support:
+
+- Random
+- Systematic
+- Judgmental
+- Stratified
+- Statistical
+
+Allow configurable methodology.
+
+---
+
+# 42. DATA ANALYTICS FOR AUDIT
+
+Allow authorized auditors to analyze:
+
+- Transactions
+- Exceptions
+- Duplicates
+- Trends
+- Threshold violations
+- Unusual activity
+- Missing approvals
+- Segregation-of-duty conflicts
+
+Data access must respect permissions and privacy.
+
+---
+
+# 43. AUDIT INTERVIEWS
+
+Record:
+
+- Interviewee
+- Role
+- Date
+- Auditor
+- Topic
+- Notes
+- Evidence references
+- Follow-up actions
+
+Sensitive interview notes must be restricted.
+
+---
+
+# 44. AUDIT FINDINGS
+
+Every finding receives a unique ID.
+
+Example:
+
+`FND-000001`
+
+Fields:
+
+- Finding ID
+- Audit
+- Title
+- Description
+- Criteria
+- Condition
+- Cause
+- Effect
+- Risk
+- Severity
+- Owner
+- Recommendation
+- Management response
+- Corrective action
+- Due date
+- Status
+
+---
+
+# 45. FINDING STRUCTURE
+
+Every significant finding should distinguish:
+
+### Criteria
+
+What should have happened?
+
+### Condition
+
+What actually happened?
+
+### Cause
+
+Why did the gap occur?
+
+### Effect
+
+What is or could be the impact?
+
+### Risk
+
+Why does it matter?
+
+### Recommendation
+
+What should be improved?
+
+Do not collapse these into one text box.
+
+---
+
+# 46. FINDING SEVERITY
+
+Support configurable ratings:
+
+- Observation
+- Low
+- Medium
+- High
+- Critical
+
+Rating methodology must be configurable.
+
+---
+
+# 47. FINDING RISK RATING
+
+Where appropriate, connect finding severity to:
+
+- Likelihood
+- Impact
+- Control failure
+- Business criticality
+- Regulatory impact
+- Security impact
+
+Do not overwrite the organization's Risk module risk rating.
+
+---
+
+# 48. MANAGEMENT RESPONSE
+
+Management should be able to respond with:
+
+- Agree
+- Partially Agree
+- Disagree
+
+and provide:
+
+- Explanation
+- Action
+- Owner
+- Due date
+
+Disagreement should be recorded, not hidden.
+
+---
+
+# 49. CORRECTIVE ACTION
+
+Every accepted finding requiring remediation should support:
+
+Finding
+
+→ Action
+
+→ Owner
+
+→ Due Date
+
+→ Implementation
+
+→ Evidence
+
+→ Validation
+
+→ Closure
+
+---
+
+# 50. ACTION PLAN
+
+Support:
+
+- Root cause
+- Action
+- Responsible person
+- Supporting team
+- Deadline
+- Priority
+- Dependencies
+- Evidence
+- Progress
+
+---
+
+# 51. ROOT CAUSE ANALYSIS
+
+Support:
+
+- 5 Whys
+- Fishbone
+- Process analysis
+- Control failure
+- People/process/technology analysis
+
+---
+
+# 52. FINDING DUE DATES
+
+Allow:
+
+- Standard due date
+- Risk-based due date
+- Management-approved due date
+
+Overdue actions must be escalated.
+
+---
+
+# 53. FINDING EXTENSIONS
+
+If management requests an extension:
+
+Require:
+
+- Original due date
+- New date
+- Reason
+- Risk
+- Approver
+- Extension history
+
+Never silently change the deadline.
+
+---
+
+# 54. FINDING FOLLOW-UP
+
+Audit should periodically review open findings.
+
+Show:
+
+- Due
+- Overdue
+- Awaiting evidence
+- Ready for validation
+- Validated
+- Closed
+
+---
+
+# 55. VALIDATION
+
+Audit must independently determine whether corrective action is sufficient.
+
+Validation should include:
+
+- Evidence
+- Test
+- Result
+- Auditor
+- Date
+- Conclusion
+
+Management marking an action "complete" must not automatically close the finding.
+
+---
+
+# 56. FINDING CLOSURE
+
+A finding can be closed only after required validation.
+
+Statuses:
+
+- Open
+- Management Response
+- Action In Progress
+- Action Complete
+- Awaiting Validation
+- Validated
+- Closed
+- Accepted Risk
+- Reopened
+
+---
+
+# 57. REOPEN FINDING
+
+If remediation is inadequate:
+
+Validated
+
+→ Reopened
+
+→ Additional action
+
+→ Retest
+
+---
+
+# 58. AUDIT REPORT
+
+Create professional audit reports.
+
+Report sections:
+
+- Executive Summary
+- Objective
+- Scope
+- Methodology
+- Period
+- Overall Conclusion
+- Key Findings
+- Risk Rating
+- Management Responses
+- Recommendations
+- Corrective Actions
+- Positive Observations
+- Limitations
+
+---
+
+# 59. DRAFT REPORT
+
+Workflow:
+
+Fieldwork Complete
+
+→ Draft Report
+
+→ Internal Quality Review
+
+→ Management Review
+
+→ Management Response
+
+→ Finalization
+
+→ Final Report
+
+---
+
+# 60. MANAGEMENT REVIEW
+
+Management should be able to:
+
+- Review findings
+- Provide responses
+- Provide action plans
+- Clarify facts
+- Submit evidence
+
+Management should not be able to alter audit working papers or evidence without appropriate controls.
+
+---
+
+# 61. AUDITOR REVIEW
+
+Support:
+
+- Peer review
+- Audit manager review
+- Quality review
+- Final approval
+
+---
+
+# 62. AUDIT QUALITY ASSURANCE
+
+Create quality checks:
+
+- Objective defined
+- Scope defined
+- Risks documented
+- Procedures completed
+- Evidence attached
+- Findings supported
+- Conclusions supported
+- Management response captured
+- Report reviewed
+
+---
+
+# 63. AUDIT METHODOLOGY
+
+Allow configurable methodology.
+
+Example:
+
+Planning
+
+→ Risk Assessment
+
+→ Scoping
+
+→ Program
+
+→ Fieldwork
+
+→ Testing
+
+→ Findings
+
+→ Reporting
+
+→ Follow-up
+
+---
+
+# 64. AUDIT METHODOLOGY VERSIONING
+
+Every methodology version should have:
+
+- Version
+- Owner
+- Approval
+- Effective date
+- Review date
+
+Historical audits must retain the methodology applicable at the time.
+
+---
+
+# 65. AUDIT TEMPLATES
+
+Create templates for:
+
+- Financial audit
+- Operational audit
+- IT audit
+- Security audit
+- Compliance audit
+- Supplier audit
+- Partner audit
+- Branch audit
+- Project audit
+- Process audit
+
+---
+
+# 66. THIRD-PARTY AUDITS
+
+Support audits of:
+
+- Partners
+- Suppliers
+- Vendors
+- Logistics providers
+- Service providers
+- Technology providers
+
+Do not duplicate Partner/Supplier records.
+
+---
+
+# 67. PARTNER AUDIT
+
+Examples:
+
+- SLA
+- Safety
+- Service quality
+- Compliance
+- Contract obligations
+- Data/security
+- Financial controls where relevant
+
+---
+
+# 68. SUPPLIER AUDIT
+
+Examples:
+
+- Quality
+- Delivery
+- Compliance
+- Procurement
+- Security
+- Sustainability
+- Contract obligations
+
+---
+
+# 69. BRANCH / LOCATION AUDIT
+
+Audit:
+
+- Cash/processes
+- Inventory
+- Safety
+- Security
+- Compliance
+- Customer operations
+- Facilities
+- SOP adherence
+
+Reference Locations & Branches as the source of truth.
+
+---
+
+# 70. PROJECT AUDIT
+
+Audit:
+
+- Scope
+- Budget reference
+- Governance
+- Procurement
+- Risks
+- Controls
+- Delivery
+- Change management
+
+Projects remain the source of truth for project execution.
+
+---
+
+# 71. IT AUDIT
+
+Support:
+
+- Application controls
+- Access controls
+- Change management
+- Backup
+- Logging
+- Infrastructure
+- API controls
+- Development practices
+
+Do not replace Security's operational security monitoring.
+
+---
+
+# 72. CYBERSECURITY AUDIT
+
+Audit:
+
+- Identity
+- MFA
+- Privileged access
+- Vulnerability management
+- Incident response
+- Security controls
+- Logging
+- Backup
+- Recovery
+- Third-party security
+
+Risk & Security owns operational security.
+
+Audit independently assesses it.
+
+---
+
+# 73. FINANCIAL AUDIT
+
+Audit may review:
+
+- Financial controls
+- Reconciliation
+- Expense controls
+- Procurement-to-payment
+- Revenue processes
+- Settlement processes
+- Fraud controls
+
+Finance remains the source of truth for accounting.
+
+---
+
+# 74. HR AUDIT
+
+Audit may assess:
+
+- Hiring controls
+- Access provisioning
+- Offboarding
+- Payroll controls
+- Leave controls
+- Employee documentation
+- Policy compliance
+
+HR remains the employee source of truth.
+
+---
+
+# 75. PROCUREMENT AUDIT
+
+Audit:
+
+- Approval
+- Supplier selection
+- PO controls
+- Segregation of duties
+- Three-way matching
+- Contract compliance
+- Procurement fraud risk
+
+Procurement remains the transaction source of truth.
+
+---
+
+# 76. LEGAL AUDIT
+
+Audit may assess:
+
+- Contract process
+- Signing authority
+- Renewal management
+- Obligation tracking
+- Legal request process
+- Contract repository controls
+
+Legal remains the source of truth for contracts and legal matters.
+
+---
+
+# 77. RISK & COMPLIANCE AUDIT
+
+Audit should independently assess:
+
+- Risk governance
+- Control design
+- Control effectiveness
+- Compliance evidence
+- Exception management
+- Remediation
+
+Audit should not approve its own findings.
+
+---
+
+# 78. AUDIT INDEPENDENCE
+
+The module must enforce appropriate separation between:
+
+- Auditor
+- Process owner
+- Control owner
+- Management
+- Reviewer
+
+Auditors should not be able to approve management's corrective actions on behalf of management.
+
+---
+
+# 79. AUDIT COMMITTEE
+
+Where Click has an appropriate governance body, support:
+
+- Audit Committee meetings
+- Audit plan approval
+- Audit reports
+- Major findings
+- Overdue remediation
+- Risk acceptance
+- Management responses
+- Executive actions
+
+---
+
+# 80. AUDIT COMMITTEE DASHBOARD
+
+Show:
+
+- Audit plan status
+- Critical findings
+- High findings
+- Overdue actions
+- Repeat findings
+- Risk coverage
+- Control issues
+- Major incidents
+- Management response status
+
+---
+
+# 81. REPEAT FINDINGS
+
+Detect:
+
+Previous Finding
+
+→ Similar Finding
+
+→ Repeated Finding
+
+→ Root Cause
+
+→ Escalation
+
+Repeat findings should receive additional attention.
+
+---
+
+# 82. FINDING TREND ANALYSIS
+
+Show:
+
+- New findings
+- Closed findings
+- Overdue findings
+- Repeat findings
+- High-risk findings
+- Findings by department
+- Findings by category
+- Findings by root cause
+
+---
+
+# 83. AUDIT COVERAGE
+
+Measure:
+
+- High-risk areas audited
+- Medium-risk areas audited
+- Low-risk areas audited
+- Never audited
+- Overdue for audit
+- Audit frequency
+
+Do not equate "audited" with "effective."
+
+---
+
+# 84. AUDIT UNIVERSE COVERAGE
+
+Show:
+
+Audit Universe
+
+vs
+
+Audited Entities
+
+vs
+
+Not Audited
+
+vs
+
+Overdue
+
+---
+
+# 85. CONTROL ASSURANCE
+
+Show:
+
+Controls
+
+→ Audited
+
+→ Passed
+
+→ Exceptions
+
+→ Failed
+
+→ Remediation
+
+---
+
+# 86. RISK ASSURANCE
+
+Show:
+
+Risks
+
+→ Covered by Audit
+
+→ Findings
+
+→ Residual exposure
+
+→ Remediation
+
+This should link to Risk Management.
+
+---
+
+# 87. COMPLIANCE ASSURANCE
+
+Show:
+
+Requirements
+
+→ Controls
+
+→ Audit Tested
+
+→ Findings
+
+→ Remediation
+
+---
+
+# 88. AUDIT ANALYTICS
+
+Provide:
+
+### Audit performance
+
+- Planned vs completed
+- Average duration
+- Fieldwork time
+- Reporting time
+
+### Findings
+
+- By severity
+- By business unit
+- By category
+- By root cause
+- By age
+
+### Remediation
+
+- On time
+- Late
+- Reopened
+- Closed
+
+### Coverage
+
+- Risk coverage
+- Control coverage
+- Compliance coverage
+
+---
+
+# 89. AUDIT KPI
+
+Support configurable KPIs:
+
+- Audit plan completion
+- Audit cycle time
+- Finding closure rate
+- Overdue action rate
+- Repeat finding rate
+- High-risk coverage
+- Control testing coverage
+- Management response time
+- Validation turnaround
+
+---
+
+# 90. AUDIT PERFORMANCE
+
+Do not measure auditors only by:
+
+- Number of findings
+- Number of audits
+
+This can create bad incentives.
+
+Also measure:
+
+- Quality
+- Coverage
+- Timeliness
+- Risk relevance
+- Evidence quality
+- Stakeholder responsiveness
+
+---
+
+# 91. AUDIT RESOURCE PLANNING
+
+Track:
+
+- Auditor capacity
+- Skills
+- Availability
+- Engagement assignment
+- Estimated hours
+- Actual hours
+- External resources
+
+---
+
+# 92. AUDIT TIME TRACKING
+
+Where required, support:
+
+- Planned hours
+- Actual hours
+- Activity
+- Auditor
+
+Do not automatically treat audit hours as payroll.
+
+---
+
+# 93. AUDIT BUDGET
+
+Track reference to:
+
+- Internal audit budget
+- External audit cost
+- Engagement cost
+
+Finance remains accounting source of truth.
+
+---
+
+# 94. EXTERNAL AUDIT COST
+
+Where external auditors are used:
+
+- Firm
+- Engagement
+- Scope
+- Budget reference
+- Cost reference
+- Contract
+- Performance
+
+Link to Finance rather than duplicating financial records.
+
+---
+
+# 95. AUDIT DOCUMENT MANAGEMENT
+
+Use centralized document infrastructure.
+
+Documents:
+
+- Audit plan
+- Audit program
+- Evidence
+- Working papers
+- Reports
+- Responses
+- Action plans
+
+---
+
+# 96. DOCUMENT CLASSIFICATION
+
+Support:
+
+- Internal
+- Confidential
+- Restricted
+- Audit Confidential
+
+Apply appropriate access controls.
+
+---
+
+# 97. AUDIT RETENTION
+
+Support configurable retention based on:
+
+- Audit type
+- Jurisdiction
+- Organization policy
+- Legal requirements
+
+Do not delete records under legal hold.
+
+---
+
+# 98. LEGAL HOLD
+
+If Legal places a hold on audit records:
+
+- Prevent ordinary deletion
+- Preserve relevant documents
+- Preserve evidence references
+- Maintain audit trail
+
+---
+
+# 99. AUDIT SEARCH
+
+Search:
+
+- Audit ID
+- Finding ID
+- Audit title
+- Entity
+- Auditor
+- Finding
+- Control
+- Risk
+- Requirement
+- Action
+- Status
+- Date
+
+Search must respect permissions.
+
+---
+
+# 100. AUDIT AI ASSISTANT
+
+AI may assist with:
+
+- Audit planning suggestions
+- Risk-based audit prioritization
+- Audit program drafts
+- Evidence summarization
+- Finding summaries
+- Duplicate finding detection
+- Repeat finding detection
+- Root cause suggestions
+- Report drafting
+- Action tracking
+- Audit committee summaries
+- Trend analysis
+- Audit coverage analysis
+- Data anomaly identification
+
+---
+
+# 101. AI AUDIT RESTRICTIONS
+
+AI must NOT independently:
+
+- Issue final audit opinions
+- Close findings
+- Accept management responses
+- Approve audit reports
+- Change audit evidence
+- Alter working papers
+- Suppress findings
+- Modify audit scope without approval
+- Override auditor judgment
+- Change risk ratings without authorization
+- Mark controls effective
+
+AI is an assistant, not the auditor.
+
+---
+
+# 102. AI TRACEABILITY
+
+Every AI-generated audit recommendation or summary should be traceable to authorized underlying records.
+
+Clearly identify AI-generated content.
+
+---
+
+# 103. AI SECURITY
+
+AI must inherit:
+
+- Audit permissions
+- Engagement permissions
+- Evidence permissions
+- Working-paper permissions
+- Organization scope
+- Confidentiality level
+
+No cross-engagement leakage.
+
+---
+
+# 104. AUDIT NOTIFICATIONS
+
+Use centralized notifications.
+
+Examples:
+
+- Audit assigned
+- Audit starting
+- Evidence requested
+- Evidence overdue
+- Review required
+- Finding issued
+- Management response required
+- Corrective action due
+- Follow-up due
+- Validation required
+- Audit report ready
+- Audit Committee review
+
+---
+
+# 105. AUDIT APPROVALS
+
+Use centralized approval engine.
+
+Approvals may include:
+
+- Annual audit plan
+- Audit scope changes
+- Final audit report
+- Finding acceptance where policy requires
+- Audit closure
+
+Do not allow approval rules to compromise audit independence.
+
+---
+
+# 106. ESCALATION
+
+Escalate:
+
+- Critical findings
+- Overdue high-risk actions
+- Repeat findings
+- Management disagreement
+- Unresolved evidence requests
+- Significant scope limitations
+
+---
+
+# 107. AUDIT SCOPE LIMITATIONS
+
+If auditors cannot obtain required evidence:
+
+Record:
+
+- Requested evidence
+- Reason unavailable
+- Impact
+- Alternative procedure
+- Limitation
+- Management response
+- Audit conclusion impact
+
+Never hide scope limitations.
+
+---
+
+# 108. MANAGEMENT DISAGREEMENT
+
+Support formal disagreement.
+
+Management may disagree with:
+
+- Finding
+- Severity
+- Recommendation
+
+Record:
+
+- Management position
+- Auditor position
+- Reviewer decision where applicable
+- Escalation
+- Final report treatment
+
+Do not erase the disagreement.
+
+---
+
+# 109. AUDIT OPINION / CONCLUSION
+
+Where an audit methodology requires a conclusion, support configurable outcomes.
+
+Examples:
+
+- Effective
+- Generally Effective
+- Needs Improvement
+- Ineffective
+- Limited Assurance
+- No Conclusion
+
+Do not hard-code terminology that may conflict with the organization's audit methodology.
+
+---
+
+# 110. AUDIT QUALITY REVIEW
+
+Support independent review of:
+
+- Audit planning
+- Evidence
+- Testing
+- Findings
+- Report
+- Closure
+
+Record reviewer and date.
+
+---
+
+# 111. AUDIT HISTORY
+
+Every auditable entity should show:
+
+- Previous audits
+- Findings
+- Actions
+- Repeat findings
+- Control testing
+- Management responses
+- Current status
+
+---
+
+# 112. AUDIT TRAIL
+
+Record:
+
+- Audit created
+- Scope changed
+- Auditor assigned
+- Evidence uploaded
+- Evidence accessed
+- Procedure completed
+- Finding created
+- Finding modified
+- Management response
+- Action changed
+- Validation
+- Closure
+- Report finalized
+- Export
+
+Audit trail must be tamper-resistant.
+
+---
+
+# 113. SECURITY
+
+Enforce:
+
+- Least privilege
+- Role-based access
+- Scope-based access
+- Field-level security
+- Evidence protection
+- Working-paper protection
+- Audit trail
+- Secure APIs
+- Encryption
+- Session security
+- MFA where configured
+
+---
+
+# 114. CONFIDENTIAL AUDITS
+
+Some audits may be highly sensitive.
+
+Support restricted engagements for:
+
+- Fraud investigations
+- Executive matters
+- Security incidents
+- Legal matters
+- Employee investigations
+- Sensitive financial matters
+
+Do not expose restricted audit existence through ordinary search.
+
+---
+
+# 115. FRAUD AUDIT SUPPORT
+
+Support fraud-related audit engagements:
+
+- Allegation
+- Source
+- Investigation
+- Evidence
+- Transactions
+- People
+- Risk
+- Findings
+- Actions
+
+Do not automatically label a person as fraudulent based on an AI or anomaly flag.
+
+---
+
+# 116. INVESTIGATION SEPARATION
+
+Where an investigation is legally sensitive:
+
+Audit must link to Legal/Security/HR as appropriate.
+
+Do not duplicate confidential investigation records unnecessarily.
+
+---
+
+# 117. THIRD-PARTY AUDIT RIGHTS
+
+Where contracts permit audits:
+
+Contract
+
+→ Audit Right
+
+→ Audit Request
+
+→ Engagement
+
+→ Evidence
+
+→ Finding
+
+→ Remediation
+
+Legal owns the contract.
+
+Audit owns the audit engagement.
+
+---
+
+# 118. CUSTOMER / PARTNER AUDIT
+
+Where Click's agreements permit auditing partners:
+
+Support:
+
+- Audit request
+- Scope
+- Evidence
+- Site review
+- Finding
+- Corrective action
+- Follow-up
+
+Do not automatically grant audit access beyond contractual rights.
+
+---
+
+# 119. AUDIT PORTAL
+
+Where appropriate, create controlled external audit access.
+
+External party can:
+
+- Receive request
+- Upload evidence
+- Respond to findings
+- Track actions
+
+They cannot see internal audit notes.
+
+---
+
+# 120. AUDIT CALENDAR
+
+Central calendar showing:
+
+- Planned audits
+- Fieldwork
+- Reviews
+- Reports
+- Follow-ups
+- Control tests
+- External audits
+- Regulatory audits
+
+---
+
+# 121. AUDIT WORK QUEUE
+
+Create:
+
+### My Audits
+
+Assigned engagements.
+
+### My Procedures
+
+Procedures assigned to me.
+
+### My Evidence Requests
+
+Outstanding requests.
+
+### My Findings
+
+Findings I own/review.
+
+### My Follow-ups
+
+Actions requiring validation.
+
+---
+
+# 122. AUDIT DASHBOARD CUSTOMIZATION
+
+Allow authorized users to configure:
+
+- Widgets
+- Filters
+- Saved views
+- Time ranges
+- Business-unit filters
+
+---
+
+# 123. MULTI-ORGANIZATION SUPPORT
+
+Every audit should be scoped to:
+
+- Organization
+- Legal entity
+- Business unit
+- Region
+- Department
+- Location
+
+Do not allow accidental cross-organization access.
+
+---
+
+# 124. CROSS-MODULE RELATIONSHIP MODEL
+
+Audit should link to:
+
+### Risk
+
+Risk → Audit → Finding → Action
+
+### Compliance
+
+Requirement → Control → Audit → Finding
+
+### Security
+
+Asset → Control → Audit → Finding
+
+### Legal
+
+Contract → Audit → Finding
+
+### Procurement
+
+Supplier → Procurement → Audit
+
+### Partners
+
+Partner → Audit → Finding
+
+### Finance
+
+Process → Audit → Finding
+
+### HR
+
+Process → Audit → Finding
+
+### Projects
+
+Project → Audit → Finding
+
+---
+
+# 125. SOURCE-OF-TRUTH RULE
+
+### Audit owns:
+
+- Audit universe
+- Audit plans
+- Audit engagements
+- Audit programs
+- Audit procedures
+- Audit working papers
+- Audit evidence references
+- Audit findings
+- Audit reports
+- Audit conclusions
+- Follow-up validation
+- Audit history
+
+### Risk & Compliance owns:
+
+- Risks
+- Controls
+- Compliance requirements
+- Security governance
+
+### Legal owns:
+
+- Contracts
+- Legal matters
+
+### Finance owns:
+
+- Accounting
+- Financial transactions
+
+### HR owns:
+
+- Employees
+
+### Procurement owns:
+
+- Procurement transactions
+
+### Partners & Suppliers owns:
+
+- External organization relationships
+
+### Operations owns:
+
+- Operational execution
+
+Audit evaluates these records but does not replace their source systems.
+
+---
+
+# 126. IMPORTANT AUDIT INDEPENDENCE RULE
+
+Do not build the system so that:
+
+**Process Owner → Performs Process → Audits Process → Approves Finding → Closes Finding**
+
+without independent review where required.
+
+Audit must preserve independence.
+
+---
+
+# 127. IMPORTANT AUDIT VS SYSTEM AUDIT LOG RULE
+
+Do not confuse:
+
+### System Audit Log
+
+Records:
+
+- Login
+- Data changes
+- API actions
+- Administrative events
+- Security events
+
+with:
+
+### Formal Audit
+
+Evaluates:
+
+- Processes
+- Controls
+- Governance
+- Compliance
+- Operations
+- Risk
+
+The platform audit log is infrastructure.
+
+The Audit module is an assurance function.
+
+Both must exist.
+
+---
+
+# 128. IMPORTANT AUDIT VS COMPLIANCE RULE
+
+Compliance may say:
+
+> "We have a control and evidence."
+
+Audit asks:
+
+> "Is the control appropriately designed, did it operate effectively, and does the evidence support that conclusion?"
+
+Therefore:
+
+**Compliance ≠ Audit**
+
+and:
+
+**Control existence ≠ Control effectiveness**
+
+---
+
+# 129. IMPORTANT AUDIT VS RISK RULE
+
+Risk identifies:
+
+> What could go wrong?
+
+Audit evaluates:
+
+> Are the organization's responses and controls actually working?
+
+Therefore:
+
+**Risk Management ≠ Audit**
+
+---
+
+# 130. IMPORTANT AUDIT VS SECURITY RULE
+
+Security manages:
+
+- Security operations
+- Incidents
+- Vulnerabilities
+- Security controls
+
+Audit independently evaluates whether security governance and controls are effective.
+
+Therefore:
+
+**Security Operations ≠ Security Audit**
+
+---
+
+# 131. PERFORMANCE
+
+Design for:
+
+- Thousands of audits
+- Large evidence repositories
+- Large finding histories
+- Multiple organizations
+- Multiple audit teams
+- Large working-paper datasets
+
+Use:
+
+- Pagination
+- Indexing
+- Search
+- Lazy loading
+- Background processing
+- Efficient APIs
+- Document references
+- Caching where appropriate
+
+---
+
+# 132. RESPONSIVE DESIGN
+
+Desktop:
+
+Full audit workspace.
+
+Tablet:
+
+- Audits
+- Evidence
+- Findings
+- Actions
+- Reviews
+
+Mobile:
+
+- Evidence requests
+- Approvals
+- Findings
+- Follow-ups
+- Notifications
+
+---
+
+# 133. LOADING / EMPTY / ERROR STATES
+
+Every screen must support:
+
+- Loading
+- Empty
+- Error
+- Unauthorized
+- No results
+- Retry
+- Partial data
+
+Never fabricate:
+
+- Audit results
+- Evidence
+- Findings
+- Compliance conclusions
+- Control effectiveness
+
+---
+
+# 134. DEVELOPMENT SEED DATA
+
+Create realistic development data:
+
+- 10+ audit engagements
+- Multiple audit types
+- Annual audit plan
+- Audit universe
+- 20+ procedures
+- Evidence requests
+- Findings
+- Corrective actions
+- Follow-ups
+- External audit
+- Partner audit
+- Supplier audit
+- Security audit
+- Operational audit
+
+Clearly mark seed data as development data.
+
+---
+
+# 135. TESTING
+
+Test:
+
+### Planning
+
+- Audit universe
+- Risk assessment
+- Audit plan
+- Approval
+- Scheduling
+
+### Engagement
+
+- Scope
+- Team
+- Independence
+- Program
+- Procedures
+
+### Fieldwork
+
+- Evidence
+- Requests
+- Testing
+- Sampling
+- Working papers
+
+### Findings
+
+- Creation
+- Severity
+- Management response
+- Action
+- Validation
+- Closure
+
+### Reporting
+
+- Draft
+- Review
+- Management response
+- Final report
+
+### Follow-up
+
+- Action
+- Evidence
+- Validation
+- Reopen
+
+---
+
+# 136. SECURITY ACCEPTANCE TEST
+
+Verify that an unauthorized user cannot access restricted:
+
+- Audits
+- Working papers
+- Evidence
+- Findings
+- Investigation notes
+- External audit records
+
+through:
+
+- URL
+- API
+- Search
+- Notifications
+- Reports
+- Exports
+- AI
+
+---
+
+# 137. INDEPENDENCE ACCEPTANCE TEST
+
+Verify that users cannot improperly:
+
+- Audit their own work
+- Approve their own finding
+- Close their own finding without required validation
+- Modify final reports
+- Alter evidence after finalization
+
+where organizational policy requires separation.
+
+---
+
+# 138. EVIDENCE ACCEPTANCE TEST
+
+Verify:
+
+Evidence Request
+
+→ Submission
+
+→ Review
+
+→ Acceptance/Rejection
+
+→ Procedure
+
+→ Conclusion
+
+is traceable.
+
+---
+
+# 139. FINDING ACCEPTANCE TEST
+
+Verify:
+
+Finding
+
+→ Management Response
+
+→ Corrective Action
+
+→ Evidence
+
+→ Auditor Validation
+
+→ Closure
+
+No automatic closure simply because management marks the action complete.
+
+---
+
+# 140. REPEAT FINDING ACCEPTANCE TEST
+
+If the same issue appears again:
+
+Previous Finding
+
+→ New Audit
+
+→ Similar Finding Detection
+
+→ Repeat Finding
+
+→ Escalation
+
+The system should preserve the historical relationship.
+
+---
+
+# 141. FINAL ACCEPTANCE CRITERIA
+
+The Audit module is complete only when it provides:
+
+- Audit Universe
+- Risk-Based Audit Planning
+- Annual Audit Plan
+- Audit Calendar
+- Audit Engagements
+- Internal Audits
+- External Audits
+- Regulatory Audits
+- Financial Audits
+- Operational Audits
+- IT Audits
+- Security Audits
+- Compliance Audits
+- Partner Audits
+- Supplier Audits
+- Branch Audits
+- Project Audits
+- Auditor Management
+- Independence Management
+- Audit Programs
+- Procedures
+- Evidence Requests
+- Evidence Management
+- Working Papers
+- Interviews
+- Walkthroughs
+- Sampling
+- Data Analytics
+- Control Testing
+- Findings
+- Recommendations
+- Management Responses
+- Corrective Actions
+- Follow-up
+- Validation
+- Reopened Findings
+- Audit Reports
+- Audit Committee Reporting
+- Audit Quality Review
+- Audit Analytics
+- Risk Coverage
+- Control Assurance
+- Compliance Assurance
+- Third-Party Assurance
+- AI Assistance
+- Notifications
+- Approvals
+- Search
+- Security
+- Audit Trail
+- Multi-organization support
+- External auditor access
+- Confidential engagements
+
+---
+
+# 142. FINAL AUDIT GOVERNANCE MODEL
+
+The complete audit lifecycle must be:
+
+**AUDIT UNIVERSE**
+
+↓
+
+**RISK ASSESSMENT**
+
+↓
+
+**AUDIT PLAN**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**AUDIT ENGAGEMENT**
+
+↓
+
+**OBJECTIVE + SCOPE**
+
+↓
+
+**AUDIT PROGRAM**
+
+↓
+
+**FIELDWORK**
+
+↓
+
+**EVIDENCE**
+
+↓
+
+**TESTING**
+
+↓
+
+**FINDINGS**
+
+↓
+
+**MANAGEMENT RESPONSE**
+
+↓
+
+**CORRECTIVE ACTION**
+
+↓
+
+**FOLLOW-UP**
+
+↓
+
+**VALIDATION**
+
+↓
+
+**AUDIT REPORT**
+
+↓
+
+**EXECUTIVE / AUDIT COMMITTEE REPORTING**
+
+↓
+
+**CLOSURE**
+
+↓
+
+**LESSONS LEARNED**
+
+---
+
+# 143. FINAL DESIGN PRINCIPLE
+
+Build Audit as Click's **independent assurance and evaluation layer**.
+
+The system must provide a clear separation:
+
+**Risk asks:**
+"What could go wrong?"
+
+**Compliance asks:**
+"What must we comply with?"
+
+**Security asks:**
+"How do we protect the organization?"
+
+**Audit asks:**
+"Are the governance, controls and processes actually working, and can we prove it?"
+
+The Audit module must therefore provide Click with reliable answers to:
+
+> **What should we audit?**
+
+> **Why should we audit it?**
+
+> **What risks are we covering?**
+
+> **What controls are being tested?**
+
+> **What evidence supports the conclusion?**
+
+> **What did the audit find?**
+
+> **Does management agree?**
+
+> **What corrective action is required?**
+
+> **Has the action actually fixed the problem?**
+
+> **Are findings recurring?**
+
+> **What areas have insufficient audit coverage?**
+
+> **What requires executive or Audit Committee attention?**
+
+The final architecture must preserve **independence, evidence integrity, traceability, confidentiality, risk-based planning, human judgment and clear separation of duties** throughout the entire audit lifecycle.

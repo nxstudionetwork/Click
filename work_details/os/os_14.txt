@@ -1,0 +1,2930 @@
+# Click Business OS — Locations & Branches
+
+## 1. MODULE OBJECTIVE
+
+Build a complete, enterprise-grade **Locations & Branches** module for Click Business OS.
+
+This module must be the centralized **master and management layer for Click's physical, geographic, operational, commercial and organizational locations**.
+
+It must manage:
+
+- Locations
+- Branches
+- Offices
+- Headquarters
+- Regional offices
+- Warehouses
+- Distribution centers
+- Service centers
+- Retail locations
+- Pickup points
+- Drop-off points
+- Partner-operated locations
+- Click-operated locations
+- Facilities
+- Operational sites
+- Service areas
+- Territories
+- Geographic coverage
+- Location hierarchy
+- Location status
+- Location capabilities
+- Operating hours
+- Holiday schedules
+- Contact information
+- Location managers
+- Facilities
+- Capacity
+- Readiness
+- Opening/closing lifecycle
+- Temporary closures
+- Relocations
+- Expansion
+- Consolidation
+- Decommissioning
+- Location performance references
+- Location documents
+- Location compliance
+- Location risks
+- Location assets references
+- Location services
+- Location relationships
+- Location permissions
+- Location analytics
+
+This is **not merely an address book**.
+
+It is the enterprise **Location Master + Branch Management system**.
+
+---
+
+# 2. MOST IMPORTANT ARCHITECTURAL PRINCIPLE
+
+The Locations & Branches module answers:
+
+> **Where does Click operate, where can Click provide services, what exists at each place, who is responsible for it, what can happen there, and what is the current status of that place?**
+
+It does NOT answer:
+
+- Who is the employee? → People & HR
+- Who can access the system? → Identity & Access
+- What work is happening today? → Operations
+- What stock exists? → Inventory & Warehouse
+- What shipments are moving? → Supply Chain & Logistics
+- What was purchased? → Procurement
+- What is the accounting impact? → Finance
+- What customer relationship exists? → Customer / CRM
+- What was sold? → Sales & Commerce
+- Who is the external partner? → Partners & Suppliers
+- What support case exists? → Customer Support
+
+Locations & Branches provides the **place master and location context** to all of those modules.
+
+---
+
+# 3. INSPECT THE EXISTING SYSTEM FIRST
+
+Before implementing this module:
+
+Inspect the entire existing Click Business OS.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- API layer
+- Routing
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization hierarchy
+- People & HR
+- Finance
+- Procurement
+- Inventory & Warehouse
+- Supply Chain & Logistics
+- Partners & Suppliers
+- Sales & Commerce
+- Customer / CRM
+- Marketing
+- Customer Support
+- Operations
+- Documents
+- Notifications
+- Search
+- Audit
+- Analytics
+- AI
+- Existing address/location models
+- Existing branch models
+- Existing geographic models
+- Existing maps/geocoding integrations
+
+Then determine whether any location/branch functionality already exists.
+
+### Critical rule
+
+If a location master already exists:
+
+**extend and improve it instead of creating a second location system.**
+
+Do not create:
+
+- Duplicate location tables
+- Duplicate branch tables
+- Duplicate address tables
+- Duplicate country/state/city master
+- Duplicate organization hierarchy
+- Duplicate manager identity
+- Duplicate operating hours
+- Duplicate facility records
+
+Reuse existing architecture.
+
+---
+
+# 4. LOCATION VS BRANCH
+
+These must be clearly distinguished.
+
+## Location
+
+A **Location** is the broader concept of a physical/geographic place.
+
+Examples:
+
+- Office
+- Warehouse
+- Distribution center
+- Service center
+- Retail store
+- Pickup point
+- Drop-off point
+- Facility
+- Factory
+- Hub
+- Partner location
+- Field site
+
+## Branch
+
+A **Branch** is a business/organizational operating unit established at a location.
+
+A branch may have:
+
+- Branch ID
+- Branch name
+- Location
+- Manager
+- Department/team
+- Services
+- Operating hours
+- Capacity
+- Commercial capability
+- Operational capability
+- Status
+- Financial responsibility references
+
+Therefore:
+
+**Location ≠ Branch**
+
+A physical location may exist without being a branch.
+
+A branch must be associated with a location.
+
+---
+
+# 5. LOCATION MASTER
+
+Create one centralized Location Master.
+
+Each location should have:
+
+- Location ID
+- Location code
+- Name
+- Display name
+- Location type
+- Parent location where applicable
+- Organization
+- Business unit
+- Region
+- Country
+- State/province
+- District/county
+- City
+- Area/locality
+- Postal code
+- Address
+- Latitude
+- Longitude
+- Time zone
+- Language/locale
+- Contact information
+- Status
+- Effective date
+- Closure date where applicable
+- Owner
+- Responsible team
+- Manager reference
+- Capabilities
+- Services
+- Facilities
+- Operating hours
+- Holiday calendar
+- Capacity
+- Documents
+- Compliance information
+- Risk information
+- Notes
+- Audit history
+
+---
+
+# 6. LOCATION TYPES
+
+Do not hard-code only "branch".
+
+Support configurable location types such as:
+
+### Corporate
+- Headquarters
+- Corporate Office
+- Regional Office
+- Area Office
+- Administrative Office
+
+### Commerce
+- Retail Store
+- Showroom
+- Click Store
+- Pickup Point
+- Drop-off Point
+- Dark Store
+- Fulfillment Point
+
+### Logistics
+- Warehouse
+- Distribution Center
+- Fulfillment Center
+- Hub
+- Cross-Dock
+- Sorting Center
+- Delivery Station
+
+### Services
+- Service Center
+- Customer Service Center
+- Repair Center
+- Installation Center
+- Experience Center
+
+### Operations
+- Operations Center
+- Field Office
+- Control Center
+- Facility
+
+### Partner
+- Partner Location
+- Partner Store
+- Partner Restaurant
+- Partner Service Location
+- Partner Pickup Location
+
+### Other
+- Temporary Site
+- Event Site
+- Project Site
+- Remote Site
+
+Administrators should be able to configure additional types.
+
+---
+
+# 7. LOCATION HIERARCHY
+
+Support a flexible geographic and organizational hierarchy.
+
+Example:
+
+Organization
+→ Country
+→ State
+→ Region
+→ District
+→ City
+→ Area
+→ Location
+→ Branch
+→ Operational Area
+
+Do not force every business location to use every level.
+
+The hierarchy must be configurable.
+
+---
+
+# 8. ORGANIZATIONAL HIERARCHY VS GEOGRAPHIC HIERARCHY
+
+Keep these concepts separate.
+
+### Organizational hierarchy
+
+Organization
+→ Business Unit
+→ Region
+→ Department
+→ Team
+→ Branch
+
+### Geographic hierarchy
+
+Country
+→ State
+→ District
+→ City
+→ Area
+→ Location
+
+A branch can belong to an organizational region while physically existing in a different geographic classification.
+
+Do not confuse:
+
+- Organizational Region
+- Geographic Region
+
+---
+
+# 9. MULTI-ORGANIZATION SUPPORT
+
+Every location must belong to an appropriate organization/business context.
+
+Support:
+
+- Multiple organizations
+- Business units
+- Legal entities where relevant
+- Geographic regions
+- Multiple brands
+- Shared locations
+
+A shared facility may support multiple business units.
+
+Do not assume one location equals one legal entity.
+
+---
+
+# 10. LOCATION OWNERSHIP
+
+Every location should have an explicit ownership/operating model.
+
+Examples:
+
+- Click-owned
+- Click-leased
+- Click-operated
+- Partner-owned
+- Partner-operated
+- Third-party operated
+- Shared
+- Temporary
+- Government/public facility where legally applicable
+
+Do not assume:
+
+> Location = Click-owned property.
+
+This distinction is extremely important for Click.
+
+---
+
+# 11. LOCATION RELATIONSHIPS
+
+Support relationships such as:
+
+- Owned by
+- Operated by
+- Managed by
+- Leased by
+- Used by
+- Serves
+- Supports
+- Parent of
+- Child of
+- Near
+- Assigned to
+- Supplies
+- Receives from
+- Connected to
+
+Example:
+
+Click
+→ operates
+→ Partner-owned location
+
+or:
+
+Click
+→ leases
+→ warehouse
+→ operated by Click
+
+---
+
+# 12. BRANCH MASTER
+
+Each branch should contain:
+
+- Branch ID
+- Branch code
+- Branch name
+- Location ID
+- Organization
+- Business unit
+- Branch type
+- Branch manager reference
+- Department/team
+- Services
+- Capabilities
+- Operating hours
+- Holiday calendar
+- Capacity
+- Customer-facing status
+- Operational status
+- Commercial status
+- Contact information
+- Effective date
+- Opening date
+- Temporary closure date
+- Permanent closure date
+- Documents
+- Compliance
+- Risk
+- Notes
+- Audit history
+
+---
+
+# 13. BRANCH STATUS
+
+Support:
+
+- Planned
+- Under Setup
+- Ready for Launch
+- Active
+- Temporarily Closed
+- Suspended
+- Under Renovation
+- Relocating
+- Consolidating
+- Decommissioning
+- Closed
+- Archived
+
+Do not delete historical branches simply because they are closed.
+
+---
+
+# 14. LOCATION STATUS
+
+Separate location status from branch status.
+
+Location:
+
+- Planned
+- Active
+- Restricted
+- Temporarily Unavailable
+- Under Maintenance
+- Under Renovation
+- Closed
+- Decommissioned
+- Archived
+
+A location may remain active while a branch operating there is temporarily closed.
+
+---
+
+# 15. BRANCH LIFECYCLE
+
+Support:
+
+Planning
+→ Site Identification
+→ Evaluation
+→ Approval
+→ Acquisition/Lease
+→ Setup
+→ Compliance
+→ Technology Setup
+→ Operational Readiness
+→ Launch Approval
+→ Open
+→ Active
+→ Expansion/Modification
+→ Relocation/Consolidation
+→ Closure
+→ Decommission
+→ Archive
+
+---
+
+# 16. NEW BRANCH CREATION
+
+A new branch should not immediately become Active.
+
+Workflow:
+
+Branch Proposal
+→ Business Review
+→ Location Validation
+→ Financial Review
+→ Operational Review
+→ Compliance Review
+→ Technology Readiness
+→ Procurement/Facilities
+→ Final Approval
+→ Setup
+→ Readiness Check
+→ Launch Approval
+→ Active
+
+Use the centralized approval engine.
+
+---
+
+# 17. BRANCH PROPOSAL
+
+Support:
+
+- Proposed name
+- Proposed location
+- Business purpose
+- Business unit
+- Target area
+- Expected demand
+- Required services
+- Required capacity
+- Required staff reference
+- Required equipment reference
+- Required inventory reference
+- Estimated investment reference
+- Operating model
+- Partner involvement
+- Risks
+- Expected launch date
+- Business justification
+
+Finance owns financial accounting.
+
+Operations owns operational readiness.
+
+---
+
+# 18. LOCATION EVALUATION
+
+Support site evaluation.
+
+Criteria may include:
+
+- Geographic coverage
+- Customer accessibility
+- Demand
+- Competition
+- Service availability
+- Transport accessibility
+- Partner availability
+- Infrastructure
+- Utilities
+- Internet/connectivity
+- Safety
+- Regulatory considerations
+- Parking
+- Loading/unloading capability
+- Expansion potential
+- Operational suitability
+
+Allow configurable scoring.
+
+---
+
+# 19. SITE COMPARISON
+
+When evaluating multiple candidate locations, support:
+
+Candidate A
+vs
+Candidate B
+vs
+Candidate C
+
+Compare:
+
+- Cost reference
+- Demand
+- Coverage
+- Accessibility
+- Capacity
+- Risk
+- Competition
+- Operational feasibility
+- Partner availability
+- Expected utilization
+
+AI may assist with analysis but must not independently approve a location.
+
+---
+
+# 20. LOCATION ADDRESS
+
+Use a structured address.
+
+Support:
+
+- Address line 1
+- Address line 2
+- Landmark
+- Area
+- City
+- District
+- State
+- Country
+- Postal code
+- Latitude
+- Longitude
+- Time zone
+
+Do not store only one unstructured address string.
+
+---
+
+# 21. GEOGRAPHIC DATA
+
+Support:
+
+- Coordinates
+- Geocoding
+- Reverse geocoding
+- Service radius
+- Service polygon where appropriate
+- Delivery zone reference
+- Coverage area
+- Nearby locations
+
+Use centralized geographic services where available.
+
+Do not create duplicate map/geocoding infrastructure if the platform already has one.
+
+---
+
+# 22. SERVICE AREAS
+
+A branch/location may serve:
+
+- Specific postal codes
+- Cities
+- Areas
+- Radius
+- Custom geographic polygon
+- Delivery zones
+- Service territories
+
+A branch's physical location and service area are different concepts.
+
+---
+
+# 23. LOCATION CAPABILITIES
+
+Each location should define capabilities.
+
+Examples:
+
+- Customer service
+- Retail sales
+- Pickup
+- Drop-off
+- Delivery dispatch
+- Food preparation
+- Service delivery
+- Repairs
+- Installation
+- Storage
+- Fulfillment
+- Returns
+- Training
+- Events
+- Partner onboarding
+
+Capabilities must be configurable.
+
+---
+
+# 24. SERVICES AVAILABLE AT LOCATION
+
+A location may support multiple Click services.
+
+Example:
+
+Location A:
+
+- Food pickup
+- Parcel drop-off
+- Customer support
+- Service booking
+
+Location B:
+
+- Pharmacy pickup
+- Delivery
+- Returns
+
+Do not assume every branch supports every Click service.
+
+---
+
+# 25. SERVICE AVAILABILITY
+
+For every service/location relationship define:
+
+- Service
+- Active/inactive
+- Start date
+- End date
+- Operating hours
+- Capacity
+- Service area
+- Restrictions
+- Required resources
+
+Sales & Commerce owns commercial availability/pricing.
+
+Operations owns operational readiness/capacity.
+
+---
+
+# 26. OPERATING HOURS
+
+Support:
+
+- Standard hours
+- Day-specific hours
+- Seasonal hours
+- Holiday hours
+- Special event hours
+- Temporary closure
+- Emergency closure
+
+Example:
+
+Monday:
+09:00–18:00
+
+Saturday:
+10:00–16:00
+
+Sunday:
+Closed
+
+---
+
+# 27. MULTIPLE OPERATING SCHEDULES
+
+A single location may have different schedules for:
+
+- Customer service
+- Pickup
+- Delivery
+- Warehouse
+- Administration
+- Support
+- Food preparation
+- Returns
+
+Do not force one opening/closing time for the whole location.
+
+---
+
+# 28. HOLIDAY CALENDAR
+
+Support:
+
+- Country holidays
+- State holidays
+- Company holidays
+- Location-specific holidays
+- Special closures
+
+Use centralized holiday data where available.
+
+---
+
+# 29. TIME ZONE
+
+Every location should have a time zone.
+
+All time-sensitive workflows should respect the location's time zone where applicable.
+
+This is important for:
+
+- Operating hours
+- Bookings
+- Service availability
+- SLA
+- Staff scheduling
+- Notifications
+- Reports
+
+---
+
+# 30. LOCATION CONTACTS
+
+Support:
+
+- Main phone
+- Email
+- Emergency contact
+- Operations contact
+- Manager
+- Support contact
+
+Do not create duplicate employee identities.
+
+Contacts should reference centralized identity/person records where appropriate.
+
+---
+
+# 31. LOCATION MANAGER
+
+A branch may have:
+
+- Branch Manager
+- Assistant Manager
+- Operations Manager
+- Facility Manager
+- Regional Manager
+
+These are role assignments, not new employee records.
+
+HR remains the employee source of truth.
+
+---
+
+# 32. TEMPORARY LOCATIONS
+
+Support temporary operational sites.
+
+Examples:
+
+- Event site
+- Festival site
+- Temporary warehouse
+- Pop-up store
+- Project office
+- Seasonal facility
+
+Set:
+
+- Start date
+- End date
+- Responsible owner
+- Capabilities
+- Operating hours
+- Closure plan
+
+---
+
+# 33. POP-UP / TEMPORARY BRANCHES
+
+Support temporary branches without polluting permanent branch records.
+
+Lifecycle:
+
+Planned
+→ Setup
+→ Active
+→ Closure
+→ Archived
+
+Historical transactions should remain linked to the location/branch record.
+
+---
+
+# 34. LOCATION FACILITIES
+
+Track facilities associated with a location.
+
+Examples:
+
+- Building
+- Floor
+- Room
+- Counter
+- Loading bay
+- Parking
+- Storage area
+- Customer area
+- Staff area
+- Kitchen
+- Service desk
+- Security area
+
+Do not confuse:
+
+Location
+≠
+Facility
+≠
+Warehouse
+≠
+Storage Location
+
+---
+
+# 35. BUILDING / FLOOR / ROOM
+
+Where relevant:
+
+Location
+→ Building
+→ Floor
+→ Area
+→ Room
+
+Support multiple buildings at one site.
+
+---
+
+# 36. OPERATIONAL AREAS
+
+A branch may have internal operational areas.
+
+Examples:
+
+- Front desk
+- Pickup counter
+- Packing area
+- Loading area
+- Returns area
+- Customer waiting area
+- Service area
+
+Operations can use these areas for execution.
+
+---
+
+# 37. WAREHOUSE RELATIONSHIP
+
+A warehouse may be a location.
+
+But:
+
+**Location is the master physical place.**
+
+**Inventory & Warehouse manages stock and warehouse execution.**
+
+Do not create inventory quantities in Locations & Branches.
+
+Example:
+
+Location:
+Click Hyderabad Fulfillment Center
+
+Inventory:
+Warehouse
+→ Zones
+→ Bins
+→ Stock
+
+Locations & Branches only stores the location context and relationship.
+
+---
+
+# 38. STORAGE LOCATION DISTINCTION
+
+Do not confuse:
+
+- Physical Location
+- Branch
+- Warehouse
+- Storage Location
+- Bin
+
+These represent different levels.
+
+Example:
+
+Location
+→ Hyderabad Fulfillment Center
+
+Warehouse
+→ WH-HYD-01
+
+Storage Area
+→ Finished Goods
+
+Bin
+→ A-01-02
+
+Inventory quantity belongs to Inventory & Warehouse.
+
+---
+
+# 39. ASSET RELATIONSHIP
+
+A location may have assets.
+
+Examples:
+
+- Computers
+- POS devices
+- Refrigerators
+- Generators
+- CCTV
+- Printers
+- Vehicles
+- Equipment
+- Furniture
+
+Asset Management should remain the source of truth for asset lifecycle.
+
+Locations & Branches stores the association:
+
+Asset
+→ Located at
+→ Location
+
+---
+
+# 40. FACILITY MANAGEMENT
+
+Where appropriate, support:
+
+- Facility requests
+- Maintenance requests
+- Cleaning
+- Security
+- Utilities
+- Repairs
+- Inspection
+- Facility incidents
+
+If a dedicated Facilities Management module exists later, integrate with it rather than duplicating it.
+
+---
+
+# 41. LOCATION READINESS
+
+Every new location should have a readiness checklist.
+
+Categories:
+
+### Physical
+- Building ready
+- Utilities ready
+- Furniture
+- Safety
+- Signage
+
+### Technology
+- Internet
+- Devices
+- POS
+- Network
+- Security systems
+
+### Operations
+- SOPs
+- Staff/resource readiness
+- Capacity
+- Operating hours
+
+### Commercial
+- Services configured
+- Catalog readiness
+- Pricing integration
+- Payment capability
+
+### Inventory
+- Required stock readiness reference
+
+### Compliance
+- Required licenses
+- Certifications
+- Inspections
+
+### Customer
+- Customer support readiness
+- Communication details
+- Accessibility
+
+---
+
+# 42. READINESS SCORE
+
+Calculate:
+
+- Physical readiness
+- Technology readiness
+- Operational readiness
+- Compliance readiness
+- Commercial readiness
+- Inventory readiness
+- Customer readiness
+
+Overall:
+
+Not Ready
+→ At Risk
+→ Ready with Conditions
+→ Ready
+→ Approved for Launch
+
+Do not mark a branch Active merely because the database record exists.
+
+---
+
+# 43. BRANCH OPENING
+
+Opening workflow:
+
+Setup Complete
+→ Readiness Review
+→ Manager Confirmation
+→ Operations Review
+→ Compliance Confirmation
+→ Final Approval
+→ Open
+
+Record:
+
+- Opening date
+- Opening time
+- Approver
+- Readiness evidence
+
+---
+
+# 44. BRANCH CLOSURE
+
+Support temporary and permanent closure.
+
+## Temporary
+
+Active
+→ Closure Requested
+→ Approved
+→ Temporarily Closed
+→ Reopening Planned
+→ Reopened
+
+## Permanent
+
+Active
+→ Closure Proposal
+→ Impact Review
+→ Approval
+→ Customer/Partner Communication
+→ Asset Handling
+→ Inventory Handling
+→ Contract Review
+→ Employee Transition
+→ Financial Closure
+→ Decommission
+→ Archived
+
+Do not physically delete the branch.
+
+---
+
+# 45. BRANCH RELOCATION
+
+Support:
+
+Current Branch
+→ Relocation Proposal
+→ New Site
+→ Approval
+→ Setup
+→ Readiness
+→ Customer Communication
+→ Cutover
+→ Old Site Closure
+
+Historical records must retain the old location.
+
+---
+
+# 46. BRANCH CONSOLIDATION
+
+Support merging operational coverage.
+
+Example:
+
+Branch A
++
+Branch B
+→
+Regional Branch
+
+Do not merge historical records destructively.
+
+Preserve historical branch identities.
+
+---
+
+# 47. LOCATION MERGER
+
+If two physical records were accidentally created for the same place:
+
+Use controlled duplicate resolution.
+
+Do not simply delete one.
+
+Workflow:
+
+Duplicate Detected
+→ Review
+→ Confirm
+→ Merge
+→ Preserve IDs/history
+→ Redirect references
+→ Audit
+
+---
+
+# 48. LOCATION DUPLICATE DETECTION
+
+Detect possible duplicates based on:
+
+- Address
+- Coordinates
+- Name
+- Phone
+- Organization
+- Location type
+
+Require authorized review before merge.
+
+---
+
+# 49. LOCATION RELATIONSHIP WITH OPERATIONS
+
+Operations uses the Location Master.
+
+Example:
+
+Location
+→ Branch
+→ Operational Schedule
+→ Daily Operations
+→ Tasks
+→ Incidents
+
+Operations owns operational execution.
+
+Locations & Branches owns the place master.
+
+---
+
+# 50. LOCATION RELATIONSHIP WITH HR
+
+HR owns:
+
+- Employee
+- Employment
+- Attendance
+- Leave
+- Compensation
+
+Locations & Branches stores:
+
+- Employee's assigned branch/location reference
+- Manager assignment reference
+
+Do not duplicate employee records.
+
+---
+
+# 51. LOCATION RELATIONSHIP WITH FINANCE
+
+Finance owns:
+
+- Accounting
+- Cost centers
+- Payments
+- Financial reporting
+
+Locations & Branches may reference:
+
+- Cost center
+- Profit center
+- Financial responsibility unit
+- Budget responsibility
+
+Do not create accounting records here.
+
+---
+
+# 52. LOCATION RELATIONSHIP WITH PROCUREMENT
+
+Procurement may use a location as:
+
+- Delivery location
+- Receiving location
+- Operational requirement location
+- Branch requesting purchase
+
+Procurement owns purchase lifecycle.
+
+---
+
+# 53. LOCATION RELATIONSHIP WITH INVENTORY
+
+Inventory uses location context for:
+
+- Warehouse
+- Stock
+- Receiving
+- Storage
+- Transfers
+
+Inventory owns stock quantities and movements.
+
+---
+
+# 54. LOCATION RELATIONSHIP WITH SUPPLY CHAIN
+
+Supply Chain uses locations as:
+
+- Origin
+- Destination
+- Pickup point
+- Drop-off point
+- Distribution center
+- Hub
+- Service area
+
+Supply Chain owns shipment execution.
+
+---
+
+# 55. LOCATION RELATIONSHIP WITH PARTNERS
+
+A partner may operate at:
+
+- Partner location
+- Restaurant
+- Shop
+- Service center
+- Pickup location
+
+Partners & Suppliers owns the partner organization.
+
+Locations & Branches owns the physical location record and relationship.
+
+Do not make every partner location a Click branch.
+
+---
+
+# 56. LOCATION RELATIONSHIP WITH SALES & COMMERCE
+
+Sales & Commerce may use:
+
+- Branch
+- Store
+- Sales location
+- Pickup location
+- Service location
+
+for:
+
+- Sales channels
+- Availability
+- Commercial coverage
+- Order routing
+
+Sales & Commerce owns the commercial transaction.
+
+---
+
+# 57. LOCATION RELATIONSHIP WITH CRM
+
+CRM may show:
+
+- Customer's preferred location
+- Service location
+- Branch interaction
+- Customer visit
+- Customer service coverage
+
+CRM owns the customer relationship.
+
+---
+
+# 58. LOCATION RELATIONSHIP WITH CUSTOMER SUPPORT
+
+Support may reference:
+
+- Branch
+- Service center
+- Pickup location
+- Incident location
+
+Support owns the support case.
+
+---
+
+# 59. LOCATION RELATIONSHIP WITH MARKETING
+
+Marketing may use location information for:
+
+- Local campaigns
+- Geographic targeting
+- Branch promotions
+- Store launches
+- Regional campaigns
+
+Marketing owns campaign execution.
+
+---
+
+# 60. LOCATION SERVICE COVERAGE
+
+Support a matrix:
+
+| Location | Service | Status | Hours | Capacity | Coverage |
+|---|---|---|---|---|---|
+
+This allows Click to determine:
+
+- What services exist here?
+- When are they available?
+- How much capacity exists?
+- What area do they serve?
+
+---
+
+# 61. BRANCH CAPACITY
+
+Track configurable capacity:
+
+- Customers/day
+- Orders/day
+- Services/day
+- Pickup orders/hour
+- Delivery orders/hour
+- Storage capacity reference
+- Staff capacity reference
+- Service slots
+
+Actual inventory capacity remains with Inventory/Warehouse.
+
+Actual workforce availability remains with HR/Operations.
+
+---
+
+# 62. LOCATION SERVICEABILITY
+
+Determine whether a location can support a service based on:
+
+- Service enabled
+- Operating hours
+- Capacity
+- Required resources
+- Required compliance
+- Geographic coverage
+- Temporary closure
+- Partner availability
+
+Do not expose a service simply because the location exists.
+
+---
+
+# 63. LOCATION BLACKOUTS
+
+Support:
+
+- Temporary service suspension
+- Maintenance window
+- Holiday closure
+- Emergency closure
+- Capacity blackout
+- Restricted service
+
+Example:
+
+Branch active
+
+but:
+
+Food pickup
+→ temporarily unavailable
+
+Other services remain active.
+
+---
+
+# 64. LOCATION ACCESSIBILITY
+
+Track accessibility features where applicable:
+
+- Wheelchair access
+- Accessible entrance
+- Accessible restroom
+- Parking
+- Lift/elevator
+- Signage
+- Customer assistance
+
+Do not infer accessibility from location type.
+
+---
+
+# 65. SAFETY INFORMATION
+
+Where appropriate:
+
+- Emergency exits
+- Fire safety status
+- Emergency contact
+- Safety inspection
+- Safety equipment reference
+- Incident history reference
+
+Sensitive security information must be access-controlled.
+
+---
+
+# 66. COMPLIANCE
+
+Support location compliance records such as:
+
+- Required licenses
+- Permits
+- Certifications
+- Inspection dates
+- Expiry dates
+- Responsible owner
+- Documents
+- Renewal status
+
+Do not treat this as legal advice.
+
+Legal/compliance modules remain authoritative for legal obligations.
+
+---
+
+# 67. DOCUMENTS
+
+Location documents may include:
+
+- Lease documents
+- Property documents
+- Licenses
+- Permits
+- Insurance documents
+- Inspection reports
+- Floor plans
+- Safety documents
+- Utility documents
+- Operating agreements
+
+Use the centralized Documents system.
+
+Do not create a separate document storage system.
+
+---
+
+# 68. LOCATION EXPIRY MONITORING
+
+Track:
+
+- Lease expiry
+- License expiry
+- Permit expiry
+- Certification expiry
+- Inspection due
+- Insurance expiry
+
+Generate notifications before expiry.
+
+---
+
+# 69. LOCATION RISK
+
+Track risks such as:
+
+- Lease expiry
+- Regulatory issue
+- Capacity constraint
+- Safety issue
+- Infrastructure issue
+- Security issue
+- Partner dependency
+- Low utilization
+- High operating cost reference
+- Geographic concentration
+
+Risk scoring should be configurable.
+
+---
+
+# 70. LOCATION UTILIZATION
+
+Track operational utilization:
+
+- Capacity
+- Actual usage
+- Peak usage
+- Average usage
+- Idle capacity
+
+Do not calculate financial profitability here unless Finance provides the authoritative financial data.
+
+---
+
+# 71. BRANCH PERFORMANCE
+
+Display operational indicators:
+
+- Orders
+- Services
+- Customers served
+- SLA
+- Capacity utilization
+- Operational incidents
+- Quality
+- Customer satisfaction reference
+- Availability
+- Downtime
+
+Financial metrics should come from Finance/Sales & Commerce.
+
+---
+
+# 72. LOCATION COMPARISON
+
+Allow authorized users to compare:
+
+Branch A
+vs
+Branch B
+vs
+Branch C
+
+Metrics:
+
+- Service volume
+- Utilization
+- SLA
+- Quality
+- Availability
+- Incidents
+- Customer activity
+- Operational performance
+
+Use source systems rather than duplicate data.
+
+---
+
+# 73. LOCATION MAP
+
+Create a map-based view.
+
+Show:
+
+- Locations
+- Branches
+- Warehouses
+- Service centers
+- Partner locations where authorized
+- Coverage areas
+- Status
+- Service availability
+
+Use existing map infrastructure if available.
+
+---
+
+# 74. MAP FILTERS
+
+Support:
+
+- Location type
+- Branch status
+- Service
+- Region
+- City
+- Organization
+- Operating status
+- Capacity
+- Coverage
+
+---
+
+# 75. LOCATION SEARCH
+
+Global search should support:
+
+- Location ID
+- Location code
+- Branch ID
+- Branch code
+- Name
+- City
+- State
+- Postal code
+- Location type
+- Service
+- Manager
+
+Search must respect permissions.
+
+---
+
+# 76. LOCATION 360
+
+Create a Location 360 page.
+
+Tabs:
+
+### Overview
+Basic location information.
+
+### Organization
+Business unit, region, responsible teams.
+
+### Address
+Structured geographic information.
+
+### Branches
+Branches at the location.
+
+### Services
+Services available.
+
+### Operations
+Operational status and activities.
+
+### Facilities
+Buildings/areas.
+
+### Assets
+Asset references.
+
+### Inventory
+Inventory/warehouse links.
+
+### Partners
+Partner relationships.
+
+### Compliance
+Licenses and inspections.
+
+### Documents
+Location documents.
+
+### Performance
+Operational metrics.
+
+### Incidents
+Relevant incidents.
+
+### History
+Timeline.
+
+---
+
+# 77. BRANCH 360
+
+Create a Branch 360 page.
+
+Tabs:
+
+- Overview
+- Organization
+- Location
+- Manager
+- Services
+- Operating Hours
+- Capacity
+- Operations
+- Employees Reference
+- Assets Reference
+- Inventory Reference
+- Partners
+- Compliance
+- Documents
+- Performance
+- Incidents
+- Activity
+- History
+
+---
+
+# 78. LOCATION TIMELINE
+
+Record:
+
+- Created
+- Approved
+- Opened
+- Modified
+- Service enabled
+- Service disabled
+- Manager changed
+- Temporary closure
+- Reopened
+- Relocated
+- Consolidated
+- Closed
+- Archived
+
+Every important change should be auditable.
+
+---
+
+# 79. BRANCH MANAGER ASSIGNMENT
+
+Manager assignment should support:
+
+- Effective date
+- End date
+- Primary manager
+- Acting manager
+- Backup manager
+
+Do not overwrite historical management assignments.
+
+---
+
+# 80. TEMPORARY ACTING MANAGER
+
+Support:
+
+Manager unavailable
+→ Acting manager assigned
+→ Effective period
+→ Automatic expiry
+
+Use centralized identity and permissions.
+
+Do not permanently grant permissions simply because someone is acting manager.
+
+---
+
+# 81. LOCATION PERMISSIONS
+
+Use Identity & Access.
+
+Permissions may include:
+
+- View location
+- Create location
+- Edit location
+- Approve location
+- Manage services
+- Manage operating hours
+- Manage branch
+- Manage closure
+- Manage compliance
+- Manage documents
+- View performance
+- Export location data
+- Manage geographic coverage
+
+Scope:
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Location
+- Branch
+
+---
+
+# 82. SEGREGATION OF DUTIES
+
+Important actions may require separation:
+
+Location Creator
+≠
+Location Approver
+
+Branch Proposal Creator
+≠
+Final Approver
+
+Closure Requester
+≠
+Closure Approver
+
+Compliance Record Creator
+≠
+Final Compliance Reviewer
+
+Configure through centralized permissions and approval workflows.
+
+---
+
+# 83. LOCATION CHANGE CONTROL
+
+Sensitive changes require controlled workflows.
+
+Examples:
+
+- Legal address
+- Location ownership
+- Branch status
+- Operating hours
+- Service activation
+- Service deactivation
+- Manager assignment
+- Closure
+- Relocation
+- Geographic coverage
+
+Use approval where appropriate.
+
+---
+
+# 84. ADDRESS CHANGE
+
+A location address change must:
+
+1. Create change request
+2. Validate address
+3. Check dependent services
+4. Check logistics implications
+5. Check customer impact
+6. Check compliance
+7. Approve
+8. Update master
+9. Notify dependent systems
+10. Audit
+
+Do not simply edit an address and lose the previous value.
+
+---
+
+# 85. LOCATION VERSION HISTORY
+
+Maintain history for:
+
+- Address
+- Hours
+- Services
+- Ownership
+- Operating model
+- Manager
+- Capacity
+- Status
+
+Historical transactions must continue to show the context that existed at the time.
+
+---
+
+# 86. LOCATION EVENTS
+
+Support events such as:
+
+- LocationCreated
+- LocationApproved
+- LocationUpdated
+- LocationActivated
+- LocationSuspended
+- LocationClosed
+- LocationReopened
+- BranchCreated
+- BranchOpened
+- BranchClosed
+- BranchRelocated
+- ServiceEnabled
+- ServiceDisabled
+- OperatingHoursChanged
+- ManagerChanged
+
+Use the centralized event architecture.
+
+---
+
+# 87. NOTIFICATIONS
+
+Use centralized notifications for:
+
+- New location approval
+- Branch launch
+- Compliance expiry
+- Lease expiry
+- Inspection due
+- Service activation
+- Temporary closure
+- Reopening
+- Manager change
+- Critical location incident
+- Readiness failure
+
+---
+
+# 88. AI FEATURES
+
+Use the shared Click AI system.
+
+AI may assist with:
+
+- Site comparison
+- Location demand analysis
+- Coverage gap analysis
+- Branch performance summaries
+- Utilization analysis
+- Closure risk
+- Expansion suggestions
+- Service coverage recommendations
+- Location clustering
+- Duplicate detection
+- Address validation
+- Readiness summaries
+- Compliance expiry summaries
+- Operational risk identification
+
+AI must NOT independently:
+
+- Approve a new branch
+- Close a branch
+- Change ownership
+- Change legal address
+- Change permissions
+- Approve compliance
+- Make financial commitments
+- Modify accounting
+- Override operating policy
+
+AI recommendation ≠ approval.
+
+---
+
+# 89. LOCATION EXPANSION ANALYSIS
+
+Support:
+
+Current Coverage
+→ Coverage Gap
+→ Candidate Area
+→ Candidate Location
+→ Evaluation
+→ Approval
+→ Launch
+
+Analyze:
+
+- Existing coverage
+- Demand
+- Service gap
+- Nearby branches
+- Capacity
+- Partner presence
+- Logistics feasibility
+- Competition
+- Operational risk
+
+---
+
+# 90. LOCATION NETWORK VIEW
+
+Create an enterprise network view:
+
+Country
+→ Region
+→ City
+→ Location
+→ Branch
+→ Services
+
+Allow drill-down.
+
+---
+
+# 91. BRANCH NETWORK
+
+Show:
+
+- Active branches
+- Planned branches
+- Temporarily closed
+- Under setup
+- High-performing
+- At-risk
+- Low-utilization
+- New
+- Closing
+
+---
+
+# 92. LOCATION CONCENTRATION
+
+Identify over-concentration.
+
+Example:
+
+Too many Click locations in one city
+while another region has no coverage.
+
+AI may highlight this as an expansion opportunity.
+
+---
+
+# 93. LOCATION DEPENDENCY
+
+Track dependencies:
+
+Location
+→ Services
+→ Partners
+→ Inventory
+→ Logistics
+→ Employees
+→ Technology
+→ Customers
+
+If a location closes, show impacted services and dependent operations.
+
+---
+
+# 94. CLOSURE IMPACT ANALYSIS
+
+Before permanent closure, generate:
+
+- Services affected
+- Customers affected
+- Orders affected
+- Partners affected
+- Inventory affected
+- Shipments affected
+- Employees affected
+- Contracts affected
+- Operational dependencies
+- Alternative locations
+
+Do not automatically close anything based on the analysis.
+
+---
+
+# 95. LOCATION OPENING CHECKLIST
+
+Example:
+
+### Corporate
+- Organization assigned
+- Business unit assigned
+- Manager assigned
+
+### Physical
+- Premises ready
+- Utilities
+- Security
+- Signage
+
+### Technology
+- Internet
+- Systems
+- Devices
+- Access
+
+### Operations
+- SOP
+- Staff/resource readiness
+- Capacity
+- Hours
+
+### Commerce
+- Services enabled
+- Catalog integration
+- Payment readiness
+
+### Compliance
+- Required documents
+- Licenses
+- Inspections
+
+### Customer
+- Contact information
+- Support readiness
+- Customer communication
+
+---
+
+# 96. LOCATION CLOSING CHECKLIST
+
+Example:
+
+- Customer communication
+- Service shutdown
+- Order handling
+- Inventory handling
+- Asset handling
+- Partner communication
+- Employee transition
+- Contract review
+- Compliance closure
+- Financial review
+- Security
+- Data/technology shutdown
+- Final inspection
+- Archive
+
+Each action should be owned by the appropriate module.
+
+Locations & Branches coordinates the lifecycle.
+
+---
+
+# 97. MULTI-BRAND / MULTI-SERVICE SUPPORT
+
+A single physical location may host:
+
+- Multiple Click services
+- Multiple business units
+- Multiple brands
+- Partner services
+
+Do not assume:
+
+One location = one service.
+
+---
+
+# 98. SHARED LOCATION
+
+Support:
+
+Location
+→ Shared by Business Unit A
+→ Shared by Business Unit B
+→ Shared by Partner
+
+Each relationship must specify:
+
+- Purpose
+- Effective period
+- Responsibility
+- Service
+- Access
+
+---
+
+# 99. LOCATION COST CENTER REFERENCE
+
+Allow association with:
+
+- Cost center
+- Profit center
+- Business unit
+- Financial entity
+
+Finance owns the actual financial records.
+
+---
+
+# 100. LOCATION REPORTING
+
+Provide reports:
+
+### Location Master
+- Total locations
+- Active
+- Closed
+- Planned
+
+### Branch Network
+- Branches by region
+- Branches by city
+- Branches by type
+
+### Service Coverage
+- Services by location
+- Coverage gaps
+
+### Operational
+- Availability
+- Capacity
+- Utilization
+- Incidents
+
+### Compliance
+- Expiring documents
+- Inspection status
+
+### Expansion
+- Planned locations
+- Candidate sites
+- Launch readiness
+
+---
+
+# 101. LOCATION ANALYTICS
+
+Support:
+
+- Location count
+- Branch count
+- Growth
+- Openings
+- Closures
+- Relocations
+- Service coverage
+- Capacity
+- Utilization
+- Downtime
+- Operational incidents
+- Service availability
+
+Financial analytics should be sourced from Finance.
+
+---
+
+# 102. LOCATION DATA QUALITY
+
+Implement validation for:
+
+- Duplicate address
+- Invalid postal code
+- Missing country/state relationship
+- Invalid coordinates
+- Duplicate branch code
+- Missing organization
+- Missing location type
+- Invalid operating hours
+- Overlapping effective dates
+- Closed location receiving new assignments
+- Inactive service being exposed
+
+---
+
+# 103. LOCATION MASTER GOVERNANCE
+
+Every location should have:
+
+- Unique ID
+- Unique code where required
+- Owner
+- Status
+- Effective date
+- Source
+- Created by
+- Approved by where required
+- Last updated
+- Audit history
+
+---
+
+# 104. LOCATION CODE
+
+Create stable identifiers.
+
+Example:
+
+Location:
+LOC-HYD-0001
+
+Branch:
+BR-HYD-0001
+
+Do not use the name as the primary key.
+
+Names may change.
+
+IDs should remain stable.
+
+---
+
+# 105. HISTORICAL DATA
+
+Never destroy historical location context.
+
+If:
+
+Branch A
+→ becomes
+Branch B
+
+historical records must still identify Branch A when that was the relevant branch.
+
+---
+
+# 106. LOCATION DELETION POLICY
+
+Do not hard-delete locations that have:
+
+- Orders
+- Transactions
+- Inventory
+- Shipments
+- Support cases
+- Employees
+- Partners
+- Documents
+- Audit records
+- Financial references
+
+Use:
+
+- Inactive
+- Closed
+- Archived
+- Deprecated
+
+instead.
+
+---
+
+# 107. SECURITY
+
+Protect:
+
+- Lease documents
+- Property documents
+- Security information
+- Emergency information
+- Financial references
+- Internal facility details
+- Restricted location data
+
+Use field-level and document-level permissions where necessary.
+
+---
+
+# 108. SEARCH SECURITY
+
+Verify that restricted locations cannot appear through:
+
+- Search
+- Global search
+- API
+- Direct URL
+- Reports
+- Exports
+- Notifications
+- AI
+
+---
+
+# 109. API ARCHITECTURE
+
+Create centralized APIs for:
+
+- Location CRUD
+- Branch CRUD
+- Location hierarchy
+- Services
+- Operating hours
+- Coverage
+- Status
+- Readiness
+- Closure
+- Relocation
+- Manager assignment
+- Documents
+- Compliance
+- Analytics
+
+Reuse the existing API architecture.
+
+Do not create isolated frontend-only location logic.
+
+---
+
+# 110. INTEGRATION EVENTS
+
+Other modules should be able to consume location events.
+
+Examples:
+
+LocationCreated
+LocationActivated
+LocationClosed
+BranchOpened
+BranchClosed
+ServiceEnabled
+ServiceDisabled
+OperatingHoursChanged
+LocationRelocated
+
+---
+
+# 111. PERFORMANCE
+
+Design for:
+
+- Thousands of locations
+- Large branch networks
+- Multiple organizations
+- Multiple services
+- Geographic queries
+- Large historical records
+
+Use:
+
+- Pagination
+- Indexed queries
+- Server-side filtering
+- Caching
+- Efficient geospatial queries
+- Lazy loading
+- Background processing
+
+---
+
+# 112. MOBILE READINESS
+
+Location managers and field teams should be able to access:
+
+- Location profile
+- Branch profile
+- Opening checklist
+- Closing checklist
+- Incidents
+- Operating hours
+- Service status
+- Readiness
+- Contact information
+
+from mobile where appropriate.
+
+---
+
+# 113. OFFLINE READINESS
+
+For appropriate field/location workflows:
+
+- Cache limited required information
+- Support offline checklists
+- Capture evidence
+- Sync when online
+- Handle conflicts
+- Audit synchronization
+
+Do not cache unrestricted sensitive information.
+
+---
+
+# 114. DEVELOPMENT SEED DATA
+
+If development seed data is required, create realistic examples:
+
+### Corporate
+- Headquarters
+- Regional office
+
+### Commerce
+- Retail branch
+- Pickup point
+
+### Logistics
+- Warehouse
+- Fulfillment center
+- Hub
+
+### Services
+- Service center
+
+### Partner
+- Partner-operated location
+
+Include different statuses:
+
+- Active
+- Planned
+- Temporarily Closed
+- Under Setup
+- Closed
+
+Clearly mark development data.
+
+---
+
+# 115. TESTING
+
+### Location
+
+Test:
+
+- Create
+- Edit
+- Approve
+- Activate
+- Suspend
+- Close
+- Reopen
+- Archive
+
+### Branch
+
+Test:
+
+- Create
+- Assign location
+- Assign manager
+- Configure services
+- Configure hours
+- Launch
+- Temporarily close
+- Reopen
+- Relocate
+- Close
+
+### Geographic
+
+Test:
+
+- Address validation
+- Coordinates
+- Coverage
+- Duplicate detection
+
+### Readiness
+
+Test:
+
+- Checklist
+- Dependencies
+- Approval
+- Launch
+
+### Integration
+
+Test:
+
+Locations
+→ Operations
+
+Locations
+→ HR
+
+Locations
+→ Finance
+
+Locations
+→ Procurement
+
+Locations
+→ Inventory
+
+Locations
+→ Supply Chain
+
+Locations
+→ Partners
+
+Locations
+→ Sales
+
+Locations
+→ CRM
+
+Locations
+→ Support
+
+without duplicate master records.
+
+---
+
+# 116. SECURITY TESTING
+
+Test:
+
+- Unauthorized location access
+- Unauthorized branch access
+- Cross-organization access
+- Cross-region access
+- Direct URL bypass
+- API bypass
+- Search leakage
+- Export leakage
+- AI leakage
+- Notification leakage
+
+All permissions must be enforced server-side.
+
+---
+
+# 117. ACCEPTANCE CRITERIA
+
+Locations & Branches is complete only when:
+
+- Central Location Master exists.
+- Branch Master exists.
+- Location and Branch are clearly distinguished.
+- Location hierarchy exists.
+- Geographic hierarchy exists.
+- Organizational hierarchy integration exists.
+- Location types exist.
+- Ownership/operating model exists.
+- Location status exists.
+- Branch status exists.
+- Location lifecycle exists.
+- Branch lifecycle exists.
+- New branch workflow exists.
+- Site evaluation exists.
+- Site comparison exists.
+- Structured addresses exist.
+- Coordinates exist.
+- Service areas exist.
+- Location capabilities exist.
+- Service availability exists.
+- Operating hours exist.
+- Holiday calendars exist.
+- Location managers exist.
+- Temporary locations exist.
+- Branch relocation exists.
+- Branch consolidation exists.
+- Closure workflows exist.
+- Location readiness exists.
+- Opening checklists exist.
+- Closing checklists exist.
+- Facility relationships exist.
+- Asset relationships exist.
+- Warehouse relationships exist.
+- Inventory integration exists.
+- Supply Chain integration exists.
+- Operations integration exists.
+- HR integration exists.
+- Finance integration exists.
+- Procurement integration exists.
+- Partner integration exists.
+- Sales integration exists.
+- CRM integration exists.
+- Customer Support integration exists.
+- Marketing integration exists.
+- Compliance support exists.
+- Document integration exists.
+- Location 360 exists.
+- Branch 360 exists.
+- Map view exists.
+- Location search exists.
+- Location analytics exists.
+- Location network view exists.
+- Coverage analysis exists.
+- Closure impact analysis exists.
+- Duplicate detection exists.
+- Audit history exists.
+- Permissions exist.
+- Segregation of duties exists.
+- AI assistance exists with proper restrictions.
+- Mobile readiness exists.
+- Performance is scalable.
+- Historical records are preserved.
+- No duplicate master systems are created.
+
+---
+
+# 118. MOST IMPORTANT SOURCE-OF-TRUTH RULE
+
+The following boundaries are mandatory:
+
+### Locations & Branches owns:
+
+**Where the business exists and operates.**
+
+It owns:
+
+- Location master
+- Branch master
+- Geographic location context
+- Location hierarchy
+- Branch lifecycle
+- Location lifecycle
+- Location type
+- Ownership/operating model
+- Location capabilities
+- Service-location relationships
+- Operating hours
+- Location status
+- Branch status
+- Location readiness
+- Location coverage
+- Location relationships
+
+### Operations owns:
+
+**What work is happening there.**
+
+### Inventory owns:
+
+**What stock exists there.**
+
+### Supply Chain owns:
+
+**What goods are moving between places.**
+
+### HR owns:
+
+**Which employees work there and their employment records.**
+
+### Finance owns:
+
+**The accounting and financial impact of the location.**
+
+### Procurement owns:
+
+**What is purchased for the location.**
+
+### Partners & Suppliers owns:
+
+**Which external organizations are associated with the location.**
+
+### Sales & Commerce owns:
+
+**What is commercially sold there.**
+
+### CRM owns:
+
+**Customer relationships associated with the location.**
+
+---
+
+# 119. MOST IMPORTANT CLICK RULE
+
+**A location is not automatically a Click branch.**
+
+A physical place may be:
+
+- Click-owned
+- Click-operated
+- Partner-owned
+- Partner-operated
+- Leased
+- Shared
+- Third-party operated
+- Temporary
+
+Likewise:
+
+**A partner location is not automatically a Click location.**
+
+And:
+
+**A branch is not automatically a warehouse.**
+
+And:
+
+**A warehouse is not automatically a branch.**
+
+And:
+
+**A location does not automatically own inventory.**
+
+The system must explicitly model these relationships.
+
+---
+
+# 120. FINAL DESIGN PRINCIPLE
+
+Build Locations & Branches as the **central physical/geographic/business-place foundation of Click Business OS**.
+
+Every other module should be able to ask:
+
+> **Where did this happen?**
+
+and receive one consistent, authoritative location/branch record.
+
+Operations can then ask:
+
+> **What is happening there?**
+
+Inventory can ask:
+
+> **What stock is there?**
+
+Supply Chain can ask:
+
+> **What is moving to/from there?**
+
+HR can ask:
+
+> **Which employees are assigned there?**
+
+Sales can ask:
+
+> **What is being sold there?**
+
+CRM can ask:
+
+> **Which customers interact with that location?**
+
+Finance can ask:
+
+> **What financial activity is attributable to that location?**
+
+Partners can ask:
+
+> **Which external organizations operate there?**
+
+This separation must remain intact throughout the implementation.

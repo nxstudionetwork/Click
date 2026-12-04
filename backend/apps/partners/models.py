@@ -84,6 +84,11 @@ class Partner(BaseModel):
     business_name = models.CharField(max_length=150, blank=True)
     is_available = models.BooleanField(default=False, help_text="Partner-controlled online/open toggle (later phases).")
     profile_completed_at = models.DateTimeField(null=True, blank=True)
+    capabilities = models.JSONField(
+        null=True, blank=True, default=None,
+        help_text="Capability keys Click has granted (see catalog.py). Empty = the category's default capabilities apply. "
+                  "Staff set an explicit list to grant or revoke; partners can never change it.",
+    )
 
     class Meta:
         ordering = ["-created_at"]
@@ -125,7 +130,10 @@ class PartnerProfile(BaseModel):
     email = models.EmailField(max_length=254, blank=True)
     description = models.CharField(max_length=500, blank=True)
     details = models.JSONField(default=dict, blank=True, help_text="Category-specific fields, validated against the category schema.")
-    logo_url = models.URLField(blank=True)
+    logo_url = models.CharField(max_length=300, blank=True, help_text="Uploaded logo (media path URL) or an https link.")
+    cover_url = models.CharField(max_length=300, blank=True, help_text="Cover photo shown on the partner's public page.")
+    business_phone = models.CharField(max_length=20, blank=True, help_text="Public business phone (optional).")
+    website = models.URLField(blank=True)
 
 
 class PartnerAddress(BaseModel):
@@ -186,3 +194,173 @@ class PartnerStatusEvent(BaseModel):
 
     class Meta:
         ordering = ["created_at"]
+
+
+# --- Operations (Partner Home) -----------------------------------------------------------------
+# Links from a partner to the customer-facing records it operates. Customers keep ordering from a Store and booking
+# a Venue's shows exactly as before; these tables only say which partner runs them, so Partner Home, the Business OS
+# and the Customer App all read one shared model. Staff create the link (Django admin today, Business OS later).
+
+class PartnerStore(BaseModel):
+    """A storefront (restaurant, grocery, retail) operated by this partner. One store has exactly one operator."""
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="store_links")
+    store = models.OneToOneField("stores.Store", on_delete=models.CASCADE, related_name="partner_link")
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.partner} → {self.store}"
+
+
+class PartnerVenue(BaseModel):
+    """A venue (cinema, theatre, arena) operated by this partner; its shows and bookings appear on Partner Home."""
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="venue_links")
+    venue = models.OneToOneField("bookings.Venue", on_delete=models.CASCADE, related_name="partner_link")
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.partner} → {self.venue}"
+
+
+class PartnerAvailabilityEvent(BaseModel):
+    """Append-only log of every online/open toggle. Online time and Business OS availability reports derive from it."""
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="availability_events")
+    is_available = models.BooleanField()
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    note = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        ordering = ["created_at"]
+        indexes = [models.Index(fields=["partner", "created_at"], name="partners_avail_recent_idx")]
+
+
+class PartnerNotification(BaseModel):
+    """In-app notification for a partner (new work, cancellations, verification). Push channels fan out later."""
+
+    class Category(models.TextChoices):
+        WORK = "work", "New work"
+        UPDATE = "update", "Work update"
+        ACCOUNT = "account", "Account"
+        PAYMENT = "payment", "Payment"
+        SYSTEM = "system", "System"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="notifications")
+    category = models.CharField(max_length=12, choices=Category.choices)
+    title = models.CharField(max_length=120)
+    body = models.CharField(max_length=300, blank=True)
+    link_path = models.CharField(max_length=200, blank=True, help_text="Partner App route, e.g. /work?view=new.")
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["partner", "-created_at"], name="partners_notif_recent_idx"),
+            models.Index(fields=["partner"], condition=Q(read_at__isnull=True), name="partners_notif_unread_idx"),
+        ]
+
+
+class PartnerDocument(BaseModel):
+    """
+    A verification document the partner provided (keys come from the category's `documents` in catalog.py).
+    Click staff verify or reject it (Business OS / admin). A verified document whose expiry has passed counts as
+    expired: for a required document that blocks operating (e.g. a driver can't go online with an expired licence).
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Waiting for review"
+        VERIFIED = "verified", "Verified"
+        REJECTED = "rejected", "Rejected"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="documents")
+    key = models.SlugField(max_length=40)
+    number = models.CharField(max_length=40, blank=True, help_text="Document number as printed.")
+    expires_on = models.DateField(null=True, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    review_note = models.CharField(max_length=200, blank=True)
+    submitted_at = models.DateTimeField()
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["key"]
+        constraints = [models.UniqueConstraint(fields=["partner", "key"], name="partners_document_unique")]
+
+    def __str__(self) -> str:
+        return f"{self.partner} · {self.key}"
+
+
+# --- Account: changes Click inspects, payouts, settings -----------------------------------------------------------
+
+class PartnerChangeRequest(BaseModel):
+    """
+    An edit of something customers rely on (profile, address, category details, payout account). The live record
+    doesn't change until Click inspects and approves it in the Business OS (Approvals, policy partners.profile_change
+    or partners.payout_change); then it's applied in one transaction.
+    """
+
+    class Kind(models.TextChoices):
+        PROFILE = "profile", "Business profile"
+        PAYOUT = "payout", "Payout account"
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "In inspection"
+        APPROVED = "approved", "Approved"
+        REJECTED = "rejected", "Not approved"
+        CHANGES_REQUESTED = "changes_requested", "Changes requested"
+        WITHDRAWN = "withdrawn", "Withdrawn"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="change_requests")
+    kind = models.CharField(max_length=8, choices=Kind.choices)
+    changes = models.JSONField(default=dict, help_text="{field: {old, new}}; sensitive values are stored masked here.")
+    payload = models.JSONField(default=dict, help_text="What gets applied on approval (sensitive values encrypted).")
+    status = models.CharField(max_length=18, choices=Status.choices, default=Status.PENDING)
+    approval = models.ForeignKey("workflows.ApprovalRequest", on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    submitted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    review_note = models.CharField(max_length=500, blank=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["partner", "kind"], condition=Q(status="pending"),
+                                               name="partners_one_pending_change_per_kind")]
+
+
+class PartnerPayoutAccount(BaseModel):
+    """Where Click pays the partner's settlements. The account number is encrypted at rest and only shown masked."""
+
+    class Method(models.TextChoices):
+        BANK = "bank", "Bank account"
+        UPI = "upi", "UPI"
+
+    partner = models.ForeignKey(Partner, on_delete=models.CASCADE, related_name="payout_accounts")
+    method = models.CharField(max_length=4, choices=Method.choices)
+    holder_name = models.CharField(max_length=120)
+    bank_name = models.CharField(max_length=120, blank=True)
+    account_number_enc = models.TextField(blank=True)
+    last4 = models.CharField(max_length=4, blank=True)
+    ifsc = models.CharField(max_length=11, blank=True)
+    upi_id = models.CharField(max_length=80, blank=True)
+    is_active = models.BooleanField(default=True, help_text="The account Click pays into. Replaced ones stay for history.")
+    verified_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["partner"], condition=Q(is_active=True), name="partners_one_active_payout_account")]
+
+    def masked(self) -> str:
+        return f"{self.bank_name or 'Bank'} ····{self.last4}" if self.method == self.Method.BANK else self.upi_id
+
+
+class PartnerSettings(BaseModel):
+    """The partner's own preferences (never business rules: those are Click's)."""
+
+    partner = models.OneToOneField(Partner, on_delete=models.CASCADE, related_name="settings")
+    notify = models.JSONField(default=dict, blank=True, help_text="{category: bool} for in-app notification categories.")
+    email_summary = models.BooleanField(default=False, help_text="Weekly summary email to the business email.")
+    sound = models.BooleanField(default=True, help_text="Play a sound for new work while the app is open.")
+    language = models.CharField(max_length=8, default="en")

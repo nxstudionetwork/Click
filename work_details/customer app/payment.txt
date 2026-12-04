@@ -1,0 +1,1386 @@
+# CLICK. CUSTOMER APP — PAYMENTS PAGE
+## FULL PRODUCTION IMPLEMENTATION
+
+Build the **Payments** page of the Click. Customer App as a complete, premium, production-quality payment management and transaction experience.
+
+Payments must become the customer's central place to:
+
+- Manage payment methods
+- Add/remove payment methods
+- Select a default payment method
+- Pay for Click. services
+- View payment activity
+- View transaction details
+- Track refunds
+- Handle failed payments
+- View payment status
+- Access invoices/receipts where supported
+- Understand charges from Food, Ride, Shop, Parcel, Services and other Click. features
+
+This must NOT be a basic "saved cards" page.
+
+It should feel like a **premium financial control center inside Click.**
+
+---
+
+# 1. FIRST — INSPECT EXISTING CLICK. PROJECT
+
+Before making changes, inspect:
+
+- Customer App
+- routing
+- Profile
+- Home
+- Explore
+- Food
+- Ride
+- Shop
+- Parcel
+- Services
+- Cart/Checkout
+- Orders
+- Wallet
+- Rewards
+- Firebase authentication
+- Django backend
+- PostgreSQL database
+- existing payment integration
+- payment models
+- transaction models
+- refund system
+- order/payment relationships
+- notifications
+- support
+- shared components
+- design system
+
+Reuse existing architecture.
+
+Do NOT create duplicate:
+
+- payment systems
+- wallet systems
+- transaction systems
+- checkout systems
+- API clients
+- authentication
+- customer identity
+- notification systems
+
+If a payment architecture already exists, extend it correctly instead of replacing it.
+
+---
+
+# 2. CORE PAYMENT PRINCIPLE
+
+Click. Payments should follow:
+
+**Customer → Payment Method → Payment Intent/Transaction → Click. Service → Order/Booking → Payment Status**
+
+Every payment must have a real backend record.
+
+Never treat a frontend "Payment Successful" screen as proof that money was actually received.
+
+The backend/payment provider must determine the authoritative payment status.
+
+---
+
+# 3. PAGE DESIGN — UNIQUE STYLE
+
+Do NOT copy the layout of Home, Food, Shop, Parcel or Services.
+
+Payments should feel like a **premium digital finance dashboard**.
+
+Use:
+
+- deep graphite / charcoal
+- dark premium surfaces
+- subtle blue/cyan financial accents
+- restrained violet/indigo highlights
+- soft glass cards
+- elegant gradients
+- subtle depth
+- clean typography
+- professional financial icons
+- smooth transitions
+
+Avoid excessive gradients or flashy banking effects.
+
+The page should feel:
+
+**Secure + premium + clear + trustworthy.**
+
+---
+
+# 4. PAGE HEADER
+
+Use the existing Click. design language.
+
+Header:
+
+**Payments**
+
+Supporting line:
+
+**"Pay simply. Track everything."**
+
+or an equally strong Click. payment tagline.
+
+Provide a back button if Payments is opened from Profile/Explore.
+
+Do not add the normal Home search bar.
+
+---
+
+# 5. PAYMENT OVERVIEW
+
+At the top show a compact financial overview.
+
+Possible cards:
+
+### Available Payment Methods
+
+Number of active methods.
+
+### Pending Payments
+
+Only if actual pending transactions exist.
+
+### Refunds
+
+Only show actual pending/processed refunds.
+
+Do NOT show fake balances or fake transaction counts.
+
+---
+
+# 6. PRIMARY PAYMENT ACTIONS
+
+Create a premium quick-action area:
+
+### Add Payment Method
+
+### View Transactions
+
+### Refunds
+
+### Payment Help
+
+Each must navigate to a real working flow.
+
+---
+
+# 7. SAVED PAYMENT METHODS
+
+Create a major section:
+
+## Your Payment Methods
+
+Support the payment methods actually implemented by Click.
+
+Examples may include:
+
+- UPI
+- Credit Card
+- Debit Card
+- Click Wallet
+- Other supported methods
+
+Do NOT display a method merely because it is visually designed.
+
+Only show methods genuinely supported by the backend/payment provider.
+
+---
+
+# 8. PAYMENT METHOD CARD
+
+Each saved payment method should show only safe information.
+
+For card:
+
+**Visa •••• 4821**
+
+or equivalent masked format.
+
+Show:
+
+- card type/network
+- last four digits
+- expiry if appropriate
+- default status
+- payment method status
+
+Never display:
+
+- full card number
+- CVV
+- sensitive payment credentials
+
+For UPI:
+
+Show a properly masked/approved identifier where supported.
+
+---
+
+# 9. DEFAULT PAYMENT METHOD
+
+Allow the customer to choose:
+
+**Default payment method**
+
+Example:
+
+✓ UPI
+
+Card
+
+Wallet
+
+The selected default should be stored server-side where appropriate.
+
+Do not rely only on localStorage.
+
+---
+
+# 10. ADD PAYMENT METHOD
+
+Create a premium add-payment-method flow.
+
+Example:
+
+**Add payment method**
+
+Options:
+
+UPI
+
+Debit/Credit Card
+
+Wallet / supported Click method
+
+Other supported method
+
+The actual implementation must use the legitimate payment provider/tokenization flow.
+
+Do NOT store raw card details in Click.'s PostgreSQL database.
+
+Do NOT store CVV.
+
+Do NOT create fake payment methods.
+
+---
+
+# 11. CARD SECURITY
+
+If cards are supported:
+
+Use payment-provider tokenization.
+
+Store only appropriate provider references/tokens and safe metadata.
+
+Never store:
+
+- CVV
+- PIN
+- full card number
+- raw payment credentials
+
+Follow PCI/security requirements applicable to the selected payment provider.
+
+---
+
+# 12. REMOVE PAYMENT METHOD
+
+Allow customers to remove eligible saved methods.
+
+Before removing:
+
+Show confirmation.
+
+If the method is the only available payment method:
+
+Explain the consequence clearly.
+
+Prevent removal if backend rules require another valid method.
+
+The frontend must call the backend.
+
+Do not simply hide the card locally.
+
+---
+
+# 13. PAYMENT METHOD VERIFICATION
+
+Where required:
+
+Use the payment provider's verification flow.
+
+For UPI or card verification, do not create a fake OTP/payment verification system.
+
+Use the legitimate provider flow.
+
+---
+
+# 14. TRANSACTIONS
+
+Create a major section:
+
+## Recent Payments
+
+Show real transaction records.
+
+Each transaction should include:
+
+Service icon
+
+Service name
+
+Example:
+
+Food Order
+
+Ride
+
+Shop Order
+
+Parcel
+
+Service Booking
+
+Wallet
+
+Other Click service
+
+Date/time
+
+Amount
+
+Status
+
+---
+
+# 15. TRANSACTION STATUS
+
+Use clear status indicators:
+
+### Successful
+Payment completed.
+
+### Pending
+Payment is still being processed.
+
+### Failed
+Payment did not complete.
+
+### Refunded
+Money returned.
+
+### Partially Refunded
+Part of the amount returned.
+
+### Cancelled
+Payment/order was cancelled.
+
+### Disputed
+Only where an actual dispute exists.
+
+Do not invent statuses.
+
+---
+
+# 16. TRANSACTION DETAILS PAGE
+
+When a customer opens a transaction, show:
+
+Transaction ID
+
+Payment date/time
+
+Service
+
+Order/booking ID
+
+Payment method
+
+Amount
+
+Taxes/fees where applicable
+
+Discount
+
+Total
+
+Payment status
+
+Refund status if applicable
+
+Receipt/invoice if available
+
+Support option
+
+Example:
+
+**Food Order**
+
+Order ID: CLK-ORD-XXXX
+
+Payment ID: PAY-XXXX
+
+Amount: ₹XXX
+
+Method: UPI
+
+Status: Successful
+
+Do not expose sensitive provider credentials.
+
+---
+
+# 17. TRANSACTION → SERVICE CONNECTION
+
+Every payment should connect to its source.
+
+Examples:
+
+Food payment → Food Order
+
+Ride payment → Ride
+
+Shop payment → Shopping Order
+
+Parcel payment → Parcel
+
+Services payment → Service Booking
+
+Shows payment → Show/Ticket Booking
+
+Wallet transaction → Wallet
+
+This should be clickable where the underlying feature exists.
+
+Do not create disconnected payment records.
+
+---
+
+# 18. SEARCH + FILTER
+
+Add a transaction search/filter system.
+
+Search:
+
+Order ID
+
+Transaction ID
+
+Service name
+
+Merchant/provider where supported
+
+Filters:
+
+All
+
+Food
+
+Ride
+
+Shop
+
+Parcel
+
+Services
+
+Shows
+
+Wallet
+
+Other
+
+Status:
+
+Successful
+
+Pending
+
+Failed
+
+Refunded
+
+Date:
+
+Today
+
+7 days
+
+30 days
+
+Custom range
+
+Use backend pagination/filtering for large transaction histories.
+
+---
+
+# 19. PAYMENT HISTORY
+
+Create a full transaction history page.
+
+Use a clean financial timeline/list.
+
+Each record should be compact but informative.
+
+Example:
+
+**₹499**
+
+Food
+
+Today, 7:42 PM
+
+UPI ••••1234
+
+✓ Paid
+
+Do not overload each row with unnecessary information.
+
+---
+
+# 20. REFUNDS
+
+Create a dedicated:
+
+## Refunds
+
+Show actual refunds.
+
+For each refund:
+
+Original transaction
+
+Refund amount
+
+Refund date
+
+Reason/source
+
+Refund status
+
+Payment method
+
+Expected completion information only if supplied by the payment provider.
+
+Statuses:
+
+Requested
+
+Processing
+
+Completed
+
+Failed
+
+Do not claim a refund has been processed if the provider has not confirmed it.
+
+---
+
+# 21. REFUND DETAIL
+
+Opening a refund should show:
+
+Original payment
+
+Original order
+
+Refund amount
+
+Refund status
+
+Refund ID
+
+Requested time
+
+Processed time where available
+
+Payment method
+
+Support
+
+Do not fabricate refund IDs.
+
+---
+
+# 22. FAILED PAYMENTS
+
+Create a proper failed-payment experience.
+
+When a payment fails:
+
+Show:
+
+**Payment couldn't be completed**
+
+Explain the reason when safely available.
+
+Actions:
+
+**Try Again**
+
+**Change Payment Method**
+
+**Contact Support**
+
+Do not create duplicate orders when retrying.
+
+The retry mechanism must use the same underlying order/payment architecture correctly.
+
+---
+
+# 23. PENDING PAYMENTS
+
+For pending payments:
+
+Show:
+
+**Payment processing**
+
+Do not allow the user to repeatedly pay and accidentally create duplicate transactions.
+
+Provide:
+
+Check Status
+
+View Order
+
+Contact Support
+
+The backend must use idempotency/payment-state protection.
+
+---
+
+# 24. DUPLICATE PAYMENT PROTECTION
+
+This is critical.
+
+Implement proper idempotency for payment creation.
+
+If the customer:
+
+- taps Pay multiple times
+- loses network
+- refreshes
+- returns from a payment provider
+- retries
+
+do NOT accidentally create multiple successful payments for one order.
+
+Use backend idempotency/payment intent mechanisms.
+
+---
+
+# 25. PAYMENT CALLBACK / WEBHOOK HANDLING
+
+Where the payment provider supports callbacks/webhooks:
+
+The backend must verify payment status server-side.
+
+Do not trust:
+
+`success=true`
+
+from the frontend.
+
+Payment provider confirmation should update:
+
+Payment
+
+→ Transaction
+
+→ Order/Booking
+
+correctly.
+
+Webhook processing should be idempotent.
+
+---
+
+# 26. CHECKOUT CONNECTION
+
+Payments must integrate with every existing Click. checkout flow.
+
+For:
+
+Food
+
+Shop
+
+Parcel
+
+Services
+
+Shows/Tickets
+
+other applicable services
+
+At checkout:
+
+Select payment method
+
+→ payment provider/payment intent
+
+→ authentication if required
+
+→ payment result
+
+→ backend verification
+
+→ order confirmation
+
+The Payments page must manage methods without breaking checkout.
+
+---
+
+# 27. WALLET CONNECTION
+
+If Click. Wallet already exists:
+
+Payments should connect to it correctly.
+
+Show:
+
+Wallet payment
+
+Wallet top-up
+
+Wallet debit
+
+Wallet refund
+
+Wallet adjustment
+
+as appropriate.
+
+Do NOT duplicate wallet logic.
+
+Wallet balance must come from the authoritative backend.
+
+---
+
+# 28. REWARDS CONNECTION
+
+If rewards can be used toward payments:
+
+Clearly show:
+
+Reward redemption
+
+Discount
+
+Points used
+
+Remaining points
+
+Only use real reward data.
+
+Do not create fake rewards discounts.
+
+---
+
+# 29. OFFERS / COUPONS
+
+If a payment includes a discount:
+
+Transaction detail should show:
+
+Subtotal
+
+Discount
+
+Coupon/offer
+
+Taxes/fees
+
+Final amount
+
+Do not hide important pricing.
+
+---
+
+# 30. RECEIPTS / INVOICES
+
+Where the underlying service provides an invoice/receipt:
+
+Allow:
+
+**View Receipt**
+
+**Download Receipt**
+
+Use the existing backend/document architecture.
+
+Do not generate fake invoices.
+
+Receipt must contain accurate:
+
+- order ID
+- transaction ID
+- merchant/service
+- date
+- amount
+- taxes where applicable
+- payment method
+- payment status
+
+---
+
+# 31. PAYMENT SECURITY CENTER
+
+Add a small section:
+
+## Payment Security
+
+Show useful information such as:
+
+- Payment methods are protected.
+- Sensitive card information is not stored directly by Click. where tokenized payment providers are used.
+- Payment activity is monitored.
+- Customer support is available for suspicious transactions.
+
+Do not make unsupported security claims.
+
+---
+
+# 32. UNAUTHORIZED / SUSPICIOUS PAYMENT
+
+Allow the customer to report a transaction:
+
+**Report a payment**
+
+Options:
+
+- I don't recognize this payment
+- Wrong amount
+- Charged twice
+- Refund missing
+- Other issue
+
+Create a real support/dispute workflow.
+
+Do not automatically reverse a payment from the frontend.
+
+---
+
+# 33. SUPPORT
+
+Connect to the existing Click. Help & Support system.
+
+Payment-specific support categories:
+
+- Payment failed
+- Payment pending
+- Charged twice
+- Refund missing
+- Wrong amount
+- Payment method issue
+- Unauthorized payment
+- Invoice/receipt issue
+- Other
+
+Do not create a separate support backend.
+
+---
+
+# 34. NOTIFICATIONS
+
+Connect payments to the existing notification system.
+
+Examples:
+
+Payment successful
+
+Payment pending
+
+Payment failed
+
+Refund initiated
+
+Refund completed
+
+Payment method added
+
+Payment method removed
+
+Suspicious payment alert
+
+Only trigger notifications from actual backend events.
+
+---
+
+# 35. BUDDY INTEGRATION
+
+Buddy can help customers understand payment activity.
+
+Examples:
+
+"Show my recent payments."
+
+"Did my food payment go through?"
+
+"Where is my refund?"
+
+"Which payment method did I use for my last ride?"
+
+Buddy should retrieve actual backend data.
+
+Buddy must never:
+
+- invent transactions
+- invent refunds
+- reveal another customer's information
+- make financial decisions without confirmation
+- silently make a payment
+
+For payment execution, customer confirmation remains mandatory.
+
+---
+
+# 36. CUSTOMER IDENTITY + AUTHORIZATION
+
+Use:
+
+Firebase authentication
+
+→ Firebase UID/token
+
+→ Django authentication
+
+→ Customer
+
+→ PostgreSQL payment records
+
+Every payment/transaction query must be scoped to the authenticated customer.
+
+Never trust:
+
+`customer_id`
+
+from the frontend.
+
+A customer must never be able to access another customer's:
+
+- transactions
+- payment methods
+- refunds
+- invoices
+- wallet records
+
+---
+
+# 37. DATABASE
+
+Reuse existing payment architecture if already implemented.
+
+Conceptually the system may require:
+
+PaymentMethod
+
+PaymentIntent
+
+Transaction
+
+PaymentAttempt
+
+Refund
+
+RefundEvent
+
+Invoice
+
+PaymentProviderReference
+
+PaymentWebhookEvent
+
+PaymentSupportCase
+
+Do not create duplicate models if equivalent models already exist.
+
+Use relational relationships.
+
+Do not store sensitive raw payment credentials.
+
+---
+
+# 38. BACKEND PAYMENT STATES
+
+The backend should be authoritative.
+
+Example lifecycle:
+
+Created
+
+→ Pending
+
+→ Processing
+
+→ Successful
+
+or
+
+→ Failed
+
+Refund Requested
+
+→ Refund Processing
+
+→ Refunded
+
+Use provider-confirmed states.
+
+Do not allow arbitrary frontend state changes.
+
+---
+
+# 39. API ARCHITECTURE
+
+Inspect the existing API conventions first.
+
+Conceptually the page may require APIs for:
+
+Payment methods
+
+Add payment method
+
+Remove payment method
+
+Set default method
+
+Transactions
+
+Transaction details
+
+Refunds
+
+Refund details
+
+Payment status
+
+Payment retry
+
+Payment support
+
+But integrate with the existing payment architecture instead of blindly creating duplicate endpoints.
+
+---
+
+# 40. PERFORMANCE
+
+Payment history can become large.
+
+Implement:
+
+- pagination
+- efficient database queries
+- appropriate indexes
+- lazy loading
+- filtering
+- caching where safe
+
+Do not load thousands of transactions on initial page load.
+
+---
+
+# 41. EMPTY STATES
+
+Properly handle:
+
+No payment methods:
+
+**No payment methods yet**
+
+Add Payment Method
+
+No transactions:
+
+**No payments yet**
+
+Your Click. payments will appear here.
+
+No refunds:
+
+**No refunds**
+
+Do not show fake balances or sample transactions in production.
+
+---
+
+# 42. OFFLINE / NETWORK STATES
+
+If network connection is unavailable:
+
+Clearly explain that payment status cannot be confirmed.
+
+Never tell the customer:
+
+**Payment failed**
+
+simply because the frontend lost connection.
+
+Instead:
+
+**We couldn't confirm the payment status. Please check your transactions before trying again.**
+
+This is extremely important for preventing duplicate payments.
+
+---
+
+# 43. RESPONSIVE DESIGN
+
+Support:
+
+320px
+
+360px
+
+390px
+
+430px
+
+tablet
+
+laptop
+
+desktop
+
+No horizontal overflow.
+
+Payment cards must remain readable.
+
+Long transaction IDs should truncate safely with access to full value where appropriate.
+
+Buttons must remain easy to tap.
+
+---
+
+# 44. ACCESSIBILITY
+
+Implement:
+
+- readable contrast
+- clear status labels
+- screen-reader labels
+- keyboard navigation
+- proper focus states
+- large touch targets
+- reduced-motion support
+
+Never rely only on color to communicate:
+
+Success
+
+Failure
+
+Pending
+
+Refund
+
+---
+
+# 45. PREMIUM VISUAL DETAILS
+
+Use subtle financial visual language:
+
+- transaction status animations
+- smooth payment-method transitions
+- elegant card stacking
+- subtle verification indicators
+- soft gradient accents
+- clean transaction timeline
+- restrained success animation
+
+Do NOT make it look like a crypto trading app.
+
+Do NOT show unnecessary charts.
+
+The purpose is payment control and transparency.
+
+---
+
+# 46. SECURITY / QA TESTING
+
+Test:
+
+### Successful payment
+
+Checkout
+
+→ payment method
+
+→ provider
+
+→ confirmation
+
+→ backend verification
+
+→ order confirmed
+
+---
+
+### Failed payment
+
+Payment
+
+→ failure
+
+→ retry/change method
+
+→ no duplicate order
+
+---
+
+### Pending payment
+
+Payment
+
+→ pending
+
+→ status check
+
+→ confirmed/failed
+
+---
+
+### Duplicate tap
+
+Tap Pay repeatedly
+
+→ only one valid payment/order
+
+---
+
+### Network failure
+
+Payment
+
+→ connection lost
+
+→ return
+
+→ verify actual status
+
+→ no duplicate payment
+
+---
+
+### Refund
+
+Successful order
+
+→ refund
+
+→ refund processing
+
+→ refund completed
+
+---
+
+### Unauthorized access
+
+Customer A attempts Customer B transaction
+
+→ denied
+
+---
+
+### Payment method
+
+Add
+
+→ verify
+
+→ save/tokenize
+
+→ set default
+
+→ remove
+
+---
+
+# 47. IMPORTANT — NO FAKE PAYMENT FUNCTIONALITY
+
+Never implement fake:
+
+- payment success
+- payment failure
+- refund
+- card storage
+- transaction history
+- wallet balance
+- payment status
+- invoice
+- receipt
+
+Development seed data may exist only in an isolated development environment.
+
+Production must use actual backend/payment-provider data.
+
+---
+
+# 48. FINAL DEFINITION OF DONE
+
+Payments is complete only when:
+
+- Premium Payments page exists
+- Payment methods work
+- Add payment method works
+- Remove payment method works
+- Default payment works
+- Checkout integration works
+- Transactions work
+- Transaction details work
+- Payment statuses work
+- Refunds work
+- Failed payment handling works
+- Pending payment handling works
+- Duplicate payment protection works
+- Payment verification works
+- Webhooks/callbacks are handled securely where applicable
+- Wallet integration works
+- Rewards integration works where supported
+- Receipts/invoices work where supported
+- Support works
+- Notifications work
+- Buddy integration works
+- Firebase authentication works
+- Django authorization works
+- PostgreSQL persistence works
+- Sensitive payment information is protected
+- Loading states work
+- Empty states work
+- Error states work
+- Offline handling works
+- Responsive design works
+- Accessibility checked
+- No dead buttons
+- No duplicate payment systems
+- No fake production functionality
+- No console errors
+
+Finally:
+
+1. Inspect the existing payment architecture first.
+2. Reuse existing working payment integrations.
+3. Implement only missing pieces.
+4. Run frontend build/tests.
+5. Run Django checks/tests.
+6. Test successful, failed, pending and refund flows.
+7. Test duplicate-payment protection.
+8. Test mobile and desktop.
+9. Inspect API/network errors.
+10. Inspect Git diff.
+11. Never use `git reset --hard`.
+12. Never use `git clean -fd`.
+13. Never force-push.
+14. Preserve all existing Click. functionality.
+15. Report exactly what is genuinely functional and what still requires payment-provider configuration.
+
+The final experience should make the customer feel:
+
+**"My money is under control. I know what I paid, how I paid, what is pending, and where my refund is."**

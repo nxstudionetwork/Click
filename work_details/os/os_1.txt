@@ -1,0 +1,1309 @@
+# CLICK BUSINESS OS — FOUNDATION BUILD
+
+You are building the **Click Business OS**, the internal enterprise operating system for Click.
+
+This is **NOT an MVP, prototype, mock dashboard, or collection of disconnected pages**.
+
+Build the foundation as a serious, scalable enterprise Business OS similar in structural thinking to platforms such as Microsoft Dynamics 365, SAP, Oracle Fusion and other large enterprise systems.
+
+Do not blindly copy any company's UI. Use their enterprise architecture principles and adapt them specifically for Click.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing repository.
+2. Understand the current frontend architecture.
+3. Inspect routing.
+4. Inspect authentication.
+5. Inspect backend/API architecture.
+6. Inspect database/schema.
+7. Inspect existing components.
+8. Inspect design system/theme.
+9. Inspect reusable layouts.
+10. Inspect existing user/role models.
+11. Inspect environment/configuration.
+12. Inspect existing APIs and integrations.
+13. Identify what can be reused.
+14. Identify duplicated or obsolete code.
+15. Do NOT rebuild working infrastructure unnecessarily.
+
+Do not create duplicate:
+- authentication systems
+- APIs
+- database models
+- layouts
+- navigation systems
+- permission systems
+- components
+- dialogs
+- CSS
+- services
+
+Reuse and improve the existing architecture wherever appropriate.
+
+---
+
+# 2. BUSINESS OS PRINCIPLE
+
+Click Business OS is the **internal operating system for running Click as a company and platform**.
+
+It must manage:
+
+- people
+- departments
+- finance
+- sales
+- customers
+- partners
+- procurement
+- inventory
+- operations
+- services
+- bookings
+- marketing
+- support
+- legal
+- compliance
+- security
+- analytics
+- payments
+- settlements
+- projects
+- technology
+- communications
+- administration
+- AI
+- workflows
+- approvals
+- audits
+
+These modules will be developed **one by one after this foundation is completed**.
+
+Do not build all modules now.
+
+Build the foundation that allows every future module to plug into the same system.
+
+---
+
+# 3. CRITICAL CLICK BUSINESS MODEL
+
+The system must understand this principle from the beginning:
+
+> **CLICK IS PRIMARILY A TECHNOLOGY PLATFORM / MEDIATOR CONNECTING CUSTOMERS WITH PARTICIPATING PARTNERS, MERCHANTS, BUSINESSES, SERVICE PROVIDERS AND OTHER ECOSYSTEM PARTICIPANTS. CLICK IS NOT AUTOMATICALLY THE SUPPLIER OF EVERY PRODUCT OR SERVICE LISTED ON ITS PLATFORM.**
+
+Do NOT hard-code the assumption that:
+
+> Click = supplier
+
+Instead, the system must support different commercial relationships such as:
+
+- Marketplace / Mediator
+- Commission-based Partner
+- Agency Relationship
+- Click-operated Service
+- Click-owned Inventory
+- Third-party Fulfillment
+- Other approved commercial models
+
+This distinction must eventually affect:
+
+- contracts
+- finance
+- invoices
+- commissions
+- settlements
+- taxes
+- refunds
+- liabilities
+- reporting
+- permissions
+- analytics
+
+The foundation should therefore support a future **business relationship type** field/model.
+
+---
+
+# 4. FOUNDATION ARCHITECTURE
+
+Create the Business OS around these core layers:
+
+## A. Organization Layer
+
+- Company
+- Business Units
+- Regions
+- States
+- Cities
+- Branches
+- Offices
+- Warehouses
+- Departments
+- Teams
+
+## B. Identity Layer
+
+- Users
+- Employees
+- Partners
+- External Users
+- Service Accounts
+- Login identities
+
+## C. Access Layer
+
+- Roles
+- Permissions
+- Permission scopes
+- Approval authority
+- Access policies
+
+## D. Business Module Layer
+
+Future modules such as:
+
+- People & HR
+- Finance
+- Sales & CRM
+- Procurement
+- Inventory
+- Supply Chain
+- Partners
+- Operations
+- Click Services
+- Marketing
+- Customer Experience
+- Projects
+- Legal
+- Risk & Compliance
+- Payments & Settlements
+- Analytics
+- AI & Automation
+- Documents
+- Audit
+- Administration
+- Technology
+
+Do not implement these full modules yet.
+
+Only create the architecture/navigation foundation for them.
+
+## E. Platform Services
+
+Create reusable infrastructure for:
+
+- authentication
+- authorization
+- notifications
+- audit logs
+- workflows
+- approvals
+- file/document handling
+- search
+- activity history
+- settings
+- AI integration
+- API communication
+- error handling
+- system health
+
+---
+
+# 5. LOGIN / AUTHENTICATION FOUNDATION
+
+Build a professional enterprise login experience.
+
+The first screen should be a polished Click Business OS splash/loading experience followed by login.
+
+Do NOT create a normal consumer-style login page.
+
+The design should feel like an enterprise control system.
+
+---
+
+# 6. LOGIN TYPES
+
+The system should support different identity types.
+
+## A. Employee Login
+
+For Click employees.
+
+Possible login methods:
+
+- Work email
+- Employee ID
+- Phone number if configured
+
+Authentication should support:
+
+- Password
+- OTP where enabled
+- MFA
+- SSO-ready architecture
+
+Do not force every authentication method into the UI if it is not configured.
+
+---
+
+## B. Administrator Login
+
+For authorized system/company administrators.
+
+Administrators should still authenticate through the same secure identity system.
+
+Do NOT create an insecure hidden "admin password" or backdoor.
+
+Administrator access must come from:
+
+- identity
+- role
+- permissions
+- organization scope
+- MFA/security policy
+
+---
+
+## C. Partner / External Business Login
+
+For authorized external Click ecosystem users.
+
+Examples:
+
+- Merchant
+- Service Provider
+- Business Partner
+- Strategic Partner
+- Other approved external organizations
+
+They should access only the Business OS areas explicitly assigned to them.
+
+They must NOT automatically get employee access.
+
+---
+
+## D. Service / System Accounts
+
+Architecture should support non-human accounts for future:
+
+- APIs
+- integrations
+- automation
+- background services
+
+These must use secure machine authentication and must not behave like normal employees.
+
+---
+
+# 7. LOGIN FLOW
+
+Implement:
+
+### Step 1
+Click Business OS splash.
+
+Show:
+
+**CLICK**
+
+**Business OS**
+
+Short professional loading animation.
+
+---
+
+### Step 2
+
+Login identity selection where appropriate:
+
+**How are you accessing Click Business OS?**
+
+- Employee
+- Administrator
+- Partner / Business
+- Other authorized account
+
+Do not expose unnecessary technical account types to ordinary users.
+
+---
+
+### Step 3
+
+User enters:
+
+- Work email / Employee ID / approved identifier
+
+System determines the appropriate authentication method.
+
+---
+
+### Step 4
+
+Authentication.
+
+Depending on account configuration:
+
+- Password
+- OTP
+- MFA
+- SSO
+
+---
+
+### Step 5
+
+Security verification if required.
+
+---
+
+### Step 6
+
+Load:
+
+- user
+- organization
+- role
+- permissions
+- scope
+- department
+- location
+- approval authority
+- preferences
+
+---
+
+### Step 7
+
+Open Home.
+
+---
+
+# 8. FIRST LOGIN
+
+For a new employee:
+
+Show an onboarding flow where appropriate.
+
+Collect/confirm:
+
+- Name
+- Profile photo
+- Department
+- Designation
+- Location
+- Time zone
+- Language
+- Notification preferences
+- Security setup
+- MFA
+- Recovery options
+
+Do NOT allow the employee to assign themselves elevated permissions.
+
+---
+
+# 9. SESSION SECURITY
+
+Foundation must support:
+
+- secure sessions
+- session expiry
+- logout
+- logout all devices
+- device/session management
+- suspicious login detection
+- MFA
+- password policy
+- account lock/suspension
+- role changes
+- immediate permission revocation
+
+When a user's role or access is revoked, their effective access must update appropriately.
+
+---
+
+# 10. USER PROFILE FOUNDATION
+
+Every authenticated user should have a profile.
+
+Example:
+
+**Name**
+
+**Employee ID**
+
+**Designation**
+
+**Department**
+
+**Location**
+
+**Manager**
+
+**Role**
+
+**Access Level**
+
+**Status**
+
+**Last Login**
+
+**Account Security**
+
+Profile should later support:
+
+- personal information
+- work information
+- documents
+- activity
+- security
+- preferences
+
+---
+
+# 11. ORGANIZATION CONTEXT
+
+After login, the system must know:
+
+```text
+User
+ ↓
+Organization
+ ↓
+Business Unit
+ ↓
+Region
+ ↓
+Location / Branch
+ ↓
+Department
+ ↓
+Team
+ ↓
+Role
+ ↓
+Permissions
+ ↓
+Approval Authority
+```
+
+Not every user needs every level.
+
+The data model should support optional hierarchy.
+
+---
+
+# 12. PERMISSION FOUNDATION
+
+Do not build a simple:
+
+> Admin / User
+
+permission system.
+
+Build the foundation for enterprise RBAC + scoped permissions.
+
+Permission structure:
+
+```text
+MODULE
+   ↓
+RESOURCE
+   ↓
+ACTION
+   ↓
+SCOPE
+```
+
+Example:
+
+```text
+Finance
+   ↓
+Invoices
+   ↓
+Approve
+   ↓
+Hyderabad Branch
+```
+
+Actions should eventually support:
+
+- View
+- Create
+- Edit
+- Delete
+- Approve
+- Reject
+- Export
+- Import
+- Manage
+- Configure
+- Assign
+
+Scopes can eventually include:
+
+- Entire Organization
+- Business Unit
+- Region
+- State
+- City
+- Branch
+- Department
+- Team
+- Own Records
+
+The foundation must support this structure even though detailed permissions will be configured when we build each module.
+
+---
+
+# 13. APPROVAL FOUNDATION
+
+Create a reusable approval architecture.
+
+Future modules must be able to use:
+
+```text
+Request
+ ↓
+Approver
+ ↓
+Approve / Reject
+ ↓
+Next Approval Level
+ ↓
+Completed
+```
+
+It must support:
+
+- approval levels
+- approval limits
+- delegated approval
+- rejection reason
+- comments
+- approval history
+- escalation
+- notifications
+
+Example:
+
+Finance employee can create an expense.
+
+Finance Manager can approve up to ₹50,000.
+
+Finance Head can approve higher amounts.
+
+Do not hard-code these values now.
+
+Build the reusable system.
+
+---
+
+# 14. HOME / COMMAND CENTER
+
+After login, every user should arrive at:
+
+# Home
+
+This is the user's **Business OS Command Center**.
+
+Do NOT make it a generic analytics dashboard.
+
+It should answer:
+
+> "What do I need to know and what do I need to do today?"
+
+---
+
+# 15. HOME LAYOUT
+
+### Header
+
+Include:
+
+- Click Business OS logo
+- Organization/company selector if applicable
+- Global Search
+- AI Assistant
+- Notifications
+- Help
+- User Profile
+- Security/session indicator where appropriate
+
+---
+
+# 16. MAIN NAVIGATION
+
+Use a professional enterprise sidebar.
+
+Initial navigation should be structured around major business functions.
+
+For the foundation, show the future structure without implementing every module yet.
+
+Suggested structure:
+
+### CORE
+
+- Home
+- My Work
+- Approvals
+- Tasks
+- Notifications
+- Calendar
+
+### BUSINESS
+
+- People & HR
+- Finance
+- Sales & CRM
+- Procurement
+- Inventory
+- Supply Chain
+- Partners
+- Operations
+- Click Services
+- Marketing
+- Customer Experience
+- Projects
+- Legal
+- Risk & Compliance
+
+### PLATFORM
+
+- Payments & Settlements
+- Analytics
+- AI & Automation
+- Documents
+- Audit
+- Communications
+- Technology
+
+### ADMINISTRATION
+
+- Organization
+- Users
+- Roles & Permissions
+- Workflows
+- Integrations
+- System Settings
+
+Do not give a user access to everything simply because the navigation exists.
+
+Navigation must be permission-aware.
+
+---
+
+# 17. PERMISSION-AWARE NAVIGATION
+
+Example:
+
+A Finance employee may see:
+
+- Home
+- Finance
+- Approvals
+- Reports
+- Documents
+
+But may not see:
+
+- HR
+- Payroll
+- Security Administration
+- System Configuration
+
+A CEO/authorized executive may have broad access.
+
+A partner may see only the partner-specific workspace.
+
+The frontend must not be the only security layer.
+
+Backend/API authorization must enforce the same permissions.
+
+---
+
+# 18. HOME CONTENT
+
+The Home page should contain configurable widgets.
+
+Examples:
+
+### My Work
+
+- Tasks assigned to me
+- Overdue tasks
+- Upcoming tasks
+
+### Approvals
+
+- Pending approvals
+- Approval deadlines
+- Recently approved
+- Recently rejected
+
+### Notifications
+
+- Important alerts
+- System notifications
+- Business notifications
+
+### Calendar
+
+- Meetings
+- Deadlines
+- Events
+
+### Quick Actions
+
+Examples:
+
+- Create Request
+- Create Task
+- Submit Expense
+- Start Approval
+- Search Employee
+- Search Partner
+- Open Reports
+
+Quick actions must be permission-aware.
+
+---
+
+# 19. BUSINESS SNAPSHOT
+
+Authorized users can receive relevant business information.
+
+Examples:
+
+- Revenue
+- Orders
+- Active Partners
+- Customers
+- Expenses
+- Cash
+- Pending Approvals
+- Open Issues
+- Operational Alerts
+
+Do NOT show sensitive financial or HR data to users without permission.
+
+---
+
+# 20. ROLE-BASED HOME
+
+Home must adapt to the user's role.
+
+### CEO / Executive
+
+Show:
+
+- Company performance
+- Revenue
+- Profitability
+- Growth
+- Major risks
+- Critical approvals
+- Strategic KPIs
+- Major operational alerts
+
+### Finance
+
+Show:
+
+- Cash
+- Receivables
+- Payables
+- Expenses
+- Pending approvals
+- Financial alerts
+
+### HR
+
+Show:
+
+- Employees
+- Attendance
+- Leave
+- Hiring
+- Pending HR actions
+
+### Operations
+
+Show:
+
+- Active operations
+- Orders/services
+- Issues
+- Partner performance
+- SLA alerts
+
+### Partner Manager
+
+Show:
+
+- Partner applications
+- Active partners
+- Partner performance
+- Suspensions
+- Pending verification
+
+Do not hard-code dashboards separately for every role.
+
+Create a configurable widget/dashboard architecture.
+
+---
+
+# 21. GLOBAL SEARCH
+
+Create one global search foundation.
+
+Search future entities such as:
+
+- Employees
+- Customers
+- Partners
+- Suppliers
+- Products
+- Services
+- Orders
+- Invoices
+- Documents
+- Tasks
+- Projects
+- Reports
+
+Search results must respect permissions.
+
+A user must never discover restricted records through search.
+
+---
+
+# 22. NOTIFICATION FOUNDATION
+
+Create a centralized notification system.
+
+Support:
+
+- In-app notifications
+- Email-ready architecture
+- SMS-ready architecture
+- Push-ready architecture
+
+Notification types:
+
+- Approval request
+- Approval result
+- Task assignment
+- Deadline
+- Security alert
+- System alert
+- Business alert
+- Partner event
+- Workflow event
+
+---
+
+# 23. AUDIT FOUNDATION
+
+Every important system action must eventually be auditable.
+
+Create reusable audit infrastructure for:
+
+- Login
+- Logout
+- Create
+- Update
+- Delete
+- Approve
+- Reject
+- Permission changes
+- Role changes
+- Security changes
+- Financial changes
+- Configuration changes
+
+Record:
+
+- User
+- Action
+- Resource
+- Timestamp
+- Old value where appropriate
+- New value where appropriate
+- Source/context
+
+Do not expose sensitive audit data to unauthorized users.
+
+---
+
+# 24. SETTINGS FOUNDATION
+
+Create a structured Settings area.
+
+### Personal
+
+- Profile
+- Preferences
+- Notifications
+- Language
+- Security
+- Sessions
+
+### Organization
+
+- Company
+- Business Units
+- Locations
+- Departments
+- Teams
+
+### Administration
+
+- Users
+- Roles
+- Permissions
+- Workflows
+- Approval Rules
+- Integrations
+- Security
+- Audit
+- System Configuration
+
+Users should only see settings they are authorized to manage.
+
+---
+
+# 25. UI / UX REQUIREMENTS
+
+The Business OS should feel:
+
+- professional
+- enterprise-grade
+- modern
+- fast
+- clean
+- information-dense without being confusing
+- scalable
+- responsive
+- accessible
+
+Do not make it look like a basic admin template.
+
+Use:
+
+- consistent spacing
+- reusable cards
+- tables
+- filters
+- search
+- command actions
+- breadcrumbs
+- tabs
+- drawers
+- dialogs
+- status badges
+- empty states
+- loading states
+- error states
+- confirmation states
+
+Avoid unnecessary decoration.
+
+Business users should be able to understand information quickly.
+
+---
+
+# 26. RESPONSIVENESS
+
+Support:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile where practical
+
+Desktop is the primary Business OS experience.
+
+Do not simply shrink the desktop interface on mobile.
+
+Use appropriate responsive navigation.
+
+---
+
+# 27. DATA FOUNDATION
+
+Create reusable models/services for:
+
+- User
+- Organization
+- Business Unit
+- Location
+- Department
+- Team
+- Role
+- Permission
+- Permission Scope
+- Approval Rule
+- Workflow
+- Notification
+- Audit Event
+- Document
+- Task
+- Activity
+- Session
+
+Future modules must be able to connect to these rather than creating duplicate versions.
+
+---
+
+# 28. API FOUNDATION
+
+Use one centralized API architecture.
+
+Do not create random APIs per page.
+
+Use consistent:
+
+- authentication
+- authorization
+- validation
+- error handling
+- pagination
+- filtering
+- sorting
+- logging
+- response structure
+
+Every future module must follow the same API conventions.
+
+---
+
+# 29. ERROR / EMPTY / LOADING STATES
+
+Every foundation page must have proper:
+
+- loading state
+- empty state
+- error state
+- retry
+- permission denied
+- session expired
+- unauthorized
+- not found
+
+Do not leave blank screens.
+
+---
+
+# 30. SECURITY PRINCIPLE
+
+Never rely only on frontend hiding.
+
+If a user does not have permission:
+
+1. Navigation hides the feature.
+2. Frontend blocks access.
+3. Backend/API blocks access.
+4. Database/query layer must prevent unauthorized data exposure where applicable.
+
+Security must be enforced server-side.
+
+---
+
+# 31. AI FOUNDATION
+
+Create the architecture for a future:
+
+**Click Business AI**
+
+It should eventually be able to answer questions using Business OS data.
+
+However:
+
+> AI MUST inherit the user's permissions.
+
+If the user cannot access payroll, Finance confidential data, HR records, etc., the AI cannot retrieve or reveal them.
+
+Do not implement a fake AI that invents business data.
+
+---
+
+# 32. MULTI-ORGANIZATION / MULTI-BRANCH READINESS
+
+The architecture should support:
+
+```text
+Click
+ ├── Business Unit
+ │     ├── Region
+ │     │     ├── City
+ │     │     │     └── Branch
+ │     │
+ │     └── Departments
+ │
+ └── Shared Corporate Functions
+```
+
+Do not assume everything belongs to one physical office.
+
+---
+
+# 33. FUTURE CLICK ECOSYSTEM CONNECTION
+
+Business OS should eventually connect with:
+
+- Click Customer App
+- Click Partner App
+- Click Business/Partner portals
+- Click Services
+- Click Commerce
+- Click Payments
+- Click Support
+- Click Marketing
+- Click Discover
+- Click Advertising
+- Click logistics
+- Click internal operations
+
+Do not duplicate business data unnecessarily.
+
+Where appropriate, Business OS should consume shared APIs/services.
+
+---
+
+# 34. IMPORTANT DATA OWNERSHIP PRINCIPLE
+
+Each business concept should have one authoritative source.
+
+For example:
+
+Employee → HR/People
+
+Partner → Partner Management
+
+Customer → CRM/Customer
+
+Invoice → Finance/Billing
+
+Payment → Payments/Finance
+
+Product → Commerce/Product Catalog
+
+Service → Click Services
+
+Permissions → Identity & Access
+
+Audit → Audit
+
+Do not create competing versions of the same entity in different modules.
+
+---
+
+# 35. DEVELOPMENT RULE
+
+For this first implementation:
+
+BUILD ONLY:
+
+1. Splash
+2. Authentication
+3. Login
+4. Identity selection
+5. User/session foundation
+6. Organization context
+7. Permission foundation
+8. Main application shell
+9. Sidebar
+10. Header
+11. Home / Command Center
+12. Profile
+13. Notifications foundation
+14. Search foundation
+15. Settings foundation
+16. Audit foundation
+17. Error/loading/empty states
+18. Responsive behavior
+
+DO NOT fully build:
+
+- Finance
+- HR
+- Procurement
+- Inventory
+- Supply Chain
+- Sales
+- CRM
+- Marketing
+- Services
+- etc.
+
+Those will be developed separately in later prompts.
+
+---
+
+# 36. DO NOT LOSE THE ARCHITECTURE
+
+The foundation must be designed so that when we later say:
+
+> "Now build Finance"
+
+Finance plugs into:
+
+- existing authentication
+- existing users
+- existing roles
+- existing permissions
+- existing organization hierarchy
+- existing approvals
+- existing workflows
+- existing notifications
+- existing audit
+- existing documents
+- existing search
+- existing analytics
+
+Do NOT create another Finance-specific login, permission system, notification system or audit system.
+
+---
+
+# 37. FINAL REQUIREMENT
+
+Before coding, inspect the existing project and explain briefly:
+
+1. Current architecture
+2. Existing authentication
+3. Existing backend
+4. Existing database
+5. Existing reusable components
+6. Existing routing
+7. What will be reused
+8. What needs to be added
+9. Any architectural conflicts
+
+Then implement the foundation.
+
+Do not stop at a visual mockup.
+
+The result must be a **working Business OS foundation** with real routing, real authentication integration where available, real permission architecture, real reusable components and a scalable structure for all future modules.
+
+After implementation:
+
+- test all routes
+- test authentication
+- test protected routes
+- test permission behavior
+- test responsive layouts
+- test error states
+- remove dead code
+- remove duplicate code
+- fix console errors
+- fix API errors
+- verify database/API integration
+- verify navigation
+- verify logout
+- verify session handling
+
+Do not mark the foundation complete until it is actually functional.

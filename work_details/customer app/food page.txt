@@ -1,0 +1,1549 @@
+# CLICK. CUSTOMER APP — FOOD PAGE
+## Full Production Implementation Prompt for Claude Code
+
+You are working on the **Click. Customer App**.
+
+We are now implementing the **Food page**. This is NOT a static UI exercise, NOT an MVP mockup, and NOT a disconnected frontend screen.
+
+Build the Food page as a **real production-ready Click. feature** connected to the existing frontend architecture, backend, PostgreSQL database, APIs, authentication, customer identity, location system, cart, checkout, orders, offers, notifications, and shared components.
+
+The Food page should also establish a **reusable page structure/pattern** that can later be adapted for other major Click. pages such as Groceries, Shopping, Rides, Services, etc., while keeping each feature's own theme and functionality.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing Click. repository.
+2. Identify:
+   - Customer App structure
+   - React + TypeScript architecture
+   - Routing
+   - Existing global header
+   - Existing bottom navigation
+   - Existing Home page
+   - Existing Explore page
+   - Existing Profile page
+   - Authentication
+   - Firebase Phone Authentication
+   - Customer identity
+   - API layer
+   - Django backend
+   - PostgreSQL models
+   - Existing restaurant/food/product models
+   - Cart
+   - Orders
+   - Addresses/location
+   - Offers
+   - Notifications
+   - Search
+   - Shared components
+   - Shared icons
+   - Existing design system
+   - Existing theme system
+   - Existing loading/error/empty states
+3. Inspect existing routes before creating new ones.
+4. Inspect whether Food functionality already exists anywhere.
+5. Reuse working architecture instead of creating duplicate systems.
+
+### IMPORTANT
+
+Do NOT rebuild the entire application.
+
+Do NOT replace working components unnecessarily.
+
+Do NOT create duplicate:
+- API clients
+- authentication systems
+- headers
+- navigation
+- cart systems
+- restaurant models
+- product models
+- search systems
+- notification systems
+- location systems
+- CSS systems
+- state-management systems
+
+If something already exists, extend it properly.
+
+If the current architecture differs from the assumptions in this prompt, adapt to the existing architecture while preserving the intended Food experience.
+
+---
+
+# 2. FOOD PAGE PURPOSE
+
+Food should feel like a major Click. service.
+
+It should allow a customer to:
+
+- discover restaurants
+- search food/restaurants
+- browse cuisines
+- discover offers
+- view nearby restaurants
+- view recommended restaurants
+- view popular restaurants
+- open restaurant details
+- browse menus
+- select food items
+- customize items where supported
+- add items to cart
+- modify cart
+- select address
+- review order
+- apply valid offers
+- choose payment method
+- place order
+- receive order confirmation
+- track order status
+- view order history
+- reorder where supported
+- rate/review completed orders
+
+The complete flow must be connected.
+
+**Food → Restaurant → Menu → Item → Cart → Checkout → Payment → Order → Order Status → Activity**
+
+No dead-end buttons.
+
+---
+
+# 3. FOOD PAGE VISUAL IDENTITY
+
+Food must have its own visual identity while remaining clearly part of Click.
+
+Use a **premium food theme**.
+
+Recommended Food accent direction:
+
+- warm orange
+- coral
+- red-orange
+- subtle amber highlights
+
+Do NOT make the entire page bright orange.
+
+The base Click. identity should remain:
+
+- deep charcoal
+- near-black
+- dark graphite
+- dark slate
+- premium surfaces
+
+Use the Food colors as accents.
+
+Examples:
+
+- active controls
+- CTA buttons
+- selected categories
+- offer highlights
+- restaurant badges
+- progress indicators
+- subtle gradients
+- selected navigation state
+- food-related visual elements
+
+Keep the page premium, modern and clean.
+
+Do NOT use childish food graphics.
+
+Do NOT use excessive gradients.
+
+Do NOT use emoji as the primary interface icons.
+
+Use professional iconography.
+
+Use real food/restaurant imagery from existing supplied assets or real backend image URLs.
+
+**Do not generate fake AI food images.**
+
+If real images are unavailable during development, use the project's approved temporary development assets, but structure the system for real production image URLs.
+
+---
+
+# 4. FIXED GLOBAL HEADER
+
+When the customer clicks **Food** from the bottom navigation, the Food page opens.
+
+The **global Click. header must remain fixed/sticky at the top** according to the existing application architecture.
+
+Do NOT create a completely unrelated header.
+
+Use the existing Click. header component if available.
+
+The header should preserve the existing Click. identity and functionality.
+
+It should support the existing appropriate controls such as:
+
+- Click. branding
+- location
+- Buddy
+- notifications
+- profile
+
+Only show controls that already belong to the established global header.
+
+Do not duplicate controls unnecessarily.
+
+The header must remain usable while scrolling.
+
+---
+
+# 5. FOOD PAGE INTRODUCTION
+
+Immediately below the fixed header, create the Food introduction area.
+
+Display:
+
+## Food
+
+Then a short premium food-focused quote/tagline.
+
+Examples:
+
+> Good food. Great moments. One Click. away.
+
+or
+
+> Discover something delicious.
+
+or
+
+> Your cravings. Your choice. One Click. away.
+
+Do not randomly rotate the quote on every render.
+
+Use a controlled/data-driven approach if dynamic messaging is implemented.
+
+The title and quote should clearly establish that the customer has entered **Food**.
+
+---
+
+# 6. HORIZONTAL DISCOVERY SECTION
+
+Immediately after the Food introduction, create a **horizontal scrollable discovery area**.
+
+This must be visually distinct from the vertical restaurant feed.
+
+Examples of content:
+
+- All
+- Breakfast
+- Biryani
+- Pizza
+- Burgers
+- South Indian
+- North Indian
+- Chinese
+- Desserts
+- Beverages
+- Healthy
+- Snacks
+- Bakery
+- etc.
+
+### IMPORTANT
+
+Do NOT invent a fixed list blindly.
+
+The actual cuisine/category list should come from the database/API where appropriate.
+
+If the database already has categories, use them.
+
+If categories are seeded for development, seed realistic data.
+
+The horizontal area should:
+
+- scroll smoothly
+- work on mobile
+- work on tablet
+- work on desktop
+- support active selection
+- have professional icons/images where appropriate
+- use Food's theme
+- preserve selected state
+
+Clicking a cuisine/category should filter the Food discovery content.
+
+Example:
+
+**Biryani selected → restaurant/content list updates to Biryani-related results.**
+
+Do not reload the entire application unnecessarily.
+
+---
+
+# 7. SEARCH BAR — AFTER THE HORIZONTAL SECTION
+
+This placement is important.
+
+The Food page must have its **main Food search bar AFTER the horizontal discovery section**.
+
+Do NOT put another large search bar before the horizontal discovery section.
+
+Do NOT duplicate the Home search bar unnecessarily.
+
+The Food search bar should be clearly Food-specific.
+
+Example placeholder:
+
+**Search restaurants, dishes & cuisines**
+
+Include professional icons as appropriate:
+
+- Search
+- Voice
+- Camera if already supported by Click.
+
+Use the existing search architecture if available.
+
+Search must support:
+
+- restaurant names
+- dishes
+- cuisines
+- relevant food categories
+- location-aware results where applicable
+
+Search should return meaningful results.
+
+Do not build a search box that only looks functional.
+
+---
+
+# 8. SEARCH BEHAVIOR
+
+When the customer enters a search:
+
+1. Capture the search query.
+2. Debounce where appropriate.
+3. Query the correct backend/API.
+4. Apply customer/location context where required.
+5. Return relevant results.
+6. Show loading state.
+7. Show empty state if nothing matches.
+8. Show error state if the request fails.
+9. Allow the user to clear the search.
+10. Allow the user to return to normal discovery.
+
+Search should not expose unauthorized data.
+
+Do not rely solely on frontend filtering if production backend search is required.
+
+---
+
+# 9. FOOD DISCOVERY CONTENT — VERTICAL SCROLL
+
+After the search bar, the main Food content should become a **vertical discovery experience**.
+
+This is where the customer browses restaurants and food.
+
+Use a combination of sections/cards appropriate for the existing Click. design system.
+
+Suggested order:
+
+### 1. Offers for You
+
+Show valid food offers.
+
+Examples:
+
+- 20% OFF
+- Free delivery
+- Special combo
+- Restaurant-specific promotion
+
+BUT:
+
+**Do not hard-code fake production offers.**
+
+Offers must come from backend data.
+
+Development seed data is acceptable while the database is being populated.
+
+---
+
+### 2. Nearby Restaurants
+
+Use the customer's selected address/location.
+
+Show relevant nearby restaurants.
+
+Restaurant cards can contain:
+
+- restaurant image
+- restaurant name
+- cuisine
+- rating
+- delivery time
+- distance where supported
+- price range
+- offer
+- vegetarian/non-vegetarian indicators where supported
+- availability/open status
+
+Do not claim exact distance or delivery time unless the backend actually provides/calculates it.
+
+---
+
+### 3. Popular Near You
+
+Show restaurants based on real popularity/order data where available.
+
+Do not fabricate popularity numbers.
+
+---
+
+### 4. Recommended for You
+
+Recommendations should eventually use:
+
+- customer preferences
+- previous orders
+- location
+- cuisine interests
+- availability
+- restaurant quality
+- relevant offers
+
+If recommendation intelligence is not yet implemented, use a clearly structured backend recommendation endpoint or development seed logic rather than pretending AI is making decisions.
+
+---
+
+### 5. Explore Cuisines
+
+Allow customers to continue discovering cuisines.
+
+---
+
+### 6. All Restaurants
+
+This becomes the main vertically scrollable restaurant discovery list.
+
+Support:
+
+- pagination/infinite scroll
+- loading skeletons
+- pull-to-refresh where appropriate
+- sorting/filtering
+- empty state
+- error/retry state
+
+Do not load hundreds of restaurants at once.
+
+---
+
+# 10. RESTAURANT CARD DESIGN
+
+Restaurant cards should feel premium and useful.
+
+A card may contain:
+
+- large restaurant image
+- restaurant name
+- cuisine
+- rating
+- delivery information
+- price information
+- offer badge
+- open/closed state
+- favorite/wishlist control
+
+Use the correct existing Click. wishlist architecture.
+
+Do not create a separate Food-only wishlist database.
+
+Clicking a restaurant card must open the real restaurant detail page.
+
+---
+
+# 11. FILTER & SORT
+
+Provide useful Food discovery controls.
+
+Depending on existing architecture:
+
+### Filters
+
+- Cuisine
+- Vegetarian
+- Rating
+- Delivery time
+- Price range
+- Offers
+- Open now
+- Other meaningful supported filters
+
+### Sort
+
+- Recommended
+- Rating
+- Delivery time
+- Price
+- Distance where supported
+
+Do not add filters that the backend cannot actually support.
+
+Filtering should update the results correctly.
+
+---
+
+# 12. RESTAURANT DETAIL PAGE
+
+Clicking a restaurant must open its dedicated detail route.
+
+It should contain:
+
+- restaurant cover/image
+- restaurant name
+- rating
+- cuisine
+- delivery information
+- address/location
+- opening status
+- offers
+- menu categories
+- menu items
+- restaurant information
+- reviews where supported
+- favorite control
+
+The restaurant detail page must use the same Food theme.
+
+---
+
+# 13. MENU EXPERIENCE
+
+Restaurant menu should be properly organized.
+
+Example:
+
+- Recommended
+- Starters
+- Main Course
+- Rice
+- Breads
+- Combos
+- Desserts
+- Beverages
+
+But use actual categories from the restaurant's database.
+
+Each food item should support:
+
+- image where available
+- name
+- description
+- price
+- availability
+- vegetarian/non-vegetarian information where supported
+- customization/add-ons where supported
+- add button
+
+Do not display unavailable products as normally orderable.
+
+---
+
+# 14. FOOD ITEM DETAIL
+
+For items requiring customization, clicking the item should open the correct item-selection interface.
+
+Support where applicable:
+
+- quantity
+- variants
+- size
+- add-ons
+- preferences
+- special instructions
+- price calculation
+
+The price must be calculated from actual backend/product data.
+
+Never trust a frontend-submitted price.
+
+Backend must validate:
+
+- product
+- restaurant
+- availability
+- price
+- quantity
+- customization
+
+before creating the order.
+
+---
+
+# 15. CART
+
+The Food page must integrate with the existing Click. cart system.
+
+Do NOT create a separate isolated Food cart.
+
+Cart must support:
+
+- restaurant association
+- items
+- quantity
+- customization
+- subtotal
+- taxes where applicable
+- delivery fee
+- discounts
+- total
+- item removal
+- quantity update
+- restaurant conflict handling
+
+If the customer tries to add food from another restaurant while the cart contains items from a different restaurant:
+
+Show a proper confirmation:
+
+**“Your cart contains items from another restaurant. Clear the cart and add this item?”**
+
+Do not silently remove existing items.
+
+---
+
+# 16. CHECKOUT
+
+Food ordering must connect to the real Click. checkout architecture.
+
+Checkout should include:
+
+### Delivery Address
+
+Use saved Click. addresses.
+
+Allow:
+
+- Home
+- Work
+- Other
+- Add new address
+- Edit address where supported
+
+The selected address must be persisted correctly.
+
+---
+
+### Order Summary
+
+Show:
+
+- restaurant
+- items
+- quantities
+- item customizations
+- subtotal
+- taxes
+- delivery fee
+- discounts
+- final total
+
+All calculations must be validated server-side.
+
+---
+
+### Offers
+
+Allow valid Food offers/coupons.
+
+Do not allow expired or unauthorized offers.
+
+---
+
+### Payment
+
+Use the existing Click. payment architecture.
+
+Do not fake successful payments.
+
+If payment integration is currently in sandbox/test mode, clearly implement the actual test flow without exposing technical details to the customer UI.
+
+Support available payment methods from the existing system.
+
+---
+
+# 17. PLACE ORDER
+
+When the customer taps:
+
+**Place Order**
+
+the backend must:
+
+1. Authenticate the customer.
+2. Resolve the customer from Firebase UID/session.
+3. Validate restaurant.
+4. Validate menu items.
+5. Validate availability.
+6. Validate quantities.
+7. Validate prices.
+8. Validate offers.
+9. Validate address.
+10. Calculate totals server-side.
+11. Create the order.
+12. Create order items.
+13. Create payment/transaction record where applicable.
+14. Update inventory/availability where applicable.
+15. Generate the order ID.
+16. Return order confirmation.
+17. Trigger appropriate notifications.
+
+Prevent duplicate orders from repeated taps.
+
+Use idempotency protection where appropriate.
+
+---
+
+# 18. ORDER CONFIRMATION
+
+After successful ordering, show a premium confirmation page.
+
+Include:
+
+- success state
+- Click. Food order ID
+- restaurant
+- items
+- total
+- delivery address
+- payment status
+- estimated delivery information if actually available
+- order status
+- View Order
+- Continue Food
+- Go Home
+
+Do not fabricate delivery estimates.
+
+---
+
+# 19. ORDER TRACKING
+
+Food orders should connect to the Click. order system.
+
+Possible states:
+
+**Order Placed → Confirmed → Preparing → Ready → Out for Delivery → Delivered**
+
+Only display statuses actually supported by backend/partner operations.
+
+Do not claim live driver tracking unless the backend genuinely supports it.
+
+The order page should update appropriately.
+
+Use polling/websocket/event architecture only if already supported or properly implemented.
+
+---
+
+# 20. FOOD ORDER HISTORY
+
+Food orders must appear in:
+
+**Profile → Activity**
+
+Do not create a separate disconnected order history.
+
+Food orders should also be accessible from appropriate order screens.
+
+Support:
+
+- previous orders
+- order details
+- reorder where possible
+- receipt/details
+- rating/review after completion
+
+---
+
+# 21. WISHLIST / FAVORITES
+
+Restaurant favorite actions must use the existing Click. Wishlist system.
+
+Do not create a separate Food wishlist.
+
+A customer should be able to:
+
+- favorite restaurant
+- unfavorite restaurant
+- access saved restaurants from Profile → Wishlist
+
+Persist this to PostgreSQL through the backend.
+
+---
+
+# 22. LOCATION INTEGRATION
+
+Food discovery must respect the customer's selected Click. location.
+
+Do NOT fake GPS.
+
+Use the existing Click. location/address system.
+
+Location can influence:
+
+- nearby restaurants
+- delivery availability
+- delivery fee
+- estimated delivery
+- restaurant availability
+- recommendations
+
+If no address/location is available:
+
+show a proper prompt such as:
+
+**“Add a delivery location to discover food near you.”**
+
+Allow the customer to select/add an address through the existing location system.
+
+---
+
+# 23. BOTTOM NAVIGATION
+
+The existing Click. bottom navigation must remain at the bottom.
+
+Use the established navigation:
+
+**Home | Ride | Food | Explore | Profile**
+
+Food must be the active item.
+
+The Food active state should use the Food theme accent.
+
+Do not redesign the entire bottom navigation specifically for Food.
+
+Do not remove the navigation.
+
+Clicking:
+
+- Home → Home
+- Ride → Ride
+- Food → Food
+- Explore → Explore
+- Profile → Profile
+
+must work correctly.
+
+---
+
+# 24. BUZZ / FLOATING HANDLE
+
+Keep the Click. **Buzz** floating/edge handle integrated with the Food page.
+
+It should remain accessible without blocking important Food controls.
+
+Clicking Buzz should open the existing Buzz experience.
+
+Food-related Buzz content can deep-link into:
+
+- restaurant
+- dish
+- offer
+- food promotion
+- ordering
+
+Example:
+
+Restaurant instant → Restaurant detail
+
+Food offer → Offer/restaurant
+
+Dish instant → Menu/item
+
+Do not create a separate Food Buzz system.
+
+---
+
+# 25. BUDDY INTEGRATION
+
+Food should work with Click. Buddy.
+
+Examples:
+
+Customer asks:
+
+> “Find me good biryani nearby.”
+
+Buddy should eventually be able to search Food.
+
+Customer asks:
+
+> “Show vegetarian restaurants.”
+
+Buddy should be able to filter/search.
+
+Customer asks:
+
+> “Add this biryani to my cart.”
+
+Buddy may prepare the cart action after confirmation.
+
+Customer remains in control of:
+
+- final selection
+- checkout
+- payment
+- order placement
+
+Buddy must never silently execute payment.
+
+Use the existing shared Buddy architecture.
+
+Do not create another AI system specifically for Food.
+
+---
+
+# 26. BACKEND / DATABASE
+
+Everything important must connect to the existing Django + PostgreSQL backend.
+
+Reuse existing models if they exist.
+
+If missing, implement proper modular models such as:
+
+- Restaurant
+- RestaurantCategory/Cuisine
+- RestaurantAddress
+- RestaurantHours
+- Menu
+- MenuCategory
+- MenuItem
+- MenuItemVariant
+- MenuItemAddon
+- RestaurantOffer
+- CustomerFavorite
+- Cart
+- CartItem
+- Order
+- OrderItem
+- OrderStatus
+- Payment/Transaction
+- Delivery information
+- Review/Rating
+
+Do not duplicate models that already exist.
+
+Use proper relationships and constraints.
+
+Use PostgreSQL for transactional data.
+
+Use JSONB only where genuinely useful, not as a replacement for relational design.
+
+---
+
+# 27. CUSTOMER SECURITY
+
+The backend must identify the customer using the authenticated Firebase identity/token.
+
+Do NOT trust:
+
+```text
+customer_id
+```
+
+sent from the frontend as the authority for ownership.
+
+Backend should resolve:
+
+**Firebase UID → authenticated Click customer → authorized resources**
+
+A customer must only be able to access:
+
+- their own cart
+- their own orders
+- their own addresses
+- their own wishlist
+- their own payments
+- their own activity
+
+Implement proper authorization.
+
+---
+
+# 28. API ARCHITECTURE
+
+Reuse the centralized API client.
+
+Do NOT scatter API URLs throughout React components.
+
+Use proper service/API modules.
+
+For example conceptually:
+
+```text
+food/
+restaurants/
+menus/
+cart/
+orders/
+offers/
+favorites/
+search/
+```
+
+Adapt to the existing architecture.
+
+Use proper:
+
+- loading
+- error
+- retry
+- pagination
+- validation
+- response handling
+
+Do not swallow API errors.
+
+Do not expose secrets.
+
+Do not hard-code production API URLs.
+
+Use the existing centralized environment/API configuration.
+
+Backend remains on the established development port:
+
+**4000**
+
+unless the existing project already has a different configured port that must be preserved.
+
+---
+
+# 29. DEVELOPMENT DATA
+
+If Food backend data does not yet exist, create proper development seed data.
+
+Use realistic development records.
+
+For example:
+
+- 20+ restaurants
+- multiple cuisines
+- 20+ menu items per relevant restaurant/data set where practical
+- offers
+- categories
+- sample availability
+- sample development orders
+
+But keep development seed data clearly separated from production.
+
+Do not hard-code restaurant objects directly into React components.
+
+The UI must consume the same API/data shape that production will use.
+
+---
+
+# 30. PERFORMANCE
+
+Food can contain many images and restaurants.
+
+Implement:
+
+- lazy image loading
+- optimized image dimensions
+- pagination/infinite scrolling
+- debounced search
+- efficient API calls
+- caching where appropriate
+- avoid unnecessary re-renders
+- skeleton loading
+- proper list keys
+- efficient state management
+
+Do not load the entire restaurant database on initial page load.
+
+---
+
+# 31. LOADING STATES
+
+Do not show blank screens while data loads.
+
+Use premium skeleton states for:
+
+- categories
+- search
+- restaurant cards
+- offers
+- recommendations
+
+Avoid excessive spinners.
+
+---
+
+# 32. EMPTY STATES
+
+Handle cases such as:
+
+### No restaurants nearby
+
+Show a useful message and action.
+
+### No search results
+
+Example:
+
+**“We couldn't find that. Try another restaurant, dish or cuisine.”**
+
+### No offers
+
+Do not show fake offers.
+
+### No internet
+
+Show an appropriate retry/offline state.
+
+---
+
+# 33. ERROR HANDLING
+
+Handle:
+
+- API failure
+- authentication expiry
+- restaurant unavailable
+- item unavailable
+- invalid cart
+- payment failure
+- network failure
+- location unavailable
+- order creation failure
+
+Errors should be understandable to customers.
+
+Do not display raw backend stack traces.
+
+---
+
+# 34. RESPONSIVE DESIGN
+
+Food must work properly at:
+
+- 320px mobile
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+- large desktop
+
+Mobile is the priority because Food is primarily a mobile experience.
+
+Ensure:
+
+- no horizontal page overflow
+- horizontal category scroll remains intentional
+- cards resize correctly
+- images maintain aspect ratio
+- bottom navigation doesn't overlap content
+- fixed header doesn't cover content
+- buttons remain tappable
+- checkout works on small screens
+
+---
+
+# 35. ACCESSIBILITY
+
+Implement:
+
+- semantic elements
+- accessible labels
+- keyboard navigation where relevant
+- sufficient contrast
+- focus states
+- screen-reader labels
+- reduced-motion support
+
+Do not rely on color alone to communicate state.
+
+---
+
+# 36. ANIMATION
+
+Use subtle premium animations.
+
+Examples:
+
+- page transition
+- category selection
+- restaurant card appearance
+- add-to-cart feedback
+- cart count update
+- bottom sheet
+- filter panel
+- order success
+- loading skeleton
+
+Avoid excessive animation.
+
+The app should feel fast.
+
+---
+
+# 37. REUSABLE MAIN-PAGE PATTERN
+
+IMPORTANT:
+
+The Food page is also establishing the architecture/pattern for future major Click. pages.
+
+Create reusable structures where appropriate:
+
+```text
+MainServicePage
+ServiceHeader
+ServiceIntro
+HorizontalDiscovery
+ServiceSearch
+OfferSection
+NearbySection
+RecommendedSection
+PopularSection
+VerticalContentFeed
+FilterBar
+ServiceCard
+```
+
+BUT:
+
+Do not blindly create generic abstractions before understanding the existing code.
+
+Only extract components that are genuinely reusable.
+
+Future pages should be able to reuse the structure while changing:
+
+- theme
+- title
+- quote
+- discovery categories
+- search placeholder
+- content
+- API
+- cards
+- filters
+- feature-specific actions
+
+Food should establish the pattern without making Food dependent on unrelated future features.
+
+---
+
+# 38. DESIGN QUALITY
+
+The Food page should feel like a serious startup product.
+
+Target quality:
+
+- premium
+- polished
+- clean
+- modern
+- fast
+- intuitive
+- visually rich
+- trustworthy
+- commercially usable
+
+Take inspiration from the usability principles of major commerce/delivery applications, but do NOT clone their UI or branding.
+
+Click. must have its own identity.
+
+---
+
+# 39. DO NOT DO THESE THINGS
+
+DO NOT:
+
+- make Food a static landing page
+- use fake buttons
+- use dead routes
+- hard-code production restaurant data
+- fake payment success
+- fake delivery tracking
+- invent live GPS
+- create duplicate cart systems
+- create duplicate APIs
+- create duplicate authentication
+- create duplicate wishlist systems
+- create duplicate global headers
+- create duplicate bottom navigation
+- use emoji as primary UI icons
+- generate unnecessary AI images
+- use Google Cloud
+- use Gemini
+- use Google AI Studio
+- use Google Cloud databases
+- add unrelated Google services
+- replace React with another frontend framework
+- rewrite working Click. architecture
+- remove existing working functionality
+- use destructive Git commands
+
+Firebase Phone Authentication remains allowed because it is already part of the Click. authentication architecture.
+
+---
+
+# 40. GIT SAFETY
+
+Before modifying anything:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never use:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Never delete existing work merely to make the Food implementation easier.
+
+Preserve all existing Customer App functionality.
+
+After implementation:
+
+1. inspect changes
+2. run frontend checks
+3. run backend checks
+4. run tests
+5. run build
+6. fix errors
+7. review changed files
+8. verify routing
+9. verify API integration
+10. verify database integration
+11. verify responsive behavior
+12. verify Git diff
+
+Commit only legitimate completed work.
+
+---
+
+# 41. FINAL VERIFICATION — ACTUALLY TEST THE FLOW
+
+Do not stop after creating the UI.
+
+Test this complete flow:
+
+```text
+Home
+ ↓
+Food
+ ↓
+Food Introduction
+ ↓
+Horizontal Categories
+ ↓
+Food Search
+ ↓
+Restaurant Discovery
+ ↓
+Restaurant
+ ↓
+Menu
+ ↓
+Food Item
+ ↓
+Customization
+ ↓
+Add to Cart
+ ↓
+Cart
+ ↓
+Address
+ ↓
+Offer
+ ↓
+Payment
+ ↓
+Place Order
+ ↓
+Order Confirmation
+ ↓
+Order Status
+ ↓
+Activity
+```
+
+Also test:
+
+```text
+Food
+ → Search
+ → No results
+ → Clear search
+ → Browse again
+```
+
+```text
+Food
+ → Restaurant
+ → Favorite
+ → Profile
+ → Wishlist
+```
+
+```text
+Food
+ → Back
+ → Home
+ → Food
+ → Explore
+ → Profile
+ → Food
+```
+
+Verify that state is not accidentally lost.
+
+---
+
+# 42. FINAL REPORT
+
+When finished, report:
+
+### Food UI
+- fixed header
+- Food title/quote
+- horizontal discovery
+- Food search
+- vertical discovery
+- offers
+- nearby
+- popular
+- recommended
+- restaurant cards
+- filters/sorting
+- Food theme
+- Buzz handle
+- bottom navigation
+
+### Functionality
+- search
+- filtering
+- restaurant navigation
+- menu
+- item customization
+- cart
+- checkout
+- offers
+- address
+- payment
+- order creation
+- order tracking
+- activity
+- wishlist
+- reviews where supported
+
+### Backend
+- APIs
+- PostgreSQL
+- models
+- authentication
+- authorization
+- customer ownership
+- validation
+
+### Quality
+- responsive
+- accessibility
+- loading states
+- empty states
+- error handling
+- performance
+- tests
+- build
+
+### Git
+- branch
+- commit
+- changed files
+- push status
+
+### Blockers
+Clearly state anything that could not be completed because an existing backend/API/integration is genuinely missing.
+
+Do NOT claim functionality is complete if it is only visually implemented.
+
+---
+
+# DEFINITION OF DONE
+
+Food is complete ONLY when:
+
+**UI + routing + frontend state + API + Django backend + PostgreSQL + authentication + authorization + real data flow + cart + checkout + order creation + responsive design + loading/error/empty states + testing + build validation**
+
+are working together.
+
+The Food page must feel like a real Click. product that customers could actually use, not a prototype screen.
+
+Start by inspecting the existing Click. project and architecture. Then implement the Food page using the smallest safe set of changes necessary while preserving everything already working.
+
+note change in navbar across all pages : replace profile with shop 
+
+# CLICK. — GLOBAL HEADER CORRECTION
+
+Make this a **small global UI correction** across the Customer App.
+
+### 1. FIXED CLICK. HEADER
+
+For **every customer-facing page**, use the existing Click. header as a **fixed/sticky header**.
+
+- Header must remain visible while the page scrolls.
+- It must stay correctly positioned at the top.
+- Page content must start below the header and never hide underneath it.
+- Preserve the existing Click. branding, icons, styling and functionality.
+- Reuse the existing header component. Do NOT create separate header versions for every page.
+
+### 2. SEARCH BAR RULE
+
+**Do NOT show the Home search bar globally.**
+
+The search bar is **NOT part of the fixed global header**.
+
+It should appear only on the pages where search has been specifically designed/required, such as:
+
+- Home
+- Food
+- Groceries
+- Shop
+- other explicitly search-enabled pages
+
+For pages that do not have a designated search experience:
+
+**Do not display any search bar.**
+
+Do not automatically add a search bar just because the page uses the Click. header.
+
+### 3. IMPORTANT
+
+- Keep the existing page-specific search bars where they already belong.
+- Do not duplicate search bars.
+- Do not move the Home search bar into the global header.
+- Do not change page layouts unnecessarily.
+- Do not break existing routes or functionality.
+- Ensure the fixed header works correctly on mobile, tablet and desktop.
+- Check that modals/bottom sheets such as Explore still layer correctly above/below the header as intended.
+- Remove any accidental duplicate headers or search bars.
+
+### 4. FINAL CHECK
+
+Open several existing pages and verify:
+
+**Header = fixed**
+
+**Search bar = only where that page specifically requires it**
+
+No page should inherit an unwanted Home search bar.
+
+Make only this correction and preserve all existing Click. work.

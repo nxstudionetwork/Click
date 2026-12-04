@@ -1,0 +1,19 @@
+{
+  "name": "Click Partner",
+  "short_name": "Click Partner",
+  "description": "Run your business, services, rides and deliveries on Click.",
+  "id": "/",
+  "start_url": "/home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B1F44",
+  "lang": "en-IN",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/brand/click-icon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/brand/click-icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/brand/click-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/click-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

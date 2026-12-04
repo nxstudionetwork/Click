@@ -74,3 +74,265 @@ class LocationView(OnboardingView):
 class SubmitView(OnboardingView):
     def post(self, request):
         return self.partner_response(services.submit(request.user))
+
+
+# --- Partner Home / operations ---------------------------------------------------------------------------------
+# Every view resolves the partner from request.user (require_owned_partner) and only reads that partner's links.
+
+from django.conf import settings  # noqa: E402
+from rest_framework import serializers  # noqa: E402
+
+from apps.core.api.exceptions import DomainError  # noqa: E402
+
+from . import notifications as partner_notifications  # noqa: E402
+from . import workspace  # noqa: E402
+from .models import PartnerNotification  # noqa: E402
+
+
+def _onboarded_partner(request):
+    partner = services.require_owned_partner(request.user)
+    if not partner.is_onboarded:
+        raise DomainError("Finish setting up your Partner profile first.", code="onboarding_incomplete", status_code=409)
+    return partner
+
+
+class HomeView(APIView):
+    """GET /partner/home: the whole operations dashboard in one request (sections fail independently)."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        return Response(workspace.build_home(_onboarded_partner(request)))
+
+
+class AvailabilitySerializer(serializers.Serializer):
+    available = serializers.BooleanField()
+
+
+class AvailabilityView(PartnerView):
+    """POST /partner/availability {available}: persisted, audited, and applied to the customer-facing records."""
+
+    throttle_scope = "partner_onboarding"
+
+    def post(self, request):
+        _onboarded_partner(request)
+        s = AvailabilitySerializer(data=request.data)
+        s.is_valid(raise_exception=True)
+        partner = workspace.set_availability(request.user, s.validated_data["available"])
+        return Response({**self.partner_response(partner).data,
+                         "availability": workspace.availability_state(partner, workspace.provider_for(partner))})
+
+
+class WorkView(APIView):
+    """GET /partner/work?view=: the Work page list for the partner's workspace."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        return Response(workspace.build_work(_onboarded_partner(request), request.query_params.get("view", "")[:30]))
+
+
+class WorkActionView(APIView):
+    """POST /partner/work/<kind>/<id>/<action> {reason?}: the server checks ownership and the transition itself."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    throttle_scope = "partner_onboarding"
+
+    def post(self, request, kind, pk, action):
+        partner = _onboarded_partner(request)
+        payload = request.data if isinstance(request.data, dict) else {}
+        return Response(workspace.perform(partner, kind, str(pk), action, payload, request.user))
+
+
+class EarningsView(APIView):
+    """GET /partner/earnings?days=7|30: daily totals and recent completed work."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        days = 30 if request.query_params.get("days") == "30" else 7
+        return Response(workspace.build_earnings(_onboarded_partner(request), days))
+
+
+class NotificationListView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        partner = services.require_owned_partner(request.user)
+        items = partner.notifications.all()[:50]
+        return Response({
+            "unread": partner_notifications.unread_count(partner),
+            "results": [{"id": str(n.id), "category": n.category, "title": n.title, "body": n.body, "link_path": n.link_path,
+                         "read": n.read_at is not None, "created_at": n.created_at.isoformat()} for n in items],
+        })
+
+
+class NotificationReadView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request, pk=None):
+        partner = services.require_owned_partner(request.user)
+        if pk is not None and not partner.notifications.filter(pk=pk).exists():
+            raise DomainError("Notification not found.", code="not_found", status_code=404)
+        partner_notifications.mark_read(partner, pk)
+        return Response({"unread": partner_notifications.unread_count(partner)})
+
+
+class DevPartnerLoginView(APIView):
+    """
+    DEVELOPMENT ONLY (404 unless DEBUG and CLICK_DEV_LOGIN): GET lists the seeded test partners, POST {code} signs in
+    as one of them. Lets every category's Home be tested without real SMS. Never present in production.
+    """
+
+    authentication_classes: list = []
+    permission_classes = [permissions.AllowAny]
+    throttle_scope = "auth_session"
+
+    def _partners(self):
+        if not (settings.DEBUG and settings.CLICK_DEV_LOGIN_ENABLED):
+            raise DomainError("Not found.", code="not_found", status_code=404)
+        from devseed.partners import TEST_PARTNER_EMAIL_DOMAIN
+
+        from .models import Partner
+
+        return (Partner.objects.filter(memberships__user__email__endswith=TEST_PARTNER_EMAIL_DOMAIN, memberships__role="owner",
+                                       partner_code__isnull=False)
+                .select_related("category").order_by("partner_code"))
+
+    def get(self, request):
+        return Response({"enabled": True, "partners": [
+            {"code": p.partner_code, "name": p.business_name, "category": p.category.name} for p in self._partners()]})
+
+    def post(self, request):
+        from apps.users.views import _session_response
+
+        partner = self._partners().filter(partner_code=str(request.data.get("code", ""))).first()
+        if partner is None:
+            raise DomainError("Test partner not found. Run `python manage.py seed_dev_data`.", code="dev_partner_missing", status_code=409)
+        user = partner.memberships.get(role="owner").user
+        return _session_response(user)
+
+
+class DocumentsView(PartnerView):
+    """GET /partner/documents: what this partner type needs and each document's state. POST {key, number, expiresOn}."""
+
+    throttle_scope = "partner_onboarding"
+
+    def get(self, request):
+        from .documents import blocking_reason, documents_state
+
+        partner = services.require_owned_partner(request.user)
+        return Response({"documents": documents_state(partner), "blocked_reason": blocking_reason(partner)})
+
+    def post(self, request):
+        from .documents import blocking_reason, documents_state, submit
+
+        partner = services.require_owned_partner(request.user)
+        submit(partner, request.data if isinstance(request.data, dict) else {})
+        return Response({"documents": documents_state(partner), "blocked_reason": blocking_reason(partner)}, status=201)
+
+
+# --- Account: profile (inspected edits), payments, wallet, settings, status & activity -----------------------------
+
+class AccountView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+    throttle_scope = "partner_onboarding"
+
+    @staticmethod
+    def body(request) -> dict:
+        return request.data if isinstance(request.data, dict) else {}
+
+
+class ProfileAccountView(AccountView):
+    """GET /partner/profile: live profile, pending inspection, completion. POST: submit an edit for Click inspection."""
+
+    def get(self, request):
+        from .account import profile_view
+
+        return Response(profile_view(_onboarded_partner(request)))
+
+    def post(self, request):
+        from .account import profile_view, submit_profile_change
+
+        partner = _onboarded_partner(request)
+        submit_profile_change(partner, request.user, self.body(request))
+        return Response(profile_view(partner), status=201)
+
+
+class ChangeWithdrawView(AccountView):
+    """DELETE /partner/changes/<id>: withdraw a change that is still in inspection."""
+
+    def delete(self, request, pk):
+        from .account import withdraw
+
+        withdraw(_onboarded_partner(request), request.user, pk)
+        return Response(status=204)
+
+
+class ProfileMediaView(AccountView):
+    """POST /partner/profile/media (multipart `file`, `kind` logo|cover) → {url}. Used in a profile edit."""
+
+    throttle_scope = "uploads"
+
+    def get_parsers(self):
+        from rest_framework.parsers import FormParser, MultiPartParser
+
+        return [MultiPartParser(), FormParser()]
+
+    def post(self, request):
+        from .account import upload_image
+
+        kind = request.data.get("kind") if request.data.get("kind") in ("logo", "cover") else "logo"
+        return Response({"url": upload_image(_onboarded_partner(request), request.FILES.get("file"), kind)}, status=201)
+
+
+class PaymentsView(AccountView):
+    """GET /partner/payments: payout account, Click's commercial terms, settlements. POST /partner/payments/payout-account."""
+
+    def get(self, request):
+        from .account import payments_view
+
+        return Response(payments_view(_onboarded_partner(request)))
+
+
+class PayoutAccountView(AccountView):
+    def post(self, request):
+        from .account import payments_view, submit_payout_account
+
+        partner = _onboarded_partner(request)
+        submit_payout_account(partner, request.user, self.body(request))
+        return Response(payments_view(partner), status=201)
+
+
+class WalletView(AccountView):
+    """GET /partner/wallet?page= — balance Click holds for you, adjustments, payouts and transactions."""
+
+    def get(self, request):
+        from .account import wallet_view
+
+        try:
+            page = max(int(request.query_params.get("page", 1)), 1)
+        except ValueError:
+            page = 1
+        return Response(wallet_view(_onboarded_partner(request), page))
+
+
+class SettingsView(AccountView):
+    def get(self, request):
+        from .account import settings_view
+
+        return Response(settings_view(_onboarded_partner(request)))
+
+    def patch(self, request):
+        from .account import update_settings
+
+        return Response(update_settings(_onboarded_partner(request), self.body(request)))
+
+
+class ActivityView(AccountView):
+    """GET /partner/activity — header panel: status of the work first, then recent activity."""
+
+    def get(self, request):
+        from .account import activity
+
+        return Response(activity(_onboarded_partner(request)))
