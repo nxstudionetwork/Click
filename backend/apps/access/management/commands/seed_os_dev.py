@@ -42,19 +42,19 @@ UNITS = [  # code, name, type, parent code, city
     ("DEL-BR", "Delhi Branch", "branch", "NDL", "New Delhi"),
 ]
 DEPARTMENTS = [("LEAD", "Leadership"), ("FIN", "Finance"), ("HR", "People & HR"), ("OPS", "Operations"),
-               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing"), ("LEG", "Legal")]
+               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing"), ("LEG", "Legal"), ("RISK", "Risk & Compliance")]
 DESIGNATIONS = [("CEO", "Chief Executive Officer", 10), ("HEAD", "Head of Department", 8), ("MGR", "Manager", 6),
                 ("ENG", "Engineer", 4), ("EXEC", "Executive", 3)]
 PERSONAS = [  # email, name, employee id, designation, department, unit, roles [(role, anchor unit)], manager email, persona label
     ("ananya.rao@click.dev", "Ananya Rao", "EMP-000001", "CEO", "LEAD", "CORP", [("executive", None)], None, "CEO / Executive"),
-    ("vikram.shah@click.dev", "Vikram Shah", "EMP-000002", "HEAD", "TECH", "CORP", [("os-admin", None)], "ananya.rao@click.dev", "System Administrator"),
-    ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None), ("legal-finance-approver", None)], "ananya.rao@click.dev", "Finance Head"),
+    ("vikram.shah@click.dev", "Vikram Shah", "EMP-000002", "HEAD", "TECH", "CORP", [("os-admin", None), ("risk-owner", None), ("control-owner", None)], "ananya.rao@click.dev", "System Administrator"),
+    ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None), ("legal-finance-approver", None), ("risk-owner", None), ("control-owner", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
     ("sneha.iyer@click.dev", "Sneha Iyer", "EMP-000005", "HEAD", "HR", "CORP", [("hr-manager", None)], "ananya.rao@click.dev", "HR Manager"),
     ("rahul.verma@click.dev", "Rahul Verma", "EMP-000006", "HEAD", "OPS", "CORP", [("operations-manager", None), ("inventory-director", None), ("supply-chain-director", None),
-                                                                                  ("ops-director", None), ("legal-business-approver", None)], "ananya.rao@click.dev",
+                                                                                  ("ops-director", None), ("legal-business-approver", None), ("bcm-manager", None), ("risk-owner", None)], "ananya.rao@click.dev",
      "Operations Manager"),
-    ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None)], "rahul.verma@click.dev", "Partner Manager"),
+    ("meera.nair@click.dev", "Meera Nair", "EMP-000007", "MGR", "PTN", "CORP", [("partner-manager", None), ("risk-owner", None)], "rahul.verma@click.dev", "Partner Manager"),
     ("arjun.kumar@click.dev", "Arjun Kumar", "EMP-000008", "MGR", "OPS", "HYD-BR", [("branch-manager", None), ("branch-operator", None)], "rahul.verma@click.dev", "Branch Manager - Hyderabad"),
     ("divya.patel@click.dev", "Divya Patel", "EMP-000009", "EXEC", "OPS", "HYD-BR", [], "arjun.kumar@click.dev", "Employee - Hyderabad"),
     ("rohit.gupta@click.dev", "Rohit Gupta", "EMP-000010", "EXEC", "OPS", "DEL-BR", [], "rahul.verma@click.dev", "Employee - Delhi"),
@@ -66,7 +66,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "priya.menon@click.dev", "Accountant"),
     ("anita.desai@click.dev", "Anita Desai", "EMP-000016", "MGR", "FIN", "CORP", [("treasury-manager", None), ("financial-controller", None), ("project-finance", None)],
      "priya.menon@click.dev", "Treasury & Controller"),
-    ("kabir.malhotra@click.dev", "Kabir Malhotra", "EMP-000017", "HEAD", "PROC", "CORP", [("procurement-manager", None)], "ananya.rao@click.dev",
+    ("kabir.malhotra@click.dev", "Kabir Malhotra", "EMP-000017", "HEAD", "PROC", "CORP", [("procurement-manager", None), ("third-party-risk-manager", None), ("control-owner", None)], "ananya.rao@click.dev",
      "Procurement Manager"),
     ("pooja.shah@click.dev", "Pooja Shah", "EMP-000018", "EXEC", "PROC", "CORP", [("buyer", None), ("category-manager", None)], "kabir.malhotra@click.dev",
      "Buyer & Category Manager"),
@@ -97,7 +97,7 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "aditya.sen@click.dev", "Pricing & Commerce Manager"),
     ("rhea.das@click.dev", "Rhea Das", "EMP-000031", "HEAD", "CX", "CORP", [("crm-director", None)], "ananya.rao@click.dev", "Customer / CRM Director"),
     ("gaurav.mehta@click.dev", "Gaurav Mehta", "EMP-000032", "MGR", "CX", "CORP", [("crm-manager", None)], "rhea.das@click.dev", "CRM Manager"),
-    ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None), ("legal-privacy-approver", None)], "rhea.das@click.dev", "Privacy Officer"),
+    ("zoya.ahmed@click.dev", "Zoya Ahmed", "EMP-000033", "MGR", "CX", "CORP", [("privacy-officer", None), ("legal-privacy-approver", None), ("control-owner", None), ("policy-owner", None)], "rhea.das@click.dev", "Privacy Officer"),
     ("neel.bose@click.dev", "Neel Bose", "EMP-000034", "EXEC", "SALES", "CORP", [("customer-success-manager", None)], "aditya.sen@click.dev",
      "Customer Success Manager"),
     ("farhan.ali@click.dev", "Farhan Ali", "EMP-000035", "HEAD", "OPS", "CORP", [("network-director", None)], "rahul.verma@click.dev",
@@ -119,6 +119,12 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("tara.singh@click.dev", "Tara Singh", "EMP-000046", "ENG", "TECH", "CORP", [("project-contributor", None)], "nikhil.jain@click.dev", "Project Contributor"),
     ("rehana.mirza@click.dev", "Rehana Mirza", "EMP-000047", "HEAD", "LEG", "CORP", [("general-counsel", None)], "ananya.rao@click.dev", "General Counsel"),
     ("aman.verma@click.dev", "Aman Verma", "EMP-000048", "MGR", "LEG", "CORP", [("legal-counsel", None)], "rehana.mirza@click.dev", "Legal Counsel"),
+    ("meghna.kulkarni@click.dev", "Meghna Kulkarni", "EMP-000049", "HEAD", "RISK", "CORP", [("risk-head", None)], "ananya.rao@click.dev", "Chief Risk & Compliance Officer"),
+    ("sameer.kapoor@click.dev", "Sameer Kapoor", "EMP-000050", "HEAD", "TECH", "CORP", [("security-lead", None)], "ananya.rao@click.dev", "CISO"),
+    ("ishaan.bhatt@click.dev", "Ishaan Bhatt", "EMP-000051", "MGR", "RISK", "CORP", [("compliance-manager", None), ("risk-manager", None)], "meghna.kulkarni@click.dev",
+     "Compliance & Risk Manager"),
+    ("pallavi.shetty@click.dev", "Pallavi Shetty", "EMP-000052", "ENG", "TECH", "CORP", [("security-analyst", None)], "sameer.kapoor@click.dev", "Security Analyst"),
+    ("rajat.saxena@click.dev", "Rajat Saxena", "EMP-000053", "EXEC", "RISK", "CORP", [("control-tester", None)], "ishaan.bhatt@click.dev", "Control Tester"),
 ]
 
 
@@ -194,6 +200,7 @@ class Command(BaseCommand):
         self._marketing(org, people)
         self._projects(org, people)
         self._legal(org, people)
+        self._grc(org, people)
         return org
 
     def _projects(self, org, people):
@@ -483,6 +490,425 @@ class Command(BaseCommand):
                                       ("copyright", "Click app UI", "", None)):
             LegalAsset.objects.create(organization=org, number=n("legal_asset"), kind=kind, title=title, owner_entity=ent, responsible=u("aman.verma@click.dev"),
                                       jurisdiction="India", registration_number=reg, renewal_on=today + timedelta(days=ren) if ren else None, status="registered")
+
+    def _grc(self, org, people):
+        """DEVELOPMENT risk, compliance & security data: appetite, 22 risks with assessments (trend) and treatments, KRIs, 5
+        frameworks with requirements, 22 controls with reviewed tests and evidence, policies with versions and
+        acknowledgments, assessments, 12 findings with corrective actions (some overdue), exceptions, security assets,
+        vulnerabilities, alerts and incidents, third parties, BIA / plans / recovery tests and governance. All [DEV DATA]."""
+        from apps.grc import core as gc
+        from apps.grc.models import (Assessment, Awareness, Committee, ComplianceObligation, ContinuityPlan, Control, ControlTest, CorrectiveAction,
+                                     CriticalService, DataAsset, Decision, Evidence, Finding, Framework, GovMeeting, GrcException, Kri, Policy, PolicyAck,
+                                     PolicyVersion, RecoveryTest, Requirement, Risk, RiskAppetite, RiskAssessment, RiskCategory, RiskTreatment, SecurityAlert,
+                                     SecurityAsset, SecurityIncident, Threat, ThirdParty, Vulnerability)
+        from apps.relationships.models import ExternalOrganization
+
+        if Risk.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        today = timezone.localdate()
+        n = lambda key: gc.num(org, key)  # noqa: E731
+        d = lambda days: today + timedelta(days=days)  # noqa: E731
+        cat = {c.code: c for c in RiskCategory.objects.filter(organization=org)}
+        fw = {f.code: f for f in Framework.objects.filter(organization=org)}
+        cro, ciso, comp, analyst, tester = (u("meghna.kulkarni@click.dev"), u("sameer.kapoor@click.dev"), u("ishaan.bhatt@click.dev"),
+                                            u("pallavi.shetty@click.dev"), u("rajat.saxena@click.dev"))
+        for f in fw.values():
+            f.owner = comp
+            f.save(update_fields=["owner", "updated_at"])
+        # --- appetite ---------------------------------------------------------------------------------------------
+        for c, tol, thr, esc, text in ((None, "moderate", 12, 20, "Click accepts moderate residual risk to grow the marketplace."),
+                                       ("CYBER", "low", 8, 15, "Low appetite for cybersecurity risk to customer and partner data."),
+                                       ("PRIV", "low", 6, 12, "Very low appetite for privacy risk."),
+                                       ("SAFETY", "low", 6, 12, "Low appetite for customer, driver and provider safety risk."),
+                                       ("FIN", "moderate", 12, 20, "Moderate appetite for financial risk within budget.")):
+            RiskAppetite.objects.create(organization=org, number=n("grc_appetite"), category=cat.get(c), statement=f"[DEV DATA] {text}", tolerance=tol,
+                                        threshold_score=thr, escalation_score=esc, owner=cro, status="approved", approved_by=u("ananya.rao@click.dev"),
+                                        review_on=d(180))
+        # --- risks: (title, category, domain, ownership, owner, inherent L/I, residual L/I, target L/I, status, treatment, trend, emerging) ------
+        specs = [
+            ("Payment gateway outage blocks checkout", "TECH", "payments", "third_party", "vikram.shah@click.dev", (4, 5), (3, 4), (2, 3), "mitigating", "reduce", "stable", False),
+            ("Customer data exposed through a misconfigured API", "CYBER", "customer_data", "click", "sameer.kapoor@click.dev", (4, 5), (3, 5), (2, 4), "mitigating", "reduce", "increasing", False),
+            ("Account takeover of customer accounts", "CYBER", "customers", "click", "sameer.kapoor@click.dev", (4, 4), (3, 3), (2, 3), "monitoring", "reduce", "decreasing", False),
+            ("Personal data processed without a lawful basis", "PRIV", "customer_data", "click", "zoya.ahmed@click.dev", (3, 5), (2, 4), (1, 4), "mitigating", "reduce", "stable", False),
+            ("Driver partner safety incident on a ride", "SAFETY", "ride", "shared", "rahul.verma@click.dev", (3, 5), (2, 5), (2, 4), "monitoring", "reduce", "stable", False),
+            ("Pharmacy partner sells without a valid licence", "COMP", "pharmacy", "third_party", "meera.nair@click.dev", (3, 5), (2, 4), (1, 4), "mitigating", "reduce", "stable", False),
+            ("Food safety complaint from a restaurant partner", "SAFETY", "food", "third_party", "meera.nair@click.dev", (4, 3), (3, 3), (2, 3), "monitoring", "share", "stable", False),
+            ("Partner commission miscalculated", "FIN", "partners", "click", "priya.menon@click.dev", (3, 3), (2, 3), (1, 3), "monitoring", "reduce", "decreasing", False),
+            ("Refund fraud through repeated claims", "FRAUD", "marketplace", "click", "priya.menon@click.dev", (4, 3), (3, 3), (2, 2), "mitigating", "reduce", "increasing", False),
+            ("Single cloud region failure", "TECH", "technology", "third_party", "vikram.shah@click.dev", (2, 5), (2, 4), (1, 4), "treatment", "reduce", "stable", False),
+            ("Key supplier insolvency disrupts warehouse supply", "SUPPLY", "logistics", "third_party", "kabir.malhotra@click.dev", (2, 4), (2, 3), (1, 3), "monitoring", "transfer", "stable", False),
+            ("Last-mile carrier concentration", "SUPPLY", "parcel", "third_party", "rahul.verma@click.dev", (3, 4), (3, 3), (2, 3), "assessed", "", "increasing", False),
+            ("Hotel overbooking harms customers", "OPS", "hotels", "shared", "meera.nair@click.dev", (3, 3), (2, 3), (2, 2), "accepted", "accept", "stable", False),
+            ("Sponsored listings not labelled as ads", "COMP", "sponsored", "click", "nandini.iyer@click.dev", (2, 4), (1, 4), (1, 3), "monitoring", "reduce", "decreasing", False),
+            ("Key engineer attrition delays roadmap", "PEOPLE", "technology", "click", "sneha.iyer@click.dev", (3, 3), (3, 3), (2, 2), "assessed", "", "unknown", False),
+            ("Phishing compromises an employee mailbox", "CYBER", "business_os", "click", "sameer.kapoor@click.dev", (4, 4), (2, 4), (2, 3), "monitoring", "reduce", "decreasing", False),
+            ("Unpatched internet-facing server exploited", "CYBER", "technology", "click", "sameer.kapoor@click.dev", (4, 5), (4, 4), (2, 3), "mitigating", "reduce", "increasing", False),
+            ("Regulatory change to data localisation", "COMP", "enterprise", "click", "rehana.mirza@click.dev", (2, 4), (2, 4), (2, 3), "identified", "", "unknown", True),
+            ("AI-generated fake partner reviews", "REP", "marketplace", "click", "rhea.das@click.dev", (3, 3), (3, 3), (2, 2), "identified", "", "unknown", True),
+            ("Customer support data retained too long", "PRIV", "customer_data", "click", "zoya.ahmed@click.dev", (3, 3), (2, 3), (1, 3), "treatment", "reduce", "stable", False),
+            ("Cash collection shortfall on cash-on-delivery", "FIN", "logistics", "click", "priya.menon@click.dev", (3, 3), (2, 3), (2, 2), "monitoring", "reduce", "stable", False),
+            ("Lack of tested disaster recovery for ride dispatch", "BCP", "ride", "click", "vikram.shah@click.dev", (3, 5), (3, 5), (2, 4), "mitigating", "reduce", "stable", False),
+        ]
+        risks = []
+        for i, (title, c, dom, own, owner, inh, res, tgt, status, trt, trend, emerging) in enumerate(specs):
+            r = Risk(organization=org, number=n("grc_risk"), title=title, description=f"[DEV DATA] {title}.", category=cat[c], business_domain=dom, ownership=own,
+                     shared_with="Partners / third parties" if own != "click" else "", owner=u(owner), control_owner=u(owner), identified_on=d(-200 + i * 5),
+                     source="Risk workshop" if not emerging else "Horizon scanning", emerging=emerging,
+                     signal="[DEV DATA] Seen in industry reports and early customer feedback." if emerging else "",
+                     inherent_likelihood=inh[0], inherent_impact=inh[1], residual_likelihood=None if status == "identified" else res[0],
+                     residual_impact=None if status == "identified" else res[1], target_likelihood=tgt[0], target_impact=tgt[1],
+                     velocity=("fast", "moderate", "slow")[i % 3], treatment=trt, treatment_plan="[DEV DATA] Strengthen controls and monitor." if trt else "",
+                     next_review_on=d(-5) if i in (3, 9) else d(30 + i * 3), trend=trend, classification="restricted" if c == "CYBER" and i == 16 else "internal",
+                     status=status, existing_controls="[DEV DATA] See mapped controls.")
+            gc.rate(r)
+            r.save()
+            if status != "identified":
+                for k, (when, rl, ri) in enumerate(((d(-120), min(5, res[0] + (1 if trend == "decreasing" else 0)), res[1]), (d(-20), res[0], res[1]))):
+                    if trend == "increasing" and k == 0:
+                        rl = max(1, res[0] - 1)
+                    s_inh, s_res = inh[0] * inh[1], rl * ri
+                    RiskAssessment.objects.create(organization=org, risk=r, assessed_by=cro, assessed_on=when, reason="initial" if k == 0 else "periodic",
+                                                  inherent_likelihood=inh[0], inherent_impact=inh[1], residual_likelihood=rl, residual_impact=ri,
+                                                  inherent_score=s_inh, residual_score=min(s_res, s_inh), residual_level=gc.level(gc.policy(org), min(s_res, s_inh)),
+                                                  notes="[DEV DATA]")
+                gc.check_appetite(r)
+            if trt in ("reduce", "transfer", "share"):
+                RiskTreatment.objects.create(organization=org, number=n("grc_treatment"), risk=r, strategy=trt, title=f"[DEV DATA] Treat: {title}", owner=r.owner,
+                                             due_on=d(-10) if i == 1 else d(45 + i), target_score=r.target_score,
+                                             status="overdue" if i == 1 else ("implemented" if i in (2, 7) else "in_progress"))
+            risks.append(r)
+        # --- KRIs -------------------------------------------------------------------------------------------------
+        for name, ri, src, unit, amber, red, last in (("Open critical vulnerabilities", 16, "security.critical_vulnerabilities", "count", 1, 3, None),
+                                                      ("Security incidents (30 days)", 1, "security.incidents_30d", "count", 2, 4, None),
+                                                      ("Overdue corrective actions", None, "grc.overdue_actions", "count", 3, 6, None),
+                                                      ("Refund claims per 1,000 orders", 8, "manual", "per 1k", 8, 12, Decimal("13.5")),
+                                                      ("Checkout payment failure rate", 0, "manual", "%", 2, 4, Decimal("1.6"))):
+            k = Kri.objects.create(organization=org, number=n("grc_kri"), name=name, risk=risks[ri] if ri is not None else None, source=src, unit=unit,
+                                   amber=Decimal(amber), red=Decimal(red), owner=cro)
+            if last is not None:
+                gc.kri_reading(k, last, "manual", cro)
+        # --- requirements per framework ----------------------------------------------------------------------------
+        reqs = []
+        for code, ref, title, appl in (
+                ("DPDP", "S.4", "Process personal data only for a lawful purpose with consent or legitimate use", "applicable"),
+                ("DPDP", "S.6", "Consent is free, specific, informed and can be withdrawn", "applicable"),
+                ("DPDP", "S.8(5)", "Protect personal data with reasonable security safeguards", "applicable"),
+                ("DPDP", "S.8(6)", "Notify the Board and affected people of a personal data breach", "applicable"),
+                ("DPDP", "S.8(7)", "Erase personal data when the purpose is served", "applicable"),
+                ("DPDP", "S.9", "Verifiable parental consent for children's data", "under_review"),
+                ("ITACT", "CERT-In 6h", "Report cyber incidents to CERT-In within 6 hours", "applicable"),
+                ("ITACT", "CERT-In logs", "Keep ICT system logs for 180 days within India", "applicable"),
+                ("ITACT", "S.43A", "Maintain reasonable security practices for sensitive personal data", "applicable"),
+                ("PCI", "Req 3", "Never store card data — the gateway tokenises it", "applicable"),
+                ("PCI", "Req 12.8", "Manage service providers that handle card data", "applicable"),
+                ("ISO27001", "A.5.15", "Access control", "applicable"), ("ISO27001", "A.8.8", "Management of technical vulnerabilities", "applicable"),
+                ("ISO27001", "A.8.13", "Information backup", "applicable"), ("ISO27001", "A.5.30", "ICT readiness for business continuity", "applicable"),
+                ("ISO27001", "A.7.4", "Physical security monitoring", "not_applicable"),
+                ("ICF", "FIN-01", "Partner payouts approved by someone other than the preparer", "applicable"),
+                ("ICF", "FIN-02", "Refunds above the limit need a second approval", "applicable"),
+                ("ICF", "PTN-01", "Partners verified before they go live", "applicable"),
+                ("ICF", "ADS-01", "Sponsored placements are clearly labelled", "applicable")):
+            rq = Requirement.objects.create(organization=org, number=n("grc_requirement"), framework=fw[code], reference=ref, title=title, applicability=appl,
+                                            applicability_by=comp if appl != "under_review" else None, owner=comp,
+                                            applicability_note="[DEV DATA] Physical security is the landlord's; Click has no data centre." if appl == "not_applicable" else "",
+                                            jurisdiction=fw[code].jurisdiction)
+            reqs.append(rq)
+        for rq, ri in ((reqs[0], 3), (reqs[2], 1), (reqs[3], 1), (reqs[4], 19), (reqs[8], 1), (reqs[12], 16), (reqs[14], 21), (reqs[16], 7), (reqs[17], 8),
+                       (reqs[18], 5), (reqs[19], 13)):
+            rq.risks.add(risks[ri])
+        # --- policies with versions and acknowledgments -------------------------------------------------------------
+        pols = []
+        for title, kind, owner in (("Information Security Policy", "infosec", ciso), ("Acceptable Use Policy", "acceptable_use", ciso),
+                                   ("Access Control Policy", "access", ciso), ("Data Protection & Privacy Policy", "data_protection", u("zoya.ahmed@click.dev")),
+                                   ("Incident Response Policy", "incident", ciso), ("Business Continuity Policy", "continuity", u("rahul.verma@click.dev")),
+                                   ("Vendor Risk Policy", "vendor", u("kabir.malhotra@click.dev")), ("Data Retention Policy", "retention", u("zoya.ahmed@click.dev"))):
+            p = Policy.objects.create(organization=org, number=n("grc_policy"), title=title, kind=kind, owner=owner, approver=cro, review_on=d(200),
+                                      requires_ack=kind in ("infosec", "acceptable_use", "data_protection"), audience="all_employees" if kind in (
+                                          "infosec", "acceptable_use", "data_protection") else "none", status="published")
+            body = f"[DEV DATA] {title} — purpose, scope, roles, rules and exceptions."
+            v = PolicyVersion.objects.create(policy=p, version=1, body=body, summary="Initial version", sha256=gc.sha(body), author=owner, approved_by=cro,
+                                             effective_on=d(-150), status="approved")
+            p.current_version = v
+            p.save(update_fields=["current_version", "updated_at"])
+            if p.requires_ack:
+                for j, who in enumerate(list(people.values())[:20]):
+                    PolicyAck.objects.get_or_create(organization=org, version=v, user=who,
+                                                    defaults={"acknowledged_at": timezone.now() - timedelta(days=30) if j % 3 else None})
+            pols.append(p)
+        pols[0].requirements.add(reqs[2], reqs[8], reqs[11])
+        pols[3].requirements.add(reqs[0], reqs[1], reqs[4])
+        draft = Policy.objects.create(organization=org, number=n("grc_policy"), title="Secure Development Standard", kind="sdlc", owner=ciso, approver=cro,
+                                      requires_ack=False, audience="none", status="draft")
+        PolicyVersion.objects.create(policy=draft, version=1, body="[DEV DATA] Draft secure development standard.", sha256=gc.sha("draft"), author=ciso)
+        # --- controls, tests and evidence -------------------------------------------------------------------------------
+        cspecs = [  # title, domain, owner, type, automation, freq, requirements, risks, result
+            ("MFA enforced for Business OS sign-in", "security", "vikram.shah@click.dev", "preventive", "automated", "continuous", [11], [15], "pass"),
+            ("Quarterly user access review", "security", "vikram.shah@click.dev", "detective", "manual", "quarterly", [11], [15], "partial"),
+            ("Vulnerability scanning of internet-facing assets", "security", "sameer.kapoor@click.dev", "detective", "automated", "weekly", [12], [16], "fail"),
+            ("Critical patches applied within 7 days", "security", "vikram.shah@click.dev", "corrective", "hybrid", "monthly", [12], [16], "partial"),
+            ("Daily encrypted backups with restore test", "security", "vikram.shah@click.dev", "corrective", "automated", "daily", [13], [9], "pass"),
+            ("API authentication and rate limits", "security", "vikram.shah@click.dev", "preventive", "automated", "continuous", [2, 8], [1], "partial"),
+            ("Security logs retained 180 days in India", "security", "sameer.kapoor@click.dev", "detective", "automated", "continuous", [7], [], "pass"),
+            ("Incident reported to CERT-In within 6 hours", "security", "sameer.kapoor@click.dev", "corrective", "manual", "event", [6, 3], [1], None),
+            ("Card data tokenised by the gateway", "compliance", "priya.menon@click.dev", "preventive", "automated", "continuous", [9], [0], "pass"),
+            ("Payment provider PCI attestation reviewed yearly", "compliance", "kabir.malhotra@click.dev", "detective", "manual", "annual", [10], [0], "pass"),
+            ("Consent captured before marketing messages", "compliance", "zoya.ahmed@click.dev", "preventive", "automated", "continuous", [0, 1], [3], "pass"),
+            ("Retention schedule enforced for support data", "compliance", "zoya.ahmed@click.dev", "corrective", "hybrid", "quarterly", [4], [19], "fail"),
+            ("Partner payouts approved by a second person", "risk", "priya.menon@click.dev", "preventive", "automated", "continuous", [16], [7], "pass"),
+            ("Refunds above limit need second approval", "risk", "priya.menon@click.dev", "preventive", "automated", "continuous", [17], [8], "partial"),
+            ("Partner KYC and licence verification before go-live", "compliance", "meera.nair@click.dev", "preventive", "manual", "event", [18], [5], "pass"),
+            ("Sponsored placements labelled 'Ad'", "compliance", "nandini.iyer@click.dev", "preventive", "automated", "continuous", [19], [13], "pass"),
+            ("Driver background checks before onboarding", "risk", "rahul.verma@click.dev", "preventive", "manual", "event", [], [4], "pass"),
+            ("DR failover runbook for ride dispatch", "security", "vikram.shah@click.dev", "corrective", "manual", "semiannual", [14], [21], "fail"),
+            ("Phishing simulation and training", "security", "sameer.kapoor@click.dev", "preventive", "manual", "quarterly", [], [15], "pass"),
+            ("Supplier financial health review", "risk", "kabir.malhotra@click.dev", "detective", "manual", "annual", [], [10], None),
+            ("Cash-on-delivery reconciliation daily", "risk", "priya.menon@click.dev", "detective", "hybrid", "daily", [], [20], "pass"),
+            ("Change approval before production deploys", "security", "vikram.shah@click.dev", "preventive", "hybrid", "continuous", [11], [1], None),
+        ]
+        ctrls = []
+        for i, (title, dom, owner, typ, auto, freq, rqs, rks, result) in enumerate(cspecs):
+            c = Control.objects.create(organization=org, number=n("grc_control"), title=title, objective=f"[DEV DATA] {title}.", domain=dom, owner=u(owner),
+                                       control_type=typ, automation=auto, frequency=freq, key_control=i % 4 != 3, test_method="Inspect a sample and re-perform",
+                                       evidence_expected="System report or screenshot", next_test_on=d(-3) if result is None else d(60))
+            c.requirements.add(*[reqs[x] for x in rqs])
+            c.risks.add(*[risks[x] for x in rks])
+            if i in (0, 1, 2, 5):
+                c.policies.add(pols[2] if i < 2 else pols[0])
+            if result:
+                t = ControlTest.objects.create(organization=org, number=n("grc_test"), control=c, tester=tester, planned_on=d(-40), performed_on=d(-30),
+                                               method="inspection", period="Last quarter", sample="[DEV DATA] 25 items from the population", result=result,
+                                               exceptions="" if result == "pass" else "[DEV DATA] Exceptions found in the sample.", status="reviewed", reviewed_by=comp)
+                Evidence.objects.create(organization=org, number=n("grc_evidence"), title=f"[DEV DATA] Test evidence — {title}", kind="report",
+                                        reference=f"DEV-EVD-{i}", source="Business OS", collected_on=d(-30), collected_by=tester, control=c, test=t,
+                                        status="accepted" if result == "pass" else "submitted", reviewed_by=comp if result == "pass" else None,
+                                        valid_until=d(300))
+            else:
+                ControlTest.objects.create(organization=org, number=n("grc_test"), control=c, tester=tester, planned_on=d(-3), method="inspection")
+            gc.refresh_control(c)
+            ctrls.append(c)
+        for rq in reqs:
+            gc.requirement_status(rq)
+        # --- regulatory obligations ------------------------------------------------------------------------------------
+        for title, kind, ri, due, freq, st in (("CERT-In point of contact confirmed", "filing", 6, -20, "annual", "completed"),
+                                               ("Privacy notice annual review", "policy_review", 1, 10, "annual", "upcoming"),
+                                               ("Payment provider PCI AOC collected", "review", 10, -5, "annual", "overdue"),
+                                               ("Quarterly access review sign-off", "review", 11, 25, "quarterly", "upcoming"),
+                                               ("Security awareness training completion", "training", 2, 40, "annual", "upcoming")):
+            ComplianceObligation.objects.create(organization=org, number=n("grc_obligation"), requirement=reqs[ri], framework=reqs[ri].framework, kind=kind,
+                                                title=f"[DEV DATA] {title}", authority=reqs[ri].framework.authority, owner=comp, reviewer=cro, frequency=freq,
+                                                due_on=d(due), status=st, completed_by=comp if st == "completed" else None,
+                                                completed_at=timezone.now() - timedelta(days=20) if st == "completed" else None)
+        # --- external organizations used by third-party and security records ---------------------------------------------
+        def ext(name):
+            o = ExternalOrganization.objects.filter(organization=org, legal_name=name).first()
+            return o or ExternalOrganization.objects.create(organization=org, code=gc.num(org, "ext_org"), legal_name=name, org_type="company")
+        cloud, gateway, sms, carrier, carrier2, pentesters = (ext("[DEV] CloudNimbus Hosting Pvt Ltd"), ext("[DEV] PaySure Gateway Pvt Ltd"),
+                                                              ext("[DEV] TextPulse Messaging LLP"), ext("[DEV] SwiftDrop Logistics Pvt Ltd"),
+                                                              ext("[DEV] MetroRun Couriers"), ext("[DEV] RedLantern Security LLP"))
+        # --- security assets, data assets, threats -------------------------------------------------------------------------
+        assets = []
+        for title, typ, crit, exposed, cls, cfg, prov in (
+                ("Customer app API", "api", "critical", True, "restricted", {"mfa": "na", "encryption": "tls1.2+", "logging": "on", "backup": "na"}, cloud),
+                ("Business OS web app", "application", "critical", True, "confidential", {"mfa": "enforced", "encryption": "tls1.2+", "logging": "on", "backup": "na"}, cloud),
+                ("Primary Postgres cluster", "database", "critical", False, "restricted", {"mfa": "enforced", "encryption": "at_rest", "logging": "on", "backup": "tested"}, cloud),
+                ("Ride dispatch service", "application", "critical", True, "confidential", {"mfa": "partial", "logging": "on", "backup": "configured"}, cloud),
+                ("Partner portal", "application", "high", True, "confidential", {"mfa": "partial", "logging": "on", "backup": "configured"}, cloud),
+                ("Legacy reporting server", "server", "medium", True, "internal", {"mfa": "none", "logging": "partial", "backup": "none", "os": "end-of-life"}, None),
+                ("Corporate email (SaaS)", "saas", "high", True, "confidential", {"mfa": "enforced", "logging": "on", "backup": "configured"}, None),
+                ("Payments integration", "api", "critical", True, "restricted", {"mfa": "na", "encryption": "tls1.2+", "logging": "on"}, gateway),
+                ("Employee laptops", "computer", "medium", False, "internal", {"mfa": "partial", "encryption": "full_disk", "agent": "edr"}, None),
+                ("click.example domain & DNS", "domain", "high", True, "public", {"mfa": "enforced"}, None)):
+            assets.append(SecurityAsset.objects.create(
+                organization=org, number=n("grc_asset"), title=title, asset_type=typ, owner=u("vikram.shah@click.dev"), technical_owner=u("tara.singh@click.dev"),
+                criticality=crit, internet_exposed=exposed, data_classification=cls, config=cfg, config_source="[DEV DATA] cloud inventory",
+                config_checked_on=d(-7), provider=prov, security_status="at_risk" if "Legacy" in title else ("attention" if cfg.get("mfa") == "partial" else "ok"),
+                secret_refs=[{"name": f"{typ}-service-key", "store": "vault", "rotated_on": str(d(-60))}] if typ in ("api", "database") else [],
+                baseline="CIS L1"))
+        assets[0].dependencies.add(assets[2])
+        assets[3].dependencies.add(assets[2])
+        for c, ai in ((ctrls[0], 1), (ctrls[2], 0), (ctrls[2], 5), (ctrls[4], 2), (ctrls[5], 0), (ctrls[17], 3)):
+            c.assets.add(assets[ai])
+        for title, cls, pd, fd, sys_ in (("Customer profiles", "restricted", True, False, [0, 2]), ("Payment tokens & transactions", "restricted", True, True, [2, 7]),
+                                         ("Partner KYC documents", "highly_restricted", True, False, [2, 4]), ("Ride trip history", "confidential", True, False, [2, 3]),
+                                         ("Support conversations", "confidential", True, False, [2])):
+            da = DataAsset.objects.create(organization=org, number=n("grc_data"), title=f"{title}", classification=cls, personal_data=pd, financial_data=fd,
+                                          owner=u("zoya.ahmed@click.dev"), location="India (cloud region)", retention="As per retention schedule",
+                                          handling="[DEV DATA] Encrypt, restrict access, log views.")
+            da.systems.add(*[assets[x] for x in sys_])
+        for title, src, actor, ri, st in (("Credential stuffing against customer login", "Internal observation", "Criminal groups", 2, "active"),
+                                          ("Phishing targeting finance staff", "Vendor advisory", "Criminal groups", 15, "monitoring"),
+                                          ("Exploitation of end-of-life servers", "Threat intelligence", "Opportunistic", 16, "active")):
+            th = Threat.objects.create(organization=org, number=n("grc_threat"), title=title, source=src, actor=actor, likelihood=4, risk=risks[ri], owner=ciso,
+                                       status=st, potential_impact="[DEV DATA] Account or data compromise.")
+            th.targets.add(assets[0] if ri == 2 else assets[5] if ri == 16 else assets[6])
+        # --- vulnerabilities ---------------------------------------------------------------------------------------------
+        vulns = []
+        for title, ai, sev, cvss, src, ref, off, st in (
+                ("OpenSSH outdated on legacy reporting server", 5, "critical", "9.8", "scanner", "CVE-2024-6387", -30, "remediating"),
+                ("Unauthenticated metrics endpoint on partner portal", 4, "high", "7.5", "pentest", "", -45, "assigned"),
+                ("Verbose errors leak stack traces in customer API", 0, "medium", "5.3", "pentest", "", -20, "verification"),
+                ("Outdated TLS cipher suites on dispatch service", 3, "medium", "5.9", "scanner", "", -60, "closed"),
+                ("Missing rate limit on OTP resend", 0, "high", "7.1", "bug_bounty", "", -10, "validated"),
+                ("End-of-life OS on legacy reporting server", 5, "high", "8.1", "internal", "", -90, "exception"),
+                ("Laptop disk encryption not enforced on 3 devices", 8, "medium", "4.6", "internal", "", -15, "remediating"),
+                ("Old JS library with known XSS in Business OS", 1, "medium", "6.1", "scanner", "CVE-2020-11023", -5, "discovered")):
+            v = Vulnerability(organization=org, number=n("grc_vuln"), title=title, asset=assets[ai], severity=sev, cvss=Decimal(cvss),
+                              priority={"critical": "critical", "high": "high"}.get(sev, "medium"), source=src, reference=ref, component="[DEV DATA]",
+                              owner=u("tara.singh@click.dev"), discovered_on=d(off), status=st, remediation="[DEV DATA] Patch / reconfigure.",
+                              closed_on=d(off + 20) if st == "closed" else None, verified_by=analyst if st == "closed" else None,
+                              fixed_by=u("tara.singh@click.dev") if st in ("closed", "verification") else None)
+            v.due_on = gc.vuln_defaults(org, sev, v.discovered_on)
+            v.save()
+            vulns.append(v)
+        # --- alerts and incidents ------------------------------------------------------------------------------------------
+        inc1 = SecurityIncident.objects.create(
+            organization=org, number=n("grc_incident"), title="[DEV DATA] Suspicious logins on customer accounts", incident_type="account_takeover",
+            detected_at=timezone.now() - timedelta(days=12), detection_source="Identity monitoring", severity="high", impact="[DEV DATA] 14 accounts locked.",
+            affected_systems="Customer app API", commander=ciso, response_team=[{"role": "commander", "user_id": str(ciso.pk)}, {"role": "analyst", "user_id": str(analyst.pk)}],
+            personal_data_possible=True, privacy_assessment={"outcome": "assess_further", "note": "[DEV DATA] Privacy officer reviewing."},
+            indicators="[DEV DATA] restricted indicators", investigation_notes="[DEV DATA] restricted notes", classification="restricted", status="investigating",
+            contained_at=timezone.now() - timedelta(days=11), escalated=True)
+        inc1.assets.add(assets[0])
+        inc2 = SecurityIncident.objects.create(
+            organization=org, number=n("grc_incident"), title="[DEV DATA] Lost employee laptop", incident_type="lost_device", detected_at=timezone.now() - timedelta(days=40),
+            detection_source="Employee report", severity="low", commander=analyst, response_team=[{"role": "commander", "user_id": str(analyst.pk)}],
+            root_cause="[DEV DATA] Laptop left in a cab; disk was encrypted.", recovery="Remote wipe confirmed.", lessons="Reminded staff of device policy.",
+            classification="confidential", status="lessons", contained_at=timezone.now() - timedelta(days=40), closed_at=timezone.now() - timedelta(days=35))
+        inc2.assets.add(assets[8])
+        inc3 = SecurityIncident.objects.create(
+            organization=org, number=n("grc_incident"), title="[DEV DATA] Phishing email reported by finance", incident_type="phishing",
+            detected_at=timezone.now() - timedelta(days=2), detection_source="Employee report", severity="medium", commander=analyst,
+            response_team=[{"role": "commander", "user_id": str(analyst.pk)}], classification="restricted", status="triage")
+        for title, src, sev, ai, st, inc in (("Spike in failed logins", "Identity", "high", 0, "escalated", inc1), ("Port scan from unknown IP", "Network", "low", 5, "benign", None),
+                                             ("Malware signature on a laptop", "EDR", "medium", 8, "investigating", None),
+                                             ("Phishing email reported", "Email", "medium", 6, "escalated", inc3), ("Admin login from new country", "Identity", "high", 1, "new", None)):
+            SecurityAlert.objects.create(organization=org, number=n("grc_alert"), title=f"[DEV DATA] {title}", source=src, severity=sev, asset=assets[ai],
+                                         detected_at=timezone.now() - timedelta(days=3), owner=analyst, status=st, incident=inc)
+        # --- assessments ---------------------------------------------------------------------------------------------------------
+        pentest = Assessment.objects.create(organization=org, number=n("grc_assessment"), kind="pentest", title="[DEV DATA] Annual external penetration test",
+                                            scope="Customer API, partner portal, Business OS", assessor="RedLantern Security", assessor_org=pentesters, lead=ciso,
+                                            starts_on=d(-60), ends_on=d(-45), authorization="[DEV DATA] Authorised by CISO; staging + production read-only window.",
+                                            authorized_by=ciso, report_reference="DEV-PT-2026", status="completed", conclusion="[DEV DATA] 2 high, 3 medium findings.")
+        gap = Assessment.objects.create(organization=org, number=n("grc_assessment"), kind="gap", title="[DEV DATA] DPDP readiness gap assessment",
+                                        scope="All personal data processing", framework=fw["DPDP"], lead=comp, starts_on=d(-30), status="reporting")
+        Assessment.objects.create(organization=org, number=n("grc_assessment"), kind="external_audit", title="[DEV DATA] Statutory IT general controls review",
+                                  scope="Finance systems ITGC", assessor="[DEV] External auditor", lead=comp, starts_on=d(20), ends_on=d(35), status="planned")
+        vulns[1].assessment = pentest
+        vulns[1].save(update_fields=["assessment", "updated_at"])
+        # --- third parties ---------------------------------------------------------------------------------------------------------
+        tps = []
+        for e, prof, stype, crit, data, pd, sysa, share, terms, q, st in (
+                (cloud, "cloud", "cloud hosting", "critical", "restricted", True, True, 100, {"sla": True, "security_clauses": True, "audit_rights": True, "incident_notice_hours": 24}, None, "approved"),
+                (gateway, "payment", "payments", "critical", "restricted", True, True, 85, {"sla": True, "security_clauses": True, "audit_rights": False, "incident_notice_hours": 72}, None, "conditional"),
+                (sms, "saas", "messaging", "medium", "confidential", True, False, 100, {"sla": True, "security_clauses": False}, None, "remediation"),
+                (carrier, "logistics", "last-mile delivery", "high", "internal", True, False, 70, {"sla": True, "security_clauses": True}, None, "approved"),
+                (carrier2, "logistics", "last-mile delivery", "medium", "internal", True, False, 30, {"sla": False}, None, "due_diligence")):
+            t = ThirdParty.objects.create(organization=org, number=n("grc_tpr"), external=e, profile=prof, service_type=stype, services=f"[DEV DATA] {stype}",
+                                          criticality=crit, data_access=data, personal_data=pd, system_access=sysa, geography="India", share_pct=share,
+                                          contract_terms=terms, owner=u("kabir.malhotra@click.dev"), inherent=crit, review_on=d(120), status=st)
+            gc.rate_third_party(t)
+            tps.append(t)
+        tpa = Assessment.objects.create(organization=org, number=n("grc_assessment"), kind="third_party", title="[DEV DATA] Messaging vendor security review",
+                                        scope="Data handling and access", third_party=tps[2], lead=u("kabir.malhotra@click.dev"), starts_on=d(-25), ends_on=d(-18),
+                                        questionnaire={"information_security": "yes", "encryption": "partial", "incident_response": "no", "access_management": "partial"},
+                                        score=55, status="completed")
+        # --- findings and corrective actions -------------------------------------------------------------------------------------
+        fspecs = [  # title, source, severity, domain, control idx, req idx, risk idx, owner, status, action due offset, action status
+            ("Vulnerability scans miss two internet-facing hosts", "control_test", "high", "security", 2, 12, 16, "sameer.kapoor@click.dev", "remediating", -12, "overdue"),
+            ("Access review not completed for two teams", "control_test", "medium", "security", 1, 11, 15, "vikram.shah@click.dev", "action_planned", 20, "planned"),
+            ("Support data kept beyond retention period", "control_test", "high", "compliance", 11, 4, 19, "zoya.ahmed@click.dev", "remediating", -3, "overdue"),
+            ("DR failover for dispatch never tested end to end", "recovery_test", "critical", "continuity", 17, 14, 21, "vikram.shah@click.dev", "remediating", 15, "in_progress"),
+            ("Refund second approval bypassed for small claims", "control_test", "medium", "risk", 13, 17, 8, "priya.menon@click.dev", "verification", -5, "implemented"),
+            ("Unauthenticated metrics endpoint", "assessment", "high", "security", 5, 2, 1, "vikram.shah@click.dev", "remediating", 10, "in_progress"),
+            ("Stack traces returned to clients", "assessment", "medium", "security", 5, 2, 1, "vikram.shah@click.dev", "closed", -20, "verified"),
+            ("No consent record for legacy SMS opt-ins", "assessment", "high", "compliance", 10, 1, 3, "zoya.ahmed@click.dev", "open", None, None),
+            ("Messaging vendor lacks an incident response plan", "third_party", "medium", "third_party", None, 10, None, "kabir.malhotra@click.dev", "action_planned", 30, "planned"),
+            ("Breach notification runbook missing Board timeline", "assessment", "medium", "compliance", 7, 3, 1, "sameer.kapoor@click.dev", "open", None, None),
+            ("Legacy server on end-of-life OS", "vulnerability", "high", "security", 3, 12, 16, "vikram.shah@click.dev", "risk_accepted", None, None),
+            ("Patch SLA missed for two critical patches", "control_test", "medium", "security", 3, 12, 16, "vikram.shah@click.dev", "remediating", -18, "overdue"),
+        ]
+        findings = []
+        for i, (title, src, sev, dom, ci, rqi, ri, owner, st, due, ast) in enumerate(fspecs):
+            f = Finding.objects.create(organization=org, number=n("grc_finding"), title=f"[DEV DATA] {title}", description=f"[DEV DATA] {title}.", source=src,
+                                       severity=sev, domain=dom, control=ctrls[ci] if ci is not None else None, requirement=reqs[rqi], risk=risks[ri] if ri is not None else None,
+                                       assessment=pentest if src == "assessment" and dom == "security" else (gap if src == "assessment" else (tpa if src == "third_party" else None)),
+                                       third_party=tps[2] if src == "third_party" else None, owner=u(owner), root_cause="[DEV DATA] Process gap." if st != "open" else "",
+                                       rca_method="five_whys" if st != "open" else "", due_on=d(due if due is not None else 30), status=st,
+                                       verified_by=comp if st == "closed" else None, verified_on=d(-10) if st == "closed" else None,
+                                       classification="restricted" if dom == "security" and sev in ("high", "critical") else "internal")
+            if ast:
+                CorrectiveAction.objects.create(organization=org, number=n("grc_action"), finding=f, title=f"[DEV DATA] Fix: {title}", plan="[DEV DATA] Steps agreed.",
+                                                owner=u(owner), due_on=d(due), status=ast, implemented_on=d(-6) if ast in ("implemented", "verified") else None,
+                                                verified_by=comp if ast == "verified" else None, remediation_ref=f"DEV-TKT-{100 + i}")
+            findings.append(f)
+        for rq in reqs:
+            gc.requirement_status(rq)
+        # --- exceptions -------------------------------------------------------------------------------------------------------------
+        GrcException.objects.create(organization=org, number=n("grc_exception"), kind="security", category="legacy_system",
+                                    title="[DEV DATA] Legacy reporting server stays online until migration", asset=assets[5], vulnerability=vulns[5],
+                                    reason="Finance month-end reports depend on it.", justification="[DEV DATA] Migration project due next quarter.", risk_level="high",
+                                    compensating_control="Network isolation, no internet ingress except VPN, daily log review.", owner=u("vikram.shah@click.dev"),
+                                    requested_by=u("vikram.shah@click.dev"), starts_on=d(-60), expires_on=d(30), approved_by=ciso, status="approved")
+        GrcException.objects.create(organization=org, number=n("grc_exception"), kind="compliance", category="control", title="[DEV DATA] Manual access review for HR tool",
+                                    requirement=reqs[11], control=ctrls[1], reason="HR tool has no API for automated review.",
+                                    justification="[DEV DATA] Manual quarterly review instead.", risk_level="moderate", compensating_control="Manual sign-off by HR head.",
+                                    owner=u("sneha.iyer@click.dev"), requested_by=u("sneha.iyer@click.dev"), starts_on=d(-200), expires_on=d(-10), status="expired")
+        GrcException.objects.create(organization=org, number=n("grc_exception"), kind="bcp", category="other", title="[DEV DATA] Dispatch DR test postponed",
+                                    control=ctrls[17], reason="Peak season freeze.", justification="[DEV DATA] Test after the freeze.", risk_level="high",
+                                    compensating_control="Daily backups verified; on-call runbook.", owner=u("vikram.shah@click.dev"), requested_by=u("vikram.shah@click.dev"),
+                                    starts_on=today, expires_on=d(60), status="draft")
+        # --- business continuity ----------------------------------------------------------------------------------------------------
+        svcs = []
+        for title, crit, rto, rpo, mtd, sysi, tpi in (("Ride booking & dispatch", "critical", 1, 0.25, 4, [3, 2], [0]), ("Checkout & payments", "critical", 2, 0.25, 6, [0, 7], [0, 1]),
+                                                     ("Partner payouts", "high", 24, 4, 72, [2], [0, 1]), ("Customer support", "high", 8, 4, 24, [6], [2]),
+                                                     ("Parcel last-mile delivery", "high", 12, 4, 48, [0], [3, 4])):
+            s = CriticalService.objects.create(organization=org, number=n("grc_service"), title=title, owner=u("rahul.verma@click.dev"), criticality=crit,
+                                               impact={"financial": 5 if crit == "critical" else 4, "operational": 5, "customer": 5, "regulatory": 3, "reputation": 4},
+                                               rto_hours=Decimal(str(rto)), rpo_hours=Decimal(str(rpo)), mtd_hours=Decimal(str(mtd)), alternate="[DEV DATA] Manual fallback.",
+                                               bia_on=d(-90), review_on=d(270), status="approved")
+            s.systems.add(*[assets[x] for x in sysi])
+            s.third_parties.add(*[tps[x] for x in tpi])
+            svcs.append(s)
+        plans = []
+        for title, kind, si, ai, st in (("Ride dispatch DR plan", "dr", 0, 3, "approved"), ("Payments continuity plan", "bcp", 1, 7, "approved"),
+                                        ("Customer support continuity plan", "bcp", 3, 6, "review"), ("Crisis communication plan", "crisis", None, None, "approved")):
+            plans.append(ContinuityPlan.objects.create(organization=org, number=n("grc_plan"), kind=kind, title=f"[DEV DATA] {title}", service=svcs[si] if si is not None else None,
+                                                       system=assets[ai] if ai is not None else None, scenario="[DEV DATA] Loss of the primary system or site.",
+                                                       response="[DEV DATA] Invoke the plan, fail over, communicate.", owner=u("rahul.verma@click.dev"),
+                                                       approved_by=cro if st == "approved" else None, review_on=d(180), status=st,
+                                                       rto_hours=svcs[si].rto_hours if si is not None else None, rpo_hours=svcs[si].rpo_hours if si is not None else None))
+        rt = RecoveryTest.objects.create(organization=org, number=n("grc_rtest"), plan=plans[0], kind="failover", planned_on=d(-35), performed_on=d(-35),
+                                         scenario="[DEV DATA] Primary region unavailable.", achieved_rto_hours=Decimal("3.5"), achieved_rpo_hours=Decimal("0.5"),
+                                         result="fail", failures="[DEV DATA] RTO 3.5h vs target 1h; DNS change was manual.", lead=u("vikram.shah@click.dev"), status="performed")
+        findings[3].recovery_test = rt
+        findings[3].save(update_fields=["recovery_test", "updated_at"])
+        RecoveryTest.objects.create(organization=org, number=n("grc_rtest"), plan=plans[1], kind="tabletop", planned_on=d(-70), performed_on=d(-70),
+                                    scenario="[DEV DATA] Gateway outage during peak.", result="pass", lead=u("rahul.verma@click.dev"), status="closed")
+        RecoveryTest.objects.create(organization=org, number=n("grc_rtest"), plan=plans[0], kind="failover", planned_on=d(25), scenario="[DEV DATA] Retest after fixes.",
+                                    retest_of=rt, lead=u("vikram.shah@click.dev"))
+        # --- governance and awareness --------------------------------------------------------------------------------------------------
+        rc = Committee.objects.create(organization=org, code="RC", name="Risk & Compliance Committee", kind="risk", chair=u("ananya.rao@click.dev"),
+                                      charter="[DEV DATA] Oversees risk appetite, top risks, compliance and security.", cadence="Quarterly")
+        rc.members.add(*[x for x in (cro, ciso, comp, u("priya.menon@click.dev"), u("rehana.mirza@click.dev")) if x])
+        sc = Committee.objects.create(organization=org, code="SEC", name="Security Steering Group", kind="security", chair=ciso, cadence="Monthly")
+        sc.members.add(*[x for x in (ciso, analyst, u("vikram.shah@click.dev")) if x])
+        m1 = GovMeeting.objects.create(organization=org, number=n("grc_meeting"), committee=rc, held_on=d(-40), status="approved",
+                                       agenda=["Top risks", "Appetite review", "Pen test results"], minutes="[DEV DATA] Minutes recorded.",
+                                       actions=[{"action": "Retest dispatch DR", "owner": "Vikram Shah", "due": str(d(25))}])
+        GovMeeting.objects.create(organization=org, number=n("grc_meeting"), committee=rc, held_on=d(50), agenda=["Quarterly risk report", "DPDP readiness"])
+        Decision.objects.create(organization=org, number=n("grc_decision"), title="[DEV DATA] Fund a second cloud region for dispatch", decided_on=d(-40),
+                                context="[DEV DATA] DR test failed RTO.", options=["Second region", "Accept risk", "Warm standby"], decision="Warm standby this year.",
+                                decision_maker=u("ananya.rao@click.dev"), committee=rc, meeting=m1, risk=risks[21], status="decided")
+        Decision.objects.create(organization=org, number=n("grc_decision"), title="[DEV DATA] Retire the legacy reporting server", decided_on=d(-10),
+                                context="[DEV DATA] End-of-life OS.", decision="Pending migration plan.", committee=sc, risk=risks[16], status="proposed")
+        Awareness.objects.create(organization=org, number=n("grc_awareness"), title="[DEV DATA] Annual security awareness", kind="security_training",
+                                 audience="All employees", policy=pols[0], starts_on=d(-60), ends_on=d(30), targeted=48, completed=36, owner=ciso, status="running")
+        Awareness.objects.create(organization=org, number=n("grc_awareness"), title="[DEV DATA] Q3 phishing simulation", kind="phishing", audience="Finance & Ops",
+                                 authorization="[DEV DATA] Authorised by CISO and HR; no disciplinary use.", authorized_by=ciso, starts_on=d(-90), ends_on=d(-83),
+                                 targeted=20, completed=20, failed=3, owner=analyst, status="completed")
+        self.stdout.write(f"  Risk & Compliance: {Risk.objects.filter(organization=org).count()} risks, {Control.objects.filter(organization=org).count()} controls, "
+                          f"{Finding.objects.filter(organization=org).count()} findings (dev data)")
 
     def _marketing(self, org, people):
         """DEVELOPMENT marketing: a programme, an audience on the CRM 'High-value' segment, a draft retention campaign and

@@ -192,8 +192,14 @@ def attr(f: F) -> str:
     return f"{f.name[:-3]}" if f.type in ("fk", "user") and f.name.endswith("_id") else f.name
 
 
+def _m2m(v):
+    return hasattr(v, "all") and hasattr(v, "through")  # a many-to-many manager
+
+
 def display(obj, f: F):
     v = getattr(obj, attr(f), None)
+    if _m2m(v):
+        return ", ".join(f.label_of(x) if f.label_of else str(x) for x in v.all())
     if f.type in ("fk", "user"):
         if v is None:
             return None
@@ -209,6 +215,8 @@ def display(obj, f: F):
 
 def raw_value(obj, f: F):
     v = getattr(obj, attr(f), None)
+    if _m2m(v):
+        return [str(pk) for pk in v.values_list("pk", flat=True)]
     if f.type in ("fk", "user"):
         return str(v.pk) if v is not None else None
     if isinstance(v, Decimal):

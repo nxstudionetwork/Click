@@ -727,6 +727,119 @@ risk scores and AI summaries organise records and dates, and Legal confirms ever
   sign-off. The seed adds 17 contracts (incl. an amendment, a renewal and an auto-renewing lease near its notice
   deadline), 28 obligations, 5 requests, 6 matters, counsel, a legal hold and IP, all labelled `[DEV DATA]`.
 
+## Risk, Compliance & Security (module 16)
+
+`backend/apps/grc/` (API `/api/v1/os/risk/*`, permission prefix `risk.`), UI at `/risk`. Click's governance, control,
+assurance and security layer, in three linked but separate domains: **risk** (what can go wrong), **compliance**
+(what Click must comply with and whether it can prove it) and **security** (how people, systems and data are
+protected). Plus third-party risk, business continuity and governance. It references other modules and never copies
+them: users and access (Identity & Access), org units and locations, external organizations and relationships
+(Partners & Suppliers), contracts and matters (Legal), projects and project risks (Projects), processes and
+operational incidents (Operations), documents and approvals. Formal internal audit engagements live in Audit.
+Posture figures are indicators with their basis, never a certification or a guarantee of security.
+
+- **Risk register** (`RSK-`): category, business domain, ownership (Click-owned, shared marketplace, or third-party
+  operated), owner and control owner, links to process, project / project risk, contract, relationship, asset or
+  incident. Inherent (before controls), residual (after controls) and target (after treatment) ratings are kept
+  separately; residual can't exceed inherent.
+  - **Assessments** are a history; the trend compares the last two and is "unknown" after one.
+  - **Scoring** (likelihood × impact, weighted or max) and bands come from settings.
+  - Restricted risks need `risk.restricted.view` or ownership.
+- **Appetite** (`RAP-`): thresholds per category / unit. A residual score above the threshold flags the risk
+  "outside appetite" and notifies the owner; at the escalation score the executive is notified too.
+- **Treatments** (`TRT-`) are verified by someone other than the owner.
+- **Acceptances** (`RAC-`):
+  - Need a reason, a justification and an expiry within `acceptance_max_days`. High and critical also need
+    compensating controls.
+  - Approval goes through `grc.acceptance_business` or `grc.acceptance_security`, and their `_exec` variants with an
+    executive level. Neither the requester nor the risk owner can approve.
+  - The status "accepted" can only be reached this way.
+  - The daily job expires acceptances and returns the risk to monitoring.
+- **KRIs** (`KRI-`): fed from connected metrics (critical vulnerabilities, incidents, overdue actions, operational
+  incidents, …) or entered by their owner. A red reading triggers reassessment.
+- **Compliance:** frameworks (adding one is not a claim of compliance) → requirements (`REQ-`, applicability
+  reviewed by a person) → controls (`CTL-`, many-to-many with requirements, risks, policies and assets).
+  - **Requirement status is derived**, never set by hand. It comes from mapped controls, their latest reviewed tests,
+    accepted unexpired evidence, open findings and live exceptions. The basis is stored and shown (trace view).
+  - **Regulatory obligations** (`COB-`) roll forward when completed.
+- **Control testing** (`TST-`): planned → evidence → performed → reviewed.
+  - Key controls are tested independently: the owner can't perform the test.
+  - A pass or partial result needs evidence; partial or fail needs the exceptions described.
+  - Someone other than the tester and the owner reviews the test (`risk.control_test.approve`).
+  - Effectiveness is the latest reviewed result. A failed or partial test raises a finding automatically and flags
+    the mapped risks for reassessment.
+- **Evidence** (`EVD-`): points to a document or system record with a SHA-256 fingerprint. It is reviewed by someone
+  other than the collector. Views of incident or restricted evidence are logged (chain of custody).
+- **Findings** (`FND-`) and **corrective actions** (`ACT-`):
+  - Medium and above need a root cause before an action is planned.
+  - An action is implemented with evidence or a remediation reference, then verified by someone other than the
+    action and finding owners.
+  - A finding closes only when every action is verified, with accepted evidence for medium and above, and by someone
+    independent.
+  - "Risk accepted" needs an approved, unexpired exception.
+  - Overdue actions escalate: manager → finding owner → Head of Risk.
+- **Exceptions** (`EXC-`): compliance, security or continuity.
+  - Each one is temporary, with a compensating control and a maximum duration of `exception_max_days`.
+  - Approval goes through `grc.exception`, `grc.exception_security` or `grc.exception_bcp`, by someone other than
+    the requester or owner. Exceptions expire unless explicitly renewed.
+- **Policies** (`POL-`): versions are never overwritten. Publishing goes through `grc.policy`, and the author can't
+  approve. Acknowledgments are per version (`/risk/my-policies`), with questions to the owner.
+- **Certifications** (`CRT-`) are "valid" only with accepted certificate evidence and a future expiry.
+- **Security:**
+  - Assets (`SEC-`) record that a secret exists and its rotation date, never its value. Data inventory (`DAT-`).
+  - Threats (`THR-`).
+  - Vulnerabilities (`VUL-`): the remediation deadline comes from the severity SLA. The fixer can't verify the fix.
+  - Alerts (`ALR-`): escalation to an incident is a person's decision.
+  - **Incidents** (`INC-`) follow detected → triage → classified → contained → investigating → eradicated →
+    recovering → verifying → closed → lessons:
+    - Investigation detail (indicators, notes, forensic evidence) needs `risk.investigation.view`.
+    - Closing requires the root cause and the recovery, plus a recorded privacy assessment when personal data may be
+      involved and Legal's review when there is legal impact. High and critical incidents are closed only by the
+      security lead.
+    - "Refer to Legal" opens a privileged Legal matter.
+    - Anyone can report a suspected incident (`risk.incident.create`, own scope).
+  - **Access security** is read from Identity & Access (MFA, privileged, dormant, temporary and break-glass access,
+    failed sign-ins, SoD exceptions, reviews). Names are shown only with `access.analysis.view`.
+- **Third-party risk** (`TPR-`): profile, criticality, data and system access, contract terms, assessments and
+  findings give an explainable rating. Concentration is flagged per service type from declared shares. A
+  recommendation to restrict or exit is never applied automatically.
+- **Business continuity:**
+  - Critical services with a BIA (`BIA-`: RTO, RPO, maximum tolerable downtime, systems, providers, locations).
+  - Plans (`BCP-`) approved with continuity authority.
+  - Recovery tests (`RTS-`): a failed test raises a finding and needs a retest.
+  - Crises (`CRS-`).
+- **Governance:** committees, meetings (`MTG-`), decisions (`DEC-`), awareness and authorised phishing simulations
+  (`AWR-`, aggregate results only), and the governance calendar.
+- **Roles:**
+  - Chief Risk & Compliance Officer and Risk Manager.
+  - Risk Owner, Compliance Manager, Control Owner, Control Tester and Policy Owner.
+  - Head of Information Security (CISO) and Security Analyst.
+  - Business Continuity Manager, Third-Party Risk Manager, Governance Secretary and GRC Analyst.
+  - Executives get the approve permissions (for example the executive acceptance level) automatically.
+- **Search, AI, alerts and documents:**
+  - Search covers risks, controls, policies, findings, vulnerabilities and incidents.
+  - AI answers top risks, compliance status, overdue actions and security indicators. Each answer is labelled as a
+    fact, signal or recommendation from records; AI never accepts, approves, closes or declares anything compliant.
+  - Alerts fire for risks outside appetite, overdue actions, critical vulnerabilities past SLA, open high incidents,
+    breached KRIs, late control tests and high-rated third parties.
+  - Documents on GRC records follow the record's visibility.
+- Job: `python manage.py os_grc_jobs` daily. It expires acceptances, exceptions and evidence, marks overdue actions
+  and escalates them, sends review, test-due and vulnerability reminders, records connected KRIs and refreshes
+  third-party ratings. It never accepts, closes or approves anything.
+- **Dev personas:**
+  - New: Meghna Kulkarni (Chief Risk & Compliance Officer), Sameer Kapoor (CISO), Ishaan Bhatt (Compliance & Risk
+    Manager), Pallavi Shetty (Security Analyst) and Rajat Saxena (Control Tester).
+  - Existing people with new roles: Vikram Shah and Priya Menon (risk and control owners), Rahul Verma (continuity),
+    Kabir Malhotra (third-party risk) and Zoya Ahmed (privacy controls and policies).
+  - The seed adds the following, all labelled `[DEV DATA]`:
+    - 22 risks with assessments and treatments, appetite and KRIs.
+    - 5 frameworks with 20 requirements, 22 controls with reviewed tests and evidence, and 9 policies.
+    - 12 findings with actions (some overdue) and 3 exceptions.
+    - 10 assets, 8 vulnerabilities, alerts and 3 incidents.
+    - 5 third parties.
+    - Continuity: BIA, plans and recovery tests (one failed).
+    - Committees and decisions.
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

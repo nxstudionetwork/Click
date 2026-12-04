@@ -226,6 +226,46 @@ const LgEntities = lazyPage(pLeg, 'Entities');
 const LgIp = lazyPage(pLeg, 'Ip');
 const LgAnalytics = lazyPage(pLeg, 'Analytics');
 const LgSettings = lazyPage(pLeg, 'Settings');
+const pRisk = () => import('./pages/risk');
+const RkLayout = lazyPage(pRisk, 'RiskLayout');
+const RkHome = lazyPage(pRisk, 'RiskHome');
+const RkMyWork = lazyPage(pRisk, 'MyWork');
+const RkMyPolicies = lazyPage(pRisk, 'MyPolicies');
+const RkRisks = lazyPage(pRisk, 'Risks');
+const RkHeatmap = lazyPage(pRisk, 'Heatmap');
+const RkTreatments = lazyPage(pRisk, 'Treatments');
+const RkAcceptances = lazyPage(pRisk, 'Acceptances');
+const RkAppetite = lazyPage(pRisk, 'Appetite');
+const RkKris = lazyPage(pRisk, 'Kris');
+const RkFrameworks = lazyPage(pRisk, 'Frameworks');
+const RkRequirements = lazyPage(pRisk, 'Requirements');
+const RkObligations = lazyPage(pRisk, 'Obligations');
+const RkPolicies = lazyPage(pRisk, 'Policies');
+const RkControls = lazyPage(pRisk, 'Controls');
+const RkTests = lazyPage(pRisk, 'Tests');
+const RkEvidence = lazyPage(pRisk, 'EvidencePage');
+const RkAssessments = lazyPage(pRisk, 'Assessments');
+const RkFindings = lazyPage(pRisk, 'Findings');
+const RkActions = lazyPage(pRisk, 'Actions');
+const RkExceptions = lazyPage(pRisk, 'Exceptions');
+const RkCerts = lazyPage(pRisk, 'Certifications');
+const RkAssets = lazyPage(pRisk, 'Assets');
+const RkData = lazyPage(pRisk, 'DataAssets');
+const RkVulns = lazyPage(pRisk, 'Vulnerabilities');
+const RkThreats = lazyPage(pRisk, 'Threats');
+const RkAlerts = lazyPage(pRisk, 'Alerts');
+const RkIncidents = lazyPage(pRisk, 'Incidents');
+const RkAccess = lazyPage(pRisk, 'Access');
+const RkThird = lazyPage(pRisk, 'ThirdParties');
+const RkServices = lazyPage(pRisk, 'Services');
+const RkPlans = lazyPage(pRisk, 'Plans');
+const RkRecovery = lazyPage(pRisk, 'RecoveryTests');
+const RkCrises = lazyPage(pRisk, 'Crises');
+const RkCalendar = lazyPage(pRisk, 'Calendar');
+const RkCommittees = lazyPage(pRisk, 'Committees');
+const RkAwareness = lazyPage(pRisk, 'Awareness');
+const RkAnalytics = lazyPage(pRisk, 'Analytics');
+const RkSettings = lazyPage(pRisk, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -486,6 +526,46 @@ export function App() {
           <Route path="ip" element={<RequirePerm any={['legal.ip.view']}><LgIp /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['legal.analytics.view']}><LgAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['legal.settings.view']}><LgSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/risk" element={<InShell><RkLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['risk.risk.view', 'risk.compliance.view', 'risk.policy.view', 'risk.control.view', 'risk.security.view', 'risk.incident.view', 'risk.incident.create', 'risk.third_party.view', 'risk.continuity.view', 'risk.governance.view']}><RkHome /></RequirePerm>} />
+          <Route path="my-work" element={<RkMyWork />} />
+          <Route path="my-policies" element={<RkMyPolicies />} />
+          <Route path="risks" element={<RequirePerm any={['risk.risk.view']}><RkRisks /></RequirePerm>} />
+          <Route path="heatmap" element={<RequirePerm any={['risk.risk.view']}><RkHeatmap /></RequirePerm>} />
+          <Route path="treatments" element={<RequirePerm any={['risk.risk.view']}><RkTreatments /></RequirePerm>} />
+          <Route path="acceptances" element={<RequirePerm any={['risk.acceptance.view']}><RkAcceptances /></RequirePerm>} />
+          <Route path="appetite" element={<RequirePerm any={['risk.appetite.view']}><RkAppetite /></RequirePerm>} />
+          <Route path="kris" element={<RequirePerm any={['risk.kri.view']}><RkKris /></RequirePerm>} />
+          <Route path="frameworks" element={<RequirePerm any={['risk.compliance.view']}><RkFrameworks /></RequirePerm>} />
+          <Route path="requirements" element={<RequirePerm any={['risk.compliance.view']}><RkRequirements /></RequirePerm>} />
+          <Route path="obligations" element={<RequirePerm any={['risk.compliance.view']}><RkObligations /></RequirePerm>} />
+          <Route path="policies" element={<RequirePerm any={['risk.policy.view']}><RkPolicies /></RequirePerm>} />
+          <Route path="controls" element={<RequirePerm any={['risk.control.view']}><RkControls /></RequirePerm>} />
+          <Route path="tests" element={<RequirePerm any={['risk.control_test.view']}><RkTests /></RequirePerm>} />
+          <Route path="evidence" element={<RequirePerm any={['risk.evidence.view']}><RkEvidence /></RequirePerm>} />
+          <Route path="assessments" element={<RequirePerm any={['risk.assessment.view']}><RkAssessments /></RequirePerm>} />
+          <Route path="findings" element={<RequirePerm any={['risk.finding.view']}><RkFindings /></RequirePerm>} />
+          <Route path="actions" element={<RequirePerm any={['risk.action.view']}><RkActions /></RequirePerm>} />
+          <Route path="exceptions" element={<RequirePerm any={['risk.exception.view']}><RkExceptions /></RequirePerm>} />
+          <Route path="certifications" element={<RequirePerm any={['risk.compliance.view']}><RkCerts /></RequirePerm>} />
+          <Route path="assets" element={<RequirePerm any={['risk.security.view']}><RkAssets /></RequirePerm>} />
+          <Route path="data" element={<RequirePerm any={['risk.security.view']}><RkData /></RequirePerm>} />
+          <Route path="vulnerabilities" element={<RequirePerm any={['risk.vulnerability.view']}><RkVulns /></RequirePerm>} />
+          <Route path="threats" element={<RequirePerm any={['risk.security.view']}><RkThreats /></RequirePerm>} />
+          <Route path="alerts" element={<RequirePerm any={['risk.alert.view']}><RkAlerts /></RequirePerm>} />
+          <Route path="incidents" element={<RequirePerm any={['risk.incident.view']}><RkIncidents /></RequirePerm>} />
+          <Route path="access" element={<RequirePerm any={['risk.security.view']}><RkAccess /></RequirePerm>} />
+          <Route path="third-parties" element={<RequirePerm any={['risk.third_party.view']}><RkThird /></RequirePerm>} />
+          <Route path="services" element={<RequirePerm any={['risk.continuity.view']}><RkServices /></RequirePerm>} />
+          <Route path="plans" element={<RequirePerm any={['risk.continuity.view']}><RkPlans /></RequirePerm>} />
+          <Route path="recovery-tests" element={<RequirePerm any={['risk.continuity.view']}><RkRecovery /></RequirePerm>} />
+          <Route path="crises" element={<RequirePerm any={['risk.crisis.view']}><RkCrises /></RequirePerm>} />
+          <Route path="calendar" element={<RequirePerm any={['risk.governance.view', 'risk.compliance.view']}><RkCalendar /></RequirePerm>} />
+          <Route path="committees" element={<RequirePerm any={['risk.governance.view']}><RkCommittees /></RequirePerm>} />
+          <Route path="awareness" element={<RequirePerm any={['risk.governance.view']}><RkAwareness /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['risk.analytics.view']}><RkAnalytics /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['risk.settings.view']}><RkSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />
