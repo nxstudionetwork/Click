@@ -42,7 +42,8 @@ def _saved(request) -> dict:
 
 
 def listed():
-    return (Attraction.objects.filter(is_listed=True).prefetch_related("offerings__prices", "images", "closures")
+    return (Attraction.objects.filter(is_listed=True).exclude(provider__status__in=["suspended", "inactive", "rejected"])
+            .prefetch_related("offerings__prices", "images", "closures")
             .annotate(recent=Count("bookings", filter=Q(bookings__status__in=["confirmed", "completed"],
                                                         bookings__created_at__gte=timezone.now() - timedelta(days=90)))))
 

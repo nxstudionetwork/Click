@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { PartnerHome } from '@click/api';
+import { canOpen } from '../../lib/access';
+import { usePartnerSession } from '../../session/PartnerSession';
 import { useSettings } from './queries';
 
 /** A short two-tone chime (Web Audio, no file to load). Browsers only allow it after the partner has interacted. */
@@ -27,7 +29,9 @@ function chime() {
 
 /** Plays the chime when new work needs the partner while the app is open, if "Sound for new work" is on in Settings. */
 export function useNewWorkChime(home: PartnerHome | undefined) {
-  const settings = useSettings();
+  const { partner } = usePartnerSession();
+  // Staff can't read the business settings; the chime stays on for them.
+  const settings = useSettings(canOpen(partner.state, '/settings'));
   const last = useRef<number | null>(null);
   const count = home?.actionRequired?.status === 'ok' ? home.actionRequired.data.length : null;
   useEffect(() => {

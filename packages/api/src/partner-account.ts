@@ -102,4 +102,45 @@ export const partnerAccountApi = (http: HttpClient) => ({
   updateSettings: (body: Partial<{ notify: Record<string, boolean>; emailSummary: boolean; sound: boolean; language: string }>) =>
     http.request<PartnerSettings>('/partner/settings', { method: 'PATCH', body }),
   activity: () => http.request<PartnerActivity>('/partner/activity'),
+  team: () => http.request<PartnerTeam>('/partner/team'),
+  invite: (body: { phone: string; name: string; role: 'manager' | 'staff' }) =>
+    http.request<PartnerTeamMember>('/partner/team', { method: 'POST', body }),
+  updateMember: (id: UUID, body: { role?: 'manager' | 'staff'; isActive?: boolean }) =>
+    http.request<PartnerTeamMember>(`/partner/team/${id}`, { method: 'PATCH', body }),
+  removeMember: (id: UUID) => http.request<void>(`/partner/team/${id}`, { method: 'DELETE' }),
+  supportRequests: () => http.request<PartnerSupportList>('/partner/support/requests'),
+  supportRequest: (id: UUID) => http.request<PartnerSupportRequest>(`/partner/support/requests/${id}`),
+  raiseRequest: (body: { category: string; subject: string; message: string }) =>
+    http.request<PartnerSupportRequest>('/partner/support/requests', { method: 'POST', body }),
+  replyRequest: (id: UUID, body: string) => http.request<PartnerSupportRequest>(`/partner/support/requests/${id}`, { method: 'POST', body: { body } }),
+  closeRequest: (id: UUID) => http.request<PartnerSupportRequest>(`/partner/support/requests/${id}`, { method: 'DELETE' }),
+  reviews: (q: { days?: number; stars?: number; withComment?: boolean; page?: number }) =>
+    http.request<PartnerReviews>('/partner/reviews', { query: { days: q.days, stars: q.stars, withComment: q.withComment ? 1 : undefined, page: q.page } }),
 });
+
+export interface PartnerReviews {
+  average: string | null; count: number;
+  last30Days: { count: number; average: string | null };
+  distribution: { stars: number; count: number }[];
+  bySource: { source: string; count: number; average: string }[];
+  trend: { month: string; count: number; average: string | null }[];
+  reviews: { id: string; source: string; rating: number; comment: string; about: string; name: string; at: string }[];
+  matching: number; page: number; hasMore: boolean;
+}
+
+export interface PartnerTeamMember {
+  id: UUID; name: string; phone: string; role: 'owner' | 'manager' | 'staff'; roleLabel: string; roleHint: string;
+  isActive: boolean; isYou: boolean; joinedAt: string; lastSignIn: string | null; canManage: boolean;
+}
+export interface PartnerTeam {
+  members: PartnerTeamMember[];
+  roles: { key: 'owner' | 'manager' | 'staff'; label: string; hint: string }[];
+  canInvite: boolean; assignableRoles: ('manager' | 'staff')[]; limit: number;
+}
+
+export interface PartnerSupportRequest {
+  id: UUID; reference: string; category: string; categoryLabel: string; subject: string; status: string; statusLabel: string;
+  isOpen: boolean; createdAt: string; updatedAt: string;
+  messages?: { id: UUID; from: 'you' | 'support'; body: string; at: string }[];
+}
+export interface PartnerSupportList { requests: PartnerSupportRequest[]; categories: { value: string; label: string }[] }

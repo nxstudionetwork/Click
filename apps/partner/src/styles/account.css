@@ -242,3 +242,39 @@
 .rev-bars li { display: grid; grid-template-columns: 28px 1fr 28px; gap: 8px; align-items: center; }
 .rev-bars .occ { margin: 0; max-width: none; }
 .vbars__labels { display: flex; justify-content: space-around; margin-top: 4px; }
+
+/* Team */
+.form-actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; margin-top: 8px; }
+.team-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.team-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--c-line); }
+.team-row:first-child { border-top: 0; }
+.team-row.is-off .team-row__who { opacity: .65; }
+.team-row__who { display: grid; gap: 2px; min-width: 0; }
+.team-row__who strong { overflow-wrap: anywhere; }
+.team-row__tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.team-row__actions { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.team-row__actions select { width: auto; min-height: 40px; }
+.menu__role { margin: 0 16px 8px; align-self: flex-start; }
+@media (max-width: 480px) {
+  .team-row { grid-template-columns: 1fr; }
+  .team-row__tags { justify-content: flex-start; }
+  .team-row__actions > * { flex: 1 1 auto; }
+}
+
+/* Reviews */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 12px; }
+.field--inline { margin: 0; min-width: 150px; flex: 0 1 auto; }
+.stars { color: #b45309; letter-spacing: 1px; }
+.stars__off { color: var(--c-line); }
+article.quote + article.quote { margin-top: 10px; }
+@media (max-width: 480px) { .filters > * { flex: 1 1 140px; } }
+
+/* Support requests */
+.req-form { display: grid; gap: 4px; margin: 8px 0 16px; }
+.thread { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.thread__msg { padding: 12px 14px; border-radius: 14px; background: var(--c-surface-2); max-width: 88%; }
+.thread__msg p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.thread__msg--you { justify-self: end; background: color-mix(in srgb, var(--c-brand) 10%, var(--c-surface)); }
+.role-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.role-list li { display: grid; gap: 2px; }
+.mod__empty .text-btn { white-space: nowrap; }

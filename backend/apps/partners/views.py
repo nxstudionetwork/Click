@@ -36,8 +36,14 @@ class PartnerView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def partner_response(self, partner):
+        from .team import LEVEL, ROLE_LABELS, membership_of
+
         data = PartnerSerializer(partner, context={"request": self.request}).data if partner else None
-        return Response({"partner": data, "onboardingStep": services.onboarding_step(partner)})
+        m = membership_of(self.request.user) if partner else None
+        membership = None
+        if m is not None and m.partner_id == partner.pk:
+            membership = {"role": m.role, "label": ROLE_LABELS[m.role][0], "level": LEVEL[m.role]}
+        return Response({"partner": data, "onboardingStep": services.onboarding_step(partner), "membership": membership})
 
 
 class PartnerMeView(PartnerView):
@@ -336,3 +342,91 @@ class ActivityView(AccountView):
         from .account import activity
 
         return Response(activity(_onboarded_partner(request)))
+
+
+class TeamView(AccountView):
+    """GET /partner/team — the team; POST — add a manager or staff member by phone (owner / manager)."""
+
+    def get(self, request):
+        from . import team
+
+        return Response(team.team_view(_onboarded_partner(request), request.user))
+
+    def post(self, request):
+        from . import team
+
+        b = self.body(request)
+        out = team.invite(_onboarded_partner(request), request.user, phone=str(b.get("phone", "")), name=str(b.get("name", "")),
+                          role=str(b.get("role", "")), request=request)
+        return Response(out, status=201)
+
+
+class TeamMemberView(AccountView):
+    """PATCH /partner/team/<id> — change role or switch access off / on; DELETE — remove from the team."""
+
+    def patch(self, request, pk):
+        from . import team
+
+        b = self.body(request)
+        role = b.get("role")
+        active = b.get("is_active")
+        return Response(team.update(_onboarded_partner(request), request.user, pk, role=str(role) if role is not None else None,
+                                    is_active=bool(active) if active is not None else None, request=request))
+
+    def delete(self, request, pk):
+        from . import team
+
+        team.remove(_onboarded_partner(request), request.user, pk, request=request)
+        return Response(status=204)
+
+
+class ReviewsView(AccountView):
+    """GET /partner/reviews?days=&stars=&withComment=&page= — customer ratings across every service (read-only)."""
+
+    def get(self, request):
+        from .reviews import partner_reviews
+
+        def num(key):
+            try:
+                return int(request.query_params.get(key) or 0) or None
+            except ValueError:
+                return None
+
+        stars = num("stars")
+        return Response(partner_reviews(_onboarded_partner(request), days=num("days"), stars=stars if stars in range(1, 6) else None,
+                                        with_comment=(request.query_params.get("withComment") or request.query_params.get("with_comment")) in ("1", "true"), page=num("page") or 1))
+
+
+class SupportRequestsView(AccountView):
+    """GET /partner/support/requests — this business's requests; POST — raise one with Click. Partner support."""
+
+    def get(self, request):
+        from . import support
+
+        return Response(support.requests_view(_onboarded_partner(request)))
+
+    def post(self, request):
+        from . import support
+
+        b = self.body(request)
+        return Response(support.create(_onboarded_partner(request), request.user, category=str(b.get("category", "")),
+                                       subject=str(b.get("subject", "")), message=str(b.get("message", ""))), status=201)
+
+
+class SupportRequestView(AccountView):
+    """GET /partner/support/requests/<id>; POST {body} — reply; DELETE — close the request."""
+
+    def get(self, request, pk):
+        from . import support
+
+        return Response(support.detail(_onboarded_partner(request), pk))
+
+    def post(self, request, pk):
+        from . import support
+
+        return Response(support.reply(_onboarded_partner(request), pk, body=str(self.body(request).get("body", ""))))
+
+    def delete(self, request, pk):
+        from . import support
+
+        return Response(support.close(_onboarded_partner(request), pk))

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Icon } from '@click/ui';
 import { AppShell } from '../components/AppShell';
+import { SupportRequests } from '../features/account/SupportRequests';
+import { canOpen } from '../lib/access';
 import { http } from '../lib/api';
 import { usePartnerSession } from '../session/PartnerSession';
 
@@ -12,7 +14,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'Can I change my prices or mark something unavailable?', a: 'Yes. Restaurants use Menu; other partners manage their listing from their work tools. Availability changes are immediate; Click checks new offers before customers see them.' },
   { q: 'How do I promote my business?', a: 'Use Click Buzz: post photos or a short video with a button to your listing. Click reviews each post, then customers see it in Buzz.' },
   { q: 'A document is expiring. What happens?', a: 'Upload the renewed details under Documents before it expires. An expired required document stops you going online until Click verifies the new one.' },
-  { q: 'How do I report a problem with a customer or an order?', a: 'Open the order, booking or trip and use Report or Safety. For anything else, contact Click partner support below with your Partner ID.' },
+  { q: 'How do I report a problem with a customer or an order?', a: 'Open the order, booking or trip and use Report or Safety. For anything else, send a support request below; Click partner support replies in the app.' },
 ];
 
 /** Partner help: answers first, then how to reach Click partner support (contacts come from the server). */
@@ -44,6 +46,7 @@ export function HelpPage() {
             </details>
           ))}
         </section>
+        {canOpen(partner.state, '/help/requests') && <SupportRequests />}
         <section className="mod">
           <h2 className="mod__title"><Icon name="help" size={18} />Contact Click partner support</h2>
           <p className="small muted">Have your Partner ID ready{code ? <>: <span className="mono">{code}</span></> : ''}.</p>

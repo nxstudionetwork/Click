@@ -368,7 +368,9 @@ def _apply_status(r: Relationship, action: str, who, note: str, details: dict | 
             partner_svc.review_verification(p, approve=True, reviewer=who, note=note)
             p.refresh_from_db()
         if action == "restrict" and details.get("no_new_orders"):
-            type(p).objects.filter(pk=p.pk).update(is_available=False)
+            from apps.partners.listing import close_for_customers
+
+            close_for_customers(p)  # stores stop accepting orders too, not just the partner flag
         if target and p.status != target:
             if target == "inactive" and p.status == "suspended":
                 partner_svc.transition(p, "inactive", actor=who, note=note)
@@ -377,7 +379,9 @@ def _apply_status(r: Relationship, action: str, who, note: str, details: dict | 
             else:
                 raise DomainError(f"The partner record is {p.status}; it can't become {target} from here.", code="invalid_partner_state", status_code=409)
             if target != "active":
-                type(p).objects.filter(pk=p.pk).update(is_available=False)
+                from apps.partners.listing import close_for_customers
+
+                close_for_customers(p)
     if r.supplier_id:
         from apps.procurement.models import SupplierStatusEvent
 

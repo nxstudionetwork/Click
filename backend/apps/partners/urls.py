@@ -12,6 +12,8 @@ from apps.rides import driver_views as dv
 
 from . import views
 
+from .team import MANAGER, OWNER, STAFF, member_route
+
 urlpatterns = [
     path("categories", views.PartnerCatalogView.as_view(), name="partner-categories"),
     path("me", views.PartnerMeView.as_view(), name="partner-me"),
@@ -137,7 +139,69 @@ urlpatterns = [
     path("wallet", views.WalletView.as_view(), name="partner-wallet"),
     path("settings", views.SettingsView.as_view(), name="partner-settings"),
     path("activity", views.ActivityView.as_view(), name="partner-activity"),
+    path("team", views.TeamView.as_view(), name="partner-team"),
+    path("reviews", views.ReviewsView.as_view(), name="partner-reviews"),
+    path("support/requests", views.SupportRequestsView.as_view(), name="partner-support-requests"),
+    path("support/requests/<uuid:pk>", views.SupportRequestView.as_view(), name="partner-support-request"),
+    path("team/<uuid:pk>", views.TeamMemberView.as_view(), name="partner-team-member"),
     # Verification documents (every partner type)
     path("documents", views.DocumentsView.as_view(), name="partner-documents"),
     path("dev-login", views.DevPartnerLoginView.as_view(), name="partner-dev-login"),  # 404 unless DEBUG
 ]
+
+
+# --- Who in the business may use each route (apps.partners.team) ------------------------------------------------
+# (read, write) minimum roles. A route not listed here is for the owner only: payments, payout account, wallet,
+# documents, profile and its media, inspected changes, onboarding and the driver's own account.
+_S, _M, _O = STAFF, MANAGER, OWNER
+ACCESS: dict[str, tuple[str, str]] = {
+    # every member: who am I, Home, the work queue and its actions, notifications
+    "partner-me": (_S, _O), "partner-home": (_S, _S), "partner-work": (_S, _S), "partner-work-action": (_S, _S),
+    "partner-notifications": (_S, _S), "partner-notifications-read-all": (_S, _S), "partner-notification-read": (_S, _S),
+    "partner-availability": (_S, _M), "partner-earnings": (_M, _M), "partner-activity": (_M, _M),
+    "partner-settings": (_M, _O), "partner-team": (_M, _M), "partner-reviews": (_M, _M),
+    "partner-support-requests": (_M, _M), "partner-support-request": (_M, _M), "partner-team-member": (_M, _M),
+    # restaurant
+    **{n: (_S, _M) for n in ("partner-restaurant-menu", "partner-restaurant-categories", "partner-restaurant-categories-order",
+                            "partner-restaurant-category", "partner-restaurant-items", "partner-restaurant-items-order",
+                            "partner-restaurant-item", "partner-restaurant-operations")},
+    "partner-restaurant-orders": (_S, _S), "partner-restaurant-kitchen": (_S, _S),
+    "partner-restaurant-offers": (_M, _M), "partner-restaurant-offer-action": (_M, _M), "partner-restaurant-insights": (_M, _M),
+    # Click. Buzz
+    **{n: (_M, _M) for n in ("partner-buzz", "partner-buzz-media", "partner-buzz-media-item", "partner-buzz-community",
+                            "partner-buzz-post", "partner-buzz-action")},
+    # hotel
+    "partner-hotel-rooms": (_S, _M), "partner-hotel-room": (_S, _M), "partner-hotel-rates": (_S, _M), "partner-hotel-rate": (_S, _M),
+    "partner-hotel-calendar": (_S, _M), "partner-hotel-reservations": (_S, _S), "partner-hotel-reservation": (_S, _S),
+    "partner-hotel-reservation-action": (_S, _S), "partner-hotel-housekeeping": (_S, _S), "partner-hotel-housekeeping-room": (_S, _S),
+    "partner-hotel-offers": (_M, _M), "partner-hotel-offer-action": (_M, _M), "partner-hotel-insights": (_M, _M),
+    # parcel
+    "partner-parcel-deliveries": (_S, _S), "partner-parcel-delivery": (_S, _S), "partner-parcel-delivery-action": (_S, _S),
+    "partner-parcel-prefs": (_M, _M), "partner-parcel-performance": (_M, _M),
+    # pharmacy: prescription decisions stay with the owner / manager (the registered pharmacist's account)
+    "partner-pharmacy-rx": (_S, _M), "partner-pharmacy-rx-review": (_M, _M), "partner-pharmacy-medicines": (_S, _M),
+    "partner-pharmacy-medicine": (_S, _M), "partner-pharmacy-stock": (_S, _S), "partner-pharmacy-stock-history": (_S, _S),
+    "partner-pharmacy-compliance": (_M, _M), "partner-pharmacy-insights": (_M, _M),
+    # shop
+    "partner-shop-products": (_S, _M), "partner-shop-product": (_S, _M), "partner-shop-stock": (_S, _S),
+    "partner-shop-variants": (_S, _M), "partner-shop-variant": (_S, _M), "partner-shop-photos": (_S, _M), "partner-shop-photo": (_S, _M),
+    "partner-shop-deals": (_M, _M), "partner-shop-stock-history": (_S, _S), "partner-shop-hours": (_S, _M), "partner-shop-insights": (_M, _M),
+    # cinema
+    "partner-cinema-schedule": (_S, _M), "partner-cinema-shows": (_S, _M), "partner-cinema-show": (_S, _M),
+    "partner-cinema-show-cancel": (_M, _M), "partner-cinema-bookings": (_S, _S), "partner-cinema-booking": (_S, _S),
+    "partner-cinema-booking-cancel": (_M, _M), "partner-cinema-check-in": (_S, _S), "partner-cinema-screens": (_S, _M),
+    "partner-cinema-screen": (_S, _M), "partner-cinema-titles": (_S, _M), "partner-cinema-food": (_S, _M),
+    "partner-cinema-food-item": (_S, _M), "partner-cinema-offers": (_M, _M), "partner-cinema-offer": (_M, _M),
+    "partner-cinema-insights": (_M, _M),
+    # trips & experiences
+    "partner-travel-listings": (_S, _M), "partner-travel-listing": (_S, _M), "partner-travel-closures": (_S, _M),
+    "partner-travel-closure": (_S, _M), "partner-travel-trips": (_S, _S), "partner-travel-bookings": (_S, _S),
+    "partner-travel-booking": (_S, _S), "partner-travel-booking-cancel": (_M, _M), "partner-travel-check-in": (_S, _S),
+    "partner-travel-photos": (_M, _M), "partner-travel-photo": (_M, _M), "partner-travel-offers": (_M, _M),
+    "partner-travel-offer": (_M, _M), "partner-travel-policy": (_S, _M), "partner-travel-reviews": (_S, _M),
+    "partner-travel-insights": (_M, _M),
+}
+_names = {p.name for p in urlpatterns}
+assert not set(ACCESS) - _names, set(ACCESS) - _names  # a typo here would silently leave a route owner-only
+urlpatterns = [path(str(p.pattern), member_route(p.callback, read=ACCESS[p.name][0], write=ACCESS[p.name][1]), name=p.name)
+               if p.name in ACCESS else p for p in urlpatterns]

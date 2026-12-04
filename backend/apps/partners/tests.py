@@ -119,11 +119,12 @@ def test_catalog_is_public_and_carries_resolved_configuration(api):
     r = api.get("/api/v1/partner/categories")
     assert r.status_code == 200
     types = {t["slug"]: t for t in r.data["types"]}
-    # The 12 partner types partners choose from, in sign-up order.
-    assert list(types) == ["food", "retail", "transport", "services", "hospitality", "entertainment", "travel", "pharmacy",
-                           "logistics", "groceries", "events", "local"]
-    assert [types[k]["name"] for k in ("food", "retail", "transport", "groceries", "events", "local")] == [
-        "Restaurant / Food", "Shop / Retail", "Driver / Ride", "Groceries", "Event", "Other Business"]
+    # The 10 core partner types plus Events, in sign-up order.
+    assert list(types) == ["food", "transport", "retail", "services", "hospitality", "entertainment", "travel", "pharmacy",
+                           "logistics", "manpower", "events"]
+    assert [types[k]["name"] for k in ("food", "transport", "retail", "services", "manpower", "events")] == [
+        "Restaurant / Food", "Driver / Ride", "Shop / Retail", "Services", "Manpower", "Event"]
+    assert "groceries" not in types and "local" not in types  # their categories are shops now
     assert "experiences" not in types  # its categories moved under Event and Travel
     auto = next(c for c in types["transport"]["categories"] if c["slug"] == "auto-driver")
     cfg = auto["configuration"]
@@ -144,7 +145,10 @@ def test_catalog_is_public_and_carries_resolved_configuration(api):
     assert temple["configuration"]["home"]["mode"] == "experiences"
     assert "dailyCapacity" in [f["key"] for f in temple["configuration"]["fields"]]
     assert "baseConfiguration" not in temple["configuration"]
-    assert {"fresh-produce", "natural-products", "snacks-store"} <= {c["slug"] for c in types["groceries"]["categories"]}
+    assert {"grocery-store", "fresh-produce", "natural-products", "snacks-store", "local-business"} <= {c["slug"] for c in types["retail"]["categories"]}
+    manpower = {c["slug"]: c for c in types["manpower"]["categories"]}
+    assert set(manpower) == {"manpower-provider", "security-staffing", "housekeeping-staffing"}
+    assert all(c["configuration"]["home"]["mode"] == "services" for c in manpower.values())
 
 
 def test_inactive_category_is_hidden_and_cannot_be_chosen(api):
@@ -163,7 +167,7 @@ PROFILES = {
     ("transport", "driver"): {"businessName": "Ravi Kumar", "details": {"vehicleType": "car", "vehicleNumber": "KA01AB1234", "availability": "full_time"}},
     ("food", "restaurant"): {"businessName": "Spice Route", "contactName": "Meera", "email": "Owner@SpiceRoute.in",
                              "details": {"cuisines": ["south_indian", "biryani"], "foodType": "both", "opensAt": "09:00", "closesAt": "23:00"}},
-    ("groceries", "grocery-store"): {"businessName": "Fresh Mart", "contactName": "Anil",
+    ("retail", "grocery-store"): {"businessName": "Fresh Mart", "contactName": "Anil",
                                      "details": {"opensAt": "07:00", "closesAt": "22:00", "fulfilment": ["delivery", "pickup"]}},
     ("retail", "fashion-store"): {"businessName": "Thread Story", "contactName": "Nisha",
                                   "details": {"opensAt": "10:00", "closesAt": "21:00", "fulfilment": ["delivery"]}},
@@ -177,7 +181,7 @@ PROFILES = {
     ("travel", "bus-operator"): {"businessName": "Ridgeway Coaches", "contactName": "Manoj",
                                  "details": {"travelServices": ["bus"], "fleetSize": 18}},
     ("logistics", "parcel-partner"): {"businessName": "Sunil Parcel", "details": {"services": ["same_day"], "dailyCapacity": 40}},
-    ("services", "manpower-provider"): {"businessName": "Skilled Hands", "contactName": "Joseph",
+    ("manpower", "manpower-provider"): {"businessName": "Skilled Hands", "contactName": "Joseph",
                                         "details": {"serviceTypes": ["cleaning", "security"], "workforceSize": 25, "availability": "all_days"}},
     ("entertainment", "cinema-hall"): {"businessName": "Galaxy Screens", "contactName": "Priya",
                                        "details": {"screens": 4, "opensAt": "10:00", "closesAt": "23:59"}},
@@ -208,7 +212,7 @@ def complete_onboarding(api, ptype="food", category="restaurant"):
 def test_new_partner_has_no_partner_yet(api):
     authed(api)
     r = api.get("/api/v1/partner/me")
-    assert r.status_code == 200 and r.json() == {"partner": None, "onboardingStep": "category"}
+    assert r.status_code == 200 and r.json() == {"partner": None, "onboardingStep": "category", "membership": None}
 
 
 def test_partner_endpoints_require_authentication(api):
@@ -427,7 +431,9 @@ def test_retired_types_cannot_be_chosen_but_existing_partners_still_resolve(api)
     assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_category"
     r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "experiences", "category": "temple"})
     assert r.status_code == 400  # temple is chosen under Event now
-    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "local", "category": "other"}).status_code == 200
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "local", "category": "other"}).status_code == 400
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "groceries", "category": "grocery-store"}).status_code == 400
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "retail", "category": "local-business"}).status_code == 200
 
 
 def test_caterers_work_in_events_mode_not_restaurant_mode(db):

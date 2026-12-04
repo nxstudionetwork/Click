@@ -80,8 +80,17 @@ class OrdersProvider(Provider):
                                  f"storefront, customer orders will appear here.")
 
     # --- availability ------------------------------------------------------------------------------
+    def blocked_reason(self) -> str:
+        from apps.partners.listing import draft_store_without_items
+
+        return draft_store_without_items(self.partner)  # a new store needs something to sell before it opens
+
     def on_availability_changed(self, is_available: bool) -> None:
         # This is what customers see: the storefront stops (or starts) accepting orders right away.
+        if is_available:
+            from apps.partners.listing import publish_draft_stores
+
+            publish_draft_stores(self.partner)  # a new store goes live the first time its partner opens
         Store.objects.filter(id__in=self._store_ids()).update(is_accepting_orders=is_available, updated_at=timezone.now())
         from .restaurant import on_manual_availability
 

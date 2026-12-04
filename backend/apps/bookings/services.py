@@ -35,8 +35,11 @@ TWO = Decimal("0.01")
 
 
 def bookable_shows():
-    return Show.objects.filter(status=Show.Status.SCHEDULED, starts_at__gt=timezone.now(),
-                               event__status__in=["now_showing", "coming_soon"]).select_related("event", "venue", "screen_ref")
+    # Venues run by a partner that Click suspended or closed are off sale (venues Click runs itself are unaffected).
+    return (Show.objects.filter(status=Show.Status.SCHEDULED, starts_at__gt=timezone.now(),
+                                event__status__in=["now_showing", "coming_soon"])
+            .exclude(venue__partner_link__partner__status__in=["suspended", "inactive", "rejected"])
+            .select_related("event", "venue", "screen_ref"))
 
 
 def _venue_open(show) -> None:

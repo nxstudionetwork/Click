@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorState } from '@click/ui';
 import type { OnboardingStep } from '@click/api';
+import { AppShell } from './components/AppShell';
 import { PageLoader } from './components/OnboardingLayout';
 import { useReducedMotion } from './components/useReducedMotion';
+import { canOpen } from './lib/access';
 import { apiMessage } from './lib/format';
 import { LoginPage } from './pages/LoginPage';
 import { Splash } from './pages/Splash';
@@ -75,6 +77,9 @@ const ProfileEditPage = lazy(() => import('./pages/ProfilePage').then((m) => ({ 
 const PaymentsPage = lazy(() => import('./pages/PaymentsPage').then((m) => ({ default: m.PaymentsPage })));
 const WalletPage = lazy(() => import('./pages/WalletPage').then((m) => ({ default: m.WalletPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
+const SupportRequestPage = lazy(() => import('./pages/SupportRequestPage').then((m) => ({ default: m.SupportRequestPage })));
+const TeamPage = lazy(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
 const HelpPage = lazy(() => import('./pages/HelpPage').then((m) => ({ default: m.HelpPage })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 
@@ -107,7 +112,14 @@ function Step({ step, element }: { step: OnboardingStep; element: ReactNode }) {
 }
 
 function Onboarded({ element }: { element: ReactNode }) {
-  return <SignedIn>{(current) => (current === 'complete' ? element : <Navigate to={STEP_ROUTE[current]} replace />)}</SignedIn>;
+  return <SignedIn>{(current) => (current === 'complete' ? <RoleGate>{element}</RoleGate> : <Navigate to={STEP_ROUTE[current]} replace />)}</SignedIn>;
+}
+
+/** A page the person's team role can't open isn't mounted at all (no requests); AppShell explains why. */
+function RoleGate({ children }: { children: ReactNode }) {
+  const { partner } = usePartnerSession();
+  const { pathname } = useLocation();
+  return canOpen(partner.state, pathname) ? <>{children}</> : <AppShell>{null}</AppShell>;
 }
 
 /** Restaurant tools only for restaurant partners (the API refuses everyone else too; this just avoids dead screens). */
@@ -244,6 +256,9 @@ export function App() {
             <Route path="payments" element={<Onboarded element={<PaymentsPage />} />} />
             <Route path="wallet" element={<Onboarded element={<WalletPage />} />} />
             <Route path="settings" element={<Onboarded element={<SettingsPage />} />} />
+            <Route path="team" element={<Onboarded element={<TeamPage />} />} />
+            <Route path="reviews" element={<Onboarded element={<ReviewsPage />} />} />
+            <Route path="help/requests/:id" element={<Onboarded element={<SupportRequestPage />} />} />
             <Route path="help" element={<Onboarded element={<HelpPage />} />} />
             <Route path="notifications" element={<Onboarded element={<NotificationsPage />} />} />
             <Route path="*" element={<Navigate to="/" replace />} />

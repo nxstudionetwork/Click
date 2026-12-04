@@ -8,6 +8,7 @@ import { LocationShare } from '../features/home/LocationShare';
 import { OperationsCard } from '../features/restaurant/OperationsCard';
 import { TripSafety } from '../features/driver/TripSafety';
 import { SetupPrompt } from '../features/account/SetupPrompt';
+import { levelOf } from '../lib/access';
 import { useHome } from '../features/home/queries';
 import {
   Activity, AvailabilityCard, EarningsCard, Empty, listSkeleton, Module, Overview, Performance, QuickActions, SectionBody, WorkList,
@@ -77,7 +78,7 @@ export function HomePage() {
               {STATUS_COPY[partner.status] && (
                 <div className="notice notice--warning" role="status"><Icon name="clock" size={18} /><span>{STATUS_COPY[partner.status]}</span></div>
               )}
-              <SetupPrompt partner={partner} />
+              {levelOf(state.state) === 3 && <SetupPrompt partner={partner} />}
               {home.isError && data && (
                 <div className="notice notice--warning" role="status"><Icon name="alert" size={18} /><span>Can’t refresh right now. Showing what Click last sent ({new Date(data.generatedAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}).</span></div>
               )}

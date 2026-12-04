@@ -1,5 +1,6 @@
 import type { IconName } from '@click/ui';
 import type { PartnerMode } from '@click/api';
+import { levelFor, type Level } from '../lib/access';
 
 export interface MenuLink { to: string; label: string; hint: string; icon: IconName }
 export interface MenuSection { key: string; title: string; links: MenuLink[] }
@@ -77,7 +78,13 @@ function travelTools(travel: boolean): MenuLink[] {
   ];
 }
 
-export function menuSections(mode: PartnerMode | undefined, workLabel?: string, typeSlug?: string): MenuSection[] {
+export function menuSections(mode: PartnerMode | undefined, workLabel?: string, typeSlug?: string, level: Level = 3): MenuSection[] {
+  return allSections(mode, workLabel, typeSlug)
+    .map((s) => ({ ...s, links: s.links.filter((l) => level >= levelFor(l.to)) }))
+    .filter((s) => s.links.length > 0);
+}
+
+function allSections(mode: PartnerMode | undefined, workLabel?: string, typeSlug?: string): MenuSection[] {
   const tools = (mode === 'experiences' ? travelTools(typeSlug === 'travel') : mode && MODE_TOOLS[mode]) || (workLabel ? [{ to: '/work', label: workLabel, hint: 'Requests, active work and history', icon: 'briefcase' as IconName }] : []);
   return [
     ...(tools.length ? [{ key: 'work', title: 'Your work', links: tools }] : []),
@@ -86,6 +93,8 @@ export function menuSections(mode: PartnerMode | undefined, workLabel?: string, 
       { to: '/buzz', label: 'Click Buzz', hint: 'Promote with photos and videos', icon: 'sparkle' },
       { to: '/documents', label: 'Documents', hint: 'Licences and verification', icon: 'card' },
       { to: '/card', label: 'Partner card', hint: 'Your Partner ID and verification', icon: 'key' },
+      { to: '/team', label: 'Team', hint: 'Managers and staff, what each can do', icon: 'team' },
+      ...(mode === 'experiences' ? [] : [{ to: '/reviews', label: 'Reviews', hint: 'Ratings and comments from customers', icon: 'star' as IconName }]),
     ] },
     { key: 'money', title: 'Money', links: [
       { to: mode === 'driver' ? '/driver/earnings' : mode === 'parcel' ? '/parcel/earnings' : mode === 'services' ? '/services/earnings' : '/earnings', label: 'Earnings', hint: 'Sales and completed work', icon: 'chart' },

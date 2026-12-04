@@ -114,6 +114,9 @@ const VISUALS: Record<string, TypeVisual> = {
   },
 };
 
+// Manpower agencies run in the Services workspace and use its photos (cleaning first: staff on site).
+VISUALS.manpower = { accent: VISUALS.services!.accent, scenes: [...VISUALS.services!.scenes].reverse() };
+
 export const FALLBACK_VISUAL = VISUALS.local!;
 
 export function visualFor(typeSlug: string | undefined): TypeVisual {

@@ -139,6 +139,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.core.security.SecurityHeadersMiddleware",
+    "apps.partners.team.ResetMemberMiddleware",
 ]
 
 # How many reverse proxies / load balancers sit in front of Django. X-Forwarded-For is trusted for exactly this many

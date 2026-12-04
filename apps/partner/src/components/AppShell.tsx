@@ -4,7 +4,10 @@ import { useQuery } from '@tanstack/react-query';
 import { ClickMark, Icon, type IconName } from '@click/ui';
 import type { Partner, PartnerHome, PartnerMode } from '@click/api';
 import { useHome } from '../features/home/queries';
+import { Empty } from '../features/home/sections';
 import { useNewWorkChime } from '../features/account/useNewWorkChime';
+import { canOpen, levelFor, levelOf, NEEDS } from '../lib/access';
+import { useT } from '../lib/i18n';
 import { api } from '../lib/api';
 import { usePartnerSession } from '../session/PartnerSession';
 import { initials } from './PartnerCard';
@@ -246,7 +249,8 @@ function StatusActivity() {
 }
 
 function AccountMenu({ partner }: { partner: Partner }) {
-  const { logout } = usePartnerSession();
+  const { logout, partner: session } = usePartnerSession();
+  const t = useT();
   const { open, setOpen, ref } = usePopover();
   const completion = partner.profile?.completion;
   const missing = !!completion && completion.percent < 100;
@@ -255,9 +259,11 @@ function AccountMenu({ partner }: { partner: Partner }) {
     { to: '/payments', label: 'Payments & payouts', icon: 'card' },
     { to: '/wallet', label: 'Wallet', icon: 'wallet' },
     { to: '/card', label: 'Partner card', icon: 'key' },
+    { to: '/team', label: 'Team', icon: 'team' },
     { to: '/settings', label: 'Settings', icon: 'settings' },
     { to: '/help', label: 'Help & support', icon: 'help' },
-  ];
+  ].filter((i) => canOpen(session.state, i.to)) as { to: string; label: string; icon: IconName }[];
+  const role = session.state?.membership;
   return (
     <div className="pop" ref={ref}>
       <button type="button" className="avatar-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
@@ -272,11 +278,12 @@ function AccountMenu({ partner }: { partner: Partner }) {
             <span className="small muted">{partner.category.name}</span>
             <span className="mono small">{partner.partnerCode} · {partner.isVerified ? 'Verified' : partner.statusLabel}</span>
           </div>
-          {missing && (
+          {role && role.role !== 'owner' && <span className="tag tag--info menu__role">{role.label}</span>}
+          {missing && canOpen(session.state, '/profile/edit') && (
             <Link role="menuitem" to="/profile/edit" className="menu__item menu__item--cta"><Icon name="edit" size={18} /> Finish your profile ({completion?.percent}%)</Link>
           )}
-          {items.map((i) => <Link key={i.to} role="menuitem" to={i.to} className="menu__item"><Icon name={i.icon} size={18} /> {i.label}</Link>)}
-          <button role="menuitem" type="button" className="menu__item" onClick={() => void logout()}><Icon name="logout" size={18} /> Sign out</button>
+          {items.map((i) => <Link key={i.to} role="menuitem" to={i.to} className="menu__item"><Icon name={i.icon} size={18} /> {t(i.label)}</Link>)}
+          <button role="menuitem" type="button" className="menu__item" onClick={() => void logout()}><Icon name="logout" size={18} /> {t('Sign out')}</button>
         </div>
       )}
     </div>
@@ -288,8 +295,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const partner = state.state?.partner;
   const home = useHome();
   useNewWorkChime(home.data);
+  const { pathname } = useLocation();
+  const t = useT();
   if (!partner) return null;
-  const items = navItems(home.data, partner.mode, partner.partnerType.slug);
+  const items = navItems(home.data, partner.mode, partner.partnerType.slug).filter((i) => canOpen(state.state, i.to));
+  const locked = levelOf(state.state) < levelFor(pathname);
   const unread = home.data?.notifications.unread ?? 0;
 
   return (
@@ -303,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </Link>
         <div className="pbar__actions">
-          <StatusActivity />
+          {canOpen(state.state, '/earnings') && <StatusActivity />}
           <Link to="/notifications" className="icon-btn pbar__bell" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
             <Icon name="bell" size={20} />
             {unread > 0 && <span className="badge" aria-hidden="true">{unread > 99 ? '99+' : unread}</span>}
@@ -320,22 +330,30 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           {items.map((i) => (
             <NavLink key={i.to} to={i.to} className="rail__item">
-              <Icon name={i.icon} size={20} /><span>{i.label}</span>
+              <Icon name={i.icon} size={20} /><span>{t(i.label)}</span>
             </NavLink>
           ))}
           <NavLink to="/notifications" className="rail__item">
-            <Icon name="bell" size={20} /><span>Alerts</span>
+            <Icon name="bell" size={20} /><span>{t('Alerts')}</span>
             {unread > 0 && <span className="badge badge--inline" aria-label={`${unread} unread`}>{unread}</span>}
           </NavLink>
         </nav>
-        <main id="main" className="shell__main">{children}</main>
+        <main id="main" className="shell__main">
+          {locked ? (
+            <div className="page">
+              <Empty icon="lock" title={`Only ${NEEDS[levelFor(pathname)]} can open this`}
+                message={`You’re signed in as ${state.state?.membership?.label ?? 'a team member'} of ${partner.businessName}. Ask the owner if you need access.`}
+                action={<Link to="/home" className="text-btn">{t('Back to Home')}</Link>} />
+            </div>
+          ) : children}
+        </main>
       </div>
 
       <nav className="tabbar" aria-label="Partner navigation">
         {items.filter((i) => i.tab).map((i) => (
           <NavLink key={i.to} to={i.to} className="tabbar__item">
             <span className="tabbar__icon"><Icon name={i.icon} size={22} /></span>
-            <span>{i.label}</span>
+            <span>{t(i.label)}</span>
           </NavLink>
         ))}
       </nav>

@@ -1,6 +1,7 @@
 import secrets
 
 from django.db import models
+from django.db.models import Q
 
 from apps.core.models import BaseModel
 from apps.customers.models import CustomerProfile
@@ -11,7 +12,7 @@ def _reference() -> str:
 
 
 class SupportTicket(BaseModel):
-    """Customer-raised ticket. Agents work these from Business OS (Phase 6)."""
+    """A support request from a customer or a Click. Partner (exactly one). Agents work these from Business OS."""
 
     class Category(models.TextChoices):
         ORDER = "order", "Orders"
@@ -31,6 +32,11 @@ class SupportTicket(BaseModel):
         WALLET = "wallet", "Wallet"
         REWARDS = "rewards", "Rewards"
         ACCOUNT = "account", "Account & security"
+        # Raised by partners from the Click. Partner App
+        LISTING = "listing", "Listing & offerings"
+        VERIFICATION = "verification", "Verification & documents"
+        PAYOUT = "payout", "Payouts & commission"
+        APP = "app", "App problem"
         OTHER = "other", "Other"
 
     class Priority(models.TextChoices):
@@ -47,7 +53,10 @@ class SupportTicket(BaseModel):
         CLOSED = "closed", "Closed"
 
     reference = models.CharField(max_length=12, unique=True, default=_reference, editable=False)
-    customer = models.ForeignKey(CustomerProfile, on_delete=models.PROTECT, related_name="support_tickets")
+    customer = models.ForeignKey(CustomerProfile, on_delete=models.PROTECT, null=True, blank=True, related_name="support_tickets")
+    partner = models.ForeignKey("partners.Partner", on_delete=models.PROTECT, null=True, blank=True, related_name="support_tickets")
+    raised_by = models.ForeignKey("users.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
+                                  help_text="Who in the partner's team raised it (partner requests only).")
     order = models.ForeignKey("orders.Order", on_delete=models.SET_NULL, null=True, blank=True, related_name="support_tickets")
     parcel = models.ForeignKey("parcels.ParcelOrder", on_delete=models.SET_NULL, null=True, blank=True, related_name="support_tickets")
     service_booking = models.ForeignKey("professionals.ServiceBooking", on_delete=models.SET_NULL, null=True, blank=True,
@@ -79,7 +88,10 @@ class SupportTicket(BaseModel):
     class Meta:
         ordering = ["-created_at"]
         indexes = [models.Index(fields=["customer", "-created_at"], name="support_customer_recent_idx"),
+                   models.Index(fields=["partner", "-created_at"], name="support_partner_recent_idx"),
                    models.Index(fields=["status"], name="support_status_idx")]
+        constraints = [models.CheckConstraint(condition=Q(customer__isnull=False) ^ Q(partner__isnull=False),
+                                              name="support_ticket_customer_xor_partner")]
 
 
 def _attachment_path(instance, filename):
@@ -94,6 +106,7 @@ class SupportMessage(BaseModel):
 
     class Sender(models.TextChoices):
         CUSTOMER = "customer", "You"
+        PARTNER = "partner", "Partner"
         SUPPORT = "support", "Click. Support"
 
     ticket = models.ForeignKey(SupportTicket, on_delete=models.CASCADE, related_name="messages")
@@ -115,8 +128,14 @@ class SupportMessage(BaseModel):
             from apps.notifications.models import NotificationCategory
             from apps.notifications.services import notify
 
-            notify(self.ticket.customer, NotificationCategory.SUPPORT, "Click. Support replied to your request",
-                   f"{self.ticket.reference}: {self.body[:120]}", f"/help/tickets/{self.ticket_id}")
+            if self.ticket.partner_id:
+                from apps.partners.notifications import notify_partner
+
+                notify_partner(self.ticket.partner, "account", "Click. Partner support replied",
+                               f"{self.ticket.reference}: {self.body[:120]}", f"/help/requests/{self.ticket_id}")
+            else:
+                notify(self.ticket.customer, NotificationCategory.SUPPORT, "Click. Support replied to your request",
+                       f"{self.ticket.reference}: {self.body[:120]}", f"/help/tickets/{self.ticket_id}")
             if self.ticket.status in (SupportTicket.Status.OPEN, SupportTicket.Status.REOPENED):
                 SupportTicket.objects.filter(pk=self.ticket_id).update(status=SupportTicket.Status.IN_PROGRESS)
 

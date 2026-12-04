@@ -67,7 +67,7 @@ CATALOG = [
          ("room", "Room painting", "Full room repaint; quoted after measuring.", "quote", None, 1, "199", 60, False, True, ["Visit, measuring and quote"], []),
      ]),
     ("cleaning", "Home Cleaning", "Cleaner", "home", "sparkle", "#10b981", "Home, bathroom, kitchen and deep cleaning.",
-     "clean, cleaning, cleaner, house, home, bathroom, kitchen, deep, sofa, maid, dust, mop", "cleaning-service,home-service", [
+     "clean, cleaning, cleaner, house, home, bathroom, kitchen, deep, sofa, maid, dust, mop, housekeeping", "cleaning-service,home-service,housekeeping-staffing", [
          ("bathroom", "Bathroom cleaning", "One bathroom, tiles to fittings.", "fixed", "449", 1, "0", 90, True, True, ["Tiles, fittings, mirror"], ["Hard-water stain removal"]),
          ("kitchen", "Kitchen cleaning", "Counters, sink, stove and cabinets (outside).", "fixed", "699", 1, "0", 120, True, True, ["Counters, stove, sink"], ["Chimney inside"]),
          ("home-hourly", "Home cleaning (hourly)", "General cleaning by the hour.", "hourly", "249", 2, "0", 120, True, True, ["Dusting, mopping, tidying"], ["Cleaning supplies"]),
@@ -116,6 +116,15 @@ CATALOG = [
      "move, moving, movers, packers, shifting, relocation, loading, unloading, pack", "manpower-provider,home-service", [
          ("helpers", "Loading / unloading helpers", "Two helpers, by the hour.", "hourly", "399", 2, "0", 120, True, True, ["2 helpers"], ["Vehicle (book a Parcel mini truck)"]),
          ("house-shift", "House shifting", "Packing and moving; quoted after a survey.", "quote", None, 1, "0", 60, False, True, ["Survey and quote"], []),
+     ]),
+    # Manpower partners (security agencies, housekeeping / facility staff). Staffing is quoted per requirement: Click
+    # publishes no rate card for it, the agency quotes after understanding shifts, headcount and site.
+    ("security", "Security Staff", "Security staff", "other", "shield", "#475569", "Trained guards for homes, offices and events.",
+     "security, guard, guards, watchman, bouncer, bouncers, event security, night guard, manpower", "security-staffing,manpower-provider", [
+         ("event-security", "Event security", "Guards and bouncers for an event; quoted for your headcount and hours.", "quote", None, 1, "0", 60, False, True,
+          ["Quote for headcount and shift"], []),
+         ("site-guard", "Site / residence guard", "Day or night guard for a home, shop or site; quoted per shift.", "quote", None, 1, "0", 60, False, True,
+          ["Quote per shift"], []),
      ]),
     ("gardening", "Gardening", "Gardener", "home", "leaf", "#22c55e", "Garden upkeep, plants and lawns.",
      "garden, gardener, plants, lawn, mowing, pots, trimming", "home-service", [

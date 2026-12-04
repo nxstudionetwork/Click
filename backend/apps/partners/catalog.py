@@ -295,7 +295,7 @@ TYPES: list[dict] = [
     },
     {
         "slug": "services",
-        "name": "Service",
+        "name": "Services",
         "description": "Home services, repairs, cleaning, beauty and professionals.",
         "icon": "wrench",
         "configuration": {
@@ -542,9 +542,10 @@ TYPES: list[dict] = [
             {"slug": "local-business", "name": "Local Business", "description": "Any neighbourhood business.", "icon": "store"},
             {"slug": "independent-seller", "name": "Independent Seller", "description": "Sell your own products.", "icon": "bag",
              "configuration": {"individual": True, "defaults": {"offering": "products"}}},
-            {"slug": "service-provider", "name": "Service Provider", "description": "Offer a local service.", "icon": "wrench",
+            # Retired: duplicates of Services › Home Service and Shop › Other Retail. Kept for history.
+            {"slug": "service-provider", "retired": True, "name": "Service Provider", "description": "Offer a local service.", "icon": "wrench",
              "configuration": {"defaults": {"offering": "services"}}},
-            {"slug": "other", "name": "Other", "description": "Something else? Tell us about it.", "icon": "plus"},
+            {"slug": "other", "retired": True, "name": "Other", "description": "Something else? Tell us about it.", "icon": "plus"},
         ],
     },
 ]
@@ -714,10 +715,30 @@ CATEGORY_HOME: dict[str, dict] = {
 # Some categories are listed under the type partners look for but keep the configuration (fields, documents,
 # capabilities, Home) of the type whose Click service they use: `base`. E.g. a delivery rider is a Parcel / Delivery
 # partner with a driver's vehicle fields and documents; a temple is an Event partner selling darshan tickets.
-TYPE_ORDER = ["food", "retail", "transport", "services", "hospitality", "entertainment", "travel", "pharmacy",
-              "logistics", "groceries", "events", "local", "experiences"]
+# Manpower: staffing agencies and workforce suppliers, run in the Services workspace (requests, jobs, schedule).
+_services = next(t for t in TYPES if t["slug"] == "services")
+TYPES.append({
+    "slug": "manpower", "name": "Manpower", "icon": "team",
+    "description": "Skilled and general workers, security, housekeeping and event staff on demand.",
+    "configuration": {**copy.deepcopy(_services["configuration"]), "tagline": "Get workforce requests from Click. customers."},
+    "categories": [
+        {"slug": "security-staffing", "name": "Security Staff", "description": "Guards and security staff for homes, offices and events.",
+         "icon": "shield", "configuration": {"defaults": {"service_types": ["security"]}}},
+        {"slug": "housekeeping-staffing", "name": "Housekeeping & Facility Staff",
+         "description": "Housekeeping, cleaning and facility staff by the day or month.", "icon": "sparkle",
+         "configuration": {"defaults": {"service_types": ["housekeeping"]}}},
+    ],
+})
+HOME["manpower"] = HOME["services"]
+
+# The 10 partner types customers meet in the Click. Customer App, plus Events, in sign-up order. Groceries and Other
+# Business are shops: their categories now sit under Shop / Retail (keeping their own fields and documents).
+TYPE_ORDER = ["food", "transport", "retail", "services", "hospitality", "entertainment", "travel", "pharmacy",
+              "logistics", "manpower", "events", "groceries", "local", "experiences"]
 REGROUP = {"catering": "events", "supermarket": "retail", "general-store": "retail", "delivery-rider": "logistics",
-           "activity-provider": "travel", "attraction": "events", "temple": "events", "sports-venue": "events"}
+           "activity-provider": "travel", "attraction": "events", "temple": "events", "sports-venue": "events",
+           "grocery-store": "retail", "fresh-produce": "retail", "natural-products": "retail", "snacks-store": "retail",
+           "local-business": "retail", "independent-seller": "retail", "manpower-provider": "manpower"}
 
 _by_slug = {t["slug"]: t for t in TYPES}
 for _slug, _target in REGROUP.items():
@@ -730,6 +751,8 @@ for _slug, _target in REGROUP.items():
     _by_slug[_target]["categories"].append(_cat)
 # Attractions & Experiences now sit under Event and Travel; the empty type stays for the Business OS and history.
 _by_slug["experiences"]["retired"] = True
+_by_slug["groceries"]["retired"] = True
+_by_slug["local"]["retired"] = True
 TYPES.sort(key=lambda t: TYPE_ORDER.index(t["slug"]))
 
 for _t in TYPES:
