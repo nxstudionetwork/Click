@@ -124,6 +124,7 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.legal",
     "apps.grc",
+    "apps.assurance",
     "apps.marketing",
     "apps.website",
 ]

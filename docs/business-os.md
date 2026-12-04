@@ -840,6 +840,105 @@ Posture figures are indicators with their basis, never a certification or a guar
     - Continuity: BIA, plans and recovery tests (one failed).
     - Committees and decisions.
 
+## Audit & Assurance (module 17)
+
+`backend/apps/assurance/` (API `/api/v1/os/assurance/*`, permission prefix `assurance.`), UI at `/assurance`. The
+key is `assurance` because `audit` is the platform's system audit log. Internal audit is independent of the areas it
+audits and of management: it plans risk-based audits, tests and gathers evidence, issues findings, follows remediation
+through independent validation and reports to the audit committee. It links to Risk & Compliance (risks, controls,
+requirements, incidents, GRC corrective actions and governance meetings) and **never changes their ratings**. Audit
+conclusions are an auditor's judgement; figures are indicators with their basis.
+
+- **Audit universe** (`AUE-`): anything auditable, referencing the authoritative record (org unit, location, legal
+  entity, process, project, partner / supplier, system) and linked GRC risks and controls.
+  - Priority is a weighted score of planning factors plus time since the last audit, open findings and linked
+    high risks. Weights and bands are in settings. Every score stores its basis and shows it.
+  - Next audit due comes from the entity's frequency, or the frequency for its priority.
+- **Annual plans** (`APL-`): draft → risk assessment → planning → review → approval (`assurance.plan`: head of audit,
+  then the audit committee) → active → completed → year-end review → closed.
+  - Before approval, changes apply at once. After approval, every add / remove / reschedule / rescope / defer has a
+    reason and goes through `assurance.plan_change`.
+  - Planned hours are compared with capacity.
+- **Engagements** (`AUD-YYYY-NNNN`): proposed → approved (head of audit) → scheduled → planning → fieldwork → review
+  → draft report → management response → final report → follow-up → closed (or cancelled).
+  - Fieldwork needs scope, criteria and a cleared independence declaration from the lead.
+  - Once fieldwork starts, objective, scope and period change only through `assurance.scope_change`. Every change,
+    before or after, is recorded.
+  - The methodology version is snapshotted when planning begins.
+  - Classification is internal, confidential, restricted or audit-confidential. Confidential engagements (for
+    example fraud reviews) are visible only to the team and to `assurance.confidential.view`. Each view is logged.
+    They never appear in search, alerts or AI for anyone else.
+- **Independence:**
+  - The system flags conflicts: the entity owner, the sponsor, the owner of linked risks or controls, and anyone
+    who managed the audited unit within the cooling-off period.
+  - Team members declare their independence before working. Only the head of audit can waive a conflict, and never
+    for the area's owner.
+  - Nobody reviews their own procedure or working paper. Quality review is done by someone outside the fieldwork team.
+- **Fieldwork:**
+  - **Procedures** (`PRC-`): planned → in progress → performed → reviewed. Fail and pass-with-exception results need
+    an explanation and evidence. Reviewed work is locked.
+  - **Working papers** (`WP-`): versioned, never visible to management or external auditors.
+  - **Sampling** (`SMP-`): random and systematic selections use a recorded seed so they can be re-performed.
+  - **Interviews** (`INT-`) and **scope limitations**. Significant limitations go into the report.
+  - **Evidence requests** (`ARQ-`): requested → acknowledged → submitted → accepted, or returned for resubmission.
+    The business owner answers at `/assurance/my-work` without any audit permission. Overdue requests escalate to
+    the owner's manager.
+  - **Evidence** (`AEV-`): source, provider, date and SHA-256. Accepted evidence is locked; replacing it creates a
+    new version and keeps the old one as superseded. Only evidence marked shared is visible to external auditors.
+  - **Data analytics:** tests over approvals (self-approval, overdue, duplicates). Results are leads, never findings
+    and never a conclusion about a person.
+- **Findings** (`AUF-`, not GRC's `FND-`):
+  - Criteria, condition, cause, effect, risk and recommendation, plus a severity and root cause.
+  - An auditor drafts the finding. A reviewer with `assurance.finding.approve`, not the author, issues it. The owner
+    must be management, not the audit team.
+  - The due date comes from severity, and the original date is kept.
+  - Repeat findings: similar findings for the same entity within the look-back period are suggested. They must be
+    assessed before issue. Confirmed repeats are escalated to the audit committee.
+  - Management responds (agree / partially agree / disagree / accept risk). Agreement needs an action plan and a
+    target date. Disagreements keep both positions and go to the committee.
+  - "Accepted risk" needs an accepted risk in Risk & Compliance.
+- **Corrective actions** (`AAC-`): management updates progress and adds evidence. Marking an action implemented
+  sends the finding to "awaiting validation" and never closes it.
+  - **Validation** (`VAL-`) is done by an auditor. "Not effective" reopens the finding and the action.
+  - Closing a validated finding needs someone other than its author.
+  - **Extensions** (`EXT-`) go through `assurance.extension`, and the requester can't approve. The original date
+    stays on record.
+- **Reports** (`ARP-`): draft → quality review (needs a passed independent QA when `qa_required`) → management review
+  (every issued finding answered) → `assurance.report` → final.
+  - A final report is frozen as a snapshot with a SHA-256. Corrections are new versions; the old version is kept as
+    superseded.
+- **Audit committee** (`ACI-`): plan approval, major and repeat findings, disagreements, overdue remediation and
+  final reports. Items can be tabled at GRC governance meetings. The committee dashboard is at `/assurance/committee`.
+- **External auditors** have `own` scope. They see only engagements they are on, shared and accepted evidence, and
+  issued shared findings and final reports. They never see working papers, procedures, interviews or history.
+- **Analytics:**
+  - Plan completion, cycle, reporting, response and validation times.
+  - Closure, overdue and repeat rates, high-risk coverage and QA pass rate.
+  - Findings by severity, unit, root cause and age.
+  - Assurance over GRC controls, risks and requirements.
+- **Integrations:**
+  - Search covers engagements, findings, entities and actions.
+  - AI covers findings, coverage, overdue actions and plan progress. Answers are labelled facts, signals and
+    suggestions; AI never issues opinions, closes findings or approves reports.
+  - Alerts cover critical findings, overdue actions, overdue requests and delayed audits. Confidential engagements
+    are excluded.
+  - Documents on audit records follow the record's visibility, and nothing can be archived from final or accepted
+    records.
+- Job: `python manage.py os_audit_jobs` daily. It marks overdue requests and actions and escalates them, sends
+  request reminders, and tells the head of audit about high-priority areas that are due and audit leads about audits
+  starting soon. It never closes or approves anything.
+- **Dev personas:**
+  - New: Lavanya Krishnan (Head of Internal Audit), Siddharth Menon (Audit Manager), Pooja Desai (Internal Auditor;
+    managed the Hyderabad branch recently, so the cooling-off rule applies), Aditya Banerjee (IT Auditor) and Grace
+    D'Souza (external auditor).
+  - Ananya Rao is also an audit committee member.
+  - The seed adds the following, all labelled `[DEV DATA]`:
+    - 14 auditable entities and last year's and this year's plans.
+    - 14 engagements in every state, including a confidential fraud review and an external audit.
+    - Procedures, requests (one overdue), evidence, papers and a scope limitation.
+    - Findings across the lifecycle: overdue, reopened, a disagreement and a repeat candidate.
+    - Final and draft reports, and committee items.
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

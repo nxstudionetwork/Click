@@ -266,6 +266,36 @@ const RkCommittees = lazyPage(pRisk, 'Committees');
 const RkAwareness = lazyPage(pRisk, 'Awareness');
 const RkAnalytics = lazyPage(pRisk, 'Analytics');
 const RkSettings = lazyPage(pRisk, 'Settings');
+const pAud = () => import('./pages/assurance');
+const AuLayout = lazyPage(pAud, 'AssuranceLayout');
+const AuHome = lazyPage(pAud, 'AssuranceHome');
+const AuQueue = lazyPage(pAud, 'Queue');
+const AuMyItems = lazyPage(pAud, 'MyItems');
+const AuCalendar = lazyPage(pAud, 'Calendar');
+const AuUniverse = lazyPage(pAud, 'Universe');
+const AuCoverage = lazyPage(pAud, 'Coverage');
+const AuPlans = lazyPage(pAud, 'Plans');
+const AuResources = lazyPage(pAud, 'Resources');
+const AuEngagements = lazyPage(pAud, 'Engagements');
+const AuWorkspace = lazyPage(pAud, 'EngagementWorkspace');
+const AuProcedures = lazyPage(pAud, 'Procedures');
+const AuRequests = lazyPage(pAud, 'Requests');
+const AuEvidence = lazyPage(pAud, 'Evidence');
+const AuPapers = lazyPage(pAud, 'Papers');
+const AuSamples = lazyPage(pAud, 'Samples');
+const AuInterviews = lazyPage(pAud, 'Interviews');
+const AuLimitations = lazyPage(pAud, 'Limitations');
+const AuDataTests = lazyPage(pAud, 'DataTests');
+const AuFindings = lazyPage(pAud, 'Findings');
+const AuActions = lazyPage(pAud, 'Actions');
+const AuFollowUp = lazyPage(pAud, 'FollowUp');
+const AuReports = lazyPage(pAud, 'Reports');
+const AuCommittee = lazyPage(pAud, 'Committee');
+const AuAuditors = lazyPage(pAud, 'Auditors');
+const AuAnalytics = lazyPage(pAud, 'Analytics');
+const AuMethodologies = lazyPage(pAud, 'Methodologies');
+const AuTemplates = lazyPage(pAud, 'Templates');
+const AuSettings = lazyPage(pAud, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -566,6 +596,36 @@ export function App() {
           <Route path="awareness" element={<RequirePerm any={['risk.governance.view']}><RkAwareness /></RequirePerm>} />
           <Route path="analytics" element={<RequirePerm any={['risk.analytics.view']}><RkAnalytics /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['risk.settings.view']}><RkSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/assurance" element={<InShell><AuLayout /></InShell>}>
+          <Route index element={<AuHome />} />
+          <Route path="my-work" element={<AuMyItems />} />
+          <Route path="queue" element={<RequirePerm any={['assurance.engagement.view']}><AuQueue /></RequirePerm>} />
+          <Route path="calendar" element={<RequirePerm any={['assurance.engagement.view']}><AuCalendar /></RequirePerm>} />
+          <Route path="universe" element={<RequirePerm any={['assurance.universe.view']}><AuUniverse /></RequirePerm>} />
+          <Route path="coverage" element={<RequirePerm any={['assurance.universe.view']}><AuCoverage /></RequirePerm>} />
+          <Route path="plans" element={<RequirePerm any={['assurance.plan.view']}><AuPlans /></RequirePerm>} />
+          <Route path="resources" element={<RequirePerm any={['assurance.auditor.view']}><AuResources /></RequirePerm>} />
+          <Route path="engagements" element={<RequirePerm any={['assurance.engagement.view']}><AuEngagements /></RequirePerm>} />
+          <Route path="engagements/:id" element={<RequirePerm any={['assurance.engagement.view']}><AuWorkspace /></RequirePerm>} />
+          <Route path="procedures" element={<RequirePerm any={['assurance.fieldwork.view']}><AuProcedures /></RequirePerm>} />
+          <Route path="requests" element={<RequirePerm any={['assurance.fieldwork.view']}><AuRequests /></RequirePerm>} />
+          <Route path="evidence" element={<RequirePerm any={['assurance.evidence.view']}><AuEvidence /></RequirePerm>} />
+          <Route path="papers" element={<RequirePerm any={['assurance.workpaper.view']}><AuPapers /></RequirePerm>} />
+          <Route path="samples" element={<RequirePerm any={['assurance.fieldwork.view']}><AuSamples /></RequirePerm>} />
+          <Route path="interviews" element={<RequirePerm any={['assurance.fieldwork.view']}><AuInterviews /></RequirePerm>} />
+          <Route path="limitations" element={<RequirePerm any={['assurance.fieldwork.view']}><AuLimitations /></RequirePerm>} />
+          <Route path="data-tests" element={<RequirePerm any={['assurance.fieldwork.manage']}><AuDataTests /></RequirePerm>} />
+          <Route path="findings" element={<RequirePerm any={['assurance.finding.view']}><AuFindings /></RequirePerm>} />
+          <Route path="actions" element={<RequirePerm any={['assurance.action.view']}><AuActions /></RequirePerm>} />
+          <Route path="follow-up" element={<RequirePerm any={['assurance.action.view']}><AuFollowUp /></RequirePerm>} />
+          <Route path="reports" element={<RequirePerm any={['assurance.report.view']}><AuReports /></RequirePerm>} />
+          <Route path="committee" element={<RequirePerm any={['assurance.committee.view']}><AuCommittee /></RequirePerm>} />
+          <Route path="auditors" element={<RequirePerm any={['assurance.auditor.view']}><AuAuditors /></RequirePerm>} />
+          <Route path="analytics" element={<RequirePerm any={['assurance.analytics.view']}><AuAnalytics /></RequirePerm>} />
+          <Route path="methodologies" element={<RequirePerm any={['assurance.settings.view']}><AuMethodologies /></RequirePerm>} />
+          <Route path="templates" element={<RequirePerm any={['assurance.settings.view']}><AuTemplates /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['assurance.settings.view']}><AuSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

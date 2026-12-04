@@ -28,6 +28,7 @@ export const mktApi = osModuleApi(http, '/os/marketing');
 export const prjApi = osModuleApi(http, '/os/projects');
 export const legalApi = osModuleApi(http, '/os/legal');
 export const riskApi = osModuleApi(http, '/os/risk');
+export const assuranceApi = osModuleApi(http, '/os/assurance');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;

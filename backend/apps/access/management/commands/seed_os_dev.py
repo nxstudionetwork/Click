@@ -42,11 +42,11 @@ UNITS = [  # code, name, type, parent code, city
     ("DEL-BR", "Delhi Branch", "branch", "NDL", "New Delhi"),
 ]
 DEPARTMENTS = [("LEAD", "Leadership"), ("FIN", "Finance"), ("HR", "People & HR"), ("OPS", "Operations"),
-               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing"), ("LEG", "Legal"), ("RISK", "Risk & Compliance")]
+               ("PTN", "Partner Management"), ("TECH", "Technology"), ("CX", "Customer Experience"), ("PROC", "Procurement"), ("SALES", "Sales & Commerce"), ("MKT", "Marketing"), ("LEG", "Legal"), ("RISK", "Risk & Compliance"), ("AUD", "Internal Audit")]
 DESIGNATIONS = [("CEO", "Chief Executive Officer", 10), ("HEAD", "Head of Department", 8), ("MGR", "Manager", 6),
                 ("ENG", "Engineer", 4), ("EXEC", "Executive", 3)]
 PERSONAS = [  # email, name, employee id, designation, department, unit, roles [(role, anchor unit)], manager email, persona label
-    ("ananya.rao@click.dev", "Ananya Rao", "EMP-000001", "CEO", "LEAD", "CORP", [("executive", None)], None, "CEO / Executive"),
+    ("ananya.rao@click.dev", "Ananya Rao", "EMP-000001", "CEO", "LEAD", "CORP", [("executive", None), ("audit-committee-member", None)], None, "CEO / Executive"),
     ("vikram.shah@click.dev", "Vikram Shah", "EMP-000002", "HEAD", "TECH", "CORP", [("os-admin", None), ("risk-owner", None), ("control-owner", None)], "ananya.rao@click.dev", "System Administrator"),
     ("priya.menon@click.dev", "Priya Menon", "EMP-000003", "HEAD", "FIN", "CORP", [("finance-head", None), ("legal-finance-approver", None), ("risk-owner", None), ("control-owner", None)], "ananya.rao@click.dev", "Finance Head"),
     ("karthik.reddy@click.dev", "Karthik Reddy", "EMP-000004", "MGR", "FIN", "HYD-BR", [("finance-manager", None)], "priya.menon@click.dev", "Finance Manager - South"),
@@ -125,6 +125,12 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "Compliance & Risk Manager"),
     ("pallavi.shetty@click.dev", "Pallavi Shetty", "EMP-000052", "ENG", "TECH", "CORP", [("security-analyst", None)], "sameer.kapoor@click.dev", "Security Analyst"),
     ("rajat.saxena@click.dev", "Rajat Saxena", "EMP-000053", "EXEC", "RISK", "CORP", [("control-tester", None)], "ishaan.bhatt@click.dev", "Control Tester"),
+    ("lavanya.krishnan@click.dev", "Lavanya Krishnan", "EMP-000054", "HEAD", "AUD", "CORP", [("audit-head", None)], "ananya.rao@click.dev", "Head of Internal Audit"),
+    ("siddharth.menon@click.dev", "Siddharth Menon", "EMP-000055", "MGR", "AUD", "CORP", [("audit-manager", None)], "lavanya.krishnan@click.dev", "Audit Manager"),
+    ("pooja.desai@click.dev", "Pooja Desai", "EMP-000056", "ENG", "AUD", "CORP", [("internal-auditor", None)], "siddharth.menon@click.dev", "Internal Auditor"),
+    ("aditya.banerjee@click.dev", "Aditya Banerjee", "EMP-000057", "ENG", "AUD", "CORP", [("internal-auditor", None)], "siddharth.menon@click.dev", "IT Auditor"),
+    ("grace.dsouza@click.dev", "Grace D'Souza", "EMP-000058", "EXEC", "AUD", "CORP", [("external-auditor", None)], "siddharth.menon@click.dev",
+     "External Auditor (dev persona)"),
 ]
 
 
@@ -201,6 +207,7 @@ class Command(BaseCommand):
         self._projects(org, people)
         self._legal(org, people)
         self._grc(org, people)
+        self._audit(org, people)
         return org
 
     def _projects(self, org, people):
@@ -909,6 +916,342 @@ class Command(BaseCommand):
                                  targeted=20, completed=20, failed=3, owner=analyst, status="completed")
         self.stdout.write(f"  Risk & Compliance: {Risk.objects.filter(organization=org).count()} risks, {Control.objects.filter(organization=org).count()} controls, "
                           f"{Finding.objects.filter(organization=org).count()} findings (dev data)")
+
+    def _audit(self, org, people):
+        """DEVELOPMENT audit data: an audit universe of 14 entities (risk-based priority), the 2026 annual plan (approved), 13
+        engagements across internal, external, partner, supplier, security, operational, branch, project, HR and a confidential
+        fraud review — in every lifecycle state — with teams and independence declarations, 30+ procedures, evidence
+        requests (one overdue), evidence, working papers, findings in every state (including a repeat of a 2025 finding and
+        a management disagreement), corrective actions (some overdue), validations, a final report, quality reviews and
+        audit committee items. All marked [DEV DATA]."""
+        import hashlib
+        import json
+
+        from apps.assurance import core as ac
+        from apps.assurance.models import (AuditableEntity, AuditAction, AuditEvidence, AuditFinding, AuditorProfile, AuditPlan, AuditReport, AuditTemplate,
+                                           CommitteeItem, Engagement, EvidenceRequest, Interview, ManagementResponse, Methodology, Procedure, QualityReview,
+                                           Sample, ScopeLimitation, TeamMember, TimeEntry, Validation, WorkingPaper)
+        from apps.grc.models import Control, Requirement, Risk, SecurityAsset
+        from apps.organization.models import OrgUnit
+        from apps.relationships.models import ExternalOrganization
+
+        if Engagement.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        today = timezone.localdate()
+        d = lambda days: today + timedelta(days=days)  # noqa: E731
+        n = lambda key: ac.num(org, key)  # noqa: E731
+        head, mgr, aud1, aud2, ext = (u("lavanya.krishnan@click.dev"), u("siddharth.menon@click.dev"), u("pooja.desai@click.dev"),
+                                      u("aditya.banerjee@click.dev"), u("grace.dsouza@click.dev"))
+        corp = OrgUnit.objects.filter(organization=org, code="CORP").first()
+        hyd = OrgUnit.objects.filter(organization=org, code="HYD-BR").first()
+        meth = Methodology.objects.filter(organization=org, status="approved").first()
+        snap = {"code": meth.code, "name": meth.name, "version": meth.version, "phases": meth.phases} if meth else {}
+        tmpl = {t.audit_type: t for t in AuditTemplate.objects.filter(organization=org)}
+        risk = {r.title: r for r in Risk.objects.filter(organization=org)}
+        ctrls = list(Control.objects.filter(organization=org).order_by("number"))
+        reqs = list(Requirement.objects.filter(organization=org).order_by("number")[:6])
+        firm = ExternalOrganization.objects.filter(organization=org, legal_name="[DEV DATA] Mehta & Rao Chartered Accountants").first() or \
+            ExternalOrganization.objects.create(organization=org, code=n("ext_org"), legal_name="[DEV DATA] Mehta & Rao Chartered Accountants", org_type="company")
+        ext_orgs = list(ExternalOrganization.objects.filter(organization=org).exclude(pk=firm.pk).order_by("legal_name")[:4])
+        assets = list(SecurityAsset.objects.filter(organization=org).order_by("number")[:3])
+
+        # --- auditors --------------------------------------------------------------------------------------------------
+        for usr, kind, title, skills, cap in ((head, "internal", "Head of Internal Audit", ["finance", "compliance", "fraud"], 1000),
+                                              (mgr, "internal", "Audit Manager", ["finance", "operations", "procurement"], 1300),
+                                              (aud1, "internal", "Internal Auditor", ["operations", "compliance", "hr", "supply_chain"], 1500),
+                                              (aud2, "internal", "IT Auditor", ["it", "cybersecurity", "data"], 1500),
+                                              (ext, "external", "Statutory audit senior", ["finance"], 400)):
+            p = AuditorProfile.objects.create(organization=org, user=usr, kind=kind, title=title, skills=skills, capacity_hours=cap,
+                                              firm=firm if kind == "external" else None, certifications=["[DEV DATA] CIA"] if usr == head else [])
+            if usr == aud1 and hyd:  # Pooja ran Hyderabad operations until last year — the cooling-off rule keeps her off that branch audit
+                p.managed_units.add(hyd)
+                p.managed_until = d(-200)
+                p.save(update_fields=["managed_until", "updated_at"])
+
+        # --- universe --------------------------------------------------------------------------------------------------
+        def entity(title, kind, owner, crit, factors, last=None, **kw):
+            e = AuditableEntity.objects.create(organization=org, number=n("aud_entity"), title=f"[DEV DATA] {title}", kind=kind, owner=u(owner), criticality=crit,
+                                               factors=factors, last_audited_on=last, **kw)
+            return e
+
+        ent = {
+            "p2p": entity("Procure-to-pay", "financial_process", "priya.menon@click.dev", "high", {"financial": 5, "regulatory": 3}, d(-30), org_unit=corp),
+            "partner": entity("Partner onboarding & SLA management", "process", "meera.nair@click.dev", "high", {"operational": 4, "regulatory": 2}, d(-500)),
+            "access": entity("Identity & access management", "security_process", "vikram.shah@click.dev", "critical", {"security": 5, "regulatory": 4},
+                             asset=assets[0] if assets else None),
+            "hyd": entity("Hyderabad branch", "location", "arjun.kumar@click.dev", "medium", {"operational": 3, "financial": 2}, d(-420), org_unit=hyd),
+            "supplier": entity("Packaging supplier base", "supplier", "kabir.malhotra@click.dev", "medium", {"operational": 3},
+                               external_org=ext_orgs[0] if ext_orgs else None),
+            "fin": entity("Financial reporting", "financial_process", "priya.menon@click.dev", "critical", {"financial": 5, "regulatory": 5}, d(-360)),
+            "privacy": entity("Customer personal data (DPDP)", "compliance_area", "zoya.ahmed@click.dev", "critical", {"regulatory": 5, "security": 4}),
+            "refunds": entity("Customer refunds", "operational_process", "rahul.verma@click.dev", "high", {"financial": 4, "operational": 4}, d(-700)),
+            "projects": entity("Project governance", "process", "kavya.reddy@click.dev", "medium", {"operational": 2}),
+            "change": entity("IT change management", "process", "vikram.shah@click.dev", "high", {"security": 4, "operational": 3}),
+            "payroll": entity("Payroll", "financial_process", "sneha.iyer@click.dev", "high", {"financial": 4, "regulatory": 3}, d(-900)),
+            "contracts": entity("Contract lifecycle", "process", "rehana.mirza@click.dev", "medium", {"regulatory": 3}, d(-300)),
+            "marketing": entity("Sponsored discovery & ads", "service", "nandini.iyer@click.dev", "low", {"financial": 2}),
+            "payments": entity("Payment gateway integration", "application", "vikram.shah@click.dev", "critical", {"security": 5, "financial": 5},
+                                asset=assets[1] if len(assets) > 1 else None),
+        }
+        for k, rt in (("access", "Account takeover of customer accounts"), ("access", "Customer data exposed through a misconfigured API"),
+                      ("payments", "Payment gateway outage blocks checkout"), ("privacy", "Personal data processed without a lawful basis")):
+            if rt in risk:
+                ent[k].risks.add(risk[rt])
+        for k, cs in (("access", ctrls[:3]), ("payments", ctrls[3:5]), ("p2p", ctrls[5:8]), ("change", ctrls[8:10])):
+            ent[k].controls.add(*cs)
+        for e in ent.values():
+            ac.prioritize(e)
+
+        # --- plans -----------------------------------------------------------------------------------------------------
+        plan25 = AuditPlan.objects.create(organization=org, number=n("aud_plan"), year=today.year - 1, title="[DEV DATA] Internal audit plan", owner=head,
+                                          objective="Risk-based coverage of financial, operational and technology risks.", capacity_hours=4000, status="closed",
+                                          approved_by=u("ananya.rao@click.dev"), approved_on=date(today.year - 1, 1, 20),
+                                          year_end_summary="[DEV DATA] 9 of 10 audits completed; payroll deferred to this year.")
+        plan = AuditPlan.objects.create(organization=org, number=n("aud_plan"), year=today.year, title="[DEV DATA] Internal audit plan", owner=head,
+                                        objective="Cover every critical and high-priority area at least once in 18 months, with security and privacy first.",
+                                        capacity_hours=5200, budget_reference="[DEV DATA] FIN-BUD-AUDIT", status="active",
+                                        approved_by=u("ananya.rao@click.dev"), approved_on=date(today.year, 1, 15))
+
+        # --- engagements -----------------------------------------------------------------------------------------------
+        def team(e, *members):
+            for usr, role in members:
+                TeamMember.objects.create(organization=org, engagement=e, user=usr, role=role, hours_planned=80 if role != "lead" else 120,
+                                          independence="clear", declared_on=(e.planned_start or today) - timedelta(days=3),
+                                          declaration={"conflict": False, "previous_ownership": False, "operational_involvement": False,
+                                                       "personal_relationship": False, "other": False, "note": "", "system": []})
+
+        def eng(year, title, typ, ek, status, start, end, lead, reviewer=None, crit=None, **kw):
+            e = Engagement.objects.create(
+                organization=org, number=ac.engagement_number(org, year), title=f"[DEV DATA] {title}", audit_type=typ, plan=plan if year == today.year else plan25,
+                entity=ent[ek] if ek else None, methodology=meth, methodology_snapshot=snap if status not in ("proposed", "approved", "scheduled") else {},
+                template=tmpl.get(typ), objective=f"Assess whether {title.lower()} controls are designed appropriately and operate effectively.",
+                scope_in=f"{title}: policy, process, systems and transactions in the audit period.", scope_out="Areas audited in the last 12 months.",
+                criteria=crit or [{"kind": "policy", "ref": "Internal policy", "title": f"{title} policy"}], period_kind="custom",
+                period_start=start - timedelta(days=365) if start else None, period_end=start, planned_start=start, planned_end=end,
+                actual_start=start if status not in ("proposed", "approved", "scheduled", "planning") else None,
+                actual_end=end if status in ("final_report", "follow_up", "closed") else None, budget_hours=240, lead=lead, manager=mgr,
+                reviewer=reviewer or mgr, sponsor=ent[ek].owner if ek else None, org_unit=ent[ek].org_unit if ek else corp, status=status, **kw)
+            return e
+
+        E = {}
+        E["old"] = eng(today.year - 1, "Customer refunds process", "operational", "refunds", "closed", date(today.year - 1, 3, 1), date(today.year - 1, 4, 15), mgr,
+                       head, conclusion="needs_improvement")
+        team(E["old"], (mgr, "lead"), (aud1, "auditor"))
+        E["p2p"] = eng(today.year, "Procure-to-pay controls", "financial", "p2p", "closed", d(-120), d(-60), mgr, head, conclusion="generally_effective")
+        team(E["p2p"], (mgr, "lead"), (aud1, "auditor"))
+        E["partner"] = eng(today.year, "Partner onboarding & SLA", "partner", "partner", "follow_up", d(-110), d(-50), aud1, conclusion="needs_improvement",
+                           relationship=None)
+        team(E["partner"], (aud1, "lead"), (aud2, "auditor"))
+        E["access"] = eng(today.year, "Access management & MFA", "security", "access", "fieldwork", d(-20), d(25), aud2,
+                          crit=[{"kind": "policy", "ref": "POL", "title": "Access control policy"}, {"kind": "standard", "ref": "ISO27001 A.5.15", "title": "Access control"}])
+        team(E["access"], (aud2, "lead"), (aud1, "auditor"))
+        E["access"].risks.add(*ent["access"].risks.all())
+        E["access"].controls.add(*ctrls[:3])
+        E["hyd"] = eng(today.year, "Hyderabad branch audit", "branch", "hyd", "draft_report", d(-60), d(-10), mgr, head)
+        team(E["hyd"], (mgr, "lead"), (aud2, "auditor"))
+        E["supplier"] = eng(today.year, "Packaging supplier quality audit", "supplier", "supplier", "management_response", d(-75), d(-25), aud1)
+        team(E["supplier"], (aud1, "lead"), (aud2, "auditor"))
+        E["external"] = eng(today.year, "Statutory financial audit coordination", "external", "fin", "fieldwork", d(-15), d(45), mgr, head, external_firm=firm,
+                            cost_reference="[DEV DATA] FIN-PO-EXT-AUDIT")
+        team(E["external"], (mgr, "lead"), (ext, "external"))
+        E["privacy"] = eng(today.year, "DPDP compliance audit", "compliance", "privacy", "planning", d(-3), d(60), aud1)
+        team(E["privacy"], (aud1, "lead"))
+        E["privacy"].requirements.add(*reqs[:4])
+        E["refunds"] = eng(today.year, "Customer refunds follow-up audit", "operational", "refunds", "review", d(-45), d(-5), mgr, head)
+        team(E["refunds"], (mgr, "lead"), (aud1, "auditor"))
+        E["projects"] = eng(today.year, "Project governance audit", "project", "projects", "scheduled", d(20), d(70), aud1)
+        E["change"] = eng(today.year, "IT change management audit", "it", "change", "approved", d(40), d(90), aud2)
+        E["payroll"] = eng(today.year, "Payroll controls audit", "hr", "payroll", "scheduled", d(10), d(50), aud1)
+        E["fraud"] = eng(today.year, "Special review — vendor payment anomalies", "fraud", "p2p", "fieldwork", d(-12), d(30), head, mgr,
+                         classification="audit_confidential", confidential_reason="fraud",
+                         allegation="[DEV DATA] Whistleblower report of split purchase orders to stay under approval limits. An allegation — not a conclusion about any person.")
+        team(E["fraud"], (head, "lead"), (mgr, "reviewer"))
+        E["marketing"] = eng(today.year, "Sponsored discovery revenue audit", "operational", "marketing", "proposed", d(150), d(190), aud1)
+        for k in ("p2p", "partner", "hyd", "supplier", "external", "old"):
+            ent_obj = E[k].entity
+            if E[k].status in ("final_report", "follow_up", "closed"):
+                ent_obj.last_audited_on = E[k].actual_end
+                ent_obj.save(update_fields=["last_audited_on", "updated_at"])
+                ac.prioritize(ent_obj)
+
+        # --- procedures ------------------------------------------------------------------------------------------------
+        def proc(e, title, typ, who, status, result="", note="", ctl=None, reviewer=None):
+            p = Procedure.objects.create(organization=org, number=n("aud_proc"), engagement=e, sequence=e.procedures.count() + 1, title=title, procedure_type=typ,
+                                         objective=f"Obtain evidence that {title.lower()}.", control=ctl, assigned_to=who, evidence_required="Reports, samples and approvals.",
+                                         result=result, result_note=note, conclusion=(f"[DEV DATA] {dict(Procedure.RESULT).get(result, '')}: {note or 'no exceptions'}" if result else ""),
+                                         performed_by=who if status in ("performed", "reviewed") else None, performed_on=d(-15) if status in ("performed", "reviewed") else None,
+                                         reviewed_by=(reviewer or mgr) if status == "reviewed" else None, reviewed_on=d(-8) if status == "reviewed" else None, status=status)
+            return p
+
+        P = []
+        for k, lead_aud in (("p2p", aud1), ("partner", aud2), ("hyd", aud2), ("supplier", aud2), ("refunds", aud1), ("old", aud1)):
+            e = E[k]
+            rev = head if lead_aud == mgr else mgr
+            for i, (t, typ) in enumerate([("the process is mapped and walked through", "walkthrough"), ("key approvals are evidenced", "sampling"),
+                                          ("exceptions are investigated", "inspection"), ("reports reconcile to the source", "reperformance")]):
+                res = "pass" if i != 1 or k in ("p2p",) else "fail" if k in ("partner", "supplier", "refunds", "old") else "pass_exception"
+                P.append(proc(e, t.capitalize(), typ, lead_aud, "reviewed", res, "" if res == "pass" else "[DEV DATA] Exceptions in sample", reviewer=rev))
+        acc = E["access"]
+        P += [proc(acc, "MFA is enforced for all administrative access", "config_review", aud2, "reviewed", "pass_exception",
+                   "[DEV DATA] 2 legacy admin accounts without MFA", ctl=ctrls[0] if ctrls else None),
+              proc(acc, "Quarterly access reviews are performed and evidenced", "control_test", aud1, "performed", "fail",
+                   "[DEV DATA] Q2 review not evidenced for the partner portal", ctl=ctrls[1] if len(ctrls) > 1 else None),
+              proc(acc, "Leavers are removed within 1 business day", "sampling", aud1, "in_progress"),
+              proc(acc, "Privileged access is approved and time-bound", "inspection", aud2, "planned")]
+        P += [proc(E["external"], "Provide trial balance and ledger exports", "inspection", mgr, "in_progress"),
+              proc(E["external"], "Coordinate external auditor's revenue sampling", "sampling", mgr, "planned")]
+        P += [proc(E["fraud"], "Analyse purchase orders just under approval limits", "data_analysis", head, "performed", "pass_exception",
+                   "[DEV DATA] 7 PO pairs to the same vendor within 2 days", reviewer=mgr),
+              proc(E["fraud"], "Inspect approvals for the flagged purchase orders", "inspection", head, "in_progress")]
+        for t, typ in (("Records of processing are complete", "inspection"), ("Consent is captured before marketing", "sampling"),
+                       ("Data subject requests are answered on time", "sampling")):
+            P.append(proc(E["privacy"], t, typ, aud1, "planned"))
+        Sample.objects.create(organization=org, number=n("aud_sample"), engagement=acc, procedure=P[-9] if len(P) >= 9 else None,
+                              population="[DEV DATA] Leavers in the audit period (People & HR)", population_size=48,
+                              population_items=[f"EMP-LEAVER-{i:03d}" for i in range(1, 49)], sample_size=12, method="random", seed=20260415,
+                              selected=[f"EMP-LEAVER-{i:03d}" for i in (3, 7, 9, 14, 18, 22, 25, 31, 36, 40, 44, 47)], status="selected",
+                              selection="Random selection, seed 20260415")
+
+        # --- requests, evidence, papers, interviews ---------------------------------------------------------------------
+        req_over = EvidenceRequest.objects.create(organization=org, number=n("aud_request"), engagement=acc, procedure=P[-9] if len(P) >= 9 else None,
+                                                  title="[DEV DATA] Leaver access-removal tickets for the sample", evidence_required="Ticket exports for 12 sampled leavers",
+                                                  owner=u("vikram.shah@click.dev"), requested_by=aud1, due_on=d(-6), priority="high", status="acknowledged", escalation_level=1)
+        req_sub = EvidenceRequest.objects.create(organization=org, number=n("aud_request"), engagement=acc, title="[DEV DATA] Q2 partner-portal access review",
+                                                 evidence_required="Signed access review with reviewer and date", owner=u("vikram.shah@click.dev"), requested_by=aud2,
+                                                 due_on=d(-2), priority="medium", status="submitted", response="[DEV DATA] Attached the review export.")
+        EvidenceRequest.objects.create(organization=org, number=n("aud_request"), engagement=acc, title="[DEV DATA] Privileged access approvals",
+                                       evidence_required="Approval records for admin role grants", owner=u("sameer.kapoor@click.dev"), requested_by=aud2,
+                                       due_on=d(7), priority="medium", status="requested")
+        EvidenceRequest.objects.create(organization=org, number=n("aud_request"), engagement=E["external"], title="[DEV DATA] Revenue ledger export",
+                                       evidence_required="Revenue ledger for the year with journal references", owner=u("priya.menon@click.dev"), requested_by=mgr,
+                                       due_on=d(5), priority="high", status="in_progress")
+        EvidenceRequest.objects.create(organization=org, number=n("aud_request"), engagement=E["privacy"], title="[DEV DATA] Records of processing",
+                                       evidence_required="Current RoPA with owners", owner=u("zoya.ahmed@click.dev"), requested_by=aud1, due_on=d(12), status="requested")
+
+        def evidence(e, title, kind, by, status="accepted", **kw):
+            ref = f"[DEV DATA] {title}"
+            return AuditEvidence.objects.create(organization=org, number=n("aud_evidence"), engagement=e, title=title, kind=kind, reference=ref, source="Dev seed",
+                                                collected_on=d(-14), provided_by=kw.pop("provided_by", None), uploaded_by=by, status=status,
+                                                reviewed_by=mgr if status == "accepted" and by != mgr else (head if status == "accepted" else None),
+                                                sha256=hashlib.sha256(ref.encode()).hexdigest(), **kw)
+
+        for p in P:
+            if p.status in ("performed", "reviewed") and p.result in ("pass", "pass_exception", "fail"):
+                evidence(p.engagement, f"Evidence for {p.number}", "report", p.performed_by, procedure=p,
+                         classification="audit_confidential" if p.engagement.classification == "audit_confidential" else "internal")
+        evidence(acc, "Q2 partner-portal access review export", "export", u("vikram.shah@click.dev"), status="submitted", request=req_sub,
+                 provided_by=u("vikram.shah@click.dev"))
+        evidence(E["external"], "Trial balance (shared with statutory auditors)", "report", mgr, shared_externally=True)
+        for e, kind, title in ((acc, "walkthrough", "Joiner–mover–leaver walkthrough"), (E["hyd"], "test_sheet", "Cash count and reconciliation"),
+                               (E["p2p"], "analysis", "Duplicate payment analysis"), (E["fraud"], "data_analytics", "Split purchase order analysis")):
+            WorkingPaper.objects.create(organization=org, number=n("aud_paper"), engagement=e, kind=kind, title=f"[DEV DATA] {title}",
+                                        body="[DEV DATA] Working paper content.", prepared_by=e.lead,
+                                        structure={"process": "Leaver", "person": "HR partner", "system": "HRMS → IdP", "input": "Exit form", "activity": "Disable accounts",
+                                                   "control": "Ticket within 1 day", "output": "Closed ticket", "evidence": "Ticket export", "exceptions": "2 late"}
+                                        if kind == "walkthrough" else {},
+                                        status="reviewed" if e.status != "fieldwork" else "prepared", reviewed_by=mgr if e.lead != mgr and e.status != "fieldwork" else (
+                                            head if e.status != "fieldwork" else None), reviewed_on=d(-5) if e.status != "fieldwork" else None)
+        Interview.objects.create(organization=org, number=n("aud_interview"), engagement=acc, interviewee=u("pallavi.shetty@click.dev"), interviewee_role="Security Analyst",
+                                 held_on=d(-10), auditor=aud2, topic="[DEV DATA] How access reviews are run", notes="[DEV DATA] Reviews run from IdP export; partner portal outside IdP.",
+                                 follow_ups="Request Q2 partner-portal review.")
+        ScopeLimitation.objects.create(organization=org, engagement=E["hyd"], requested_evidence="[DEV DATA] CCTV logs for March", reason="Retention is 30 days",
+                                       impact="Physical-access exceptions in March can't be verified", alternative_procedure="Inspected visitor register instead",
+                                       conclusion_impact="qualified", recorded_by=mgr)
+
+        # --- findings, responses, actions, validations -----------------------------------------------------------------
+        def finding(e, title, sev, owner, status, due, cause="[DEV DATA] Control not operated consistently", rc="control_operation", **kw):
+            f = AuditFinding.objects.create(
+                organization=org, number=n("aud_finding"), engagement=e, entity=e.entity, title=f"[DEV DATA] {title}", category=kw.pop("category", "Process control"),
+                criteria=f"Policy requires that {title.lower()} does not occur.", condition=f"[DEV DATA] We found that {title.lower()} in sampled items.",
+                cause=cause, effect="[DEV DATA] Increased risk of loss, error or non-compliance.", risk_statement="[DEV DATA] Undetected errors could reach customers or the ledger.",
+                recommendation="[DEV DATA] Strengthen the control and monitor it monthly.", severity=sev, root_cause_category=rc, owner=u(owner),
+                org_unit=e.org_unit, raised_by=e.lead, reviewed_by=(mgr if e.lead != mgr else head) if status != "draft" else None,
+                issued_on=(e.actual_end or today) - timedelta(days=5) if status != "draft" else None, due_on=due, original_due_on=due, status=status, **kw)
+            return f
+
+        def respond(f, pos, plan, target, actions=(), **kw):
+            ManagementResponse.objects.create(organization=org, finding=f, position=pos, explanation=f"[DEV DATA] Management {pos}s.", action_plan=plan,
+                                              action_owner=f.owner, target_date=target, responded_by=f.owner, status=kw.get("rstatus", "accepted"),
+                                              auditor_position=kw.get("auditor", ""))
+            f.management_position = pos
+            f.save(update_fields=["management_position", "updated_at"])
+            out = []
+            for title, st, due, prog in actions:
+                out.append(AuditAction.objects.create(organization=org, number=n("aud_action"), finding=f, title=f"[DEV DATA] {title}", plan=plan, owner=f.owner,
+                                                      due_on=due, original_due_on=due, progress=prog, status=st, priority="high" if f.severity in ("high", "critical") else "medium",
+                                                      implementation_note="[DEV DATA] Implemented and evidenced." if st in ("complete", "validated") else "",
+                                                      completed_on=d(-6) if st in ("complete", "validated") else None, escalation_level=1 if st == "overdue" else 0))
+            return out
+
+        # 2025 refunds finding (closed) and its 2026 repeat
+        old_f = finding(E["old"], "Refunds approved without a second reviewer", "high", "rahul.verma@click.dev", "closed", date(today.year - 1, 7, 31),
+                        closed_on=date(today.year - 1, 8, 20), closed_by=mgr, category="Refunds")
+        respond(old_f, "agree", "Add maker-checker on refunds above ₹5,000", date(today.year - 1, 7, 31), [("Maker-checker on refunds", "validated", date(today.year - 1, 7, 31), 100)])
+        Validation.objects.create(organization=org, number=n("aud_validation"), finding=old_f, test_performed="[DEV DATA] Sampled 25 refunds after go-live",
+                                  result="effective", conclusion="Second review evidenced in all 25.", auditor=aud1, performed_on=date(today.year - 1, 8, 15))
+        rep_f = finding(E["refunds"], "Refunds approved without a second reviewer", "high", "rahul.verma@click.dev", "draft", None, category="Refunds")
+        rep_f.repeat_candidates = ac.similar(rep_f)
+        rep_f.save(update_fields=["repeat_candidates", "updated_at"])
+
+        # P2P — closed after validation
+        p2p_f = finding(E["p2p"], "Vendor master changes not independently reviewed", "medium", "kabir.malhotra@click.dev", "closed", d(-20), closed_on=d(-10),
+                        closed_by=mgr, control=ctrls[5] if len(ctrls) > 5 else None)
+        a = respond(p2p_f, "agree", "Monthly independent review of vendor master changes", d(-20), [("Monthly vendor master review", "validated", d(-20), 100)])
+        v = Validation.objects.create(organization=org, number=n("aud_validation"), finding=p2p_f, test_performed="[DEV DATA] Inspected 3 monthly reviews",
+                                      result="effective", conclusion="Reviews performed and evidenced.", auditor=aud1, performed_on=d(-12))
+        v.evidence.add(evidence(E["p2p"], "Vendor master review sign-offs", "approval", u("kabir.malhotra@click.dev"), finding=p2p_f, action=a[0],
+                                provided_by=u("kabir.malhotra@click.dev")))
+        # Partner — follow-up: one overdue, one awaiting validation, one reopened
+        pf1 = finding(E["partner"], "Partner SLA breaches not escalated", "high", "meera.nair@click.dev", "action_in_progress", d(-5), category="SLA")
+        respond(pf1, "agree", "Automate SLA breach escalation", d(-5), [("SLA escalation rules", "overdue", d(-5), 60)])
+        pf2 = finding(E["partner"], "Onboarding KYC checks incomplete for 4 partners", "medium", "meera.nair@click.dev", "awaiting_validation", d(10), category="Onboarding")
+        a2 = respond(pf2, "agree", "Complete KYC and add a checklist gate", d(10), [("KYC checklist gate", "complete", d(10), 100)])
+        evidence(E["partner"], "KYC checklist go-live evidence", "screenshot", u("meera.nair@click.dev"), status="submitted", finding=pf2, action=a2[0],
+                 provided_by=u("meera.nair@click.dev"))
+        pf3 = finding(E["partner"], "Partner contract renewals tracked manually", "low", "meera.nair@click.dev", "reopened", d(30), reopen_count=1, category="Contracts")
+        respond(pf3, "partial", "Move renewals into Legal's contract register", d(30), [("Use Legal renewals", "not_effective", d(15), 100)])
+        Validation.objects.create(organization=org, number=n("aud_validation"), finding=pf3, test_performed="[DEV DATA] Checked 10 partner contracts in Legal",
+                                  result="not_effective", conclusion="3 of 10 renewals still tracked only in a spreadsheet.", auditor=aud2, performed_on=d(-4))
+        # Supplier — awaiting response and a disagreement
+        sf1 = finding(E["supplier"], "Incoming quality inspection skipped for urgent orders", "high", "kabir.malhotra@click.dev", "open", d(45), category="Quality")
+        sf2 = finding(E["supplier"], "Supplier scorecards not shared with the supplier", "low", "kabir.malhotra@click.dev", "management_response", d(60),
+                      disagreement={"management": "[DEV DATA] Scorecards are commercially sensitive.", "auditor": "[DEV DATA] The contract requires quarterly sharing.",
+                                    "escalated": False, "report_treatment": "Both positions reported"}, category="Supplier management")
+        respond(sf2, "disagree", "", None, rstatus="challenged", auditor="[DEV DATA] The contract requires quarterly sharing.")
+        CommitteeItem.objects.create(organization=org, number=n("aud_committee"), kind="disagreement", title=f"Management disagrees: {sf2.number}",
+                                     summary="[DEV DATA] Supplier scorecard sharing", engagement=E["supplier"], finding=sf2, raised_by=aud1, status="proposed")
+        # Hyderabad branch — issued, waiting on management
+        finding(E["hyd"], "Cash counts not signed by a second person", "medium", "arjun.kumar@click.dev", "open", d(80), category="Cash")
+        finding(E["hyd"], "Fire-safety checklist missed in two weeks", "observation", "arjun.kumar@click.dev", "open", None, category="Safety", rc="people")
+        # Access — critical draft from fieldwork
+        finding(acc, "Two administrator accounts without MFA", "critical", "vikram.shah@click.dev", "draft", None, control=ctrls[0] if ctrls else None, category="Identity")
+        CommitteeItem.objects.create(organization=org, number=n("aud_committee"), kind="plan", title=f"Audit plan {today.year} — mid-year update", plan=plan,
+                                     summary="[DEV DATA] 2 audits added (security, privacy); 1 deferred.", raised_by=head, status="tabled")
+        CommitteeItem.objects.create(organization=org, number=n("aud_committee"), kind="overdue", title=f"Overdue remediation: {pf1.number}", finding=pf1,
+                                     engagement=E["partner"], summary="[DEV DATA] SLA escalation automation overdue.", raised_by=mgr, status="proposed")
+
+        # --- reports and quality -----------------------------------------------------------------------------------------
+        for k, concl in (("p2p", "generally_effective"), ("partner", "needs_improvement"), ("old", "needs_improvement")):
+            e = E[k]
+            QualityReview.objects.create(organization=org, engagement=e, stage="report", checklist=ac.quality_checks(e), result="pass", notes="[DEV DATA] QA passed.",
+                                         reviewer=head if e.lead != head else mgr, reviewed_on=e.actual_end)
+            r = AuditReport.objects.create(organization=org, number=n("aud_report"), engagement=e, title=f"Audit report — {e.title}", overall_conclusion=concl,
+                                           executive_summary="[DEV DATA] Controls are largely in place; see findings for improvements.",
+                                           conclusion_rationale="[DEV DATA] Based on the procedures performed and findings raised.", prepared_by=e.lead,
+                                           positive_observations="[DEV DATA] Strong ownership by the process team.")
+            r.snapshot = ac.report_snapshot(e, r)
+            r.sha256 = hashlib.sha256(json.dumps(r.snapshot, sort_keys=True, default=str).encode()).hexdigest()
+            r.status, r.finalized_by, r.finalized_on = "final", head, e.actual_end
+            r.save()
+        QualityReview.objects.create(organization=org, engagement=E["p2p"], stage="closure", checklist=ac.quality_checks(E["p2p"]), result="pass", reviewer=head,
+                                     reviewed_on=d(-9))
+        AuditReport.objects.create(organization=org, number=n("aud_report"), engagement=E["hyd"], title=f"Audit report — {E['hyd'].title}", status="draft",
+                                   overall_conclusion="needs_improvement", prepared_by=mgr, limitations="[DEV DATA] CCTV logs unavailable for March (retention).")
+        AuditReport.objects.create(organization=org, number=n("aud_report"), engagement=E["supplier"], title=f"Audit report — {E['supplier'].title}",
+                                   status="management_review", overall_conclusion="needs_improvement", prepared_by=aud1)
+        for e, who, hrs in ((acc, aud2, 32), (acc, aud1, 24), (E["p2p"], mgr, 60), (E["p2p"], aud1, 120), (E["hyd"], aud2, 70)):
+            TimeEntry.objects.create(organization=org, engagement=e, user=who, on=d(-7), hours=hrs, activity="fieldwork", note="[DEV DATA]")
 
     def _marketing(self, org, people):
         """DEVELOPMENT marketing: a programme, an audience on the CRM 'High-value' segment, a draft retention campaign and
