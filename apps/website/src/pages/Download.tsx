@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Icon } from '@click/ui';
-import { CtaBand, PageHero, SectionHead } from '../components/blocks';
-import { PhoneMockup } from '../components/PhoneMockup';
+import { ClickMark, Icon } from '@click/ui';
+import { SectionHead } from '../components/blocks';
 import { QrCode } from '../components/QrCode';
 import { StoreBadges, storesPending } from '../components/StoreBadges';
-import { appLink, partnerLink } from '../lib/config';
+import { CUSTOMER, PARTNER } from '../lib/config';
 import { vars } from '../lib/style';
 
 const INSTALL = [
@@ -15,23 +14,24 @@ const INSTALL = [
 export function DownloadPage() {
   return (
     <>
-      <PageHero eyebrow="Get the app" title={<>Click. is ready<br /><span className="grad-text">wherever you are.</span></>}
-        lead={`Use Click. in your browser today, on any phone or computer. Add it to your home screen and it opens like an app.${storesPending ? ' Android and iPhone apps are on the way.' : ''}`}
-        art={<PhoneMockup />}>
-        <a href={appLink('/')} className="cta cta--amber">Open Click. on the web <Icon name="right" size={18} /></a>
-        <Link to="/signup" className="cta cta--ghost-dark">Create an account</Link>
-      </PageHero>
-
-      <section className="section">
-        <div className="container">
-          <div className="download reveal">
-            <div className="download__copy">
-              <p className="eyebrow">On your phone</p>
-              <h2 className="h2">Scan, sign in, done.</h2>
-              <p className="lead">Point your phone’s camera at the code to open Click. Sign in with your number and you’re ready.</p>
-              <StoreBadges />
-            </div>
-            <div className="download__qr"><QrCode value={appLink('/')} label="QR code that opens Click. on your phone" /><span>Opens Click. on your phone</span></div>
+      <section className="page-hero dl-hero">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="container dl-hero__inner">
+          <div className="dl-hero__copy">
+            <p className="eyebrow eyebrow--dark">Get the app</p>
+            <h1 className="display">Click.<br /><span className="grad-text">on every phone.</span></h1>
+            <p className="lead lead--dark">
+              {storesPending
+                ? 'The Android and iPhone apps are on their way. Until then, Click. runs in your browser on any phone or computer, with the same account.'
+                : 'Get Click. for Android or iPhone, or use it in your browser on any phone or computer, with the same account.'}
+            </p>
+            <StoreBadges dark />
+            <p className="dl-hero__links"><Link to="/signup">Create an account</Link><span aria-hidden="true">·</span><Link to="/login">Log in</Link></p>
+          </div>
+          <div className="dl-card">
+            <div className="dl-card__head"><ClickMark size={30} /><div><strong>Scan to open Click.</strong><small>Point your phone’s camera here</small></div></div>
+            <QrCode value={CUSTOMER.home} label="QR code that opens Click. on your phone" />
+            <a href={CUSTOMER.home} className="cta cta--block">Open Click. on the web <Icon name="right" size={16} /></a>
           </div>
         </div>
       </section>
@@ -50,19 +50,18 @@ export function DownloadPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--tight">
         <div className="container">
           <div className="partner-strip reveal">
             <span className="partner-strip__icon"><Icon name="store" size={26} /></span>
-            <div><h2 className="h3">Run a business?</h2><p>The Click. Partner app is where restaurants, drivers, shops and other partners manage orders, bookings and payouts.</p></div>
-            <a href={partnerLink('/')} className="cta">Open Click. Partner</a>
+            <div><h2 className="h3">Run a business?</h2><p>Restaurants, drivers, shops, hotels and other partners use the Click. Partner app for orders, bookings and payouts.</p></div>
+            <div className="partner-strip__actions">
+              <a href={PARTNER.open} className="cta">Open Click. Partner</a>
+              <Link to="/partners" className="btn-link">About partnering</Link>
+            </div>
           </div>
         </div>
       </section>
-
-      <CtaBand title="One account for all of it." lead="Create your Click. account now. Everything you set up works on the web and in the apps.">
-        <Link to="/signup" className="cta cta--amber">Create your account</Link>
-      </CtaBand>
     </>
   );
 }

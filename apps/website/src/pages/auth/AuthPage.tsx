@@ -7,7 +7,7 @@ import { useAuth } from '../../auth/AuthProvider';
 import { authFlow, safeNext } from '../../auth/flow';
 import { SERVICES, photoSrc } from '../../content/services';
 import { api } from '../../lib/api';
-import { appLink } from '../../lib/config';
+import { CUSTOMER } from '../../lib/config';
 import { vars } from '../../lib/style';
 import { OtpInput } from './OtpInput';
 
@@ -356,7 +356,7 @@ function DoneStep({ user }: { user: User }) {
         <h1>You’re in, {user.fullName.split(' ')[0]}!</h1>
         <p>Your Click. account is ready. It works across every service, on the web today and in the apps when they launch.</p>
       </div>
-      <a href={appLink('/')} className="cta cta--lg cta--block">Open Click. <Icon name="right" size={18} /></a>
+      <a href={CUSTOMER.home} className="cta cta--lg cta--block">Open Click. <Icon name="right" size={18} /></a>
       <Link to="/account" className="cta cta--outline cta--block">Go to your account</Link>
     </div>
   );

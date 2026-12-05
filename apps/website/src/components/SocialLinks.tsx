@@ -1,4 +1,5 @@
-import { activeSocials, type SocialId } from '../content/site';
+import { SOCIALS, activeSocials, type SocialId } from '../content/site';
+import { vars } from '../lib/style';
 
 const NAMES: Record<SocialId, string> = { instagram: 'Instagram', facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', youtube: 'YouTube' };
 const PATHS: Record<SocialId, string> = {
@@ -9,19 +10,31 @@ const PATHS: Record<SocialId, string> = {
   youtube: 'M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12c0 1.6.2 3.2.5 4.8a2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2c.3-1.6.5-3.2.5-4.8s-.2-3.2-.5-4.8ZM9.8 15V9l5.7 3-5.7 3Z',
 };
 
-/** The official Click. social accounts, from content/site.ts. Renders nothing until at least one is set. */
-export function SocialLinks({ className = '' }: { className?: string }) {
-  const list = activeSocials();
-  if (!list.length) return null;
+const COLORS: Record<SocialId, string> = { instagram: '#e1306c', facebook: '#1877f2', x: '#000000', linkedin: '#0a66c2', youtube: '#ff0000' };
+
+/**
+ * The official Click. social accounts (content/site.ts). A platform with a URL is a real link in its brand colour on
+ * hover; one without a URL is shown greyed out as "coming soon" and is not a link, so there is never a dead or
+ * invented destination. `note` adds a one-line status while none of them is live yet.
+ */
+export function SocialLinks({ className = '', note = false }: { className?: string; note?: boolean }) {
+  const live = activeSocials().length > 0;
   return (
-    <ul className={`socials ${className}`} aria-label="Click. on social media">
-      {list.map(([id, url]) => (
-        <li key={id}>
-          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Click. on ${NAMES[id]}`}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={PATHS[id]} /></svg>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div className={`socials-wrap ${className}`}>
+      <ul className="socials" aria-label="Click. on social media">
+        {(Object.keys(SOCIALS) as SocialId[]).map((id) => {
+          const url = SOCIALS[id];
+          const icon = <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d={PATHS[id]} /></svg>;
+          return (
+            <li key={id} style={vars({ '--brand': COLORS[id] })}>
+              {url
+                ? <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Click. on ${NAMES[id]} (opens in a new tab)`} title={NAMES[id]}>{icon}</a>
+                : <span className="socials__soon" role="img" aria-label={`${NAMES[id]}: coming soon`} title={`${NAMES[id]} · coming soon`}>{icon}</span>}
+            </li>
+          );
+        })}
+      </ul>
+      {note && !live && <p className="socials__note">Our social pages are launching soon.</p>}
+    </div>
   );
 }

@@ -225,3 +225,65 @@
 .acct-foot .partner-strip { width: 100%; }
 @media (max-width: 900px) { .acct-grid { grid-template-columns: repeat(2, 1fr); } .acct-card--primary { grid-column: 1 / -1; grid-row: auto; min-height: 0; } }
 @media (max-width: 520px) { .acct-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Download hero: copy + store buttons beside a compact QR card (no oversized art) ---------- */
+.dl-hero { padding-bottom: clamp(56px, 7vw, 96px); }
+.dl-hero__inner { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.dl-hero__copy .lead { margin: 20px 0 28px; max-width: 560px; }
+.dl-hero__links { display: flex; gap: 10px; align-items: center; margin-top: 22px; color: var(--ink-dark-2); font-weight: 600; }
+.dl-hero__links a { color: #fff; }
+.dl-card {
+  justify-self: end; width: min(100%, 320px); display: grid; gap: 18px; justify-items: center; padding: 22px; border-radius: var(--r-2xl);
+  background: rgb(255 255 255 / 7%); border: 1px solid rgb(255 255 255 / 14%); backdrop-filter: blur(14px);
+}
+.dl-card__head { display: flex; gap: 12px; align-items: center; width: 100%; color: #fff; }
+.dl-card__head div { display: grid; line-height: 1.25; }
+.dl-card__head small { color: var(--ink-dark-2); }
+.dl-card .qr { width: 196px; height: 196px; }
+@media (max-width: 900px) {
+  .dl-hero__inner { grid-template-columns: 1fr; }
+  .dl-card { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .dl-card { display: none; }
+}
+.partner-strip__actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.partner-strip__actions .btn-link { color: var(--blue); }
+.partner-strip__actions .btn-link:hover { background: rgb(47 60 255 / 8%); }
+
+/* ---------- Partners: access, flow, network ---------- */
+.access { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.access__card {
+  display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: var(--r-xl); color: var(--ink);
+  background: #fff; box-shadow: var(--shadow-2), 0 0 0 1px var(--line); transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+a.access__card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-3), 0 0 0 1px rgb(47 60 255 / 30%); }
+.access__card h3 { font-size: 1.2rem; }
+.access__card p { color: var(--ink-2); }
+.access__icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--blue); background: rgb(47 60 255 / 10%); }
+.access__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; color: var(--blue); }
+.access__card--primary { background: linear-gradient(150deg, var(--navy), #1d2a8a); color: #fff; box-shadow: var(--shadow-3); }
+.access__card--primary p { color: var(--ink-dark-2); }
+.access__card--primary .access__icon { color: var(--navy); background: var(--amber); }
+.access__card--primary .access__go { color: var(--amber); }
+.access__card--app .badges { margin-top: 8px; }
+.access__card--app .store-badge { min-width: 0; flex: 1 1 160px; }
+@media (max-width: 960px) { .access { grid-template-columns: 1fr; } }
+
+.pflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: pflow; }
+.pflow__step { position: relative; display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
+.pflow__step:not(:last-child)::after {
+  content: ''; position: absolute; top: 47px; right: -14px; width: 10px; height: 10px; border-top: 2px solid var(--blue); border-right: 2px solid var(--blue);
+  transform: rotate(45deg); opacity: 0.5;
+}
+.pflow__icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: var(--blue); background: rgb(47 60 255 / 9%); margin-bottom: 4px; }
+.pflow__step p { color: var(--ink-2); }
+@media (max-width: 900px) { .pflow { grid-template-columns: 1fr 1fr; } .pflow__step::after { display: none; } }
+@media (max-width: 520px) { .pflow { grid-template-columns: 1fr; } }
+
+.network { display: grid; gap: 22px; padding: clamp(24px, 3.5vw, 40px); border-radius: var(--r-2xl); background: #fff; box-shadow: var(--shadow-1), 0 0 0 1px var(--line); }
+.network p { color: var(--ink-2); margin-top: 6px; max-width: 640px; }
+.network .eyebrow { margin-bottom: 8px; }
+
+.partner-card-wrap { display: grid; gap: 10px; justify-items: center; }
+.partner-card-wrap figcaption { font-size: 0.78rem; color: var(--ink-dark-3); }

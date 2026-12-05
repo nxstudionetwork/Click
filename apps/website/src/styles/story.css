@@ -273,10 +273,14 @@
 .venture + .principles { margin-top: 20px; }
 
 /* Socials */
-.socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.socials a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2); background: var(--surface-2); transition: color 0.2s, background 0.2s, transform 0.2s var(--ease); }
-.socials a:hover { color: #fff; background: var(--blue); transform: translateY(-2px); }
-.socials--dark a { color: var(--ink-dark-2); background: rgb(255 255 255 / 6%); }
+.socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.socials-wrap { margin-top: 18px; }
+.socials a, .socials__soon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2); background: var(--surface-2); transition: color 0.2s, background 0.2s, transform 0.2s var(--ease); }
+.socials a:hover, .socials a:focus-visible { color: #fff; background: var(--brand, var(--blue)); transform: translateY(-2px); }
+.socials__soon { opacity: 0.45; cursor: default; }
+.socials__note { margin-top: 8px; font-size: 0.82rem; color: var(--ink-3); }
+.socials--dark a, .socials--dark .socials__soon { color: var(--ink-dark-2); background: rgb(255 255 255 / 7%); }
+.socials--dark .socials__note { color: var(--ink-dark-3); }
 
 /* Contact additions */
 .form__head { display: grid; gap: 4px; }
@@ -306,3 +310,54 @@
 .site-footer__mail { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--ink-dark-2); font-weight: 600; font-size: 0.95rem; word-break: break-all; }
 .site-footer__mail:hover { color: #fff; }
 .drawer__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- Buddy ---------- */
+.section--buddy { background: radial-gradient(60% 70% at 85% 20%, rgb(168 85 247 / 22%), transparent 60%), radial-gradient(55% 60% at 10% 90%, rgb(34 211 238 / 14%), transparent 60%), var(--night); color: var(--ink-dark-2); overflow: hidden; }
+.buddy { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+.buddy__copy .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.buddy__copy .lead { margin-top: 18px; }
+.buddy__can { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 28px 0 30px; }
+.buddy__can li { display: flex; gap: 12px; align-items: flex-start; }
+.buddy__can li > span { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #c4b5fd; background: rgb(168 85 247 / 16%); }
+.buddy__can strong { display: block; color: #fff; font-size: 0.98rem; }
+.buddy__can small { color: var(--ink-dark-3); font-size: 0.86rem; line-height: 1.4; }
+
+.buddy-mark { display: block; flex: none; overflow: visible; }
+.buddy-mark__glow { transform-origin: 24px 24px; animation: bm-breathe 3.2s ease-in-out infinite; }
+.buddy-mark__eyes { transform-origin: 24px 22.7px; animation: bm-blink 5.5s infinite; }
+.buddy-mark__spark { transform-origin: 38.5px 11.4px; animation: bm-twinkle 2.6s ease-in-out infinite; }
+@keyframes bm-breathe { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
+@keyframes bm-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+@keyframes bm-twinkle { 0%, 100% { transform: scale(.7) rotate(0deg); opacity: .7; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+
+.buddy-chat { width: min(100%, 440px); justify-self: center; border-radius: 28px; overflow: hidden; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgb(0 0 0 / 60%), 0 0 0 1px rgb(255 255 255 / 10%); }
+.buddy-chat__head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.buddy-chat__head div { display: grid; line-height: 1.2; flex: 1; }
+.buddy-chat__head small { color: var(--ink-3); font-size: 0.8rem; }
+.buddy-chat__tag { padding: 3px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7c3aed; background: rgb(168 85 247 / 12%); }
+.buddy-chat__body { display: grid; gap: 10px; padding: 18px; min-height: 330px; align-content: start; background: linear-gradient(180deg, #f7f8fe, #fff); }
+.bc { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 0.93rem; line-height: 1.45; }
+.bc--me { justify-self: end; color: #fff; background: var(--blue); border-bottom-right-radius: 6px; }
+.bc--buddy { justify-self: start; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--shadow-1); border-bottom-left-radius: 6px; }
+.bc__cards { display: grid; gap: 6px; margin-top: 10px; }
+.bc__cards span { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; color: var(--blue); background: rgb(47 60 255 / 7%); }
+.bc--typing { display: inline-flex; gap: 4px; justify-self: start; padding: 12px 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.bc--typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); animation: bc-dot 1s infinite; }
+.bc--typing i:nth-child(2) { animation-delay: .15s; } .bc--typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bc-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+.buddy-chat__input { display: flex; justify-content: space-between; align-items: center; margin: 0 14px 14px; padding: 12px 16px; border-radius: 99px; color: var(--ink-3); background: var(--surface-2); font-size: 0.9rem; }
+.buddy-chat__input svg { color: var(--blue); }
+
+/* The example plays once when it scrolls into view: question, typing, answer, follow-up. */
+.js .buddy-chat .bc { opacity: 0; transform: translateY(8px); }
+.js .buddy-chat.is-in .bc { animation: bc-in .45s var(--ease) forwards; animation-delay: calc(var(--i) * 900ms + 300ms); }
+.js .buddy-chat.is-in .bc--typing { animation: bc-in .3s var(--ease) forwards, bc-out .2s ease forwards; animation-delay: 1200ms, 2000ms; }
+@keyframes bc-in { to { opacity: 1; transform: none; } }
+@keyframes bc-out { to { opacity: 0; height: 0; padding: 0; margin: -5px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .buddy-chat .bc { opacity: 1; transform: none; animation: none !important; }
+  .buddy-chat .bc--typing { display: none; }
+  .buddy-mark__glow, .buddy-mark__eyes, .buddy-mark__spark { animation: none; }
+}
+@media (max-width: 900px) { .buddy { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .buddy__can { grid-template-columns: 1fr; } .buddy-chat__body { min-height: 0; } }

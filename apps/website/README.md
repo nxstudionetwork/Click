@@ -1,7 +1,7 @@
 # Click. website (`@click/website`)
 
 The public website for Click., a startup by IFX Group. It tells the story in one pass:
-what Click. is → what you can do → how it works → why → where it's live → people & partners → use it.
+what Click. is → what you can do → how it works → Buddy → why → where it's live → people & partners → use it.
 It also has **log in / create account** on the shared Click. identity.
 
 ```bash
@@ -21,14 +21,15 @@ npm test -w @click/website
 |---|---|
 | Log in / create account | `@click/phone-auth` (WhatsApp/SMS OTP) → `POST /auth/identity/exchange` → `POST /auth/identity/signup` (profile + first address), the same flow as the Click. app. The session is the shared httpOnly refresh cookie, so someone who signs up here is signed in to the Click. web app on the same site. |
 | Contact form | `GET /api/v1/site/enquiry-topics`, `POST /api/v1/site/enquiries` (`backend/apps/website`): throttled (`THROTTLE_SITE_ENQUIRY`), honeypot-protected, same validation rules on both sides (`src/lib/contact.ts` ↔ `views.py`). Enquiries appear in Django admin → *Website → Enquiries* with a `WEB-XXXXXXX` reference. |
-| "Use Click." / partner links | Plain links to `VITE_CUSTOMER_APP_URL` / `VITE_PARTNER_APP_URL`. The website imports no code from the apps. |
+| "Use Click." / Buddy / partner links | Named destinations in `src/lib/config.ts`: `CUSTOMER.*` (home, buddy, help…) built on `VITE_CUSTOMER_APP_URL`, `PARTNER.open` / `PARTNER.join` built on `VITE_PARTNER_APP_URL`. Components never write app URLs themselves, and `src/test/links.test.tsx` checks that partner actions never point at the customer app (and the reverse). The website imports no code from the apps. |
+| Buddy | The home page introduces Buddy with a labelled example conversation; "Try Buddy in Click." opens `/buddy` in the customer app, where the real assistant runs. |
 | Brand | `@click/ui` logo, icons and spinner; tokens in `src/styles/tokens.css` follow the brand board. |
 
 ## Content you edit (all in `src/content/`, nothing is ever faked)
 
 | File | What | Empty means |
 |---|---|---|
-| `site.ts` | `CONTACT` (email, phone, address), `CITIES` (live cities), `SOCIALS`, `STORES` (Play/App Store links) | that item is hidden |
+| `site.ts` | `CONTACT` (email, phone, address), `CITIES` (live cities), `SOCIALS`, `STORES` (Play/App Store links) | phone: "opens soon" note · socials: greyed "coming soon" icons, not links · stores: "Coming soon" buttons, not links · address: hidden |
 | `team.ts` | Our Team (name, role, one line, optional photo in `public/media/team/`) | monogram shown instead of a photo |
 | `voices.ts` | Real, approved customer/partner voices (quote, optional rating, video or audio) | an invitation to share feedback |
 | `partners.ts` | `PARTNER_SHOWCASE`: partners live on Click. who approved being shown (optional logo) | partner types + "Become a partner" |

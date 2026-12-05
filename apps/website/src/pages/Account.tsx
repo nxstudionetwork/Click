@@ -2,7 +2,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ClickMark, Icon } from '@click/ui';
 import { initials, useAuth } from '../auth/AuthProvider';
 import { SERVICES } from '../content/services';
-import { appLink, partnerLink } from '../lib/config';
+import { appLink, CUSTOMER, PARTNER } from '../lib/config';
 import { vars } from '../lib/style';
 import { maskPhone } from '@click/phone-auth';
 
@@ -41,15 +41,15 @@ export function AccountPage() {
 
       <section className="section section--tight">
         <div className="container acct-grid">
-          <a href={appLink('/')} className="acct-card acct-card--primary">
+          <a href={CUSTOMER.home} className="acct-card acct-card--primary">
             <Icon name="grid" size={26} /><h2 className="h4">Open Click.</h2><p>Order, ride, book and track everything in the Click. app. You’re already signed in.</p>
             <span className="arrow-link arrow-link--light">Open the app<Icon name="right" size={16} /></span>
           </a>
-          <a href={appLink('/activity')} className="acct-card"><Icon name="history" size={24} /><h2 className="h4">Activity</h2><p>Your orders, trips, tickets and bookings.</p></a>
-          <a href={appLink('/wallet')} className="acct-card"><Icon name="wallet" size={24} /><h2 className="h4">Wallet</h2><p>Refunds, cashback and credits.</p></a>
-          <a href={appLink('/rewards')} className="acct-card"><Icon name="star" size={24} /><h2 className="h4">Rewards</h2><p>Points, tiers and missions.</p></a>
-          <a href={appLink('/settings')} className="acct-card"><Icon name="settings" size={24} /><h2 className="h4">Profile & settings</h2><p>Addresses, notifications, privacy and account deletion.</p></a>
-          <a href={appLink('/help')} className="acct-card"><Icon name="help" size={24} /><h2 className="h4">Help & Support</h2><p>Get help with an order or booking.</p></a>
+          <a href={CUSTOMER.activity} className="acct-card"><Icon name="history" size={24} /><h2 className="h4">Activity</h2><p>Your orders, trips, tickets and bookings.</p></a>
+          <a href={CUSTOMER.wallet} className="acct-card"><Icon name="wallet" size={24} /><h2 className="h4">Wallet</h2><p>Refunds, cashback and credits.</p></a>
+          <a href={CUSTOMER.rewards} className="acct-card"><Icon name="star" size={24} /><h2 className="h4">Rewards</h2><p>Points, tiers and missions.</p></a>
+          <a href={CUSTOMER.settings} className="acct-card"><Icon name="settings" size={24} /><h2 className="h4">Profile & settings</h2><p>Addresses, notifications, privacy and account deletion.</p></a>
+          <a href={CUSTOMER.help} className="acct-card"><Icon name="help" size={24} /><h2 className="h4">Help & Support</h2><p>Get help with an order or booking.</p></a>
         </div>
       </section>
 
@@ -69,7 +69,7 @@ export function AccountPage() {
           <div className="partner-strip">
             <span className="partner-strip__icon"><Icon name="store" size={26} /></span>
             <div><h2 className="h4">{isPartner ? 'Your partner workspace' : 'Have a business?'}</h2><p>{isPartner ? 'Manage orders, bookings and payouts in Click. Partner.' : 'List it on Click. with the same phone number.'}</p></div>
-            {isPartner ? <a href={partnerLink('/')} className="cta">Open Click. Partner</a> : <Link to="/partners" className="cta">Partner with Click.</Link>}
+            {isPartner ? <a href={PARTNER.open} className="cta">Open Click. Partner</a> : <Link to="/partners" className="cta">Partner with Click.</Link>}
           </div>
           <button type="button" className="cta cta--outline" onClick={() => void logout()}><Icon name="logout" size={18} /> Sign out</button>
         </div>

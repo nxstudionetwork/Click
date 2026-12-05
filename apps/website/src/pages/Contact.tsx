@@ -8,6 +8,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { CITIES, CONTACT } from '../content/site';
 import { api } from '../lib/api';
 import { checkEmail, checkPhone, TOPICS } from '../lib/contact';
+import { CUSTOMER } from '../lib/config';
 
 const MAX = 3000;
 /** Older links (?topic=support etc.) still land on a sensible type. */
@@ -164,10 +165,12 @@ export function ContactPage() {
               <h2 className="h4">Reach us directly</h2>
               <ul className="reach">
                 <li><Icon name="send" size={20} /><div><strong>Email</strong><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div></li>
-                {CONTACT.phone && <li><Icon name="phone" size={20} /><div><strong>Phone</strong><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a></div></li>}
-                <li><Icon name="help" size={20} /><div><strong>Help with an order</strong><span>Help & Support in the Click. app</span></div></li>
+                <li><Icon name="phone" size={20} /><div><strong>Phone</strong>{CONTACT.phone
+                  ? <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+                  : <span>Our phone line opens soon. Email us meanwhile.</span>}</div></li>
+                <li><Icon name="help" size={20} /><div><strong>Help with an order</strong><a href={CUSTOMER.help}>Help & Support in the Click. app</a></div></li>
               </ul>
-              <SocialLinks />
+              <SocialLinks note />
             </div>
             <div className="side-card">
               <h2 className="h4">See where Click. is</h2>

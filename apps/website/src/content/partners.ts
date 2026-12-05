@@ -25,8 +25,8 @@ export const PARTNER_SHOWCASE: ShowcasePartner[] = [];
 
 export const PARTNER_BENEFITS: { icon: IconName; title: string; line: string }[] = [
   { icon: 'globe', title: 'Customers across every service', line: 'A customer who orders dinner on Click. can find your salon, your shop or your cab the same evening.' },
-  { icon: 'chart', title: 'One workspace for your business', line: 'Orders, bookings, menus, stock, payouts, reviews and your team, in the Click. Partner app.' },
-  { icon: 'team', title: 'Your team, with the right access', line: 'Add managers and staff. Owners decide who can see money, change prices or take orders.' },
+  { icon: 'chart', title: 'One workspace, your whole team', line: 'Orders, bookings, menus, stock, payouts and reviews. Add managers and staff with the right access.' },
+  { icon: 'sparkle', title: 'Buddy, for your business', line: 'Ask Buddy about today’s orders, stock or payouts. It answers from your own workspace, within your role.' },
   { icon: 'shield', title: 'Verified and protected', line: 'Every partner is verified before going live, and customers’ numbers stay private on both sides.' },
 ];
 

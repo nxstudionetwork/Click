@@ -7,14 +7,15 @@ import { PhoneMockup } from '../components/PhoneMockup';
 import { QrCode } from '../components/QrCode';
 import { StoreBadges } from '../components/StoreBadges';
 import { VideoPlayer } from '../components/VideoPlayer';
+import { BuddySection } from '../components/Buddy';
 import { VoicesAndPartners } from '../components/Voices';
 import { VIDEOS } from '../content/media';
 import { SERVICES, photoSrc, photoSrcSet } from '../content/services';
 import { CITIES, COMPANY, FACTS, cityList } from '../content/site';
-import { appLink } from '../lib/config';
+import { appLink, CUSTOMER } from '../lib/config';
 import { vars } from '../lib/style';
 
-/* The story: what Click. is → what you can do → how it works → why → where → people → use it. */
+/* The story: what Click. is → what you can do → how it works → Buddy → why → where → people → use it. */
 export function HomePage() {
   return (
     <>
@@ -22,6 +23,7 @@ export function HomePage() {
       <WhatIsClick />
       <Explore />
       <HowItWorks />
+      <BuddySection />
       <BeforeAfter />
       <WhyClick />
       <Cities />
@@ -47,7 +49,7 @@ function Hero() {
             More of everyday life, together in one place.
           </p>
           <div className="hero-actions reveal" style={vars({ '--d': '240ms' })}>
-            <a href={appLink('/')} className="cta cta--amber cta--lg">Use Click. <Icon name="right" size={18} /></a>
+            <a href={CUSTOMER.home} className="cta cta--amber cta--lg">Use Click. <Icon name="right" size={18} /></a>
             <a href="#explore" className="cta cta--ghost-dark cta--lg">Explore Click.</a>
           </div>
           <p className="hero-links reveal" style={vars({ '--d': '300ms' })}>
@@ -241,13 +243,13 @@ function FinalCta() {
             <h2 id="get-title" className="h2 h2--light">Your everyday world is <span className="grad-text">one Click<span className="brand-dot">.</span></span> away.</h2>
             <p className="lead lead--dark">Open Click. in your browser on any phone or computer, or add it to your home screen. One account for all of it.</p>
             <div className="hero-actions">
-              <a href={appLink('/')} className="cta cta--amber cta--lg">Use Click. <Icon name="right" size={18} /></a>
+              <a href={CUSTOMER.home} className="cta cta--amber cta--lg">Use Click. <Icon name="right" size={18} /></a>
               <Link to="/signup" className="cta cta--ghost-dark cta--lg">Create your account</Link>
             </div>
             <StoreBadges dark />
           </div>
           <div className="final__qr">
-            <QrCode value={appLink('/')} label="QR code that opens Click. on your phone" />
+            <QrCode value={CUSTOMER.home} label="QR code that opens Click. on your phone" />
             <span>Scan to open Click. on your phone</span>
           </div>
         </div>

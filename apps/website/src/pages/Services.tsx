@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Icon } from '@click/ui';
 import { CtaBand, Glyph, PageHero, SectionHead } from '../components/blocks';
 import { CONNECTED, GROUPS, SERVICES, photoSrc, photoSrcSet } from '../content/services';
-import { appLink } from '../lib/config';
+import { appLink, CUSTOMER } from '../lib/config';
 import { vars } from '../lib/style';
 
 export function ServicesPage() {
@@ -10,7 +10,7 @@ export function ServicesPage() {
     <>
       <PageHero eyebrow="What you can do" title={<>A lot of everyday.<br /><span className="grad-text">One app.</span></>}
         lead="Everything on Click. is provided by independent local partners, and works with the same account, addresses, wallet and rewards. Click. connects you with them.">
-        <a href={appLink('/')} className="cta cta--amber">Use Click. <Icon name="right" size={18} /></a>
+        <a href={CUSTOMER.home} className="cta cta--amber">Use Click. <Icon name="right" size={18} /></a>
         <Link to="/signup" className="cta cta--ghost-dark">Create an account</Link>
       </PageHero>
 
@@ -57,7 +57,7 @@ export function ServicesPage() {
       </section>
 
       <CtaBand title="Have a business that belongs here?" lead="Restaurants, shops, drivers, professionals, hotels and more can join Click. and reach customers across every service.">
-        <Link to="/partners" className="cta cta--amber">Partner with Click</Link>
+        <Link to="/partners" className="cta cta--amber">Partner with Click.</Link>
       </CtaBand>
     </>
   );

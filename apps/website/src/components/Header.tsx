@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Icon, Logo } from '@click/ui';
 import { initials, useAuth } from '../auth/AuthProvider';
-import { appLink } from '../lib/config';
+import { CUSTOMER } from '../lib/config';
 import { vars } from '../lib/style';
 
 const PRIMARY = [
@@ -93,14 +93,14 @@ export function Header() {
               <div id="account-menu" className={`menu menu--right ${account ? 'menu--open' : ''}`} hidden={!account}>
                 <div className="menu__head"><strong>{user.fullName}</strong>{user.customerCode && <span>{user.customerCode}</span>}</div>
                 <Link to="/account" className="menu__item menu__item--row"><Icon name="user" size={18} /> Your account</Link>
-                <a href={appLink('/')} className="menu__item menu__item--row"><Icon name="grid" size={18} /> Open Click.</a>
+                <a href={CUSTOMER.home} className="menu__item menu__item--row"><Icon name="grid" size={18} /> Open Click.</a>
                 <button type="button" className="menu__item menu__item--row" onClick={() => void logout()}><Icon name="logout" size={18} /> Sign out</button>
               </div>
             </div>
           ) : (
             <>
               <Link to="/login" className="btn-link hide-sm">Log in</Link>
-              <a href={appLink('/')} className="cta cta--sm">Use Click.</a>
+              <a href={CUSTOMER.home} className="cta cta--sm">Use Click.</a>
             </>
           )}
           <button type="button" className="burger" aria-label={drawer ? 'Close menu' : 'Open menu'} aria-expanded={drawer} aria-controls="drawer"
@@ -124,11 +124,11 @@ export function Header() {
           {status === 'authenticated' ? (
             <>
               <Link to="/account" className="cta cta--block">Your account</Link>
-              <a href={appLink('/')} className="cta cta--ghost-dark cta--block">Open Click.</a>
+              <a href={CUSTOMER.home} className="cta cta--ghost-dark cta--block">Open Click.</a>
             </>
           ) : (
             <>
-              <a href={appLink('/')} className="cta cta--block">Use Click.</a>
+              <a href={CUSTOMER.home} className="cta cta--block">Use Click.</a>
               <div className="drawer__pair">
                 <Link to="/signup" className="cta cta--ghost-dark cta--block">Create account</Link>
                 <Link to="/login" className="cta cta--ghost-dark cta--block">Log in</Link>

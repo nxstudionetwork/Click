@@ -124,6 +124,9 @@
 .site-footer__col a { color: var(--ink-dark-2); font-size: 0.95rem; }
 .site-footer__col a:hover { color: #fff; }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0; font-size: 0.88rem; color: var(--ink-dark-3); }
+.site-footer__legal { display: flex; gap: 18px; }
+.site-footer__legal a { color: var(--ink-dark-2); }
+.site-footer__legal a:hover { color: #fff; }
 .site-footer__word {
   font-size: clamp(5rem, 18vw, 16rem); font-weight: 850; letter-spacing: -0.07em; line-height: 0.78; text-align: center; margin-bottom: -0.12em;
   background: linear-gradient(180deg, rgb(148 170 255 / 16%), rgb(148 170 255 / 0%) 85%); -webkit-background-clip: text; background-clip: text; color: transparent;
