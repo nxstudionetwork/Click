@@ -37,5 +37,5 @@ export const te: Partial<Record<Key, string>> = {
   'refer.reward': 'మీ స్నేహితుడి మొదటి ఆర్డర్ డెలివర్ అయినప్పుడు మీకు {referrer} పాయింట్లు, మీ స్నేహితుడికి {referee} పాయింట్లు వస్తాయి.',
   'day.today': 'ఈరోజు', 'day.yesterday': 'నిన్న', 'day.thisWeek': 'ఈ వారం',
   'settings.waUpdates': 'WhatsAppలో అప్‌డేట్‌లు', 'settings.waUpdatesHint': 'ఆర్డర్లు, రైడ్‌లు, బుకింగ్‌లు, పేమెంట్‌లు మీ వెరిఫైడ్ నంబర్‌కు', 'settings.waOffers': 'WhatsAppలో ఆఫర్లు', 'settings.waOffersHint': 'డీల్స్, వారానికి గరిష్ఠంగా ఒక సూచన. ఎప్పుడైనా ఆపేయవచ్చు.',
-};
   ...FLOWS_TR.te,
+};

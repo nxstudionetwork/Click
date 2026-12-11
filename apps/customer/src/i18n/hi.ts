@@ -37,5 +37,5 @@ export const hi: Partial<Record<Key, string>> = {
   'refer.reward': 'जब आपके दोस्त का पहला ऑर्डर डिलीवर होगा, आपको {referrer} पॉइंट और दोस्त को {referee} पॉइंट मिलेंगे।',
   'day.today': 'आज', 'day.yesterday': 'कल', 'day.thisWeek': 'इस हफ़्ते',
   'settings.waUpdates': 'WhatsApp पर अपडेट', 'settings.waUpdatesHint': 'ऑर्डर, राइड, बुकिंग और पेमेंट, आपके वेरिफ़ाइड नंबर पर', 'settings.waOffers': 'WhatsApp पर ऑफ़र', 'settings.waOffersHint': 'डील्स और हफ़्ते में ज़्यादा से ज़्यादा एक सुझाव। कभी भी बंद करें।',
-};
   ...FLOWS_TR.hi,
+};
