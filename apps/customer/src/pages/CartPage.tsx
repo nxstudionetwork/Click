@@ -10,6 +10,7 @@ import { Totals } from '../features/cart/Totals';
 import { CART_SERVICES, CartTabs } from '../features/cart/CartTabs';
 import { cartKey, useCart, useCartActions } from '../features/cart/useCart';
 import { formatMoney } from '../lib/format';
+import { useT } from '../i18n';
 
 /**
  * The one Click. cart. Food and groceries come from a single store; Shopping carts can hold several sellers, each
@@ -19,7 +20,8 @@ export function CartPage() {
   const cart = useCart();
   const { update, remove, clear } = useCartActions();
   const toast = useToast();
-  const onError = (e: unknown) => toast(e instanceof Error ? e.message : 'Could not update cart.', 'error');
+  const t = useT();
+  const onError = (e: unknown) => toast(e instanceof Error ? e.message : t('cart.updateFail'), 'error');
   const [picked, setPicked] = useState<StoreType | null>(null);
 
   if (cart.isError) return <ErrorState error={cart.error} onRetry={() => cart.refetch()} />;
@@ -36,13 +38,13 @@ export function CartPage() {
     const other = current ? CART_SERVICES.find((x) => x.type === current) : null;
     return (
       <div className="stack">
-        <h1>Your cart</h1>
+        <h1>{t('cart.title')}</h1>
         {tabs}
-        <EmptyState icon={svc.icon} title={`Your ${svc.label} cart is empty`}
-          message={other ? `You have ${c.itemCount} item${c.itemCount === 1 ? '' : 's'} in your ${other.label} cart. Click. keeps one cart at a time: check it out or clear it to start a ${svc.label} order.` : `Add something from ${svc.label} and it appears here.`}
+        <EmptyState icon={svc.icon} title={t('cart.emptySvc', { service: t(`cart.svc.${svc.type}`) })}
+          message={other ? t('cart.otherCart', { other: t(`cart.svc.${other.type}`), n: c.itemCount, service: t(`cart.svc.${svc.type}`) }) : t('cart.addFrom', { service: t(`cart.svc.${svc.type}`) })}
           action={<div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-            {other && <button type="button" className="btn btn--outline" onClick={() => setPicked(current)}>View {other.label} cart</button>}
-            <Link to={svc.browse} className="btn btn--primary">{svc.cta}</Link></div>} />
+            {other && <button type="button" className="btn btn--outline" onClick={() => setPicked(current)}>{t('cart.view', { service: t(`cart.svc.${other.type}`) })}</button>}
+            <Link to={svc.browse} className="btn btn--primary">{t(`cart.cta.${svc.type}`)}</Link></div>} />
       </div>
     );
   }
@@ -56,31 +58,32 @@ export function CartPage() {
   return (
     <div className="checkout" data-theme={CART_SERVICES.find((x) => x.type === current)?.theme ?? (marketplace ? 'shopping' : undefined)}>
       <div className="stack">
-        <div className="spread"><h1>Your cart</h1>{marketplace && c.groups.length > 1 && <span className="small muted">{c.groups.length} sellers · {c.groups.length} deliveries</span>}</div>
+        <div className="spread"><h1>{t('cart.title')}</h1>{marketplace && c.groups.length > 1 && <span className="small muted">{t('cart.sellers', { n: c.groups.length })}</span>}</div>
         {tabs}
         {c.prescription && c.store && <CartPrescription required={c.prescription.required} attached={c.prescription.attached} available={c.prescription.available} pharmacyId={c.store.id} />}
         {c.groups.map((g) => (
           <GroupCard key={g.store.id} cart={c} g={g} marketplace={marketplace} busy={busy}
             onQty={(id, n) => (n <= 0 ? remove.mutate(id, { onError }) : update.mutate({ id, quantity: n }, { onError }))} />
         ))}
-        <Button variant="ghost" size="sm" onClick={() => clear.mutate(undefined, { onError })} loading={clear.isPending} style={{ alignSelf: 'flex-start' }}>Clear cart</Button>
+        <Button variant="ghost" size="sm" onClick={() => clear.mutate(undefined, { onError })} loading={clear.isPending} style={{ alignSelf: 'flex-start' }}>{t('cart.clear')}</Button>
       </div>
       <aside className="checkout__aside card card--pad stack">
-        <h3>Bill details</h3>
+        <h3>{t('cart.bill')}</h3>
         <Totals totals={c.totals} currency={currency} offerTitle={c.offer?.title} />
-        {c.items.some((i) => !i.isAvailable) && <p className="badge badge--warning" style={{ whiteSpace: 'normal' }}>Remove or save for later the items that are currently unavailable to continue.</p>}
-        {repriced.length > 0 && <p className="badge badge--warning" style={{ whiteSpace: 'normal' }}>Some prices changed since you added them. Review and accept the new prices to continue.</p>}
+        {c.items.some((i) => !i.isAvailable) && <p className="badge badge--warning" style={{ whiteSpace: 'normal' }}>{t('cart.unavailableNote')}</p>}
+        {repriced.length > 0 && <p className="badge badge--warning" style={{ whiteSpace: 'normal' }}>{t('cart.repricedNote')}</p>}
         <Link to="/checkout" className={`btn btn--primary btn--block ${blocked ? 'disabled' : ''}`} aria-disabled={blocked}
           onClick={(e) => blocked && e.preventDefault()} style={blocked ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}>
-          Proceed to checkout
+          {t('cart.proceed')}
         </Link>
-        {marketplace && <Link to="/shopping" className="btn btn--ghost btn--block">Continue shopping</Link>}
+        {marketplace && <Link to="/shopping" className="btn btn--ghost btn--block">{t('cart.continueShopping')}</Link>}
       </aside>
     </div>
   );
 }
 
 function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartGroup; marketplace: boolean; busy: boolean; onQty: (id: string, n: number) => void }) {
+  const t = useT();
   const items = cart.items.filter((i) => g.itemIds.includes(i.id));
   const s = g.store;
   return (
@@ -88,10 +91,10 @@ function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartG
       <div className="seller-group__head">
         <Link to={marketplace ? `/shopping/search?seller=${s.slug}` : `/stores/${s.slug}`} className="row">
           {!marketplace && <SmartImage src={s.imageUrl} alt={s.name} className="thumb" />}
-          <span><span className="small muted">{marketplace ? 'Sold by ' : ''}</span><strong>{s.name}</strong>
-            {s.isVerified && marketplace && <span className="verified" style={{ marginLeft: 6 }}><Icon name="shield" size={12} /> Verified</span>}</span>
+          <span><span className="small muted">{marketplace ? `${t('cart.soldBy')} ` : ''}</span><strong>{s.name}</strong>
+            {s.isVerified && marketplace && <span className="verified" style={{ marginLeft: 6 }}><Icon name="shield" size={12} /> {t('cart.verified')}</span>}</span>
         </Link>
-        {marketplace && <span className="small">{Number(g.deliveryFee) ? `Delivery ${formatMoney(g.deliveryFee, s.currency)}` : 'Free delivery'}</span>}
+        {marketplace && <span className="small">{Number(g.deliveryFee) ? t('cart.delivery', { fee: formatMoney(g.deliveryFee, s.currency) }) : t('cart.freeDelivery')}</span>}
       </div>
       {marketplace && <FreeDeliveryBar subtotal={g.subtotal} remaining={g.freeDeliveryRemaining} currency={s.currency} store={s.name}
         unlocked={!g.freeDeliveryRemaining && s.freeDeliveryAbove != null && Number(g.deliveryFee) === 0} />}
@@ -102,8 +105,8 @@ function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartG
             {i.variant && <div className="muted small">{i.variant.label}</div>}
             {i.options.length > 0 && <div className="muted small">{i.options.map((o) => o.name).join(' · ')}</div>}
             {i.note && <div className="muted small">“{i.note}”</div>}
-            {!i.isAvailable && <span className="badge badge--warning">Currently unavailable</span>}
-            {i.requiresPrescription && <span className="ph-rx">Rx · Prescription required</span>}
+            {!i.isAvailable && <span className="badge badge--warning">{t('cart.unavailable')}</span>}
+            {i.requiresPrescription && <span className="ph-rx">{t('cart.rx')}</span>}
             {i.priceChange && <PriceNotice id={i.id} change={i.priceChange} currency={s.currency} />}
             <LineActions id={i.id} productId={i.product.id} name={i.product.name} unavailable={!i.isAvailable} />
           </div>
@@ -111,8 +114,8 @@ function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartG
           <strong style={{ minWidth: 72, textAlign: 'right' }}>{formatMoney(i.lineTotal, s.currency)}</strong>
         </div>
       ))}
-      {g.belowMinimum && <p className="badge badge--warning">Add {formatMoney(Number(s.minOrderAmount) - Number(g.subtotal), s.currency)} more to reach {s.name}’s minimum order</p>}
-      {!s.isOpen && <p className="badge badge--danger">{s.name} isn’t taking orders right now</p>}
+      {g.belowMinimum && <p className="badge badge--warning">{t('cart.belowMin', { amount: formatMoney(Number(s.minOrderAmount) - Number(g.subtotal), s.currency), store: s.name })}</p>}
+      {!s.isOpen && <p className="badge badge--danger">{t('cart.closed', { store: s.name })}</p>}
     </section>
   );
 }
@@ -121,11 +124,12 @@ function GroupCard({ cart, g, marketplace, busy, onQty }: { cart: Cart; g: CartG
 function PriceNotice({ id, change, currency }: { id: string; change: { from: string; to: string }; currency: string }) {
   const qc = useQueryClient();
   const ack = useMutation({ mutationFn: () => api.customer.cart.updateItem(id, { acknowledgePrice: true }), onSuccess: (c) => qc.setQueryData(cartKey, c) });
+  const t = useT();
   const up = Number(change.to) > Number(change.from);
   return (
     <div className="cart-note" role="status">
-      <span><strong>Price updated</strong> <s className="muted">{formatMoney(change.from, currency)}</s> → <strong className={up ? 'cart-note--up' : 'cart-note--down'}>{formatMoney(change.to, currency)}</strong></span>
-      <Button size="sm" variant="secondary" loading={ack.isPending} onClick={() => ack.mutate()}>OK</Button>
+      <span><strong>{t('cart.priceUpdated')}</strong> <s className="muted">{formatMoney(change.from, currency)}</s> → <strong className={up ? 'cart-note--up' : 'cart-note--down'}>{formatMoney(change.to, currency)}</strong></span>
+      <Button size="sm" variant="secondary" loading={ack.isPending} onClick={() => ack.mutate()}>{t('common.ok')}</Button>
     </div>
   );
 }
@@ -134,15 +138,16 @@ function PriceNotice({ id, change, currency }: { id: string; change: { from: str
 function LineActions({ id, productId, name, unavailable }: { id: string; productId: string; name: string; unavailable: boolean }) {
   const qc = useQueryClient();
   const toast = useToast();
+  const t = useT();
   const save = useMutation({
     mutationFn: async () => { await api.customer.wishlist.add({ productId }); return api.customer.cart.removeItem(id); },
-    onSuccess: (c) => { qc.setQueryData(cartKey, c); qc.invalidateQueries({ queryKey: ['customer', 'wishlist'] }); toast('Saved for later in your Wishlist'); },
-    onError: (e) => toast(e instanceof Error ? e.message : 'Couldn’t save it.', 'error'),
+    onSuccess: (c) => { qc.setQueryData(cartKey, c); qc.invalidateQueries({ queryKey: ['customer', 'wishlist'] }); toast(t('cart.savedToast')); },
+    onError: (e) => toast(e instanceof Error ? e.message : t('cart.saveFail'), 'error'),
   });
   return (
     <div className="cart-actions small">
-      <button type="button" className="link-btn" disabled={save.isPending} onClick={() => save.mutate()}>Save for later</button>
-      {unavailable && <Link to={`/search?q=${encodeURIComponent(name)}`} className="link-btn">Find similar</Link>}
+      <button type="button" className="link-btn" disabled={save.isPending} onClick={() => save.mutate()}>{t('cart.saveLater')}</button>
+      {unavailable && <Link to={`/search?q=${encodeURIComponent(name)}`} className="link-btn">{t('cart.findSimilar')}</Link>}
     </div>
   );
 }

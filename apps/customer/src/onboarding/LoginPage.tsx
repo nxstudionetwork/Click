@@ -6,6 +6,8 @@ import { onboarding } from '../auth/onboarding';
 import { formatIndianMobile, INDIA, nationalDigits, phoneAuth, PhoneAuthError, toE164 } from '@click/phone-auth';
 import { Button, Icon } from '../components/ui';
 import { AuthLayout } from './AuthLayout';
+import { useT } from '../i18n';
+import { withParts } from '../i18n/parts';
 
 export function safeNext(next: string | null) {
   // Only same-app relative paths (prevents open redirects).
@@ -26,6 +28,7 @@ export function LoginPage() {
   const [number, setNumber] = useState(nationalDigits(prefill.phone ?? lastPhone()));
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
+  const t = useT();
   // WhatsApp is the first choice for the code; the help text says where it will arrive.
   const [onWhatsApp, setOnWhatsApp] = useState(false);
   useEffect(() => { let live = true; void phoneAuth.channels?.().then((c) => { if (live) setOnWhatsApp(c.whatsapp); }); return () => { live = false; }; }, []);
@@ -54,12 +57,12 @@ export function LoginPage() {
   return (
     <AuthLayout>
       <div className="auth-intro">
-        <h1>Welcome to Click<span className="brand-dot">.</span></h1>
-        <p>Everything you need. One Click. away.</p>
+        <h1>{t('login.welcome')}</h1>
+        <p>{t('login.tagline')}</p>
       </div>
       <form className="stack" onSubmit={submit} noValidate>
         <div className="field">
-          <label className="field__label" htmlFor="phone">Mobile number</label>
+          <label className="field__label" htmlFor="phone">{t('login.mobile')}</label>
           <div className={`phone-input ${error ? 'phone-input--error' : ''}`}>
             <span className="phone-input__dial" aria-label="India, plus 91"><span className="flag-in" aria-hidden="true" /> +91</span>
             <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={INDIA.example} maxLength={11}
@@ -67,17 +70,17 @@ export function LoginPage() {
               aria-invalid={!!error} aria-describedby={error ? 'phone-error' : 'phone-help'} disabled={sending} autoFocus />
           </div>
           {error ? <span id="phone-error" className="field__error" role="alert">{error}</span>
-            : <span id="phone-help" className="small muted">{onWhatsApp ? 'We’ll send a 6-digit code on WhatsApp to verify it’s you.' : 'We’ll text you a 6-digit code to verify it’s you.'}</span>}
+            : <span id="phone-help" className="small muted">{onWhatsApp ? t('login.helpWa') : t('login.helpSms')}</span>}
         </div>
-        <Button type="submit" block loading={sending} className="btn--lg">{sending ? 'Sending code…' : 'Continue'}</Button>
+        <Button type="submit" block loading={sending} className="btn--lg">{sending ? t('login.sending') : t('common.continue')}</Button>
         <ul className="auth-trust" aria-label="Why sign in with your number">
-          <li><Icon name="lock" size={16} /> No password to remember</li>
-          <li><Icon name="shield" size={16} /> Your number is never shown to shops or drivers</li>
-          <li><Icon name="check" size={16} /> New or returning, the same quick step</li>
+          <li><Icon name="lock" size={16} /> {t('login.trustNoPassword')}</li>
+          <li><Icon name="shield" size={16} /> {t('login.trustPrivate')}</li>
+          <li><Icon name="check" size={16} /> {t('login.trustSame')}</li>
         </ul>
-        <p className="small muted auth-legal">By continuing you agree to Click.’s <Link to="/terms">Terms of use</Link> and <Link to="/privacy">Privacy policy</Link>.</p>
+        <p className="small muted auth-legal">{withParts(t('login.legal'), { terms: <Link to="/terms">{t('login.terms')}</Link>, privacy: <Link to="/privacy">{t('login.privacy')}</Link> })}</p>
       </form>
-      <Link to="/?guest=1" className="auth-skip">Explore Click. first</Link>
+      <Link to="/?guest=1" className="auth-skip">{t('login.explore')}</Link>
     </AuthLayout>
   );
 }

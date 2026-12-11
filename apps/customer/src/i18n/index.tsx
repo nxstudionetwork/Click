@@ -35,7 +35,9 @@ const KEY = 'click.lang';
 type Vars = Record<string, string | number>;
 interface I18n { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Vars) => string }
 
-const Ctx = createContext<I18n>({ lang: 'en', setLang: () => {}, t: (k) => en[k] });
+/** Fills {placeholders}; shared by the provider and the English fallback used outside it (tests, early errors). */
+const fill = (s: string, vars?: Vars) => { let out = s; if (vars) for (const [n, v] of Object.entries(vars)) out = out.replaceAll(`{${n}}`, String(v)); return out; };
+const Ctx = createContext<I18n>({ lang: 'en', setLang: () => {}, t: (k, vars) => fill(en[k] ?? k, vars) });
 
 function readLocal(): Lang {
   try { const v = localStorage.getItem(KEY); return v && v in DICTIONARIES ? (v as Lang) : 'en'; } catch { return 'en'; }
@@ -62,9 +64,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (status === 'authenticated') void api.money.preferences.set({ language: l }).catch(() => undefined);
   }, [status]);
   const t = useCallback((k: Key, vars?: Vars) => {
-    let s: string = (DICTIONARIES[lang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k;
-    if (vars) for (const [n, v] of Object.entries(vars)) s = s.replaceAll(`{${n}}`, String(v));
-    return s;
+    return fill((DICTIONARIES[lang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k, vars);
   }, [lang]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

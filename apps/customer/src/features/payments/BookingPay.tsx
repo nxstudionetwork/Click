@@ -5,15 +5,22 @@ import { Button, Icon } from '../../components/ui';
 import { useWallet } from '../wallet/useWallet';
 import { formatMoney } from '../../lib/format';
 import { PayOnline, useOnlineMethods } from './OnlinePay';
+import { useT } from '../../i18n';
+import { withParts } from '../../i18n/parts';
+
+const WHAT: Record<string, 'held.what.booking' | 'held.what.stay' | 'held.what.trip' | 'held.what.event'> = {
+  booking: 'held.what.booking', stay: 'held.what.stay', trip: 'held.what.trip', 'event booking': 'held.what.event',
+};
 
 export type PayMethod = 'wallet' | 'upi' | 'card' | 'netbanking';
-const ONLINE_HINT: Record<string, string> = { upi: 'Any UPI app', card: 'Credit or debit card', netbanking: 'Your bank’s website' };
+const ONLINE_HINT = { upi: 'pay.upiHint', card: 'pay.cardHint', netbanking: 'pay.netbankingHint' } as const;
 
 /**
  * How to pay for a booking: the Click. Wallet (with its balance) and the online methods the server says a connected
  * provider supports right now. When the wallet can't cover the total, the first online method is suggested instead.
  */
 export function PayMethodPicker({ total, value, onChange, name = 'pay-method' }: { total: string | number; value: PayMethod; onChange: (m: PayMethod) => void; name?: string }) {
+  const t = useT();
   const wallet = useWallet();
   const online = useOnlineMethods();
   const balance = wallet.data ? Number(wallet.data.balance) : null;
@@ -30,22 +37,22 @@ export function PayMethodPicker({ total, value, onChange, name = 'pay-method' }:
   }, [short, methods.length, preferred]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="paypick" role="radiogroup" aria-label="How to pay">
+    <div className="paypick" role="radiogroup" aria-label={t('pay.how')}>
       <label className={`paypick__opt${value === 'wallet' ? ' is-on' : ''}`}>
         <input type="radio" name={name} checked={value === 'wallet'} onChange={() => onChange('wallet')} />
         <span className="paypick__icon"><Icon name="wallet" size={18} /></span>
-        <span className="paypick__text"><strong>Click. Wallet</strong>
-          <span className={short ? 'paypick__warn' : ''}>{balance == null ? 'Charged when you confirm' : short ? `Balance ${formatMoney(String(balance))}, not enough for this` : `Balance ${formatMoney(String(balance))}`}</span></span>
+        <span className="paypick__text"><strong>{t('pay.wallet')}</strong>
+          <span className={short ? 'paypick__warn' : ''}>{balance == null ? t('pay.chargedOnConfirm') : t(short ? 'pay.balanceShort' : 'pay.balance', { amount: formatMoney(String(balance)) })}</span></span>
       </label>
       {methods.map((m) => (
         <label key={m.code} className={`paypick__opt${value === m.code ? ' is-on' : ''}`}>
           <input type="radio" name={name} checked={value === m.code} onChange={() => onChange(m.code as PayMethod)} />
           <span className="paypick__icon"><Icon name={m.code === 'upi' ? 'phone' : m.code === 'card' ? 'card' : 'building'} size={18} /></span>
-          <span className="paypick__text"><strong>{m.label}</strong><span>{ONLINE_HINT[m.code] ?? 'Pay online'}</span></span>
+          <span className="paypick__text"><strong>{m.label}</strong><span>{m.code in ONLINE_HINT ? t(ONLINE_HINT[m.code as keyof typeof ONLINE_HINT]) : t('pay.onlineHint')}</span></span>
         </label>
       ))}
       {online && !online.available && <p className="small muted paypick__note"><Icon name="shield" size={14} /> {online.note}</p>}
-      {methods.length > 0 && <p className="small muted paypick__note"><Icon name="shield" size={14} /> Click. never sees or stores card numbers, CVVs or UPI PINs.</p>}
+      {methods.length > 0 && <p className="small muted paypick__note"><Icon name="shield" size={14} /> {t('pay.safe')}</p>}
     </div>
   );
 }
@@ -58,6 +65,7 @@ export function HeldBookingPayment({ total, holdExpiresAt, message, intent, payi
   total: string; holdExpiresAt: string; message?: string; intent?: PaymentIntent | null; paying: boolean;
   onPay: (method: PayMethod) => void; onSettled: () => void; what?: string;
 }) {
+  const t = useT();
   const [method, setMethod] = useState<PayMethod>('wallet');
   const [left, setLeft] = useState(() => Math.max(0, new Date(holdExpiresAt).getTime() - Date.now()));
   useEffect(() => {
@@ -75,8 +83,8 @@ export function HeldBookingPayment({ total, holdExpiresAt, message, intent, payi
       <div className="heldpay__head">
         <span className="heldpay__icon"><Icon name="clock" size={20} /></span>
         <div>
-          <h2 id="heldpay-h">Complete your {what}</h2>
-          <p className="small">{message ? `${message} ` : ''}It’s held for you for <strong aria-live="off">{mm}:{String(ss).padStart(2, '0')}</strong>.</p>
+          <h2 id="heldpay-h">{t('held.title', { what: t(WHAT[what] ?? 'held.what.booking') })}</h2>
+          <p className="small">{message ? `${message} ` : ''}{withParts(t('held.heldFor'), { time: <strong aria-live="off">{mm}:{String(ss).padStart(2, '0')}</strong> })}</p>
         </div>
       </div>
       {intent && intent.status === 'pending' ? (
@@ -85,7 +93,7 @@ export function HeldBookingPayment({ total, holdExpiresAt, message, intent, payi
         <>
           {intent && intent.status !== 'succeeded' && <PayOnline intent={intent} what={what} />}
           <PayMethodPicker total={total} value={method} onChange={setMethod} name="heldpay-method" />
-          <Button block loading={paying} onClick={() => onPay(method)}>Pay {formatMoney(total)}</Button>
+          <Button block loading={paying} onClick={() => onPay(method)}>{t('pay.amount', { amount: formatMoney(total) })}</Button>
         </>
       )}
     </section>

@@ -1,4 +1,5 @@
 import type { Key } from './en';
+import { FLOWS_TR } from './flows';
 
 /** ಕನ್ನಡ — keys missing here fall back to English. Brand, shop and product names are never translated. */
 export const kn: Partial<Record<Key, string>> = {
@@ -36,4 +37,5 @@ export const kn: Partial<Record<Key, string>> = {
   'refer.reward': 'ನಿಮ್ಮ ಸ್ನೇಹಿತರ ಮೊದಲ ಆರ್ಡರ್ ಡೆಲಿವರಿ ಆದಾಗ ನಿಮಗೆ {referrer} ಪಾಯಿಂಟ್‌ಗಳು ಮತ್ತು ಸ್ನೇಹಿತರಿಗೆ {referee} ಪಾಯಿಂಟ್‌ಗಳು ಸಿಗುತ್ತವೆ.',
   'day.today': 'ಇಂದು', 'day.yesterday': 'ನಿನ್ನೆ', 'day.thisWeek': 'ಈ ವಾರ',
   'settings.waUpdates': 'WhatsAppನಲ್ಲಿ ಅಪ್‌ಡೇಟ್‌ಗಳು', 'settings.waUpdatesHint': 'ಆರ್ಡರ್, ರೈಡ್, ಬುಕಿಂಗ್ ಮತ್ತು ಪೇಮೆಂಟ್‌ಗಳು ನಿಮ್ಮ ಪರಿಶೀಲಿತ ಸಂಖ್ಯೆಗೆ', 'settings.waOffers': 'WhatsAppನಲ್ಲಿ ಆಫರ್‌ಗಳು', 'settings.waOffersHint': 'ಡೀಲ್‌ಗಳು ಮತ್ತು ವಾರಕ್ಕೆ ಗರಿಷ್ಠ ಒಂದು ಸಲಹೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಆಫ್ ಮಾಡಿ.',
+  ...FLOWS_TR.kn,
 };

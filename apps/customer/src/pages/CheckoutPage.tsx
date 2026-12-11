@@ -5,6 +5,7 @@ import { ApiError, type PaymentMethod } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { Button, EmptyState, ErrorState, Skeleton, TextArea } from '../components/ui';
 import { DeliveryTips } from '../features/cart/DeliveryExtras';
+import { useT } from '../i18n';
 import { AddressForm } from '../features/addresses/AddressForm';
 import { useAddresses } from '../features/addresses/useAddresses';
 import { OfferPicker } from '../features/cart/OfferPicker';
@@ -57,6 +58,7 @@ export function CheckoutPage() {
     qc.invalidateQueries({ queryKey: ['customer', 'orders'] });
     qc.invalidateQueries({ queryKey: walletKey });
   };
+  const t = useT();
   const place = useMutation({
     mutationFn: api.customer.orders.place,
     onSuccess: (order) => { done(); navigate(`/orders/${order.id}`, { replace: true, state: { justPlaced: true } }); },
@@ -81,7 +83,7 @@ export function CheckoutPage() {
   if (cart.isError) return <ErrorState error={cart.error} onRetry={() => cart.refetch()} />;
   if (cart.isPending || addresses.isPending) return <div className="stack"><Skeleton height={28} width="30%" /><Skeleton height={220} /></div>;
   if (!c || c.items.length === 0) {
-    return <EmptyState icon="bag" title="Nothing to check out" message="Your cart is empty." action={<Link to="/shopping" className="btn btn--primary">Browse Shop</Link>} />;
+    return <EmptyState icon="bag" title={t('checkout.nothing')} message={t('checkout.empty')} action={<Link to="/shopping" className="btn btn--primary">{t('cart.cta.retail')}</Link>} />;
   }
   const currency = c.groups[0]?.store.currency ?? 'INR';
   const list = addresses.data ?? [];
@@ -102,12 +104,12 @@ export function CheckoutPage() {
   return (
     <div className="checkout" data-theme={marketplace ? 'shopping' : undefined}>
       <div className="stack">
-        <h1>Checkout</h1>
+        <h1>{t('checkout.title')}</h1>
 
         <section className="card card--pad stack" aria-labelledby="addr-h">
           <div className="spread">
-            <h3 id="addr-h">1. Delivery address</h3>
-            {!showForm && <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>+ Add new</Button>}
+            <h3 id="addr-h">{t('checkout.address')}</h3>
+            {!showForm && <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>{t('checkout.addNew')}</Button>}
           </div>
           {showForm ? (
             <AddressForm
@@ -132,17 +134,17 @@ export function CheckoutPage() {
         </section>
 
         <section className="card card--pad stack" aria-labelledby="review-h">
-          <h3 id="review-h">2. {marketplace ? `Review ${c.groups.length > 1 ? `${c.groups.length} deliveries` : 'delivery'}` : `Review order · ${c.groups[0]?.store.name ?? ''}`}</h3>
+          <h3 id="review-h">{marketplace ? (c.groups.length > 1 ? t('checkout.reviewDeliveries', { n: c.groups.length }) : t('checkout.reviewDelivery')) : t('checkout.reviewOrder', { store: c.groups[0]?.store.name ?? '' })}</h3>
           {c.groups.map((g) => {
             const est = estimateFor(g.store.id);
             return (
               <div key={g.store.id} className="seller-group">
                 {marketplace && (
                   <div className="seller-group__head">
-                    <strong className="small">From {g.store.name}</strong>
+                    <strong className="small">{t('checkout.from', { store: g.store.name })}</strong>
                     <span className="seller-group__est">
-                      Standard delivery · {Number(g.deliveryFee) ? formatMoney(g.deliveryFee, currency) : 'Free'}
-                      {est ? ` · estimated ${deliveryWindow(est)}` : estimates.isFetching ? ' · estimating…' : ''}
+                      {t('checkout.standard', { fee: Number(g.deliveryFee) ? formatMoney(g.deliveryFee, currency) : t('common.free') })}
+                      {est ? t('checkout.estimated', { window: deliveryWindow(est) }) : estimates.isFetching ? t('checkout.estimating') : ''}
                     </span>
                   </div>
                 )}
@@ -155,25 +157,25 @@ export function CheckoutPage() {
               </div>
             );
           })}
-          {marketplace && c.groups.length > 1 && <p className="small muted">Each seller ships separately, so this becomes {c.groups.length} orders you can track one by one.</p>}
-          <Link to="/cart" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>Edit cart</Link>
+          {marketplace && c.groups.length > 1 && <p className="small muted">{t('checkout.splitNote', { n: c.groups.length })}</p>}
+          <Link to="/cart" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>{t('checkout.editCart')}</Link>
           <DeliveryTips note={note} onChange={setNote} />
-          <TextArea label={marketplace ? 'Delivery note (optional)' : 'Note for the restaurant or rider (optional)'} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
+          <TextArea label={marketplace ? t('checkout.noteMarket') : t('checkout.noteFood')} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
         </section>
 
         <section className="card card--pad stack" aria-labelledby="offer-h">
-          <h3 id="offer-h">3. Offers</h3>
+          <h3 id="offer-h">{t('checkout.offers')}</h3>
           <OfferPicker cart={c} />
         </section>
 
         <CheckoutRewards subtotal={c.totals.subtotal} />
 
         <section className="card card--pad stack" aria-labelledby="pay-h">
-          <h3 id="pay-h">4. Payment</h3>
+          <h3 id="pay-h">{t('checkout.payment')}</h3>
           <label className="option" style={!codAvailable ? { opacity: 0.6, cursor: 'not-allowed' } : undefined}>
             <input type="radio" name="payment" disabled={!codAvailable} checked={payment === 'cash_on_delivery'} onChange={() => setPayment('cash_on_delivery')} />
-            <div><strong>Cash on delivery</strong><div className="muted small">
-              {codAvailable ? 'Pay with cash or UPI when your order arrives.' : `Not available: ${c.groups.filter((g) => !g.codAvailable).map((g) => g.store.name).join(', ')} accepts prepaid orders only.`}
+            <div><strong>{t('checkout.cod')}</strong><div className="muted small">
+              {codAvailable ? t('checkout.codHint') : t('checkout.codNo', { stores: c.groups.filter((g) => !g.codAvailable).map((g) => g.store.name).join(', ') })}
             </div></div>
           </label>
           <WalletOption total={c.totals.total} currency={currency} checked={payment === 'wallet'} onSelect={() => setPayment('wallet')} />
@@ -183,7 +185,7 @@ export function CheckoutPage() {
       </div>
 
       <aside className="checkout__aside card card--pad stack">
-        <h3>Bill details</h3>
+        <h3>{t('cart.bill')}</h3>
         <Totals totals={c.totals} currency={currency} offerTitle={c.offer?.title} />
         {err && (
           <div className="badge badge--danger" role="alert" style={{ whiteSpace: 'normal', padding: '8px 12px' }}>
@@ -192,11 +194,11 @@ export function CheckoutPage() {
           </div>
         )}
         <Button block loading={submitting} disabled={!canPlace || submitting} onClick={submit}>
-          Place {marketplace && c.groups.length > 1 ? `${c.groups.length} orders` : 'order'} · {formatMoney(c.totals.total, currency)}
+          {marketplace && c.groups.length > 1 ? t('checkout.placeMany', { n: c.groups.length, total: formatMoney(c.totals.total, currency) }) : t('checkout.placeOne', { total: formatMoney(c.totals.total, currency) })}
         </Button>
-        {!open && <p className="small muted">A store in your cart isn’t taking orders right now.</p>}
-        {belowMin.map((g) => <p key={g.store.id} className="small muted">Add {formatMoney(Number(g.store.minOrderAmount) - Number(g.subtotal), currency)} more from {g.store.name} to reach its minimum order.</p>)}
-        {c.items.some((i) => i.priceChange) && <p className="small muted">A price changed. <Link to="/cart">Review it in your cart</Link>.</p>}
+        {!open && <p className="small muted">{t('checkout.closed')}</p>}
+        {belowMin.map((g) => <p key={g.store.id} className="small muted">{t('checkout.belowMin', { amount: formatMoney(Number(g.store.minOrderAmount) - Number(g.subtotal), currency), store: g.store.name })}</p>)}
+        {c.items.some((i) => i.priceChange) && <p className="small muted">{t('checkout.priceChanged')} <Link to="/cart">{t('checkout.reviewInCart')}</Link>.</p>}
         {rxMissing && <p className="small muted">Prescription medicines need a verified prescription. <Link to="/cart">Attach it in your cart</Link>.</p>}
       </aside>
     </div>

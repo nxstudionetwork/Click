@@ -6,6 +6,8 @@ import { useAuth } from '../auth/AuthProvider';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
 import { MoneyHead, Pill, Section, dateOf, iconFor } from '../features/money/parts';
 import { api } from '../lib/api';
+import { useT } from '../i18n';
+import { withParts } from '../i18n/parts';
 
 const QUICK: { label: string; to: string; icon: Parameters<typeof Icon>[0]['name'] }[] = [
   { label: 'Order issue', to: '/help/new?category=order', icon: 'bag' },
@@ -22,6 +24,7 @@ export const statusTone = (s: string) => (s === 'resolved' || s === 'closed' ? '
  *  carries the order or booking it's about. */
 export function HelpPage() {
   const { status } = useAuth();
+  const t = useT();
   const home = useQuery({ queryKey: ['help', 'home'], queryFn: api.money.support.home });
   const tickets = useQuery({ queryKey: ['customer', 'support', 'list'], queryFn: () => api.money.support.list(), enabled: status === 'authenticated' });
   const [q, setQ] = useState('');
@@ -74,10 +77,10 @@ export function HelpPage() {
               </>
             )}
           </Section>
-          <Section title="Contact Click. Support" id="mn-contact">
+          <Section title={t('help.contactTitle')} id="mn-contact">
             <div className="mn-card mn-contact">
-              <Link to="/help/new" className="btn btn--primary">Raise a support request</Link>
-              <p className="small mn-muted">Requests are the fastest way to reach us: your order or booking is attached and replies appear in the request.</p>
+              <Link to="/help/new" className="btn btn--primary">{t('help.raise')}</Link>
+              <p className="small mn-muted">{t('help.fastest')}</p>
               <ContactCard c={home.data.contact} />
             </div>
           </Section>
@@ -100,32 +103,33 @@ function ArticleList({ rows }: { rows: { slug: string; title: string; summary: s
 
 /** Every configured way to reach Click.: quick actions first (call, WhatsApp, email), then the details. */
 function ContactCard({ c }: { c: HelpContact }) {
+  const t = useT();
   const mapLink = c.address ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(c.address)}` : null;
   return (
     <>
       <div className="hc-actions">
-        {c.phoneCallable && c.phoneDial && <a className="hc-action" href={`tel:${c.phoneDial}`}><Icon name="phone" size={20} /><span>Call</span></a>}
-        {c.whatsappLink && <a className="hc-action hc-action--wa" href={c.whatsappLink} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /><span>WhatsApp</span></a>}
-        {c.email && <a className="hc-action" href={`mailto:${c.email}`}><Icon name="send" size={20} /><span>Email</span></a>}
+        {c.phoneCallable && c.phoneDial && <a className="hc-action" href={`tel:${c.phoneDial}`}><Icon name="phone" size={20} /><span>{t('help.call')}</span></a>}
+        {c.whatsappLink && <a className="hc-action hc-action--wa" href={c.whatsappLink} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /><span>{t('help.whatsapp')}</span></a>}
+        {c.email && <a className="hc-action" href={`mailto:${c.email}`}><Icon name="send" size={20} /><span>{t('help.email')}</span></a>}
       </div>
       <dl className="mn-dl">
-        {c.phone && <div><dt>Phone</dt><dd>{c.phoneCallable && c.phoneDial ? <a href={`tel:${c.phoneDial}`} className="mn-link">{c.phone}</a> : c.phone}</dd></div>}
-        {c.whatsapp && c.whatsappLink && <div><dt>WhatsApp</dt><dd><a href={c.whatsappLink} target="_blank" rel="noopener noreferrer" className="mn-link">{c.whatsapp}</a></dd></div>}
-        {c.email && <div><dt>Email</dt><dd><a href={`mailto:${c.email}`} className="mn-link">{c.email}</a></dd></div>}
-        {c.hours && <div><dt>Hours</dt><dd>{c.hours}</dd></div>}
-        {(c.company || c.address) && <div><dt>Office</dt><dd>{c.company && <strong>{c.company}</strong>}{c.company && c.address && <br />}
+        {c.phone && <div><dt>{t('help.phone')}</dt><dd>{c.phoneCallable && c.phoneDial ? <a href={`tel:${c.phoneDial}`} className="mn-link">{c.phone}</a> : c.phone}</dd></div>}
+        {c.whatsapp && c.whatsappLink && <div><dt>{t('help.whatsapp')}</dt><dd><a href={c.whatsappLink} target="_blank" rel="noopener noreferrer" className="mn-link">{c.whatsapp}</a></dd></div>}
+        {c.email && <div><dt>{t('help.email')}</dt><dd><a href={`mailto:${c.email}`} className="mn-link">{c.email}</a></dd></div>}
+        {c.hours && <div><dt>{t('help.hours')}</dt><dd>{c.hours}</dd></div>}
+        {(c.company || c.address) && <div><dt>{t('help.office')}</dt><dd>{c.company && <strong>{c.company}</strong>}{c.company && c.address && <br />}
           {c.address && mapLink && <a href={mapLink} target="_blank" rel="noopener noreferrer" className="mn-link">{c.address}</a>}</dd></div>}
       </dl>
       {c.grievance && (
         <div className="hc-grievance">
-          <strong>Grievance Officer</strong>
-          <p className="small mn-muted">Not happy with how a complaint was handled? Write to our Grievance Officer. We acknowledge within 48 hours and resolve within 30 days.</p>
+          <strong>{t('help.grievance')}</strong>
+          <p className="small mn-muted">{t('help.grievanceNote')}</p>
           <p className="small">{c.grievance.name && <>{c.grievance.name}<br /></>}
             {c.grievance.email && <a href={`mailto:${c.grievance.email}`} className="mn-link">{c.grievance.email}</a>}
             {c.grievance.phone && <><br /><a href={`tel:${c.grievance.phone}`} className="mn-link">{c.grievance.phone}</a></>}</p>
         </div>
       )}
-      <p className="small mn-muted"><Icon name="alert" size={13} /> In an emergency during a ride, use the emergency call in the ride’s safety panel, or call <a href={`tel:${c.emergency}`} className="mn-link">{c.emergency}</a>.</p>
+      <p className="small mn-muted"><Icon name="alert" size={13} /> {withParts(t('help.emergency'), { number: <a href={`tel:${c.emergency}`} className="mn-link">{c.emergency}</a> })}</p>
     </>
   );
 }

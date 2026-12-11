@@ -8,6 +8,8 @@ import { Button, Icon } from '../components/ui';
 import { api } from '../lib/api';
 import { AuthLayout } from './AuthLayout';
 import { OtpInput } from './OtpInput';
+import { useT } from '../i18n';
+import { withParts } from '../i18n/parts';
 import { rememberPhone, safeNext } from './LoginPage';
 import { nationalDigits } from '@click/phone-auth';
 
@@ -26,6 +28,7 @@ export function VerifyPage() {
   const [error, setError] = useState('');
   const [wait, setWait] = useState(RESEND_AFTER);
   const [resending, setResending] = useState(false);
+  const t = useT();
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -87,27 +90,27 @@ export function VerifyPage() {
   return (
     <AuthLayout back={{ to: '/login', label: 'Change number', onClick: () => { void phoneAuth.reset(); onboarding.setPending(null); } }}>
       <div className="auth-intro">
-        <h1>Verify your phone</h1>
-        <p>Enter the 6-digit code sent {pending.channel === 'whatsapp' ? 'on WhatsApp' : 'by SMS'} to <strong>{maskPhone(phone)}</strong>{' '}
-          <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>Edit</button></p>
+        <h1>{t('verify.title')}</h1>
+        <p>{withParts(t(pending.channel === 'whatsapp' ? 'verify.sentWa' : 'verify.sentSms'), { phone: <strong>{maskPhone(phone)}</strong> })}{' '}
+          <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>{t('common.edit')}</button></p>
       </div>
       {phase === 'success' ? (
-        <div className="verify-success" role="status"><span className="verify-success__check"><Icon name="check" size={34} /></span><strong>Phone verified</strong></div>
+        <div className="verify-success" role="status"><span className="verify-success__check"><Icon name="check" size={34} /></span><strong>{t('verify.verified')}</strong></div>
       ) : (
         <div className="stack">
           <OtpInput value={code} onChange={(v) => { setCode(v); setError(''); }} onComplete={verify} disabled={busy} invalid={!!error} />
           {error ? <p className="field__error" role="alert" style={{ textAlign: 'center' }}>{error}</p>
-            : <p className="small muted" style={{ textAlign: 'center' }}>{pending.channel === 'whatsapp' ? 'Open the Click. message on WhatsApp and tap Copy code.' : 'The code fills in by itself on most phones.'} Click. will never call to ask for it.</p>}
+            : <p className="small muted" style={{ textAlign: 'center' }}>{pending.channel === 'whatsapp' ? t('verify.hintWa') : t('verify.hintSms')} {t('verify.neverCall')}</p>}
           <Button block className="btn--lg" loading={busy} disabled={code.length !== 6} onClick={() => verify(code)}>
-            {phase === 'verifying' ? 'Verifying…' : phase === 'linking' ? 'Signing you in…' : 'Verify'}
+            {phase === 'verifying' ? t('verify.verifying') : phase === 'linking' ? t('verify.signingIn') : t('verify.verify')}
           </Button>
           <div className="spread small">
-            <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>Wrong number?</button>
-            {wait > 0 ? <span className="muted" aria-live="polite">Resend code in 0:{String(wait).padStart(2, '0')}</span>
-              : <button type="button" className="link-btn" onClick={() => resend()} disabled={resending || busy}>{resending ? 'Sending…' : pending.channel === 'whatsapp' ? 'Resend on WhatsApp' : 'Resend code'}</button>}
+            <button type="button" className="link-btn" onClick={() => { void phoneAuth.reset(); onboarding.setPending(null); navigate('/login', { state: location.state }); }} disabled={busy}>{t('verify.wrongNumber')}</button>
+            {wait > 0 ? <span className="muted" aria-live="polite">{t('verify.resendIn', { time: `0:${String(wait).padStart(2, '0')}` })}</span>
+              : <button type="button" className="link-btn" onClick={() => resend()} disabled={resending || busy}>{resending ? t('verify.sending') : pending.channel === 'whatsapp' ? t('verify.resendWa') : t('verify.resend')}</button>}
           </div>
           {wait <= 0 && pending.channel === 'whatsapp' && pending.channels?.sms && (
-            <button type="button" className="link-btn" style={{ alignSelf: 'center' }} onClick={() => resend('sms')} disabled={resending || busy}>Didn’t get it on WhatsApp? Send by SMS instead</button>
+            <button type="button" className="link-btn" style={{ alignSelf: 'center' }} onClick={() => resend('sms')} disabled={resending || busy}>{t('verify.smsInstead')}</button>
           )}
         </div>
       )}

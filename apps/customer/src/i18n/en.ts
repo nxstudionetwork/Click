@@ -1,5 +1,7 @@
 /** English — the complete source dictionary. Keys are stable ids; add new UI strings here first. */
-export const en = {
+import { FLOWS_EN } from './flows';
+
+const base = {
   'nav.home': 'Home', 'nav.ride': 'Ride', 'nav.food': 'Food', 'nav.shop': 'Shop', 'nav.explore': 'Explore', 'nav.primary': 'Primary',
   'common.retry': 'Try again', 'common.loading': 'Loading…', 'common.back': 'Back', 'common.save': 'Save', 'common.cancel': 'Cancel',
   'common.offline': 'You’re offline. Showing what was last loaded; actions will work again when you reconnect.',
@@ -40,3 +42,6 @@ export const en = {
 } as const;
 
 export type Key = keyof typeof en;
+/** Every UI string: the core dictionary plus the customer-flow strings (sign-in, cart, checkout, payment, help). */
+export const en = { ...base, ...FLOWS_EN } as const;
+

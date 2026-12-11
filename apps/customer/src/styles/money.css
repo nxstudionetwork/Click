@@ -55,7 +55,7 @@
 .mn-dl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .mn-dl > div { display: flex; justify-content: space-between; gap: var(--s-3); }
 .mn-dl dt { color: var(--c-ink-3); flex: none; }
-.mn-dl dd { margin: 0; text-align: right; min-width: 0; font-variant-numeric: tabular-nums; }
+.mn-dl dd { margin: 0; text-align: right; min-width: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .mn-dl__total { border-top: 1px dashed var(--c-line-strong); padding-top: 10px; font-weight: 800; }
 .mn-bullets { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--c-ink-2); }
 
@@ -207,7 +207,7 @@
 .mn-quick__item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: var(--r-lg); background: var(--c-surface); border: 1px solid var(--c-line);
   color: var(--c-ink); text-decoration: none; text-align: center; font-size: var(--fs-sm); font-weight: 600; }
 .mn-quick__item svg { color: var(--c-brand); }
-.mn-contact .btn { align-self: flex-start; }
+.mn-contact .btn { align-self: flex-start; max-width: 100%; white-space: normal; text-align: center; height: auto; min-height: 44px; }
 .mn-article { display: flex; flex-direction: column; gap: var(--s-3); line-height: 1.6; }
 .mn-article h2 { font-size: var(--fs-xl); font-weight: 800; line-height: 1.25; }
 .mn-article .btn { align-self: flex-start; }

@@ -1,4 +1,5 @@
 import type { Key } from './en';
+import { FLOWS_TR } from './flows';
 
 /** தமிழ் — keys missing here fall back to English. Brand, shop and product names are never translated. */
 export const ta: Partial<Record<Key, string>> = {
@@ -36,4 +37,5 @@ export const ta: Partial<Record<Key, string>> = {
   'refer.reward': 'உங்கள் நண்பரின் முதல் ஆர்டர் டெலிவரி ஆனதும் உங்களுக்கு {referrer} புள்ளிகளும் நண்பருக்கு {referee} புள்ளிகளும் கிடைக்கும்.',
   'day.today': 'இன்று', 'day.yesterday': 'நேற்று', 'day.thisWeek': 'இந்த வாரம்',
   'settings.waUpdates': 'WhatsApp-இல் அப்டேட்கள்', 'settings.waUpdatesHint': 'ஆர்டர்கள், ரைடுகள், புக்கிங்குகள், பேமெண்ட்கள் உங்கள் சரிபார்த்த எண்ணுக்கு', 'settings.waOffers': 'WhatsApp-இல் ஆஃபர்கள்', 'settings.waOffersHint': 'டீல்கள், வாரத்துக்கு அதிகபட்சம் ஒரு பரிந்துரை. எப்போது வேண்டுமானாலும் நிறுத்தலாம்.',
+  ...FLOWS_TR.ta,
 };

@@ -1,4 +1,5 @@
 import type { Key } from './en';
+import { FLOWS_TR } from './flows';
 
 /** ગુજરાતી — keys missing here fall back to English. Brand, shop and product names are never translated. */
 export const gu: Partial<Record<Key, string>> = {
@@ -36,4 +37,5 @@ export const gu: Partial<Record<Key, string>> = {
   'refer.reward': 'તમારા મિત્રનો પહેલો ઓર્ડર ડિલિવર થાય ત્યારે તમને {referrer} પૉઇન્ટ્સ અને મિત્રને {referee} પૉઇન્ટ્સ મળશે.',
   'day.today': 'આજે', 'day.yesterday': 'ગઈકાલે', 'day.thisWeek': 'આ અઠવાડિયે',
   'settings.waUpdates': 'WhatsApp પર અપડેટ્સ', 'settings.waUpdatesHint': 'ઓર્ડર, રાઇડ, બુકિંગ અને પેમેન્ટ, તમારા વેરિફાઇડ નંબર પર', 'settings.waOffers': 'WhatsApp પર ઑફર્સ', 'settings.waOffersHint': 'ડીલ્સ અને અઠવાડિયે વધુમાં વધુ એક સૂચન. ગમે ત્યારે બંધ કરો.',
+  ...FLOWS_TR.gu,
 };
