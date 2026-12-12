@@ -27,6 +27,7 @@ from apps.projects.urls import urlpatterns as projects_urls
 from apps.legal.urls import urlpatterns as legal_urls
 from apps.grc.urls import urlpatterns as grc_urls
 from apps.assurance.urls import urlpatterns as assurance_urls
+from apps.bi.urls import urlpatterns as bi_urls
 from apps.marketing.urls import urlpatterns as marketing_urls
 
 from . import home_views as home
@@ -105,6 +106,7 @@ urlpatterns = [
     path("legal/", include(legal_urls)),
     path("risk/", include(grc_urls)),
     path("assurance/", include(assurance_urls)),
+    path("analytics/", include(bi_urls)),
     path("marketing/", include(marketing_urls)),
     # Approvals & tasks
     path("approvals", wf.ApprovalsView.as_view(), name="os-approvals"),

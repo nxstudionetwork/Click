@@ -215,6 +215,8 @@ select.field__input { appearance: auto; }
 .greet { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .greet h1 { font-size: var(--fs-2xl); }
 .greet__meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.text-danger { color: var(--c-danger); }
+.text-success { color: var(--c-success); }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); padding: 3px 10px; border-radius: var(--r-pill); background: var(--c-surface); border: 1px solid var(--c-line); color: var(--c-ink-2); white-space: nowrap; }
 .quick { display: flex; gap: 8px; flex-wrap: wrap; }
 .quick__btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: var(--r-md); border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); font-size: var(--fs-sm); font-weight: 500; cursor: pointer; text-decoration: none !important; }

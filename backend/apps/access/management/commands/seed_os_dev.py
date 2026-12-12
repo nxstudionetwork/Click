@@ -131,6 +131,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("aditya.banerjee@click.dev", "Aditya Banerjee", "EMP-000057", "ENG", "AUD", "CORP", [("internal-auditor", None)], "siddharth.menon@click.dev", "IT Auditor"),
     ("grace.dsouza@click.dev", "Grace D'Souza", "EMP-000058", "EXEC", "AUD", "CORP", [("external-auditor", None)], "siddharth.menon@click.dev",
      "External Auditor (dev persona)"),
+    ("harsh.vardhan@click.dev", "Harsh Vardhan", "EMP-000059", "HEAD", "TECH", "CORP", [("analytics-head", None)], "ananya.rao@click.dev",
+     "Head of Analytics & BI"),
+    ("riya.chatterjee@click.dev", "Riya Chatterjee", "EMP-000060", "ENG", "TECH", "CORP", [("data-analyst", None)], "harsh.vardhan@click.dev", "BI Analyst"),
+    ("mohan.das@click.dev", "Mohan Das", "EMP-000061", "ENG", "TECH", "CORP", [("data-steward", None)], "harsh.vardhan@click.dev", "Data Steward"),
 ]
 
 
@@ -208,7 +212,103 @@ class Command(BaseCommand):
         self._legal(org, people)
         self._grc(org, people)
         self._audit(org, people)
+        self._analytics(org, people)
         return org
+
+    def _analytics(self, org, people):
+        """DEVELOPMENT analytics: department heads as analytics consumers, an executive (certified) and two department
+        dashboards, a management business review (approved) and a weekly operations report with a schedule, metric alerts, a
+        forecast, a scenario, an analyst insight with a decision, a saved analysis — then the jobs run once as the service
+        identity (snapshots, quality, reconciliation, insights). Nothing copies operational rows. All marked [DEV DATA]."""
+        from apps.access.models import Role, RoleAssignment
+        from apps.bi import core as bc
+        from apps.bi.models import KPI, AnalyticsWorkspace, Dashboard, DecisionLog, Forecast, Insight, MetricAlert, Report, ReportSchedule, SavedAnalysis, Scenario
+        from apps.bi.views import run_jobs
+        from apps.organization.models import Department
+
+        if Dashboard.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        n = lambda key: bc.num(org, key)  # noqa: E731
+        today = timezone.localdate()
+        head, analyst = u("harsh.vardhan@click.dev"), u("riya.chatterjee@click.dev")
+        consumer = Role.objects.filter(organization=org, key="analytics-consumer").first()
+        for em in ("ananya.rao@click.dev", "priya.menon@click.dev", "rahul.verma@click.dev", "kavya.reddy@click.dev", "rehana.mirza@click.dev",
+                   "meghna.kulkarni@click.dev", "lavanya.krishnan@click.dev", "nandini.iyer@click.dev", "rhea.das@click.dev", "aditya.sen@click.dev"):
+            if consumer and u(em):
+                RoleAssignment.objects.get_or_create(user=u(em), role=consumer, is_active=True, defaults={"note": "[DEV DATA] analytics consumer"})
+        k = {x.code: x for x in KPI.objects.filter(organization=org)}
+        for x in k.values():
+            x.business_owner = x.business_owner or u("priya.menon@click.dev" if x.domain in ("finance", "partners") else "rahul.verma@click.dev")
+            x.data_owner, x.analytics_owner = x.data_owner or u("mohan.das@click.dev"), x.analytics_owner or head
+            x.save()
+        k["click-revenue"].target, k["click-revenue"].warn_threshold, k["click-revenue"].critical_threshold = Decimal("50000"), Decimal("35000"), Decimal("20000")
+        k["click-revenue"].save()
+        draft = KPI.objects.create(organization=org, number=n("bi_kpi"), code="take-rate", title="[DEV DATA] Take rate", metric_key="commission", domain="finance",
+                                   unit="percent", definition="Click revenue as a share of GTV.", formula="Click revenue / GTV × 100", status="draft",
+                                   business_owner=u("priya.menon@click.dev"), analytics_owner=analyst, variant_of=k["commission"],
+                                   variant_purpose="Ratio view used in partner pricing reviews.", sensitivity="confidential")
+        fin = Department.objects.filter(organization=org, code="FIN").first()
+        ws = AnalyticsWorkspace.objects.create(organization=org, name="[DEV DATA] Finance analytics", kind="department", department=fin, owner=u("priya.menon@click.dev"))
+        ws.members.set([x for x in (head, analyst, u("priya.menon@click.dev")) if x])
+        AnalyticsWorkspace.objects.create(organization=org, name="[DEV DATA] Enterprise", kind="enterprise", owner=head)
+        exe = Dashboard.objects.create(organization=org, number=n("bi_dashboard"), title="[DEV DATA] Executive dashboard", domain="executive", owner=head,
+                                       visibility="enterprise", status="certified", description="Click's certified headline KPIs.",
+                                       layout=[{"kpi": c, "viz": "line"} for c in ("gtv", "click-revenue", "commission", "partner-earnings", "orders")])
+        exe.kpis.set([k[c] for c in ("gtv", "click-revenue", "commission", "partner-earnings", "orders")])
+        fd = Dashboard.objects.create(organization=org, number=n("bi_dashboard"), title="[DEV DATA] Platform finance", domain="finance", owner=analyst,
+                                      visibility="workspace", workspace=ws, status="published", description="Money flows kept separate.",
+                                      layout=[{"kpi": c, "viz": "card"} for c in ("gtv", "click-revenue", "commission", "platform-fees", "partner-earnings", "gateway-costs")])
+        fd.kpis.set([k[c] for c in ("gtv", "click-revenue", "commission", "platform-fees", "partner-earnings", "gateway-costs")])
+        od = Dashboard.objects.create(organization=org, number=n("bi_dashboard"), title="[DEV DATA] Delivery & risk", domain="projects", owner=analyst,
+                                      visibility="enterprise", status="published", layout=[{"kpi": c, "viz": "card"} for c in ("orders", "projects-at-risk", "high-risks", "po-commitments")])
+        od.kpis.set([k[c] for c in ("orders", "projects-at-risk", "high-risks", "po-commitments")])
+        mbr = Report.objects.create(organization=org, number=n("bi_report"), title="[DEV DATA] Monthly business review", kind="management", domain="executive",
+                                    owner=head, period="last_month", status="approved", effective_from=today, description="Board-level monthly review.",
+                                    sections=[{"title": "Platform", "narrative": "GTV and Click revenue are reported separately.", "kpis": ["gtv", "click-revenue", "commission"]},
+                                              {"title": "Partners", "narrative": "Partner earnings are owed to partners.", "kpis": ["partner-earnings"]},
+                                              {"title": "Operations", "kpis": ["orders"]}])
+        mbr.kpis.set([k[c] for c in ("gtv", "click-revenue", "commission", "partner-earnings", "orders")])
+        ops = Report.objects.create(organization=org, number=n("bi_report"), title="[DEV DATA] Weekly operations report", kind="operational", domain="operations",
+                                    owner=analyst, period="last_week", status="published", effective_from=today,
+                                    sections=[{"title": "Delivery", "kpis": ["orders", "projects-at-risk", "po-commitments"]}])
+        ops.kpis.set([k[c] for c in ("orders", "projects-at-risk", "po-commitments")])
+        sch = ReportSchedule.objects.create(organization=org, report=ops, frequency="weekly", owner=analyst, next_run_at=bc.next_run("weekly"))
+        sch.recipients.set([x for x in (u("rahul.verma@click.dev"), u("kavya.reddy@click.dev"), u("tara.singh@click.dev")) if x])
+        a = MetricAlert.objects.create(organization=org, number=n("bi_alert"), title="[DEV DATA] Click revenue below plan", kpi=k["click-revenue"], condition="below",
+                                       threshold=Decimal("35000"), period="this_month", severity="high", owner=u("priya.menon@click.dev"), escalate_to=u("ananya.rao@click.dev"))
+        a.subscribers.set([x for x in (head,) if x])
+        MetricAlert.objects.create(organization=org, number=n("bi_alert"), title="[DEV DATA] Orders dropped", kpi=k["orders"], condition="drop_pct", threshold=Decimal("25"),
+                                   period="last_week", severity="medium", owner=u("rahul.verma@click.dev"))
+        Forecast.objects.create(organization=org, number=n("bi_forecast"), title="[DEV DATA] Click revenue — next quarter", kpi=k["click-revenue"], method="linear",
+                                horizon=3, owner=analyst, assumptions="No change in commission rates; current partner mix.", status="published")
+        Scenario.objects.create(organization=org, number=n("bi_scenario"), title="[DEV DATA] New city launch", kind="new_location", owner=analyst, period="last_month",
+                                drivers=[{"kpi": "orders", "change_pct": 18}, {"kpi": "gtv", "change_pct": 15}, {"kpi": "gateway-costs", "change_pct": 12}],
+                                assumptions="Second city ramps to 15% of current volume in the first quarter.")
+        ins = Insight.objects.create(organization=org, number=n("bi_insight"), title="[DEV DATA] Weekend orders concentrated in two partners", category="risk",
+                                     severity="medium", module="operations", entity="Partner network", kpi=k["orders"], metric_key="orders", source="analyst",
+                                     owner=u("rahul.verma@click.dev"), detected_at=timezone.now(), status="acknowledged", acknowledged_by=u("rahul.verma@click.dev"),
+                                     acknowledged_at=timezone.now(), summary="Two partners carry most weekend orders.",
+                                     evidence=[{"label": "Share of weekend orders", "value": "Top two partners"}],
+                                     inference="Concentration may make weekend service fragile if either partner is unavailable.",
+                                     recommendation="Onboard additional weekend partners in the busiest zones.", confidence="medium")
+        dl = DecisionLog.objects.create(organization=org, number=n("bi_decision"), title="[DEV DATA] Recruit weekend partners", insight=ins, decided_on=today,
+                                        decision="Run a weekend partner recruitment drive in two zones.", data_used="Orders by partner and weekday (governed KPI ORD).",
+                                        assumptions="Demand stays at current levels.", decision_maker=u("rahul.verma@click.dev"),
+                                        expected_outcome="Top-two partner share of weekend orders falls below 50%.", review_on=today + timedelta(days=60))
+        dl.kpis.set([k["orders"]])
+        SavedAnalysis.objects.create(organization=org, number=n("bi_analysis"), title="[DEV DATA] Revenue vs partner earnings", owner=analyst, workspace=ws, shared=True,
+                                     metrics=["click_revenue", "partner_earnings", "commission"], period="year", breakdown="month")
+        for f in Forecast.objects.filter(organization=org):
+            try:
+                bc.refresh_forecast(f, bc.service_context(org))
+            except Exception:  # not enough history in a fresh database — the forecast says so when opened
+                pass
+        for s in Scenario.objects.filter(organization=org):
+            bc.compute_scenario(s, bc.service_context(org))
+        run_jobs(org)
+        self.stdout.write(f"  analytics: {Dashboard.objects.filter(organization=org).count()} dashboards, {KPI.objects.filter(organization=org).count()} KPIs, "
+                          f"draft {draft.number}")
 
     def _projects(self, org, people):
         """DEVELOPMENT projects: objectives -> initiatives -> 3 portfolios / 5 programs -> 12 projects in different states with

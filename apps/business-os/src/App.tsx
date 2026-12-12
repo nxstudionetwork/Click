@@ -296,6 +296,32 @@ const AuAnalytics = lazyPage(pAud, 'Analytics');
 const AuMethodologies = lazyPage(pAud, 'Methodologies');
 const AuTemplates = lazyPage(pAud, 'Templates');
 const AuSettings = lazyPage(pAud, 'Settings');
+const pBi = () => import('./pages/analytics');
+const BiLayout = lazyPage(pBi, 'AnalyticsLayout');
+const BiHome = lazyPage(pBi, 'AnalyticsHome');
+const BiExecutive = lazyPage(pBi, 'Executive');
+const BiFinancials = lazyPage(pBi, 'Financials');
+const BiMeasures = lazyPage(pBi, 'Measures');
+const BiKpis = lazyPage(pBi, 'KPIs');
+const BiAlerts = lazyPage(pBi, 'Alerts');
+const BiDashboards = lazyPage(pBi, 'Dashboards');
+const BiDashboard = lazyPage(pBi, 'DashboardView');
+const BiReports = lazyPage(pBi, 'Reports');
+const BiReport = lazyPage(pBi, 'ReportView');
+const BiSchedules = lazyPage(pBi, 'Schedules');
+const BiExplore = lazyPage(pBi, 'Explore');
+const BiAnalyses = lazyPage(pBi, 'Analyses');
+const BiAsk = lazyPage(pBi, 'Ask');
+const BiForecasts = lazyPage(pBi, 'Forecasts');
+const BiScenarios = lazyPage(pBi, 'Scenarios');
+const BiInsights = lazyPage(pBi, 'Insights');
+const BiDecisions = lazyPage(pBi, 'Decisions');
+const BiCatalog = lazyPage(pBi, 'Catalog');
+const BiQuality = lazyPage(pBi, 'Quality');
+const BiIssues = lazyPage(pBi, 'Issues');
+const BiFreshness = lazyPage(pBi, 'Freshness');
+const BiWorkspaces = lazyPage(pBi, 'Workspaces');
+const BiSettings = lazyPage(pBi, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -626,6 +652,32 @@ export function App() {
           <Route path="methodologies" element={<RequirePerm any={['assurance.settings.view']}><AuMethodologies /></RequirePerm>} />
           <Route path="templates" element={<RequirePerm any={['assurance.settings.view']}><AuTemplates /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['assurance.settings.view']}><AuSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/analytics" element={<InShell><BiLayout /></InShell>}>
+          <Route index element={<BiHome />} />
+          <Route path="executive" element={<RequirePerm any={['analytics.business.view']}><BiExecutive /></RequirePerm>} />
+          <Route path="financials" element={<RequirePerm any={['finance.overview.view']}><BiFinancials /></RequirePerm>} />
+          <Route path="measures" element={<RequirePerm any={['analytics.kpi.view']}><BiMeasures /></RequirePerm>} />
+          <Route path="kpis" element={<RequirePerm any={['analytics.kpi.view']}><BiKpis /></RequirePerm>} />
+          <Route path="alerts" element={<RequirePerm any={['analytics.kpi.view']}><BiAlerts /></RequirePerm>} />
+          <Route path="dashboards" element={<RequirePerm any={['analytics.dashboard.view']}><BiDashboards /></RequirePerm>} />
+          <Route path="dashboards/:id" element={<RequirePerm any={['analytics.dashboard.view']}><BiDashboard /></RequirePerm>} />
+          <Route path="reports" element={<RequirePerm any={['analytics.report.view']}><BiReports /></RequirePerm>} />
+          <Route path="reports/:id" element={<RequirePerm any={['analytics.report.view']}><BiReport /></RequirePerm>} />
+          <Route path="schedules" element={<RequirePerm any={['analytics.report.view']}><BiSchedules /></RequirePerm>} />
+          <Route path="explore" element={<RequirePerm any={['analytics.explore.view']}><BiExplore /></RequirePerm>} />
+          <Route path="analyses" element={<RequirePerm any={['analytics.explore.view']}><BiAnalyses /></RequirePerm>} />
+          <Route path="ask" element={<RequirePerm any={['analytics.explore.view']}><BiAsk /></RequirePerm>} />
+          <Route path="forecasts" element={<RequirePerm any={['analytics.forecast.view']}><BiForecasts /></RequirePerm>} />
+          <Route path="scenarios" element={<RequirePerm any={['analytics.forecast.view']}><BiScenarios /></RequirePerm>} />
+          <Route path="insights" element={<RequirePerm any={['analytics.insight.view']}><BiInsights /></RequirePerm>} />
+          <Route path="decisions" element={<RequirePerm any={['analytics.insight.view']}><BiDecisions /></RequirePerm>} />
+          <Route path="catalog" element={<RequirePerm any={['analytics.catalog.view']}><BiCatalog /></RequirePerm>} />
+          <Route path="quality" element={<RequirePerm any={['analytics.quality.view']}><BiQuality /></RequirePerm>} />
+          <Route path="issues" element={<RequirePerm any={['analytics.quality.view']}><BiIssues /></RequirePerm>} />
+          <Route path="freshness" element={<RequirePerm any={['analytics.catalog.view']}><BiFreshness /></RequirePerm>} />
+          <Route path="workspaces" element={<RequirePerm any={['analytics.workspace.view']}><BiWorkspaces /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['analytics.settings.view']}><BiSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />
