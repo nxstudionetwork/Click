@@ -322,6 +322,26 @@ const BiIssues = lazyPage(pBi, 'Issues');
 const BiFreshness = lazyPage(pBi, 'Freshness');
 const BiWorkspaces = lazyPage(pBi, 'Workspaces');
 const BiSettings = lazyPage(pBi, 'Settings');
+const pAi = () => import('./pages/ai');
+const AiLayout = lazyPage(pAi, 'AILayout');
+const AiHome = lazyPage(pAi, 'AIHome');
+const AiAssistant = lazyPage(pAi, 'Assistant');
+const AiAnalyst = lazyPage(pAi, 'Analyst');
+const AiAgents = lazyPage(pAi, 'Agents');
+const AiRecommendations = lazyPage(pAi, 'Recommendations');
+const AiAutomations = lazyPage(pAi, 'Automations');
+const AiBuilder = lazyPage(pAi, 'Builder');
+const AiTemplates = lazyPage(pAi, 'Templates');
+const AiRuns = lazyPage(pAi, 'Runs');
+const AiExceptions = lazyPage(pAi, 'Exceptions');
+const AiProcess = lazyPage(pAi, 'Process');
+const AiGovernance = lazyPage(pAi, 'Governance');
+const AiModels = lazyPage(pAi, 'Models');
+const AiEvaluations = lazyPage(pAi, 'Evaluations');
+const AiIncidents = lazyPage(pAi, 'Incidents');
+const AiRequests = lazyPage(pAi, 'Requests');
+const AiUsage = lazyPage(pAi, 'Usage');
+const AiSettings = lazyPage(pAi, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -678,6 +698,26 @@ export function App() {
           <Route path="freshness" element={<RequirePerm any={['analytics.catalog.view']}><BiFreshness /></RequirePerm>} />
           <Route path="workspaces" element={<RequirePerm any={['analytics.workspace.view']}><BiWorkspaces /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['analytics.settings.view']}><BiSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/ai" element={<InShell><AiLayout /></InShell>}>
+          <Route index element={<AiHome />} />
+          <Route path="assistant" element={<RequirePerm any={['ai.assistant.view']}><AiAssistant /></RequirePerm>} />
+          <Route path="analyst" element={<RequirePerm any={['ai.assistant.view']}><AiAnalyst /></RequirePerm>} />
+          <Route path="agents" element={<RequirePerm any={['ai.agent.view']}><AiAgents /></RequirePerm>} />
+          <Route path="recommendations" element={<RequirePerm any={['ai.recommendation.view']}><AiRecommendations /></RequirePerm>} />
+          <Route path="automations" element={<RequirePerm any={['ai.automation.view']}><AiAutomations /></RequirePerm>} />
+          <Route path="builder" element={<RequirePerm any={['ai.automation.create']}><AiBuilder /></RequirePerm>} />
+          <Route path="templates" element={<RequirePerm any={['ai.automation.view']}><AiTemplates /></RequirePerm>} />
+          <Route path="runs" element={<RequirePerm any={['ai.run.view']}><AiRuns /></RequirePerm>} />
+          <Route path="exceptions" element={<RequirePerm any={['ai.run.view']}><AiExceptions /></RequirePerm>} />
+          <Route path="process" element={<RequirePerm any={['ai.automation.view']}><AiProcess /></RequirePerm>} />
+          <Route path="governance" element={<RequirePerm any={['ai.governance.view', 'ai.emergency.view']}><AiGovernance /></RequirePerm>} />
+          <Route path="models" element={<RequirePerm any={['ai.model.view']}><AiModels /></RequirePerm>} />
+          <Route path="evaluations" element={<RequirePerm any={['ai.governance.view']}><AiEvaluations /></RequirePerm>} />
+          <Route path="incidents" element={<RequirePerm any={['ai.assistant.view']}><AiIncidents /></RequirePerm>} />
+          <Route path="requests" element={<RequirePerm any={['ai.assistant.view']}><AiRequests /></RequirePerm>} />
+          <Route path="usage" element={<RequirePerm any={['ai.usage.view']}><AiUsage /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['ai.settings.view']}><AiSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

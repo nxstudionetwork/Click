@@ -939,6 +939,63 @@ conclusions are an auditor's judgement; figures are indicators with their basis.
     - Findings across the lifecycle: overdue, reopened, a disagreement and a repeat candidate.
     - Final and draft reports, and committee items.
 
+## Analytics & BI (module 18)
+
+`backend/apps/bi/` (API `/api/v1/os/analytics/*`, permission prefix `analytics.`), UI at `/analytics`. One **semantic
+layer** (`bi/semantic.py`, extending `workspace.pulse.METRICS`) holds every calculation; dashboards, reports, Explore,
+Ask Data, forecasts and alerts all read it **with the reader's own access**. A metric you can't see is refused
+("no access to …"), never shown as zero.
+
+- **Click's money stays separate:** GTV, Click revenue, commission, platform fees, partner earnings, gateway costs,
+  Click discounts and tax are distinct measures with their own definitions (`/analytics/financials`). Finance stays
+  the accounting authority.
+- **KPI governance** (`KPI-`): a second KPI on the same calculation is refused unless declared a variant with a
+  purpose. Approval `analytics.kpi` (submitter can't approve). Approved definitions are locked; a revision keeps the
+  old version (`KPIVersion`). Certification needs owners, definition, formula and a trusted / certified dataset.
+- **Dashboards and reports** are calculated per reader; tiles a reader can't see are withheld and counted. Official
+  and regulatory reports need certified KPIs and approval `analytics.report`; schedules send **links only**, and only to
+  recipients who still have access. CSV exports need `*.export`, respect the row limit and are audited.
+- **Data trust:** catalog with dictionary and lineage, certification by data stewards, quality rules (a critical
+  failure caps the score at 59) raising issues that close only on a passing retest, freshness and reconciliation.
+- **Forecasts, scenarios, insights, decision log:** forecasts and scenarios are labelled and never change records;
+  insights separate fact from inference and never claim causation.
+- Jobs (`os_bi_jobs`, hourly) run as the service identity **Click Analytics service** (role `analytics-service`).
+- Roles: `analytics-head`, `data-analyst`, `data-steward`, `analytics-consumer`. Dev personas: Harsh Vardhan (head),
+  Riya Chatterjee (analyst), Mohan Das (steward).
+
+## AI & Automation (module 19)
+
+`backend/apps/automation/` (API `/api/v1/os/ai/*`, permission prefix `ai.`), UI at `/ai`. It governs AI and automation
+and reuses everything else: permissions (`access`), approvals and tasks (`workflows`), notifications, insights (`bi`).
+
+- **Assistant and AI analyst** wrap `workspace.ai` / `bi.core.ask`. Before anything runs: AI switch, emergency stop,
+  prompt-injection screening, per-person hourly limit and the monthly budget. Every request is an `AIRequest` (`AI-`)
+  with tools, sources, denial, cost and latency; prompts are stored with emails, phone and card-like numbers masked.
+  People see their own requests; `ai.governance.view` sees all.
+- **Agents** (`AGT-`) act as their own ServiceAccount with a **service role**. When a person invokes one, a permission
+  must be held by **both** (`AgentContext`). Agents only propose: an `AIRecommendation` (`RCM-`) that becomes a task —
+  or an approval (`ai.recommendation`) when high-risk — on acceptance. Deploying an agent above "recommend" needs
+  approval `ai.agent`.
+- **Automations** (`AUTO-`): trigger (event source / schedule / manual) → nested conditions (all / any / not) →
+  actions from a fixed catalog (notify, create task, request approval, recommend, raise insight, AI summary, trigger
+  another automation, log; external calls need an approved integration). No arbitrary code or raw data access. A
+  builder can only automate on sources they can see.
+  - Lifecycle draft → review (approval `ai.automation`, SoD) → approved → active → paused / deprecated → retired. Medium
+    and high-risk automations need an approved version; low-risk ones may be activated directly by an administrator.
+    Editing an approved definition creates a new version that needs approval again; rollback restores an approved
+    version as a new draft.
+  - Safety: organization and per-automation hourly limits, records per run, per-record cooldown (duplicates
+    prevented), chain depth and loop detection, timeout, failure policy, dry run.
+  - Failures raise an `AutomationException` (`AEX-`) with owner and SLA; past the SLA it escalates. Financial,
+    security and external steps are never retried automatically.
+- **Emergency stop** for the organization, one automation, a category, an agent or a model — with a reason, cancelling
+  queued runs; lifting needs a recovery note. Both are security audit events.
+- Also: templates and an AI-assisted builder (drafts only), process intelligence (approval cycle times, automation
+  success), models / providers / capabilities, evaluations, incidents, usage and cost.
+- Jobs (`os_ai_jobs`, every 15 minutes) run as **Click Automation service** (role `automation-service`, read-only on
+  trigger sources). Roles: `ai-admin`, `automation-builder`, `ai-governance`, `ai-agent-reader` (service). Dev
+  personas: Zubin Gupta (Head of AI & Automation), Leela Rao (Automation Engineer); the CRO also holds AI governance.
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking
