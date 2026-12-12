@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Icon, type IconName } from '@click/ui';
+import { Icon, Logo, type IconName } from '@click/ui';
 import { api } from '../lib/api';
 import { relative } from '../lib/format';
 import { useOS, useOSSession } from '../session/OSSession';
@@ -54,8 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className="sidebar" aria-label="Main navigation">
         <div className="sidebar__top">
           <Link to="/home" className="sidebar__brand" style={{ textDecoration: 'none' }} aria-label="Click Business OS home">
-            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5B3DF5" /><circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" strokeWidth="3" /><circle cx="16" cy="16" r="2.6" fill="#14C8A0" /></svg>
-            <span className="sidebar__brand-text">CLICK<small>BUSINESS OS</small></span>
+            <Logo tone="dark" size={28} product="Business OS" />
           </Link>
         </div>
         <nav className="sidebar__nav">

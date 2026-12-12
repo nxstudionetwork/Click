@@ -1,13 +1,14 @@
 /*
- * Click Business OS tokens. Same variable names as the other Click apps so @click/ui primitives work unchanged,
- * tuned for an information-dense enterprise workspace: neutral surfaces, Click violet for actions, a deep navy shell.
+ * Click Business OS tokens. Same variable names as the other Click apps so @click/ui primitives work unchanged.
+ * Brand from assets/Click Brand Style Guide Board.png: Click blue #2F3CFF / #4F6BFF for actions, amber #FBBF24 as the
+ * accent (the dot in the logo), navy #0B1F44 for the shell, mist #F8FAFC. Tuned for an information-dense workspace.
  */
 :root {
-  --c-brand: #5b3df5;
-  --c-brand-strong: #4527d9;
-  --c-brand-soft: #efecff;
-  --c-accent: #14c8a0;
-  --c-accent-soft: #e2f8f2;
+  --c-brand: #2f3cff;
+  --c-brand-strong: #1f29b8;
+  --c-brand-soft: #eceeff;
+  --c-accent: #fbbf24;
+  --c-accent-soft: #fff6dc;
 
   --c-ink: #111827;
   --c-ink-2: #374151;
@@ -30,11 +31,11 @@
   --c-info-soft: #e8efff;
 
   /* Shell */
-  --c-shell: #0b1020;
-  --c-shell-2: #131a2e;
+  --c-shell: #0b1f44;
+  --c-shell-2: #12295a;
   --c-shell-line: rgb(255 255 255 / 8%);
   --c-shell-ink: #e6e9f2;
-  --c-shell-ink-2: #98a2b8;
+  --c-shell-ink-2: #a9b6d6;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -65,20 +66,20 @@
 }
 
 :root[data-theme='dark'] {
-  --c-brand: #7c66ff;
-  --c-brand-strong: #9a89ff;
-  --c-brand-soft: rgb(124 102 255 / 16%);
-  --c-accent-soft: rgb(20 200 160 / 14%);
+  --c-brand: #6f86ff;
+  --c-brand-strong: #93a5ff;
+  --c-brand-soft: rgb(79 107 255 / 18%);
+  --c-accent-soft: rgb(251 191 36 / 14%);
   --c-ink: #e8ebf3;
   --c-ink-2: #c3c9d6;
   --c-ink-3: #8d96aa;
   --c-ink-4: #646d82;
-  --c-line: #262d40;
-  --c-line-2: #1e2435;
-  --c-surface: #141a2b;
-  --c-surface-2: #1a2134;
-  --c-bg: #0e1322;
-  --c-hover: #1b2236;
+  --c-line: #22305a;
+  --c-line-2: #1b2850;
+  --c-surface: #0f1d40;
+  --c-surface-2: #13234b;
+  --c-bg: #081430;
+  --c-hover: #172a57;
   --c-danger: #ff6b76;
   --c-danger-soft: rgb(255 107 118 / 14%);
   --c-warning: #ffb547;
@@ -87,7 +88,7 @@
   --c-success-soft: rgb(58 209 165 / 14%);
   --c-info: #7aa2ff;
   --c-info-soft: rgb(122 162 255 / 14%);
-  --c-skeleton-hi: #232b42;
-  --c-shell: #090d19;
+  --c-skeleton-hi: #1d2d58;
+  --c-shell: #060b1a;
   color-scheme: dark;
 }

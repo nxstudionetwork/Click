@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Button, Icon, TextField, type IconName } from '@click/ui';
+import { Button, Icon, Logo, TextField, type IconName } from '@click/ui';
 import type { OSAccessType, OSAuthenticated } from '@click/api';
 import { api, apiMessage, errorCode } from '../lib/api';
 import { useOSSession } from '../session/OSSession';
@@ -22,8 +22,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     <div className="auth">
       <section className="auth__brand" aria-hidden="true">
         <div className="row" style={{ gap: 12 }}>
-          <svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#5B3DF5" /><circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" strokeWidth="3" /><circle cx="16" cy="16" r="2.6" fill="#14C8A0" /></svg>
-          <div style={{ color: '#fff', fontWeight: 800, letterSpacing: '0.2em' }}>CLICK <span style={{ fontWeight: 600, color: 'var(--c-shell-ink-2)', letterSpacing: '0.3em', fontSize: '0.75rem' }}>BUSINESS OS</span></div>
+          <Logo tone="dark" size={34} product="Business OS" />
         </div>
         <div>
           <h1>The operating system for running Click.</h1>
