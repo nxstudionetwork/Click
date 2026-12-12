@@ -31,6 +31,8 @@ export function AuthPage({ mode }: { mode: Mode }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
+  // ?next=app: the visitor came to use Click., so after signing in they go straight to the Click. app (same session).
+  const toApp = params.get('next') === 'app';
   const resumable = typeof window !== 'undefined' ? authFlow.getSignup() : null;
 
   const [step, setStep] = useState<Step>(resumable ? 'profile' : 'phone');
@@ -39,10 +41,13 @@ export function AuthPage({ mode }: { mode: Mode }) {
   const [welcomeBack, setWelcomeBack] = useState(false);
 
   // Already signed in (and not in the middle of finishing sign-up here): go to the account page.
-  if (status === 'authenticated' && step === 'phone') return <Navigate to={next} replace />;
+  if (status === 'authenticated' && step === 'phone') return toApp ? <GoToApp /> : <Navigate to={next} replace />;
 
   const finishSignIn = (signedUp: boolean) => {
-    if (!signedUp) { setWelcomeBack(true); navigate(next, { replace: true, state: { welcome: true } }); }
+    if (signedUp) return;
+    setWelcomeBack(true);
+    if (toApp) window.location.assign(CUSTOMER.home);
+    else navigate(next, { replace: true, state: { welcome: true } });
   };
 
   const stepsOf = ['phone', 'code', 'profile', 'address'] as const;
@@ -117,7 +122,7 @@ function PhoneStep({ mode, onSent }: { mode: Mode; onSent: (phoneE164: string) =
     <form className="auth-form step-in" onSubmit={submit} noValidate>
       <div className="auth-intro">
         <h1>{mode === 'login' ? <>Welcome back to Click<span className="brand-dot">.</span></> : <>Create your Click<span className="brand-dot">.</span> account</>}</h1>
-        <p>{mode === 'login' ? 'Sign in with your mobile number. No password needed.' : 'One account for everything on Click.. It takes less than a minute.'}</p>
+        <p>{mode === 'login' ? 'Sign in with your mobile number. No password needed.' : 'One account for everything on Click. It takes less than a minute.'}</p>
       </div>
       <div className="fld">
         <label className="label" htmlFor="phone">Mobile number</label>
@@ -340,6 +345,12 @@ function ProfileSteps({ step, phone, setStep, onCreated, onRestart }: {
       <button type="button" className="link-btn center" onClick={() => setStep('profile')} disabled={submitting}><Icon name="back" size={14} /> Back to profile</button>
     </form>
   );
+}
+
+/** Signed in already and heading for the app: leave the website for the Click. app. */
+function GoToApp() {
+  useEffect(() => { window.location.replace(CUSTOMER.home); }, []);
+  return <AuthShell><div className="auth-card"><p className="auth-intro center" role="status"><span className="spinner" aria-hidden="true" /> Opening Click.…</p></div></AuthShell>;
 }
 
 function DoneStep({ user }: { user: User }) {

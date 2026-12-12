@@ -6,6 +6,7 @@ from rest_framework import permissions, serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from . import os_bridge
 from .models import Enquiry
 
 PHONE = re.compile(r"^\+?\d{10,15}$")
@@ -61,6 +62,7 @@ class EnquiryCreateView(APIView):
         if trap:
             return Response({"reference": Enquiry._meta.get_field("reference").default(), "received": True}, status=status.HTTP_201_CREATED)
         e = Enquiry.objects.create(**data)
+        os_bridge.forward(e)
         return Response({"reference": e.reference, "received": True}, status=status.HTTP_201_CREATED)
 
 

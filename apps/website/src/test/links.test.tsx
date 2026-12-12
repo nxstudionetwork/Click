@@ -46,3 +46,23 @@ describe('no invented destinations', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(5);
   });
 });
+
+describe('social attribution', () => {
+  beforeEach(() => sessionStorage.clear());
+
+  it('keeps the first utm tags of a visit and adds them to the contact page', async () => {
+    const { captureAttribution, withAttribution } = await import('../lib/attribution');
+    captureAttribution('?utm_source=instagram&utm_medium=social&utm_campaign=hyd_launch&x=1');
+    captureAttribution('?utm_source=facebook');
+    expect(withAttribution('/contact')).toBe('/contact?utm_source=instagram&utm_medium=social&utm_campaign=hyd_launch');
+    expect(withAttribution('/contact?about=city')).toContain('/contact?about=city&utm_source=instagram');
+  });
+
+  it('leaves the page untouched without tags, and tags every share link', async () => {
+    const { withAttribution, shareLinks } = await import('../lib/attribution');
+    expect(withAttribution('/contact')).toBe('/contact');
+    const links = shareLinks('https://click.example/', 'Hi');
+    expect(links.map((l) => l.id)).toEqual(['whatsapp', 'x', 'facebook', 'linkedin']);
+    links.forEach((l) => expect(decodeURIComponent(l.href)).toContain(`utm_source=${l.id}&utm_medium=social`));
+  });
+});

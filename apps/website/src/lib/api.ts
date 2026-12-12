@@ -11,7 +11,7 @@ const client = createClickClient({ baseUrl: import.meta.env.VITE_API_BASE_URL ??
 export const { http, session, refreshSession } = client;
 
 export interface EnquiryInput {
-  topic: string; name: string; email: string; phone?: string; message: string;
+  topic: string; name: string; email: string; phone?: string; organization?: string; message: string;
   page?: string; consent: boolean; website?: string;
 }
 

@@ -1,4 +1,5 @@
-"""Enquiries sent from the public Click website (contact form). Read and answered by the Click team in the admin."""
+"""Enquiries sent from the public Click website (contact form). Partner/business enquiries and feedback are also handed to
+Business OS (see os_bridge.py); every enquiry stays readable in the admin."""
 
 import secrets
 
@@ -41,6 +42,7 @@ class Enquiry(BaseModel):
     page = models.CharField(max_length=200, blank=True, help_text="Website page the form was sent from.")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.NEW, db_index=True)
     internal_note = models.TextField(blank=True)
+    os_record = models.CharField(max_length=60, blank=True, help_text="Business OS record created from this enquiry (Sales lead number or CRM feedback).")
 
     class Meta(BaseModel.Meta):
         verbose_name_plural = "enquiries"

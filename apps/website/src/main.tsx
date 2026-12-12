@@ -1,7 +1,10 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { Root } from './Root';
+import { captureAttribution } from './lib/attribution';
 import './styles';
+
+captureAttribution();
 
 const el = document.getElementById('root')!;
 const app = <Root router={BrowserRouter} />;

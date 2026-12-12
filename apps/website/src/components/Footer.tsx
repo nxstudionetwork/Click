@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Icon, Logo } from '@click/ui';
 import { SocialLinks } from './SocialLinks';
 import { COMPANY, CONTACT, cityList } from '../content/site';
-import { CUSTOMER, PARTNER } from '../lib/config';
+import { CUSTOMER, PARTNER, TEAM } from '../lib/config';
 
 type L = { label: string; to?: string; href?: string };
 const COLS: { title: string; links: L[] }[] = [
@@ -37,7 +37,7 @@ export function Footer() {
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} Click. All rights reserved.</span>
           <nav className="site-footer__legal" aria-label="Legal">
-            <Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/faq">FAQ</Link>
+            <Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/faq">FAQ</Link><a href={TEAM.signIn}>Team sign-in</a>
           </nav>
           <span className="site-footer__venture">A startup by <strong>{COMPANY.parent}</strong> · Made in India</span>
         </div>

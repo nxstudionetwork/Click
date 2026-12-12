@@ -361,3 +361,39 @@
 }
 @media (max-width: 900px) { .buddy { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .buddy__can { grid-template-columns: 1fr; } .buddy-chat__body { min-height: 0; } }
+
+/* ---------- Share / promotion ---------- */
+.share { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px 40px; align-items: center; padding: clamp(24px, 3.5vw, 40px); border-radius: var(--r-2xl);
+  background: radial-gradient(70% 120% at 100% 0%, rgb(251 191 36 / 16%), transparent 60%), radial-gradient(70% 120% at 0% 100%, rgb(47 60 255 / 10%), transparent 60%), #fff;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--line); }
+.share__copy p:not(.eyebrow) { color: var(--ink-2); margin-top: 8px; }
+.share__copy .eyebrow { margin-bottom: 8px; }
+.share__list { display: flex; flex-wrap: wrap; gap: 10px; }
+.share__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: var(--r-pill); font: inherit; font-weight: 650; font-size: 0.92rem;
+  color: var(--ink); background: var(--surface-2); border: 0; cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s, color 0.2s; }
+.share__btn:hover { text-decoration: none; transform: translateY(-2px); }
+.share__btn--whatsapp:hover { color: #fff; background: #25d366; }
+.share__btn--x:hover { color: #fff; background: #000; }
+.share__btn--facebook:hover { color: #fff; background: #1877f2; }
+.share__btn--linkedin:hover { color: #fff; background: #0a66c2; }
+button.share__btn:hover { color: #fff; background: var(--blue); }
+.share__follow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 18px; }
+.share__follow > span { font-size: 0.85rem; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.share__follow .socials-wrap { margin-top: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.share__follow .socials__note { margin-top: 0; }
+@media (max-width: 860px) { .share { grid-template-columns: 1fr; } }
+
+/* ---------- Paths: three ways into Click. ---------- */
+.paths-wrap { padding-bottom: 0; }
+.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.paths__card { height: 100%; display: grid; gap: 6px; align-content: start; padding: 24px; border-radius: var(--r-xl); color: var(--ink); background: #fff;
+  box-shadow: var(--shadow-2), 0 0 0 1px var(--line); transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+.paths__card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-3), 0 0 0 1px rgb(47 60 255 / 28%); }
+.paths__icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 8px; color: var(--blue); background: rgb(47 60 255 / 9%); }
+.paths li:nth-child(2) .paths__icon { color: #b45309; background: rgb(251 191 36 / 18%); }
+.paths li:nth-child(3) .paths__icon { color: #7c3aed; background: rgb(168 85 247 / 12%); }
+.paths__card small { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.paths__card p { color: var(--ink-2); }
+.paths__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; color: var(--blue); }
+@media (max-width: 860px) { .paths { grid-template-columns: 1fr; } }
+#share { padding-bottom: 0; }

@@ -55,7 +55,7 @@ function jsonLd(path: string) {
 /** The <head> tags for a page, written into each prerendered HTML file. */
 export function headTags(meta: PageMeta) {
   const url = `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`;
-  const image = `${SITE_URL}/brand/click-icon-512.png`;
+  const image = `${SITE_URL}/brand/og-card.png`;
   return [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -66,8 +66,12 @@ export function headTags(meta: PageMeta) {
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Click. Everything you need. One Click. away." />',
     '<meta property="og:locale" content="en_IN" />',
-    '<meta name="twitter:card" content="summary" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:image" content="${image}" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     jsonLd(meta.path),

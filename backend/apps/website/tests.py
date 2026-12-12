@@ -46,3 +46,50 @@ def test_new_topics_and_phone_rules():
         r = APIClient().post("/api/v1/site/enquiries", {**OK, "phone": bad}, format="json")
         assert r.status_code == 400 and "phone" in r.json()["error"]["details"], bad
     assert APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "press"}, format="json").status_code == 400
+
+
+# --- Business OS hand-off -------------------------------------------------------------------------------------------
+def _org():
+    from apps.organization.models import Organization
+
+    return Organization.objects.create(code="click", name="Click")
+
+
+def test_partner_enquiry_becomes_a_website_sales_lead():
+    from apps.sales.models import Lead
+
+    org = _org()
+    r = APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "become_partner", "organization": "Ravi's Kitchen"}, format="json")
+    assert r.status_code == 201, r.content
+    lead = Lead.objects.get(organization=org)
+    e = Enquiry.objects.get()
+    assert e.os_record == lead.number
+    assert lead.source == "website" and lead.lead_type == "partner" and lead.consent_to_contact
+    assert lead.company == "Ravi's Kitchen" and e.reference in lead.interest and lead.campaign == e.reference
+
+
+def test_social_campaign_visitors_are_attributed():
+    from apps.sales.models import Lead
+
+    _org()
+    page = "/contact?utm_source=instagram&utm_medium=social&utm_campaign=hyd_launch"
+    APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "business", "page": page}, format="json")
+    lead = Lead.objects.get()
+    assert lead.source == "social" and lead.campaign == "hyd_launch" and lead.lead_type == "b2b"
+
+
+def test_feedback_goes_to_crm_and_other_topics_stay_on_the_website():
+    from apps.crm.models import Feedback
+
+    _org()
+    APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "feedback"}, format="json")
+    APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "careers", "email": "c@example.com"}, format="json")
+    fb = Feedback.objects.get()
+    assert "ravi@example.com" in fb.comment and fb.topics == ["website"]
+    assert Enquiry.objects.get(topic="careers").os_record == ""
+
+
+def test_enquiry_is_kept_when_business_os_is_not_set_up():
+    r = APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "become_partner"}, format="json")
+    assert r.status_code == 201
+    assert Enquiry.objects.get().os_record == ""

@@ -8,13 +8,16 @@ import { useAuth } from '../auth/AuthProvider';
 import { CITIES, CONTACT } from '../content/site';
 import { api } from '../lib/api';
 import { checkEmail, checkPhone, TOPICS } from '../lib/contact';
+import { withAttribution } from '../lib/attribution';
 import { CUSTOMER } from '../lib/config';
 
 const MAX = 3000;
 /** Older links (?topic=support etc.) still land on a sensible type. */
 const LEGACY: Record<string, string> = { support: 'customer', press: 'business', investors: 'business' };
 
-type Form = { topic: string; name: string; email: string; phone: string; message: string; consent: boolean; website: string };
+type Form = { topic: string; name: string; email: string; phone: string; organization: string; message: string; consent: boolean; website: string };
+/** Types that reach the partnerships team (a Sales lead in Business OS): for these we also ask for the business name. */
+const BUSINESS_TOPICS = ['become_partner', 'partner', 'partnership', 'business'];
 type Errors = Partial<Record<keyof Form | '_', string>>;
 
 function validate(f: Form): Errors {
@@ -37,7 +40,7 @@ export function ContactPage() {
   const [topics, setTopics] = useState(TOPICS);
   const initialTopic = (() => { const t = params.get('topic') ?? ''; return LEGACY[t] ?? (TOPICS.some((x) => x.value === t) ? t : ''); })();
   const cityAsk = params.get('about') === 'city';
-  const [f, setF] = useState<Form>({ topic: initialTopic, name: '', email: '', phone: '', message: cityAsk ? 'I’d like Click. in my city: ' : '', consent: false, website: '' });
+  const [f, setF] = useState<Form>({ topic: initialTopic, name: '', email: '', phone: '', organization: '', message: cityAsk ? 'I’d like Click. in my city: ' : '', consent: false, website: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Form, boolean>>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -79,7 +82,8 @@ export function ContactPage() {
     try {
       const r = await api.site.sendEnquiry({
         topic: f.topic, name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim(), message: f.message.trim(),
-        consent: f.consent, website: f.website, page: cityAsk ? '/contact?about=city' : '/contact',
+        organization: BUSINESS_TOPICS.includes(f.topic) ? f.organization.trim() : '',
+        consent: f.consent, website: f.website, page: withAttribution(cityAsk ? '/contact?about=city' : '/contact').slice(0, 200),
       });
       setReference(r.reference);
       setState('sent');
@@ -138,7 +142,12 @@ export function ContactPage() {
                     </div>
                   </Field>
                   {f.topic === 'customer' && (
-                    <p className="hint-box fld--wide"><Icon name="help" size={18} /> About an order, ride or booking? <strong>Help & Support in the Click. app</strong> is fastest: it already knows what you ordered.</p>
+                    <p className="hint-box fld--wide"><Icon name="help" size={18} /> About an order, ride or booking? <a href={CUSTOMER.help}><strong>Help & Support in the Click. app</strong></a> is fastest: it already knows what you ordered.</p>
+                  )}
+                  {BUSINESS_TOPICS.includes(f.topic) && (
+                    <Field id="organization" label="Business name" optional wide>
+                      <input {...fieldProps('organization')} value={f.organization} onChange={(e) => set('organization', e.target.value)} autoComplete="organization" maxLength={150} placeholder="e.g. your restaurant, shop or agency" />
+                    </Field>
                   )}
                   <Field id="message" label="Message" required error={errors.message} wide hint={`${f.message.length} / ${MAX}`}>
                     <textarea {...fieldProps('message')} aria-describedby={errors.message ? 'e-message' : 'h-message'} rows={6} value={f.message}

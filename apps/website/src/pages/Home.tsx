@@ -8,6 +8,7 @@ import { QrCode } from '../components/QrCode';
 import { StoreBadges } from '../components/StoreBadges';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { BuddySection } from '../components/Buddy';
+import { ShareClick } from '../components/ShareClick';
 import { VoicesAndPartners } from '../components/Voices';
 import { VIDEOS } from '../content/media';
 import { SERVICES, photoSrc, photoSrcSet } from '../content/services';
@@ -20,6 +21,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Paths />
       <WhatIsClick />
       <Explore />
       <HowItWorks />
@@ -28,6 +30,7 @@ export function HomePage() {
       <WhyClick />
       <Cities />
       <VoicesAndPartners />
+      <ShareClick />
       <FinalCta />
     </>
   );
@@ -55,7 +58,7 @@ function Hero() {
           <p className="hero-links reveal" style={vars({ '--d': '300ms' })}>
             <Link to="/download"><Icon name="download" size={16} /> Download the app</Link>
             <span aria-hidden="true">·</span>
-            <Link to="/login"><Icon name="user" size={16} /> Log in</Link>
+            <Link to="/login?next=app"><Icon name="user" size={16} /> Log in</Link>
           </p>
         </div>
         <div className="hero__art reveal reveal--scale" style={vars({ '--d': '200ms' })}><PhoneMockup /></div>
@@ -64,6 +67,31 @@ function Hero() {
         <dl className="facts reveal">
           {FACTS.map((f) => <div key={f.label} className="fact"><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Three ways into Click., like the "ride / drive / business" choice on the big platforms' home pages. */
+function Paths() {
+  const paths = [
+    { icon: 'bag', kicker: 'For everyone', title: 'Use Click.', line: 'Order, ride, book and get help at home from businesses near you.', href: CUSTOMER.home, cta: 'Open Click.' },
+    { icon: 'store', kicker: 'For businesses', title: 'Partner with Click.', line: 'Restaurants, drivers, shops, hotels and pros: reach customers across every service.', to: '/partners', cta: 'Become a partner' },
+    { icon: 'briefcase', kicker: 'For builders', title: 'Work at Click.', line: 'Help build Click. from the early days, with a small team in India.', to: '/about#careers', cta: 'Join Click.' },
+  ] as const;
+  return (
+    <section className="section section--tight paths-wrap" aria-label="Ways into Click.">
+      <div className="container">
+        <ul className="paths">
+          {paths.map((p, i) => {
+            const body = <><span className="paths__icon"><Icon name={p.icon} size={22} /></span><small>{p.kicker}</small><h2 className="h4">{p.title}</h2><p>{p.line}</p><span className="paths__go">{p.cta} <Icon name="right" size={16} /></span></>;
+            return (
+              <li key={p.title} className="reveal" style={vars({ '--d': `${i * 80}ms` })}>
+                {'href' in p ? <a className="paths__card" href={p.href}>{body}</a> : <Link className="paths__card" to={p.to}>{body}</Link>}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

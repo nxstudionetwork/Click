@@ -9,6 +9,8 @@ const trim = (u: string) => u.replace(/\/$/, '');
 export const SITE_URL = trim(import.meta.env.VITE_SITE_URL ?? 'http://localhost:5178');
 export const CUSTOMER_APP_URL = trim(import.meta.env.VITE_CUSTOMER_APP_URL ?? 'http://localhost:5173');
 export const PARTNER_APP_URL = trim(import.meta.env.VITE_PARTNER_APP_URL ?? 'http://localhost:5174');
+/** Click. Business OS: the internal workspace for the Click. team (staff sign-in only; not promoted on the site). */
+export const OS_APP_URL = trim(import.meta.env.VITE_OS_APP_URL ?? 'http://localhost:5177');
 
 /** A link into the Click. customer app, e.g. appLink('/food'). */
 export const appLink = (path = '/') => `${CUSTOMER_APP_URL}${path}`;
@@ -32,4 +34,9 @@ export const PARTNER = {
   open: partnerLink('/'),
   /** Sign-up and sign-in are the same phone step; new partners continue into onboarding. */
   join: partnerLink('/login'),
+} as const;
+
+/** Click. Business OS (staff only). Website enquiries reach it as Sales leads and CRM feedback (backend apps/website/os_bridge.py). */
+export const TEAM = {
+  signIn: `${OS_APP_URL}/login`,
 } as const;

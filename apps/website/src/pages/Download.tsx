@@ -26,7 +26,7 @@ export function DownloadPage() {
                 : 'Get Click. for Android or iPhone, or use it in your browser on any phone or computer, with the same account.'}
             </p>
             <StoreBadges dark />
-            <p className="dl-hero__links"><Link to="/signup">Create an account</Link><span aria-hidden="true">·</span><Link to="/login">Log in</Link></p>
+            <p className="dl-hero__links"><Link to="/signup?next=app">Create an account</Link><span aria-hidden="true">·</span><Link to="/login?next=app">Log in</Link></p>
           </div>
           <div className="dl-card">
             <div className="dl-card__head"><ClickMark size={30} /><div><strong>Scan to open Click.</strong><small>Point your phone’s camera here</small></div></div>

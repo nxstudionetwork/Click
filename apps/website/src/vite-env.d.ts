@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_CUSTOMER_APP_URL?: string;
   /** Where the Click Partner app runs. */
   readonly VITE_PARTNER_APP_URL?: string;
+  readonly VITE_OS_APP_URL?: string;
   readonly VITE_API_BASE_URL?: string;
 }
 interface ImportMeta { readonly env: ImportMetaEnv }
