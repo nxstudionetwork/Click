@@ -9,6 +9,10 @@ Buddy's records. Conversations belong to one customer (every query is scoped to 
   ActionExecution      every action Buddy ran or prepared: typed key, validated args, permission tier, status —
                        confirmation-required actions wait here until the customer confirms (and expire)
   BuddyEvent           product analytics without message content (opened, mode chosen, action outcome, latency)
+  MessageFeedback      a customer's thumbs up / down on one Buddy reply, with an optional reason (apps.ai.learning)
+  PhraseLesson         a way customers say something Buddy missed, and the rephrasing that worked; it helps the customer
+                       who taught it at once, everyone else only after a reviewer in Business OS approves it
+  BuddyPreference      what a customer told Buddy they like (trip style, ride type) — visible and forgettable
 """
 
 from django.db import models
@@ -39,6 +43,11 @@ class ConversationMessage(BaseModel):
     actions = models.JSONField(default=list, blank=True)
     attachment = models.JSONField(default=dict, blank=True, help_text='A referenced Click item: {"kind": "order", "id": "...", "label": "..."}.')
     via_voice = models.BooleanField(default=False)
+    lesson = models.ForeignKey("PhraseLesson", on_delete=models.SET_NULL, null=True, blank=True, related_name="replies",
+                               help_text="Assistant messages: the learned phrasing Buddy used to read the customer's message, if any.")
+    outcome = models.CharField(max_length=16, blank=True, choices=[("answered", "Answered"), ("not_understood", "Not understood"),
+                                                                   ("no_result", "Nothing found")],
+                               help_text="Assistant messages: whether Buddy understood (feeds apps.ai.learning).")
 
     class Meta:
         ordering = ["created_at"]
@@ -138,3 +147,71 @@ class PlanItem(BaseModel):
     class Meta:
         ordering = ["position"]
         constraints = [models.UniqueConstraint(fields=["plan", "role"], name="ai_plan_item_role_unique")]
+
+
+class MessageFeedback(BaseModel):
+    REASONS = [("misunderstood", "Didn’t understand me"), ("wrong_info", "Wrong or outdated information"),
+               ("not_helpful", "Not helpful"), ("too_long", "Too long"), ("other", "Something else")]
+
+    message = models.OneToOneField(ConversationMessage, on_delete=models.CASCADE, related_name="feedback")
+    customer = models.ForeignKey(CustomerProfile, on_delete=models.CASCADE, related_name="buddy_feedback")
+    helpful = models.BooleanField()
+    reason = models.CharField(max_length=16, choices=REASONS, blank=True)
+    note = models.CharField(max_length=300, blank=True, help_text="Redacted before saving.")
+    topic = models.CharField(max_length=30, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["helpful", "created_at"], name="ai_feedback_idx")]
+
+
+class PhraseLesson(BaseModel):
+    class Status(models.TextChoices):
+        CANDIDATE = "candidate", "Waiting for review"
+        APPROVED = "approved", "Approved for everyone"
+        REJECTED = "rejected", "Rejected"
+
+    key = models.CharField(max_length=200, help_text="The phrase, normalised (lower case, no punctuation).")
+    surface = models.CharField(max_length=10, default="customer", choices=[("customer", "Customer app"), ("partner", "Partner app")])
+    phrase = models.CharField(max_length=200, help_text="An example of how customers said it (redacted).")
+    meaning = models.CharField(max_length=200, blank=True, help_text="The rephrasing Buddy then understood. Empty: no rephrasing seen yet.")
+    topic = models.CharField(max_length=30, blank=True)
+    misses = models.PositiveIntegerField(default=0, help_text="Times Buddy didn't understand this phrase.")
+    no_results = models.PositiveIntegerField(default=0, help_text="Times Buddy understood it but Click had nothing for it (demand).")
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.CANDIDATE)
+    auto_approved = models.BooleanField(default=False, help_text="Approved by Buddy itself: enough different customers taught it the same meaning.")
+    applied = models.PositiveIntegerField(default=0, help_text="Times Buddy read a message this way.")
+    failed = models.PositiveIntegerField(default=0, help_text="…and the reply missed, or the customer said it got them wrong.")
+    reviewed_by = models.CharField(max_length=120, blank=True)
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    last_seen_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-last_seen_at"]
+        indexes = [models.Index(fields=["status", "-last_seen_at"], name="ai_lesson_status_idx")]
+        constraints = [models.UniqueConstraint(fields=["surface", "key"], name="ai_lesson_surface_key_unique")]
+
+
+class PhraseLessonTeacher(BaseModel):
+    """A customer whose rephrasing taught a lesson — counts distinct customers, and lets the lesson help them at once."""
+
+    lesson = models.ForeignKey(PhraseLesson, on_delete=models.CASCADE, related_name="teachers")
+    customer = models.ForeignKey(CustomerProfile, on_delete=models.CASCADE, related_name="buddy_lessons")
+    personal = models.BooleanField(default=True, help_text="Buddy plainly missed (not understood / 'didn't understand me'), so the "
+                                                           "lesson helps this customer at once. False: Click had nothing for the first "
+                                                           "phrasing, which may have been a different request — review only.")
+    meaning = models.CharField(max_length=200, blank=True, help_text="What this customer rephrased it as.")
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["lesson", "customer"], name="ai_lesson_teacher_unique")]
+
+
+class BuddyPreference(BaseModel):
+    customer = models.ForeignKey(CustomerProfile, on_delete=models.CASCADE, related_name="buddy_preferences")
+    key = models.CharField(max_length=40, help_text="trip.style, trip.styles, ride.type")
+    value = models.JSONField()
+    times = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["key"]
+        constraints = [models.UniqueConstraint(fields=["customer", "key"], name="ai_pref_unique")]

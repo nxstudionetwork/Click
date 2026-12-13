@@ -25,6 +25,7 @@ export const ta: Partial<Record<Key, string>> = {
   'settings.notifications': 'அறிவிப்புகள்', 'settings.notificationsHint': 'Click. உங்களுக்கு எதைப் பற்றிச் சொல்ல வேண்டும் எனத் தேர்ந்தெடுக்கவும். ஆர்டர், கட்டணம், பாதுகாப்புப் புதுப்பிப்புகள் எப்போதும் இயக்கத்தில் இருக்கும்.',
   'settings.alwaysOn': 'எப்போதும் இயக்கத்தில்', 'settings.privacySecurity': 'தனியுரிமை & பாதுகாப்பு', 'settings.signIns': 'உள்நுழைவுகள் & பாதுகாப்பு',
   'settings.signInsHint': 'நீங்கள் எங்கே உள்நுழைந்துள்ளீர்கள், பாதுகாப்புப் புகார்கள், அவசர உதவி', 'settings.deleteAccount': 'கணக்கை நீக்கு', 'settings.deleteAccountHint': 'உங்கள் Click. கணக்கை நிரந்தரமாக மூடவும்',
+  'settings.buddyMemory': 'Buddy நினைவில் வைத்திருப்பவை', 'settings.buddyMemoryHint': 'பயண ஸ்டைல், சவாரி வகை, நீங்கள் கற்றுக்கொடுத்த சொற்கள்', 'settings.buddyNothing': 'இன்னும் எதுவும் இல்லை', 'settings.buddyForget': 'மறந்துவிடு', 'settings.buddyForgotten': 'Buddy உங்களைப் பற்றி கற்றதை மறந்துவிட்டது',
   'settings.help': 'உதவி & சட்டம்', 'settings.signOut': 'வெளியேறு', 'settings.signOutHint': 'இந்தச் சாதனத்தில் மட்டும் வெளியேறும்', 'settings.saved': 'சேமிக்கப்பட்டது',
   'appearance.light': 'வெள்ளை', 'appearance.dark': 'இருண்ட', 'appearance.system': 'சாதனத்தைப் போல',
   'notif.title': 'அறிவிப்புகள்', 'notif.unread': '{n} படிக்காதவை', 'notif.caughtUp': 'அனைத்தையும் பார்த்துவிட்டீர்கள்', 'notif.search': 'அறிவிப்புகளைத் தேடு', 'notif.unreadOnly': 'படிக்காதவை மட்டும்',

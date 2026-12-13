@@ -9,6 +9,7 @@ from apps.access import admin_views as adm
 from apps.access import auth_views as auth
 from apps.audit import views as audit_views
 from apps.organization import views as org
+from apps.ai import os_views as buddy_os
 from apps.workflows import views as wf
 
 from apps.documents import views as docs
@@ -91,6 +92,8 @@ urlpatterns = [
     path("modules", ws.ModulesView.as_view(), name="os-modules"),
     path("modules/<slug:key>", ws.ModuleDetailView.as_view(), name="os-module"),
     path("ai", ws.AIView.as_view(), name="os-ai"),
+    path("buddy/learning", buddy_os.LearningView.as_view(), name="os-buddy-learning"),
+    path("buddy/lessons/<uuid:pk>", buddy_os.LessonView.as_view(), name="os-buddy-lesson"),
     path("people/picker", wf.PeoplePickerView.as_view(), name="os-people-picker"),
     path("people/", include(people_urls)),
     path("access/", include(access_urls)),

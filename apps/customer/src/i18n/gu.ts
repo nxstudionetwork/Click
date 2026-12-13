@@ -25,6 +25,7 @@ export const gu: Partial<Record<Key, string>> = {
   'settings.notifications': 'સૂચનાઓ', 'settings.notificationsHint': 'Click. તમને શેના વિશે જણાવે તે પસંદ કરો. ઓર્ડર, પેમેન્ટ અને સુરક્ષા અપડેટ્સ હંમેશાં ચાલુ રહે છે.',
   'settings.alwaysOn': 'હંમેશાં ચાલુ', 'settings.privacySecurity': 'ગોપનીયતા અને સુરક્ષા', 'settings.signIns': 'સાઇન-ઇન અને સુરક્ષા',
   'settings.signInsHint': 'તમે ક્યાં સાઇન ઇન છો, સુરક્ષા ફરિયાદો અને કટોકટી મદદ', 'settings.deleteAccount': 'એકાઉન્ટ કાઢી નાખો', 'settings.deleteAccountHint': 'તમારું Click. એકાઉન્ટ કાયમ માટે બંધ કરો',
+  'settings.buddyMemory': 'Buddy ને શું યાદ છે', 'settings.buddyMemoryHint': 'ટ્રિપની સ્ટાઇલ, રાઇડનો પ્રકાર અને તમે શીખવેલા શબ્દો', 'settings.buddyNothing': 'હજી કંઈ નથી', 'settings.buddyForget': 'ભૂલી જાઓ', 'settings.buddyForgotten': 'Buddy એ તમારા વિશે શીખેલું ભૂલી ગયું',
   'settings.help': 'મદદ અને કાનૂની', 'settings.signOut': 'સાઇન આઉટ', 'settings.signOutHint': 'ફક્ત આ ડિવાઇસ પરથી સાઇન આઉટ થશે', 'settings.saved': 'સેવ થયું',
   'appearance.light': 'સફેદ', 'appearance.dark': 'ડાર્ક', 'appearance.system': 'ડિવાઇસ જેવું',
   'notif.title': 'સૂચનાઓ', 'notif.unread': '{n} ન વાંચેલી', 'notif.caughtUp': 'બધું જોઈ લીધું', 'notif.search': 'સૂચનાઓ શોધો', 'notif.unreadOnly': 'ફક્ત ન વાંચેલી',

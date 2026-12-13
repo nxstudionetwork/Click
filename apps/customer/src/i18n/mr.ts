@@ -25,6 +25,7 @@ export const mr: Partial<Record<Key, string>> = {
   'settings.notifications': 'सूचना', 'settings.notificationsHint': 'Click. ने तुम्हाला कशाबद्दल कळवावे ते निवडा. ऑर्डर, पेमेंट आणि सुरक्षा अपडेट्स नेहमी चालू असतात.',
   'settings.alwaysOn': 'नेहमी चालू', 'settings.privacySecurity': 'गोपनीयता आणि सुरक्षा', 'settings.signIns': 'साइन-इन आणि सुरक्षा',
   'settings.signInsHint': 'तुम्ही कुठे साइन इन आहात, सुरक्षा तक्रारी आणि आपत्कालीन मदत', 'settings.deleteAccount': 'खाते हटवा', 'settings.deleteAccountHint': 'तुमचे Click. खाते कायमचे बंद करा',
+  'settings.buddyMemory': 'Buddy ला काय आठवते', 'settings.buddyMemoryHint': 'ट्रिपची स्टाइल, राइडचा प्रकार आणि तुम्ही शिकवलेले शब्द', 'settings.buddyNothing': 'अजून काही नाही', 'settings.buddyForget': 'विसरून जा', 'settings.buddyForgotten': 'Buddy ने तुमच्याबद्दल शिकलेले विसरले',
   'settings.help': 'मदत आणि कायदेशीर', 'settings.signOut': 'साइन आउट', 'settings.signOutHint': 'फक्त या डिव्हाइसवरून साइन आउट होईल', 'settings.saved': 'सेव्ह झाले',
   'appearance.light': 'पांढरा', 'appearance.dark': 'डार्क', 'appearance.system': 'डिव्हाइसप्रमाणे',
   'notif.title': 'सूचना', 'notif.unread': '{n} न वाचलेल्या', 'notif.caughtUp': 'सर्व पाहून झाले', 'notif.search': 'सूचना शोधा', 'notif.unreadOnly': 'फक्त न वाचलेल्या',

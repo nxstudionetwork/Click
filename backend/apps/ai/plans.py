@@ -76,7 +76,8 @@ def ctx_of(plan: BuddyPlan) -> caps.TripCtx:
     s = plan.slots
     styles = {c: s.get("styles", {}).get(c) or s.get("style") or "comfort" for c in ("stay", "travel", "local", "food")}
     return caps.TripCtx(city=caps.city(s["city"]), origin=caps.city(s.get("origin")), start=date.fromisoformat(s["start"]), nights=s["nights"],
-                        people=s["people"], styles=styles, caps=caps_for(s), decent=bool(s.get("decent")), wants=s.get("components") or {})
+                        people=s["people"], styles=styles, caps=caps_for(s), decent=bool(s.get("decent")), wants=s.get("components") or {},
+                        prefer={"ride": s["prefer_ride"]} if s.get("prefer_ride") else {})
 
 
 # --- building -----------------------------------------------------------------------------------------------------

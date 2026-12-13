@@ -38,6 +38,11 @@ def _keywords(text: str) -> str:
     return " ".join(words[:3])
 
 
+# "What can you do?" — Buddy's own suggestion chip, and the usual ways of asking it.
+HELP = re.compile(r"^\s*(what (all )?(can|do) you (do|help( me)? with)|how can you help( me)?|what are you|who are you|"
+                  r"what (are|is) (your )?(features|abilities|capabilities)|how (do|does) (this|buddy) work)\s*[?.!]*\s*$")
+
+
 class ClickBasicBuddy:
     mode = "basic"
 
@@ -45,7 +50,7 @@ class ClickBasicBuddy:
         text = messages[-1].content.lower().strip()
         customer = context.customer
 
-        if _has(text, "hi", "hello", "hey", "help") and len(text.split()) <= 4:
+        if _has(text, "hi", "hello", "hey", "help") and len(text.split()) <= 4 or HELP.search(text):
             return self._help()
 
         from . import bookings_buddy, event_buddy, grocery_buddy, hotel_buddy, parcel_buddy, service_buddy, travel_buddy
@@ -255,13 +260,13 @@ class ClickBasicBuddy:
         if not q:
             return BuddyReply("I’m not sure what you mean. Do you want me to search Click, open a feature, or help you complete something?",
                               actions=[{"label": "Search Click", "path": "/search"}, {"label": "Open Explore", "path": "/explore"},
-                                       {"label": "What can you do?", "prompt": "What can you do?"}])
+                                       {"label": "What can you do?", "prompt": "What can you do?"}], outcome="not_understood")
         cheapest = _has(text, "cheap", "cheapest", "budget", "affordable")
         products = tools.search_products(q, cheapest=cheapest)
         stores = tools.search_stores(q)
         if not products and not stores:
             return BuddyReply(f"I couldn’t find anything for “{q}” on Click right now.",
-                              actions=[{"label": f"Search “{q}”", "path": f"/search?q={q}"}])
+                              actions=[{"label": f"Search “{q}”", "path": f"/search?q={q}"}], outcome="no_result")
         lead = f"Here’s what I found for “{q}”" + (", cheapest first" if cheapest else "") + ". Tap one to see details, or add it to your cart."
         cards = [{"type": "product", "product": p} for p in products] + [{"type": "store", "store": s} for s in stores[:2]]
         return BuddyReply(lead, cards=cards, actions=[{"label": "See all results", "path": f"/search?q={q}"}])

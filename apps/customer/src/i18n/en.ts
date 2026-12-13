@@ -24,7 +24,8 @@ const base = {
   'settings.notifications': 'Notifications', 'settings.notificationsHint': 'Choose what Click. tells you about. Order, payment and safety updates are always on.',
   'settings.alwaysOn': 'Always on', 'settings.privacySecurity': 'Privacy & security', 'settings.signIns': 'Sign-ins & safety',
   'settings.signInsHint': 'Where you’re signed in, safety reports and emergency help', 'settings.deleteAccount': 'Delete account',
-  'settings.deleteAccountHint': 'Permanently close your Click. account', 'settings.help': 'Help & legal', 'settings.signOut': 'Sign out',
+  'settings.deleteAccountHint': 'Permanently close your Click. account',
+  'settings.buddyMemory': 'What Buddy remembers', 'settings.buddyMemoryHint': 'Trip style, ride type and phrasings you taught Buddy', 'settings.buddyNothing': 'Nothing yet — Buddy learns when you tell it what you like', 'settings.buddyForget': 'Forget', 'settings.buddyForgotten': 'Buddy forgot what it learned about you', 'settings.help': 'Help & legal', 'settings.signOut': 'Sign out',
   'settings.signOutHint': 'Signs out on this device only', 'settings.saved': 'Saved', 'settings.chooseLanguage': 'Choose your language',
   'appearance.light': 'White', 'appearance.dark': 'Dark', 'appearance.system': 'Match device',
   'notif.title': 'Notifications', 'notif.unread': '{n} unread', 'notif.caughtUp': 'You’re all caught up', 'notif.search': 'Search notifications',
@@ -41,7 +42,7 @@ const base = {
   'settings.waUpdates': 'Updates on WhatsApp', 'settings.waUpdatesHint': 'Orders, rides, bookings and payments, sent to your verified number', 'settings.waOffers': 'Offers on WhatsApp', 'settings.waOffersHint': 'Deals and at most one pick for you a week. Turn off any time.',
 } as const;
 
-export type Key = keyof typeof en;
 /** Every UI string: the core dictionary plus the customer-flow strings (sign-in, cart, checkout, payment, help). */
 export const en = { ...base, ...FLOWS_EN } as const;
 
+export type Key = keyof typeof en;

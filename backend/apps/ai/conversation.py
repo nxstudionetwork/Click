@@ -20,7 +20,7 @@ import re
 
 from django.utils import timezone
 
-from . import actions, lang as lang_mod
+from . import actions, lang as lang_mod, learning
 from .models import ActionExecution, Conversation, ConversationMessage
 from .providers import AIContext, AIMessage, BuddyReply
 
@@ -111,7 +111,17 @@ def _context(customer, language: str) -> AIContext:
 
 def message_out(m: ConversationMessage) -> dict:
     return {"id": str(m.id), "role": m.role, "content": m.content, "cards": m.cards, "actions": m.actions, "attachment": m.attachment,
-            "via_voice": m.via_voice, "created_at": m.created_at.isoformat()}
+            "via_voice": m.via_voice, "created_at": m.created_at.isoformat(), "feedback": _feedback_of(m)}
+
+
+def _feedback_of(m: ConversationMessage) -> dict | None:
+    if m.role != "assistant":
+        return None
+    try:
+        fb = m.feedback
+    except ConversationMessage.feedback.RelatedObjectDoesNotExist:
+        return None
+    return {"helpful": fb.helpful, "reason": fb.reason}
 
 
 def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, attachment: dict | None = None, language: str = "en") -> dict:
@@ -127,7 +137,13 @@ def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, att
     else:  # "3", "₹20,000": keep answering in the language of the conversation
         lk = ctx0.get("lang") or (language if language in ("hi", "te") else "en")
     understood = lang_mod.normalise(clean)
-    reply = planner.handle(conv, understood, lk, conv.customer)
+    learned = learning.rewrite(conv.customer, understood)  # a phrasing Buddy learned (approved, or taught by this customer)
+    if learned:
+        understood = learned.meaning
+    prev = list(conv.messages.order_by("-created_at")[:2])
+    prev_assistant = next((m for m in prev if m.role == "assistant"), None)
+    prev_user = next((m for m in prev if m.role == "user"), None)
+    reply = learning.command(conv.customer, understood) or planner.handle(conv, understood, lk, conv.customer)
     asked = understood
     if reply is None:
         asked = effective_text(conv, understood)
@@ -141,7 +157,7 @@ def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, att
     # Safe actions the reply asked to run now (e.g. add to cart) go through the action layer; others stay proposals.
     results, proposals = [], []
     for a in reply.actions:
-        if a.get("action") and a.get("auto") and actions.REGISTRY.get(a["action"]) and actions.REGISTRY[a["action"]].tier == "safe":
+        if a.get("action") and a.get("auto") and not learned and actions.REGISTRY.get(a["action"]) and actions.REGISTRY[a["action"]].tier == "safe":
             r = actions.request(conv.customer, a["action"], a.get("args") or {}, conv)
             results.append(actions.out(r))
         else:
@@ -152,8 +168,12 @@ def run(conv: Conversation, text: str, provider, *, via_voice: bool = False, att
         failed = [r["result"].get("message", "") for r in results if r["status"] == ActionExecution.Status.FAILED]
         content = " ".join(x for x in [content, *done, *(f"Couldn’t do one step: {f}" for f in failed)] if x)
     cards = reply.cards + [{"type": "action_result", "result": r} for r in results]
-    m = ConversationMessage.objects.create(conversation=conv, role="assistant", content=content, cards=cards, actions=proposals)
+    outcome = learning.outcome_of(reply)
+    m = ConversationMessage.objects.create(conversation=conv, role="assistant", content=content, cards=cards, actions=proposals, outcome=outcome,
+                                           lesson=learned)
     topic, _ = topic_of(asked)
+    learning.observe(conv, prev_user, prev_assistant, understood, outcome, "trip" if any(c.get("type") == "plan" for c in reply.cards) else topic,
+                     used=learned)
     keep = {k: v for k, v in (conv.context or {}).items() if k in ("task",)}
     keep["lang"] = lk
     if any(c.get("type") == "plan" for c in reply.cards):

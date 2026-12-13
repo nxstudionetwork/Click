@@ -8,7 +8,13 @@ export interface BuddyConversation { id: UUID; title: string; archived: boolean;
 export interface BuddyMessage {
   id: UUID; role: 'user' | 'assistant'; content: string; cards: BuddyCard[]; actions: BuddyAction[];
   attachment: { kind?: string; id?: string; label?: string }; viaVoice: boolean; createdAt: ISODateTime;
+  /** Assistant replies: the customer's thumbs up / down, if given. */
+  feedback?: BuddyFeedback | null;
 }
+export type BuddyFeedbackReason = 'misunderstood' | 'wrong_info' | 'not_helpful' | 'too_long' | 'other';
+export interface BuddyFeedback { helpful: boolean; reason: BuddyFeedbackReason | '' }
+/** What Buddy remembers about the signed-in customer (apps.ai.learning). */
+export interface BuddyMemory { lines: string[]; preferences: Record<string, unknown> }
 export interface BuddyActionRun {
   id: UUID; action: string; tier: 'safe' | 'confirm' | 'high'; status: 'done' | 'awaiting_confirmation' | 'confirmed' | 'cancelled' | 'failed' | 'expired';
   summary: string; result: { message?: string; navigate?: string; plan?: BuddyPlan; undo?: { action: string; args: Record<string, unknown> }; next?: { label: string; path: string }; code?: string };
@@ -58,6 +64,10 @@ export const buddyApi = (http: HttpClient) => ({
   decide: (runId: string, decision: 'confirm' | 'cancel') => http.request<BuddyActionRun>(`/customer/assistant/actions/${runId}/${decision}`, { method: 'POST', body: {} }),
   plans: () => http.request<{ results: Pick<BuddyPlan, 'id' | 'title' | 'status' | 'statusLabel' | 'updatedAt'>[] }>('/customer/assistant/plans'),
   plan: (id: string) => http.request<BuddyPlan>(`/customer/assistant/plans/${id}`),
+  feedback: (messageId: string, body: { helpful: boolean; reason?: BuddyFeedbackReason | ''; note?: string }) =>
+    http.request<BuddyFeedback>(`/customer/assistant/messages/${messageId}/feedback`, { method: 'POST', body }),
+  memory: () => http.request<BuddyMemory>('/customer/assistant/learning'),
+  forget: () => http.request<void>('/customer/assistant/learning', { method: 'DELETE' }),
   track: (kind: BuddyEventKind, detail = '', latencyMs?: number) =>
     http.request<void>('/customer/assistant/events', { method: 'POST', body: { kind, detail, latencyMs: latencyMs ?? null } }).catch(() => undefined),
 });

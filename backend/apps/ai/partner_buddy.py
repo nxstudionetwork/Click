@@ -21,7 +21,7 @@ from datetime import datetime
 
 from django.utils import timezone
 
-from . import lang
+from . import lang, learning
 
 PLATFORM = re.compile(r"\b(other (partners?|restaurants?|hotels?|stores?|drivers?|businesses)|competitors?|platform|click('s)? (revenue|gmv|data|numbers)|"
                       r"business os|all (partners|restaurants|hotels|stores|drivers)|customer'?s? (phone|number|address|email)|admin|commission rates? of)\b")
@@ -65,6 +65,9 @@ def answer(user, question: str) -> dict:
     from apps.partners.team import MANAGER, LEVEL
 
     q = lang.normalise(question.strip()[:500]).lower()
+    lesson = learning.rewrite(None, q, surface="partner")  # a partner phrasing a reviewer taught Buddy in Business OS
+    if lesson:
+        q = lesson.meaning.lower()
     m, level = _membership(user)
     if m is None or not m.partner.is_onboarded:
         return {"answer": "Finish setting up your Partner profile first — then I can help with your business.", "items": [], "actions": []}
@@ -141,6 +144,9 @@ def answer(user, question: str) -> dict:
         return {"answer": lead + (" " + "; ".join(parts) + "." if parts else ""), "items": _items(need),
                 "actions": [{"label": "Open Home", "path": "/home"}]}
 
+    learning.record_miss(q, "not_understood", surface="partner")  # shows in Business OS → Buddy, where it can be taught
+    if lesson:
+        learning.lesson_missed(lesson)
     return {"answer": "I can summarise today, find delays, show today’s queue, check low stock, tell a driver where to go next, and (for "
                       "managers) show earnings. Try “How’s today going?”", "items": [], "actions": [
         {"label": "How’s today?", "prompt": "How's today going?"}, {"label": "Anything delayed?", "prompt": "Is anything delayed?"}]}

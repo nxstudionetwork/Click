@@ -25,6 +25,7 @@ export const te: Partial<Record<Key, string>> = {
   'settings.notifications': 'నోటిఫికేషన్లు', 'settings.notificationsHint': 'Click. మీకు ఏ విషయాలు తెలియజేయాలో ఎంచుకోండి. ఆర్డర్, పేమెంట్, భద్రత అప్‌డేట్‌లు ఎప్పుడూ ఆన్‌లో ఉంటాయి.',
   'settings.alwaysOn': 'ఎప్పుడూ ఆన్', 'settings.privacySecurity': 'గోప్యత & భద్రత', 'settings.signIns': 'సైన్-ఇన్‌లు & భద్రత',
   'settings.signInsHint': 'మీరు ఎక్కడ సైన్ ఇన్ అయ్యారో, భద్రత రిపోర్ట్‌లు, అత్యవసర సహాయం', 'settings.deleteAccount': 'ఖాతాను తొలగించండి', 'settings.deleteAccountHint': 'మీ Click. ఖాతాను శాశ్వతంగా మూసివేయండి',
+  'settings.buddyMemory': 'Buddy కి గుర్తున్నవి', 'settings.buddyMemoryHint': 'ట్రిప్ స్టైల్, రైడ్ రకం, మీరు నేర్పిన మాటలు', 'settings.buddyNothing': 'ఇంకా ఏమీ లేదు', 'settings.buddyForget': 'మర్చిపో', 'settings.buddyForgotten': 'Buddy మీ గురించి నేర్చుకున్నది మర్చిపోయింది',
   'settings.help': 'సహాయం & చట్టపరమైనవి', 'settings.signOut': 'సైన్ అవుట్', 'settings.signOutHint': 'ఈ పరికరంలో మాత్రమే సైన్ అవుట్ అవుతుంది', 'settings.saved': 'సేవ్ అయింది',
   'appearance.light': 'తెలుపు', 'appearance.dark': 'డార్క్', 'appearance.system': 'పరికరం లాగే',
   'notif.title': 'నోటిఫికేషన్లు', 'notif.unread': '{n} చదవనివి', 'notif.caughtUp': 'అన్నీ చూసేశారు', 'notif.search': 'నోటిఫికేషన్లు వెతకండి', 'notif.unreadOnly': 'చదవనివి మాత్రమే',

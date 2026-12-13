@@ -15,7 +15,8 @@ from apps.core.api.exceptions import DomainError
 from apps.core.api.permissions import IsCustomer
 
 from . import actions as action_layer, conversation as conv_service
-from .models import BuddyEvent, Conversation
+from . import learning
+from .models import BuddyEvent, Conversation, ConversationMessage, MessageFeedback
 from .providers import AIUnavailable, get_provider
 
 logger = logging.getLogger(__name__)
@@ -62,7 +63,7 @@ class ConversationDetailView(APIView):
 
     def get(self, request, pk):
         c = get_object_or_404(_own(request), pk=pk)
-        return Response({**conv_service.conversation_out(c), "messages": [conv_service.message_out(m) for m in c.messages.all()[:200]]})
+        return Response({**conv_service.conversation_out(c), "messages": [conv_service.message_out(m) for m in c.messages.select_related("feedback")[:200]]})
 
     def patch(self, request, pk):
         c = get_object_or_404(_own(request), pk=pk)
@@ -214,3 +215,38 @@ class PlanDetailView(APIView):
         from . import plans
 
         return Response(plans.out(plans.own_plan(request.user.customer_profile, pk)))
+
+
+class FeedbackInput(serializers.Serializer):
+    helpful = serializers.BooleanField()
+    reason = serializers.ChoiceField(choices=[r for r, _ in MessageFeedback.REASONS], required=False, allow_blank=True, default="")
+    note = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+
+class MessageFeedbackView(APIView):
+    """POST /customer/assistant/messages/<id>/feedback — thumbs up / down on one of Buddy's replies (apps.ai.learning)."""
+
+    permission_classes = [IsCustomer]
+    throttle_scope = "ai"
+
+    def post(self, request, pk):
+        customer = request.user.customer_profile
+        m = get_object_or_404(ConversationMessage, pk=pk, role="assistant", conversation__customer=customer)
+        s = FeedbackInput(data=request.data)
+        s.is_valid(raise_exception=True)
+        fb = learning.give_feedback(customer, m, **s.validated_data)
+        return Response({"helpful": fb.helpful, "reason": fb.reason})
+
+
+class LearningView(APIView):
+    """GET /customer/assistant/learning — what Buddy remembers about this customer. DELETE — forget it."""
+
+    permission_classes = [IsCustomer]
+
+    def get(self, request):
+        customer = request.user.customer_profile
+        return Response({"lines": learning.describe(customer), "preferences": learning.preferences(customer)})
+
+    def delete(self, request):
+        learning.forget(request.user.customer_profile)
+        return Response(status=204)

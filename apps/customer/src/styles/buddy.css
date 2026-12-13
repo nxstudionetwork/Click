@@ -265,3 +265,11 @@
 .bd-plan__day { padding: 6px 0; } .bd-plan__day ul { margin: 4px 0 0; padding-left: 16px; }
 .bd-plan__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 @media (max-width: 480px) { .bd-plan { padding: 12px; } .bd-plan__options { grid-template-columns: 1fr; } }
+
+/* Feedback on a reply */
+.bd-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.bd-thumb { border: 1px solid transparent; background: none; border-radius: 999px; padding: 2px 8px; font-size: 14px; line-height: 1.6; cursor: pointer; opacity: .55; }
+.bd-thumb:hover, .bd-thumb:focus-visible { opacity: 1; border-color: var(--c-line, #ddd); }
+.bd-thumb.is-on { opacity: 1; border-color: var(--c-brand, currentColor); }
+.bd-feedback__why { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.bd-error { color: var(--c-danger, #b42318); }

@@ -25,6 +25,7 @@ const CalendarPage = lazyPage(() => import('./pages/CalendarPage'), 'CalendarPag
 const SearchPage = lazyPage(() => import('./pages/SearchPage'), 'SearchPage');
 const ProfilePage = lazyPage(() => import('./pages/ProfilePage'), 'ProfilePage');
 const AlertsPage = lazyPage(() => import('./pages/AlertsPage'), 'AlertsPage');
+const BuddyLearningPage = lazyPage(() => import('./pages/BuddyLearningPage'), 'BuddyLearningPage');
 const AnnouncementsPage = lazyPage(() => import('./pages/AnnouncementsPage'), 'AnnouncementsPage');
 const PeopleLayout = lazyPage(() => import('./pages/people/common'), 'PeopleLayout');
 const pCore = () => import('./pages/people/core');
@@ -486,6 +487,7 @@ export function App() {
         <Route path="/search" element={<InShell><SearchPage /></InShell>} />
         <Route path="/profile" element={<InShell><ProfilePage /></InShell>} />
         <Route path="/alerts" element={<InShell><AlertsPage /></InShell>} />
+        <Route path="/buddy" element={<InShell><RequirePerm any={['cx.buddy.view']}><BuddyLearningPage /></RequirePerm></InShell>} />
         <Route path="/announcements" element={<InShell><AnnouncementsPage /></InShell>} />
         <Route path="/finance" element={<InShell><FinanceLayout /></InShell>}>
           <Route index element={<FinanceHome />} />

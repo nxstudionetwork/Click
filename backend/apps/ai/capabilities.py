@@ -89,6 +89,7 @@ class TripCtx:
     caps: dict  # category → rupees it may use (None = no cap)
     decent: bool = False
     wants: dict = field(default_factory=dict)
+    prefer: dict = field(default_factory=dict)  # what the customer told Buddy they like, e.g. {"ride": "cab"}
 
     @property
     def end(self) -> date:
@@ -347,6 +348,9 @@ class Ride(Capability):
         types = {t.code: t for t in RideType.objects.filter(is_active=True)}
         order = [c for c in RIDE_BY_TIER[tier] if c in types and types[c].seats >= ctx.people] or \
             sorted([c for c in types if types[c].seats >= ctx.people], key=lambda c: types[c].seats)
+        liked = ctx.prefer.get("ride")
+        if liked in order:  # the ride type they chose before comes first (the card says why)
+            order = [liked] + [c for c in order if c != liked]
         options = []
         for i, code in enumerate(order[:3]):
             rt = types[code]
@@ -356,7 +360,7 @@ class Ride(Capability):
                 "id": code, "title": f"{rt.name} · {an.split(' (')[0]} → {bn}", "subtitle": f"{route.distance_km} km · about {minutes} min · {rt.seats} seats",
                 "amount": money(fare.total), "price_kind": "estimate", "price_note": "Click’s upfront fare for this route today; fixed when the ride is requested",
                 "why": {"economy": "cheapest that fits everyone", "comfort": "comfortable and fits everyone", "business": "comfortable car",
-                        "luxury": "the roomiest ride"}[tier] if i == 0 else ("cheaper" if fare.total < Decimal(options[0]["amount"]) else "more room"),
+                        "luxury": "the roomiest ride"}[tier] if i == 0 and code != liked else "the ride type you chose before" if i == 0 else ("cheaper" if fare.total < Decimal(options[0]["amount"]) else "more room"),
                 "facts": [f"pickup {an}" if role == "ride_arrival" else f"pickup {hotel_name}", "pay after the ride (cash or Click. Wallet)"],
                 "path": "/rides?" + urlencode({"to": bn}),
                 "ref": {"ride_type": code, "pickup": {"label": an, "lat": a[0], "lng": a[1]}, "drop": {"label": bn, "lat": b[0], "lng": b[1]}, "when": when,

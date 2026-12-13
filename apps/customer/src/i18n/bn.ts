@@ -25,6 +25,7 @@ export const bn: Partial<Record<Key, string>> = {
   'settings.notifications': 'নোটিফিকেশন', 'settings.notificationsHint': 'Click. আপনাকে কী নিয়ে জানাবে বেছে নিন। অর্ডার, পেমেন্ট ও নিরাপত্তার আপডেট সবসময় চালু থাকে।',
   'settings.alwaysOn': 'সবসময় চালু', 'settings.privacySecurity': 'গোপনীয়তা ও নিরাপত্তা', 'settings.signIns': 'সাইন-ইন ও নিরাপত্তা',
   'settings.signInsHint': 'আপনি কোথায় সাইন ইন আছেন, নিরাপত্তা রিপোর্ট ও জরুরি সাহায্য', 'settings.deleteAccount': 'অ্যাকাউন্ট মুছুন', 'settings.deleteAccountHint': 'আপনার Click. অ্যাকাউন্ট স্থায়ীভাবে বন্ধ করুন',
+  'settings.buddyMemory': 'Buddy যা মনে রাখে', 'settings.buddyMemoryHint': 'ট্রিপের ধরন, রাইডের ধরন আর আপনার শেখানো কথা', 'settings.buddyNothing': 'এখনও কিছু নেই', 'settings.buddyForget': 'ভুলে যাও', 'settings.buddyForgotten': 'Buddy আপনার সম্পর্কে যা শিখেছিল তা ভুলে গেছে',
   'settings.help': 'সাহায্য ও আইনি', 'settings.signOut': 'সাইন আউট', 'settings.signOutHint': 'শুধু এই ডিভাইস থেকে সাইন আউট হবে', 'settings.saved': 'সেভ হয়েছে',
   'appearance.light': 'সাদা', 'appearance.dark': 'ডার্ক', 'appearance.system': 'ডিভাইসের মতো',
   'notif.title': 'নোটিফিকেশন', 'notif.unread': '{n}টি অপঠিত', 'notif.caughtUp': 'সব দেখা হয়ে গেছে', 'notif.search': 'নোটিফিকেশন খুঁজুন', 'notif.unreadOnly': 'শুধু অপঠিত',

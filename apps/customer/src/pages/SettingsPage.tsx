@@ -52,6 +52,7 @@ export function SettingsPage() {
         <Row icon="shield" title={t('settings.signIns')} hint={t('settings.signInsHint')} to="/safety" />
         <Row icon="pin" title={t('account.addresses')} hint={t('account.addressesHint')} to="/account/addresses" />
         <Row icon="card" title={t('account.payments')} hint={t('account.paymentsHint')} to="/account/payments" />
+        <BuddyMemoryRow />
         <div className="set-row set-row--static"><span className="set-row__icon set-row__icon--danger"><Icon name="alert" size={18} /></span>
           <span className="set-row__text"><strong>{t('settings.deleteAccount')}</strong><span>{t('settings.deleteAccountHint')}</span></span>
           <DeleteAccount /></div>
@@ -257,5 +258,26 @@ function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }
         <p className="small muted">{t('settings.languageHint')}</p>
       </div>
     </Sheet>
+  );
+}
+
+/** What Buddy learned about this customer (trip style, ride type, phrasings they taught it) — visible and forgettable. */
+function BuddyMemoryRow() {
+  const { t } = useI18n();
+  const toast = useToast();
+  const qc = useQueryClient();
+  const memory = useQuery({ queryKey: ['buddy', 'memory'], queryFn: () => api.buddy.memory() });
+  const forget = useMutation({
+    mutationFn: () => api.buddy.forget(),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ['buddy', 'memory'] }); toast(t('settings.buddyForgotten')); },
+    onError: () => toast(t('common.error')),
+  });
+  const lines = memory.data?.lines ?? [];
+  return (
+    <div className="set-row set-row--static"><span className="set-row__icon"><Icon name="sparkle" size={18} /></span>
+      <span className="set-row__text"><strong>{t('settings.buddyMemory')}</strong>
+        <span>{memory.isLoading ? t('settings.buddyMemoryHint') : lines.length ? lines.join(' ') : t('settings.buddyNothing')}</span></span>
+      {lines.length > 0 && <Button variant="outline" size="sm" loading={forget.isPending} onClick={() => forget.mutate()}>{t('settings.buddyForget')}</Button>}
+    </div>
   );
 }

@@ -25,6 +25,7 @@ export const kn: Partial<Record<Key, string>> = {
   'settings.notifications': 'ಅಧಿಸೂಚನೆಗಳು', 'settings.notificationsHint': 'Click. ನಿಮಗೆ ಯಾವುದರ ಬಗ್ಗೆ ತಿಳಿಸಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ. ಆರ್ಡರ್, ಪಾವತಿ ಮತ್ತು ಭದ್ರತಾ ಅಪ್‌ಡೇಟ್‌ಗಳು ಯಾವಾಗಲೂ ಆನ್ ಇರುತ್ತವೆ.',
   'settings.alwaysOn': 'ಯಾವಾಗಲೂ ಆನ್', 'settings.privacySecurity': 'ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ', 'settings.signIns': 'ಸೈನ್-ಇನ್‌ಗಳು ಮತ್ತು ಭದ್ರತೆ',
   'settings.signInsHint': 'ನೀವು ಎಲ್ಲಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ, ಭದ್ರತಾ ವರದಿಗಳು, ತುರ್ತು ಸಹಾಯ', 'settings.deleteAccount': 'ಖಾತೆಯನ್ನು ಅಳಿಸಿ', 'settings.deleteAccountHint': 'ನಿಮ್ಮ Click. ಖಾತೆಯನ್ನು ಶಾಶ್ವತವಾಗಿ ಮುಚ್ಚಿ',
+  'settings.buddyMemory': 'Buddy ಗೆ ನೆನಪಿರುವುದು', 'settings.buddyMemoryHint': 'ಪ್ರವಾಸದ ಶೈಲಿ, ರೈಡ್ ಪ್ರಕಾರ ಮತ್ತು ನೀವು ಕಲಿಸಿದ ಮಾತುಗಳು', 'settings.buddyNothing': 'ಇನ್ನೂ ಏನೂ ಇಲ್ಲ', 'settings.buddyForget': 'ಮರೆತುಬಿಡು', 'settings.buddyForgotten': 'Buddy ನಿಮ್ಮ ಬಗ್ಗೆ ಕಲಿತದ್ದನ್ನು ಮರೆತಿದೆ',
   'settings.help': 'ಸಹಾಯ ಮತ್ತು ಕಾನೂನು', 'settings.signOut': 'ಸೈನ್ ಔಟ್', 'settings.signOutHint': 'ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಸೈನ್ ಔಟ್ ಆಗುತ್ತದೆ', 'settings.saved': 'ಉಳಿಸಲಾಗಿದೆ',
   'appearance.light': 'ಬಿಳಿ', 'appearance.dark': 'ಡಾರ್ಕ್', 'appearance.system': 'ಸಾಧನದಂತೆ',
   'notif.title': 'ಅಧಿಸೂಚನೆಗಳು', 'notif.unread': '{n} ಓದದವು', 'notif.caughtUp': 'ಎಲ್ಲವನ್ನೂ ನೋಡಿದ್ದೀರಿ', 'notif.search': 'ಅಧಿಸೂಚನೆಗಳನ್ನು ಹುಡುಕಿ', 'notif.unreadOnly': 'ಓದದವು ಮಾತ್ರ',

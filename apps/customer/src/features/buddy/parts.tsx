@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import type { BuddyAction, BuddyActionRun, BuddyCard, BuddyMessage } from '@click/api';
+import type { BuddyAction, BuddyActionRun, BuddyCard, BuddyFeedback, BuddyFeedbackReason, BuddyMessage } from '@click/api';
 import { Button, Icon } from '../../components/ui';
 import { BookingCard } from '../bookings/BookingCard';
 import { EventCard } from '../bookings/EventCard';
@@ -9,6 +10,7 @@ import { OfferCard } from '../offers/OfferCard';
 import { OrderCard } from '../orders/OrderCard';
 import { ProductCard } from '../stores/ProductCard';
 import { StoreCard } from '../stores/StoreCard';
+import { api } from '../../lib/api';
 import { formatMoney } from '../../lib/format';
 import type { PendingAction } from './useBuddyChat';
 import { PlanCard } from './PlanCard';
@@ -141,7 +143,54 @@ export function MessageView({ m, onPrompt, onAction, acting, act }: {
                 : <button key={i} type="button" className="bd-chip bd-chip--primary" disabled={acting} onClick={() => onAction(a)}><Icon name="sparkle" size={12} /> {a.label}</button>
           ))}</div>
         )}
+        <Feedback messageId={m.id} initial={m.feedback ?? null} />
       </div>
+    </div>
+  );
+}
+
+const REASONS: { key: BuddyFeedbackReason; label: string }[] = [
+  { key: 'misunderstood', label: 'Didn’t understand me' }, { key: 'wrong_info', label: 'Wrong information' },
+  { key: 'not_helpful', label: 'Not helpful' }, { key: 'too_long', label: 'Too long' },
+];
+const SERVER_ID = /^[0-9a-f-]{36}$/i;
+
+/** 👍 / 👎 on one reply. It's how Buddy learns: a "didn't understand me" lets your next message teach it the phrase. */
+export function Feedback({ messageId, initial }: { messageId: string; initial: BuddyFeedback | null }) {
+  const [fb, setFb] = useState<BuddyFeedback | null>(initial);
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState(false);
+  if (!SERVER_ID.test(messageId)) return null;
+  const send = async (helpful: boolean, reason: BuddyFeedbackReason | '' = '') => {
+    const before = fb;
+    setFb({ helpful, reason });
+    setError(false);
+    try {
+      setFb(await api.buddy.feedback(messageId, { helpful, reason }));
+      setAsking(false);
+    } catch {
+      setFb(before);
+      setError(true);
+    }
+  };
+  return (
+    <div className="bd-feedback">
+      <button type="button" className={`bd-thumb${fb?.helpful === true ? ' is-on' : ''}`} aria-pressed={fb?.helpful === true}
+        aria-label="Helpful" title="Helpful" onClick={() => void send(true)}>👍</button>
+      <button type="button" className={`bd-thumb${fb?.helpful === false ? ' is-on' : ''}`} aria-pressed={fb?.helpful === false}
+        aria-label="Not helpful" title="Not helpful" onClick={() => setAsking((a) => !a)}>👎</button>
+      {fb?.helpful === true && <span className="small bd-muted">Thanks!</span>}
+      {fb?.helpful === false && !asking && (
+        <span className="small bd-muted">{fb.reason === 'misunderstood' ? 'Got it — say it another way and I’ll learn it.' : 'Thanks — noted.'}</span>
+      )}
+      {asking && (
+        <div className="bd-feedback__why" role="group" aria-label="What went wrong?">
+          {REASONS.map((r) => (
+            <button key={r.key} type="button" className={`bd-chip${fb?.reason === r.key ? ' bd-chip--primary' : ''}`} onClick={() => void send(false, r.key)}>{r.label}</button>
+          ))}
+        </div>
+      )}
+      {error && <span className="small bd-error" role="alert">Couldn’t save that. Try again.</span>}
     </div>
   );
 }

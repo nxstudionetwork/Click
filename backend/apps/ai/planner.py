@@ -22,7 +22,7 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
-from . import capabilities as caps, lang as L, plans
+from . import capabilities as caps, lang as L, learning, plans
 from .models import BuddyPlan, PlanItem
 from .providers import BuddyReply
 
@@ -320,6 +320,9 @@ def _absorb(draft: dict, t: str, today: date, awaiting: str | None, customer) ->
     overall, per, protect, decent = read_styles(t)
     if overall:
         draft["style"] = overall
+        learning.remember(customer, "trip.style", overall)
+    if per:
+        learning.remember(customer, "trip.styles", per)
     if per:
         draft["styles"] = {**draft.get("styles", {}), **per}
         if not overall and not draft.get("style"):
@@ -375,7 +378,12 @@ def _fill(conv, t, lk, customer, today, task, lead: str = "", absorbed: bool = F
     if not draft.get("start"):
         return _save_ask(conv, task, "dates", "ask_dates", lk, lead, [{"label": x, "prompt": x} for x in ("Tomorrow", "This weekend", "Next weekend")])
     if not draft.get("style") and not draft.get("budget"):
-        return _save_ask(conv, task, "style", "ask_style", lk, lead, STYLE_CHIPS)
+        pref = learning.preferences(customer)
+        if pref.get("trip.style") in caps.TIER_LABEL:  # asked before: use it, and say so (one question fewer)
+            draft["style"], draft["style_learned"] = pref["trip.style"], True
+            draft["styles"] = {**{c: t for c, t in (pref.get("trip.styles") or {}).items() if t in caps.TIER_LABEL}, **draft.get("styles", {})}
+        else:
+            return _save_ask(conv, task, "style", "ask_style", lk, lead, STYLE_CHIPS)
     comps = draft.get("components") or DEFAULT_COMPONENTS
     if comps.get("travel", True) and not draft.get("origin") and not draft.get("no_travel"):
         home = _default_origin(customer, c)
@@ -400,6 +408,9 @@ def _create(conv, task, draft, lk, lead) -> BuddyReply:
     draft["components"] = {**DEFAULT_COMPONENTS, **(draft.get("components") or {})} if not draft.get("components_explicit") else draft["components"]
     if draft.get("no_travel"):
         draft["components"]["travel"] = False
+    prefer_ride = learning.preferences(conv.customer).get("ride.type")
+    if prefer_ride:
+        draft["prefer_ride"] = prefer_ride
     slots = {k: v for k, v in draft.items() if k not in ("components_explicit",)}
     plan = BuddyPlan.objects.create(customer=conv.customer, conversation=conv, title=f"{c.name} trip", slots=slots)
     plans.build(plan)
@@ -409,6 +420,8 @@ def _create(conv, task, draft, lk, lead) -> BuddyReply:
         notes.append(f"I assumed you start from {draft['origin_name']} (your saved address) — say “from <city>” to change it.")
     if draft.get("no_travel") and draft["components"].get("travel") is False and task.get("awaiting") == "origin":
         notes.append("I left tickets out — tell me “from <city>” and I’ll add buses, trains and flights.")
+    if draft.get("style_learned"):
+        notes.append(f"I went with {caps.TIER_LABEL[draft['style']]}, like you chose before — say “cheaper” or “luxury” to change it.")
     if "stay" in (draft.get("protect") or []):
         notes.append("I protected the hotel budget and kept transport and activities economical.")
     notes.append("Nothing is booked yet. Pick options on the card, or say “book the hotel and cab”.")
@@ -522,6 +535,7 @@ def _modify(conv, plan: BuddyPlan, t: str, lk: str, today: date) -> BuddyReply |
     m = re.search(r"\b(?:use|take|want|prefer)\s+(?:an?\s+)?(cab|auto|bike|xl)\b.*\binstead\b|\b(cab|auto|bike|xl) instead\b", t)
     if m:
         code = m.group(1) or m.group(2)
+        learning.remember(plan.customer, "ride.type", code)
         hit = []
         for it in plan.items.filter(role__in=["ride_arrival", "ride_departure"]).exclude(state=PlanItem.State.BOOKED):
             ids = [o["id"] for o in it.options]
@@ -592,6 +606,9 @@ def _modify(conv, plan: BuddyPlan, t: str, lk: str, today: date) -> BuddyReply |
         rebuild |= {"stay", "travel", "local", "food"}
     overall, per, protect, decent = read_styles(t)
     if per or overall:
+        if overall:
+            learning.remember(plan.customer, "trip.style", overall)
+        learning.remember(plan.customer, "trip.styles", per)
         if overall and not per:
             s["style"], s["styles"] = overall, {}
             rebuild |= {"stay", "travel", "local", "food"}

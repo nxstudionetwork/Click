@@ -8,6 +8,7 @@ see. Every figure is counted from the service tables at the moment of asking; no
     delays          "Why are food orders delayed in Hyderabad?"       operations.order.view (org-wide)
     complaints      "Show me partner complaints"                      cx.ticket.view
     growth          "Which service is growing fastest?"               analytics.business.view (org-wide)
+    buddy           "How is Buddy doing?"                             cx.buddy.view
     briefing        "Create a report for today's management meeting"  only the sections this person may see
 """
 
@@ -124,11 +125,35 @@ def _growth(ctx, q):
             "items": [{"title": r[0], "subtitle": f"{r[1]} this week · {r[2]} last week · {pct(r)}", "path": "/m/operations"} for r in ranked]}
 
 
+def _buddy(ctx, q):
+    from .os_views import summary
+
+    s = summary(7)
+    f, o = s["feedback"], s["outcomes"]
+    parts = [f"Last 7 days: {o['replies']} Buddy replies"]
+    if o["understood_pct"] is not None:
+        parts.append(f"understood {o['understood_pct']}%")
+    if f["helpful_pct"] is not None:
+        parts.append(f"{f['helpful_pct']}% of rated replies helpful ({f['up']} 👍 / {f['down']} 👎)")
+    answer = ", ".join(parts) + "."
+    lr = s["learning"]
+    if lr["approved"]:
+        answer += f" Buddy reads {lr['approved']} learned phrasing{'s' if lr['approved'] != 1 else ''} ({lr['auto_approved']} learned on its own)."
+    if lr["retired"]:
+        answer += f" {lr['retired']} retired itself after going wrong."
+    if s["review"]:
+        answer += f" {len(s['review'])} learned phrasing{'s' if len(s['review']) != 1 else ''} waiting for review."
+    if s["wanted"]:
+        answer += f" Most asked-for thing Click didn’t have: “{s['wanted'][0]['phrase']}”."
+    return {"answer": answer, "items": [{"title": x["phrase"], "subtitle": f"→ {x['meaning']} · {x['teachers']} customers", "path": "/buddy"}
+                                        for x in s["review"][:5]]}
+
+
 def _briefing(ctx, q):
     allowed = {t.key for t in allowed_tools(ctx)}
     parts, skipped = [], []
     for key, label in [("business", "Business"), ("operations", "Operations"), ("delays", "Delays"), ("cancellations", "Cancellations"),
-                       ("complaints", "Complaints"), ("growth", "Growth"), ("approvals", "Approvals")]:
+                       ("complaints", "Complaints"), ("growth", "Growth"), ("buddy", "Buddy"), ("approvals", "Approvals")]:
         tool = next((t for t in (*EXTRA_TOOLS, *TOOLS) if t.key == key), None)
         if tool is None:
             continue
@@ -153,5 +178,7 @@ def register() -> None:
         Tool("delays", "Late orders", "operations.order.view", ("delayed", "delays", "running late", "late orders", "orders late"), _delays, org_wide=True),
         Tool("cancellations", "Cancellations by city", "operations.order.view", ("cancellation", "cancelled", "canceled"), _cancellations, org_wide=True),
         Tool("complaints", "Open complaints", "cx.ticket.view", ("complaint", "complaints", "grievance"), _complaints),
+        Tool("buddy", "Buddy feedback & learning", "cx.buddy.view", ("buddy doing", "buddy feedback", "buddy learning", "how is buddy",
+                                                                       "buddy performance"), _buddy),
         Tool("growth", "Service growth", "analytics.business.view", ("growing", "growth", "fastest"), _growth, org_wide=True),
     ]

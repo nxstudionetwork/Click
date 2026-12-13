@@ -22,6 +22,7 @@ export const supplyChain = osModuleApi(http, '/os/supply-chain');
 export const partnersOs = osModuleApi(http, '/os/partners');
 export const sales = osModuleApi(http, '/os/sales');
 export const crm = osModuleApi(http, '/os/crm');
+export const buddyOs = osModuleApi(http, '/os/buddy');
 export const locationsApi = osModuleApi(http, '/os/locations');
 export const opsApi = osModuleApi(http, '/os/operations');
 export const mktApi = osModuleApi(http, '/os/marketing');
