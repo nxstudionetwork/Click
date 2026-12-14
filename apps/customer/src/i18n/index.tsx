@@ -37,6 +37,9 @@ interface I18n { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Vars
 
 /** Fills {placeholders}; shared by the provider and the English fallback used outside it (tests, early errors). */
 const fill = (s: string, vars?: Vars) => { let out = s; if (vars) for (const [n, v] of Object.entries(vars)) out = out.replaceAll(`{${n}}`, String(v)); return out; };
+let currentLang: Lang = 'en';
+/** For plain helpers outside components (e.g. order status labels): translates in the language currently in use. */
+export const tr = (k: Key, vars?: Vars) => fill((DICTIONARIES[currentLang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k, vars);
 const Ctx = createContext<I18n>({ lang: 'en', setLang: () => {}, t: (k, vars) => fill(en[k] ?? k, vars) });
 
 function readLocal(): Lang {
@@ -63,6 +66,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLangState(l);
     if (status === 'authenticated') void api.money.preferences.set({ language: l }).catch(() => undefined);
   }, [status]);
+  currentLang = lang; // keep plain helpers (tr) in step with what this provider renders
   const t = useCallback((k: Key, vars?: Vars) => {
     return fill((DICTIONARIES[lang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k, vars);
   }, [lang]);

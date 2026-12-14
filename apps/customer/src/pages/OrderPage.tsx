@@ -10,6 +10,7 @@ import { cartKey } from '../features/cart/useCart';
 import { isTerminal, PAYMENT_LABEL, progressFor, statusLabel, statusTone } from '../features/orders/status';
 import { ReturnSheet } from '../features/orders/ReturnSheet';
 import { api } from '../lib/api';
+import { useT } from '../i18n';
 import { formatDateTime, formatMoney, formatTime } from '../lib/format';
 import { useState } from 'react';
 
@@ -21,6 +22,7 @@ export function OrderPage() {
   const qc = useQueryClient();
   const toast = useToast();
   const confirm = useConfirm();
+  const t = useT();
   const key = ['customer', 'orders', 'detail', id];
   const order = useQuery({
     queryKey: key,
@@ -48,20 +50,20 @@ export function OrderPage() {
     mutationFn: () => api.customer.orders.reorder(id),
     onSuccess: (r) => {
       qc.setQueryData(cartKey, r.cart);
-      if (r.skipped.length) toast(`Not available anymore: ${r.skipped.join(', ')}`);
+      if (r.skipped.length) toast(t('order.notAvailable', { items: r.skipped.join(', ') }));
       navigate('/cart');
     },
-    onError: (e) => toast(e instanceof Error ? e.message : 'Could not reorder.', 'error'),
+    onError: (e) => toast(e instanceof Error ? e.message : t('order.reorderFail'), 'error'),
   });
   const cancel = useMutation({
     mutationFn: () => api.customer.orders.cancel(id),
-    onSuccess: (o) => { qc.setQueryData(key, o); qc.invalidateQueries({ queryKey: ['customer', 'orders', 'list'] }); toast('Order cancelled'); },
-    onError: (e) => toast(e instanceof Error ? e.message : 'Could not cancel.', 'error'),
+    onSuccess: (o) => { qc.setQueryData(key, o); qc.invalidateQueries({ queryKey: ['customer', 'orders', 'list'] }); toast(t('order.cancelledToast')); },
+    onError: (e) => toast(e instanceof Error ? e.message : t('order.cancelFail'), 'error'),
   });
 
   if (order.isError) {
     return order.error instanceof ApiError && order.error.status === 404
-      ? <EmptyState icon="receipt" title="Order not found" action={<Link className="btn btn--outline" to="/orders">All orders</Link>} />
+      ? <EmptyState icon="receipt" title={t('order.notFound')} action={<Link className="btn btn--outline" to="/orders">{t('order.all')}</Link>} />
       : <ErrorState error={order.error} onRetry={() => order.refetch()} />;
   }
   if (order.isPending) return <div className="stack"><Skeleton height={28} width="40%" /><Skeleton height={200} /></div>;
@@ -72,9 +74,9 @@ export function OrderPage() {
   const currentIdx = progress.indexOf(o.status === 'ready' && !progress.includes('ready') ? 'preparing' : o.status);
   const grocery = o.store.storeType === 'grocery' ? o.grocery ?? null : null;
   const eta = retail && o.estimatedDeliveryFrom && o.estimatedDeliveryAt
-    ? `Estimated delivery ${day(o.estimatedDeliveryFrom)} – ${day(o.estimatedDeliveryAt)}`
-    : o.grocery?.slotStart && o.grocery.slotEnd ? `Scheduled delivery ${day(o.grocery.slotStart)}, ${formatTime(o.grocery.slotStart)} – ${formatTime(o.grocery.slotEnd)}`
-    : o.estimatedDeliveryAt ? `Estimated arrival by ${formatTime(o.estimatedDeliveryAt)}` : null;
+    ? t('order.etaDelivery', { from: day(o.estimatedDeliveryFrom), to: day(o.estimatedDeliveryAt) })
+    : o.grocery?.slotStart && o.grocery.slotEnd ? t('order.etaSlot', { day: day(o.grocery.slotStart), from: formatTime(o.grocery.slotStart), to: formatTime(o.grocery.slotEnd) })
+    : o.estimatedDeliveryAt ? t('order.etaArrival', { time: formatTime(o.estimatedDeliveryAt) }) : null;
   const address = o.deliveryAddress;
 
   return (
@@ -84,20 +86,20 @@ export function OrderPage() {
         {(location.state as { justPlaced?: boolean } | null)?.justPlaced && o.status !== 'awaiting_payment' && o.status !== 'cancelled' && (
           <section className="placed" data-theme={serviceForStoreType(o.store.storeType).theme} role="status" aria-labelledby="placed-h">
             <span className="placed__check" aria-hidden="true"><Icon name="check" size={30} /></span>
-            <h2 id="placed-h">Order placed</h2>
-            <p>{o.store.name} will confirm it shortly.</p>
+            <h2 id="placed-h">{t('order.placed')}</h2>
+            <p>{t('order.willConfirm', { store: o.store.name })}</p>
             {o.checkout && o.checkout.orderCount > 1 && <p className="small">Part of checkout {o.checkout.number} · <Link to={`/checkout/done/${o.checkout.id}`} style={{ textDecoration: 'underline' }}>see all {o.checkout.orderCount} orders</Link></p>}
             <dl className="placed__facts">
-              <div><dt>Order ID</dt><dd>{o.number}</dd></div>
-              <div><dt>Total</dt><dd>{formatMoney(o.total, o.currency)}</dd></div>
-              <div><dt>Payment</dt><dd>{o.payments[0] ? `${o.payments[0].method === 'cash_on_delivery' ? 'Cash on delivery' : 'Click. Wallet'} · ${PAYMENT_LABEL[o.payments[0].status]}` : '—'}</dd></div>
-              {eta && <div><dt>{retail ? 'Delivery' : 'Estimated arrival'}</dt><dd>{eta.replace(/^Estimated (delivery|arrival) /, '')}</dd></div>}
-              <div className="placed__wide"><dt>Delivering to</dt><dd>{[o.deliveryAddress.line1, o.deliveryAddress.line2, o.deliveryAddress.city].filter(Boolean).join(', ')}</dd></div>
+              <div><dt>{t('order.id')}</dt><dd>{o.number}</dd></div>
+              <div><dt>{t('order.total')}</dt><dd>{formatMoney(o.total, o.currency)}</dd></div>
+              <div><dt>{t('order.payment')}</dt><dd>{o.payments[0] ? `${o.payments[0].method === 'cash_on_delivery' ? t('order.cod') : o.payments[0].method === 'wallet' ? t('pay.wallet') : o.payments[0].method.toUpperCase()} · ${PAYMENT_LABEL[o.payments[0].status]}` : '—'}</dd></div>
+              {eta && <div className="placed__wide"><dt>{t('order.eta')}</dt><dd>{eta}</dd></div>}
+              <div className="placed__wide"><dt>{t('order.deliveringTo')}</dt><dd>{[o.deliveryAddress.line1, o.deliveryAddress.line2, o.deliveryAddress.city].filter(Boolean).join(', ')}</dd></div>
             </dl>
             <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-              <a href="#order-status" className="btn btn--light btn--sm">View order</a>
+              <a href="#order-status" className="btn btn--light btn--sm">{t('order.view')}</a>
               <Link to={`/${serviceForStoreType(o.store.storeType).id}`} className="btn btn--glass btn--sm">Continue {serviceForStoreType(o.store.storeType).name}</Link>
-              <Link to="/" className="btn btn--glass btn--sm">Go home</Link>
+              <Link to="/" className="btn btn--glass btn--sm">{t('order.goHome')}</Link>
             </div>
           </section>
         )}
@@ -105,17 +107,17 @@ export function OrderPage() {
           <div>
             <h1>{o.store.name}</h1>
             <span className="muted small">{o.number} · {formatDateTime(o.createdAt)}</span>
-            <Link to={`/buddy?q=${encodeURIComponent('Help me with this order')}&att=order:${o.id}`} className="small muted" style={{ display: 'block' }}>Ask Buddy about this order</Link>
+            <Link to={`/buddy?q=${encodeURIComponent('Help me with this order')}&att=order:${o.id}`} className="small muted" style={{ display: 'block' }}>{t('order.askBuddy')}</Link>
           </div>
           <span className={`badge ${statusTone(o.status)}`}>{statusLabel(o.status, o.store.storeType)}</span>
         </div>
 
-        <section className="card card--pad stack" aria-label="Order status" id="order-status">
+        <section className="card card--pad stack" aria-label={t('order.statusAria')} id="order-status">
           {o.status === 'cancelled' ? (
-            <p>This order was cancelled{o.cancelledAt ? ` at ${formatTime(o.cancelledAt)}` : ''}.</p>
+            <p>{o.cancelledAt ? t('order.cancelledAt', { time: formatTime(o.cancelledAt) }) : t('order.cancelled')}</p>
           ) : (
             <>
-              {eta && o.status !== 'delivered' && <p className="small"><strong>{eta}</strong>{retail && <span className="muted"> · an estimate until the seller ships</span>}</p>}
+              {eta && o.status !== 'delivered' && <p className="small"><strong>{eta}</strong>{retail && <span className="muted"> · {t('order.estimateNote')}</span>}</p>}
               {o.checkout && o.checkout.orderCount > 1 && <p className="small muted">One of {o.checkout.orderCount} orders from checkout {o.checkout.number}. <Link to={`/checkout/done/${o.checkout.id}`} style={{ color: 'var(--c-theme-strong)' }}>See all</Link></p>}
               <ol className="timeline">
                 {progress.map((s, i) => (
@@ -129,16 +131,16 @@ export function OrderPage() {
           <div className="row" style={{ flexWrap: 'wrap' }}>
             {o.canCancel && (
               <Button variant="danger" size="sm" loading={cancel.isPending}
-                onClick={async () => { if (await confirm({ title: 'Cancel this order?', message: `${o.store.name} won’t prepare it. Wallet payments are refunded to your Click. Wallet.`, confirmLabel: 'Cancel order', cancelLabel: 'Keep order', danger: true })) cancel.mutate(); }}>
-                Cancel order
+                onClick={async () => { if (await confirm({ title: t('order.cancelTitle'), message: t('order.cancelMsg', { store: o.store.name }), confirmLabel: t('order.cancel'), cancelLabel: t('order.keep'), danger: true })) cancel.mutate(); }}>
+                {t('order.cancel')}
               </Button>
             )}
             {isTerminal(o.status) && (grocery ? (
-              <Button variant="secondary" size="sm" loading={groceryReorder.isPending} onClick={() => groceryReorder.mutate()}>Buy again</Button>
+              <Button variant="secondary" size="sm" loading={groceryReorder.isPending} onClick={() => groceryReorder.mutate()}>{t('order.buyAgain')}</Button>
             ) : (
-              <Button variant="secondary" size="sm" loading={reorder.isPending} onClick={() => reorder.mutate()}>Reorder</Button>
+              <Button variant="secondary" size="sm" loading={reorder.isPending} onClick={() => reorder.mutate()}>{t('order.reorder')}</Button>
             ))}
-            <Link to={`/help/new?orderId=${o.id}&category=order`} className="btn btn--outline btn--sm">Get help</Link>
+            <Link to={`/help/new?orderId=${o.id}&category=order`} className="btn btn--outline btn--sm">{t('order.help')}</Link>
           </div>
         </section>
 
@@ -163,7 +165,7 @@ export function OrderPage() {
         )}
 
         <section className="card card--pad stack">
-          <h3>Items</h3>
+          <h3>{t('order.items')}</h3>
           {o.items.map((i) => (
             <div key={i.id} className="stack" style={{ gap: 6 }}>
               <div className="spread small">
@@ -188,7 +190,7 @@ export function OrderPage() {
               ))}
             </div>
           ))}
-          {o.customerNote && <p className="small muted">Note: {o.customerNote}</p>}
+          {o.customerNote && <p className="small muted">{t('order.note', { note: o.customerNote })}</p>}
         </section>
         {retail ? o.status === 'delivered' && (
           <p className="small muted">Rate the products you received on each product’s page{o.items[0]?.productId ? <> · <Link to={`/products/${o.items[0].productId}#reviews`} style={{ color: 'var(--c-theme-strong)' }}>review {o.items[0].productName}</Link></> : null}.</p>
@@ -198,14 +200,14 @@ export function OrderPage() {
 
       <aside className="checkout__aside stack">
         <div className="card card--pad stack">
-          <h3>Bill</h3>
+          <h3>{t('order.bill')}</h3>
           <Totals totals={{ subtotal: o.subtotal, deliveryFee: o.deliveryFee, tax: o.tax, discount: o.discount, total: o.total }} currency={o.currency} offerTitle={o.offerTitle} />
           {o.payments[0] && (
-            <p className="small muted">Payment: {o.payments[0].method === 'cash_on_delivery' ? 'Cash on delivery' : o.payments[0].method === 'wallet' ? 'Click. Wallet' : o.payments[0].method} · {PAYMENT_LABEL[o.payments[0].status]}</p>
+            <p className="small muted">{t('order.payment')}: {o.payments[0].method === 'cash_on_delivery' ? t('order.cod') : o.payments[0].method === 'wallet' ? t('pay.wallet') : o.payments[0].method.toUpperCase()} · {PAYMENT_LABEL[o.payments[0].status]}</p>
           )}
         </div>
         <div className="card card--pad stack" style={{ gap: 4 }}>
-          <h3>Delivering to</h3>
+          <h3>{t('order.deliveringTo')}</h3>
           <span className="small">{address.recipientName} · {address.phone}</span>
           <span className="small muted">{[address.line1, address.line2, address.landmark, address.city, address.postalCode].filter(Boolean).join(', ')}</span>
         </div>
