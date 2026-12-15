@@ -10,6 +10,8 @@ export interface BuddyMessage {
   attachment: { kind?: string; id?: string; label?: string }; viaVoice: boolean; createdAt: ISODateTime;
   /** Assistant replies: the customer's thumbs up / down, if given. */
   feedback?: BuddyFeedback | null;
+  /** Buddy read the customer's message with a phrasing it learned — shown so they can say if that was wrong. */
+  readAs?: string | null;
 }
 export type BuddyFeedbackReason = 'misunderstood' | 'wrong_info' | 'not_helpful' | 'too_long' | 'other';
 export interface BuddyFeedback { helpful: boolean; reason: BuddyFeedbackReason | '' }

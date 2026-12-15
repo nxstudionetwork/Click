@@ -15,6 +15,7 @@ Buddy's records. Conversations belong to one customer (every query is scoped to 
   BuddyPreference      what a customer told Buddy they like (trip style, ride type) — visible and forgettable
 """
 
+from django.conf import settings
 from django.db import models
 
 from apps.core.models import BaseModel
@@ -177,6 +178,7 @@ class PhraseLesson(BaseModel):
     meaning = models.CharField(max_length=200, blank=True, help_text="The rephrasing Buddy then understood. Empty: no rephrasing seen yet.")
     topic = models.CharField(max_length=30, blank=True)
     misses = models.PositiveIntegerField(default=0, help_text="Times Buddy didn't understand this phrase.")
+    rephrased = models.PositiveIntegerField(default=0, help_text="Times someone Buddy missed said it again another way.")
     no_results = models.PositiveIntegerField(default=0, help_text="Times Buddy understood it but Click had nothing for it (demand).")
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.CANDIDATE)
     auto_approved = models.BooleanField(default=False, help_text="Approved by Buddy itself: enough different customers taught it the same meaning.")
@@ -204,6 +206,24 @@ class PhraseLessonTeacher(BaseModel):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["lesson", "customer"], name="ai_lesson_teacher_unique")]
+
+
+class PartnerAnswer(BaseModel):
+    """One Partner Buddy answer, kept so the member can rate it and Buddy can learn from rephrasing. The question is
+    redacted and normalised; the answer itself isn't stored (it is the partner's own live data)."""
+
+    OUTCOMES = [("answered", "Answered"), ("not_understood", "Didn’t understand"), ("denied", "Outside the partner's business")]
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="partner_buddy_answers")
+    question = models.CharField(max_length=300)
+    outcome = models.CharField(max_length=16, choices=OUTCOMES, default="answered")
+    lesson = models.ForeignKey(PhraseLesson, on_delete=models.SET_NULL, null=True, blank=True, related_name="partner_answers")
+    helpful = models.BooleanField(null=True, blank=True)
+    reason = models.CharField(max_length=20, blank=True, choices=MessageFeedback.REASONS)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["user", "-created_at"], name="ai_partner_answer_user_idx")]
 
 
 class BuddyPreference(BaseModel):

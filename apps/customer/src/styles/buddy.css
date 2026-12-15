@@ -273,3 +273,4 @@
 .bd-thumb.is-on { opacity: 1; border-color: var(--c-brand, currentColor); }
 .bd-feedback__why { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
 .bd-error { color: var(--c-danger, #b42318); }
+.bd-readas { margin: 0 0 4px; font-style: italic; }

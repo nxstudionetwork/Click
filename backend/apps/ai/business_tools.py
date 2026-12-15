@@ -141,12 +141,28 @@ def _buddy(ctx, q):
         answer += f" Buddy reads {lr['approved']} learned phrasing{'s' if lr['approved'] != 1 else ''} ({lr['auto_approved']} learned on its own)."
     if lr["retired"]:
         answer += f" {lr['retired']} retired itself after going wrong."
+    p = s["partner"]
+    if p["answers"]:
+        answer += f" Partner Buddy: {p['answers']} answers, understood {p['understood_pct']}%."
     if s["review"]:
         answer += f" {len(s['review'])} learned phrasing{'s' if len(s['review']) != 1 else ''} waiting for review."
     if s["wanted"]:
         answer += f" Most asked-for thing Click didn’t have: “{s['wanted'][0]['phrase']}”."
     return {"answer": answer, "items": [{"title": x["phrase"], "subtitle": f"→ {x['meaning']} · {x['teachers']} customers", "path": "/buddy"}
                                         for x in s["review"][:5]]}
+
+
+def _demand(ctx, q):
+    """What customers asked Buddy for that Click had nothing for — a supply / partner-acquisition signal."""
+    from .os_views import summary
+
+    wanted = summary(30)["wanted"]
+    if not wanted:
+        return {"answer": "In the last 30 days Buddy found something on Click for everything customers asked about.", "items": []}
+    top = ", ".join(f"“{x['phrase']}” ({x['no_results']})" for x in wanted[:3])
+    return {"answer": f"Customers asked Buddy for these, and Click had nothing: {top}. Worth checking with partner acquisition.",
+            "items": [{"title": x["phrase"], "subtitle": f"Asked {x['no_results']} time{'s' if x['no_results'] != 1 else ''}", "path": "/buddy?tab=wanted"}
+                      for x in wanted[:8]]}
 
 
 def _briefing(ctx, q):
@@ -180,5 +196,7 @@ def register() -> None:
         Tool("complaints", "Open complaints", "cx.ticket.view", ("complaint", "complaints", "grievance"), _complaints),
         Tool("buddy", "Buddy feedback & learning", "cx.buddy.view", ("buddy doing", "buddy feedback", "buddy learning", "how is buddy",
                                                                        "buddy performance"), _buddy),
+        Tool("demand", "What customers ask for that Click doesn't have", "cx.buddy.view",
+             ("asking for", "don't have", "dont have", "missing services", "unmet demand", "customers want", "customers looking for"), _demand),
         Tool("growth", "Service growth", "analytics.business.view", ("growing", "growth", "fastest"), _growth, org_wide=True),
     ]

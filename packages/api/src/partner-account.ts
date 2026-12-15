@@ -91,10 +91,14 @@ export interface PartnerBuddyAnswer {
   items: { title: string; subtitle: string; path: string }[];
   actions: ({ label: string; path: string } | { label: string; prompt: string })[];
   denied?: boolean;
+  /** Set when the answer was recorded and can be rated. */
+  id?: string | null;
 }
 
 export const partnerAccountApi = (http: HttpClient) => ({
   assistant: (question: string) => http.request<PartnerBuddyAnswer>('/partner/assistant', { method: 'POST', body: { question } }),
+  rateAssistant: (id: string, body: { helpful: boolean; reason?: 'misunderstood' | 'wrong_info' | 'not_helpful' | '' }) =>
+    http.request<{ helpful: boolean | null; reason: string }>(`/partner/assistant/${id}/feedback`, { method: 'POST', body }),
   profile: () => http.request<PartnerProfileView>('/partner/profile'),
   submitProfile: (body: ProfileEdit) => http.request<PartnerProfileView>('/partner/profile', { method: 'POST', body }),
   uploadImage: (file: File, kind: 'logo' | 'cover') => {

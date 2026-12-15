@@ -10,3 +10,7 @@ class AiConfig(AppConfig):
         from .business_tools import register
 
         register()
+        # Alerts for Buddy reviewers in Business OS (phrasings to review, retired phrasings, understanding dropping).
+        from .os_views import register_alerts
+
+        register_alerts()

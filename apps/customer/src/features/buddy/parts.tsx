@@ -134,6 +134,7 @@ export function MessageView({ m, onPrompt, onAction, acting, act }: {
     <div className="bd-msg bd-msg--buddy">
       <span className="bd-avatar" aria-hidden="true"><Icon name="sparkle" size={14} /></span>
       <div className="bd-msg__body">
+        {m.readAs && <p className="small bd-muted bd-readas">I read this as “{m.readAs}”. Not right? Tap 👎.</p>}
         {m.content && <p>{m.content}</p>}
         <Cards cards={m.cards} act={act} busy={acting} />
         {m.actions.length > 0 && (

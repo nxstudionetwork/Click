@@ -61,13 +61,20 @@ def _overdue(rows) -> list:
 
 
 def answer(user, question: str) -> dict:
-    from apps.partners import workspace
-    from apps.partners.team import MANAGER, LEVEL
-
+    """The answer, plus internal keys the view strips: `outcome` and `lesson` (the learned phrasing used, if any)."""
     q = lang.normalise(question.strip()[:500]).lower()
     lesson = learning.rewrite(None, q, surface="partner")  # a partner phrasing a reviewer taught Buddy in Business OS
     if lesson:
         q = lesson.meaning.lower()
+    out = _answer(user, q, lesson)
+    out["lesson"] = lesson
+    return out
+
+
+def _answer(user, q: str, lesson) -> dict:
+    from apps.partners import workspace
+    from apps.partners.team import MANAGER, LEVEL
+
     m, level = _membership(user)
     if m is None or not m.partner.is_onboarded:
         return {"answer": "Finish setting up your Partner profile first — then I can help with your business.", "items": [], "actions": []}
@@ -149,4 +156,5 @@ def answer(user, question: str) -> dict:
         learning.lesson_missed(lesson)
     return {"answer": "I can summarise today, find delays, show today’s queue, check low stock, tell a driver where to go next, and (for "
                       "managers) show earnings. Try “How’s today going?”", "items": [], "actions": [
-        {"label": "How’s today?", "prompt": "How's today going?"}, {"label": "Anything delayed?", "prompt": "Is anything delayed?"}]}
+        {"label": "How’s today?", "prompt": "How's today going?"}, {"label": "Anything delayed?", "prompt": "Is anything delayed?"}],
+            "outcome": "not_understood"}

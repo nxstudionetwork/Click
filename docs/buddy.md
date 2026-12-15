@@ -100,6 +100,15 @@ Buddy improves from how customers respond, without letting one customer teach it
   applies whether a person or Buddy approved it.
 - **People stay in charge:** a reviewer's rejection is never overridden by customers. A reviewer can withdraw anything
   Buddy learned, or bring back anything it retired; bringing one back resets its track record.
+- **Partner app ratings:** every member can rate a Partner Buddy answer 👍/👎 (with a reason). When a member rephrases
+  after a miss, the rephrasing is *suggested* for review in Business OS; partner phrasings never apply until a reviewer
+  approves them, and 👎 "didn't understand me" retires a taught one that keeps going wrong.
+- **Transparency:** when Buddy reads a customer's message with a learned phrasing, the reply says "I read this as …"
+  so the customer can 👎 it if that was wrong.
+- **Alerts:** Business OS raises an alert for people with `cx.buddy.view` when phrasings wait for review, when Buddy
+  retired one this week, or when it understood fewer than 80% of customers in the last 24 hours; each clears itself.
+- **Demand:** the Business OS assistant answers "What are customers asking for that we don't have?" from searches
+  that found nothing on Click.
 - **Partner app:** Partner Buddy's misses are counted too. A phrasing a reviewer teaches for the Partner app applies
   to partners only, never to customers.
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
 import { Button, TextField, useToast } from '@click/ui';
@@ -8,7 +9,7 @@ import { Card, Empty, LoadingRows, PageHeader, QueryError, Status, Tabs } from '
 type Lesson = {
   id: string; phrase: string; meaning: string; topic: string; misses: number; noResults: number; teachers: number;
   status: 'candidate' | 'approved' | 'rejected'; statusLabel: string; reviewedBy: string; lastSeenAt: string | null;
-  surface: 'customer' | 'partner'; autoApproved: boolean; applied: number; failed: number;
+  surface: 'customer' | 'partner'; autoApproved: boolean; applied: number; failed: number; rephrased: number;
 };
 type Learning = {
   days: number; canManage: boolean;
@@ -21,8 +22,10 @@ type Learning = {
   outcomes: { replies: number; answered: number; notUnderstood: number; noResult: number; understoodPct: number | null };
   review: Lesson[]; missed: Lesson[]; wanted: Lesson[]; approved: Lesson[]; retired: Lesson[];
   learning: { autoApproved: number; approved: number; retired: number; autoThreshold: number };
+  partner: { answers: number; notUnderstood: number; understoodPct: number | null; up: number; down: number; helpfulPct: number | null };
 };
 type Tab = 'review' | 'missed' | 'wanted' | 'feedback' | 'approved' | 'retired';
+const TABS: Tab[] = ['review', 'missed', 'wanted', 'feedback', 'approved', 'retired'];
 
 /**
  * How Buddy is doing, and what it is learning from customers. A phrasing that customers taught Buddy (they rephrased
@@ -31,7 +34,10 @@ type Tab = 'review' | 'missed' | 'wanted' | 'feedback' | 'approved' | 'retired';
  */
 export function BuddyLearningPage() {
   const [days, setDays] = useState('30');
-  const [tab, setTab] = useState<Tab>('review');
+  const [params, setParams] = useSearchParams();  // alerts and Buddy answers link straight to a tab (?tab=missed)
+  const asked = params.get('tab') as Tab | null;
+  const tab: Tab = asked && TABS.includes(asked) ? asked : 'review';
+  const setTab = (t: Tab) => setParams((p) => { p.set('tab', t); return p; }, { replace: true });
   const q = useQuery({ queryKey: ['os', 'buddy', 'learning', days], queryFn: () => buddyOs.get<Learning>('learning', { days }) });
   const d = q.data;
   return (
@@ -51,6 +57,15 @@ export function BuddyLearningPage() {
               <Metric label="Waiting for review" value={d.review.length} alert={d.review.length > 0} />
             </div>
           </Card>
+          {d.partner.answers > 0 && (
+            <Card flush title="Partner app Buddy">
+              <div className="metrics">
+                <Metric label="Answers to partners" value={d.partner.answers} />
+                <Metric label="Understood" value={d.partner.understoodPct === null ? '—' : `${d.partner.understoodPct}%`} alert={(d.partner.understoodPct ?? 100) < 80} />
+                <Metric label="Rated helpful" value={d.partner.helpfulPct === null ? '—' : `${d.partner.helpfulPct}%`} sub={`${d.partner.up} 👍 · ${d.partner.down} 👎`} />
+              </div>
+            </Card>
+          )}
           <Tabs value={tab} onChange={setTab} items={[
             { value: 'review', label: 'Learned phrasings', count: d.review.length }, { value: 'missed', label: 'Not understood', count: d.missed.length },
             { value: 'wanted', label: 'Asked for, not on Click', count: d.wanted.length }, { value: 'feedback', label: 'Feedback', count: d.feedback.down },
@@ -120,7 +135,9 @@ function ReviewItem({ l, canManage }: { l: Lesson; canManage: boolean }) {
   const [meaning, setMeaning] = useState(l.meaning);
   const decide = useDecide();
   return (
-    <Card title={<h2>“{l.phrase}”</h2>} actions={<Status value="pending" label={`${l.teachers} customer${l.teachers === 1 ? '' : 's'} taught this`} />}>
+    <Card title={<h2>“{l.phrase}”</h2>} actions={<Status value="pending" label={l.surface === 'partner'
+      ? `Partner app · rephrased ${l.rephrased} time${l.rephrased === 1 ? '' : 's'}`
+      : `${l.teachers} customer${l.teachers === 1 ? '' : 's'} taught this`} />}>
       <p className="muted small">Customers who said this then said what’s below, and Buddy understood. {l.misses > 0 && `Buddy missed it ${l.misses} time${l.misses === 1 ? '' : 's'}.`}
         {' '}Check it means the same thing — it changes how Buddy reads this phrase for everyone.</p>
       {canManage ? (

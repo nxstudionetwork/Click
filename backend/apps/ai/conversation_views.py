@@ -63,7 +63,7 @@ class ConversationDetailView(APIView):
 
     def get(self, request, pk):
         c = get_object_or_404(_own(request), pk=pk)
-        return Response({**conv_service.conversation_out(c), "messages": [conv_service.message_out(m) for m in c.messages.select_related("feedback")[:200]]})
+        return Response({**conv_service.conversation_out(c), "messages": [conv_service.message_out(m) for m in c.messages.select_related("feedback", "lesson")[:200]]})
 
     def patch(self, request, pk):
         c = get_object_or_404(_own(request), pk=pk)

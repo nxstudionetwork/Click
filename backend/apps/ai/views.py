@@ -137,4 +137,33 @@ class PartnerAssistantView(APIView):
             logger.exception("Partner Buddy failed")
             raise DomainError("Buddy couldn't answer right now. Please try again.", code="ai_error", status_code=502)
         logger.info("partner_buddy.query", extra={"user": str(request.user.pk), "denied": bool(out.get("denied"))})
+        from . import learning
+
+        outcome, lesson = out.pop("outcome", "answered"), out.pop("lesson", None)
+        rec = learning.partner_observe(request.user, s.validated_data["question"], outcome, lesson, denied=bool(out.get("denied")))
+        out["id"] = str(rec.id) if rec else None
         return Response(out)
+
+
+class PartnerFeedback(serializers.Serializer):
+    helpful = serializers.BooleanField()
+    reason = serializers.ChoiceField(choices=[r for r, _ in __import__("apps.ai.models", fromlist=["MessageFeedback"]).MessageFeedback.REASONS],
+                                     required=False, allow_blank=True)
+
+
+class PartnerAssistantFeedbackView(APIView):
+    """POST /partner/assistant/<id>/feedback {helpful, reason?} — a member rates one of their own Buddy answers."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        from django.shortcuts import get_object_or_404
+
+        from . import learning
+        from .models import PartnerAnswer
+
+        a = get_object_or_404(PartnerAnswer, pk=pk, user=request.user)
+        s = PartnerFeedback(data=request.data)
+        s.is_valid(raise_exception=True)
+        learning.partner_feedback(a, s.validated_data["helpful"], s.validated_data.get("reason", ""))
+        return Response({"helpful": a.helpful, "reason": a.reason})

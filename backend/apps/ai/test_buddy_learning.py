@@ -233,3 +233,88 @@ def test_partner_buddy_misses_reach_business_os_and_a_taught_phrasing_helps_part
     assert "I can summarise today" not in r["answer"] and r["answer"]
     # Partner phrasings never change how customers are read.
     assert "kitchen" in customer_chat()("kitchen vibe check")["content"].lower()
+
+
+# --- connected across Click ---------------------------------------------------------------------------------------
+
+def _partner_owner(email):
+    from apps.partners.models import PartnerStore
+    from apps.partners.test_home import make_partner
+    from conftest import make_store
+
+    partner, owner = make_partner("restaurant", email, available=True)
+    PartnerStore.objects.create(partner=partner, store=make_store(f"Kitchen {email}"))
+    return owner
+
+
+def test_partners_rate_answers_and_their_rephrasing_is_suggested_for_review_only(os_seed):
+    from apps.ai.learning import key
+    from apps.ai.models import PartnerAnswer
+
+    owner = _partner_owner("rate@buddy.test")
+    miss = owner.post("/api/v1/partner/assistant", {"question": "kitchen vibe check"}, format="json").json()
+    assert miss["id"] and "outcome" not in miss and "lesson" not in miss
+    ok = owner.post("/api/v1/partner/assistant", {"question": "How's today going?"}, format="json").json()
+    lesson = PhraseLesson.objects.get(surface="partner", key="kitchen vibe check")
+    assert lesson.status == "candidate" and lesson.meaning == "How's today going?" and lesson.rephrased == 1
+    # A suggestion only: partners aren't helped until a reviewer approves it.
+    assert "I can summarise today" in owner.post("/api/v1/partner/assistant", {"question": "kitchen vibe check"}, format="json").json()["answer"]
+    ops = signed_in("rahul.verma@click.dev")
+    data = ops.get("/api/v1/os/buddy/learning").json()
+    row = next(x for x in data["review"] if x["id"] == str(lesson.id))
+    assert row["surface"] == "partner" and row["rephrased"] == 1
+    assert data["partner"]["answers"] == 3 and data["partner"]["notUnderstood"] == 2
+
+    # Ratings: only on your own answers; 👎 "didn't understand me" counts as a miss.
+    r = owner.post(f"/api/v1/partner/assistant/{ok['id']}/feedback", {"helpful": False, "reason": "misunderstood"}, format="json")
+    assert r.status_code == 200 and r.json() == {"helpful": False, "reason": "misunderstood"}
+    assert PhraseLesson.objects.get(surface="partner", key=key("How's today going?")).misses == 1
+    assert PartnerAnswer.objects.get(pk=ok["id"]).helpful is False
+    other = _partner_owner("other@buddy.test")
+    assert other.post(f"/api/v1/partner/assistant/{ok['id']}/feedback", {"helpful": True}, format="json").status_code == 404
+    assert ops.get("/api/v1/os/buddy/learning").json()["partner"]["down"] == 1
+
+
+def test_partner_feedback_retires_a_taught_phrasing_that_reads_partners_wrong(os_seed):
+    owner = _partner_owner("retire@buddy.test")
+    owner.post("/api/v1/partner/assistant", {"question": "kitchen vibe check"}, format="json")
+    lesson = PhraseLesson.objects.get(surface="partner", key="kitchen vibe check")
+    signed_in("rahul.verma@click.dev").post(f"/api/v1/os/buddy/lessons/{lesson.id}", {"decision": "approve", "meaning": "How's today going?"},
+                                            format="json")
+    for _ in range(2):
+        a = owner.post("/api/v1/partner/assistant", {"question": "kitchen vibe check"}, format="json").json()
+        owner.post(f"/api/v1/partner/assistant/{a['id']}/feedback", {"helpful": False, "reason": "misunderstood"}, format="json")
+    lesson.refresh_from_db()
+    assert lesson.status == "rejected" and lesson.reviewed_by.startswith("Buddy — stopped")
+
+
+def test_customers_see_when_buddy_used_a_learned_phrasing(chat):
+    first = chat(MISS)
+    assert first["readAs"] is None
+    chat("What can you do?")
+    m = chat(MISS)
+    assert m["readAs"] and "what can you do" in m["readAs"].lower()
+
+
+def test_reviewers_are_alerted_and_the_alert_clears_itself(os_seed, chat):
+    from apps.workspace import alerts
+
+    fn = alerts.DETECTORS["buddy.learning"].fn
+    assert fn(None) == []
+    chat(MISS)
+    chat("What can you do?")
+    found = fn(None)
+    assert [f.subject for f in found] == ["review"] and "waiting for review" in found[0].title and found[0].link == "/buddy"
+    lesson = PhraseLesson.objects.get(key=MISS)
+    signed_in("rahul.verma@click.dev").post(f"/api/v1/os/buddy/lessons/{lesson.id}", {"decision": "approve"}, format="json")
+    assert fn(None) == []
+
+
+def test_business_os_can_ask_what_customers_want_that_click_lacks(os_seed, chat):
+    chat("zzqx widgets")
+    r = signed_in("rahul.verma@click.dev").post("/api/v1/os/ai", {"question": "What are customers asking for that we don't have?"},
+                                                format="json").json()
+    assert r["tool"] == "demand" and "zzqx widgets" in r["answer"], r
+    r = signed_in("divya.patel@click.dev").post("/api/v1/os/ai", {"question": "What are customers asking for that we don't have?"},
+                                                format="json").json()
+    assert r.get("denied") is True

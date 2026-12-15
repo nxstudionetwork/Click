@@ -158,7 +158,8 @@ def _observe(conv, prev_user, prev_assistant, understood, outcome, topic):
     if lesson.status == PhraseLesson.Status.CANDIDATE or not lesson.meaning:
         lesson.meaning, lesson.topic = understood[:MAX_PHRASE], topic[:30]
     lesson.last_seen_at = now
-    lesson.save(update_fields=["meaning", "topic", "last_seen_at", "updated_at"])
+    lesson.rephrased += 1
+    lesson.save(update_fields=["meaning", "topic", "last_seen_at", "rephrased", "updated_at"])
     try:
         with transaction.atomic():
             t, created = PhraseLessonTeacher.objects.get_or_create(lesson=lesson, customer=conv.customer,
@@ -170,6 +171,46 @@ def _observe(conv, prev_user, prev_assistant, understood, outcome, topic):
     except IntegrityError:  # pragma: no cover - a concurrent duplicate
         pass
     _maybe_auto_approve(lesson)
+
+
+# --- Partner Buddy --------------------------------------------------------------------------------------------
+
+def partner_observe(user, question: str, outcome: str, lesson: PhraseLesson | None, denied: bool = False):
+    """Record a Partner Buddy answer (for ratings) and learn from rephrasing. A partner's rephrasing only *suggests* a
+    meaning for review in Business OS — partner phrasings never apply until a reviewer approves them."""
+    from .conversation import redact
+    from .models import PartnerAnswer
+
+    q = redact(question)[:300]
+    try:
+        with transaction.atomic():
+            prev = PartnerAnswer.objects.filter(user=user, created_at__gte=timezone.now() - REPHRASE_WINDOW).first()
+            a = PartnerAnswer.objects.create(user=user, question=q, lesson=lesson, outcome="denied" if denied else outcome)
+            missed = prev is not None and (prev.outcome == "not_understood" or (prev.helpful is False and prev.reason == "misunderstood"))
+            kb, k = key(prev.question) if prev else "", key(q)
+            if outcome == "answered" and not denied and missed and _teachable(kb) and kb != k and k:
+                ls, _ = PhraseLesson.objects.get_or_create(surface="partner", key=kb, defaults={"phrase": prev.question[:MAX_PHRASE]})
+                if ls.status == PhraseLesson.Status.CANDIDATE:
+                    ls.meaning = q[:MAX_PHRASE]
+                ls.rephrased += 1
+                ls.last_seen_at = timezone.now()
+                ls.save(update_fields=["meaning", "rephrased", "last_seen_at", "updated_at"])
+            return a
+    except Exception:  # pragma: no cover - learning must never break an answer
+        import logging
+
+        logging.getLogger(__name__).exception("Partner Buddy learning failed")
+        return None
+
+
+def partner_feedback(answer, helpful: bool, reason: str = ""):
+    answer.helpful, answer.reason = helpful, (reason if not helpful else "")
+    answer.save(update_fields=["helpful", "reason", "updated_at"])
+    if not helpful and reason in ("misunderstood", "wrong_info") and answer.lesson_id:
+        lesson_missed(answer.lesson)
+    if not helpful and reason == "misunderstood" and not answer.lesson_id:
+        record_miss(answer.question, "not_understood", surface="partner")
+    return answer
 
 
 # --- feedback ---------------------------------------------------------------------------------------------------

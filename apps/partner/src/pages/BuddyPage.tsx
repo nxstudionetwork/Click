@@ -8,6 +8,36 @@ import { api } from '../lib/api';
 
 type Turn = { id: number; q: string; a?: PartnerBuddyAnswer; error?: string };
 
+const REASONS = [{ key: 'misunderstood', label: 'Didn’t understand me' }, { key: 'wrong_info', label: 'Wrong information' },
+  { key: 'not_helpful', label: 'Not helpful' }] as const;
+
+/** 👍/👎 on an answer. A 👎 “didn’t understand me” teaches Buddy: say it another way next and the rephrasing is
+ *  suggested to Click’s reviewers. Nothing changes for other partners until a reviewer approves it. */
+function Rate({ id }: { id: string }) {
+  const [state, setState] = useState<{ helpful: boolean; reason: string } | null>(null);
+  const [why, setWhy] = useState(false);
+  const [error, setError] = useState(false);
+  const send = async (helpful: boolean, reason: '' | (typeof REASONS)[number]['key'] = '') => {
+    setError(false);
+    try {
+      const r = await api.account.rateAssistant(id, { helpful, reason });
+      setState({ helpful: r.helpful ?? helpful, reason: r.reason });
+      setWhy(false);
+    } catch { setError(true); }
+  };
+  return (
+    <div className="work__actions" role="group" aria-label="Rate this answer">
+      <button type="button" className={`btn btn--sm ${state?.helpful === true ? 'btn--primary' : 'btn--outline'}`} aria-pressed={state?.helpful === true}
+        aria-label="Helpful" onClick={() => void send(true)}>👍</button>
+      <button type="button" className={`btn btn--sm ${state?.helpful === false ? 'btn--primary' : 'btn--outline'}`} aria-pressed={state?.helpful === false}
+        aria-label="Not helpful" onClick={() => setWhy((w) => !w)}>👎</button>
+      {why && REASONS.map((r) => <button key={r.key} type="button" className="btn btn--outline btn--sm" onClick={() => void send(false, r.key)}>{r.label}</button>)}
+      {state && !why && <span className="small muted">{state.helpful ? 'Thanks!' : state.reason === 'misunderstood' ? 'Got it — ask it another way and I’ll learn.' : 'Thanks — noted.'}</span>}
+      {error && <span className="small mod__note--error" role="alert">Couldn’t save that. Try again.</span>}
+    </div>
+  );
+}
+
 const QUICK = ['How’s today going?', 'Is anything delayed?', 'Show me today’s bookings', 'Which products are running low?', 'Where should I go next?'];
 
 /**
@@ -70,6 +100,7 @@ export function BuddyPage() {
                       ? <button key={i} type="button" className="btn btn--outline btn--sm" onClick={() => nav(x.path)}>{x.label}</button>
                       : <button key={i} type="button" className="btn btn--outline btn--sm" onClick={() => void send(x.prompt)}>{x.label}</button>)}</div>
                   )}
+                  {t.a.id && !t.a.denied && <Rate id={t.a.id} />}
                 </section>
               ) : t.error ? (
                 <p className="mod__note mod__note--error" role="alert">{t.error} <button type="button" className="btn btn--outline btn--sm" onClick={() => void send(t.q)}>Retry</button></p>

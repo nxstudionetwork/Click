@@ -34,7 +34,7 @@ def lesson_out(x: PhraseLesson) -> dict:
     return {"id": str(x.id), "phrase": x.phrase, "meaning": x.meaning, "topic": x.topic, "misses": x.misses, "no_results": x.no_results,
             "teachers": x.n_teachers if hasattr(x, "n_teachers") else x.teachers.count(), "status": x.status,
             "status_label": x.get_status_display(), "reviewed_by": x.reviewed_by,
-            "surface": x.surface, "auto_approved": x.auto_approved, "applied": x.applied, "failed": x.failed,
+            "surface": x.surface, "auto_approved": x.auto_approved, "applied": x.applied, "failed": x.failed, "rephrased": x.rephrased,
             "last_seen_at": x.last_seen_at.isoformat() if x.last_seen_at else None}
 
 
@@ -61,7 +61,9 @@ def summary(days: int = 30) -> dict:
         "outcomes": {"replies": total, "answered": outcomes.get("answered", 0), "not_understood": outcomes.get("not_understood", 0),
                      "no_result": outcomes.get("no_result", 0),
                      "understood_pct": round((total - outcomes.get("not_understood", 0)) * 100 / total) if total else None},
-        "review": [lesson_out(x) for x in lessons.filter(status=PhraseLesson.Status.CANDIDATE).exclude(meaning="").order_by("-n_teachers", "-last_seen_at")[:30]],
+        "partner": _partner(since),
+        "review": [lesson_out(x) for x in lessons.filter(status=PhraseLesson.Status.CANDIDATE).exclude(meaning="")
+                   .order_by("-n_teachers", "-rephrased", "-last_seen_at")[:30]],
         "missed": [lesson_out(x) for x in lessons.filter(meaning="", misses__gt=0).order_by("-misses")[:15]],
         "wanted": [lesson_out(x) for x in lessons.filter(no_results__gt=0).order_by("-no_results")[:15]],
         "approved": [lesson_out(x) for x in lessons.filter(status=PhraseLesson.Status.APPROVED).order_by("-reviewed_at")[:30]],
@@ -71,6 +73,18 @@ def summary(days: int = 30) -> dict:
                      "retired": lessons.filter(status=PhraseLesson.Status.REJECTED, reviewed_by__startswith="Buddy").count(),
                      "auto_threshold": AUTO_TEACHERS},
     }
+
+
+def _partner(since) -> dict:
+    """Partner Buddy: how often it understood members, and how they rated it. Members aren't identified."""
+    from .models import PartnerAnswer
+
+    qs = PartnerAnswer.objects.filter(created_at__gte=since)
+    agg = qs.aggregate(n=Count("id"), missed=Count("id", filter=Q(outcome="not_understood")),
+                       up=Count("id", filter=Q(helpful=True)), down=Count("id", filter=Q(helpful=False)))
+    n, up, down = agg["n"], agg["up"], agg["down"]
+    return {"answers": n, "not_understood": agg["missed"], "understood_pct": round((n - agg["missed"]) * 100 / n) if n else None,
+            "up": up, "down": down, "helpful_pct": round(up * 100 / (up + down)) if up + down else None}
 
 
 class LearningView(OSView):
@@ -112,3 +126,39 @@ class LessonView(OSView):
         record(request, f"cx.buddy.lesson.{s.validated_data['decision']}", category="data", module="cx", resource=lesson,
                resource_label=lesson.phrase[:80], old=old, new={"status": lesson.status, "meaning": lesson.meaning})
         return Response(lesson_out(lesson))
+
+
+# --- Alerts for reviewers (Home → Alerts, for people with cx.buddy.view; they resolve themselves) ---------------
+def register_alerts() -> None:
+    from decimal import Decimal
+
+    from apps.workspace import alerts
+
+    if "buddy.learning" in alerts.DETECTORS:
+        return
+
+    @alerts.detector("buddy.learning", category="support", source="Buddy", permission="cx.buddy.view")
+    def _buddy_learning(org):
+        found = []
+        waiting = PhraseLesson.objects.filter(status=PhraseLesson.Status.CANDIDATE).exclude(meaning="").count()
+        if waiting:
+            found.append(alerts.Found("review", "medium" if waiting >= 10 else "low",
+                                      f"{waiting} phrasing{'s' if waiting != 1 else ''} Buddy learned {'are' if waiting != 1 else 'is'} waiting for review",
+                                      link="/buddy", action="Approve the ones that read customers right; reject the rest.", metric=Decimal(waiting)))
+        week = timezone.now() - timedelta(days=7)
+        retired = PhraseLesson.objects.filter(status=PhraseLesson.Status.REJECTED, reviewed_by__startswith="Buddy", reviewed_at__gte=week).count()
+        if retired:
+            found.append(alerts.Found("retired", "low", f"Buddy stopped using {retired} learned phrasing{'s' if retired != 1 else ''} this week",
+                                      detail="They kept reading customers wrong.", link="/buddy?tab=retired",
+                                      action="Check them; correct the meaning and bring back any worth keeping.", metric=Decimal(retired)))
+        day = timezone.now() - timedelta(hours=24)
+        replies = ConversationMessage.objects.filter(role="assistant", created_at__gte=day)
+        n = replies.count()
+        if n >= 20:
+            missed = replies.filter(outcome="not_understood").count()
+            pct = round((n - missed) * 100 / n)
+            if pct < 80:
+                found.append(alerts.Found("understanding", "high" if pct < 60 else "medium", f"Buddy understood only {pct}% of customers in the last 24 hours",
+                                          detail=f"{missed} of {n} replies didn’t understand the customer.", link="/buddy?tab=missed",
+                                          action="Teach Buddy the most common phrasings it missed.", metric=Decimal(pct)))
+        return found

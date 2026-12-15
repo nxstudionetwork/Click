@@ -111,7 +111,9 @@ def _context(customer, language: str) -> AIContext:
 
 def message_out(m: ConversationMessage) -> dict:
     return {"id": str(m.id), "role": m.role, "content": m.content, "cards": m.cards, "actions": m.actions, "attachment": m.attachment,
-            "via_voice": m.via_voice, "created_at": m.created_at.isoformat(), "feedback": _feedback_of(m)}
+            "via_voice": m.via_voice, "created_at": m.created_at.isoformat(), "feedback": _feedback_of(m),
+            # When Buddy read the customer's message with a learned phrasing, say so — they can 👎 it if it's wrong.
+            "read_as": m.lesson.meaning if m.role == "assistant" and m.lesson_id and m.lesson else None}
 
 
 def _feedback_of(m: ConversationMessage) -> dict | None:
