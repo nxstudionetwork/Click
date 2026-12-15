@@ -44,7 +44,6 @@ logger = logging.getLogger(__name__)
 
 ACCESS_TYPES = {"employee", "administrator", "partner", "other"}
 FLOW_TTL, MFA_TTL, INVITE_TTL = 600, 300, 7 * 24 * 3600
-_DUMMY_HASH = make_password("click-os-timing-equaliser")
 GENERIC = "Those sign-in details didn’t work. Check them and try again."
 
 

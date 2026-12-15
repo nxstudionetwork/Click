@@ -364,3 +364,25 @@ class PartnerSettings(BaseModel):
     email_summary = models.BooleanField(default=False, help_text="Weekly summary email to the business email.")
     sound = models.BooleanField(default=True, help_text="Play a sound for new work while the app is open.")
     language = models.CharField(max_length=8, default="en")
+
+
+class PartnerConsent(BaseModel):
+    """A partner's acceptance of a legal document (Partner Terms, Partner Privacy Notice) at a specific version: who,
+    when and from where. Kept as evidence of consent (DPDP Act 2023 s.6) and of the contract; never edited or deleted
+    by the partner. A new version needs a new acceptance."""
+
+    class Document(models.TextChoices):
+        PARTNER_TERMS = "partner_terms", "Click Partner Terms"
+        PARTNER_PRIVACY = "partner_privacy", "Partner Privacy Notice"
+
+    partner = models.ForeignKey(Partner, on_delete=models.PROTECT, related_name="consents")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    document = models.CharField(max_length=20, choices=Document.choices)
+    version = models.CharField(max_length=20)
+    accepted_at = models.DateTimeField()
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["-accepted_at"]
+        constraints = [models.UniqueConstraint(fields=["partner", "document", "version"], name="partners_consent_once_per_version")]

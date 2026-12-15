@@ -204,7 +204,7 @@ def complete_onboarding(api, ptype="food", category="restaurant"):
     assert r.status_code == 200, r.content
     r = api.patch("/api/v1/partner/onboarding/location", LOCATION)
     assert r.status_code == 200, r.content
-    r = api.post("/api/v1/partner/onboarding/submit")
+    r = api.post("/api/v1/partner/onboarding/submit", {"acceptTerms": True}, format="json")
     assert r.status_code == 200, r.content
     return r.json()["partner"]
 
@@ -212,7 +212,8 @@ def complete_onboarding(api, ptype="food", category="restaurant"):
 def test_new_partner_has_no_partner_yet(api):
     authed(api)
     r = api.get("/api/v1/partner/me")
-    assert r.status_code == 200 and r.json() == {"partner": None, "onboardingStep": "category", "membership": None}
+    assert r.status_code == 200 and {k: v for k, v in r.json().items() if k != "legal"} == {"partner": None, "onboardingStep": "category", "membership": None}
+    assert r.json()["legal"]["accepted"] is False
 
 
 def test_partner_endpoints_require_authentication(api):
@@ -297,7 +298,7 @@ def test_submit_requires_all_steps(api):
     authed(api)
     assert api.post("/api/v1/partner/onboarding/submit").status_code == 404
     api.post("/api/v1/partner/onboarding/category", {"partnerType": "food", "category": "restaurant"})
-    r = api.post("/api/v1/partner/onboarding/submit")
+    r = api.post("/api/v1/partner/onboarding/submit", {"acceptTerms": True}, format="json")
     assert r.status_code == 400 and r.json()["error"]["code"] == "onboarding_incomplete"
     assert set(r.json()["error"]["details"]) == {"profile", "location"}
     assert Partner.objects.get().partner_code is None

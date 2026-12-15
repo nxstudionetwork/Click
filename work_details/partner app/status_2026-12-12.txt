@@ -1,0 +1,93 @@
+CLICK PARTNER APP — STATUS 2026-12-12
+=====================================
+
+WHAT CHANGED THIS ROUND
+-----------------------
+1. Loading speed (Partner app + API)
+   - The fixed 1.8 s splash and the cut to the first page are gone. The start screen now shows only while the session
+     is being restored, with no minimum time, and fades out (0.3 s) over the first page.
+   - Start screen uses photos again: Logo, tagline, a rotating reel of the businesses on Click Partner (drivers,
+     restaurants, groceries, shops, pharmacies, parcel). The first photo is preloaded in index.html at the size the
+     screen actually uses, so it paints right away. On very short screens (landscape phones) the reel is hidden.
+   - After 3 s the screen says "Still connecting to Click…" instead of looking frozen.
+   - index.html paints a plain "Click Partner" screen before any JavaScript loads.
+   - API: removed an unused password hash that cost about 3 s on every server start (access/auth_views.py), and
+     routes now load when the server starts (config/wsgi.py), so the first request isn't slow.
+
+2. Business OS oversight of the Partner app (OS is in charge; gated by OS login and permissions)
+   New in Business OS → Partners & Suppliers → "Partner App":
+   - Partner accounts (/partners/accounts): every Partner App business with counts (waiting for review, documents
+     to check, open support requests, profile changes waiting, online now), filters, search by name/code/city/phone.
+   - Partner 360 (click a row): business details, address, reviews, customer listings and whether customers can see
+     each, documents, team (phones masked), support requests, profile/payout changes, status history.
+     Actions:
+       Approve / reject verification      partners.verification.approve / .reject (rejection needs a reason)
+       Verify / reject each document      partners.verification.approve (rejection needs a reason)
+       Activate / suspend / reactivate /  partners.lifecycle.approve (suspend and close need a reason the partner
+       close the account                  sees; suspending takes their listings off the Customer App at once)
+       Connect a missing listing;         partners.partner.edit
+       list / unlist a hotel or events
+       profile after inspection
+   - Partner support requests (/partners/support): reply, or reply and resolve. The reply appears in the Partner app
+     and as a notification. Needs cx.ticket.view/edit or partners.case.view/manage.
+   - Who has it: Partner Manager (everything), Operations Manager (view + support replies, no suspensions),
+     OS Admin by its own grants. External partner OS logins only ever resolve to their own business and don't see
+     this section. Every decision is written to the audit log.
+   - Profile and payout changes keep going to the OS Approvals inbox (already in place).
+
+FILES
+-----
+backend/apps/partners/os_accounts.py (new)       views + logic for the OS screens above
+backend/apps/partners/test_os_accounts.py (new)  2 end-to-end tests (review → approve → suspend → reactivate;
+                                                 support reply reaches the partner; permission denials)
+backend/apps/workspace/urls.py                   mounts /api/v1/os/partners/accounts* and /partners/support*
+backend/apps/relationships/views.py              "Partner App" section in the OS Partners menu
+apps/business-os/src/pages/partners/accounts.tsx (new), apps/business-os/src/App.tsx (routes)
+apps/partner/src/pages/BootScreen.tsx, src/App.tsx, src/styles/partner.css, index.html
+apps/partner/src/pages/Splash.tsx (removed; replaced by BootScreen)
+backend/apps/access/auth_views.py, backend/config/wsgi.py (start-up speed)
+
+CHECKS
+------
+- Backend: new OS tests pass (2/2); partners + relationships + support suites: see the summary in chat.
+- Partner app: typecheck OK; 36 tests (one Home test timed out once while the machine was busy, then passed 5/5
+  on its own).
+- Business OS: typecheck OK.
+
+NEEDED FROM YOU (unchanged, still blocking launch)
+--------------------------------------------------
+- WhatsApp/SMS OTP provider account + keys (in environment variables, never in code).
+- Razorpay keys + webhook secret (next phase).
+- Hosting, production database, domain, media storage (S3-compatible) and HTTPS.
+- Launch city, commission and fee rates per partner type, settlement cycle.
+- Legal: terms, privacy policy, grievance officer name/email/phone, GST and company details for invoices.
+- Support phone/email shown to partners; reviewed Hindi and Telugu wording.
+- Real OS staff accounts (replace dev personas) with two-step verification turned on.
+
+SUGGESTIONS
+-----------
+- Turn on two-step verification for every Partner Manager before launch (suspension powers).
+- Add a second-person check for "close account" (today one Partner Manager can close; suspension is reversible).
+- Hotel and events listings stay hidden until a Partner Manager lists them; inspect photos/rates first.
+- Run `python manage.py connect_partner_listings --dry-run` on production data once, then without --dry-run.
+
+UPDATE 2026-12-15 — LEGAL & DATA PROTECTION
+-------------------------------------------
+- Creating a Partner ID now needs a ticked "I agree to the Click Partner Terms and Privacy Notice" box. The acceptance
+  is stored per document version with date, time, IP and browser (PartnerConsent, migration partners 0008). A new
+  version of the terms asks again (Settings → Privacy & legal shows it; only the owner can accept).
+- Settings → Privacy & legal (owner): download a copy of the business's data (bank and document numbers stay masked;
+  nothing from other businesses), and ask Click to close the account (one open request; it reaches OS → Partner
+  support requests; nothing is deleted until Click checks orders and payouts, which the law requires us to keep).
+- Login page: "Partner Terms" and "Privacy Notice" are now real links (website /terms and /privacy, VITE_WEBSITE_URL).
+- New endpoints: GET/POST /partner/legal, GET /partner/account/my-data (no-store), POST /partner/account/close.
+- Legal tests (backend/apps/partners/test_legal.py, 8): terms required and recorded once per version; re-ask on new
+  version; data copy is own-business-only and masked; staff can't download/accept/close; closure request; grievance
+  officer never invented / shown when configured; sign-in required everywhere; refresh token only in httpOnly cookie.
+
+STILL NEEDED FROM YOU (legal)
+- A lawyer-written "Click Partner Terms" and partner privacy notice. The website's /terms and /privacy today are the
+  customer documents; partners are told they agree to partner terms that do not exist as a separate document yet.
+  When you have them, publish them and raise TERMS_VERSION / PRIVACY_VERSION in backend/apps/partners/legal.py.
+- Grievance officer name, email and phone (CLICK_GRIEVANCE_OFFICER / _EMAIL / _PHONE).
+- How long to keep payout, invoice and tax records after closure (your CA / lawyer).

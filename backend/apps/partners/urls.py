@@ -149,6 +149,10 @@ urlpatterns = [
     path("team/<uuid:pk>", views.TeamMemberView.as_view(), name="partner-team-member"),
     # Verification documents (every partner type)
     path("documents", views.DocumentsView.as_view(), name="partner-documents"),
+    # Legal: terms acceptance, the owner's copy of their data, account closure request
+    path("legal", views.LegalView.as_view(), name="partner-legal"),
+    path("account/my-data", views.MyDataView.as_view(), name="partner-my-data"),
+    path("account/close", views.CloseAccountView.as_view(), name="partner-account-close"),
     path("dev-login", views.DevPartnerLoginView.as_view(), name="partner-dev-login"),  # 404 unless DEBUG
 ]
 
@@ -163,7 +167,7 @@ ACCESS: dict[str, tuple[str, str]] = {
     "partner-notifications": (_S, _S), "partner-assistant": (_S, _S), "partner-assistant-feedback": (_S, _S), "partner-notifications-read-all": (_S, _S), "partner-notification-read": (_S, _S),
     "partner-availability": (_S, _M), "partner-earnings": (_M, _M), "partner-activity": (_M, _M),
     "partner-settings": (_M, _O), "partner-team": (_M, _M), "partner-reviews": (_M, _M),
-    "partner-support-requests": (_M, _M), "partner-support-request": (_M, _M), "partner-team-member": (_M, _M),
+    "partner-legal": (_S, _O), "partner-support-requests": (_M, _M), "partner-support-request": (_M, _M), "partner-team-member": (_M, _M),
     # restaurant
     **{n: (_S, _M) for n in ("partner-restaurant-menu", "partner-restaurant-categories", "partner-restaurant-categories-order",
                             "partner-restaurant-category", "partner-restaurant-items", "partner-restaurant-items-order",

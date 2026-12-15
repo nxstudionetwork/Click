@@ -5,11 +5,12 @@ authentication, permission engine, error envelope and pagination (see apps/acces
 
 from django.urls import include, path
 
+from apps.partners import os_accounts as partner_accounts
 from apps.access import admin_views as adm
+from apps.ai import os_views as buddy_os
 from apps.access import auth_views as auth
 from apps.audit import views as audit_views
 from apps.organization import views as org
-from apps.ai import os_views as buddy_os
 from apps.workflows import views as wf
 
 from apps.documents import views as docs
@@ -101,6 +102,12 @@ urlpatterns = [
     path("procurement/", include(procurement_urls)),
     path("inventory/", include(inventory_urls)),
     path("supply-chain/", include(supply_chain_urls)),
+    path("partners/accounts", partner_accounts.AccountsView.as_view(), name="os-partner-accounts"),
+    path("partners/accounts/summary", partner_accounts.SummaryView.as_view(), name="os-partner-accounts-summary"),
+    path("partners/accounts/<uuid:pk>", partner_accounts.AccountDetailView.as_view(), name="os-partner-account"),
+    path("partners/accounts/<uuid:pk>/<slug:action>", partner_accounts.AccountDetailView.as_view(), name="os-partner-account-action"),
+    path("partners/support", partner_accounts.SupportListView.as_view(), name="os-partner-support"),
+    path("partners/support/<uuid:pk>", partner_accounts.SupportDetailView.as_view(), name="os-partner-support-detail"),
     path("partners/", include(relationships_urls)),
     path("sales/", include(sales_urls)),
     path("crm/", include(crm_urls)),

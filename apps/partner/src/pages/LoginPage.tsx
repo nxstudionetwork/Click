@@ -9,6 +9,7 @@ import { phoneFlow } from '../session/phoneFlow';
 import { usePartnerSession } from '../session/PartnerSession';
 import { DevPartnerLogin } from '../dev/DevPartnerLogin';
 
+const WEBSITE = ((import.meta.env.VITE_WEBSITE_URL as string | undefined) ?? 'http://localhost:5178').replace(/\/$/, '');
 export function LoginPage() {
   const navigate = useNavigate();
   const { bootError, retryBoot } = usePartnerSession();
@@ -67,7 +68,7 @@ export function LoginPage() {
             {pending ? 'Sending code…' : 'Continue'}
           </Button>
           <p className="legal small muted">
-            By continuing, you agree to Click’s Partner Terms and acknowledge the Privacy Policy. Standard SMS rates may apply.
+            By continuing, you agree to Click’s <a href={`${WEBSITE}/terms`} target="_blank" rel="noreferrer">Partner Terms</a> and acknowledge the <a href={`${WEBSITE}/privacy`} target="_blank" rel="noreferrer">Privacy Notice</a>. Standard SMS rates may apply.
           </p>
           <ul className="auth__trust small" aria-label="Why partners trust Click">
             <li><Icon name="shield" size={16} /> Your number is verified securely by SMS</li>

@@ -24,6 +24,9 @@ from .models import (ComplianceDocument, ComplianceRule, Contact, CorrectiveActi
 
 NAV = [
     ("overview", "Overview", [("home", "Command center", "/partners", None), ("risk", "Risk & flags", "/partners/risk", "partners.risk.view")]),
+    ("partner_app", "Partner App", [("accounts", "Partner accounts", "/partners/accounts", "partners.partner.view"),
+                                    ("verify", "Waiting for review", "/partners/accounts?status=attention", "partners.verification.approve"),
+                                    ("support", "Partner support requests", "/partners/support", "cx.ticket.view|partners.case.view|cx.ticket.edit")]),
     ("directory", "Directory", [("orgs", "Organizations", "/partners/organizations", "partners.organization.view"),
                                 ("partners", "Partners", "/partners/relationships?side=partner", "partners.organization.view"),
                                 ("suppliers", "Suppliers", "/partners/relationships?side=supplier", "partners.organization.view"),
@@ -67,8 +70,9 @@ def rel_row(r: Relationship):
 class NavView(FinView):
     def get(self, request):
         ctx = self.authz
+        external = ctx.kind == "partner"  # partner logins use the Partner App, not Click's oversight screens
         return Response({"sections": [{"key": k, "label": lbl, "items": vis} for k, lbl, items in NAV
-                                      if (vis := [{"key": a, "label": b, "path": c} for a, b, c, perm in items if _allowed(ctx, perm) and not (
+                                      if not (external and k == "partner_app") and (vis := [{"key": a, "label": b, "path": c} for a, b, c, perm in items if _allowed(ctx, perm) and not (
                                           a == "home" and not ctx.has("partners.organization.view"))])]})
 
 

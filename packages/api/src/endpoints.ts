@@ -193,7 +193,7 @@ export const partnerApi = (http: HttpClient) => ({
     http.request<PartnerState>('/partner/onboarding/profile', { method: 'PATCH', body: input }),
   saveLocation: (input: PartnerLocationInput) =>
     http.request<PartnerState>('/partner/onboarding/location', { method: 'PATCH', body: input }),
-  submit: () => http.request<PartnerState>('/partner/onboarding/submit', { method: 'POST' }),
+  submit: (acceptTerms: boolean) => http.request<PartnerState>('/partner/onboarding/submit', { method: 'POST', body: { acceptTerms } }),
   // Partner Home / operations
   home: () => http.request<PartnerHome>('/partner/home'),
   setAvailability: (available: boolean) =>

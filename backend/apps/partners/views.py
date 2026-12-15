@@ -43,7 +43,10 @@ class PartnerView(APIView):
         membership = None
         if m is not None and m.partner_id == partner.pk:
             membership = {"role": m.role, "label": ROLE_LABELS[m.role][0], "level": LEVEL[m.role]}
-        return Response({"partner": data, "onboardingStep": services.onboarding_step(partner), "membership": membership})
+        from . import legal
+
+        return Response({"partner": data, "onboardingStep": services.onboarding_step(partner), "membership": membership,
+                         "legal": legal.state(partner)})
 
 
 class PartnerMeView(PartnerView):
@@ -79,7 +82,21 @@ class LocationView(OnboardingView):
 
 class SubmitView(OnboardingView):
     def post(self, request):
-        return self.partner_response(services.submit(request.user))
+        """Creating the Partner ID is when the business enters the contract: the Partner Terms and Privacy Notice must
+        be accepted here (recorded with time and IP), unless this exact version was accepted already."""
+        from apps.core.api.exceptions import DomainError
+
+        from . import legal
+
+        current = services.owned_partner(request.user)
+        accepted = bool(isinstance(request.data, dict) and request.data.get("accept_terms") is True)
+        if current is not None and not current.is_onboarded and not accepted and not legal.state(current)["accepted"]:
+            raise DomainError("Accept the Click Partner Terms and Privacy Notice to continue.", code="terms_required",
+                              details={"fields": {"acceptTerms": ["Required."]}})
+        partner = services.submit(request.user)
+        if accepted and partner is not None:
+            legal.accept(partner, request.user, request)
+        return self.partner_response(partner)
 
 
 # --- Partner Home / operations ---------------------------------------------------------------------------------
@@ -430,3 +447,45 @@ class SupportRequestView(AccountView):
         from . import support
 
         return Response(support.close(_onboarded_partner(request), pk))
+
+
+class LegalView(PartnerView):
+    """GET /partner/legal — current document versions and whether this business accepted them. POST — accept (owner)."""
+
+    def get(self, request):
+        from . import legal
+
+        return Response(legal.state(services.owned_partner(request.user)))
+
+    def post(self, request):
+        from . import legal
+
+        partner = _onboarded_partner(request)
+        legal.require_owner(partner, request.user)
+        if not (isinstance(request.data, dict) and request.data.get("accept") is True):
+            from apps.core.api.exceptions import DomainError
+
+            raise DomainError("Tick the box to accept.", code="invalid_request", details={"fields": {"accept": ["Required."]}})
+        legal.accept(partner, request.user, request)
+        return Response(legal.state(partner))
+
+
+class MyDataView(PartnerView):
+    """GET /partner/account/my-data — a copy of everything Click holds about this business (owner only)."""
+
+    def get(self, request):
+        from . import legal
+
+        resp = Response(legal.my_data(_onboarded_partner(request), request.user))
+        resp["Cache-Control"] = "no-store"
+        return resp
+
+
+class CloseAccountView(PartnerView):
+    """POST /partner/account/close {reason} — ask Click to close the business account and delete personal data."""
+
+    def post(self, request):
+        from . import legal
+
+        reason = str(request.data.get("reason", "")) if isinstance(request.data, dict) else ""
+        return Response(legal.request_closure(_onboarded_partner(request), request.user, reason), status=201)

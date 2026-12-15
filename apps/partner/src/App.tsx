@@ -4,11 +4,10 @@ import { ErrorState } from '@click/ui';
 import type { OnboardingStep } from '@click/api';
 import { AppShell } from './components/AppShell';
 import { PageLoader } from './components/OnboardingLayout';
-import { useReducedMotion } from './components/useReducedMotion';
 import { canOpen } from './lib/access';
 import { apiMessage } from './lib/format';
 import { LoginPage } from './pages/LoginPage';
-import { Splash } from './pages/Splash';
+import { BootScreen } from './pages/BootScreen';
 import { VerifyPage } from './pages/VerifyPage';
 import { usePartnerSession } from './session/PartnerSession';
 import { canVisit, STEP_ROUTE } from './session/steps';
@@ -83,8 +82,6 @@ const TeamPage = lazy(() => import('./pages/TeamPage').then((m) => ({ default: m
 const HelpPage = lazy(() => import('./pages/HelpPage').then((m) => ({ default: m.HelpPage })));
 const BuddyPage = lazy(() => import('./pages/BuddyPage').then((m) => ({ default: m.BuddyPage })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
-
-const SPLASH_MIN_MS = 1800;
 
 /** UX routing only; the API enforces authentication and ownership on every request. */
 function SignedIn({ children }: { children: (step: OnboardingStep) => ReactNode }) {
@@ -166,27 +163,27 @@ function Resolve() {
 
 export function App() {
   const { status, partner } = usePartnerSession();
-  const reduced = useReducedMotion();
-  const [minElapsed, setMinElapsed] = useState(false);
-  const [splashGone, setSplashGone] = useState(false);
 
+  // While the session is restored, fetch the code of the screen the partner most likely lands on, so the network
+  // request and the download overlap instead of running one after the other.
   useEffect(() => {
-    const id = window.setTimeout(() => setMinElapsed(true), reduced ? 300 : SPLASH_MIN_MS);
-    return () => window.clearTimeout(id);
-  }, [reduced]);
+    void (status === 'signed_out' ? import('./pages/LoginPage') : import('./pages/HomePage'));
+  }, [status]);
 
-  // Stay on the splash until we know where the partner belongs (session + partner record).
-  const ready = minElapsed && status !== 'booting' && !(status === 'signed_in' && partner.isLoading);
+  // Show the start screen only until we know where the partner belongs (session + partner record) — no minimum time.
+  const ready = status !== 'booting' && !(status === 'signed_in' && partner.isLoading);
+  // The start screen fades out over the first page instead of cutting to it.
+  const [bootGone, setBootGone] = useState(false);
   useEffect(() => {
-    if (!ready || splashGone) return;
-    const id = window.setTimeout(() => setSplashGone(true), reduced ? 0 : 450);
+    if (!ready) return undefined;
+    const id = window.setTimeout(() => setBootGone(true), 320);
     return () => window.clearTimeout(id);
-  }, [ready, splashGone, reduced]);
+  }, [ready]);
 
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      {ready && (
+      {ready ? (
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route index element={<Resolve />} />
@@ -266,8 +263,8 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
-      )}
-      {!splashGone && <Splash leaving={ready} />}
+      ) : null}
+      {!bootGone && <BootScreen leaving={ready} />}
     </>
   );
 }

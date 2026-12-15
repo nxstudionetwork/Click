@@ -11,11 +11,12 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Click Partner" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="preload" as="image" href="/media/driving-480.webp" type="image/webp" />
     <title>Click Partner</title>
+      <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/media/driving-480.webp 480w, /media/driving-960.webp 900w" imagesizes="(min-width: 720px) 360px, 72vw" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Painted instantly, before the app's code arrives; React replaces it with the same start screen. -->
+    <div id="root"><div style="position:fixed;inset:0;display:grid;place-items:center;background:#0B1F44;color:#fff;font:600 15px system-ui,sans-serif" role="status" aria-label="Opening Click Partner">Click Partner</div></div>
     <noscript>Click Partner needs JavaScript enabled.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

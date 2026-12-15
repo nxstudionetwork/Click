@@ -358,6 +358,9 @@ const MkAnalytics = lazyPage(pMkt, 'Analytics');
 const MkSettings = lazyPage(pMkt, 'Settings');
 const pRel = () => import('./pages/partners');
 const pRelMore = () => import('./pages/partners/more');
+const pRelAcc = () => import('./pages/partners/accounts');
+const RelAccounts = lazyPage(pRelAcc, 'PartnerAccounts');
+const RelSupport = lazyPage(pRelAcc, 'PartnerSupport');
 const PartnersLayout = lazyPage(pRel, 'PartnersLayout');
 const PartnersHome = lazyPage(pRel, 'PartnersHome');
 const RelOrganizations = lazyPage(pRel, 'Organizations');
@@ -736,6 +739,8 @@ export function App() {
         </Route>
         <Route path="/partners" element={<InShell><PartnersLayout /></InShell>}>
           <Route index element={<RequirePerm any={['partners.organization.view']}><PartnersHome /></RequirePerm>} />
+          <Route path="accounts" element={<RequirePerm any={['partners.partner.view']}><RelAccounts /></RequirePerm>} />
+          <Route path="support" element={<RequirePerm any={['cx.ticket.view', 'cx.ticket.edit', 'partners.case.view']}><RelSupport /></RequirePerm>} />
           <Route path="organizations" element={<RequirePerm any={['partners.organization.view']}><RelOrganizations /></RequirePerm>} />
           <Route path="relationships" element={<RequirePerm any={['partners.organization.view']}><RelRelationships /></RequirePerm>} />
           <Route path="onboarding" element={<RequirePerm any={['partners.onboarding.view']}><RelOnboarding /></RequirePerm>} />
