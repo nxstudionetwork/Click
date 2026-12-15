@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Icon } from '../components/ui';
 import { MoneyHead } from '../features/money/parts';
+import { WEBSITE_LINKS, websiteLink } from '../config/website';
 
 type Doc = 'about' | 'terms' | 'privacy';
 const TITLE: Record<Doc, string> = { about: 'About Click.', terms: 'Terms of use', privacy: 'Privacy policy' };
@@ -21,6 +23,16 @@ export function LegalPage({ doc }: { doc: Doc }) {
               booking, payments, tracking, support and rewards.</p>
             <p>Every order or booking shows who provides it. Prices are set by partners; any Click. fee is shown separately at checkout.</p>
             <p>Click. is a venture of IFX Group. Contact: click.startup2026@gmail.com</p>
+            <h3>More from Click.</h3>
+            <div className="set-card about-links" aria-label="On the Click. website">
+              {WEBSITE_LINKS.map((l) => (
+                <a key={l.id} href={websiteLink(l.path)} className="set-row" target="_blank" rel="noopener">
+                  <span className="set-row__icon"><Icon name={l.icon} size={18} /></span>
+                  <span className="set-row__text"><strong>{l.title}</strong><span>{l.hint}</span></span>
+                  <Icon name="right" size={18} className="set-row__chev" />
+                </a>
+              ))}
+            </div>
           </>
         )}
         {doc === 'terms' && (

@@ -22,11 +22,11 @@ export const CONTACT: { email: string; phone: string; address: string } = {
   address: '',
 };
 
-/** Cities where Click. is live. Add a city here when it launches; `since` is optional. */
-export interface City { name: string; region: string; since?: string }
+/** Cities where Click. is live. Add a city here when it launches; `since` is optional, `lat`/`lon` place it on the globe. */
+export interface City { name: string; region: string; since?: string; lat?: number; lon?: number }
 export const CITIES: City[] = [
-  { name: 'Hyderabad', region: 'Telangana' },
-  { name: 'Mumbai', region: 'Maharashtra' },
+  { name: 'Hyderabad', region: 'Telangana', lat: 17.385, lon: 78.4867 },
+  { name: 'Mumbai', region: 'Maharashtra', lat: 19.076, lon: 72.8777 },
 ];
 export const cityList = () => {
   const n = CITIES.map((c) => c.name);

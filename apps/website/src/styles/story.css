@@ -397,3 +397,25 @@ button.share__btn:hover { color: #fff; background: var(--blue); }
 .paths__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; color: var(--blue); }
 @media (max-width: 860px) { .paths { grid-template-columns: 1fr; } }
 #share { padding-bottom: 0; }
+
+/* ---------- 3D globe (Cities) ---------- */
+.cities-3d { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.cities-3d .cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cities-3d .city--next { grid-column: 1 / -1; min-height: 0; }
+.globe-wrap { position: relative; aspect-ratio: 1; width: min(100%, 520px); justify-self: center; }
+.globe { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.globe:active { cursor: grabbing; }
+.globe-hint { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-dark-3); }
+@media (max-width: 900px) { .cities-3d { grid-template-columns: 1fr; } .globe-wrap { width: min(100%, 380px); } }
+
+/* ---------- 3D hero phone: tilts toward the pointer, chips float at different depths ---------- */
+.hero__art { perspective: 1400px; }
+.hero__art .phone-stage {
+  transform-style: preserve-3d; transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -10deg));
+  transition: transform 0.6s var(--ease-out);
+}
+.hero__art .phone { box-shadow: 0 0 0 2px rgb(255 255 255 / 8%) inset, 24px 50px 100px -30px rgb(0 0 0 / 75%), 0 30px 60px -30px rgb(47 60 255 / 55%); }
+.hero__art .float-chip { translate: 0 0 70px; }
+.hero__art .float-chip--b { translate: 0 0 110px; }
+.hero__art .float-chip--c { translate: 0 0 50px; }
+@media (prefers-reduced-motion: reduce) { .hero__art .phone-stage { transition: none; } }

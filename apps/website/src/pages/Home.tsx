@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ClickMark, Icon, type IconName } from '@click/ui';
 import { ArrowLink, Glyph, SectionHead } from '../components/blocks';
 import { AppDemo } from '../components/AppDemo';
 import { EcosystemVisual } from '../components/EcosystemVisual';
+import { Globe3D } from '../components/Globe3D';
 import { PhoneMockup } from '../components/PhoneMockup';
 import { QrCode } from '../components/QrCode';
 import { StoreBadges } from '../components/StoreBadges';
@@ -36,7 +38,35 @@ export function HomePage() {
   );
 }
 
+/** Tilts the hero phone toward the pointer (fine pointers only, never with reduced motion). */
+function useTilt() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stage = el.querySelector<HTMLElement>('.phone-stage');
+    const section = el.closest('section');
+    if (!stage || !section) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        stage.style.setProperty('--ry', `${(-10 + dx * 22).toFixed(2)}deg`);
+        stage.style.setProperty('--rx', `${(4 - dy * 14).toFixed(2)}deg`);
+      });
+    };
+    const leave = () => { stage.style.removeProperty('--ry'); stage.style.removeProperty('--rx'); };
+    section.addEventListener('pointermove', move);
+    section.addEventListener('pointerleave', leave);
+    return () => { cancelAnimationFrame(raf); section.removeEventListener('pointermove', move); section.removeEventListener('pointerleave', leave); };
+  }, []);
+  return ref;
+}
+
 function Hero() {
+  const tilt = useTilt();
   return (
     <section className="hero">
       <div className="hero-glow" aria-hidden="true" />
@@ -61,7 +91,7 @@ function Hero() {
             <Link to="/login?next=app"><Icon name="user" size={16} /> Log in</Link>
           </p>
         </div>
-        <div className="hero__art reveal reveal--scale" style={vars({ '--d': '200ms' })}><PhoneMockup /></div>
+        <div ref={tilt} className="hero__art reveal reveal--scale" style={vars({ '--d': '200ms' })}><PhoneMockup /></div>
       </div>
       <div className="container">
         <dl className="facts reveal">
@@ -239,6 +269,8 @@ function Cities() {
           <SectionHead id="cities-title" eyebrow="Where Click. is live" title={<span className="h2--light">Live in {cityList()}.</span>}
             lead="We open one city at a time, with the partners and support to do it well." />
         </div>
+        <div className="cities-3d">
+        <div className="globe-wrap reveal reveal--scale"><Globe3D /><span className="globe-hint" aria-hidden="true">Drag to turn</span></div>
         <div className="cities">
           {CITIES.map((c, i) => (
             <div key={c.name} className="city reveal" style={vars({ '--d': `${i * 90}ms` })}>
@@ -254,6 +286,7 @@ function Cities() {
             <p>Tell us where you’d like Click.</p>
             <span className="arrow-link arrow-link--light">Request your city<Icon name="right" size={16} /></span>
           </Link>
+        </div>
         </div>
       </div>
     </section>
