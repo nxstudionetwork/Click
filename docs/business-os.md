@@ -1028,6 +1028,43 @@ stored once in the shared document store (`apps.documents`); this module adds co
   every employee can read what their clearance allows. Dev personas: Devika Menon (Knowledge & Document Manager), Tarun
   Bhat (Records Manager).
 
+## Communications (module 21)
+
+`backend/apps/comms/` (API `/api/v1/os/comms/*`, permission prefix `communications.`), UI at `/communications`.
+Notifications stay `workspace.notify`; the announcement itself stays `workspace.Announcement`; marketing campaigns and
+consent stay in Marketing / CRM. Communications adds messaging, governance and delivery.
+
+- **Conversations**: direct messages (reused, never duplicated), group conversations and team channels (open,
+  members-only or restricted) linked to a business record. Threads, mentions (only members are notified), reactions,
+  edits within a window with the earlier text kept, retraction, internal notes hidden from external participants.
+  Only participants read a conversation; removing someone ends access at once, and deactivated people are removed by
+  the job. A legal hold blocks removing messages. Administrators see delivery health and volumes, not content —
+  reading someone else's conversation needs `communications.content.review` and is audited.
+- **Safety**: per-person message rate limit, suspicious-link and sensitive-data flags (confirmation before sending
+  sensitive data to external participants), reports and moderation (hidden for others, kept for audit). AI summaries
+  and reply drafts are labelled and never sent automatically.
+- **Announcements**: draft → approval (`comms.announcement`, not by the author) → published to the audience with
+  per-recipient delivery, read and acknowledgement counts; withdraw with a reason. **Emergency** messages
+  (`communications.emergency.send`, MFA role) go out immediately with a recorded reason, are critical, need
+  acknowledgement and override ordinary preferences and quiet hours.
+- **Delivery**: every outgoing communication becomes `Delivery` rows per recipient and channel with an idempotency key
+  (never delivered twice), routing by type, preferences, quiet hours and configured providers, an organization-wide
+  hourly limit, retries with back-off for transient failures only, and normalized statuses. In-app delivery is always
+  on; email uses Django's email backend once its provider is activated; SMS, WhatsApp, push and webhooks are adapter
+  extension points. Nothing goes through an unconfigured channel, and "sent" is never reported as "delivered" unless
+  the provider confirms it.
+- **Broadcasts** for internal, operational, service and emergency communication (campaigns belong in Marketing):
+  approval above the bulk threshold or for external channels (`comms.broadcast`), scheduling, cancellation.
+  **Templates** per channel and language with safe declared variables only, versioned and approved
+  (`comms.template`). **Correspondence**: formal letters and notices, approved (`comms.correspondence`) before sending,
+  with response tracking. **Meetings**: agenda, notes, decisions, action items → tasks for attendees, AI-assisted
+  summaries, minutes filed to Documents & Knowledge.
+- Personal preferences (channels, digest, quiet hours) are separate from consent and from mandatory messages.
+- Jobs (`os_comms_jobs`, every few minutes): scheduled broadcasts, the delivery queue, meeting reminders, off-boarding
+  and message retention. Every employee can message, use channels and organize meetings. Roles: `comms-admin`,
+  `comms-manager`, `emergency-communicator`, `correspondence-officer`. Dev personas: Rhea Kapoor (Internal
+  Communications Manager), Naveen Joshi (Communications Administrator).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

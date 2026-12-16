@@ -368,6 +368,24 @@ const DocsTaxonomy = lazyPage(pDocs, 'Taxonomy');
 const DocsShares = lazyPage(pDocs, 'Shares');
 const DocsUsage = lazyPage(pDocs, 'Usage');
 const DocsSettings = lazyPage(pDocs, 'Settings');
+const pComms = () => import('./pages/communications');
+const CommsLayout = lazyPage(pComms, 'CommsLayout');
+const CommsHome = lazyPage(pComms, 'CommsHome');
+const CommsConversations = lazyPage(pComms, 'Conversations');
+const CommsConversation = lazyPage(pComms, 'Conversation');
+const CommsChannels = lazyPage(pComms, 'Channels');
+const CommsAnnouncements = lazyPage(pComms, 'Announcements');
+const CommsMeetings = lazyPage(pComms, 'Meetings');
+const CommsCorrespondence = lazyPage(pComms, 'Correspondence');
+const CommsBroadcasts = lazyPage(pComms, 'Broadcasts');
+const CommsTemplates = lazyPage(pComms, 'Templates');
+const CommsPreferences = lazyPage(pComms, 'Preferences');
+const CommsHealth = lazyPage(pComms, 'Health');
+const CommsDeliveries = lazyPage(pComms, 'Deliveries');
+const CommsProviders = lazyPage(pComms, 'Providers');
+const CommsAdminConversations = lazyPage(pComms, 'ConversationRedirect');
+const CommsModeration = lazyPage(pComms, 'Moderation');
+const CommsSettings = lazyPage(pComms, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -773,6 +791,24 @@ export function App() {
           <Route path="shares" element={<RequirePerm any={['documents.document.share']}><DocsShares /></RequirePerm>} />
           <Route path="usage" element={<RequirePerm any={['documents.knowledge.approve']}><DocsUsage /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['documents.settings.view']}><DocsSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/communications" element={<InShell><CommsLayout /></InShell>}>
+          <Route index element={<CommsHome />} />
+          <Route path="preferences" element={<CommsPreferences />} />
+          <Route path="conversations" element={<RequirePerm any={['communications.message.create']}><CommsConversations /></RequirePerm>} />
+          <Route path="conversations/:id" element={<RequirePerm any={['communications.message.create', 'communications.content.review']}><CommsConversation /></RequirePerm>} />
+          <Route path="channels" element={<RequirePerm any={['communications.channel.view']}><CommsChannels /></RequirePerm>} />
+          <Route path="announcements" element={<RequirePerm any={['communications.announcement.view', 'communications.announcement.create']}><CommsAnnouncements /></RequirePerm>} />
+          <Route path="meetings" element={<RequirePerm any={['communications.meeting.view']}><CommsMeetings /></RequirePerm>} />
+          <Route path="correspondence" element={<RequirePerm any={['communications.correspondence.view']}><CommsCorrespondence /></RequirePerm>} />
+          <Route path="broadcasts" element={<RequirePerm any={['communications.broadcast.view']}><CommsBroadcasts /></RequirePerm>} />
+          <Route path="templates" element={<RequirePerm any={['communications.template.view']}><CommsTemplates /></RequirePerm>} />
+          <Route path="health" element={<RequirePerm any={['communications.delivery.view']}><CommsHealth /></RequirePerm>} />
+          <Route path="deliveries" element={<RequirePerm any={['communications.delivery.view']}><CommsDeliveries /></RequirePerm>} />
+          <Route path="providers" element={<RequirePerm any={['communications.channel.view']}><CommsProviders /></RequirePerm>} />
+          <Route path="admin/conversations" element={<RequirePerm any={['communications.channel.configure']}><CommsAdminConversations /></RequirePerm>} />
+          <Route path="moderation" element={<RequirePerm any={['communications.message.moderate']}><CommsModeration /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['communications.settings.view']}><CommsSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

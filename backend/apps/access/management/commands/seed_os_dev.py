@@ -140,6 +140,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("devika.menon@click.dev", "Devika Menon", "EMP-000064", "MGR", "RISK", "CORP", [("knowledge-manager", None), ("docs-admin", None)], "meghna.kulkarni@click.dev",
      "Knowledge & Document Manager"),
     ("tarun.bhat@click.dev", "Tarun Bhat", "EMP-000065", "MGR", "LEG", "CORP", [("records-manager", None)], "meghna.kulkarni@click.dev", "Records Manager"),
+    ("rhea.kapoor@click.dev", "Rhea Kapoor", "EMP-000066", "MGR", "MKT", "CORP", [("comms-manager", None), ("emergency-communicator", None)],
+     "ananya.rao@click.dev", "Internal Communications Manager"),
+    ("naveen.joshi@click.dev", "Naveen Joshi", "EMP-000067", "ENG", "TECH", "CORP", [("comms-admin", None), ("correspondence-officer", None)],
+     "vikram.shah@click.dev", "Communications Administrator"),
 ]
 
 
@@ -220,6 +224,7 @@ class Command(BaseCommand):
         self._analytics(org, people)
         self._automation(org, people)
         self._knowledge(org, people)
+        self._comms(org, people)
         return org
 
     def _analytics(self, org, people):
@@ -500,6 +505,97 @@ class Command(BaseCommand):
             SearchLog.objects.create(organization=org, user=buyer, query=q, scope="ask", results=0, answered=False)
         kc.sweep(org)
         _ = v11
+
+    def _comms(self, org, people):
+        """DEVELOPMENT communications: an open company channel and a warehouse team channel with a thread and a mention, a direct
+        message, a published announcement that needs acknowledgement and a draft one, approved templates, a completed meeting with
+        action items and one later today, an incoming supplier letter that needs a reply, an operational broadcast already
+        delivered in-app and one reported message. All marked [DEV DATA]. In-app delivery only — other channels stay unconfigured."""
+        from datetime import timedelta as _td
+
+        from apps.comms import core as cc
+        from apps.comms.models import (AnnouncementControl, Broadcast, CommPreference, CommTemplate, Conversation, Correspondence, Meeting, Message,
+                                       MessageReport, Participant)
+        from apps.workspace.models import Announcement
+
+        if Conversation.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        rhea, naveen, ceo = u("rhea.kapoor@click.dev"), u("naveen.joshi@click.dev"), u("ananya.rao@click.dev")
+        ops, manoj, divya, rohit = u("rahul.verma@click.dev"), u("manoj.yadav@click.dev"), u("divya.patel@click.dev"), u("rohit.gupta@click.dev")
+        kabir, kiran = u("kabir.malhotra@click.dev"), u("kiran.rao@click.dev")
+        now = timezone.now()
+
+        def conv(kind, name, owner, members, topic="", visibility="private"):
+            c = Conversation.objects.create(organization=org, number=cc.num(org, "comms_conv"), kind=kind, name=name, topic=topic, visibility=visibility,
+                                            owner=owner)
+            Participant.objects.create(conversation=c, user=owner, role="owner", added_by=owner)
+            for m in members:
+                if m and m != owner:
+                    Participant.objects.create(conversation=c, user=m, role="member", added_by=owner)
+            return c
+
+        def say(c, who, body, minutes_ago, parent=None, mentions=()):
+            m = Message.objects.create(conversation=c, author=who, body=body, parent=parent, mentions=[str(x.pk) for x in mentions])
+            Message.objects.filter(pk=m.pk).update(created_at=now - _td(minutes=minutes_ago))
+            c.last_message_at = now - _td(minutes=minutes_ago)
+            c.save(update_fields=["last_message_at", "updated_at"])
+            return m
+
+        company = conv("channel", "[DEV DATA] company", rhea, [ceo, ops, naveen], "Company-wide updates and questions", "open")
+        say(company, rhea, "Welcome to the company channel — updates from every team land here. Ask questions in threads please.", 600)
+        say(company, ceo, "Thank you all for a strong quarter. Town hall on Friday at 4 pm; agenda to follow.", 300)
+        wh = conv("channel", "[DEV DATA] warehouse-hyderabad", manoj, [ops, kiran, divya], "Hyderabad warehouse operations", "private")
+        wh.context = {"type": "inventory.warehouse", "id": "HYD", "label": "Hyderabad warehouse"}
+        wh.save(update_fields=["context", "updated_at"])
+        root = say(wh, manoj, "Cold room 2 is reading 6°C this morning — maintenance has been called.", 180)
+        say(wh, kiran, "Noted. I'll move the dairy dispatches to cold room 1 until it's fixed.", 170, parent=root)
+        say(wh, manoj, f"Kiran will update the dispatch plan by 2 pm. Thanks {kiran.full_name.split()[0]}.", 160, parent=root, mentions=[kiran])
+        say(wh, ops, "We decided to keep cold room 2 closed until maintenance signs it off.", 120)
+        dm = conv("direct", "", divya, [rohit])
+        say(dm, rohit, "Hi Divya, can you share the Delhi rota for next week?", 45)
+        spam = say(company, rohit, "Free gift cards here: http://bit.ly/claim-now", 30)
+        Message.objects.filter(pk=spam.pk).update(flags=cc.safety_flags(spam.body))
+        MessageReport.objects.create(organization=org, number=cc.num(org, "comms_report"), message=spam, reporter=divya, reason="phishing",
+                                     comment="[DEV DATA] Looks like a phishing link.")
+
+        for t in CommTemplate.objects.filter(organization=org, name__in=["Welcome to Click", "Meeting invitation", "Policy update"]):
+            t.status, t.owner = "approved", rhea
+            t.save(update_fields=["status", "owner", "updated_at"])
+
+        a = Announcement.objects.create(organization=org, title="[DEV DATA] New leave policy from January", category="policy", priority="important",
+                                        body="The updated leave policy applies from 1 January. Please read it and acknowledge.", starts_at=now - _td(days=1),
+                                        requires_ack=True, is_published=False, created_by=rhea)
+        ctrl = AnnouncementControl.objects.create(organization=org, number=cc.num(org, "comms_ann"), announcement=a, level="organization")
+        cc.publish_announcement(ctrl, ceo)
+        b = Announcement.objects.create(organization=org, title="[DEV DATA] Hyderabad office power maintenance", category="maintenance",
+                                        body="Power maintenance on Saturday 8–11 am. Work from home if you can.", starts_at=now + _td(days=2),
+                                        is_published=False, created_by=rhea, audience={})
+        AnnouncementControl.objects.create(organization=org, number=cc.num(org, "comms_ann"), announcement=b, level="location")
+
+        done = Meeting.objects.create(organization=org, number=cc.num(org, "comms_meeting"), title="[DEV DATA] Weekly operations review", organizer=ops,
+                                      starts_at=now - _td(days=1, hours=2), ends_at=now - _td(days=1, hours=1), status="completed", location="Hyderabad HQ",
+                                      agenda="Cold chain incidents\nDispatch SLA\nStaffing", notes="Dispatch SLA at 94%. Cold room 2 needs a new compressor.",
+                                      decisions="We agreed to replace the compressor this week.",
+                                      action_items=[{"text": "Raise a purchase request for the compressor", "owner_id": str(manoj.pk), "due": str(
+                                          timezone.localdate() + _td(days=3))}], follow_up_on=timezone.localdate())
+        done.participants.set([ops, manoj, kiran])
+        later = Meeting.objects.create(organization=org, number=cc.num(org, "comms_meeting"), title="[DEV DATA] Town hall prep", organizer=rhea,
+                                       starts_at=now + _td(hours=3), ends_at=now + _td(hours=4), virtual_link="https://meet.example.com/click-townhall",
+                                       agenda="Slides, Q&A owners, recording")
+        later.participants.set([rhea, ceo, naveen])
+
+        Correspondence.objects.create(organization=org, number=cc.num(org, "comms_corr"), kind="supplier", direction="incoming", status="received",
+                                      subject="[DEV DATA] Price revision notice from cold-storage supplier", recipient_name="Polar Cold Chain Pvt Ltd",
+                                      body="We will revise storage rates by 6% from next month.", owner=kabir, response_required=True,
+                                      due_on=timezone.localdate() + _td(days=3))
+
+        bc = Broadcast.objects.create(organization=org, number=cc.num(org, "comms_bc"), title="[DEV DATA] Dispatch cut-off moved to 6 pm",
+                                      purpose="Operational change for dispatch teams", comm_type="operational", audience={"roles": ["dispatcher"]},
+                                      body="From Monday the dispatch cut-off moves to 6 pm.", status="approved", sender=rhea)
+        cc.send_broadcast(bc, rhea)
+        CommPreference.objects.get_or_create(user=divya, defaults={"organization": org, "quiet_start": "21:00", "quiet_end": "07:00", "digest": "daily"})
+        self.stdout.write("  Communications: 3 conversations, 2 announcements, 2 meetings, 1 letter, 1 broadcast (dev data)")
 
     def _projects(self, org, people):
         """DEVELOPMENT projects: objectives -> initiatives -> 3 portfolios / 5 programs -> 12 projects in different states with

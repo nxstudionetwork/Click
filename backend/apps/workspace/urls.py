@@ -32,6 +32,7 @@ from apps.assurance.urls import urlpatterns as assurance_urls
 from apps.bi.urls import urlpatterns as bi_urls
 from apps.automation.urls import urlpatterns as ai_urls
 from apps.knowledge.urls import urlpatterns as knowledge_urls
+from apps.comms.urls import urlpatterns as comms_urls
 from apps.marketing.urls import urlpatterns as marketing_urls
 
 from . import home_views as home
@@ -121,6 +122,7 @@ urlpatterns = [
     path("analytics/", include(bi_urls)),
     path("ai/", include(ai_urls)),
     path("knowledge/", include(knowledge_urls)),
+    path("comms/", include(comms_urls)),
     path("marketing/", include(marketing_urls)),
     # Approvals & tasks
     path("approvals", wf.ApprovalsView.as_view(), name="os-approvals"),

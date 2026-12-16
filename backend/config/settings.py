@@ -128,6 +128,7 @@ INSTALLED_APPS = [
     "apps.bi",
     "apps.automation",
     "apps.knowledge",
+    "apps.comms",
     "apps.marketing",
     "apps.website",
 ]
