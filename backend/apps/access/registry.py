@@ -503,8 +503,21 @@ MODULES: tuple[Module, ...] = (
                       R("task", "Tasks", ("view", "assign")))),
     Module("integrations", "Integrations", "administration", "plug", "Payment, SMS, email, maps, logistics and other connectors.", "live", path="/settings/integrations",
            resources=(R("integration", "Integrations", ("view", "configure"), sensitive=True),)),
-    Module("system", "System Settings", "administration", "settings", "System health, security policy and configuration.", "live", path="/settings/system",
-           resources=(R("health", "System health", VIEW), R("settings", "System configuration", ("view", "configure"), sensitive=True))),
+    Module("system", "Administration & System Settings", "administration", "settings",
+           "How Business OS is configured, governed, secured and maintained: settings, changes, feature flags, modules, customization, health, "
+           "jobs, maintenance and credentials.", "live", path="/administration",
+           nav_requires=("system.health.view", "system.settings.view", "system.flag.view", "system.customization.view", "system.maintenance.view",
+                         "system.job.view", "system.credential.view"),
+           resources=(R("health", "System health", VIEW), R("settings", "Settings & configuration changes", ("view", "configure", "approve"), sensitive=True),
+                      R("flag", "Feature flags", ("view", "manage")), R("module", "Module enablement", ("view", "manage"), sensitive=True),
+                      R("customization", "Custom fields, picklists & layouts", ("view", "manage", "approve")),
+                      R("maintenance", "Maintenance windows", ("view", "manage")),
+                      R("credential", "Certificates & credentials (references only)", ("view", "manage"), sensitive=True),
+                      R("job", "Jobs & queues", ("view", "run")), R("diagnostics", "Diagnostics", VIEW),
+                      R("configuration", "Configuration export & import", ("export", "import"), sensitive=True)),
+           submodules=("Administration Home", "Settings & Inheritance", "Change Management", "Numbering", "Module Enablement", "Feature Flags",
+                       "Module Settings Directory", "Custom Fields", "Picklists", "Form Layouts", "System Health", "Jobs & Queues", "Maintenance",
+                       "Certificates & Credentials", "Diagnostics", "Export, Import & Drift", "Change History")),
 )
 
 MODULE_BY_KEY = {m.key: m for m in MODULES}

@@ -61,8 +61,29 @@ class OSView(APIView):
     def authz(self) -> AuthContext:
         return context_for(self.request)
 
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if request.method not in ("GET", "HEAD", "OPTIONS"):
+            _maintenance_guard(self)
+
     def paginate(self, queryset, serializer_class, **ctx):
         paginator = DefaultPagination()
         page = paginator.paginate_queryset(queryset, self.request, view=self)
         data = serializer_class(page, many=True, context={"request": self.request, **ctx}).data
         return paginator.get_paginated_response(data)
+
+
+def _maintenance_guard(view) -> None:
+    """During a read-only maintenance window, changes are paused for everyone except maintenance administrators."""
+    try:
+        from apps.sysadmin.core import read_only_now
+    except ImportError:  # pragma: no cover
+        return
+    ctx = view.authz
+    org = getattr(ctx, "organization", None)
+    if org is None or not read_only_now(org.pk) or ctx.has("system.maintenance.manage"):
+        return
+    from apps.core.api.exceptions import DomainError
+
+    raise DomainError("Business OS is in read-only maintenance. You can view everything; changes are paused until it ends.", code="maintenance",
+                      status_code=503)

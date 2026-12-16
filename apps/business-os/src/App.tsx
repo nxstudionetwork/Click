@@ -386,6 +386,27 @@ const CommsProviders = lazyPage(pComms, 'Providers');
 const CommsAdminConversations = lazyPage(pComms, 'ConversationRedirect');
 const CommsModeration = lazyPage(pComms, 'Moderation');
 const CommsSettings = lazyPage(pComms, 'Settings');
+const pAdmin = () => import('./pages/administration');
+const AdminLayout = lazyPage(pAdmin, 'AdminLayout');
+const AdminHome = lazyPage(pAdmin, 'AdminHome');
+const AdminSettings = lazyPage(pAdmin, 'SettingsPage');
+const AdminChanges = lazyPage(pAdmin, 'ChangesPage');
+const AdminNumbering = lazyPage(pAdmin, 'NumberingPage');
+const AdminModules = lazyPage(pAdmin, 'ModulesPage');
+const AdminFlags = lazyPage(pAdmin, 'FlagsPage');
+const AdminDirectory = lazyPage(pAdmin, 'DirectoryPage');
+const AdminCustomFields = lazyPage(pAdmin, 'CustomFieldsPage');
+const AdminPicklists = lazyPage(pAdmin, 'PicklistsPage');
+const AdminLayouts = lazyPage(pAdmin, 'LayoutsPage');
+const AdminHealth = lazyPage(pAdmin, 'HealthPage');
+const AdminJobs = lazyPage(pAdmin, 'JobsPage');
+const AdminJobRuns = lazyPage(pAdmin, 'JobRunsPage');
+const AdminMaintenance = lazyPage(pAdmin, 'MaintenancePage');
+const AdminCredentials = lazyPage(pAdmin, 'CredentialsPage');
+const AdminDiagnostics = lazyPage(pAdmin, 'DiagnosticsPage');
+const AdminConfiguration = lazyPage(pAdmin, 'ConfigurationPage');
+const AdminHistory = lazyPage(pAdmin, 'HistoryPage');
+const AdminSearch = lazyPage(pAdmin, 'SearchPage');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -809,6 +830,27 @@ export function App() {
           <Route path="admin/conversations" element={<RequirePerm any={['communications.channel.configure']}><CommsAdminConversations /></RequirePerm>} />
           <Route path="moderation" element={<RequirePerm any={['communications.message.moderate']}><CommsModeration /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['communications.settings.view']}><CommsSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/administration" element={<InShell><AdminLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['system.health.view', 'system.settings.view']}><AdminHome /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['system.settings.view']}><AdminSettings /></RequirePerm>} />
+          <Route path="changes" element={<RequirePerm any={['system.settings.view']}><AdminChanges /></RequirePerm>} />
+          <Route path="numbering" element={<RequirePerm any={['system.settings.view']}><AdminNumbering /></RequirePerm>} />
+          <Route path="modules" element={<RequirePerm any={['system.module.view']}><AdminModules /></RequirePerm>} />
+          <Route path="flags" element={<RequirePerm any={['system.flag.view']}><AdminFlags /></RequirePerm>} />
+          <Route path="directory" element={<RequirePerm any={['system.settings.view']}><AdminDirectory /></RequirePerm>} />
+          <Route path="custom-fields" element={<RequirePerm any={['system.customization.view']}><AdminCustomFields /></RequirePerm>} />
+          <Route path="picklists" element={<RequirePerm any={['system.customization.view']}><AdminPicklists /></RequirePerm>} />
+          <Route path="layouts" element={<RequirePerm any={['system.customization.view']}><AdminLayouts /></RequirePerm>} />
+          <Route path="health" element={<RequirePerm any={['system.health.view']}><AdminHealth /></RequirePerm>} />
+          <Route path="jobs" element={<RequirePerm any={['system.job.view']}><AdminJobs /></RequirePerm>} />
+          <Route path="job-runs" element={<RequirePerm any={['system.job.view']}><AdminJobRuns /></RequirePerm>} />
+          <Route path="maintenance" element={<RequirePerm any={['system.maintenance.view']}><AdminMaintenance /></RequirePerm>} />
+          <Route path="credentials" element={<RequirePerm any={['system.credential.view']}><AdminCredentials /></RequirePerm>} />
+          <Route path="diagnostics" element={<RequirePerm any={['system.diagnostics.view']}><AdminDiagnostics /></RequirePerm>} />
+          <Route path="configuration" element={<RequirePerm any={['system.configuration.export']}><AdminConfiguration /></RequirePerm>} />
+          <Route path="history" element={<RequirePerm any={['system.settings.view']}><AdminHistory /></RequirePerm>} />
+          <Route path="search" element={<RequirePerm any={['system.settings.view']}><AdminSearch /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

@@ -1065,6 +1065,44 @@ consent stay in Marketing / CRM. Communications adds messaging, governance and d
   `comms-manager`, `emergency-communicator`, `correspondence-officer`. Dev personas: Rhea Kapoor (Internal
   Communications Manager), Naveen Joshi (Communications Administrator).
 
+## Administration & System Settings
+
+`backend/apps/sysadmin/` (API `/api/v1/os/sysadmin/*`, permission prefix `system.`), UI at `/administration`. It configures
+and governs the platform; it doesn't duplicate authentication, authorization, approvals, notifications, audit, documents,
+search, analytics or AI — it calls them. Business-module settings stay in their modules (listed under *Module settings*).
+
+- **Settings** come from a catalog (`apps/sysadmin/catalog.py`) with type, allowed scopes, default, risk, validation and
+  what they affect. The effective value resolves person → department → location → region → organization → Click default,
+  and the UI explains where a value comes from (also for a named person). Organization name, legal name, time zone and
+  base currency are written to the Organization record (base currency can't change once journals exist). Sign-in and
+  session baselines, lockout, MFA enforcement and password rules are server configuration, shown read-only so an
+  administrator account can't weaken them. People set their own date, time, week and number formats in Preferences;
+  time zone, language and appearance stay in Identity.
+- **Change management**: every change is a `ConfigChange` (`CHG-`) with old and new value, reason, risk, impact and an
+  optional effective time. Low-risk changes apply directly where policy allows; medium and high-risk ones go to approval
+  `sysadmin.change` (never by the requester), then are scheduled or applied, then verified. In production only low-risk
+  changes may skip approval; module changes and imports always need it. Rollback is a new change through the same
+  controls and is refused when a later change modified the same thing.
+- **Feature flags** (`FLG-`) with scope, stable percentage rollout, owner, risk and expiry; switching off is immediate.
+  **Modules** can be disabled for the organization (approval required, dependencies shown): a disabled module grants
+  nothing to anyone — navigation, API, search and Business AI — via `AuthContext.scope`; core administration modules
+  can't be disabled. **Numbering** formats (prefix, digits) change through approval; numbers stay gap-free and never move
+  backwards.
+- **Customization**: custom fields (`CF-`) on suppliers, employees, projects, contracts and inventory items, approved
+  before use (`sysadmin.customization`), validated per type, sensitive ones hidden from people who can't edit the record;
+  picklists whose values in use are deactivated, never deleted; form layouts that only arrange known fields.
+- **Platform**: health (database, migrations, storage, cache, providers, jobs, queues), jobs and run history with
+  *Run now* (never the bootstrap command), maintenance windows with the message people see — read-only windows return
+  503 for changes except to maintenance administrators — credentials and certificates as references only
+  (`env:` / `vault:` / `secret:` / `kms:`), with expiry and rotation alerts, and diagnostics that never include secrets.
+- **Governance**: configuration export (checksummed, never secret references), baselines and drift, import with a dry
+  run that always needs approval, change history, settings search (also in global search), Business AI tool and alerts
+  for credentials, storage, failed jobs, failed changes and stale flags.
+- Jobs (`os_admin_jobs`, every few minutes): apply scheduled changes, start and end maintenance windows. Roles:
+  `config-admin`, `change-approver`, `data-admin`, `platform-operator` (the System Administrator holds everything).
+  Dev personas: Kunal Bose (Configuration Administrator & Platform Operator), Shalini Pillai (Change Approver & Data
+  Administrator).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

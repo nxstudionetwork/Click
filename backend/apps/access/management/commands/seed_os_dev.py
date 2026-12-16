@@ -144,6 +144,10 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "ananya.rao@click.dev", "Internal Communications Manager"),
     ("naveen.joshi@click.dev", "Naveen Joshi", "EMP-000067", "ENG", "TECH", "CORP", [("comms-admin", None), ("correspondence-officer", None)],
      "vikram.shah@click.dev", "Communications Administrator"),
+    ("kunal.bose@click.dev", "Kunal Bose", "EMP-000068", "MGR", "TECH", "CORP", [("config-admin", None), ("platform-operator", None)],
+     "vikram.shah@click.dev", "Configuration Administrator"),
+    ("shalini.pillai@click.dev", "Shalini Pillai", "EMP-000069", "MGR", "TECH", "CORP", [("change-approver", None), ("data-admin", None)],
+     "vikram.shah@click.dev", "Change Approver & Data Administrator"),
 ]
 
 
@@ -225,6 +229,7 @@ class Command(BaseCommand):
         self._automation(org, people)
         self._knowledge(org, people)
         self._comms(org, people)
+        self._sysadmin(org, people)
         return org
 
     def _analytics(self, org, people):
@@ -505,6 +510,111 @@ class Command(BaseCommand):
             SearchLog.objects.create(organization=org, user=buyer, query=q, scope="ask", results=0, answered=False)
         kc.sweep(org)
         _ = v11
+
+    def _sysadmin(self, org, people):
+        """DEVELOPMENT administration data: transaction currencies changed and verified, a fiscal back-dating change waiting for the
+        Change Approver, a regional language override, feature flags (one rolled out to 25%, one past its removal date), a GST picklist
+        with an approved supplier custom field and layout, a planned read-only maintenance window, credentials (references only, one
+        expiring soon, one due for rotation), a configuration baseline with one drift and job history. All marked [DEV DATA]."""
+        from datetime import timedelta as _td
+
+        from apps.finance.models import NumberSeries
+        from apps.organization.models import OrgUnit
+        from apps.sysadmin import core as sc
+        from apps.sysadmin.models import (ConfigChange, Credential, CustomField, FeatureFlag, FormLayout, JobRun, MaintenanceWindow, Picklist,
+                                          PicklistValue)
+        from apps.workflows import engine
+
+        if FeatureFlag.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        kunal, shalini, vikram = u("kunal.bose@click.dev"), u("shalini.pillai@click.dev"), u("vikram.shah@click.dev")
+        now, today = timezone.now(), timezone.localdate()
+
+        def change(key, old, new, status, reason, risk="medium", scope="organization", scope_id="", label="", days_ago=0):
+            c = ConfigChange.objects.create(organization=org, number=sc.num(org, "sys_change"), target="setting", key=key,
+                                            title=sc.catalog.BY_KEY[key].label, scope=scope, scope_id=scope_id, scope_label=label or org.name,
+                                            old_value=old, new_value=new, reason=f"[DEV DATA] {reason}", risk=risk, requested_by=kunal, status=status,
+                                            impact=[f"Affects: {', '.join(sc.catalog.BY_KEY[key].affects)}"] if sc.catalog.BY_KEY[key].affects else [])
+            if status in ("applied", "completed"):
+                sc._apply_one(org, "setting", key, scope, scope_id, label or org.name, new, kunal, c)
+                c.applied_at, c.applied_by = now - _td(days=days_ago), shalini
+                if status == "completed":
+                    c.verified_at, c.verified_by = now - _td(days=days_ago) + _td(hours=2), kunal
+                c.save()
+            sc.ev(c, "created", c.reason, kunal, "", status)
+            return c
+
+        change("currency.allowed", ["INR"], ["INR", "USD"], "completed", "International suppliers invoice in USD.", days_ago=12)
+        region = OrgUnit.objects.filter(organization=org, unit_type="region").order_by("name").first()
+        if region is not None:
+            change("regional.language", None, "te", "applied", "Telugu as the default for the South region's frontline teams.", risk="low",
+                   scope="region", scope_id=str(region.pk), label=region.name, days_ago=3)
+        pending = change("fiscal.backdate_days", None, 3, "draft", "Tighten back-dating to 3 days ahead of the statutory audit.", risk="high")
+        pending.approval = engine.submit_external(org, "sysadmin.change", requested_by=kunal, title=f"{pending.number}: Back-dating allowed (High risk)",
+                                                  description=pending.reason, resource_type="sysadmin.change", resource_id=str(pending.pk),
+                                                  metadata={"risk": "high", "sod_exclude": [str(kunal.pk)]})
+        pending.status = "review"
+        pending.save()
+
+        flags = [("new-home-dashboard", "New home dashboard", "release", "workspace", True, 25, "medium", None),
+                 ("ai-meeting-summaries", "AI meeting summaries", "release", "communications", True, 100, "low", today + _td(days=60)),
+                 ("payments-new-provider", "New payment provider", "kill", "payments", False, 100, "high", None),
+                 ("partner-portal-v2", "Partner portal v2 pilot", "experiment", "partners", False, 10, "medium", today - _td(days=9))]
+        for key, name, kind, module, on, rollout, risk, expires in flags:
+            FeatureFlag.objects.create(organization=org, number=sc.num(org, "sys_flag"), key=key, name=f"[DEV DATA] {name}", kind=kind, module=module,
+                                       enabled=on, rollout=100 if key == "new-home-dashboard" else rollout, risk=risk, owner=kunal, expires_on=expires)
+
+        pl = Picklist.objects.create(organization=org, number=sc.num(org, "sys_picklist"), key="gst-registration-type", name="[DEV DATA] GST registration type")
+        for i, (v, lbl) in enumerate((("regular", "Regular"), ("composition", "Composition"), ("unregistered", "Unregistered"), ("sez", "SEZ unit")), 1):
+            PicklistValue.objects.create(picklist=pl, value=v, label=lbl, order=i)
+        gst = CustomField.objects.create(organization=org, number=sc.num(org, "sys_field"), entity="procurement.supplier", key="gst_registration",
+                                         label="GST registration type", type="select", picklist=pl, required=False, owner=shalini, status="active",
+                                         help_text="[DEV DATA] Used for input-credit checks.")
+        CustomField.objects.create(organization=org, number=sc.num(org, "sys_field"), entity="people.employee", key="emergency_blood_group",
+                                   label="Blood group (emergencies)", type="text", sensitive=True, owner=shalini, status="draft",
+                                   help_text="[DEV DATA] Only people who can edit the employee record see it.")
+        FormLayout.objects.create(organization=org, number=sc.num(org, "sys_layout"), entity="procurement.supplier", name="[DEV DATA] Supplier compliance",
+                                  sections=[{"title": "Compliance", "fields": [gst.key]}], is_default=True, status="active")
+        try:
+            from apps.procurement.models import Supplier
+            from apps.sysadmin.models import CustomFieldValue
+
+            sup = Supplier.objects.filter(organization=org).order_by("created_at").first()
+            if sup is not None:
+                CustomFieldValue.objects.create(field=gst, record_id=str(sup.pk), value="regular", updated_by=shalini)
+        except ImportError:
+            pass
+
+        start = (now + _td(days=3)).replace(hour=20, minute=30, second=0, microsecond=0)  # 02:00 IST
+        MaintenanceWindow.objects.create(organization=org, number=sc.num(org, "sys_maint"), title="[DEV DATA] Database upgrade", kind="planned",
+                                         starts_at=start, ends_at=start + _td(hours=2), services=["finance", "procurement", "inventory"], read_only=True,
+                                         message="Business OS will be read-only from 2:00 to 4:00 am for a database upgrade. You can still view everything.",
+                                         reason="Postgres minor version upgrade and index maintenance.", administrator=kunal)
+
+        for name, kind, used, ref, fp, issued, expires, rot, rotated in (
+                ("[DEV DATA] SMS gateway API key", "api_key", "Customer & partner OTP", "env:CLICK_SMS_API_KEY", "…9F2C", -353, 12, 365, None),
+                ("[DEV DATA] Payment webhook signing secret", "signing", "Payments", "vault:payments/webhook-signing", "…41AB", -200, None, 90, -120),
+                ("[DEV DATA] app.click.dev TLS certificate", "certificate", "Customer app & website", "secret:tls/app-click-dev", "", -10, 80, None, None)):
+            Credential.objects.create(organization=org, number=sc.num(org, "sys_cred"), name=name, kind=kind, used_by=used, secret_ref=ref, fingerprint=fp,
+                                      owner=kunal, environment="production", issued_on=today + _td(days=issued),
+                                      expires_on=today + _td(days=expires) if expires is not None else None, rotation_days=rot,
+                                      last_rotated_on=today + _td(days=rotated) if rotated is not None else None)
+
+        sc.snapshot(org, vikram, "[DEV DATA] Production baseline", "baseline")
+        FeatureFlag.objects.filter(organization=org, key="new-home-dashboard").update(rollout=25)  # drift: rolled out after the baseline
+        change_flag = ConfigChange.objects.create(organization=org, number=sc.num(org, "sys_change"), target="flag", key="new-home-dashboard",
+                                                  title="Feature flag new-home-dashboard", old_value={"enabled": True, "rollout": 100},
+                                                  new_value={"enabled": True, "rollout": 25}, reason="[DEV DATA] Limit the rollout while feedback comes in.",
+                                                  risk="medium", requested_by=kunal, status="applied", applied_at=now - _td(hours=5), applied_by=shalini)
+        sc.ev(change_flag, "created", change_flag.reason, kunal, "", "applied")
+        for job, mins, status, summary in (("os_comms_jobs", 20, "succeeded", "Queue processed: 14 delivered"),
+                                           ("os_docs_jobs", 300, "succeeded", "3 review reminders, 1 expiry alert"),
+                                           ("os_bi_jobs", 90, "failed", "TimeoutError: freshness check exceeded 120 s")):
+            JobRun.objects.create(organization=org, job=job, started_at=now - _td(minutes=mins), finished_at=now - _td(minutes=mins - 1), status=status,
+                                  summary=f"[DEV DATA] {summary}", triggered_by=None)
+        _ = NumberSeries
+        self.stdout.write("Administration: 4 changes, 4 flags, 2 custom fields, 1 maintenance window, 3 credentials, 1 baseline (dev data)")
 
     def _comms(self, org, people):
         """DEVELOPMENT communications: an open company channel and a warehouse team channel with a thread and a mention, a direct

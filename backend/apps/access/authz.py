@@ -264,8 +264,20 @@ class AuthContext:
     def is_manager(self) -> bool:
         return bool(self.direct_report_ids)
 
+    @cached_property
+    def disabled_modules(self) -> frozenset:
+        """Modules an administrator has switched off for this organization (Administration → Modules)."""
+        try:
+            from apps.sysadmin.core import disabled_modules
+        except ImportError:  # pragma: no cover - administration app not installed
+            return frozenset()
+        return disabled_modules(self.organization.pk if self.organization else None)
+
     def scope(self, code: str) -> ScopeSet:
         if code in self._scopes:
+            return self._scopes[code]
+        if self.disabled_modules and code.split(".", 1)[0] in self.disabled_modules:  # a disabled module grants nothing to anyone
+            self._scopes[code] = ScopeSet(organization_id=self.organization.pk if self.organization else None, user_id=self.user.pk)
             return self._scopes[code]
         s = ScopeSet(organization_id=self.organization.pk if self.organization else None, user_id=self.user.pk,
                      self_employee_id=self.employee.pk if self.employee else None)

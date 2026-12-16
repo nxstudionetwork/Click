@@ -9,6 +9,7 @@ import { AIPanel } from './AIPanel';
 import { CommandPalette } from './CommandPalette';
 import { ContextSwitcher, HelpMenu, useShortcuts } from './HeaderExtras';
 import { Avatar } from './ui';
+import { SystemNotices } from './SystemNotices';
 
 const COLLAPSE_KEY = 'click-os:sidebar-collapsed';
 
@@ -82,7 +83,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="main">
         <Header unread={summary.data?.unread ?? 0} critical={summary.data?.critical ?? 0} onMenu={() => setNavOpen(true)}
                 onSearch={() => setPalette(true)} onAI={() => setAi(true)} />
-        <main id="main" className="content" tabIndex={-1}>{children}</main>
+        <main id="main" className="content" tabIndex={-1}><SystemNotices />{children}</main>
       </div>
       {palette && <CommandPalette onClose={() => setPalette(false)} />}
       {ai && <AIPanel onClose={() => setAi(false)} />}

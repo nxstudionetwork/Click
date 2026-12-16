@@ -5,6 +5,7 @@ import type { OSPreferences } from '@click/api';
 import { api, apiMessage, fieldErrors } from '../../lib/api';
 import { useOS, useOSSession } from '../../session/OSSession';
 import { Alert, Card } from '../../components/ui';
+import { RegionalFormatsCard } from '../../components/SystemNotices';
 import { LANGUAGES, MUTABLE_TYPES, TIMEZONES } from './options';
 
 export function PreferencesPage() {
@@ -39,6 +40,7 @@ export function PreferencesPage() {
           <div><Button type="submit" loading={profile.isPending}>Save profile</Button></div>
         </form>
       </Card>
+      <RegionalFormatsCard />
       <Card title="Appearance">
         <div className="grid grid--2">
           <div className="field"><label className="field__label" htmlFor="theme">Theme</label>
