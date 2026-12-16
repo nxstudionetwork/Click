@@ -4,18 +4,21 @@ import type { StoreType } from '@click/api';
 import { EmptyState, ErrorState, Skeleton } from '../components/ui';
 import { OrderCard } from '../features/orders/OrderCard';
 import { api } from '../lib/api';
+import { useT } from '../i18n';
+import type { Key } from '../i18n/en';
 
 /** Order categories map to commerce verticals; Rides/Deliveries/Bookings join as those domains launch. */
-const TABS: { id: '' | StoreType; label: string }[] = [
-  { id: '', label: 'All' },
-  { id: 'restaurant', label: 'Food' },
-  { id: 'grocery', label: 'Groceries' },
-  { id: 'retail', label: 'Shopping' },
+const TABS: { id: '' | StoreType; label: Key }[] = [
+  { id: '', label: 'orders.all' },
+  { id: 'restaurant', label: 'cart.svc.restaurant' },
+  { id: 'grocery', label: 'cart.svc.grocery' },
+  { id: 'retail', label: 'cart.svc.retail' },
 ];
 
 export function OrdersPage() {
   const [params, setParams] = useSearchParams();
-  const type = (TABS.find((t) => t.id === params.get('type'))?.id ?? '') as '' | StoreType;
+  const t = useT();
+  const type = (TABS.find((tab) => tab.id === params.get('type'))?.id ?? '') as '' | StoreType;
   const page = Math.max(1, Number(params.get('page')) || 1);
   const orders = useQuery({
     queryKey: ['customer', 'orders', 'list', type, page],
@@ -24,10 +27,10 @@ export function OrdersPage() {
 
   return (
     <div className="stack">
-      <h1>Your orders</h1>
-      <div className="tabs" role="tablist" aria-label="Order type">
-        {TABS.map((t) => (
-          <button key={t.id || 'all'} role="tab" aria-selected={type === t.id} onClick={() => setParams(t.id ? { type: t.id } : {}, { replace: true })}>{t.label}</button>
+      <h1>{t('orders.title')}</h1>
+      <div className="tabs" role="tablist" aria-label={t('orders.type')}>
+        {TABS.map((tab) => (
+          <button key={tab.id || 'all'} role="tab" aria-selected={type === tab.id} onClick={() => setParams(tab.id ? { type: tab.id } : {}, { replace: true })}>{t(tab.label)}</button>
         ))}
       </div>
       {orders.isError ? (
@@ -35,7 +38,7 @@ export function OrdersPage() {
       ) : orders.isPending ? (
         Array.from({ length: 3 }, (_, i) => <Skeleton key={i} height={100} radius={16} />)
       ) : orders.data.results.length === 0 ? (
-        <EmptyState icon="receipt" title={type ? 'No orders in this category' : 'No orders yet'} message="Your orders will show up here." action={<Link to="/explore" className="btn btn--primary">Start exploring</Link>} />
+        <EmptyState icon="receipt" title={type ? t('orders.noneCat') : t('orders.none')} message={t('orders.noneHint')} action={<Link to="/explore" className="btn btn--primary">{t('orders.explore')}</Link>} />
       ) : (
         <>
           <div className="card">
@@ -45,9 +48,9 @@ export function OrdersPage() {
           </div>
           {(page > 1 || orders.data.hasNext) && (
             <div className="spread">
-              <button className="btn btn--outline btn--sm" disabled={page <= 1} onClick={() => setParams({ ...(type && { type }), page: String(page - 1) })}>Previous</button>
-              <span className="small muted">Page {page}</span>
-              <button className="btn btn--outline btn--sm" disabled={!orders.data.hasNext} onClick={() => setParams({ ...(type && { type }), page: String(page + 1) })}>Next</button>
+              <button className="btn btn--outline btn--sm" disabled={page <= 1} onClick={() => setParams({ ...(type && { type }), page: String(page - 1) })}>{t('orders.prev')}</button>
+              <span className="small muted">{t('orders.page', { n: page })}</span>
+              <button className="btn btn--outline btn--sm" disabled={!orders.data.hasNext} onClick={() => setParams({ ...(type && { type }), page: String(page + 1) })}>{t('orders.next')}</button>
             </div>
           )}
         </>

@@ -1,0 +1,2043 @@
+
+# CLICK. CUSTOMER APP — OFFERS PAGE
+## Build the complete, production-quality Offers experience
+
+You are working on the **Click. Customer App**, a serious startup-scale multi-service super-app.
+
+This is NOT an MVP, mockup, static UI, or simple coupon page.
+
+Before changing anything, inspect the existing repository, routing, frontend architecture, shared components, API layer, backend, PostgreSQL models, authentication, customer identity, existing offer/promotion logic, service pages, cards, navigation, design system, assets, and current Click. pages.
+
+Reuse the existing architecture wherever possible.
+
+Do NOT create duplicate offer systems, duplicate card components, duplicate APIs, duplicate routes, duplicate CSS, or disconnected mock functionality.
+
+---
+
+# 1. WHAT OFFERS MEANS IN CLICK.
+
+The **Offers** page is the central place where customers discover, save, understand, and use promotions available across the entire Click. ecosystem.
+
+It should answer:
+
+> **“What can I save on right now?”**
+
+Offers must aggregate eligible promotions from different Click. services into one intelligent, premium experience.
+
+Offers can originate from:
+
+- Food
+- Ride
+- Groceries
+- Shop
+- Parcel
+- Services
+- Travel
+- Hotels
+- Shows
+- Events
+- Streaming
+- Wallet
+- Rewards
+- Partner businesses
+- Click. platform-wide campaigns
+- New-user promotions
+- Location-based promotions
+- Personalized promotions
+- Seasonal/festival campaigns
+- Limited-time deals
+- Cashback promotions
+- Free-delivery offers
+- Partner-specific offers
+- Category-specific offers
+- Payment-method promotions
+- Wallet promotions
+- Reward-linked promotions
+
+The Offers page must NOT replace the individual service pages.
+
+For example:
+
+- Food still owns the food ordering experience.
+- Hotels still owns hotel search and booking.
+- Travel still owns bus/train/flight search.
+- Ride still owns rides.
+- Offers simply discovers and routes the customer to the relevant offer and service.
+
+---
+
+# 2. IMPORTANT PRODUCT PRINCIPLE
+
+Do NOT make this look like a boring coupon directory.
+
+The page should feel like:
+
+**Click. Deal Center + Savings Discovery + Personalized Promotions Hub**
+
+It should be visually exciting, premium, intelligent, and useful.
+
+Think of a combination of:
+
+- curated deal discovery
+- campaign marketplace
+- coupon center
+- flash deals
+- personalized savings
+- service-specific promotions
+- partner offers
+- cashback opportunities
+- limited-time campaigns
+
+But create a **unique Click. visual language**.
+
+Do NOT copy Amazon, Flipkart, Uber, Swiggy, Zomato, Booking.com, BookMyShow, etc.
+
+Use their useful product patterns only as functional inspiration.
+
+---
+
+# 3. EXISTING CLICK. DESIGN SYSTEM
+
+Use the existing Click. design system instead of inventing an unrelated visual language.
+
+Overall:
+
+- premium dark-first
+- graphite / charcoal / dark slate
+- glass/soft surfaces
+- subtle gradients
+- modern typography
+- professional icons
+- premium cards
+- controlled glow
+- smooth transitions
+- strong hierarchy
+- responsive layout
+
+Offers should have a slightly more energetic visual identity than normal account pages.
+
+Use multiple accent colors intelligently:
+
+- Food → orange/coral
+- Ride → blue/cyan
+- Groceries → green
+- Shop → blue/indigo
+- Parcel → violet
+- Travel → teal/blue
+- Hotels → gold/champagne/emerald
+- Shows → magenta/purple/red
+- Events → violet/gold
+- Services → teal
+- Streaming → purple/magenta
+- Wallet → blue
+- Rewards → gold/amber
+- Platform-wide → Click. brand gradient
+
+Do NOT make the whole page one color.
+
+---
+
+# 4. GLOBAL NAVIGATION
+
+Unless the existing architecture specifically requires otherwise, use the existing customer global navigation.
+
+Header:
+
+- Click. branding
+- Buddy
+- Notifications
+- Profile
+
+Do NOT create a second global header.
+
+Bottom navigation remains:
+
+**Home | Ride | Food | Shop | Explore**
+
+Offers should be accessible from:
+
+- Profile → Offers
+- Explore → Offers
+- Home promotional sections
+- service pages
+- relevant notifications
+- Buddy recommendations
+- possibly Buzz promotional cards
+
+Do NOT create duplicate Offers pages.
+
+---
+
+# 5. OFFERS PAGE HEADER
+
+Page title:
+
+**Offers**
+
+Tagline:
+
+**“Save more. Discover more. Click. more.”**
+
+Alternative dynamic subtitle can be used when appropriate:
+
+**“Your best Click. deals, all in one place.”**
+
+The page should immediately communicate that this is the customer's savings destination.
+
+---
+
+# 6. HERO — “TODAY'S BEST SAVINGS”
+
+Do NOT start with a giant boring coupon grid.
+
+Create a premium hero section.
+
+Example:
+
+**TODAY'S BEST SAVINGS**
+
+“Big deals are waiting across Click.”
+
+Include:
+
+- large promotional banner
+- real campaign image from supplied assets/backend
+- offer title
+- short benefit
+- discount/cashback badge
+- CTA
+- expiry if applicable
+
+Example visual structure:
+
+```text
+┌───────────────────────────────────────────┐
+│  TODAY'S BEST SAVINGS                     │
+│                                           │
+│  [large campaign visual]                  │
+│                                           │
+│  UP TO 40% OFF                            │
+│  Weekend Food Fest                        │
+│  On selected restaurants                  │
+│                                           │
+│  [EXPLORE DEAL]        Ends in 04:32:18    │
+└───────────────────────────────────────────┘
+```
+
+Do NOT use fake claims in production.
+
+All percentages, prices, expiry times, eligibility, and conditions must come from real offer data.
+
+---
+
+# 7. HERO BANNER SYSTEM
+
+Build a reusable **Offer Banner component**.
+
+Banners can support:
+
+- image background
+- gradient background
+- partner logo
+- service icon
+- offer badge
+- headline
+- supporting text
+- discount
+- CTA
+- expiry
+- eligibility
+- campaign label
+
+Examples:
+
+**FLASH DEAL**
+
+**WEEKEND SAVER**
+
+**NEW USER**
+
+**LIMITED TIME**
+
+**EXCLUSIVE**
+
+**CASHBACK**
+
+**FREE DELIVERY**
+
+**MEMBER OFFER**
+
+**HOTEL DEAL**
+
+**FOOD DEAL**
+
+**TRAVEL DEAL**
+
+Use badges as visual signals, not decoration.
+
+---
+
+# 8. DO NOT MAKE EVERY OFFER LOOK THE SAME
+
+This is important.
+
+Use different presentation styles depending on the offer type.
+
+### Campaign banners
+Large horizontal visual.
+
+### Flash deals
+Compact urgent cards with countdown.
+
+### Coupons
+Coupon-style cards with code/claim action.
+
+### Cashback
+Wallet-style cards.
+
+### Partner offers
+Business/brand cards.
+
+### Service offers
+Service-specific promotional cards.
+
+### Bundle offers
+Multi-service savings cards.
+
+### Personalized offers
+“Picked for you” cards.
+
+This makes the Offers page feel like a real product instead of a repeated card grid.
+
+---
+
+# 9. QUICK CATEGORY RAIL
+
+Immediately below the hero, create a horizontal category rail.
+
+Categories:
+
+**ALL**
+
+**FOOD**
+
+**RIDE**
+
+**GROCERIES**
+
+**SHOP**
+
+**PARCEL**
+
+**SERVICES**
+
+**TRAVEL**
+
+**HOTELS**
+
+**SHOWS**
+
+**EVENTS**
+
+**STREAMING**
+
+**WALLET**
+
+**REWARDS**
+
+**EXCLUSIVE**
+
+The rail must:
+
+- scroll horizontally
+- never overflow the page
+- work on mobile
+- highlight the selected category
+- filter the offer feed
+- preserve scroll position where appropriate
+
+Do not create separate pages for every category unless the architecture already requires it.
+
+---
+
+# 10. “FOR YOU” PERSONALIZED OFFERS
+
+Create a prominent personalized section:
+
+## **Picked for you**
+
+This should use actual customer context where permitted.
+
+Possible signals:
+
+- previously ordered categories
+- saved preferences
+- location
+- recently used services
+- wishlist
+- purchase history
+- reward status
+- eligible campaigns
+- customer segment
+- new-user status
+
+Examples:
+
+> “Because you order Food often”
+
+> “Deals near your saved location”
+
+> “Hotels you may save on”
+
+> “Offers based on your interests”
+
+But NEVER expose sensitive internal recommendation logic.
+
+Do not invent personalization.
+
+If insufficient data exists, use a general curated section instead.
+
+---
+
+# 11. “ENDING SOON”
+
+Create an urgency section:
+
+## **Ending soon**
+
+Show only offers with a real expiry.
+
+Cards should contain:
+
+- offer image
+- service badge
+- offer title
+- discount
+- expiry countdown
+- CTA
+
+Example:
+
+```text
+[FOOD IMAGE]
+
+25% OFF
+Weekend Dinner
+
+Ends in
+02h 18m 42s
+
+[USE OFFER]
+```
+
+Countdown must be calculated from the backend expiry timestamp.
+
+Do not use a fake countdown.
+
+When the offer expires:
+
+- remove it from active offers
+- invalidate it server-side
+- prevent redemption
+- show expired state only where historically appropriate
+
+---
+
+# 12. FLASH DEALS
+
+Create a distinct section:
+
+## **Flash Deals**
+
+These are highly time-sensitive promotions.
+
+Use a stronger visual treatment.
+
+Include:
+
+- live countdown
+- limited availability where real
+- discount
+- original value where applicable
+- final price/benefit where applicable
+- partner
+- CTA
+
+Do NOT invent “only 3 left” or similar scarcity claims.
+
+Only display scarcity if the backend actually tracks it.
+
+---
+
+# 13. COUPON CENTER
+
+Create a dedicated:
+
+## **Coupons**
+
+This section should make coupons easy to understand.
+
+Each coupon should show:
+
+- coupon title
+- code if applicable
+- discount/benefit
+- minimum order
+- eligible service
+- eligible users
+- expiry
+- usage limits
+- applicable merchants
+- applicable locations
+- payment method requirements
+- claim/apply button
+
+Example:
+
+```text
+┌──────────────────────────────┐
+│  FOOD                         │
+│  ₹150 OFF                     │
+│  ON ORDERS ABOVE ₹499         │
+│                              │
+│  Code: CLICKFOOD150           │
+│  Expires: 12 Nov              │
+│                              │
+│  [COPY CODE]   [VIEW DEAL]    │
+└──────────────────────────────┘
+```
+
+Do NOT expose a coupon as valid merely because the frontend displays it.
+
+Coupon eligibility must be validated by the backend at redemption/checkout.
+
+---
+
+# 14. ONE-CLICK “CLAIM” SYSTEM
+
+Where an offer requires claiming, provide:
+
+**CLAIM OFFER**
+
+After successful claim:
+
+**CLAIMED ✓**
+
+The claim must be stored against the authenticated customer.
+
+Do not merely change the button visually.
+
+Backend should track:
+
+- customer
+- offer
+- claim timestamp
+- eligibility
+- usage status
+- expiry
+- redemption
+- cancellation/reversal where relevant
+
+Prevent duplicate claims.
+
+---
+
+# 15. “CLICK. EXCLUSIVES”
+
+Create a premium section:
+
+## **Click. Exclusives**
+
+These are offers available only through Click.
+
+Examples:
+
+- Click-only partner discounts
+- Click Wallet promotions
+- Click Rewards bonuses
+- Click campaign offers
+- exclusive restaurant deals
+- exclusive hotel deals
+- exclusive event offers
+
+Use a distinct premium visual treatment.
+
+Badge:
+
+**CLICK. EXCLUSIVE**
+
+Do not label something exclusive unless the backend confirms it.
+
+---
+
+# 16. CROSS-SERVICE DEALS
+
+This is one of the most important features that makes Click. different.
+
+Create:
+
+## **More ways to save**
+
+Show offers that connect multiple Click. services.
+
+Examples:
+
+### Travel + Hotels
+“Book your journey and save on your stay.”
+
+### Food + Ride
+“Ride to dinner and unlock a dining offer.”
+
+### Shop + Wallet
+“Pay with Click Wallet and earn cashback.”
+
+### Shows + Food
+“Book a show and unlock a food offer.”
+
+### Events + Services
+“Plan your event and save on selected services.”
+
+### Hotel + Travel
+“Complete your trip with accommodation savings.”
+
+These should be real campaign relationships from the backend.
+
+Do NOT create fake bundle claims.
+
+---
+
+# 17. LOCATION-AWARE OFFERS
+
+Use the customer's active Click. location where appropriate.
+
+Examples:
+
+**Deals near you**
+
+**Popular offers in Vijayawada**
+
+**Nearby restaurants with offers**
+
+**Local service discounts**
+
+But remember:
+
+The active location is the location selected through the existing Home/Profile address system.
+
+Do NOT create a new location management system inside Offers.
+
+If location permission is unavailable, use saved address context or show general offers.
+
+---
+
+# 18. PARTNER DEALS
+
+Create:
+
+## **Partner Spotlight**
+
+Show partner businesses running promotions.
+
+Card should include:
+
+- real partner logo/image
+- partner name
+- category
+- offer
+- rating if available
+- location if relevant
+- offer badge
+- CTA
+
+Examples:
+
+- restaurant
+- hotel
+- store
+- service provider
+- cinema/theater
+- event organizer
+- travel provider
+
+Partner information must come from the partner/business database.
+
+---
+
+# 19. SERVICE-SPECIFIC DEAL SECTIONS
+
+Depending on available data, dynamically create sections such as:
+
+### Food Deals
+Restaurant discounts, free delivery, meal deals.
+
+### Ride Deals
+Ride discounts, first-ride offers, scheduled ride promotions.
+
+### Grocery Deals
+Store discounts, category deals, free delivery.
+
+### Shop Deals
+Product discounts, seller deals, category campaigns.
+
+### Travel Deals
+Bus/train/flight promotions where legitimately available.
+
+### Hotel Deals
+Room/property discounts, seasonal promotions.
+
+### Shows Deals
+Ticket offers, selected theaters/shows, booking promotions.
+
+### Events Deals
+Event ticket or event-service promotions.
+
+### Services Deals
+Professional service discounts/packages.
+
+### Parcel Deals
+Delivery promotions.
+
+### Streaming Deals
+Subscription/content promotions.
+
+### Wallet Deals
+Wallet cashback/top-up promotions.
+
+Do not render empty sections.
+
+Only show sections with eligible offers.
+
+---
+
+# 20. “BEST VALUE” INTELLIGENCE
+
+Create a section:
+
+## **Best value right now**
+
+Do not simply sort by largest percentage.
+
+An offer may be better because of:
+
+- actual savings
+- low minimum spend
+- high usefulness
+- customer eligibility
+- expiry
+- service relevance
+- cashback
+- total effective value
+
+Use a backend-defined or transparent ranking system.
+
+Do NOT falsely claim:
+
+“Best price”
+
+“Lowest ever”
+
+“Biggest discount”
+
+unless the data actually supports it.
+
+---
+
+# 21. OFFER DETAIL PAGE / BOTTOM SHEET
+
+Clicking an offer must work correctly.
+
+Do not merely open the service homepage.
+
+Open a dedicated Offer Details experience using an existing route pattern if available.
+
+It should contain:
+
+- offer banner
+- offer title
+- service
+- partner
+- discount/benefit
+- description
+- validity
+- eligible customers
+- minimum order
+- maximum discount
+- applicable locations
+- applicable products/services
+- payment restrictions
+- coupon code
+- redemption instructions
+- usage limits
+- terms & conditions
+- cancellation/refund implications where relevant
+
+Primary CTA:
+
+**USE OFFER**
+
+or
+
+**CLAIM OFFER**
+
+depending on offer type.
+
+The CTA should route to the correct service.
+
+Examples:
+
+Food offer → Food/Restaurant/Cart flow
+
+Hotel offer → Hotel search/detail flow
+
+Travel offer → Travel flow
+
+Shows offer → Shows flow
+
+Shop offer → Product/store flow
+
+Ride offer → Ride booking flow
+
+Do NOT create a generic “Use Offer” route that loses context.
+
+---
+
+# 22. APPLY OFFER INTELLIGENTLY
+
+If an offer can be applied during checkout:
+
+Offer → relevant checkout → automatically suggest/apply eligible offer.
+
+Example:
+
+Customer claims:
+
+**₹150 OFF FOOD**
+
+Then opens Food checkout.
+
+The checkout should show:
+
+**Available Offers**
+
+**₹150 OFF — Applied ✓**
+
+If the cart is not eligible:
+
+**Not applicable to this cart**
+
+Explain why when safe and useful.
+
+Never silently apply an invalid promotion.
+
+---
+
+# 23. OFFER VALIDATION
+
+Offer eligibility must be validated server-side.
+
+Check:
+
+- customer eligibility
+- service
+- merchant
+- product/category
+- location
+- minimum order
+- maximum discount
+- usage limit
+- customer usage count
+- start time
+- expiry
+- payment method
+- coupon code
+- campaign status
+- inventory/availability if relevant
+
+Frontend display is NOT proof of eligibility.
+
+---
+
+# 24. SAVED OFFERS
+
+Allow customers to save offers where appropriate.
+
+Action:
+
+**♡ Save**
+
+Saved offer becomes:
+
+**Saved ✓**
+
+Create:
+
+## **Saved offers**
+
+Customers should be able to return to offers they want later.
+
+Use the existing Wishlist architecture where appropriate, but do not corrupt normal product Wishlist semantics.
+
+If the existing Wishlist system supports multiple entity types, add Offer as a supported entity type.
+
+Otherwise create a clean shared saved-offer mechanism.
+
+Do NOT create duplicate wishlist systems.
+
+---
+
+# 25. REDEEMED / USED OFFERS
+
+Create a small section or filter:
+
+**Available | Saved | Used | Expired**
+
+Customers should be able to understand their offer history.
+
+Used offers should show:
+
+- offer
+- service
+- redeemed date
+- linked order/booking if applicable
+- savings where available
+
+Expired offers should not be presented as usable.
+
+---
+
+# 26. SAVINGS SUMMARY
+
+Add a premium customer savings component:
+
+## **Your Click. savings**
+
+Possible metrics:
+
+- saved this month
+- saved this year
+- cashback earned
+- discounts used
+- offers redeemed
+
+Only show metrics calculated from real transactions.
+
+Example:
+
+```text
+YOUR CLICK. SAVINGS
+
+₹2,480
+saved this month
+
+18
+offers used
+
+₹620
+cashback earned
+```
+
+Do NOT seed fake numbers into production customer accounts.
+
+Development seed data must be isolated.
+
+---
+
+# 27. REWARDS INTEGRATION
+
+Offers should connect with Rewards.
+
+Examples:
+
+**Earn 2× Click Points**
+
+**Redeem 500 points for this offer**
+
+**Bonus points with this booking**
+
+**Reward multiplier**
+
+But:
+
+Rewards remain a separate feature.
+
+Offers should not duplicate the Rewards ledger.
+
+Clicking a reward-related offer should route to the existing Rewards system where appropriate.
+
+---
+
+# 28. WALLET INTEGRATION
+
+Offers can include:
+
+- wallet cashback
+- wallet-only discounts
+- wallet top-up bonuses
+- wallet payment promotions
+
+Example:
+
+**PAY WITH CLICK WALLET**
+
+**Get 10% cashback**
+
+The actual cashback must be calculated and recorded by the backend.
+
+Do not fake wallet balances or cashback.
+
+---
+
+# 29. PAYMENT-METHOD OFFERS
+
+Support offers like:
+
+- UPI promotion
+- card promotion
+- Click Wallet promotion
+- partner payment promotion
+
+ONLY display payment methods actually supported by the current payment architecture.
+
+Do not store sensitive card details.
+
+Do not create fake payment-provider integrations.
+
+---
+
+# 30. NEW CUSTOMER OFFERS
+
+Create a dynamic section when applicable:
+
+## **Welcome to Click.**
+
+Examples:
+
+- first Food order
+- first Ride
+- first Shop order
+- first Hotel booking
+- first Travel booking
+
+Eligibility must be based on real customer state.
+
+Do not show new-user offers to customers who already completed the relevant action.
+
+---
+
+# 31. FESTIVAL / SEASONAL CAMPAIGNS
+
+Support large campaigns:
+
+- Diwali
+- Sankranti
+- New Year
+- Independence Day
+- Christmas
+- regional festivals
+- summer
+- monsoon
+- wedding season
+- back-to-school
+- Black Friday-style campaigns if Click runs them
+
+Do not hardcode campaign content into React.
+
+Campaigns must be backend-driven.
+
+Campaign system should support:
+
+- title
+- banner
+- campaign theme
+- start/end
+- participating services
+- offers
+- partners
+- landing destination
+- priority
+- audience
+- locations
+
+---
+
+# 32. SMART OFFER SEARCH
+
+Provide:
+
+**Search offers**
+
+Examples:
+
+“food offers”
+
+“hotel discounts”
+
+“₹500 cashback”
+
+“offers near me”
+
+“travel deals”
+
+“offers for new users”
+
+Search should search actual offer data.
+
+Do not create a second global Click search system.
+
+Use a page-specific Offers search field connected to the offer API.
+
+---
+
+# 33. FILTERS
+
+Desktop:
+
+Use a compact filter area/sidebar where appropriate.
+
+Mobile:
+
+Use a bottom-sheet filter.
+
+Filters:
+
+- Service
+- Offer type
+- Discount
+- Cashback
+- Location
+- Partner
+- New customer
+- Payment method
+- Expiry
+- Saved
+- Available now
+
+Offer types:
+
+- Discount
+- Coupon
+- Cashback
+- Free delivery
+- Buy X Get Y
+- Bundle
+- Reward multiplier
+- Wallet offer
+- Exclusive
+- Flash deal
+
+Only display filter types supported by the data.
+
+---
+
+# 34. SORTING
+
+Provide:
+
+- Recommended
+- Ending soon
+- Biggest savings
+- Newest
+- Most popular
+- Nearby
+- Best value
+
+Do not pretend a sorting method is meaningful if the backend does not have the required data.
+
+---
+
+# 35. OFFER BADGES
+
+Create a consistent reusable badge system.
+
+Examples:
+
+**NEW**
+
+**EXCLUSIVE**
+
+**LIMITED TIME**
+
+**ENDING SOON**
+
+**FLASH DEAL**
+
+**BEST VALUE**
+
+**CASHBACK**
+
+**FREE DELIVERY**
+
+**NEW USER**
+
+**MEMBER ONLY**
+
+**CLICK. PICK**
+
+**PARTNER OFFER**
+
+**HOTEL DEAL**
+
+**FOOD DEAL**
+
+**WALLET OFFER**
+
+**REWARD BOOST**
+
+Badges should be data-driven.
+
+Do not randomly assign badges to offers.
+
+---
+
+# 36. COUNTDOWN SYSTEM
+
+For expiring offers:
+
+Display:
+
+**Ends in 2d 04h**
+
+or
+
+**Ends today**
+
+or
+
+**Ending soon**
+
+Use server timestamps.
+
+Handle timezone correctly.
+
+When expired:
+
+- offer becomes unavailable
+- CTA disabled
+- redemption rejected server-side
+
+No fake timers.
+
+---
+
+# 37. OFFER CARD COMPONENT
+
+Create one reusable OfferCard system with variants.
+
+Possible variants:
+
+- `hero`
+- `compact`
+- `coupon`
+- `flash`
+- `partner`
+- `cashback`
+- `service`
+- `horizontal`
+- `saved`
+- `expired`
+
+Do NOT create ten unrelated card implementations.
+
+Shared data model + variants.
+
+---
+
+# 38. BACKEND ARCHITECTURE
+
+Inspect existing promotion/offer models first.
+
+If missing, implement a scalable promotion architecture.
+
+Conceptually:
+
+```text
+Offer
+OfferCampaign
+OfferEligibility
+OfferRedemption
+OfferClaim
+OfferPartner
+OfferService
+OfferCoupon
+OfferReward
+OfferCashback
+OfferUsage
+OfferAudience
+OfferLocation
+OfferCondition
+OfferAction
+```
+
+Reuse existing models whenever possible.
+
+Offer should support:
+
+- title
+- subtitle
+- description
+- banner/image
+- service
+- category
+- partner
+- offer type
+- discount type
+- discount value
+- max discount
+- minimum order
+- coupon code
+- start time
+- expiry
+- eligibility
+- redemption limit
+- per-customer limit
+- location
+- payment requirement
+- status
+- priority
+- campaign
+- terms
+- destination
+- created_at
+- updated_at
+
+Do not put the entire offer system into one giant JSON field.
+
+Use relational data where appropriate.
+
+---
+
+# 39. API ARCHITECTURE
+
+Follow existing API conventions.
+
+Conceptually:
+
+```text
+GET    /api/offers
+GET    /api/offers/{id}
+GET    /api/offers/categories
+GET    /api/offers/featured
+GET    /api/offers/ending-soon
+GET    /api/offers/personalized
+GET    /api/offers/saved
+POST   /api/offers/{id}/claim
+POST   /api/offers/{id}/save
+DELETE /api/offers/{id}/save
+GET    /api/offers/{id}/eligibility
+POST   /api/offers/{id}/redeem
+GET    /api/offers/history
+```
+
+Use the project's actual API naming conventions if different.
+
+Do not create unnecessary endpoints if existing APIs already cover the functionality.
+
+---
+
+# 40. CUSTOMER AUTHENTICATION
+
+Use the established Click. authentication architecture.
+
+Firebase Phone Authentication remains the authentication mechanism.
+
+Flow:
+
+Firebase UID/token
+
+↓
+
+Django verifies token
+
+↓
+
+Resolve authenticated Click. customer
+
+↓
+
+PostgreSQL customer data
+
+↓
+
+Offers API
+
+The backend must never trust a frontend-supplied customer ID for ownership.
+
+Customer A must never access Customer B's:
+
+- saved offers
+- claims
+- redemptions
+- personalized offers
+- offer history
+- savings
+
+---
+
+# 41. OFFER REDEMPTION SAFETY
+
+This is a financial/promotion system.
+
+Implement:
+
+- server-side validation
+- atomic redemption
+- idempotency
+- concurrency protection
+- usage limits
+- duplicate redemption prevention
+- expiration validation
+- rollback handling
+- transaction integrity
+- audit trail
+
+If an order fails after an offer is reserved/consumed, handle reversal according to the promotion rules.
+
+Do not simply mark an offer used from the frontend.
+
+---
+
+# 42. ACTIVITY INTEGRATION
+
+Important:
+
+Offer actions can integrate with the existing Activity system.
+
+Examples:
+
+- Offer viewed where meaningful
+- Offer saved
+- Offer claimed
+- Offer redeemed
+
+Do NOT record meaningless micro-actions such as:
+
+- scrolling
+- hovering
+- every filter click
+- every card animation
+
+If an offer is redeemed, Activity can link to the actual order/booking/payment.
+
+---
+
+# 43. NOTIFICATIONS INTEGRATION
+
+Offers can generate legitimate notifications:
+
+- new eligible offer
+- offer ending soon
+- claimed offer
+- redeemed offer
+- cashback received
+- reward multiplier available
+
+But do not spam customers.
+
+Use notification preferences from Settings.
+
+---
+
+# 44. BUDDY INTEGRATION
+
+Buddy should understand Offers.
+
+Examples:
+
+Customer:
+
+> “What offers do I have for food?”
+
+Buddy should query the real Offers API.
+
+Customer:
+
+> “Find me the best hotel deal.”
+
+Buddy should search eligible hotel offers and real hotel data.
+
+Customer:
+
+> “Can I use my ₹200 coupon?”
+
+Buddy should check actual eligibility.
+
+Customer:
+
+> “Apply the best offer to my cart.”
+
+Buddy can recommend/apply an eligible offer, but financial confirmation remains under the customer's control.
+
+Buddy must never invent:
+
+- discount
+- coupon
+- expiry
+- eligibility
+- cashback
+- partner offer
+
+---
+
+# 45. HOME INTEGRATION
+
+Home can show a compact:
+
+**Offers for you**
+
+section.
+
+It should use the same centralized Offers API.
+
+Do NOT duplicate offer definitions in Home.
+
+Home should deep-link to the Offers page or relevant service.
+
+---
+
+# 46. BUZZ INTEGRATION
+
+Buzz can feature promotional content.
+
+Example:
+
+Restaurant promotion → Food
+
+Hotel campaign → Hotels
+
+Event promotion → Events
+
+Shop campaign → Shop
+
+The offer should link to the actual offer/service.
+
+Do not create a separate promotional system inside Buzz.
+
+---
+
+# 47. EXPLORE INTEGRATION
+
+Explore should link to:
+
+**Offers**
+
+The Offers feature must exist in the central feature registry.
+
+Do NOT create another Offers implementation inside Explore.
+
+---
+
+# 48. PARTNER APP INTEGRATION
+
+Partner App should eventually allow eligible partners to create/manage promotions.
+
+Partner capabilities can include:
+
+- create offer
+- select products/services
+- discount
+- minimum order
+- max discount
+- coupon
+- validity
+- usage limit
+- customer eligibility
+- location
+- campaign
+- banner
+- approval status
+- performance
+
+Partner-created offers should enter the same centralized Offers system.
+
+Business OS should control:
+
+- approval
+- moderation
+- campaign management
+- platform-wide campaigns
+- eligibility
+- abuse prevention
+- analytics
+- partner compliance
+
+---
+
+# 49. BUSINESS OS INTEGRATION
+
+Business OS should be able to manage:
+
+- offers
+- campaigns
+- coupons
+- partner promotions
+- Click. campaigns
+- service-specific offers
+- location-based campaigns
+- customer segments
+- reward campaigns
+- cashback campaigns
+- campaign performance
+- redemptions
+- abuse
+- expired offers
+- approvals
+
+Do NOT build Business OS now unless required by the existing architecture.
+
+Build the Customer Offers architecture so it can connect cleanly later.
+
+---
+
+# 50. ANALYTICS
+
+Track meaningful business events:
+
+- offer impression
+- offer click
+- save
+- claim
+- redemption
+- conversion
+- revenue attributed
+- customer savings
+- partner performance
+- campaign performance
+- expiry
+- failed redemption
+- eligibility failure
+
+Do not track unnecessary personal information.
+
+Use analytics architecture that exists in the project.
+
+---
+
+# 51. OFFER RANKING
+
+Do not display offers randomly.
+
+Use a ranking system that can consider:
+
+- eligibility
+- relevance
+- service
+- location
+- expiry
+- savings
+- popularity
+- campaign priority
+- customer preference
+- partner priority
+- inventory where applicable
+
+The ranking should be explainable enough for debugging and business management.
+
+Do not manipulate users with deceptive ranking.
+
+---
+
+# 52. REAL DATA VS DEVELOPMENT DATA
+
+For development:
+
+You may seed realistic development offers across:
+
+- Food
+- Ride
+- Groceries
+- Shop
+- Travel
+- Hotels
+- Shows
+- Events
+- Services
+- Parcel
+- Streaming
+- Wallet
+- Rewards
+
+Use realistic records so the UI can be tested properly.
+
+But:
+
+- isolate development seed data
+- never expose “mock”, “dummy”, or “development” labels in customer UI
+- do not use fake production claims
+- do not pretend fake providers are real
+- do not use fake payment confirmations
+- do not create fake redemptions for real users
+
+Production should consume real backend data.
+
+---
+
+# 53. IMAGE/ASSET REQUIREMENTS
+
+Use existing supplied Click. assets where available.
+
+For offer banners:
+
+- use real provided images
+- use licensed/approved partner imagery
+- use actual business/product assets
+- optimize image sizes
+- lazy-load where appropriate
+
+Do NOT generate fake AI restaurant/hotel/product images and present them as real businesses.
+
+If no image exists:
+
+Use a professional data-driven fallback visual rather than inventing a fake real-world photo.
+
+---
+
+# 54. EMPTY STATES
+
+Examples:
+
+### No offers
+
+**No offers right now**
+
+“New Click. deals will appear here as they become available.”
+
+[EXPLORE CLICK.]
+
+### No Food offers
+
+**No Food offers available**
+
+“Check back soon or explore nearby restaurants.”
+
+[EXPLORE FOOD]
+
+### No saved offers
+
+**Nothing saved yet**
+
+“Save offers you want to use later.”
+
+[DISCOVER OFFERS]
+
+### No eligible offers
+
+**No offers match your account right now**
+
+“Try another category or explore all offers.”
+
+---
+
+# 55. ERROR STATES
+
+Handle:
+
+- API failure
+- expired offer
+- eligibility failure
+- redemption failure
+- claim failure
+- network timeout
+- unauthorized
+- service unavailable
+- campaign unavailable
+
+Never silently fail.
+
+Provide useful actions:
+
+**Retry**
+
+**Back to Offers**
+
+**Explore another deal**
+
+---
+
+# 56. LOADING STATES
+
+Use premium skeletons for:
+
+- hero
+- category rail
+- offer cards
+- personalized section
+- flash deals
+- partner offers
+
+Do not show a blank page while data loads.
+
+---
+
+# 57. RESPONSIVE DESIGN
+
+Must work correctly from:
+
+- 320px mobile
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+- large screens
+
+Mobile:
+
+- horizontal category rail
+- stacked banners
+- compact cards
+- bottom-sheet filters
+- touch-friendly CTA
+- no horizontal page overflow
+
+Desktop:
+
+- wider hero
+- multi-column deal sections
+- stronger discovery layout
+- optional filters/sidebar
+- efficient use of screen width
+
+---
+
+# 58. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- focus states
+- proper semantic buttons
+- ARIA labels where needed
+- sufficient contrast
+- screen-reader-friendly offer information
+- reduced-motion support
+- touch target sizing
+- accessible countdown messaging
+
+Do not rely only on color to communicate offer state.
+
+---
+
+# 59. PERFORMANCE
+
+Optimize:
+
+- pagination/cursor pagination
+- lazy-loaded images
+- cached offer lists where appropriate
+- efficient queries
+- indexed expiry/status/service fields
+- no N+1 database queries
+- no duplicate API requests
+- debounce search
+- avoid unnecessary re-renders
+- virtualize extremely large lists if needed
+
+Do not load every offer in the database at once.
+
+---
+
+# 60. SECURITY
+
+Protect:
+
+- coupon abuse
+- duplicate claims
+- duplicate redemption
+- customer ownership
+- campaign manipulation
+- price/discount tampering
+- frontend-only discount manipulation
+- unauthorized offer access
+- sensitive customer segmentation
+- payment-related promotion abuse
+
+Never trust:
+
+```text
+discount_amount
+final_price
+eligibility
+customer_id
+redemption_status
+```
+
+when supplied directly by the frontend.
+
+The backend must calculate/validate authoritative values.
+
+---
+
+# 61. TEST COMPLETE USER FLOWS
+
+Test:
+
+### General
+Offers → category → offer → detail → service
+
+### Coupon
+Offer → claim → checkout → apply → successful redemption
+
+### Expiry
+Active offer → expiry → unavailable
+
+### Eligibility
+Eligible customer → redeem
+
+Ineligible customer → correct rejection
+
+### Food
+Offers → Food offer → restaurant/order → checkout
+
+### Ride
+Offers → Ride offer → Ride flow
+
+### Shop
+Offers → Shop offer → product → cart → checkout
+
+### Hotels
+Offers → Hotel offer → hotel → room → booking
+
+### Travel
+Offers → Travel offer → travel result → booking
+
+### Shows
+Offers → Show offer → show → seat/ticket
+
+### Events
+Offers → Event offer → event/service → booking
+
+### Services
+Offers → Service offer → provider → booking
+
+### Wallet
+Wallet offer → eligible payment → cashback/credit
+
+### Rewards
+Reward offer → reward integration
+
+### Saved
+Save → Saved offers → remove
+
+### Activity
+Claim/redeem → Activity entry where appropriate
+
+### Notifications
+Offer notification → correct offer
+
+### Buddy
+Buddy → search offer → actual offer data
+
+### Authentication
+Logout → login → customer sees only own offers/data
+
+---
+
+# 62. FINAL QUALITY REVIEW
+
+Before declaring completion, verify:
+
+- Offers is a real cross-platform deal hub
+- not a generic coupon page
+- banners work
+- badges work
+- countdowns are real
+- categories work
+- personalized offers work where data exists
+- partner offers work
+- service-specific offers work
+- coupons work
+- claim works
+- redemption works
+- eligibility works
+- saved offers work
+- expired offers are handled
+- Wallet integration works
+- Rewards integration works
+- Payments integration works
+- Activity integration works
+- Notifications integration works
+- Buddy integration works
+- Home integration works
+- Explore integration works
+- Partner architecture is compatible
+- Business OS architecture is compatible
+- no duplicate offer systems
+- no fake production claims
+- no fake discount calculations
+- no frontend-only redemption
+- no security holes
+- no broken routes
+- no dead buttons
+- no horizontal overflow
+- responsive on all screen sizes
+- loading states work
+- empty states work
+- error states work
+- accessibility works
+- tests pass
+
+---
+
+# 63. IMPORTANT — DO NOT OVERDESIGN IT
+
+The Offers page should feel premium, but it should remain usable.
+
+Do NOT:
+
+- fill every area with gradients
+- put huge text everywhere
+- create excessive animations
+- use emoji as primary icons
+- make every card identical
+- use fake urgency
+- create meaningless badges
+- create five different search bars
+- duplicate service pages
+- create a separate coupon ecosystem
+- overwhelm the customer with hundreds of offers
+
+The design should communicate:
+
+**“Click. knows what can save me money.”**
+
+---
+
+# 64. FINAL EXPERIENCE
+
+The finished Offers page should feel like a destination customers intentionally visit.
+
+The customer should be able to open Click. and think:
+
+> **“What can I save on today?”**
+
+Then:
+
+**Discover → Compare → Save → Claim → Use → Redeem → Track Savings**
+
+That complete loop is the goal.
+
+Do not stop at the UI.
+
+Implement the complete feature through the existing architecture:
+
+**React/TypeScript frontend  
+→ centralized API layer  
+→ Django backend  
+→ PostgreSQL  
+→ Firebase-authenticated customer  
+→ real offer eligibility  
+→ real claim/redemption logic  
+→ service integrations  
+→ Wallet/Rewards/Payments integration  
+→ Activity/Notifications/Buddy integration**
+
+Inspect first.
+
+Plan second.
+
+Implement third.
+
+Test everything.
+
+Then perform a final architecture and UX review and report exactly what was implemented, what existing systems were reused, what backend/database/API changes were made, what tests passed, and any genuinely remaining dependency.

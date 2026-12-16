@@ -1,0 +1,2229 @@
+You are working on the Click. Customer App.
+
+Implement and complete the **Activity** feature as a dedicated customer activity/history center.
+
+IMPORTANT:
+Activity is NOT Orders.
+Activity is NOT Payments.
+Activity is NOT Bookings.
+Activity is NOT Wallet.
+Activity is NOT Notifications.
+
+Activity is the customer's **complete Click. interaction/history timeline** showing what the authenticated customer actually did across Click.
+
+Examples:
+
+- searched for a restaurant
+- viewed a restaurant
+- ordered food
+- viewed a product
+- purchased something
+- booked a ride
+- searched travel
+- booked a hotel
+- booked a show
+- booked an event
+- booked a service
+- sent a parcel
+- watched streaming content
+- added something to wishlist
+- used Wallet
+- completed a payment
+- received a reward
+- interacted with Buddy
+- other meaningful customer actions supported by the system
+
+Only record activities that Click. actually performs or intentionally tracks.
+
+Do NOT fabricate activity.
+
+==================================================
+1. FIRST — INSPECT THE EXISTING PROJECT
+==================================================
+
+Before making changes:
+
+1. Inspect the existing Click. Customer App.
+2. Inspect Profile.
+3. Inspect the existing Activity implementation, if any.
+4. Inspect Orders.
+5. Inspect Bookings.
+6. Inspect Payments.
+7. Inspect Wallet.
+8. Inspect Rewards.
+9. Inspect Wishlist.
+10. Inspect Rides.
+11. Inspect Food.
+12. Inspect Shop.
+13. Inspect Groceries.
+14. Inspect Travel.
+15. Inspect Hotels.
+16. Inspect Shows.
+17. Inspect Events.
+18. Inspect Services.
+19. Inspect Parcel.
+20. Inspect Streaming.
+21. Inspect Buddy.
+22. Inspect Notifications.
+23. Inspect authentication.
+24. Inspect backend/API architecture.
+25. Inspect PostgreSQL models.
+26. Inspect existing activity/event/audit models.
+
+Then determine what already exists.
+
+DO NOT rebuild working systems.
+
+DO NOT create duplicate history systems.
+
+DO NOT create duplicate order/payment/booking models just for Activity.
+
+Reuse existing records and create a shared activity/event layer only where necessary.
+
+==================================================
+2. ACTIVITY PAGE — CORE DEFINITION
+==================================================
+
+Activity means:
+
+"Everything important you've done on Click."
+
+It should give the customer one chronological place to understand their Click journey.
+
+Examples:
+
+TODAY
+
+Ordered from Burger House
+
+Booked a ride
+
+Viewed a hotel
+
+Added headphones to wishlist
+
+Received ₹100 Wallet cashback
+
+Booked a movie
+
+YESTERDAY
+
+Ordered groceries
+
+Sent a parcel
+
+Watched a show
+
+Used Buddy to find restaurants
+
+The activity feed should connect back to the original Click feature.
+
+Activity is therefore:
+
+DISCOVER
+→ INTERACT
+→ PURCHASE
+→ BOOK
+→ PAY
+→ USE
+→ SAVE
+→ RECEIVE
+→ COMPLETE
+
+==================================================
+3. PAGE NAVIGATION — VERY IMPORTANT
+==================================================
+
+When the customer clicks:
+
+Profile
+→ Activity
+
+open a completely separate Activity page.
+
+This page must NOT use the normal Click. customer global header.
+
+This page must NOT use the normal Click. bottom navbar.
+
+Do NOT show:
+
+Home | Ride | Food | Shop | Explore
+
+inside Activity.
+
+Activity is a focused full-screen history experience.
+
+==================================================
+4. ACTIVITY PAGE HEADER
+==================================================
+
+Create a dedicated Activity header.
+
+Top-left:
+
+BACK ICON
+
+Top-center:
+
+Activity
+
+Top-right:
+
+HOME ICON / HOME BUTTON
+
+The Home button must take the customer directly to:
+
+/home
+
+or the project's existing Home route.
+
+The back button must correctly return to the previous page.
+
+If the customer came from Profile:
+
+Activity
+→ Back
+→ Profile
+
+If the customer came from another supported route:
+
+Activity
+→ Back
+→ previous route
+
+Do not force the user to Home when pressing Back.
+
+Home is specifically the explicit top-right Home action.
+
+Header should remain visible while the activity content scrolls.
+
+Do not duplicate the global Click. header.
+
+==================================================
+5. ACTIVITY VISUAL IDENTITY
+==================================================
+
+Activity should have its own premium visual style while remaining clearly Click.
+
+Use:
+
+- deep graphite
+- charcoal
+- dark slate
+- subtle glass surfaces
+- soft gradients
+- restrained accent colors
+- clean typography
+- timeline-inspired visual structure
+
+The Activity page should feel like:
+
+"Your Click. Timeline"
+
+rather than a boring transaction table.
+
+Use service-specific accents carefully:
+
+Food → orange/coral
+
+Ride → blue/cyan
+
+Shop → indigo/blue
+
+Groceries → green
+
+Travel → blue/teal
+
+Hotels → warm gold/champagne
+
+Shows → magenta/purple
+
+Events → violet/gold
+
+Services → teal
+
+Parcel → violet
+
+Streaming → red/magenta
+
+Wallet → blue
+
+Rewards → amber/gold
+
+Payments → deep blue
+
+Do not overuse colors.
+
+==================================================
+6. HORIZONTAL CATEGORY NAVIGATION
+==================================================
+
+Immediately below the dedicated header, create a horizontal scrollable category/filter rail.
+
+This is a core part of the page.
+
+Categories should include, where the corresponding Click feature exists:
+
+ALL
+
+FOOD
+
+RIDE
+
+SHOP
+
+GROCERIES
+
+TRAVEL
+
+HOTELS
+
+SHOWS
+
+EVENTS
+
+SERVICES
+
+PARCEL
+
+STREAMING
+
+PAYMENTS
+
+WALLET
+
+REWARDS
+
+WISHLIST
+
+BUDDY
+
+OTHER
+
+Do not create categories for features that do not actually exist.
+
+The category rail must be horizontally scrollable.
+
+Do NOT create a vertical category sidebar.
+
+The selected category must be visually highlighted.
+
+Example:
+
+[ All ] [ Food ] [ Ride ] [ Shop ] [ Groceries ] [ Travel ] [ Hotels ] ...
+
+On mobile:
+
+horizontal swipe.
+
+On desktop:
+
+horizontal scroll if required, but keep it compact.
+
+Do not create horizontal page overflow.
+
+==================================================
+7. CATEGORY BEHAVIOR
+==================================================
+
+When customer selects:
+
+ALL
+
+show all supported activity.
+
+When customer selects:
+
+FOOD
+
+show only Food-related activity.
+
+When customer selects:
+
+RIDE
+
+show only Ride activity.
+
+When customer selects:
+
+HOTELS
+
+show hotel activity.
+
+When customer selects:
+
+WALLET
+
+show Wallet activity.
+
+etc.
+
+The filtering must use real activity type/category values.
+
+Do NOT simply filter visually on text.
+
+Filtering must work with backend/API data.
+
+Preserve the selected category while navigating back from an activity detail if practical.
+
+==================================================
+8. ACTIVITY FEED
+==================================================
+
+Below the category rail, display the activity timeline.
+
+Use date grouping.
+
+Examples:
+
+TODAY
+
+10:42 PM
+
+Food Order
+
+Ordered from Burger House
+
+₹450
+
+Completed
+
+---
+
+7:20 PM
+
+Ride
+
+Ride completed
+
+Vijayawada → Benz Circle
+
+₹180
+
+---
+
+3:10 PM
+
+Hotels
+
+Viewed Grand Hotel
+
+---
+
+YESTERDAY
+
+9:30 PM
+
+Wallet
+
+₹200 cashback received
+
+---
+
+This should be visually polished.
+
+Use:
+
+- service icon
+- activity title
+- short description
+- date/time
+- status
+- amount when relevant
+- image/thumbnail when relevant
+- reference ID when useful
+- subtle category accent
+
+Do not make every activity card look identical.
+
+Different activity types should have appropriate information.
+
+==================================================
+9. ACTIVITY CARD TYPES
+==================================================
+
+Create reusable activity-card architecture with type-specific rendering.
+
+For example:
+
+FOOD
+
+Restaurant image
+
+"Ordered from Paradise"
+
+Order status
+
+Amount
+
+Date/time
+
+Action:
+
+View Order
+
+---
+
+RIDE
+
+Ride icon/map-style visual
+
+"Ride completed"
+
+Pickup → Drop
+
+Amount
+
+Date/time
+
+Action:
+
+View Ride
+
+---
+
+SHOP
+
+Product image
+
+"Purchased Wireless Headphones"
+
+Order status
+
+Amount
+
+Date/time
+
+Action:
+
+View Order
+
+---
+
+GROCERIES
+
+Store/product image
+
+"Groceries delivered"
+
+Amount
+
+Date/time
+
+Action:
+
+View Order
+
+---
+
+TRAVEL
+
+Travel provider/vehicle visual
+
+"Train ticket booked"
+
+Route
+
+Date
+
+Booking status
+
+Amount
+
+Action:
+
+View Booking
+
+---
+
+HOTELS
+
+Hotel image
+
+"Hotel booked"
+
+Property
+
+Check-in / Check-out
+
+Booking status
+
+Amount
+
+Action:
+
+View Booking
+
+---
+
+SHOWS
+
+Poster/image
+
+"Movie ticket booked"
+
+Movie
+
+Theatre
+
+Showtime
+
+Booking status
+
+Amount
+
+Action:
+
+View Ticket
+
+---
+
+EVENTS
+
+Event/provider image
+
+"Event booking confirmed"
+
+Event
+
+Date
+
+Provider
+
+Status
+
+Action:
+
+View Booking
+
+---
+
+SERVICES
+
+Professional/service image
+
+"Electrician booked"
+
+Provider
+
+Service
+
+Date/time
+
+Status
+
+Action:
+
+View Booking
+
+---
+
+PARCEL
+
+Parcel visual
+
+"Parcel delivered"
+
+From → To
+
+Status
+
+Parcel ID
+
+Action:
+
+Track Parcel
+
+---
+
+STREAMING
+
+Poster/content thumbnail
+
+"Watched..."
+
+Content title
+
+Watch progress if actually available
+
+Date/time
+
+Action:
+
+Continue Watching / View
+
+---
+
+PAYMENTS
+
+Payment icon
+
+"Payment successful"
+
+Service
+
+Amount
+
+Status
+
+Date/time
+
+Action:
+
+View Payment
+
+---
+
+WALLET
+
+Credit/debit icon
+
+"₹200 cashback received"
+
+Amount
+
+Balance impact
+
+Date/time
+
+Action:
+
+View Wallet Transaction
+
+---
+
+REWARDS
+
+Reward icon
+
+"100 points earned"
+
+Reason
+
+Date/time
+
+Action:
+
+View Rewards
+
+---
+
+WISHLIST
+
+Product/hotel/restaurant/etc.
+
+"Added to Wishlist"
+
+Item
+
+Date/time
+
+Action:
+
+View Item
+
+---
+
+BUDDY
+
+Buddy icon
+
+"Asked Buddy to find hotels"
+
+Short activity summary
+
+Date/time
+
+Action:
+
+View Conversation
+
+==================================================
+10. CLICKING AN ACTIVITY CARD — CRITICAL
+==================================================
+
+Every activity card must be functional.
+
+DO NOT send everything to:
+
+/activity/:id
+
+unless the activity genuinely requires its own detail page.
+
+Instead, route the user to the correct existing feature/detail.
+
+Examples:
+
+Food order
+→ Order Details
+
+Ride
+→ Ride Details
+
+Shop purchase
+→ Order Details
+
+Grocery order
+→ Grocery Order Details
+
+Travel booking
+→ Travel Booking Details
+
+Hotel booking
+→ Hotel Booking Details
+
+Show booking
+→ Ticket/Show Booking Details
+
+Event booking
+→ Event Booking Details
+
+Service booking
+→ Service Booking Details
+
+Parcel
+→ Parcel Tracking/Details
+
+Payment
+→ Payment Transaction Details
+
+Wallet
+→ Wallet Transaction Details
+
+Reward
+→ Rewards Details
+
+Wishlist
+→ actual saved item's page
+
+Buddy
+→ relevant Buddy conversation
+
+Viewed Hotel
+→ Hotel Details
+
+Viewed Product
+→ Product Details
+
+Viewed Restaurant
+→ Restaurant Details
+
+This routing must use existing route conventions.
+
+Do not create duplicate detail pages.
+
+==================================================
+11. ACTIVITY ACTIONS
+==================================================
+
+Where appropriate, activity cards can have a small contextual action.
+
+Examples:
+
+Food order:
+VIEW ORDER
+
+Hotel:
+VIEW BOOKING
+
+Parcel:
+TRACK
+
+Show:
+VIEW TICKET
+
+Wallet:
+VIEW TRANSACTION
+
+Wishlist:
+VIEW ITEM
+
+Buddy:
+OPEN CHAT
+
+Do not add unnecessary buttons to every card.
+
+The entire card should also be clickable where appropriate.
+
+==================================================
+12. ACTIVITY DETAIL BEHAVIOR
+==================================================
+
+If an activity needs more information than the original feature page provides, create a proper detail view.
+
+But first reuse:
+
+Order Details
+
+Booking Details
+
+Payment Details
+
+Wallet Transaction
+
+Parcel Details
+
+Ride Details
+
+etc.
+
+Activity itself should NOT duplicate all these details.
+
+It is the gateway/history layer.
+
+==================================================
+13. WHAT SHOULD COUNT AS ACTIVITY
+==================================================
+
+Track meaningful customer actions.
+
+Recommended events:
+
+ACCOUNT
+
+- Account created
+- Profile updated
+- Address added
+- Address updated
+- Login/security event where appropriate
+
+DISCOVERY
+
+- Search performed where useful
+- Item/property/service viewed
+- Restaurant viewed
+- Hotel viewed
+- Product viewed
+- Event viewed
+- Show viewed
+- Travel option viewed
+
+PURCHASE
+
+- Food ordered
+- Grocery ordered
+- Product purchased
+- Parcel booked
+
+BOOKING
+
+- Ride booked
+- Travel booked
+- Hotel booked
+- Show booked
+- Event booked
+- Service booked
+
+PAYMENT
+
+- Payment successful
+- Payment failed
+- Refund processed
+
+WALLET
+
+- Wallet top-up
+- Wallet debit
+- Wallet credit
+- Cashback
+- Refund credit
+
+REWARDS
+
+- Points earned
+- Points redeemed
+- Reward received
+
+WISHLIST
+
+- Item added
+- Item removed
+
+BUDDY
+
+- Conversation started
+- Search/action completed
+- Important Click action performed through Buddy
+
+STREAMING
+
+- Content watched
+- Content added to watchlist
+- Continue watching where supported
+
+PARCEL
+
+- Parcel created
+- Parcel picked up
+- Parcel delivered
+- Parcel cancelled
+
+SERVICES
+
+- Provider booked
+- Quote accepted
+- Service completed
+- Review submitted
+
+EVENTS
+
+- Event discovered
+- Event booking
+- Event planning request
+- Provider booking
+
+Do not record every tiny UI interaction.
+
+Do NOT create activity records for:
+
+- scrolling
+- opening menus
+- button hover
+- every keystroke
+- temporary UI state
+- internal API requests
+
+Activity must remain useful.
+
+==================================================
+14. ACTIVITY VS SEARCH HISTORY
+==================================================
+
+Do NOT turn Activity into a giant search-history page.
+
+Search history can be a separate feature.
+
+Activity may include important searches/actions only when they have product value.
+
+Example:
+
+Good:
+
+"Search: Hotels in Hyderabad"
+
+if search history/activity tracking is intentionally supported.
+
+Bad:
+
+"Typed H"
+
+"Typed Hy"
+
+"Typed Hyd"
+
+Do not record meaningless micro-events.
+
+==================================================
+15. ACTIVITY VS NOTIFICATIONS
+==================================================
+
+Notifications tell the customer:
+
+"Something happened that may require your attention."
+
+Activity tells the customer:
+
+"This is what you did."
+
+Example:
+
+Notification:
+
+"Your hotel booking is confirmed."
+
+Activity:
+
+"Hotel booked — Grand Hotel Hyderabad."
+
+Do not duplicate notification behavior inside Activity.
+
+Activity can link to relevant notification-supported records.
+
+==================================================
+16. ACTIVITY VS ORDERS
+==================================================
+
+Orders contains actual order management.
+
+Activity contains the historical event:
+
+"Ordered Food"
+
+The Activity card links to:
+
+Order Details.
+
+Do not duplicate full order-management functionality inside Activity.
+
+==================================================
+17. ACTIVITY VS BOOKINGS
+==================================================
+
+Bookings contains actual booking management.
+
+Activity contains:
+
+"Hotel booked"
+
+"Train booked"
+
+"Movie ticket booked"
+
+etc.
+
+The card links to the appropriate booking.
+
+Do not create a second booking management system.
+
+==================================================
+18. ACTIVITY VS PAYMENTS
+==================================================
+
+Payments contains financial payment records.
+
+Activity can show:
+
+"Payment completed"
+
+but clicking it should open the existing Payment Transaction Details page.
+
+Do not duplicate the complete payment ledger.
+
+==================================================
+19. ACTIVITY VS WALLET
+==================================================
+
+Wallet contains:
+
+- balance
+- wallet ledger
+- wallet credits
+- wallet debits
+- wallet-specific actions
+
+Activity can show:
+
+"₹200 cashback credited"
+
+Click:
+
+→ Wallet Transaction Details.
+
+Do not duplicate Wallet functionality.
+
+==================================================
+20. DATE GROUPING
+==================================================
+
+Group activity intelligently.
+
+Use:
+
+TODAY
+
+YESTERDAY
+
+THIS WEEK
+
+EARLIER THIS MONTH
+
+OLDER
+
+or actual date labels where appropriate.
+
+Example:
+
+TODAY
+
+10:42 PM
+
+Food order
+
+7:20 PM
+
+Ride completed
+
+YESTERDAY
+
+Hotel viewed
+
+2 DAYS AGO
+
+Parcel delivered
+
+Use the customer's locale/timezone appropriately.
+
+Do not show incorrect timestamps.
+
+Backend timestamps should be normalized and rendered correctly for the customer.
+
+==================================================
+21. SEARCH ACTIVITY
+==================================================
+
+Provide an optional Activity search field if useful.
+
+Placeholder:
+
+"Search your activity"
+
+Allow searches such as:
+
+hotel
+
+food
+
+₹500
+
+Burger
+
+Ride
+
+Hyderabad
+
+Parcel
+
+Booking ID
+
+The search must work against actual activity data.
+
+Use server-side search for large histories.
+
+Do not create another global Click search bar.
+
+This search is specific to Activity.
+
+==================================================
+22. FILTERING
+==================================================
+
+In addition to horizontal service categories, provide optional filters where useful:
+
+Date
+
+Status
+
+Type
+
+Amount
+
+Completed
+
+Cancelled
+
+Pending
+
+Failed
+
+Refunded
+
+Do not overload the interface.
+
+On mobile, filters can open as a bottom sheet.
+
+==================================================
+23. ACTIVITY EMPTY STATES
+==================================================
+
+If:
+
+ALL
+
+has no activity:
+
+show:
+
+"No activity yet."
+
+"Your Click. journey will appear here as you order, book, ride, shop and explore."
+
+Provide useful navigation:
+
+EXPLORE CLICK.
+
+If:
+
+HOTELS
+
+has no activity:
+
+"Your hotel activity will appear here."
+
+Button:
+
+EXPLORE HOTELS
+
+If:
+
+FOOD
+
+has no activity:
+
+"Your Food activity will appear here."
+
+Button:
+
+EXPLORE FOOD
+
+Do this for relevant categories.
+
+==================================================
+24. ACTIVITY LOADING
+==================================================
+
+Implement:
+
+Initial loading
+
+Pagination loading
+
+Category loading
+
+Search loading
+
+Filter loading
+
+Pull-to-refresh on mobile where appropriate
+
+Use skeleton cards.
+
+Do not show an empty page while data is loading.
+
+==================================================
+25. INFINITE SCROLL / PAGINATION
+==================================================
+
+Activity can become large.
+
+Do NOT load the customer's entire history at once.
+
+Use:
+
+cursor pagination or appropriate pagination.
+
+Load additional activity when the customer reaches the bottom.
+
+Provide smooth loading.
+
+Avoid duplicate records when loading more pages.
+
+==================================================
+26. ACTIVITY DATA MODEL
+==================================================
+
+First inspect existing activity/audit/event architecture.
+
+If there is already a suitable activity model, reuse it.
+
+If not, create a centralized activity/event model.
+
+Conceptually:
+
+CustomerActivity
+
+Fields may include:
+
+id
+
+customer
+
+activity_type
+
+category
+
+title
+
+description
+
+entity_type
+
+entity_id
+
+reference_id
+
+amount
+
+currency
+
+status
+
+metadata
+
+created_at
+
+updated_at
+
+But do NOT store the entire customer history as one giant JSON object.
+
+Use relational references where appropriate.
+
+Examples:
+
+activity_type:
+
+ORDER_CREATED
+
+ORDER_COMPLETED
+
+RIDE_BOOKED
+
+HOTEL_BOOKED
+
+PAYMENT_COMPLETED
+
+WALLET_CREDIT
+
+REWARD_EARNED
+
+WISHLIST_ADDED
+
+BUDDY_ACTION
+
+etc.
+
+category:
+
+FOOD
+
+RIDE
+
+SHOP
+
+GROCERIES
+
+TRAVEL
+
+HOTELS
+
+SHOWS
+
+EVENTS
+
+SERVICES
+
+PARCEL
+
+STREAMING
+
+PAYMENTS
+
+WALLET
+
+REWARDS
+
+WISHLIST
+
+BUDDY
+
+OTHER
+
+==================================================
+27. ACTIVITY ENTITY LINKING
+==================================================
+
+Every meaningful activity should reference its underlying Click entity where possible.
+
+Examples:
+
+Food activity
+→ order_id
+
+Hotel activity
+→ booking_id
+
+Payment activity
+→ transaction_id
+
+Wallet activity
+→ wallet_ledger_entry_id
+
+Parcel activity
+→ parcel_id
+
+Ride activity
+→ ride_id
+
+Service activity
+→ service_booking_id
+
+Event activity
+→ event_booking_id
+
+Show activity
+→ ticket_booking_id
+
+Travel activity
+→ travel_booking_id
+
+Do not rely only on text descriptions.
+
+This is what makes card-click routing reliable.
+
+==================================================
+28. API ARCHITECTURE
+==================================================
+
+Reuse existing API conventions.
+
+Conceptually:
+
+GET /api/activity
+
+GET /api/activity?category=FOOD
+
+GET /api/activity?category=HOTELS
+
+GET /api/activity?date=...
+
+GET /api/activity?status=...
+
+GET /api/activity?search=...
+
+GET /api/activity/{id}
+
+But do NOT create a duplicate API if an existing activity endpoint already exists.
+
+Backend must enforce:
+
+authenticated customer
+
+customer ownership
+
+valid entity references
+
+pagination
+
+filtering
+
+sorting
+
+safe serialization
+
+==================================================
+29. ACTIVITY CREATION
+==================================================
+
+Activity records should be created by legitimate backend/domain actions.
+
+Example:
+
+Customer places Food order
+
+→ Food order created
+
+→ Activity event created
+
+Customer books Hotel
+
+→ Hotel booking created
+
+→ Activity event created
+
+Customer spends Wallet
+
+→ Wallet ledger entry created
+
+→ Activity event created if appropriate
+
+Do NOT let the frontend simply POST:
+
+"I completed a hotel booking."
+
+The backend/domain service must create trusted activity events.
+
+This prevents fabricated activity.
+
+==================================================
+30. ACTIVITY CONSISTENCY
+==================================================
+
+Activity should not claim an action happened when the underlying action failed.
+
+Example:
+
+Payment failed.
+
+Do NOT create:
+
+"Payment successful."
+
+Correct:
+
+Payment failed
+
+→ Activity may show:
+
+"Payment attempt failed"
+
+if that event is intentionally tracked.
+
+Similarly:
+
+Hotel booking failed
+
+→ do not show:
+
+"Hotel booked."
+
+==================================================
+31. PRIVACY
+==================================================
+
+Activity is private customer data.
+
+Customer A must never access Customer B's activity.
+
+Use authenticated Firebase UID → Django customer resolution.
+
+Do not trust customer IDs supplied by frontend.
+
+Enforce ownership at the backend.
+
+Do not expose unnecessary sensitive data.
+
+==================================================
+32. ACTIVITY RETENTION
+==================================================
+
+Do not automatically delete useful activity simply because it is old unless the business rules require it.
+
+If retention policies exist, implement them through backend configuration.
+
+Do not hardcode arbitrary retention periods.
+
+==================================================
+33. ACTIVITY CARD DESIGN
+==================================================
+
+Cards should feel premium and readable.
+
+Recommended structure:
+
+[Service Icon/Image]
+
+Food Order
+
+Ordered from Burger House
+
+₹450 · Completed
+
+Today · 10:42 PM
+
+                         >
+
+Use a subtle arrow/chevron to communicate that it is clickable.
+
+For visual-heavy activities:
+
+Hotel:
+
+[Hotel image]
+
+Grand Hotel Hyderabad
+
+Booked · 2 nights
+
+₹8,500
+
+8 Nov · 9:20 PM
+
+For Ride:
+
+[Ride visual]
+
+Ride completed
+
+Vijayawada → Benz Circle
+
+₹180
+
+8 Nov · 7:20 PM
+
+Do not force every card into exactly the same layout.
+
+==================================================
+34. ACTIVITY TIMELINE VISUAL
+==================================================
+
+Consider a subtle timeline element:
+
+Date
+
+● Activity
+
+│
+
+● Activity
+
+│
+
+● Activity
+
+Do this elegantly.
+
+Do not make it look like a technical audit log.
+
+The timeline should visually communicate:
+
+"You → Click → what happened."
+
+==================================================
+35. HOME BUTTON
+==================================================
+
+Top-right Home button must be prominent enough to understand.
+
+Use a professional Home icon.
+
+Click:
+
+→ existing Home route.
+
+Do not open Explore.
+
+Do not open Profile.
+
+Do not open the browser home.
+
+It means Click. Home.
+
+==================================================
+36. BACK BUTTON
+==================================================
+
+Top-left back icon:
+
+Use existing navigation/history conventions.
+
+If user entered:
+
+Profile → Activity
+
+Back:
+
+→ Profile.
+
+Do not hardcode:
+
+Back → Home.
+
+If browser/mobile navigation state is available, preserve it appropriately.
+
+==================================================
+37. RESPONSIVE DESIGN
+==================================================
+
+Must work correctly on:
+
+320px
+
+360px
+
+390px
+
+430px
+
+tablet
+
+laptop
+
+desktop
+
+large displays.
+
+Mobile:
+
+Back
+Activity
+Home
+
+on one compact row.
+
+Category rail below.
+
+Activity feed below.
+
+No global navbar.
+
+No horizontal page overflow.
+
+Category rail can horizontally scroll.
+
+Cards must fit the screen.
+
+Long hotel names, addresses and descriptions must truncate safely.
+
+Amounts must never clip.
+
+==================================================
+38. ACCESSIBILITY
+==================================================
+
+Implement:
+
+- semantic navigation
+- accessible Back button
+- accessible Home button
+- accessible category controls
+- keyboard navigation
+- focus states
+- screen reader labels
+- proper contrast
+- reduced motion
+- touch-friendly cards
+
+Do not make icons the only way to understand an action.
+
+==================================================
+39. PERFORMANCE
+==================================================
+
+Activity may contain thousands of records.
+
+Implement:
+
+- pagination/cursor pagination
+- indexed database queries
+- efficient filtering
+- efficient serialization
+- lazy images
+- caching where appropriate
+- no N+1 queries
+- no giant payloads
+
+Do not fetch full order/payment/booking objects for every activity card if only summary information is needed.
+
+Use efficient references/summary serializers.
+
+==================================================
+40. BUDDY CONNECTION
+==================================================
+
+Buddy should be able to understand Activity.
+
+Examples:
+
+"What did I do yesterday?"
+
+"Show my hotel activity."
+
+"What did I book this week?"
+
+"Show my recent rides."
+
+"How much did I spend on Food this month?"
+
+Buddy should query actual activity/order/payment/booking data.
+
+Do not fabricate history.
+
+When the user asks to open something:
+
+Buddy can navigate to the relevant underlying detail page.
+
+==================================================
+41. NOTIFICATIONS CONNECTION
+==================================================
+
+Do not duplicate Notifications.
+
+Activity can link to events that also generated notifications.
+
+Example:
+
+Notification:
+
+"Your hotel booking is confirmed."
+
+Activity:
+
+"Hotel booked — Grand Hotel."
+
+Clicking Activity:
+
+→ Hotel Booking Details.
+
+==================================================
+42. PROFILE CONNECTION
+==================================================
+
+Profile should contain:
+
+Activity
+
+as one of its primary account cards/options.
+
+Click:
+
+Profile
+
+→ Activity
+
+→ dedicated Activity page.
+
+Do not keep Activity embedded inside Profile.
+
+==================================================
+43. EXPLORE CONNECTION
+==================================================
+
+Activity should NOT become another Explore feature tile unless the existing product architecture explicitly requires it.
+
+If Activity is already registered as an account feature:
+
+keep it there.
+
+Do not duplicate navigation entries unnecessarily.
+
+==================================================
+44. DATA SEEDING FOR DEVELOPMENT
+==================================================
+
+If real activity data does not yet exist:
+
+create development-only activity records.
+
+Use realistic examples across:
+
+- Food
+- Ride
+- Shop
+- Groceries
+- Travel
+- Hotels
+- Shows
+- Events
+- Services
+- Parcel
+- Streaming
+- Payments
+- Wallet
+- Rewards
+- Wishlist
+- Buddy
+
+Prefer enough records to test:
+
+- category filtering
+- date grouping
+- pagination
+- card rendering
+- navigation
+- empty states
+
+Do NOT expose mock/development labels to normal customers.
+
+Do not confuse development seed activity with real customer activity.
+
+==================================================
+45. TESTING — REQUIRED
+==================================================
+
+TEST 1 — Navigation
+
+Profile
+
+→ Activity
+
+→ dedicated Activity page
+
+Verify:
+
+no global header
+
+no global navbar
+
+Back top-left
+
+Home top-right
+
+TEST 2 — Back
+
+Profile
+
+→ Activity
+
+→ Back
+
+→ Profile
+
+TEST 3 — Home
+
+Profile
+
+→ Activity
+
+→ Home
+
+→ Click. Home
+
+TEST 4 — All
+
+Activity
+
+→ All
+
+→ all supported activities appear.
+
+TEST 5 — Food
+
+Activity
+
+→ Food
+
+→ only Food activities appear.
+
+TEST 6 — Hotels
+
+Activity
+
+→ Hotels
+
+→ only Hotel activities appear.
+
+TEST 7 — Wallet
+
+Activity
+
+→ Wallet
+
+→ Wallet activities appear.
+
+TEST 8 — Card Routing
+
+Food card
+
+→ Food Order Details
+
+Hotel card
+
+→ Hotel Booking Details
+
+Ride card
+
+→ Ride Details
+
+Payment card
+
+→ Payment Details
+
+Wallet card
+
+→ Wallet Transaction
+
+Parcel card
+
+→ Parcel Details
+
+Show card
+
+→ Ticket Details
+
+Service card
+
+→ Service Booking Details
+
+Verify no broken routes.
+
+TEST 9 — Failed action
+
+Failed payment
+
+→ does not appear as successful payment.
+
+TEST 10 — Ownership
+
+Customer A
+
+→ cannot access Customer B activity.
+
+TEST 11 — Pagination
+
+Load first page
+
+→ scroll
+
+→ next page
+
+→ no duplicates.
+
+TEST 12 — Empty category
+
+Hotels
+
+→ no hotel activity
+
+→ correct empty state.
+
+TEST 13 — Responsive
+
+Mobile
+
+Tablet
+
+Desktop
+
+Verify:
+
+no overflow
+
+no clipped text
+
+no broken category rail
+
+no broken cards.
+
+==================================================
+46. FINAL QUALITY RULE
+==================================================
+
+Activity must feel like a premium **personal Click. timeline**, not a database table.
+
+The customer should immediately understand:
+
+WHAT DID I DO?
+
+WHEN DID I DO IT?
+
+WHICH CLICK. SERVICE DID I USE?
+
+WHAT WAS THE RESULT?
+
+WHERE CAN I SEE THE DETAILS?
+
+Every important activity should lead back to the real Click. object that created it.
+
+==================================================
+47. DEFINITION OF DONE
+==================================================
+
+Activity is complete only when:
+
+Dedicated Activity page
++
+Dedicated header
++
+Back button
++
+Home button
++
+Horizontal categories
++
+All category
++
+Food
++
+Ride
++
+Shop
++
+Groceries
++
+Travel
++
+Hotels
++
+Shows
++
+Events
++
+Services
++
+Parcel
++
+Streaming
++
+Payments
++
+Wallet
++
+Rewards
++
+Wishlist
++
+Buddy
++
+Real activity feed
++
+Date grouping
++
+Type-specific cards
++
+Correct routing
++
+Backend activity architecture
++
+PostgreSQL storage
++
+Authenticated customer ownership
++
+Pagination
++
+Search/filtering
++
+Loading states
++
+Empty states
++
+Error states
++
+Responsive design
++
+Accessibility
++
+Buddy integration
++
+Security
++
+Tests
+
+are implemented or correctly connected to existing systems.
+
+Do not claim completion if the page is only a visual mockup.
+
+==================================================
+48. FINAL INSPECTION
+==================================================
+
+After implementation:
+
+1. Inspect every changed file.
+2. Verify Activity has NO global Click. header.
+3. Verify Activity has NO global bottom navbar.
+4. Verify Back works correctly.
+5. Verify Home works correctly.
+6. Verify category rail.
+7. Verify All.
+8. Verify every implemented category.
+9. Verify activity cards.
+10. Verify every card's destination route.
+11. Verify no duplicate detail pages were created.
+12. Verify backend ownership.
+13. Verify activity creation comes from legitimate backend actions.
+14. Verify failed actions are not falsely marked successful.
+15. Verify pagination.
+16. Verify search/filter.
+17. Verify empty states.
+18. Verify responsive behavior.
+19. Verify browser console.
+20. Run frontend tests/build.
+21. Run backend tests.
+22. Verify migrations.
+23. Verify existing Click. features were not broken.
+
+At the end report:
+
+- existing Activity functionality
+- Activity functionality added
+- routes
+- APIs
+- database changes
+- integrations reused
+- card types implemented
+- routing destinations
+- tests performed
+- build status
+- local preview URL
+- genuine remaining dependencies
+
+Do not claim anything is production-ready if it is only mocked.

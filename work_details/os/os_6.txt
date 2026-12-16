@@ -1,0 +1,2988 @@
+# CLICK BUSINESS OS
+## MODULE 5 — PROCUREMENT / PURCHASING
+### Enterprise Procurement, Sourcing, Purchasing, Vendors, Contracts, Approvals, Receiving & Spend Control
+
+---
+
+# 0. IMPORTANT — BUILD PROCUREMENT AS A COMPLETE PROCUREMENT OPERATING SYSTEM
+
+Build **Module 5: Procurement / Purchasing** as the centralized procurement and purchasing system for Click Business OS.
+
+This is NOT simply:
+
+- a purchase order page
+- a vendor list
+- a quotation page
+- an expense tracker
+- an inventory purchase screen
+
+It must manage the complete procurement lifecycle:
+
+```text
+Need Identified
+      ↓
+Purchase Request
+      ↓
+Budget Check
+      ↓
+Approval
+      ↓
+Sourcing
+      ↓
+Supplier Discovery
+      ↓
+RFQ / RFP
+      ↓
+Quotation Collection
+      ↓
+Quotation Comparison
+      ↓
+Negotiation
+      ↓
+Supplier Selection
+      ↓
+Purchase Order
+      ↓
+Order Confirmation
+      ↓
+Goods / Service Receipt
+      ↓
+Quality Verification
+      ↓
+Vendor Invoice
+      ↓
+Three-Way Match
+      ↓
+Accounts Payable
+      ↓
+Payment
+      ↓
+Supplier Performance
+      ↓
+Contract / Renewal / Re-Sourcing
+```
+
+Procurement must work for:
+
+- Click corporate purchases
+- office purchases
+- technology
+- software
+- hardware
+- marketing
+- operations
+- field operations
+- service providers
+- infrastructure
+- vehicles
+- facilities
+- professional services
+- inventory purchases where Click owns inventory
+- consumables
+- recurring purchases
+- project purchases
+- capital expenditure
+- branch purchases
+- emergency purchases
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing code:
+
+Inspect the complete existing project.
+
+Identify and understand:
+
+- frontend architecture
+- routing
+- authentication
+- Identity & Access
+- organizations
+- business units
+- regions
+- branches
+- departments
+- teams
+- roles
+- permissions
+- approval workflows
+- audit
+- notifications
+- Finance
+- vendors
+- partners
+- products
+- inventory
+- catalog
+- projects
+- budgets
+- contracts
+- documents
+- payments
+- reports
+- search
+- reusable components
+- forms
+- tables
+- filters
+- design system
+- APIs
+- database/schema
+- file uploads
+- integrations
+- background jobs
+- event system
+
+Reuse existing architecture.
+
+Do NOT create duplicate:
+
+- users
+- authentication
+- roles
+- permissions
+- organizations
+- departments
+- approval engine
+- notification system
+- audit system
+- finance system
+- inventory system
+- document system
+- search system
+
+Procurement should integrate with these systems rather than replacing them.
+
+---
+
+# 2. CRITICAL CLICK PROCUREMENT PRINCIPLE
+
+Click operates as a technology platform/mediator connecting customers with participating businesses and service providers.
+
+Therefore, distinguish between:
+
+### Click Procurement
+
+Click purchasing goods/services for its own business operations.
+
+Example:
+
+```text
+Click
+→ buys computers
+→ buys office furniture
+→ buys software
+→ buys marketing services
+→ buys infrastructure
+```
+
+### Click-Owned Inventory Procurement
+
+Click purchases goods that Click itself owns and may resell or distribute.
+
+Example:
+
+```text
+Supplier
+    ↓
+Click
+    ↓
+Click-owned inventory
+    ↓
+Customer
+```
+
+### Partner Procurement
+
+A partner purchases independently for its own business.
+
+Example:
+
+```text
+Restaurant Partner
+    ↓
+Restaurant's own supplier
+```
+
+This should NOT automatically become Click procurement.
+
+### Marketplace / Mediator Transaction
+
+A customer purchases through Click from a partner.
+
+That is generally:
+
+```text
+Customer
+    ↓
+Click Platform
+    ↓
+Partner
+```
+
+This is a marketplace transaction, not necessarily Click's procurement.
+
+**Do not confuse procurement with marketplace transactions.**
+
+---
+
+# 3. PROCUREMENT PRINCIPLES
+
+Build around:
+
+### Need Before Purchase
+
+No unnecessary purchasing.
+
+### Budget Control
+
+Purchases must connect to approved budgets.
+
+### Competitive Sourcing
+
+Use multiple suppliers where appropriate.
+
+### Transparency
+
+Every major purchasing decision should be traceable.
+
+### Approval
+
+Purchases follow authority limits.
+
+### Supplier Quality
+
+Supplier performance must be measured.
+
+### Total Cost
+
+Do not evaluate suppliers only on unit price.
+
+### Three-Way Matching
+
+Where applicable:
+
+```text
+Purchase Order
++
+Receipt
++
+Invoice
+```
+
+must match before payment.
+
+### Segregation of Duties
+
+Requester, approver, purchaser, receiver, and payer should be separated where appropriate.
+
+---
+
+# 4. PROCUREMENT HOME / COMMAND CENTER
+
+Create a dedicated Procurement Home.
+
+It should answer:
+
+> What needs to be purchased, what is awaiting approval, what sourcing is active, what orders are overdue, what suppliers need attention, and where is procurement spending going?
+
+---
+
+## Procurement Pulse
+
+Show:
+
+```text
+Purchase Requests
+Pending Approvals
+Open RFQs
+Open Purchase Orders
+Orders Awaiting Receipt
+Overdue POs
+Pending Invoices
+Three-Way Match Exceptions
+Monthly Procurement Spend
+Committed Spend
+Budget Remaining
+Supplier Issues
+Contracts Expiring
+```
+
+---
+
+# 5. PROCUREMENT ALERTS
+
+Examples:
+
+```text
+Purchase request waiting for approval
+Budget exceeded
+Purchase order overdue
+Supplier delivery delayed
+Quotation expiring
+Contract expiring
+Invoice mismatch
+Duplicate purchase suspected
+Supplier performance declining
+Single-source purchase detected
+Unapproved supplier
+Receipt missing
+PO without invoice
+Invoice without PO
+```
+
+---
+
+# 6. MY PROCUREMENT WORK
+
+Show:
+
+- requests created by me
+- approvals assigned to me
+- RFQs I own
+- quotations requiring review
+- POs requiring action
+- receipts pending
+- supplier issues
+- contracts assigned to me
+
+Use the centralized approval system.
+
+---
+
+# 7. PROCUREMENT NAVIGATION
+
+Create a proper Procurement workspace.
+
+## Procurement
+
+### Overview
+- Procurement Home
+- Procurement Dashboard
+- Alerts
+- Procurement Calendar
+
+### Requests
+- Purchase Requests
+- My Requests
+- Approval Queue
+- Budget Check
+- Emergency Requests
+
+### Sourcing
+- Suppliers
+- Supplier Discovery
+- RFQs
+- RFPs
+- RFIs
+- Sourcing Events
+- Quotations
+- Quote Comparison
+- Negotiations
+- Supplier Selection
+
+### Purchasing
+- Purchase Orders
+- PO Approvals
+- PO Confirmations
+- Purchase Amendments
+- Recurring Purchases
+
+### Receiving
+- Goods Receipts
+- Service Receipts
+- Quality Checks
+- Delivery Tracking
+- Partial Receipts
+- Rejected Receipts
+
+### Supplier Management
+- Supplier Directory
+- Supplier Profiles
+- Supplier Onboarding
+- Supplier Evaluation
+- Supplier Performance
+- Supplier Risk
+- Supplier Documents
+
+### Contracts
+- Procurement Contracts
+- Agreements
+- Renewals
+- Expirations
+- Obligations
+
+### Spend Management
+- Procurement Spend
+- Category Spend
+- Department Spend
+- Supplier Spend
+- Budget vs Actual
+- Savings
+
+### Compliance
+- Procurement Policies
+- Exceptions
+- Competitive Bidding
+- Conflict of Interest
+- Audit
+
+### Analytics
+- Procurement Analytics
+- Supplier Analytics
+- Spend Analytics
+- Savings Analytics
+- Cycle Time
+- Purchase Performance
+
+### Administration
+- Procurement Settings
+- Categories
+- Request Templates
+- Approval Policies
+- Purchasing Policies
+- RFQ Templates
+
+---
+
+# 8. PROCUREMENT REQUEST
+
+The Purchase Request is the starting point.
+
+Create a structured Purchase Request.
+
+Fields:
+
+```text
+Request ID
+Requester
+Organization
+Business Unit
+Department
+Location
+Cost Center
+Project
+Category
+Item / Service
+Description
+Quantity
+Estimated Unit Cost
+Estimated Total
+Required Date
+Business Justification
+Priority
+Budget
+Preferred Supplier
+Attachments
+```
+
+---
+
+# 9. PURCHASE REQUEST TYPES
+
+Support:
+
+```text
+Standard Purchase
+Urgent Purchase
+Emergency Purchase
+Recurring Purchase
+Project Purchase
+Capital Expenditure
+Operational Expenditure
+Service Purchase
+Software Purchase
+Hardware Purchase
+Inventory Purchase
+Contract Purchase
+Subscription Purchase
+```
+
+---
+
+# 10. OPEX VS CAPEX
+
+Procurement must classify purchases appropriately.
+
+### OPEX
+
+Examples:
+
+- software subscriptions
+- office supplies
+- marketing
+- services
+- utilities
+
+### CAPEX
+
+Examples:
+
+- servers
+- major equipment
+- vehicles
+- infrastructure
+- significant long-term assets
+
+Finance should receive the appropriate classification.
+
+Do not duplicate Finance accounting logic.
+
+---
+
+# 11. PURCHASE REQUEST WORKFLOW
+
+Standard flow:
+
+```text
+Draft
+   ↓
+Submitted
+   ↓
+Budget Check
+   ↓
+Manager Approval
+   ↓
+Finance Approval if required
+   ↓
+Procurement Review
+   ↓
+Sourcing
+   ↓
+PO Creation
+   ↓
+Purchase
+```
+
+High-value requests may require additional approvals.
+
+---
+
+# 12. BUDGET CHECK
+
+Before approval:
+
+```text
+Requested Amount
+       ↓
+Available Budget
+       ↓
+Committed Spend
+       ↓
+Existing Purchase Commitments
+       ↓
+Available Balance
+```
+
+Show:
+
+```text
+Budget:
+₹10,00,000
+
+Already Committed:
+₹6,00,000
+
+Available:
+₹4,00,000
+
+New Request:
+₹2,00,000
+
+After Request:
+₹2,00,000
+```
+
+Do not approve purchases based only on original budget.
+
+---
+
+# 13. BUDGET RESERVATION / COMMITMENT
+
+When appropriate, create a financial commitment when a purchase is approved.
+
+Example:
+
+```text
+Purchase Request Approved
+        ↓
+Budget Reserved
+        ↓
+Purchase Order
+        ↓
+Actual Spend
+```
+
+This prevents multiple departments from spending the same budget.
+
+Finance remains the financial source of truth.
+
+---
+
+# 14. PROCUREMENT APPROVALS
+
+Use Module 3 centralized approval engine.
+
+Approval factors can include:
+
+```text
+Amount
+Category
+Department
+Location
+Project
+Supplier
+CAPEX/OPEX
+Urgency
+Risk
+Contract requirement
+Budget status
+```
+
+Example:
+
+```text
+₹0–₹10,000
+Manager
+
+₹10,001–₹1,00,000
+Department Head
+
+₹1,00,001–₹10,00,000
+Finance + Procurement
+
+Above ₹10,00,000
+Executive Approval
+```
+
+These are configurable examples, not fixed rules.
+
+---
+
+# 15. PROCUREMENT APPROVAL SEPARATION
+
+Where policy requires:
+
+```text
+Requester
+≠
+Approver
+≠
+Purchaser
+≠
+Receiver
+≠
+Payment Approver
+```
+
+Do not automatically allow one person to perform the entire transaction lifecycle.
+
+---
+
+# 16. PROCUREMENT CATEGORIES
+
+Create a configurable procurement category tree.
+
+Example:
+
+```text
+Technology
+ ├── Hardware
+ ├── Software
+ ├── Cloud
+ ├── Security
+ └── Networking
+
+Office
+ ├── Furniture
+ ├── Stationery
+ └── Consumables
+
+Marketing
+ ├── Advertising
+ ├── Creative Services
+ └── Events
+
+Operations
+ ├── Equipment
+ ├── Maintenance
+ └── Field Supplies
+
+Professional Services
+ ├── Legal
+ ├── Consulting
+ ├── Accounting
+ └── Training
+
+Facilities
+ ├── Rent
+ ├── Utilities
+ ├── Maintenance
+ └── Security
+```
+
+Allow administrators to create additional categories.
+
+---
+
+# 17. SUPPLIER MASTER
+
+Procurement should integrate with a centralized Supplier/Vendor master.
+
+Supplier profile:
+
+```text
+Supplier ID
+Legal Name
+Trading Name
+Supplier Type
+Category
+Contact
+Address
+Tax Information
+Registration
+Banking Information
+Payment Terms
+Currency
+Status
+Risk Level
+Documents
+Contracts
+Performance
+Spend
+Purchase History
+```
+
+Do not create duplicate supplier records if a Vendor Master already exists.
+
+---
+
+# 18. SUPPLIER TYPES
+
+Support:
+
+```text
+Manufacturer
+Distributor
+Wholesaler
+Retailer
+Service Provider
+Consultant
+Technology Provider
+Contractor
+Logistics Provider
+Professional Firm
+Local Supplier
+International Supplier
+Other
+```
+
+---
+
+# 19. SUPPLIER ONBOARDING
+
+Create a controlled supplier onboarding workflow.
+
+```text
+Supplier Invited
+      ↓
+Supplier Registration
+      ↓
+Documents Submitted
+      ↓
+Verification
+      ↓
+Compliance Review
+      ↓
+Procurement Review
+      ↓
+Finance Review
+      ↓
+Approval
+      ↓
+Active Supplier
+```
+
+---
+
+# 20. SUPPLIER VERIFICATION
+
+Depending on the supplier type and jurisdiction, support verification of:
+
+```text
+Legal Name
+Tax Registration
+Business Registration
+Address
+Bank Account
+Contact
+Certifications
+Insurance
+Contracts
+Compliance Documents
+```
+
+Sensitive banking changes require additional approval.
+
+---
+
+# 21. DUPLICATE SUPPLIER DETECTION
+
+Detect possible duplicates using:
+
+- legal name
+- tax identifier
+- registration
+- bank information
+- address
+- contact
+- domain/email
+
+Do not automatically merge suppliers without controlled review.
+
+---
+
+# 22. SUPPLIER RISK
+
+Create supplier risk indicators.
+
+Possible factors:
+
+```text
+Financial Risk
+Compliance Risk
+Delivery Risk
+Quality Risk
+Cybersecurity Risk
+Concentration Risk
+Single-Source Risk
+Geographic Risk
+Contract Risk
+Reputational Risk
+```
+
+Do not label a supplier fraudulent automatically.
+
+Flag for review.
+
+---
+
+# 23. SUPPLIER SCORECARD
+
+Track:
+
+```text
+Price
+Quality
+Delivery
+Reliability
+Response Time
+Compliance
+Support
+Invoice Accuracy
+Contract Performance
+Sustainability where applicable
+```
+
+Example:
+
+```text
+Overall Supplier Score: 87/100
+
+Quality: 92
+Delivery: 81
+Price: 88
+Support: 90
+Compliance: 95
+```
+
+Scores should be based on actual measurable data wherever possible.
+
+---
+
+# 24. SUPPLIER PERFORMANCE
+
+Show:
+
+```text
+POs
+On-Time Delivery %
+Late Delivery %
+Rejected Quantity
+Defect Rate
+Price Variance
+Invoice Accuracy
+Disputes
+Response Time
+Spend
+Contract Compliance
+```
+
+Allow period comparison.
+
+---
+
+# 25. SUPPLIER CONCENTRATION
+
+Identify overdependence.
+
+Example:
+
+```text
+Technology Hardware
+Supplier A = 72%
+Supplier B = 18%
+Others = 10%
+```
+
+Flag concentration risk where appropriate.
+
+---
+
+# 26. SINGLE-SOURCE PROCUREMENT
+
+Support single-source procurement.
+
+Require:
+
+```text
+Reason
+Business Justification
+Supplier
+Estimated Value
+Risk
+Approval
+```
+
+Examples:
+
+- proprietary technology
+- compatibility requirement
+- emergency
+- only available supplier
+- existing contractual obligation
+
+Do not force competitive bidding when it is genuinely impractical, but require controlled justification.
+
+---
+
+# 27. RFQ — REQUEST FOR QUOTATION
+
+Create RFQ functionality.
+
+RFQ should contain:
+
+```text
+RFQ ID
+Purchase Request
+Category
+Items
+Specifications
+Quantity
+Required Delivery
+Location
+Commercial Terms
+Response Deadline
+Supplier List
+Attachments
+Evaluation Criteria
+```
+
+---
+
+# 28. RFP — REQUEST FOR PROPOSAL
+
+Support RFPs for complex services.
+
+Include:
+
+```text
+Requirements
+Scope of Work
+Technical Criteria
+Commercial Criteria
+Timeline
+Deliverables
+Evaluation Weighting
+Contract Requirements
+```
+
+---
+
+# 29. RFI — REQUEST FOR INFORMATION
+
+Support RFI for market research before purchasing.
+
+Example:
+
+```text
+Need:
+Cloud infrastructure
+
+Goal:
+Understand available solutions before issuing RFP.
+```
+
+---
+
+# 30. SOURCING EVENTS
+
+Create sourcing events.
+
+Statuses:
+
+```text
+Draft
+Published
+Supplier Response
+Evaluation
+Negotiation
+Awarded
+Cancelled
+Closed
+```
+
+---
+
+# 31. SUPPLIER INVITATIONS
+
+Allow procurement users to:
+
+- select suppliers
+- invite suppliers
+- send RFQ/RFP
+- track responses
+- send reminders
+- close submissions
+
+Do not expose competing supplier pricing to suppliers.
+
+---
+
+# 32. QUOTATIONS
+
+Supplier quotation should capture:
+
+```text
+Supplier
+Quotation Number
+Date
+Validity
+Items
+Quantity
+Unit Price
+Discount
+Taxes
+Shipping
+Other Charges
+Total
+Payment Terms
+Delivery Time
+Warranty
+Notes
+Attachments
+```
+
+---
+
+# 33. QUOTATION COMPARISON
+
+Create a serious quotation comparison tool.
+
+Example:
+
+| Criteria | Supplier A | Supplier B | Supplier C |
+|---|---:|---:|---:|
+| Price | ₹X | ₹Y | ₹Z |
+| Delivery | 7 days | 10 days | 5 days |
+| Warranty | 1 year | 2 years | 1 year |
+| Quality Score | 90 | 87 | 94 |
+| Payment Terms | 30 days | 45 days | 30 days |
+| Total Score | 88 | 86 | 91 |
+
+Support weighted evaluation.
+
+---
+
+# 34. TOTAL COST OF OWNERSHIP
+
+Do not choose suppliers based only on initial price.
+
+Calculate where applicable:
+
+```text
+Purchase Price
+Shipping
+Taxes
+Installation
+Maintenance
+Support
+Warranty
+Training
+Licensing
+Replacement
+Operating Cost
+Disposal Cost
+```
+
+Use Total Cost of Ownership for suitable categories.
+
+---
+
+# 35. EVALUATION CRITERIA
+
+Support configurable weighted criteria.
+
+Example:
+
+```text
+Price: 40%
+Quality: 20%
+Delivery: 15%
+Warranty: 10%
+Support: 10%
+Compliance: 5%
+```
+
+Weights should be configurable by sourcing event/category.
+
+---
+
+# 36. NEGOTIATION
+
+Create negotiation tracking.
+
+Record:
+
+```text
+Initial Quote
+Negotiated Quote
+Discount
+Commercial Changes
+Payment Terms
+Delivery Changes
+Warranty
+Negotiation Notes
+Participants
+Final Offer
+```
+
+Maintain audit history.
+
+Do not overwrite the original quotation.
+
+---
+
+# 37. PROCUREMENT AWARD
+
+After evaluation:
+
+```text
+Supplier Selected
+      ↓
+Award Approval
+      ↓
+Purchase Order / Contract
+```
+
+Record why the supplier was selected.
+
+---
+
+# 38. PURCHASE ORDER
+
+Create a complete Purchase Order.
+
+PO fields:
+
+```text
+PO Number
+Supplier
+Legal Entity
+Department
+Location
+Project
+Purchase Request
+RFQ/RFP
+Items
+Quantity
+Unit Price
+Discount
+Taxes
+Shipping
+Total
+Currency
+Delivery Location
+Expected Delivery
+Payment Terms
+Warranty
+Contract Reference
+Terms & Conditions
+Approvals
+```
+
+---
+
+# 39. PURCHASE ORDER STATUS
+
+Support:
+
+```text
+Draft
+Pending Approval
+Approved
+Sent
+Supplier Confirmed
+Partially Received
+Received
+Partially Invoiced
+Invoiced
+Completed
+Cancelled
+Closed
+```
+
+---
+
+# 40. PO AMENDMENTS
+
+Do not silently edit an approved PO.
+
+Support:
+
+```text
+PO Amendment Request
+      ↓
+Reason
+      ↓
+Change
+      ↓
+Approval
+      ↓
+New Version
+```
+
+Track:
+
+```text
+PO v1
+PO v2
+PO v3
+```
+
+---
+
+# 41. SUPPLIER CONFIRMATION
+
+Supplier can confirm:
+
+```text
+Accepted
+Accepted with Changes
+Rejected
+Partially Accepted
+```
+
+Changes should return to procurement for review.
+
+---
+
+# 42. DELIVERY TRACKING
+
+Track:
+
+```text
+Expected Delivery
+Confirmed Delivery
+Actual Delivery
+Delay
+Partial Delivery
+Shipment
+Tracking
+```
+
+For logistics integrations, use the existing logistics/integration architecture.
+
+---
+
+# 43. GOODS RECEIPT
+
+Create Goods Receipt functionality.
+
+Fields:
+
+```text
+PO
+Supplier
+Delivery
+Items
+Ordered Quantity
+Received Quantity
+Rejected Quantity
+Damaged Quantity
+Batch/Lot where applicable
+Serial Numbers where applicable
+Condition
+Receiver
+Date
+Evidence
+```
+
+---
+
+# 44. PARTIAL RECEIVING
+
+Support:
+
+```text
+PO:
+100 units
+
+Received:
+60
+
+Remaining:
+40
+```
+
+Do not automatically mark the PO completed.
+
+---
+
+# 45. QUALITY CHECK
+
+Where required:
+
+```text
+Received
+    ↓
+Quality Inspection
+    ↓
+Accepted
+Rejected
+Partially Accepted
+```
+
+Record:
+
+- inspection result
+- inspector
+- evidence
+- reason
+- corrective action
+
+---
+
+# 46. SERVICE RECEIPT
+
+Not all procurement is physical.
+
+Support service confirmation:
+
+```text
+Service
+Supplier
+Period
+Deliverables
+Milestones
+Completion %
+Acceptance
+Approver
+Evidence
+```
+
+Example:
+
+```text
+Software Development Services
+Month 1
+Deliverables completed
+Approved
+```
+
+---
+
+# 47. THREE-WAY MATCH
+
+Integrate with Finance.
+
+For goods:
+
+```text
+Purchase Order
+      +
+Goods Receipt
+      +
+Supplier Invoice
+      ↓
+Three-Way Match
+```
+
+Check:
+
+```text
+Supplier
+PO
+Quantity
+Price
+Tax
+Total
+```
+
+---
+
+# 48. TWO-WAY MATCH
+
+For appropriate service procurement:
+
+```text
+Purchase Order
++
+Supplier Invoice
+```
+
+plus service confirmation where required.
+
+Do not force the same matching logic on every category.
+
+---
+
+# 49. MATCH EXCEPTIONS
+
+Examples:
+
+```text
+Quantity mismatch
+Price mismatch
+Tax mismatch
+Supplier mismatch
+PO missing
+Receipt missing
+Invoice duplicate
+Invoice exceeds tolerance
+```
+
+Create an exception workflow.
+
+---
+
+# 50. PROCUREMENT INVOICE
+
+Supplier invoices should flow into Finance.
+
+Procurement should validate:
+
+```text
+PO
+Supplier
+Receipt
+Commercial Terms
+```
+
+Finance owns:
+
+```text
+Accounts Payable
+Accounting
+Payment
+Ledger
+```
+
+Do not create duplicate AP.
+
+---
+
+# 51. PROCUREMENT → FINANCE FLOW
+
+The full integration should be:
+
+```text
+Purchase Request
+      ↓
+Budget Check
+      ↓
+Approval
+      ↓
+Supplier Selection
+      ↓
+Purchase Order
+      ↓
+Receipt
+      ↓
+Invoice
+      ↓
+Three-Way Match
+      ↓
+Finance AP
+      ↓
+Payment
+      ↓
+Reconciliation
+```
+
+---
+
+# 52. PROCUREMENT → INVENTORY FLOW
+
+Where Click owns inventory:
+
+```text
+Purchase Order
+      ↓
+Goods Receipt
+      ↓
+Inventory Update
+      ↓
+Inventory Valuation / Financial Impact
+```
+
+Inventory remains the source of truth for stock quantities.
+
+Procurement remains the source of truth for purchasing.
+
+Finance remains the source of truth for financial accounting.
+
+---
+
+# 53. PROCUREMENT → ASSET MANAGEMENT
+
+For capital purchases:
+
+```text
+Purchase
+      ↓
+Receipt
+      ↓
+Asset Registration
+      ↓
+Fixed Asset Register
+      ↓
+Depreciation
+```
+
+Finance/Asset Management owns accounting treatment.
+
+Procurement provides acquisition information.
+
+---
+
+# 54. CONTRACTS
+
+Create procurement contract management.
+
+Contract fields:
+
+```text
+Contract ID
+Supplier
+Contract Type
+Start Date
+End Date
+Value
+Payment Terms
+Renewal
+Notice Period
+Scope
+Deliverables
+SLAs
+Pricing
+Penalties
+Insurance
+Compliance
+Documents
+Owner
+```
+
+---
+
+# 55. CONTRACT RENEWAL
+
+Support:
+
+```text
+Contract Expiring in 90 Days
+Contract Expiring in 60 Days
+Contract Expiring in 30 Days
+```
+
+Workflow:
+
+```text
+Review Performance
+      ↓
+Review Spend
+      ↓
+Review Pricing
+      ↓
+Renew
+Renegotiate
+Re-source
+Terminate
+```
+
+---
+
+# 56. CONTRACT OBLIGATIONS
+
+Track:
+
+```text
+Deliverables
+Milestones
+SLAs
+Insurance Expiry
+Certificates
+Payment Dates
+Renewal Dates
+Notice Dates
+Penalty Conditions
+```
+
+Notify responsible owners.
+
+---
+
+# 57. RECURRING PURCHASES
+
+Support recurring purchases.
+
+Examples:
+
+```text
+Cloud Services
+Software
+Office Rent
+Cleaning
+Security
+Maintenance
+Subscriptions
+Utilities
+```
+
+Track:
+
+```text
+Frequency
+Expected Amount
+Supplier
+Contract
+Budget
+Next Purchase
+Renewal
+```
+
+Do not create duplicate subscription systems if one already exists elsewhere.
+
+---
+
+# 58. EMERGENCY PROCUREMENT
+
+Create a controlled emergency process.
+
+```text
+Emergency Request
+      ↓
+Reason
+      ↓
+Urgency
+      ↓
+Temporary Approval
+      ↓
+Purchase
+      ↓
+Post-Purchase Review
+```
+
+Emergency procurement must not become a shortcut around normal controls.
+
+---
+
+# 59. PROCUREMENT EXCEPTIONS
+
+Create an exception center.
+
+Examples:
+
+```text
+No competitive quotes
+Budget exceeded
+Single source
+Late PO
+Missing PO
+Invoice without PO
+Three-way mismatch
+Emergency purchase
+Contract deviation
+Supplier onboarding incomplete
+```
+
+Each exception requires:
+
+```text
+Owner
+Reason
+Approval
+Resolution
+Audit
+```
+
+---
+
+# 60. PROCUREMENT FRAUD / RISK CONTROLS
+
+Detect patterns such as:
+
+```text
+Repeated purchases just below approval threshold
+Repeated purchases from same supplier
+Supplier concentration
+Duplicate invoices
+Split purchases
+Unusual price increases
+Unusual supplier changes
+Rapid bank-detail changes
+Repeated emergency purchases
+Unusual quotation patterns
+```
+
+Flag for review.
+
+Do not automatically accuse users or suppliers.
+
+---
+
+# 61. SPEND ANALYSIS
+
+Create spend analytics.
+
+Analyze by:
+
+```text
+Supplier
+Category
+Department
+Location
+Business Unit
+Project
+Cost Center
+Month
+Quarter
+Year
+```
+
+Show:
+
+```text
+Total Spend
+Committed Spend
+Actual Spend
+Savings
+Average Purchase Value
+Supplier Count
+Category Concentration
+```
+
+---
+
+# 62. SPEND UNDER MANAGEMENT
+
+Track:
+
+```text
+Managed Procurement Spend
+Unmanaged Spend
+Contracted Spend
+Non-Contract Spend
+Approved Spend
+Exception Spend
+```
+
+This helps identify purchasing outside procurement controls.
+
+---
+
+# 63. PROCUREMENT SAVINGS
+
+Track actual savings carefully.
+
+Possible categories:
+
+```text
+Negotiated Savings
+Competitive Bid Savings
+Contract Savings
+Volume Savings
+Avoided Cost
+Process Savings
+```
+
+Do not count the same saving twice.
+
+Show:
+
+```text
+Original Benchmark
+Initial Quote
+Final Price
+Savings
+Savings Method
+```
+
+---
+
+# 64. PROCUREMENT CYCLE TIME
+
+Measure:
+
+```text
+Request → Approval
+Approval → RFQ
+RFQ → Quote
+Quote → Award
+Award → PO
+PO → Receipt
+Receipt → Invoice
+```
+
+Identify bottlenecks.
+
+---
+
+# 65. PROCUREMENT KPIs
+
+Examples:
+
+```text
+Procurement Spend
+Savings %
+PO Cycle Time
+Request Cycle Time
+Supplier Response Rate
+On-Time Delivery %
+Quality Acceptance %
+Invoice Match Rate
+Maverick Spend %
+Contract Coverage %
+Supplier Concentration
+Emergency Purchase %
+```
+
+---
+
+# 66. MAVERICK SPEND
+
+Detect purchases made outside approved procurement processes.
+
+Examples:
+
+```text
+Purchase without PO
+Supplier not approved
+Purchase outside contract
+Purchase outside budget
+Repeated card purchases bypassing procurement
+```
+
+Flag rather than automatically punish.
+
+---
+
+# 67. PROCUREMENT POLICIES
+
+Create configurable policies:
+
+```text
+When RFQ is required
+Minimum quotation count
+Approval thresholds
+Emergency procurement
+Single-source procurement
+Preferred suppliers
+Contract requirements
+PO requirements
+Three-way match requirements
+CAPEX approval
+Category-specific rules
+```
+
+---
+
+# 68. PREFERRED SUPPLIERS
+
+Support:
+
+```text
+Preferred Supplier
+Approved Supplier
+Conditional Supplier
+Restricted Supplier
+Blocked Supplier
+```
+
+Users should see preferred suppliers where appropriate.
+
+---
+
+# 69. SUPPLIER BLACKLIST / RESTRICTION
+
+Support controlled supplier restriction.
+
+Reason:
+
+```text
+Compliance
+Quality
+Contract
+Fraud Investigation
+Legal
+Performance
+Other Approved Reason
+```
+
+Restriction must be permission-controlled and audited.
+
+---
+
+# 70. SUPPLIER PORTAL READINESS
+
+Architect procurement so external suppliers can later have a limited portal.
+
+Potential supplier capabilities:
+
+```text
+View RFQs
+Submit Quotations
+View POs
+Confirm POs
+Provide Shipment Updates
+Submit Invoices
+View Payment Status
+Respond to Disputes
+Maintain Documents
+```
+
+Supplier users must remain isolated from Click's internal Business OS.
+
+---
+
+# 71. CLICK PARTNER VS PROCUREMENT SUPPLIER
+
+This distinction is important.
+
+A **Click Partner** may participate in Click's marketplace.
+
+A **Procurement Supplier** sells goods/services to Click.
+
+They may sometimes be the same legal business, but the relationships are different.
+
+Do not automatically grant procurement access to every Click partner.
+
+Support relationship classification:
+
+```text
+Marketplace Partner
+Procurement Supplier
+Both
+Other
+```
+
+---
+
+# 72. CONFLICT OF INTEREST
+
+Support supplier conflict declarations.
+
+Employees involved in procurement may disclose:
+
+```text
+Supplier Relationship
+Family/Personal Relationship
+Financial Interest
+Previous Employment
+Other Conflict
+```
+
+Route conflicts to appropriate reviewers.
+
+---
+
+# 73. PROCUREMENT ETHICS
+
+Provide:
+
+```text
+Code of Conduct
+Supplier Ethics
+Gift Policy
+Conflict of Interest
+Anti-Bribery Policy
+Procurement Compliance
+```
+
+Policies should be configurable according to Click's legal/compliance requirements.
+
+---
+
+# 74. DOCUMENT MANAGEMENT
+
+Integrate with the centralized document system.
+
+Documents may include:
+
+```text
+Supplier Registration
+Tax Documents
+Certificates
+Insurance
+Quotations
+RFQs
+RFPs
+Contracts
+POs
+Delivery Documents
+Quality Documents
+Invoices
+Compliance Documents
+```
+
+Do not create a second document repository.
+
+---
+
+# 75. NOTIFICATIONS
+
+Use the centralized notification engine.
+
+Notify:
+
+```text
+Request Submitted
+Approval Required
+Request Approved
+Request Rejected
+RFQ Published
+Supplier Responded
+Quote Deadline Approaching
+Supplier Selected
+PO Approved
+PO Sent
+Supplier Confirmed
+Delivery Due
+Delivery Delayed
+Receipt Required
+Invoice Mismatch
+Contract Expiring
+Supplier Risk Changed
+```
+
+---
+
+# 76. AUDIT
+
+Use the centralized Audit system.
+
+Record:
+
+```text
+Purchase Request Created
+Request Changed
+Request Approved
+Request Rejected
+Supplier Created
+Supplier Approved
+RFQ Created
+Quote Submitted
+Quote Evaluated
+Supplier Selected
+Negotiation Changed
+PO Created
+PO Approved
+PO Amended
+PO Cancelled
+Receipt Created
+Receipt Rejected
+Supplier Bank Details Changed
+Contract Changed
+Exception Approved
+```
+
+Important procurement history must not be silently deleted.
+
+---
+
+# 77. IDENTITY & PERMISSIONS
+
+Use Module 3.
+
+Example permissions:
+
+```text
+Procurement
+ ├── View
+ ├── Create Request
+ ├── Approve Request
+ ├── Manage Suppliers
+ ├── Create RFQ
+ ├── Evaluate Quotes
+ ├── Select Supplier
+ ├── Create PO
+ ├── Approve PO
+ ├── Amend PO
+ ├── Receive Goods
+ ├── Perform Quality Check
+ ├── Manage Contracts
+ ├── Manage Exceptions
+ ├── Export
+ └── Configure
+```
+
+Apply scope:
+
+```text
+Organization
+Business Unit
+Region
+Location
+Department
+Category
+Project
+Own Requests
+```
+
+Do not create a procurement-specific permission engine.
+
+---
+
+# 78. PROCUREMENT ROLE EXAMPLES
+
+Examples:
+
+```text
+Procurement Director
+Procurement Manager
+Category Manager
+Buyer
+Sourcing Specialist
+Procurement Analyst
+Supplier Manager
+Receiving Officer
+Quality Inspector
+Contract Manager
+Procurement Approver
+Requester
+```
+
+These are role templates, not hard-coded roles.
+
+---
+
+# 79. AI FOR PROCUREMENT
+
+Add controlled AI assistance.
+
+Examples:
+
+```text
+"Find suppliers for this requirement."
+
+"Compare these quotations."
+
+"Why was Supplier B selected?"
+
+"Show categories with rising costs."
+
+"Find purchases outside contract."
+
+"Find possible duplicate suppliers."
+
+"Summarize this supplier's performance."
+
+"Which contracts expire in the next 90 days?"
+
+"Which suppliers are high concentration risks?"
+
+"Find repeated purchases below the approval threshold."
+```
+
+AI must use authorized data only.
+
+---
+
+# 80. AI PROCUREMENT ACTIONS
+
+AI may assist with:
+
+```text
+Draft Purchase Request
+Draft RFQ
+Summarize Quotes
+Suggest Comparison
+Detect Duplicate Suppliers
+Suggest Categories
+Detect Procurement Anomalies
+Prepare Supplier Review
+Prepare Renewal Summary
+```
+
+AI must NOT automatically:
+
+- select suppliers without authorization
+- approve purchases
+- change supplier bank details
+- execute payments
+- bypass approval
+- override procurement policies
+
+High-impact actions require human approval.
+
+---
+
+# 81. GLOBAL SEARCH
+
+Search should support:
+
+```text
+PR-000123
+PO-000456
+RFQ-000789
+Supplier
+Contract
+Quotation
+Invoice
+Receipt
+```
+
+Search results must respect Identity & Access permissions.
+
+---
+
+# 82. REPORTS
+
+Create:
+
+### Purchase Reports
+
+```text
+Purchase Requests
+Purchase Orders
+Open POs
+Overdue POs
+Cancelled POs
+```
+
+### Supplier Reports
+
+```text
+Supplier Spend
+Supplier Performance
+Supplier Delivery
+Supplier Quality
+Supplier Risk
+Supplier Concentration
+```
+
+### Sourcing Reports
+
+```text
+RFQs
+Response Rate
+Quotation Comparison
+Savings
+Sourcing Cycle Time
+```
+
+### Financial Reports
+
+```text
+Procurement Spend
+Committed Spend
+Budget vs Actual
+CAPEX/OPEX
+Invoice Exceptions
+```
+
+Finance remains the source of truth for accounting reports.
+
+---
+
+# 83. PROCUREMENT CALENDAR
+
+Create a procurement calendar showing:
+
+```text
+RFQ deadlines
+PO delivery dates
+Contract renewals
+Supplier reviews
+Budget deadlines
+Recurring purchases
+Supplier audits
+```
+
+---
+
+# 84. PROCUREMENT WORKFLOW BUILDER
+
+Authorized administrators should be able to configure workflows based on:
+
+```text
+Amount
+Category
+Department
+Location
+Supplier
+CAPEX/OPEX
+Risk
+Urgency
+Contract Type
+```
+
+Do not hard-code every approval path.
+
+Use the centralized workflow/approval architecture.
+
+---
+
+# 85. PROCUREMENT TEMPLATES
+
+Create reusable templates:
+
+```text
+IT Hardware Purchase
+Software Purchase
+Marketing Services
+Office Supplies
+Professional Services
+Facility Maintenance
+Capital Equipment
+Recurring Subscription
+Emergency Purchase
+```
+
+Templates should pre-fill appropriate:
+
+- category
+- required fields
+- approvals
+- documentation
+- sourcing rules
+
+---
+
+# 86. PROCUREMENT MASTER DATA
+
+Centralize configurable procurement data:
+
+```text
+Categories
+Subcategories
+Units of Measure
+Supplier Types
+Purchase Types
+Approval Rules
+Sourcing Rules
+Evaluation Criteria
+Payment Terms
+Delivery Terms
+Contract Types
+```
+
+Avoid hard-coded business rules.
+
+---
+
+# 87. DATA OWNERSHIP
+
+Use clear source-of-truth boundaries:
+
+```text
+Identity
+→ Identity & Access
+
+Employee
+→ People & HR
+
+Supplier
+→ Supplier/Vendor Master
+
+Purchase Request
+→ Procurement
+
+Purchase Order
+→ Procurement
+
+Goods Receipt
+→ Procurement / Receiving
+
+Inventory Quantity
+→ Inventory
+
+Financial Posting
+→ Finance
+
+Invoice / AP
+→ Finance
+
+Contract
+→ Contract Management / Procurement
+
+Document
+→ Central Document System
+```
+
+Do not duplicate ownership.
+
+---
+
+# 88. EVENT INTEGRATION
+
+Support business events such as:
+
+```text
+PurchaseRequestSubmitted
+PurchaseRequestApproved
+RFQPublished
+QuotationReceived
+SupplierSelected
+PurchaseOrderApproved
+PurchaseOrderConfirmed
+GoodsReceived
+GoodsRejected
+ServiceAccepted
+InvoiceReceived
+ThreeWayMatchCompleted
+ContractExpiring
+SupplierRiskChanged
+```
+
+These events can trigger:
+
+- notifications
+- Finance processing
+- Inventory updates
+- analytics
+- workflow
+- audit
+- AI insights
+
+---
+
+# 89. PERFORMANCE
+
+Procurement must support large datasets.
+
+Use:
+
+- pagination
+- server-side filtering
+- server-side sorting
+- indexed search
+- efficient aggregation
+- background processing
+- async notifications
+- optimized supplier matching
+
+Do not load thousands of supplier quotations into the browser at once.
+
+---
+
+# 90. SECURITY
+
+Protect:
+
+```text
+Supplier bank details
+Commercial pricing
+Negotiation history
+Confidential quotations
+Contracts
+Internal budgets
+Procurement strategy
+Sensitive supplier information
+```
+
+Apply:
+
+- role permissions
+- field-level permissions
+- organization scope
+- audit
+- encryption where appropriate
+- masking
+- restricted exports
+
+---
+
+# 91. PROCUREMENT DATABASE CONCEPTS
+
+Where appropriate, support entities such as:
+
+```text
+PurchaseRequest
+PurchaseRequestLine
+ProcurementCategory
+Supplier
+SupplierContact
+SupplierDocument
+SupplierRisk
+SupplierEvaluation
+SupplierScorecard
+SourcingEvent
+RFQ
+RFP
+RFI
+RFQSupplier
+Quotation
+QuotationLine
+QuotationEvaluation
+Negotiation
+ProcurementAward
+PurchaseOrder
+PurchaseOrderLine
+PurchaseOrderAmendment
+GoodsReceipt
+GoodsReceiptLine
+QualityInspection
+ServiceReceipt
+Contract
+ContractObligation
+ProcurementException
+ProcurementPolicy
+ProcurementApproval
+ProcurementBudgetCommitment
+ProcurementEvent
+ProcurementAudit
+```
+
+Reuse existing entities wherever available.
+
+---
+
+# 92. IMPORTANT — DO NOT DUPLICATE FINANCE
+
+Procurement owns:
+
+```text
+What needs to be bought
+Who should supply it
+What was ordered
+What was received
+Whether the purchase follows procurement policy
+```
+
+Finance owns:
+
+```text
+Accounting
+Accounts Payable
+Ledger
+Payment
+Tax accounting
+Financial reconciliation
+```
+
+The integration is:
+
+```text
+PROCUREMENT
+     ↓
+PO
+     ↓
+RECEIPT
+     ↓
+INVOICE
+     ↓
+FINANCE
+     ↓
+AP
+     ↓
+PAYMENT
+```
+
+---
+
+# 93. IMPORTANT — DO NOT DUPLICATE INVENTORY
+
+Procurement owns:
+
+```text
+Purchase
+Supplier
+PO
+Receipt
+```
+
+Inventory owns:
+
+```text
+Stock
+Warehouse
+Quantity
+Location
+Transfers
+Stock Adjustments
+```
+
+Integration:
+
+```text
+Goods Receipt
+      ↓
+Inventory Update
+```
+
+---
+
+# 94. IMPORTANT — DO NOT DUPLICATE PARTNER MANAGEMENT
+
+Partner Management owns Click's marketplace/business relationships.
+
+Procurement owns Click's purchasing relationships.
+
+A business may exist in both systems, but the relationship type must be explicit.
+
+---
+
+# 95. IMPORTANT — DO NOT DUPLICATE CONTRACT MANAGEMENT
+
+If a central Contract Management module is later built:
+
+Procurement manages procurement-related contract context and obligations.
+
+The central contract system should own the contract lifecycle and document versioning.
+
+Do not create a second contract repository.
+
+---
+
+# 96. PROCUREMENT ANALYTICS
+
+Create executive-level analytics:
+
+```text
+Total Procurement Spend
+Spend by Category
+Spend by Supplier
+Spend by Department
+Spend by Location
+Spend Under Management
+Contracted Spend
+Maverick Spend
+Savings
+Supplier Concentration
+Average Procurement Cycle
+PO Cycle Time
+Supplier Delivery Performance
+Quality Performance
+Budget Variance
+```
+
+Allow drill-down.
+
+---
+
+# 97. EXECUTIVE PROCUREMENT VIEW
+
+Executives should see:
+
+```text
+Where are we spending?
+Where are we saving?
+Which suppliers are critical?
+Where are we over budget?
+What contracts are expiring?
+What purchases are high risk?
+Where is procurement slowing operations?
+```
+
+Do not expose unnecessary operational details by default.
+
+---
+
+# 98. PROCUREMENT RISK DASHBOARD
+
+Show:
+
+```text
+High-Risk Suppliers
+Single-Source Categories
+Expiring Contracts
+Overdue POs
+Large Unapproved Commitments
+Budget Overruns
+Maverick Spend
+Repeated Emergency Purchases
+Three-Way Match Exceptions
+Supplier Concentration
+```
+
+---
+
+# 99. PROCUREMENT QUALITY CHECK
+
+Before marking Module 5 complete, test:
+
+### Purchase Requests
+- create
+- edit
+- submit
+- approve
+- reject
+- cancel
+
+### Budget
+- budget validation
+- commitment
+- insufficient budget
+- override approval
+
+### Sourcing
+- RFQ
+- RFP
+- RFI
+- supplier invitations
+- quotation submission
+- comparison
+- negotiation
+- award
+
+### Purchase Orders
+- creation
+- approval
+- supplier confirmation
+- amendment
+- cancellation
+
+### Receiving
+- full receipt
+- partial receipt
+- rejection
+- quality inspection
+- service acceptance
+
+### Finance
+- invoice
+- three-way match
+- AP
+- payment
+- reconciliation
+
+### Supplier
+- onboarding
+- verification
+- risk
+- performance
+- documents
+- banking changes
+
+### Contracts
+- expiry
+- renewal
+- obligations
+
+### Security
+- permissions
+- scope
+- audit
+- SoD
+- sensitive data
+
+---
+
+# 100. SECURITY TESTING
+
+Explicitly test:
+
+```text
+Requester cannot approve own restricted request.
+
+Unauthorized user cannot create PO.
+
+User cannot approve above their authority.
+
+User cannot change supplier bank details without authorization.
+
+Supplier cannot see another supplier's quotation.
+
+Supplier cannot see Click internal budgets.
+
+Department user cannot see another department's confidential procurement.
+
+Partner cannot access Click internal procurement.
+
+User cannot bypass approval through direct API.
+
+User cannot bypass approval through direct URL.
+
+AI cannot reveal restricted supplier pricing.
+
+Search cannot expose restricted quotations.
+
+Exports cannot bypass permissions.
+
+Closed/approved PO history cannot be silently modified.
+```
+
+---
+
+# 101. FINAL ACCEPTANCE CRITERIA
+
+Module 5 is complete only when:
+
+- Procurement Home works.
+- Purchase Requests work.
+- Budget checks work.
+- Budget commitments work.
+- Approval workflows work.
+- Procurement categories work.
+- Supplier master integration works.
+- Supplier onboarding works.
+- Supplier verification works.
+- Supplier risk works.
+- Supplier performance works.
+- RFQ works.
+- RFP works.
+- RFI works.
+- Sourcing events work.
+- Quotations work.
+- Quote comparison works.
+- Weighted evaluation works.
+- Negotiation tracking works.
+- Supplier award works.
+- Purchase Orders work.
+- PO approvals work.
+- PO amendments work.
+- Supplier confirmation works.
+- Delivery tracking works.
+- Goods Receipt works.
+- Partial receiving works.
+- Quality inspection works.
+- Service receipt works.
+- Three-way matching works.
+- Procurement exceptions work.
+- Contract integration works.
+- Recurring purchases work.
+- Emergency procurement works.
+- Spend analytics work.
+- Savings tracking works.
+- Maverick spend detection works.
+- Supplier concentration analysis works.
+- Procurement audit works.
+- Finance integration works.
+- Inventory integration works.
+- Asset integration works.
+- Identity & Permissions integration works.
+- Notifications work.
+- Search respects permissions.
+- AI respects permissions.
+- Reports respect permissions.
+- Exports respect permissions.
+- No duplicate Finance, Inventory, Identity, Approval, Audit, Notification, Supplier, or Document systems have been created.
+
+---
+
+# 102. FINAL PROCUREMENT ARCHITECTURE
+
+The complete procurement lifecycle should become:
+
+```text
+BUSINESS NEED
+      ↓
+PURCHASE REQUEST
+      ↓
+BUDGET CHECK
+      ↓
+APPROVAL
+      ↓
+SOURCING
+      ↓
+SUPPLIER DISCOVERY
+      ↓
+RFQ / RFP
+      ↓
+QUOTATIONS
+      ↓
+COMPARISON
+      ↓
+NEGOTIATION
+      ↓
+SUPPLIER SELECTION
+      ↓
+AWARD APPROVAL
+      ↓
+PURCHASE ORDER
+      ↓
+SUPPLIER CONFIRMATION
+      ↓
+DELIVERY
+      ↓
+GOODS / SERVICE RECEIPT
+      ↓
+QUALITY CHECK
+      ↓
+SUPPLIER INVOICE
+      ↓
+THREE-WAY MATCH
+      ↓
+FINANCE / ACCOUNTS PAYABLE
+      ↓
+PAYMENT
+      ↓
+BANK RECONCILIATION
+      ↓
+SUPPLIER PERFORMANCE
+      ↓
+CONTRACT REVIEW
+      ↓
+RENEW / RENEGOTIATE / RE-SOURCE
+```
+
+---
+
+# 103. FINAL ARCHITECTURAL RULE
+
+Build Procurement as a **central enterprise purchasing system**, not as a collection of disconnected screens.
+
+The module must make it possible for Click to answer:
+
+```text
+What are we buying?
+Why are we buying it?
+Who requested it?
+Who approved it?
+Was it budgeted?
+Who supplied it?
+Were competitive quotes obtained?
+Why was this supplier selected?
+What did we order?
+What did we actually receive?
+Did the supplier perform correctly?
+Did the invoice match?
+Did Finance pay correctly?
+How much did we spend?
+Did we save money?
+Are we over-dependent on this supplier?
+Is the contract expiring?
+Was the entire process compliant?
+```
+
+Every major procurement transaction must be traceable from:
+
+```text
+NEED
+→ REQUEST
+→ APPROVAL
+→ SOURCING
+→ SUPPLIER
+→ QUOTATION
+→ PO
+→ RECEIPT
+→ INVOICE
+→ PAYMENT
+→ PERFORMANCE
+→ AUDIT
+```
+
+Build it so that future Click growth—from a small internal team to multiple offices, branches, business units, owned inventory operations, technology infrastructure, and large-scale enterprise procurement—does not require rebuilding the procurement architecture.

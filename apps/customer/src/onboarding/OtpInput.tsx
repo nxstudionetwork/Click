@@ -1,10 +1,17 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ClipboardEvent } from 'react';
 
-/** Accessible 6-digit code input: auto-advance, backspace, paste and SMS autofill (one-time-code). */
+type OtpCredential = Credential & { code?: string };
+
+/**
+ * Accessible 6-digit code input: auto-advance, backspace, arrow keys, paste anywhere, iOS/Android SMS autofill
+ * (one-time-code) and, on Chrome for Android, the Web OTP API — the code is filled after the customer taps Allow.
+ */
 export function OtpInput({ value, onChange, length = 6, disabled, invalid, onComplete }: {
   value: string; onChange: (v: string) => void; length?: number; disabled?: boolean; invalid?: boolean; onComplete?: (v: string) => void;
 }) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
+  const done = useRef(onComplete);
+  done.current = onComplete;
   useEffect(() => { refs.current[0]?.focus(); }, []);
   useEffect(() => { if (invalid) refs.current[Math.min(value.length, length - 1)]?.focus(); }, [invalid, value.length, length]);
 
@@ -12,11 +19,30 @@ export function OtpInput({ value, onChange, length = 6, disabled, invalid, onCom
     const clean = next.replace(/\D/g, '').slice(0, length);
     onChange(clean);
     refs.current[Math.min(clean.length, length - 1)]?.focus();
-    if (clean.length === length) onComplete?.(clean);
+    if (clean.length === length) done.current?.(clean);
+  };
+  const setRef = useRef(set);
+  setRef.current = set;
+
+  // Web OTP: only where the browser supports it; aborted when the page closes. Nothing happens without the user's Allow.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('OTPCredential' in window) || !navigator.credentials) return;
+    const ctrl = new AbortController();
+    (navigator.credentials.get({ otp: { transport: ['sms'] }, signal: ctrl.signal } as CredentialRequestOptions) as Promise<OtpCredential | null>)
+      .then((c) => { if (c?.code) setRef.current(c.code); })
+      .catch(() => { /* dismissed, timed out or unsupported: typing still works */ });
+    return () => ctrl.abort();
+  }, []);
+
+  const onPaste = (e: ClipboardEvent) => {
+    const digits = e.clipboardData.getData('text').replace(/\D/g, '');
+    if (!digits) return;
+    e.preventDefault();
+    set(digits);
   };
 
   return (
-    <div className={`otp ${invalid ? 'otp--invalid' : ''}`} role="group" aria-label="Verification code">
+    <div className={`otp ${invalid ? 'otp--invalid' : ''}`} role="group" aria-label="Verification code" onPaste={onPaste}>
       {Array.from({ length }, (_, i) => (
         <input
           key={i}
@@ -31,7 +57,7 @@ export function OtpInput({ value, onChange, length = 6, disabled, invalid, onCom
           disabled={disabled}
           onChange={(e) => {
             const typed = e.target.value.replace(/\D/g, '');
-            if (typed.length > 1) return set(value.slice(0, i) + typed);  // paste / SMS autofill
+            if (typed.length > 1) return set(value.slice(0, i) + typed);  // SMS autofill into one box
             set((value.slice(0, i) + typed + value.slice(i + 1)).slice(0, length));
           }}
           onKeyDown={(e) => {

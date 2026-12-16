@@ -1,0 +1,65 @@
+CLICK PARTNER APP — COMPLETION ROUND (2 Dec 2026)
+================================================
+Follows status_2026-11-28.txt. Brief: "Final modification, enhancement & completion prompt".
+
+1. PARTNER TYPES (decided: your 10 types + Events)
+-------------------------------------------------
+Sign-up offers 11 types, 64 categories:
+  Restaurant / Food · Driver / Ride · Shop / Retail · Services · Hotel / Stay · Show / Cinema · Travel · Pharmacy ·
+  Parcel / Delivery · Manpower (new) · Event
+- Groceries and "Other Business" folded into Shop / Retail (their categories keep their own fields and documents).
+- Manpower is its own type: Security Staff, Housekeeping & Facility Staff, Manpower Provider. Runs in the
+  Services workspace (requests, jobs, schedule).
+- Retired, kept for history only: Service Provider (duplicate of Services › Home Service), Other (duplicate of
+  Shop › Other Retail), and the old Groceries / Other Business / Experiences types. Existing partners keep working.
+- Run `python manage.py sync_partner_catalog` on every environment.
+
+2. STAFF & TEAM (new)
+---------------------
+Owner → Manager → Staff, enforced by the server on every partner route (apps/partners/team.py, urls.py ACCESS):
+- Closed by default: a route not listed is owner-only (payments, payout account, wallet, documents, profile,
+  onboarding, the driver's own account).
+- Managers: offerings, prices, offers, Buzz, insights, reviews, support requests, add / manage staff.
+- Staff: Home, work queue, orders, kitchen, bookings, check-in, deliveries, housekeeping, stock counts.
+- Team page (/team): add by phone number, change role, turn access off / on (immediate), remove, with confirmation.
+  Members sign in with their own phone OTP. One business per number; a team member can't start a second business.
+- The app hides links a role can't open and shows "Only the owner can open this" instead of a broken page.
+- Team membership never grants Click Business OS access.
+
+3. REVIEWS (new, every type)
+----------------------------
+/reviews: average, 1–5 distribution, 6-month trend, last 30 days, by service, filters (period, rating, with
+comments), pages. Reads each service's own review table (orders, rides, stays, visits, services, events).
+Read-only: partners can't edit, hide or delete reviews; moderation stays with Click.
+
+4. SUPPORT REQUESTS (new)
+-------------------------
+Help & support → "Your support requests": raise (topic, title, details), follow the conversation, reply, close.
+Uses the same SupportTicket records Click's agents already work (support migration 0011: partner, raised_by,
+customer now optional, exactly one of customer / partner). Agent replies notify the partner in the app.
+Double taps don't create duplicates; max 10 open requests per business.
+
+5. LANGUAGES (groundwork)
+-------------------------
+apps/partner/src/lib/i18n.ts: `t('English text')` with English fallback. Navigation, menu and shared states are in
+Hindi and Telugu; Kannada and Tamil fall back to English. Owners set the business language in Settings; team
+members choose for their own device on the Menu page. Business names and menu items are never translated.
+Remaining: move the remaining screens to `t()` and get native-speaker translations (needs translators).
+
+6. CHECKS
+---------
+- Backend: every partner category opens Home / Work / profile; team roles; support; reviews; all suites pass.
+- Partner app: typecheck, unit tests, production build. All workspaces typecheck.
+- Browser: Team, Support, Reviews, staff view, locked pages, Hindi menu, phone width (no sideways scroll).
+
+7. DEPLOY
+---------
+  python manage.py migrate            (support 0011 is new this round)
+  python manage.py sync_partner_catalog
+  python manage.py check --deploy
+
+8. STILL EXTERNAL / BUSINESS DECISIONS
+--------------------------------------
+- OTP delivery and online payments: provider keys (next phase, as agreed).
+- Translations for all screens: native-speaker translators.
+- Click support's agent desk for partner requests in the Business OS (agents can work them in the admin today).

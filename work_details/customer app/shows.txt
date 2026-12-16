@@ -1,0 +1,2340 @@
+# CLICK. CUSTOMER APP — SHOWS PAGE
+## Cinema & Entertainment Booking Experience
+
+We are now implementing the **Shows page** of the Click. Customer App.
+
+This is a major Click. service and must be implemented as a **real production-ready entertainment and ticket-booking experience**.
+
+Do NOT build this as:
+
+- a generic movie list
+- a static poster gallery
+- a simple BookMyShow clone
+- a marketing page
+- a fake ticket-booking UI
+- an MVP
+
+The experience should feel like:
+
+> **Discover something worth watching. Pick the perfect show. Book the perfect seats.**
+
+The page should combine:
+
+**Discovery + trailers + show information + cinema discovery + showtimes + seat selection + offers + food & beverages + checkout + ticket + booking history**
+
+Take useful product principles from mature services such as BookMyShow, especially:
+
+- language discovery
+- genre discovery
+- trailers
+- ratings/reviews
+- cast & crew
+- showtimes
+- cinema selection
+- format selection
+- date selection
+- offers
+- advance booking
+- food & beverage during booking
+- booking confirmation
+
+BookMyShow currently supports movie discovery by language/genre, trailers, ratings/reviews, cast/crew, multiple cinema formats and showtime booking, while its booking flow also supports offers and cinema-dependent food/beverage add-ons.
+
+Use those **principles**, not their branding or exact UI.
+
+Click. must have its own identity.
+
+---
+
+# 1. IMPORTANT — USE “SHOW” AS THE CORE CONCEPT
+
+This is a deliberate Click. product decision.
+
+Do not make the experience constantly say:
+
+> Movies
+
+Instead, use:
+
+# Shows
+
+as the primary customer-facing concept.
+
+Examples:
+
+- Shows
+- Now Showing
+- Coming Soon
+- Trending Shows
+- Show Highlights
+- Show Details
+- Select a Show
+- Select Cinema
+- Select Show Time
+- Book Show
+- My Tickets
+- Upcoming Shows
+
+A title can still be an individual film/show.
+
+This naming should make Click. expandable later into:
+
+- cinema
+- theatre
+- live shows
+- stage performances
+- concerts
+- sports
+- events
+- special screenings
+
+without redesigning the entire product.
+
+Do NOT confuse the user, though.
+
+For cinema content, make the meaning obvious through posters, cinema information and showtimes.
+
+---
+
+# 2. FIRST — INSPECT THE EXISTING CLICK PROJECT
+
+Before changing anything:
+
+Inspect the existing Click. repository and identify:
+
+- Customer App
+- React + TypeScript
+- routing
+- global header
+- bottom navigation
+- Home
+- Food
+- Ride
+- Shopping
+- Explore
+- Profile
+- authentication
+- Firebase Phone Authentication
+- customer identity
+- location system
+- API client
+- Django backend
+- PostgreSQL
+- products
+- orders
+- payments
+- offers
+- Activity
+- notifications
+- wishlist
+- Buzz
+- Buddy
+- existing booking architecture
+- existing event/ticket architecture
+- existing media/image architecture
+- existing theme/design system
+
+If Shows functionality already exists:
+
+**EXTEND IT.**
+
+Do not rebuild working systems.
+
+Do not create duplicate:
+
+- authentication
+- customer profile
+- payment system
+- offers
+- wishlist
+- Activity
+- notification system
+- location system
+- global header
+- bottom navigation
+- API client
+
+Reuse existing architecture.
+
+---
+
+# 3. SHOWS MUST HAVE A COMPLETELY DIFFERENT VISUAL STYLE
+
+This page must NOT look like:
+
+### Food
+
+restaurant discovery
+
+### Ride
+
+map/booking
+
+### Shopping
+
+product marketplace
+
+Shows should feel like:
+
+# CINEMA / ENTERTAINMENT
+
+The page should create the feeling:
+
+> **“What should I watch tonight?”**
+
+and:
+
+> **“I want to go out and experience this.”**
+
+---
+
+# 4. SHOWS VISUAL THEME
+
+Use a premium cinematic visual identity.
+
+Recommended direction:
+
+### Base
+
+- deep cinematic black
+- charcoal
+- very dark graphite
+- subtle dark gradients
+
+### Accent
+
+Use:
+
+- deep red
+- crimson
+- wine
+- magenta
+- subtle violet
+
+with restrained highlights.
+
+Do NOT make the entire interface red.
+
+Use the accent for:
+
+- active states
+- booking CTA
+- selected date
+- selected showtime
+- highlights
+- offer badges
+- ticket actions
+- cinematic glow
+
+The page should feel:
+
+**cinematic + premium + exciting + elegant**
+
+not like a generic dark website.
+
+---
+
+# 5. CINEMATIC ATMOSPHERE
+
+Use visual depth.
+
+Possible design language:
+
+- large cinematic artwork
+- subtle poster layering
+- blurred background artwork
+- glass surfaces
+- gradient overlays
+- depth/shadows
+- subtle film-grain-like texture if appropriate
+- smooth transitions
+- large typography
+- immersive hero transitions
+
+Do not overdo the effects.
+
+Performance comes first.
+
+---
+
+# 6. FIXED CLICK HEADER
+
+Keep the existing Click. global header fixed/sticky.
+
+Use the existing Click. header.
+
+Do NOT create a completely different global header.
+
+Use existing appropriate controls:
+
+- Click. logo
+- location
+- Buddy
+- notifications
+- profile
+- other established controls
+
+The header must remain recognizable as Click.
+
+---
+
+# 7. SHOWS INTRODUCTION
+
+Immediately below the header:
+
+Show:
+
+# Shows
+
+Then a short cinematic quote.
+
+Default example:
+
+> **Your next story starts here.**
+
+Other possible campaign messages:
+
+> **Big stories. Big screens. One Click. away.**
+
+> **Tonight's plans are on the screen.**
+
+> **Find something worth watching.**
+
+> **Lights down. Experience on.**
+
+Use one strong default.
+
+Do not make the quote overly large.
+
+The experience should move quickly into content.
+
+---
+
+# 8. FEATURED SHOW / CINEMATIC HERO
+
+After:
+
+**Shows + quote**
+
+create a cinematic featured-show area.
+
+This should NOT look like the Shopping campaign banner.
+
+It should feel like a movie poster/trailer experience.
+
+Show:
+
+- large featured artwork
+- title
+- genre
+- language
+- certification where applicable
+- runtime
+- rating
+- release/show status
+- CTA
+
+Example:
+
+```text
+FEATURED
+
+[ CINEMATIC ARTWORK ]
+
+The Show Title
+
+Action • Thriller • 2h 24m
+Telugu • UA
+
+[ Watch Trailer ]   [ Book Now ]
+```
+
+Use real supplied/backend assets.
+
+Do NOT use AI-generated fake movie posters.
+
+---
+
+# 9. FEATURED HERO DATA
+
+Hero content must come from backend.
+
+Potential ranking:
+
+- currently trending
+- opening soon
+- high bookings
+- featured campaign
+- newly released
+- editorial selection
+
+Do not hard-code one title permanently.
+
+Support:
+
+- start date
+- end date
+- priority
+- active status
+
+Expired content should disappear automatically.
+
+---
+
+# 10. HORIZONTAL “SHOW HIGHLIGHTS”
+
+This is an important requirement.
+
+Immediately after the featured area, create:
+
+# Show Highlights
+
+as a **horizontal scrolling visual strip**.
+
+This is NOT a normal category list.
+
+Each card should represent a show.
+
+Cards can show:
+
+- poster/artwork
+- title
+- language
+- genre
+- rating
+- release/show status
+
+Example:
+
+```text
+Show 1     Show 2     Show 3     Show 4
+[poster]   [poster]   [poster]   [poster]
+Title      Title      Title      Title
+```
+
+This should feel cinematic.
+
+Smooth horizontal scrolling.
+
+Mobile:
+
+- approximately 2–3 cards visible
+
+Tablet:
+
+- 3–5
+
+Desktop:
+
+- 5–7 depending width
+
+---
+
+# 11. SEARCH — AFTER SHOW HIGHLIGHTS
+
+As requested, the main Shows search should come **after the horizontal Show Highlights section**.
+
+Search placeholder:
+
+> **Search shows, cinemas, actors & more**
+
+Support:
+
+- show title
+- actor/cast
+- director
+- cinema
+- genre
+- language
+- location
+
+Use the existing search architecture where possible.
+
+Do not create another global search system.
+
+---
+
+# 12. SEARCH EXPERIENCE
+
+When search is opened:
+
+show:
+
+### Recent searches
+
+from actual customer history.
+
+### Trending searches
+
+from backend data.
+
+### Popular shows
+
+from real ranking data.
+
+### Suggested searches
+
+based on typed query.
+
+Example:
+
+```text
+Search: ram
+
+Ramayana
+Ramayana — Telugu
+Ramayana — Hindi
+```
+
+Do not fake search results.
+
+---
+
+# 13. SHOW DISCOVERY FILTERS
+
+Provide strong discovery controls.
+
+Possible filters:
+
+### Language
+
+- Telugu
+- Hindi
+- English
+- Tamil
+- Kannada
+- Malayalam
+- Marathi
+- Bengali
+- other supported languages
+
+### Genre
+
+- Action
+- Drama
+- Comedy
+- Thriller
+- Horror
+- Romance
+- Family
+- Animation
+- Sci-Fi
+- Adventure
+- Mystery
+- etc.
+
+### Format
+
+- 2D
+- 3D
+- IMAX
+- 4DX
+- other supported formats
+
+### Rating
+
+### Certification
+
+### Date
+
+Only display options actually supported by available data.
+
+BookMyShow currently exposes language and genre discovery and formats such as 2D, 3D, IMAX and 4DX depending on cinema availability.
+
+---
+
+# 14. NOW SHOWING
+
+Create:
+
+# Now Showing
+
+This should contain currently bookable cinema shows.
+
+Use a premium horizontal poster/card system or responsive grid depending screen size.
+
+Each show card can contain:
+
+- poster
+- title
+- language
+- genre
+- certification
+- runtime
+- rating
+- formats
+- Book Now
+
+Clicking the show opens Show Details.
+
+---
+
+# 15. COMING SOON
+
+Create:
+
+# Coming Soon
+
+Show upcoming titles.
+
+Include:
+
+- poster
+- title
+- release date
+- language
+- genre
+- certification
+- runtime where available
+- trailer
+- Interested / Notify Me
+
+The backend must determine whether a show is upcoming.
+
+Do not hard-code release dates.
+
+---
+
+# 16. “INTERESTED” / NOTIFY ME
+
+For upcoming shows:
+
+allow:
+
+### I'm Interested
+
+or:
+
+### Notify Me
+
+Store the customer's interest in the backend.
+
+When booking becomes available:
+
+send an appropriate notification.
+
+Do not create fake notifications.
+
+BookMyShow currently uses an “I'm Interested” style mechanism for upcoming releases and advance-booking alerts.
+
+Click should implement its own version.
+
+---
+
+# 17. TRENDING NOW
+
+Create:
+
+# Trending Now
+
+Use actual data such as:
+
+- bookings
+- searches
+- views
+- wishlist/interests
+- recent popularity
+
+Do not fake trending rankings.
+
+Ranking should be backend-driven.
+
+---
+
+# 18. TOP RATED
+
+Create:
+
+# Top Rated
+
+Use real ratings.
+
+Do not invent ratings.
+
+Do not display ratings before enough legitimate data exists if the product rules require a threshold.
+
+---
+
+# 19. TRAILERS
+
+Create:
+
+# Watch the Trailer
+
+or:
+
+# Trailers
+
+This should be visually rich.
+
+Each trailer card can show:
+
+- poster
+- play button
+- title
+- runtime
+- genre
+
+Clicking should open the trailer experience.
+
+Use legitimate video URLs/assets.
+
+Do NOT embed pirated content.
+
+Do not create fake video players.
+
+BookMyShow currently surfaces trailers directly from movie pages.
+
+---
+
+# 20. SHOW DETAIL PAGE
+
+Clicking a show must open a dedicated Show Details page.
+
+This is a major page.
+
+It should contain:
+
+### Hero artwork
+
+### Show title
+
+### Rating
+
+### Certification
+
+### Runtime
+
+### Language
+
+### Genre
+
+### Release date
+
+### Trailer
+
+### Synopsis
+
+### Cast & Crew
+
+### Reviews
+
+### Available formats
+
+### Available cinemas
+
+### Available dates
+
+### Showtimes
+
+### Book Now
+
+### Interested
+
+### Wishlist/favorite where appropriate
+
+---
+
+# 21. SHOW DETAILS HERO
+
+Use a cinematic detail layout.
+
+Desktop:
+
+large background artwork + poster/details.
+
+Mobile:
+
+poster + title + information.
+
+Possible structure:
+
+```text
+[ BACKGROUND ART ]
+
+[POSTER]
+
+Show Title
+★★★★ 4.4
+UA • 2h 18m
+Telugu • Action • Thriller
+
+[ Watch Trailer ]
+
+[ Book Tickets ]
+```
+
+Do not overcrowd the hero.
+
+---
+
+# 22. CAST & CREW
+
+Show:
+
+- actors
+- director
+- producer where relevant
+- other available crew
+
+Use real data.
+
+Clickable cast members can open related shows if the backend supports it.
+
+Do not invent cast.
+
+---
+
+# 23. REVIEWS
+
+Support:
+
+- audience rating
+- customer reviews
+- review count
+- verified booking indicator where applicable
+
+Allow eligible customers to submit reviews after attending/completing a booking.
+
+Moderate inappropriate content.
+
+Do not fake reviews.
+
+---
+
+# 24. CINEMA DISCOVERY
+
+After the show details:
+
+show:
+
+# Cinemas Near You
+
+Use the customer's selected location.
+
+Show:
+
+- cinema name
+- distance where supported
+- available formats
+- available dates
+- facilities
+- available showtimes
+
+Do not fake cinema locations.
+
+Do not claim distance if not calculated.
+
+---
+
+# 25. DATE SELECTOR
+
+Create a premium horizontal date selector.
+
+Example:
+
+```text
+TODAY
+08 NOV
+
+MON
+09 NOV
+
+TUE
+10 NOV
+
+WED
+11 NOV
+```
+
+Selected date should use the Shows accent.
+
+The available dates should come from actual show schedules.
+
+Do not display dates with no show availability unless product UX intentionally includes them as disabled.
+
+---
+
+# 26. SHOWTIME EXPERIENCE
+
+Once cinema/date is selected:
+
+show showtimes.
+
+Example:
+
+```text
+PVR Cinemas
+
+2D • Telugu
+
+10:30 AM
+01:45 PM
+05:20 PM
+08:40 PM
+```
+
+Each showtime should display:
+
+- time
+- format
+- language
+- availability status
+- price range where available
+
+Clicking a showtime starts booking.
+
+---
+
+# 27. FORMAT SELECTION
+
+Support actual cinema formats:
+
+- 2D
+- 3D
+- IMAX
+- 4DX
+- other supported formats
+
+Only show formats available for that specific show/cinema.
+
+Do not display unavailable formats as selectable.
+
+---
+
+# 28. LANGUAGE
+
+Show language clearly.
+
+Example:
+
+**Telugu • 2D**
+
+or:
+
+**Hindi • IMAX**
+
+Language is important to the booking flow.
+
+BookMyShow explicitly surfaces language information and filters as part of movie discovery.
+
+---
+
+# 29. SEAT SELECTION
+
+This is one of the most important booking experiences.
+
+After selecting:
+
+**Show → Cinema → Date → Showtime**
+
+open the seat-selection page.
+
+Display a real cinema seat layout.
+
+Example:
+
+```text
+              SCREEN
+
+   A1 A2 A3 A4 A5 A6 A7
+
+   B1 B2 B3 B4 B5 B6 B7
+
+   C1 C2 C3 C4 C5 C6 C7
+```
+
+But the layout must come from actual cinema configuration.
+
+Do NOT hard-code a generic seat map for production.
+
+---
+
+# 30. SEAT STATES
+
+Use clearly distinguishable states:
+
+- Available
+- Selected
+- Occupied
+- Unavailable
+- Accessible/reserved where supported
+
+Do not rely only on color.
+
+Use labels/visual states.
+
+---
+
+# 31. SEAT PRICING
+
+Different seat classes may have different prices.
+
+Example:
+
+- Premium
+- Executive
+- Recliner
+
+Prices must come from backend.
+
+Do not hard-code.
+
+---
+
+# 32. SEAT SELECTION VALIDATION
+
+Backend must validate seat availability when booking.
+
+Prevent:
+
+- double booking
+- expired seat hold
+- invalid seat
+- unauthorized booking
+
+Use a temporary seat-hold mechanism where appropriate.
+
+Example flow:
+
+```text
+Select seat
+ ↓
+Temporary hold
+ ↓
+Checkout
+ ↓
+Payment
+ ↓
+Booking confirmed
+```
+
+If hold expires:
+
+return the seats to available state.
+
+---
+
+# 33. FOOD & BEVERAGES
+
+Where the cinema supports it, allow:
+
+# Add Food & Drinks
+
+Examples:
+
+- popcorn
+- drinks
+- combos
+- snacks
+
+This can happen:
+
+**before payment**
+
+or:
+
+**after booking**
+
+depending cinema capability.
+
+BookMyShow supports cinema-dependent F&B add-ons during or after ticket booking.
+
+Click should integrate this into the booking architecture rather than creating a separate food order disconnected from the ticket.
+
+---
+
+# 34. OFFERS
+
+At checkout:
+
+show valid offers.
+
+Examples:
+
+- percentage discount
+- flat discount
+- payment offer
+- partner offer
+- cashback where genuinely supported
+
+Allow:
+
+**Apply Offer**
+
+Then update the order total.
+
+Do not hard-code offers.
+
+BookMyShow's current support flow applies offers after selecting movie, cinema, date and seats and then reflects the discount in the payment summary.
+
+---
+
+# 35. CHECKOUT
+
+Show:
+
+### Show
+
+### Cinema
+
+### Date
+
+### Showtime
+
+### Seats
+
+### Food & Drinks
+
+### Offers
+
+### Taxes/fees
+
+### Total
+
+### Payment
+
+Everything must be transparent.
+
+---
+
+# 36. PAYMENT
+
+Use Click.'s existing payment architecture.
+
+Do NOT create a Shows-specific payment system.
+
+Do NOT fake payment success.
+
+Support configured payment methods.
+
+Payment must be validated server-side.
+
+---
+
+# 37. BOOKING CREATION
+
+When customer confirms payment:
+
+backend must:
+
+1. authenticate customer
+2. verify show
+3. verify cinema
+4. verify date
+5. verify showtime
+6. verify seats
+7. verify seat hold
+8. verify F&B
+9. verify offers
+10. calculate totals
+11. verify payment
+12. create booking
+13. mark seats booked
+14. create ticket
+15. create order/transaction
+16. trigger notification
+17. return confirmation
+
+Prevent duplicate bookings.
+
+Use idempotency.
+
+---
+
+# 38. DIGITAL TICKET
+
+After successful booking:
+
+show:
+
+# Booking Confirmed
+
+Display:
+
+- Click. booking ID
+- show
+- cinema
+- date
+- time
+- seats
+- language
+- format
+- customer name
+- QR/barcode if implemented
+- payment status
+- F&B order where applicable
+
+Provide:
+
+### View Ticket
+
+### Share
+
+### Add to device calendar where supported
+
+### Get Directions
+
+### Contact Support
+
+Do not create fake QR codes that have no validation architecture.
+
+---
+
+# 39. MY TICKETS
+
+Create a dedicated ticket experience.
+
+Customers should be able to see:
+
+### Upcoming
+
+### Completed
+
+### Cancelled
+
+where supported.
+
+Each ticket should open the booking details.
+
+This must also connect to:
+
+**Profile → Activity**
+
+Do not create disconnected booking history.
+
+---
+
+# 40. CANCEL / REFUND
+
+Where cancellation is permitted:
+
+allow:
+
+### Cancel Booking
+
+Show:
+
+- cancellation policy
+- refund amount
+- refund method
+- applicable charges
+
+Do not promise refunds that backend rules don't support.
+
+---
+
+# 41. LOCATION
+
+Shows should respect the customer's selected location.
+
+Location influences:
+
+- cinemas
+- showtimes
+- availability
+- nearby recommendations
+- travel/directions
+
+Do not fake location.
+
+Use the existing Click. address/location architecture.
+
+---
+
+# 42. “NEAR YOU”
+
+Create:
+
+# Cinemas Near You
+
+This should be location-aware.
+
+Potential information:
+
+- cinema name
+- distance
+- rating/facilities where available
+- current shows
+- next available show
+- formats
+
+Do not fake distance or availability.
+
+---
+
+# 43. DISCOVERY SECTIONS
+
+The Shows home page should support:
+
+```text
+Shows
+ ↓
+Cinematic Hero
+ ↓
+Show Highlights
+ ↓
+Search
+ ↓
+Now Showing
+ ↓
+Coming Soon
+ ↓
+Trending Now
+ ↓
+Top Rated
+ ↓
+Trailers
+ ↓
+Cinemas Near You
+ ↓
+Special Formats
+ ↓
+Offers
+ ↓
+More Shows
+```
+
+Do not force empty sections onto the customer.
+
+Only render sections with valid content.
+
+---
+
+# 44. SPECIAL FORMATS
+
+Create a discovery section where data exists:
+
+# Watch It Bigger
+
+Examples:
+
+- IMAX
+- 4DX
+- 3D
+- Dolby Atmos
+- other supported formats
+
+This gives the page a premium cinematic feel.
+
+Do not show a format unless real cinemas/shows support it.
+
+---
+
+# 45. “TONIGHT” EXPERIENCE
+
+Add a useful discovery shortcut:
+
+# Tonight
+
+Show available shows for the current evening.
+
+This can use:
+
+- current location
+- current date
+- current time
+- available showtimes
+
+Example:
+
+> **Tonight near you**
+
+This is a strong real-world use case.
+
+---
+
+# 46. “PLAN YOUR NIGHT”
+
+Add a premium section:
+
+# Plan Your Night
+
+This can eventually connect:
+
+**Show → Food → Ride**
+
+Example:
+
+```text
+Book a Show
+ ↓
+Add Food
+ ↓
+Book Ride
+```
+
+This is an important Click. differentiator.
+
+Do NOT create fake automatic bookings.
+
+Instead:
+
+after ticket confirmation:
+
+**Continue your evening**
+
+- Book a Ride
+- Order Food
+- Find nearby restaurants
+
+This connects the Click ecosystem.
+
+---
+
+# 47. SHOW + RIDE
+
+After booking:
+
+offer:
+
+### Get a Ride
+
+Pre-fill destination:
+
+**Selected cinema**
+
+but require customer confirmation.
+
+Do not automatically book.
+
+---
+
+# 48. SHOW + FOOD
+
+After booking:
+
+offer:
+
+### Grab Something to Eat
+
+Deep-link to Food.
+
+Optionally show nearby restaurants based on the cinema location.
+
+Do not duplicate the Food system.
+
+---
+
+# 49. SHOW + SHOPPING
+
+Where useful:
+
+recommend:
+
+- movie merchandise
+- accessories
+- gifts
+
+Only if real Shopping products exist.
+
+Do not create fake cross-sell content.
+
+---
+
+# 50. BUZZ INTEGRATION
+
+Shows should work extremely well with Click. Buzz.
+
+Buzz content can include:
+
+- trailers
+- behind-the-scenes
+- cast moments
+- show announcements
+- reviews
+- cinema offers
+- upcoming releases
+
+Clicking a Buzz item should deep-link into:
+
+**Show Details → Book**
+
+This is an important Click. discovery loop.
+
+---
+
+# 51. BUDDY + SHOWS
+
+Buddy should understand entertainment requests.
+
+Examples:
+
+> “What should I watch tonight?”
+
+> “Find Telugu shows near me.”
+
+> “What action shows are playing?”
+
+> “Find an IMAX show tonight.”
+
+> “Book two seats for the 8 PM show.”
+
+Buddy can:
+
+1. search
+2. filter
+3. recommend
+4. show options
+5. open Show Details
+6. prepare booking
+
+But:
+
+**Customer must confirm the final show, seats and payment.**
+
+Buddy must never silently purchase tickets.
+
+---
+
+# 52. SHOW SEARCH
+
+Search should eventually support natural queries.
+
+Example:
+
+> “Comedy shows tonight”
+
+Interpret:
+
+- genre = comedy
+- date = today
+- time = evening
+
+Example:
+
+> “Telugu IMAX near me”
+
+Interpret:
+
+- language = Telugu
+- format = IMAX
+- location = customer location
+
+Use a proper search/query service.
+
+Do not fake AI interpretation.
+
+---
+
+# 53. BACKEND DATABASE
+
+Use existing Django + PostgreSQL architecture.
+
+Reuse existing booking entities if available.
+
+Potential models:
+
+```text
+Show
+ShowVersion
+ShowLanguage
+ShowGenre
+ShowCast
+ShowCrew
+ShowMedia
+ShowTrailer
+Cinema
+CinemaScreen
+ScreenFormat
+Seat
+ShowSchedule
+Showtime
+SeatHold
+Booking
+BookingSeat
+Ticket
+BookingFoodItem
+ShowOffer
+ShowReview
+CustomerInterest
+```
+
+Do NOT duplicate existing entities.
+
+Use relational design.
+
+---
+
+# 54. CINEMA / SCREEN ARCHITECTURE
+
+A cinema may have:
+
+```text
+Cinema
+ ├── Screen 1
+ │    ├── Seats
+ │    └── Formats
+ ├── Screen 2
+ │    ├── Seats
+ │    └── Formats
+ └── Screen 3
+      ├── Seats
+      └── Formats
+```
+
+A showtime belongs to:
+
+**Show + Screen + Date/Time**
+
+Seat availability must be derived from actual booking/hold state.
+
+---
+
+# 55. SHOWTIME ARCHITECTURE
+
+Do not hard-code:
+
+```text
+10:30 AM
+1:45 PM
+5:20 PM
+```
+
+Showtimes must come from database/backend.
+
+They can change.
+
+---
+
+# 56. SEAT HOLD ARCHITECTURE
+
+Implement proper temporary seat reservation.
+
+Conceptually:
+
+```text
+Available
+ ↓
+Held
+ ↓
+Payment
+ ↓
+Booked
+```
+
+or:
+
+```text
+Held
+ ↓
+Expired
+ ↓
+Available
+```
+
+This prevents two customers from purchasing the same seat.
+
+---
+
+# 57. DEVELOPMENT DATA
+
+If Shows data does not exist yet:
+
+create proper development seed data.
+
+Include:
+
+- 20+ shows
+- multiple languages
+- genres
+- cast
+- trailers
+- cinemas
+- screens
+- seats
+- formats
+- showtimes
+- offers
+- reviews
+- development bookings
+
+Use realistic data structures.
+
+Do NOT hard-code them in React.
+
+---
+
+# 58. REAL DATA RULE
+
+Never hard-code:
+
+- show title
+- rating
+- reviews
+- cinema
+- showtime
+- seat availability
+- price
+- offer
+- release date
+
+inside the frontend.
+
+All should come from API/database.
+
+Development seed data is acceptable while building.
+
+---
+
+# 59. IMAGE / VIDEO
+
+Use:
+
+- real supplied assets
+- legitimate licensed/public content
+- backend media URLs
+
+Do NOT generate fake movie posters using AI.
+
+Do NOT use copyrighted movie assets without appropriate rights for production.
+
+Structure the system so licensed content can be connected later.
+
+---
+
+# 60. PERFORMANCE
+
+Shows can be media-heavy.
+
+Implement:
+
+- optimized poster images
+- lazy loading
+- responsive images
+- video lazy loading
+- thumbnail previews
+- pagination
+- caching
+- efficient showtime queries
+
+Do not load every showtime for every cinema immediately.
+
+---
+
+# 61. RESPONSIVE DESIGN
+
+Support:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+- large display
+
+Mobile should feel like a polished entertainment app.
+
+Desktop should feel cinematic and spacious.
+
+Do not simply stretch mobile cards.
+
+---
+
+# 62. MOBILE SHOW CARD
+
+On mobile:
+
+- poster-focused
+- title
+- language
+- rating
+- CTA
+
+Keep the information hierarchy clean.
+
+---
+
+# 63. DESKTOP SHOW EXPERIENCE
+
+Desktop can use:
+
+- cinematic hero
+- wider poster cards
+- multi-column discovery
+- cinema/showtime split layouts
+- larger trailer presentation
+
+Use the extra space intelligently.
+
+---
+
+# 64. LOADING STATES
+
+Use cinematic skeletons for:
+
+- hero
+- Show Highlights
+- search
+- posters
+- show details
+- cinema list
+- showtimes
+- seat map
+
+Do not show blank screens.
+
+---
+
+# 65. EMPTY STATES
+
+Examples:
+
+### No shows nearby
+
+> No shows are available near this location right now.
+
+### No showtimes
+
+> No showtimes available for this date.
+
+### No search results
+
+> We couldn't find that show.
+
+Offer useful alternatives.
+
+---
+
+# 66. ERROR STATES
+
+Handle:
+
+- location failure
+- show unavailable
+- cinema unavailable
+- showtime expired
+- seat unavailable
+- seat hold expired
+- payment failure
+- booking failure
+- network failure
+
+Never display raw backend errors.
+
+---
+
+# 67. BOOKING EXPIRY
+
+If a seat hold has a time limit:
+
+show a clear countdown.
+
+Example:
+
+> Seats held for 07:42
+
+When the hold expires:
+
+- disable checkout
+- release seats
+- ask customer to select again
+
+Do not fake timers.
+
+Timer must be tied to backend hold expiry.
+
+---
+
+# 68. ACCESSIBILITY
+
+Implement:
+
+- accessible buttons
+- labels
+- keyboard navigation
+- focus states
+- sufficient contrast
+- screen-reader descriptions
+- reduced motion
+
+Seat maps must have accessible states.
+
+---
+
+# 69. ANIMATION
+
+Use cinematic but restrained animation.
+
+Examples:
+
+- poster transition
+- hero artwork fade
+- trailer opening
+- date selection
+- seat selection
+- booking confirmation
+- ticket reveal
+
+Avoid excessive animation.
+
+---
+
+# 70. CLICK. BRAND DIFFERENTIATOR
+
+The experience should ultimately connect:
+
+**DISCOVER → WATCH → BOOK → MOVE → EAT**
+
+This is where Click. can differentiate itself.
+
+A customer does not just book a ticket.
+
+Click. can become the complete evening journey.
+
+Example:
+
+```text
+Show
+ ↓
+Cinema
+ ↓
+Ticket
+ ↓
+Ride
+ ↓
+Food
+ ↓
+Experience
+```
+
+But each action must require appropriate customer confirmation.
+
+Do not automatically spend money.
+
+---
+
+# 71. GLOBAL CART / ORDERS / ACTIVITY
+
+Show bookings must integrate into the existing Click. ecosystem.
+
+Ticket purchases should appear in:
+
+**Profile → Activity**
+
+Payments should appear in:
+
+**Profile → Activity / Payments**
+
+Tickets should be accessible from:
+
+**Profile → Activity / Tickets**
+
+Do not create disconnected booking history.
+
+---
+
+# 72. BOTTOM NAVIGATION
+
+Keep:
+
+**Home | Ride | Food | Explore | Profile**
+
+Do not replace it.
+
+Shows should be accessible through:
+
+- Home
+- Explore
+- Buzz
+- Buddy
+- Shopping/related discovery
+- direct deep links
+
+If the current navigation architecture already includes Shows separately, preserve it.
+
+Do not add another bottom-nav item just for Shows unless the existing product architecture explicitly requires it.
+
+---
+
+# 73. BUZZ HANDLE
+
+Keep the Click. Buzz edge/floating handle.
+
+Do not cover:
+
+- poster buttons
+- showtimes
+- seat map
+- checkout
+- bottom navigation
+
+Buzz should remain available throughout discovery.
+
+---
+
+# 74. SECURITY
+
+Backend must:
+
+- authenticate customer
+- resolve customer from Firebase identity
+- enforce booking ownership
+- validate show
+- validate cinema
+- validate showtime
+- validate seats
+- validate seat hold
+- validate price
+- validate offers
+- validate payment
+- prevent duplicate booking
+- protect ticket access
+
+Never trust:
+
+- frontend price
+- frontend seat availability
+- frontend booking total
+- frontend customer ID
+
+---
+
+# 75. API ARCHITECTURE
+
+Reuse centralized API architecture.
+
+Conceptual:
+
+```text
+shows/
+ ├── discovery
+ ├── search
+ ├── details
+ ├── trailers
+ ├── cinemas
+ ├── showtimes
+ ├── seats
+ ├── holds
+ ├── offers
+ ├── bookings
+ ├── tickets
+ ├── reviews
+ └── interests
+```
+
+Adapt to existing Click. conventions.
+
+Do not create duplicate API infrastructure.
+
+---
+
+# 76. REAL-TIME / AVAILABILITY
+
+Seat availability needs reliable synchronization.
+
+Use:
+
+- short polling
+- WebSocket
+- appropriate real-time architecture
+
+depending on existing backend capabilities.
+
+Do not assume a seat is available based only on stale frontend state.
+
+Backend is authoritative.
+
+---
+
+# 77. GIT SAFETY
+
+Before changing anything:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never run:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Preserve all previous Click. work.
+
+After implementation:
+
+- inspect diff
+- run frontend tests
+- run backend tests
+- run migrations
+- run build
+- verify APIs
+- verify database
+- verify authentication
+- verify authorization
+- verify routes
+- verify responsive behavior
+- verify booking flow
+
+Commit only legitimate completed work.
+
+---
+
+# 78. COMPLETE TEST FLOW
+
+Actually test the complete experience:
+
+```text
+Home
+ ↓
+Shows
+ ↓
+Shows + Quote
+ ↓
+Featured Show
+ ↓
+Show Highlights
+ ↓
+Search
+ ↓
+Show
+ ↓
+Show Details
+ ↓
+Trailer
+ ↓
+Cinema
+ ↓
+Date
+ ↓
+Showtime
+ ↓
+Seat Selection
+ ↓
+Seat Hold
+ ↓
+Food & Drinks
+ ↓
+Offer
+ ↓
+Checkout
+ ↓
+Payment
+ ↓
+Booking Confirmation
+ ↓
+Digital Ticket
+ ↓
+Activity
+```
+
+Also test:
+
+```text
+Shows
+ → Search
+ → Filter
+ → Show
+ → Back
+```
+
+```text
+Shows
+ → Coming Soon
+ → I'm Interested
+ → Notification
+```
+
+```text
+Shows
+ → Cinema
+ → Date
+ → No Showtimes
+ → Another Date
+```
+
+```text
+Shows
+ → Showtime
+ → Seat
+ → Seat becomes unavailable
+ → Refresh availability
+```
+
+```text
+Shows
+ → Seat
+ → Hold expires
+ → Select again
+```
+
+```text
+Shows
+ → Book
+ → Payment failure
+ → Retry/change payment
+```
+
+---
+
+# 79. CROSS-SERVICE TEST
+
+Verify:
+
+### Shows → Ride
+
+After booking:
+
+**Get a Ride**
+
+should open Ride with cinema destination prepared.
+
+Customer confirms before booking.
+
+### Shows → Food
+
+After booking:
+
+**Grab Something to Eat**
+
+opens Food.
+
+### Shows → Buzz
+
+Trailer/show content can open Show Details.
+
+### Shows → Buddy
+
+Buddy can search/recommend Shows.
+
+### Shows → Profile
+
+Booking appears in Activity.
+
+### Shows → Explore
+
+Shows must be discoverable through Explore.
+
+---
+
+# 80. FINAL REPORT
+
+After implementation, report:
+
+## Shows UI
+
+- Click header
+- Shows title
+- quote
+- cinematic hero
+- Show Highlights horizontal scroll
+- search
+- filters
+- Now Showing
+- Coming Soon
+- Trending
+- Top Rated
+- Trailers
+- Cinemas Near You
+- Special Formats
+- Offers
+- Shows theme
+- Buzz
+- bottom navigation
+
+## Show Details
+
+- artwork
+- title
+- rating
+- certification
+- runtime
+- language
+- genre
+- trailer
+- synopsis
+- cast
+- crew
+- reviews
+- formats
+- cinemas
+- showtimes
+
+## Booking
+
+- cinema
+- date
+- showtime
+- seat map
+- seat hold
+- F&B
+- offers
+- payment
+- booking
+- digital ticket
+- cancellation/refund where supported
+
+## Backend
+
+- Django APIs
+- PostgreSQL
+- show models
+- cinema models
+- screen/seat architecture
+- showtimes
+- seat availability
+- bookings
+- payments
+- authentication
+- authorization
+
+## Quality
+
+- responsive
+- accessibility
+- performance
+- loading
+- empty
+- error
+- testing
+- build
+
+## Git
+
+- branch
+- changed files
+- commit
+- push status
+
+## Blockers
+
+Clearly identify any genuinely unavailable dependency.
+
+Do not claim a real booking system exists if it is only visually implemented.
+
+---
+
+# DEFINITION OF DONE
+
+Shows is complete only when the customer can actually move through:
+
+**Discover → Search → Show → Details → Cinema → Date → Showtime → Seats → Food → Offer → Payment → Ticket → Activity**
+
+with:
+
+**React + TypeScript + Django + PostgreSQL + authentication + authorization + real show data architecture + cinema/screen/seat system + showtimes + booking + payment + ticket + responsive UI + proper loading/error/empty states + testing**
+
+working together.
+
+The final experience should make the customer think:
+
+> **“What are we watching tonight?”**
+
+and then make booking feel effortless.
+
+Most importantly:
+
+**Do not build a BookMyShow clone.**
+
+Build **Click. Shows** — a cinematic entertainment experience that feels native to the Click. ecosystem and is designed to expand beyond cinema in the future.
+
+
+for movie rename it to showtime and use showtime as ultimate for the ref movie or movies or show 

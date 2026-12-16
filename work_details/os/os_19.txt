@@ -1,0 +1,3128 @@
+# Click Business OS — Module 18: Analytics & Business Intelligence
+
+## 1. MODULE OBJECTIVE
+
+Build a complete, enterprise-grade **Analytics & Business Intelligence (BI)** module for Click Business OS.
+
+This module must become the central analytical and decision-support layer for Click.
+
+It must support:
+
+- Enterprise analytics
+- Business intelligence
+- Executive reporting
+- Operational analytics
+- Department analytics
+- KPI management
+- Metrics governance
+- Data discovery
+- Data catalog
+- Data dictionary
+- Semantic layer
+- Dashboards
+- Reports
+- Self-service BI
+- Ad-hoc analysis
+- Drill-down analysis
+- Drill-through
+- Trend analysis
+- Forecasting
+- Scenario analysis
+- What-if analysis
+- Benchmarking
+- Performance analytics
+- Exception analytics
+- Data quality monitoring
+- Data lineage
+- Data freshness
+- Analytics alerts
+- Scheduled reports
+- Embedded analytics
+- AI-powered analytics
+- Natural-language analytics
+- Decision intelligence
+- Analytics administration
+
+This must be a **full enterprise analytics platform**, not a simple dashboard page.
+
+---
+
+# 2. CORE PURPOSE
+
+Analytics & BI answers:
+
+> **What is happening?**
+
+> **Why is it happening?**
+
+> **What is likely to happen next?**
+
+> **What should the business pay attention to?**
+
+> **What decisions can be improved using reliable data?**
+
+The system must progress from:
+
+**DATA**
+
+→ **INFORMATION**
+
+→ **INSIGHT**
+
+→ **PREDICTION**
+
+→ **DECISION SUPPORT**
+
+→ **ACTION**
+
+Analytics should not merely display historical numbers.
+
+---
+
+# 3. CRITICAL ARCHITECTURE PRINCIPLE
+
+Do not build every dashboard directly against operational database tables.
+
+Use a governed analytical architecture.
+
+Recommended logical architecture:
+
+**Operational Systems**
+
+→ **Data Ingestion**
+
+→ **Raw / Staging Data**
+
+→ **Cleaned / Standardized Data**
+
+→ **Enterprise Analytical Models**
+
+→ **Semantic Layer**
+
+→ **Certified Metrics**
+
+→ **Dashboards / Reports / Analytics / AI**
+
+A modern BI architecture commonly separates source data, ingestion/preparation, warehouse or analytical storage, semantic models and reports.
+
+Do not unnecessarily duplicate operational data.
+
+Where Click's technology stack already provides an analytical warehouse, lakehouse, reporting database, event store or analytics service, reuse it.
+
+---
+
+# 4. INSPECT EXISTING SYSTEM FIRST
+
+Before writing new code:
+
+Inspect the complete Click Business OS.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- APIs
+- Authentication
+- Identity
+- Permissions
+- Organization hierarchy
+- Finance
+- HR
+- Procurement
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Sales & Commerce
+- CRM
+- Marketing
+- Operations
+- Locations & Branches
+- Projects
+- Legal & Contracts
+- Risk
+- Compliance
+- Security
+- Audit
+- Customer Support
+- Documents
+- Notifications
+- Workflows
+- AI
+- Search
+- Existing reports
+- Existing dashboards
+- Existing analytics
+- Existing data pipelines
+- Existing event infrastructure
+
+Reuse existing infrastructure.
+
+Do not create duplicate:
+
+- Users
+- Customers
+- Partners
+- Suppliers
+- Products
+- Orders
+- Financial transactions
+- Employee records
+- Inventory records
+- Risk records
+- Audit records
+- Permissions
+- Authentication
+- Notification systems
+
+Analytics should consume authoritative data from the relevant source systems.
+
+---
+
+# 5. SOURCE-OF-TRUTH PRINCIPLE
+
+Analytics is **not automatically the operational source of truth**.
+
+Instead:
+
+### Finance
+
+Owns:
+
+- Accounting
+- GL
+- AP
+- AR
+- Financial transactions
+- Official financial statements
+
+### HR
+
+Owns:
+
+- Employees
+- Employment lifecycle
+- Attendance
+- Leave
+- Performance
+
+### Procurement
+
+Owns:
+
+- Purchase requests
+- POs
+- Supplier procurement transactions
+
+### Inventory
+
+Owns:
+
+- Stock
+- Inventory movements
+- Warehouse quantities
+
+### Supply Chain
+
+Owns:
+
+- Shipments
+- Logistics
+- Delivery execution
+
+### Partners & Suppliers
+
+Owns:
+
+- External organizations
+- Partner relationships
+- Supplier relationships
+
+### Sales & Commerce
+
+Owns:
+
+- Sales transactions
+- Orders
+- Pricing
+- Commercial transactions
+
+### CRM
+
+Owns:
+
+- Customer relationships
+- Customer lifecycle
+- Customer activities
+
+### Marketing
+
+Owns:
+
+- Campaigns
+- Marketing activities
+- Marketing attribution data
+
+### Operations
+
+Owns:
+
+- Operational execution
+
+### Projects
+
+Owns:
+
+- Project execution
+- Tasks
+- Milestones
+- Project status
+
+### Audit
+
+Owns:
+
+- Audit engagements
+- Findings
+- Audit conclusions
+
+### Analytics & BI
+
+Owns:
+
+- Analytical models
+- Semantic definitions
+- Certified metrics
+- Analytical datasets
+- Dashboards
+- Reports
+- Analytical insights
+- BI governance
+- Analytics consumption
+
+Analytics must not silently overwrite source-system records.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create a dedicated Analytics & BI workspace.
+
+## Overview
+
+- Analytics Home
+- Executive Command Center
+- Business Pulse
+- KPI Center
+- Alerts & Exceptions
+
+## Explore
+
+- Data Explorer
+- Self-Service BI
+- Ad-Hoc Analysis
+- Drill-Down Analysis
+- Saved Analyses
+
+## Dashboards
+
+- Executive
+- Finance
+- Sales
+- Customer
+- Marketing
+- Operations
+- Procurement
+- Inventory
+- Supply Chain
+- Partners
+- HR
+- Projects
+- Risk
+- Compliance
+- Security
+- Audit
+- Locations
+
+## Reports
+
+- Standard Reports
+- Operational Reports
+- Management Reports
+- Regulatory Reports
+- Scheduled Reports
+- Report Builder
+
+## Metrics & Semantics
+
+- KPI Catalog
+- Metrics
+- Dimensions
+- Hierarchies
+- Semantic Models
+- Business Glossary
+
+## Data
+
+- Data Catalog
+- Datasets
+- Data Products
+- Data Dictionary
+- Data Quality
+- Data Lineage
+- Data Freshness
+
+## Forecasting
+
+- Forecasts
+- Scenarios
+- What-If Analysis
+- Planning Models
+
+## Insights
+
+- Trends
+- Opportunities
+- Risks
+- Exceptions
+- Anomalies
+- Recommendations
+
+## AI Analytics
+
+- Ask Data
+- AI Analyst
+- Insight Generator
+- Forecast Assistant
+- Decision Support
+
+## Administration
+
+- Workspaces
+- Data Sources
+- Models
+- Refresh
+- Access
+- Governance
+- Templates
+- Settings
+
+---
+
+# 7. ANALYTICS HOME
+
+Create an enterprise Analytics Command Center.
+
+Show:
+
+- Revenue
+- Transaction Value
+- Orders
+- Customers
+- Partners
+- Operations
+- Inventory
+- Cash-related approved metrics
+- Expenses
+- Projects
+- Risk
+- Compliance
+- Audit
+- Marketing
+- Service performance
+
+Do not blindly aggregate unrelated metrics.
+
+Every metric must have:
+
+- Definition
+- Source
+- Owner
+- Time basis
+- Calculation
+- Refresh status
+
+---
+
+# 8. EXECUTIVE COMMAND CENTER
+
+Create a high-level executive view.
+
+Include:
+
+### Business Performance
+
+- Revenue
+- Transaction value
+- Growth
+- Margin where available
+- Orders
+- Customers
+- Active partners
+- Service volume
+
+### Financial Health
+
+Use Finance-authoritative data.
+
+### Customer Health
+
+Use CRM-authoritative data.
+
+### Operational Health
+
+Use Operations/Supply Chain/Inventory-authoritative data.
+
+### Growth
+
+Use Sales/Marketing-authoritative data.
+
+### Risk
+
+Use Risk/Compliance/Security/Audit-authoritative data.
+
+### Strategic Initiatives
+
+Use Projects & Work Management.
+
+---
+
+# 9. CLICK-SPECIFIC FINANCIAL ANALYTICS
+
+Never combine these incorrectly.
+
+Display separately:
+
+- GTV / transaction value
+- Click revenue
+- Commission
+- Platform fees
+- Service fees
+- Partner earnings
+- Discounts
+- Refunds
+- Taxes
+- Payment gateway costs
+- Fulfillment costs
+- Net settlement
+- Click-owned inventory revenue
+- Click-owned inventory cost
+
+Do not label total customer transaction value as Click revenue unless Finance confirms that accounting treatment.
+
+---
+
+# 10. BUSINESS PULSE
+
+Create a real-time or near-real-time business pulse where technically appropriate.
+
+Show:
+
+- Current orders
+- Active users
+- Active partners
+- Current service demand
+- Operational exceptions
+- Payment status
+- Delivery status
+- Inventory alerts
+- Critical incidents
+- Customer support volume
+
+Clearly display data freshness.
+
+---
+
+# 11. KPI CENTER
+
+Create a central KPI management system.
+
+Each KPI must have:
+
+- KPI ID
+- Name
+- Definition
+- Formula
+- Business purpose
+- Owner
+- Data owner
+- Source
+- Grain
+- Dimensions
+- Time basis
+- Target
+- Threshold
+- Unit
+- Currency where applicable
+- Refresh frequency
+- Status
+- Version
+- Approval
+- Effective date
+
+---
+
+# 12. KPI GOVERNANCE
+
+Do not allow every dashboard developer to create their own version of:
+
+- Revenue
+- Active customer
+- Churn
+- Orders
+- Conversion
+- Gross margin
+- Partner earnings
+- Inventory availability
+
+Critical metrics must have governed definitions.
+
+A semantic layer should preserve metrics, dimensions, relationships, calculations and security rather than leaving those definitions buried inside individual dashboards.
+
+---
+
+# 13. KPI STATUS
+
+Support:
+
+- Draft
+- Under Review
+- Approved
+- Certified
+- Deprecated
+- Retired
+
+Only approved/certified KPIs should be used for official executive reporting where policy requires.
+
+---
+
+# 14. KPI OWNERSHIP
+
+Every critical KPI must have:
+
+- Business owner
+- Data owner
+- Analytics owner
+- Definition
+- Approval authority
+
+---
+
+# 15. KPI VERSIONING
+
+When a KPI definition changes:
+
+- Create new version
+- Record change
+- Record reason
+- Record approver
+- Record effective date
+- Identify affected dashboards
+- Preserve historical definition
+
+Do not silently rewrite history.
+
+---
+
+# 16. KPI VARIANTS
+
+Some metrics legitimately require variants.
+
+For example:
+
+- Finance revenue
+- Management revenue
+- Marketplace revenue
+- Recognized revenue
+
+Do not force different legitimate definitions into one misleading metric.
+
+Instead:
+
+**Standard KPI**
+
+plus
+
+**Approved Variant**
+
+with explicit purpose and definition.
+
+---
+
+# 17. BUSINESS GLOSSARY
+
+Create a Business Glossary.
+
+Terms:
+
+- Customer
+- Active Customer
+- Partner
+- Supplier
+- Order
+- Revenue
+- Commission
+- GTV
+- GMV where applicable
+- Margin
+- Churn
+- Conversion
+- Fulfillment
+- Settlement
+- Inventory
+- Project
+- Risk
+- Finding
+
+Each term should contain:
+
+- Definition
+- Owner
+- Related metrics
+- Related datasets
+- Related processes
+- Approved terminology
+
+---
+
+# 18. DATA CATALOG
+
+Create an enterprise Data Catalog.
+
+Catalog:
+
+- Databases
+- Tables
+- Views
+- Datasets
+- Data products
+- APIs
+- Reports
+- Dashboards
+- Semantic models
+- Metrics
+- Documents where appropriate
+- Events
+
+---
+
+# 19. DATASET PROFILE
+
+Each dataset should show:
+
+- Name
+- Description
+- Owner
+- Source
+- Business domain
+- Sensitivity
+- Refresh frequency
+- Last refresh
+- Quality score
+- Lineage
+- Consumers
+- Certification
+- Status
+
+---
+
+# 20. DATA DICTIONARY
+
+Document:
+
+- Field
+- Definition
+- Type
+- Source
+- Allowed values
+- Sensitivity
+- Owner
+- Transformation
+- Relationships
+
+---
+
+# 21. DATA LINEAGE
+
+Provide lineage:
+
+**Source**
+
+→ **Ingestion**
+
+→ **Transformation**
+
+→ **Analytical Model**
+
+→ **Semantic Model**
+
+→ **Metric**
+
+→ **Dashboard**
+
+→ **Report**
+
+This allows users to understand where a number came from.
+
+---
+
+# 22. IMPACT ANALYSIS
+
+If a dataset or metric changes:
+
+show:
+
+- Affected datasets
+- Affected metrics
+- Affected dashboards
+- Affected reports
+- Affected AI analytics
+- Affected APIs
+
+Require change review for critical assets.
+
+---
+
+# 23. DATA QUALITY
+
+Create a Data Quality workspace.
+
+Measure:
+
+- Accuracy
+- Completeness
+- Consistency
+- Timeliness
+- Validity
+- Uniqueness
+- Reliability
+
+These are standard dimensions of enterprise data quality governance.
+
+---
+
+# 24. DATA QUALITY RULES
+
+Examples:
+
+- Required fields populated
+- Valid dates
+- Valid IDs
+- No duplicate customer IDs
+- Valid currency
+- Valid transaction state
+- No impossible quantities
+- No orphan relationships
+- Valid foreign-key relationships
+
+---
+
+# 25. DATA QUALITY SCORE
+
+Each important dataset can have:
+
+- Overall score
+- Accuracy score
+- Completeness score
+- Timeliness score
+- Consistency score
+
+Show the underlying failed checks.
+
+Do not present a green score if critical checks are failing.
+
+---
+
+# 26. DATA QUALITY INCIDENT
+
+If quality fails:
+
+Create:
+
+- Issue
+- Dataset
+- Rule
+- Severity
+- Owner
+- Detected time
+- Impact
+- Resolution
+- Status
+
+---
+
+# 27. DATA FRESHNESS
+
+Every important analytical asset should show:
+
+- Last refresh
+- Expected refresh
+- Current status
+- Delay
+- Next expected refresh
+
+Example:
+
+**Updated 8 minutes ago**
+
+or
+
+**Refresh delayed by 42 minutes**
+
+Do not imply real-time data when it is not real-time.
+
+---
+
+# 28. ANALYTICAL DATA MODEL
+
+Build reusable analytical models.
+
+Use appropriate:
+
+- Fact tables
+- Dimension tables
+- Measures
+- Hierarchies
+- Time dimensions
+- Organization dimensions
+- Location dimensions
+- Product dimensions
+- Customer dimensions
+- Partner dimensions
+
+Avoid building one giant unmanageable model.
+
+---
+
+# 29. DATA GRAIN
+
+Every analytical fact must have a defined grain.
+
+Examples:
+
+- One order line
+- One transaction
+- One shipment
+- One inventory movement
+- One employee attendance event
+- One marketing event
+
+Document grain clearly.
+
+This prevents incorrect aggregations.
+
+---
+
+# 30. DIMENSIONS
+
+Support shared dimensions:
+
+- Date
+- Organization
+- Business Unit
+- Department
+- Location
+- Product
+- Customer
+- Partner
+- Supplier
+- Employee
+- Project
+- Channel
+- Service
+- Geography
+
+Reuse governed dimensions where possible.
+
+---
+
+# 31. TIME INTELLIGENCE
+
+Support:
+
+- Day
+- Week
+- Month
+- Quarter
+- Year
+- Fiscal year
+- YTD
+- MTD
+- QTD
+- YoY
+- MoM
+- WoW
+
+Use the organization's approved fiscal calendar.
+
+---
+
+# 32. MULTI-CURRENCY ANALYTICS
+
+Where applicable support:
+
+- Transaction currency
+- Functional currency
+- Reporting currency
+- Exchange rate
+- Exchange-rate date
+- Conversion method
+
+Do not modify Finance's accounting records.
+
+---
+
+# 33. ORGANIZATION ANALYTICS
+
+Support:
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Branch
+- Department
+- Team
+
+Respect organization hierarchy.
+
+---
+
+# 34. LOCATION ANALYTICS
+
+Analytics should integrate with Locations & Branches.
+
+Analyze:
+
+- Sales
+- Orders
+- Customers
+- Inventory
+- Staff
+- Expenses
+- Services
+- Performance
+- Footfall where available
+- Productivity
+
+---
+
+# 35. EXECUTIVE DASHBOARDS
+
+Provide configurable dashboards:
+
+### CEO / Founder
+
+- Overall business
+- Growth
+- Financial performance
+- Customer
+- Operations
+- Strategic projects
+- Risk
+- Major issues
+
+### Finance
+
+- Revenue
+- Costs
+- Cash-related approved metrics
+- Receivables
+- Payables
+- Budget
+- Forecast
+
+### Operations
+
+- Orders
+- Fulfillment
+- Service performance
+- Capacity
+- Exceptions
+
+### Sales
+
+- Pipeline
+- Conversion
+- Revenue
+- Targets
+- Forecast
+
+### CRM
+
+- Customers
+- Retention
+- Churn
+- Customer value
+
+### Marketing
+
+- Spend
+- Leads
+- CAC
+- Conversion
+- ROAS
+- Campaign performance
+
+### HR
+
+- Workforce
+- Recruitment
+- Attendance
+- Attrition
+- Performance
+
+---
+
+# 36. DEPARTMENTAL ANALYTICS
+
+Every major Business OS module should have analytics.
+
+Examples:
+
+- Finance Analytics
+- HR Analytics
+- Procurement Analytics
+- Inventory Analytics
+- Supply Chain Analytics
+- Partner Analytics
+- Sales Analytics
+- CRM Analytics
+- Marketing Analytics
+- Operations Analytics
+- Project Analytics
+- Risk Analytics
+- Compliance Analytics
+- Security Analytics
+- Audit Analytics
+
+Do not duplicate business records.
+
+These dashboards consume governed analytical data.
+
+---
+
+# 37. OPERATIONAL ANALYTICS
+
+Operational dashboards should support:
+
+- Current state
+- Exceptions
+- Bottlenecks
+- SLA
+- Throughput
+- Capacity
+- Workload
+- Backlog
+
+Operational analytics should prioritize action.
+
+---
+
+# 38. STRATEGIC ANALYTICS
+
+Strategic dashboards should support:
+
+- Growth
+- Market expansion
+- Profitability
+- Customer retention
+- Partner growth
+- Geographic expansion
+- Product/service performance
+- Investment
+- Strategic initiatives
+
+---
+
+# 39. SELF-SERVICE BI
+
+Authorized business users should be able to:
+
+- Select dataset
+- Select dimensions
+- Select measures
+- Apply filters
+- Create charts
+- Create tables
+- Compare periods
+- Save analysis
+- Share authorized analysis
+- Export where allowed
+
+Self-service must use governed datasets and metrics.
+
+---
+
+# 40. DRAG-AND-DROP ANALYSIS
+
+Where appropriate, provide:
+
+Dimensions
+
++
+
+Measures
+
++
+
+Filters
+
++
+
+Visualization
+
+=
+
+Analysis
+
+Do not expose raw sensitive database structures unnecessarily.
+
+---
+
+# 41. VISUALIZATIONS
+
+Support:
+
+- KPI cards
+- Tables
+- Pivot tables
+- Bar charts
+- Line charts
+- Area charts
+- Pie/donut where appropriate
+- Scatter plots
+- Heatmaps
+- Funnel
+- Waterfall
+- Maps
+- Treemaps
+- Cohort charts
+- Sankey where useful
+- Control charts where useful
+
+Use the right visualization for the question.
+
+---
+
+# 42. DASHBOARD DESIGN
+
+Every dashboard should support:
+
+- KPI summary
+- Trend
+- Breakdown
+- Exceptions
+- Drill-down
+- Context
+- Data freshness
+- Definitions
+
+Avoid dashboards that are only decorative charts.
+
+---
+
+# 43. DRILL-DOWN
+
+Example:
+
+Company
+
+→ Business Unit
+
+→ Region
+
+→ City
+
+→ Branch
+
+→ Department
+
+→ Process
+
+→ Transaction
+
+Access must remain permission-controlled.
+
+---
+
+# 44. DRILL-THROUGH
+
+Allow authorized users to move from:
+
+KPI
+
+→ Supporting dataset
+
+→ Record-level details
+
+where permitted.
+
+Do not expose restricted records.
+
+---
+
+# 45. EXCEPTION ANALYTICS
+
+Highlight:
+
+- Unexpected decline
+- Cost increase
+- Sales drop
+- Inventory shortage
+- Delayed shipment
+- Customer churn
+- Campaign underperformance
+- Project delay
+- Compliance issue
+- Audit overdue action
+
+---
+
+# 46. ANALYTICS ALERTS
+
+Allow thresholds such as:
+
+Revenue falls below target
+
+→ Alert
+
+Inventory below threshold
+
+→ Alert
+
+Churn exceeds threshold
+
+→ Alert
+
+Project becomes overdue
+
+→ Alert
+
+Critical risk increases
+
+→ Alert
+
+---
+
+# 47. ALERT GOVERNANCE
+
+Every alert should have:
+
+- Owner
+- Condition
+- Severity
+- Frequency
+- Channel
+- Escalation
+- Suppression rules
+
+Avoid alert fatigue.
+
+---
+
+# 48. REPORT BUILDER
+
+Create a governed report builder.
+
+Support:
+
+- Report title
+- Sections
+- Tables
+- Charts
+- KPIs
+- Filters
+- Narrative
+- Notes
+- Page layout
+- Export
+- Scheduling
+
+---
+
+# 49. STANDARD REPORTS
+
+Provide templates:
+
+- Daily Business Report
+- Weekly Business Report
+- Monthly Management Report
+- Revenue Report
+- Sales Report
+- Customer Report
+- Partner Report
+- Inventory Report
+- Operations Report
+- Procurement Report
+- Marketing Report
+- HR Report
+- Project Report
+- Risk Report
+- Compliance Report
+- Audit Report
+
+---
+
+# 50. SCHEDULED REPORTS
+
+Allow:
+
+- Daily
+- Weekly
+- Monthly
+- Quarterly
+- Custom
+
+Recipients must be permission-controlled.
+
+---
+
+# 51. REPORT VERSIONING
+
+Track:
+
+- Version
+- Owner
+- Changes
+- Approval
+- Effective date
+
+---
+
+# 52. REPORT EXPORT
+
+Support where permitted:
+
+- PDF
+- Excel
+- CSV
+- Image
+- Secure link
+
+Apply export permissions and data masking.
+
+---
+
+# 53. EMBEDDED ANALYTICS
+
+Support analytics inside:
+
+- Finance
+- CRM
+- Sales
+- Operations
+- Inventory
+- Partner management
+- Project management
+
+Use the same governed metrics.
+
+Do not create separate KPI calculations for each module.
+
+---
+
+# 54. ANALYTICS FOR CLICK CUSTOMER APP
+
+Where permitted, analyze:
+
+- Customer acquisition
+- Orders
+- Service usage
+- Retention
+- Churn
+- Frequency
+- Basket value
+- Customer lifetime value
+- Geography
+- Category usage
+
+Respect privacy and consent.
+
+---
+
+# 55. ANALYTICS FOR PARTNER APP
+
+Analyze:
+
+- Partner activity
+- Orders
+- Fulfillment
+- Acceptance
+- Cancellation
+- Revenue/earnings views
+- Commission
+- SLA
+- Customer ratings
+- Performance
+
+Do not expose another partner's confidential data.
+
+---
+
+# 56. PARTNER ANALYTICS
+
+Support:
+
+- Partner growth
+- Partner activity
+- Partner performance
+- Order volume
+- Commission
+- Platform fees
+- Service quality
+- SLA
+- Retention
+- Risk
+
+Remember:
+
+**Partner earnings ≠ Click revenue.**
+
+---
+
+# 57. SUPPLIER ANALYTICS
+
+Analyze:
+
+- Spend
+- Delivery
+- Quality
+- Price
+- SLA
+- Defects
+- Concentration
+- Performance
+
+Procurement remains source of truth.
+
+---
+
+# 58. CUSTOMER ANALYTICS
+
+Support:
+
+- New customers
+- Active customers
+- Repeat customers
+- Dormant customers
+- Churn
+- Retention
+- Customer value
+- Order frequency
+- Product/service usage
+
+CRM remains source of truth for customer relationship information.
+
+---
+
+# 59. SALES ANALYTICS
+
+Support:
+
+- Leads
+- Opportunities
+- Pipeline
+- Conversion
+- Win rate
+- Sales cycle
+- Revenue
+- Target attainment
+- Forecast
+- Territory
+- Channel
+
+---
+
+# 60. MARKETING ANALYTICS
+
+Support:
+
+- Spend
+- Reach
+- Impressions
+- Clicks
+- CTR
+- Leads
+- CPL
+- CPA
+- Conversion
+- CAC
+- Revenue attribution
+- ROAS
+- ROI
+- Retention
+
+Marketing owns campaign execution; Finance owns actual accounting.
+
+---
+
+# 61. INVENTORY ANALYTICS
+
+Support:
+
+- Stock levels
+- Stock turnover
+- Days of inventory
+- Stockouts
+- Overstock
+- Aging
+- Expiry
+- Shrinkage
+- Adjustments
+- Warehouse performance
+
+Inventory remains source of truth for stock quantity.
+
+---
+
+# 62. SUPPLY CHAIN ANALYTICS
+
+Support:
+
+- Order fulfillment
+- Delivery time
+- On-time delivery
+- Carrier performance
+- Route performance
+- Freight cost
+- Exceptions
+- Returns
+- Capacity
+- SLA
+
+---
+
+# 63. OPERATIONS ANALYTICS
+
+Support:
+
+- Throughput
+- Productivity
+- Capacity
+- SLA
+- Backlog
+- Exceptions
+- Utilization
+- Cost
+- Quality
+
+---
+
+# 64. PROJECT ANALYTICS
+
+Support:
+
+- Project status
+- Schedule
+- Budget
+- Cost
+- Resource utilization
+- Risks
+- Issues
+- Milestones
+- Scope changes
+- Benefits
+
+Projects remain source of truth for execution.
+
+---
+
+# 65. HR ANALYTICS
+
+Support:
+
+- Headcount
+- Hiring
+- Attrition
+- Attendance
+- Leave
+- Performance
+- Learning
+- Skills
+- Workforce cost
+
+Respect restricted employee information.
+
+---
+
+# 66. RISK ANALYTICS
+
+Support:
+
+- Risk exposure
+- Risk trends
+- High-risk areas
+- Control effectiveness
+- Treatment status
+- Risk concentration
+
+Risk module remains source of truth.
+
+---
+
+# 67. COMPLIANCE ANALYTICS
+
+Support:
+
+- Requirements
+- Compliance status
+- Control coverage
+- Exceptions
+- Overdue actions
+- Regulatory exposure
+
+---
+
+# 68. SECURITY ANALYTICS
+
+Support:
+
+- Incidents
+- Vulnerabilities
+- Access anomalies
+- Security events
+- Risk
+- Control status
+
+Do not replace security monitoring systems.
+
+---
+
+# 69. AUDIT ANALYTICS
+
+Support:
+
+- Audit coverage
+- Findings
+- Severity
+- Repeat findings
+- Remediation
+- Overdue actions
+- Risk coverage
+
+Audit remains source of truth for audit records.
+
+---
+
+# 70. FINANCE ANALYTICS
+
+Finance analytics must reconcile to Finance.
+
+Support:
+
+- Revenue
+- Expense
+- Profitability
+- Budget
+- Variance
+- Receivables
+- Payables
+- Cash-related approved measures
+- Cost centers
+- Projects
+- Business units
+
+Never create a competing accounting ledger inside Analytics.
+
+---
+
+# 71. VARIANCE ANALYSIS
+
+Support:
+
+Actual
+
+vs
+
+Budget
+
+vs
+
+Forecast
+
+vs
+
+Prior Period
+
+vs
+
+Target
+
+---
+
+# 72. WATERFALL ANALYSIS
+
+Useful for:
+
+- Revenue bridge
+- Profit bridge
+- Budget variance
+- Cost movement
+- Customer movement
+
+---
+
+# 73. FORECASTING
+
+Support:
+
+- Revenue forecasting
+- Demand forecasting
+- Customer forecasting
+- Inventory forecasting
+- Cash-related forecasting where authorized
+- Workforce forecasting
+- Sales forecasting
+- Project forecasting
+
+Forecasts must be clearly labeled as forecasts.
+
+---
+
+# 74. FORECAST MODEL
+
+Every forecast should contain:
+
+- Model
+- Input data
+- Period
+- Assumptions
+- Confidence
+- Version
+- Owner
+- Date created
+- Last refresh
+
+---
+
+# 75. FORECAST ACCURACY
+
+Track:
+
+Forecast
+
+vs
+
+Actual
+
+Calculate:
+
+- Forecast error
+- Bias
+- Accuracy trend
+
+Do not hide poor forecast performance.
+
+---
+
+# 76. SCENARIO ANALYSIS
+
+Support scenarios such as:
+
+- Base case
+- Growth case
+- Conservative case
+- Expansion case
+- Cost increase
+- Demand decline
+- New location
+- New service
+- New partner
+
+---
+
+# 77. WHAT-IF ANALYSIS
+
+Examples:
+
+"What happens if orders increase 20%?"
+
+"What happens if delivery cost increases 10%?"
+
+"What happens if we open five new branches?"
+
+"What happens if customer churn decreases 5%?"
+
+Use approved models and assumptions.
+
+Do not alter real operational records.
+
+---
+
+# 78. BENCHMARKING
+
+Support:
+
+- Historical benchmark
+- Internal benchmark
+- Location benchmark
+- Department benchmark
+- Partner benchmark
+- Industry benchmark where legally and reliably sourced
+
+Clearly distinguish actual internal data from external benchmark data.
+
+---
+
+# 79. COHORT ANALYSIS
+
+Support cohorts by:
+
+- Signup month
+- First purchase
+- First service
+- Geography
+- Partner
+- Product
+- Campaign
+
+---
+
+# 80. FUNNEL ANALYSIS
+
+Support:
+
+Impression
+
+→ Click
+
+→ Lead
+
+→ Signup
+
+→ Activation
+
+→ Purchase
+
+→ Repeat Purchase
+
+Do not mix event definitions without governance.
+
+---
+
+# 81. RETENTION ANALYSIS
+
+Support:
+
+- Day retention
+- Week retention
+- Month retention
+- Cohort retention
+- Customer retention
+- Partner retention
+
+---
+
+# 82. CUSTOMER LIFETIME VALUE
+
+Support governed CLV models.
+
+Document:
+
+- Formula
+- Inputs
+- Assumptions
+- Time period
+- Currency
+- Model version
+
+Do not present model-based CLV as an accounting fact.
+
+---
+
+# 83. ANOMALY DETECTION
+
+Detect:
+
+- Unusual sales
+- Duplicate transactions
+- Sudden expense increases
+- Inventory anomalies
+- Unusual cancellations
+- Unusual refunds
+- Abnormal partner behavior
+- Unusual login/access patterns where authorized
+
+An anomaly is an alert, not proof of fraud.
+
+---
+
+# 84. AI ANALYTICS
+
+Create an AI Analyst.
+
+Users should be able to ask:
+
+- "How did revenue change this month?"
+- "Which branches are underperforming?"
+- "Why did orders decline?"
+- "Which partners have declining performance?"
+- "What are the largest operational bottlenecks?"
+- "Which KPIs are below target?"
+- "What changed since last month?"
+
+---
+
+# 85. AI ANSWER STRUCTURE
+
+AI should return:
+
+### Answer
+
+Direct result.
+
+### Evidence
+
+Relevant metrics.
+
+### Comparison
+
+Previous period / target.
+
+### Explanation
+
+Likely drivers.
+
+### Confidence
+
+High / Medium / Low where appropriate.
+
+### Source
+
+Dataset / metric / report.
+
+### Drill-down
+
+Relevant dashboard or analytical view.
+
+---
+
+# 86. AI MUST USE GOVERNED SEMANTICS
+
+AI must query approved semantic models and metrics.
+
+It must not infer business definitions merely from raw column names.
+
+A governed semantic layer is particularly important for AI because the same business definition needs to remain consistent across SQL, dashboards, applications and AI interfaces.
+
+---
+
+# 87. AI ANALYTICS RESTRICTIONS
+
+AI must NOT:
+
+- Invent data
+- Invent KPI definitions
+- Alter source records
+- Change financial records
+- Approve budgets
+- Approve transactions
+- Modify permissions
+- Reveal restricted information
+- Override security
+- Override data access
+- Make unsupported causal claims
+
+---
+
+# 88. AI DATA ACCESS
+
+AI must inherit:
+
+- Organization scope
+- Role
+- Permissions
+- Row-level security
+- Column-level security
+- Dataset access
+- Confidentiality classification
+
+If a user cannot access a dataset manually, AI must not reveal it.
+
+---
+
+# 89. NATURAL LANGUAGE TO ANALYTICS
+
+Support:
+
+User question
+
+→ Intent
+
+→ Governed metric
+
+→ Approved semantic model
+
+→ Query
+
+→ Validation
+
+→ Result
+
+→ Explanation
+
+→ Source
+
+---
+
+# 90. AI QUERY VALIDATION
+
+Before showing results:
+
+- Validate metric
+- Validate filters
+- Validate time period
+- Validate permissions
+- Validate joins
+- Validate aggregation
+- Detect ambiguity
+
+If the question is ambiguous, explain the assumption or ask for clarification.
+
+---
+
+# 91. AI CAUSALITY RULE
+
+Do not say:
+
+"Sales dropped because of marketing."
+
+unless supported by appropriate evidence.
+
+Prefer:
+
+"Sales decreased 8%. The largest observed changes were X and Y. This does not by itself establish causation."
+
+---
+
+# 92. AI RECOMMENDATIONS
+
+AI may suggest:
+
+- Investigate branch
+- Review partner
+- Increase inventory
+- Review campaign
+- Investigate customer churn
+- Review project delay
+
+Recommendations must be presented as recommendations.
+
+They must not automatically execute consequential actions.
+
+---
+
+# 93. ANALYTICS COPILOT
+
+Support:
+
+- Ask Data
+- Explain KPI
+- Explain variance
+- Summarize dashboard
+- Find anomalies
+- Compare periods
+- Generate report draft
+- Suggest drill-down
+- Generate insight
+
+---
+
+# 94. DATA STORYTELLING
+
+Allow dashboards to automatically generate:
+
+- Key changes
+- Important trends
+- Exceptions
+- Risks
+- Opportunities
+
+Clearly distinguish generated narrative from underlying facts.
+
+---
+
+# 95. INSIGHT MANAGEMENT
+
+Every important insight should contain:
+
+- Insight
+- Metric
+- Source
+- Date
+- Confidence
+- Owner
+- Status
+- Related action
+
+---
+
+# 96. INSIGHT TO ACTION
+
+Support:
+
+Insight
+
+→ Review
+
+→ Decision
+
+→ Action
+
+→ Project / Task / Workflow
+
+Analytics should connect to execution without becoming the execution source of truth.
+
+---
+
+# 97. DECISION LOG
+
+For important business decisions, optionally record:
+
+- Decision
+- Data used
+- Assumptions
+- Decision maker
+- Date
+- Expected outcome
+- Actual outcome
+
+This enables later decision-quality analysis.
+
+---
+
+# 98. DATA GOVERNANCE
+
+Create Analytics governance covering:
+
+- Data ownership
+- Metric ownership
+- Dataset certification
+- Access
+- Classification
+- Retention
+- Lineage
+- Quality
+- Change management
+- Versioning
+
+---
+
+# 99. DATA CLASSIFICATION
+
+Support:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+- Highly Restricted
+
+Apply to datasets, fields and reports where required.
+
+---
+
+# 100. ROW-LEVEL SECURITY
+
+Support restrictions such as:
+
+User
+
+→ Organization
+
+→ Business Unit
+
+→ Region
+
+→ Location
+
+→ Department
+
+→ Team
+
+→ Own Records
+
+Use centralized permission logic.
+
+---
+
+# 101. COLUMN-LEVEL SECURITY
+
+Restrict sensitive fields such as:
+
+- Salary
+- Bank information
+- Personal identifiers
+- Financial details
+- Sensitive customer information
+- Security information
+- Legal information
+
+---
+
+# 102. EXPORT GOVERNANCE
+
+Control:
+
+- CSV
+- Excel
+- PDF
+- API
+- Copy
+- Download
+
+Sensitive analytics should have stronger restrictions.
+
+---
+
+# 103. DATA MASKING
+
+Where appropriate:
+
+- Mask sensitive fields
+- Show partial identifiers
+- Hide confidential values
+
+---
+
+# 104. ANALYTICS AUDIT TRAIL
+
+Track:
+
+- Dataset access
+- Dashboard access
+- Report generation
+- Export
+- Metric changes
+- Semantic changes
+- Permission changes
+- AI queries where policy requires
+- Data model changes
+
+---
+
+# 105. DATA CHANGE MANAGEMENT
+
+For critical metrics and models:
+
+Draft
+
+→ Review
+
+→ Test
+
+→ Approve
+
+→ Publish
+
+→ Monitor
+
+→ Version
+
+---
+
+# 106. ANALYTICS DEVELOPMENT ENVIRONMENTS
+
+Support:
+
+- Development
+- Test
+- Staging
+- Production
+
+Do not allow untested metric changes directly into production where governance requires promotion.
+
+---
+
+# 107. TESTING ANALYTICAL LOGIC
+
+Test:
+
+- KPI calculations
+- Filters
+- Joins
+- Aggregations
+- Time logic
+- Currency conversion
+- Historical data
+- Null handling
+- Duplicate handling
+- Security
+- Performance
+
+---
+
+# 108. KPI RECONCILIATION
+
+Critical metrics should be reconciled against authoritative source reports.
+
+Examples:
+
+Analytics Revenue
+
+vs
+
+Finance Revenue
+
+Analytics Orders
+
+vs
+
+Order System
+
+Analytics Inventory
+
+vs
+
+Inventory System
+
+Differences must be explainable.
+
+---
+
+# 109. DATA RECONCILIATION
+
+Create reconciliation jobs for important datasets.
+
+Show:
+
+- Source total
+- Analytical total
+- Difference
+- Tolerance
+- Status
+
+---
+
+# 110. ANALYTICS OBSERVABILITY
+
+Monitor:
+
+- Pipeline health
+- Dataset freshness
+- Query performance
+- Failed jobs
+- Data quality
+- Dashboard performance
+- AI query failures
+- Semantic model failures
+
+---
+
+# 111. ANALYTICS SLA
+
+Define service expectations for:
+
+- Data refresh
+- Dashboard availability
+- Critical KPI availability
+- Report delivery
+- Data quality resolution
+
+---
+
+# 112. PERFORMANCE
+
+Design for:
+
+- Large datasets
+- High concurrent usage
+- Large dashboards
+- Complex queries
+- Multiple organizations
+- Multiple analytical models
+
+Use:
+
+- Aggregations
+- Caching
+- Query optimization
+- Materialized analytical views where appropriate
+- Pagination
+- Lazy loading
+- Incremental refresh
+- Background processing
+
+---
+
+# 113. REAL-TIME ANALYTICS
+
+Where operationally useful, support event-driven or near-real-time analytics.
+
+Examples:
+
+- Current orders
+- Delivery status
+- Critical operational events
+- Security events
+- Service demand
+
+Do not force real-time architecture where batch analytics is sufficient.
+
+---
+
+# 114. DATA RETENTION
+
+Define retention based on:
+
+- Data type
+- Business need
+- Legal requirements
+- Regulatory requirements
+- Security policy
+
+Analytics must not become an uncontrolled permanent copy of every operational record.
+
+---
+
+# 115. ANALYTICAL DATA PRODUCTS
+
+Create reusable governed data products.
+
+Examples:
+
+- Customer Analytics Dataset
+- Sales Analytics Dataset
+- Finance Analytics Dataset
+- Partner Analytics Dataset
+- Inventory Analytics Dataset
+- Operations Analytics Dataset
+
+Each should have:
+
+- Owner
+- Description
+- Schema
+- Quality
+- Refresh
+- Security
+- SLA
+- Consumers
+
+---
+
+# 116. SELF-SERVICE DATA DISCOVERY
+
+Users should be able to find:
+
+- Trusted datasets
+- Certified metrics
+- Dashboards
+- Reports
+- Glossary terms
+
+Show:
+
+**Certified**
+
+**Trusted**
+
+**Draft**
+
+**Deprecated**
+
+clearly.
+
+---
+
+# 117. DATA PRODUCT CERTIFICATION
+
+Certification requires:
+
+- Owner
+- Documentation
+- Data quality checks
+- Security review
+- Lineage
+- Business definition
+- Refresh validation
+
+---
+
+# 118. ANALYTICS WORKSPACES
+
+Allow workspaces by:
+
+- Enterprise
+- Department
+- Project
+- Team
+- Controlled self-service
+
+Permissions must be inherited from Business OS access control.
+
+---
+
+# 119. SAVED ANALYSIS
+
+Users can save:
+
+- Filters
+- Views
+- Charts
+- Queries
+- Dashboards
+
+Personal and shared analyses must be distinguished.
+
+---
+
+# 120. COLLABORATION
+
+Support:
+
+- Comments
+- Mentions
+- Shared dashboards
+- Annotations
+- Insight discussions
+
+Do not expose restricted data through comments.
+
+---
+
+# 121. ANALYTICS BOOKMARKS
+
+Allow users to save:
+
+- KPI view
+- Date range
+- Filters
+- Drill-down position
+
+---
+
+# 122. ANALYTICS MOBILE
+
+Mobile should prioritize:
+
+- KPI
+- Alerts
+- Executive summary
+- Exceptions
+- Trends
+- AI insights
+
+Do not attempt to reproduce every desktop BI feature on mobile.
+
+---
+
+# 123. ANALYTICS ADMINISTRATION
+
+Administrators can manage:
+
+- Data sources
+- Dataset registration
+- Semantic models
+- KPI approval
+- Refresh schedules
+- Workspaces
+- Access
+- Certifications
+- Alerts
+- Templates
+- Retention
+- Integrations
+
+---
+
+# 124. INTEGRATIONS
+
+Analytics should integrate with:
+
+- Finance
+- HR
+- Procurement
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Sales & Commerce
+- CRM
+- Marketing
+- Operations
+- Locations
+- Projects
+- Legal
+- Risk
+- Compliance
+- Security
+- Audit
+- Customer Support
+
+Analytics is the cross-functional analytical layer, not the owner of those operational records.
+
+---
+
+# 125. EVENT ANALYTICS
+
+Support business events such as:
+
+- Customer signup
+- Order created
+- Order completed
+- Order cancelled
+- Payment completed
+- Refund
+- Partner onboarded
+- Partner suspended
+- Inventory received
+- Inventory adjusted
+- Shipment dispatched
+- Delivery completed
+- Project milestone completed
+- Risk created
+- Audit finding created
+- Marketing campaign launched
+
+Events should have consistent schemas.
+
+---
+
+# 126. ANALYTICS FOR BUSINESS OS
+
+The Analytics module must provide a unified view of the entire Business OS.
+
+Examples:
+
+**Customer**
+
+CRM
+
++
+
+Sales
+
++
+
+Orders
+
++
+
+Support
+
++
+
+Marketing
+
+→ Customer Analytics
+
+**Partner**
+
+Partners
+
++
+
+Sales
+
++
+
+Operations
+
++
+
+Finance
+
++
+
+Support
+
+→ Partner Analytics
+
+**Product**
+
+Catalog
+
++
+
+Sales
+
++
+
+Inventory
+
++
+
+Procurement
+
++
+
+Marketing
+
+→ Product Analytics
+
+**Location**
+
+Locations
+
++
+
+Sales
+
++
+
+Inventory
+
++
+
+HR
+
++
+
+Operations
+
+→ Location Analytics
+
+---
+
+# 127. CROSS-FUNCTIONAL ANALYTICS
+
+Support questions such as:
+
+"Which branches have high sales but low inventory availability?"
+
+"Which partners have high transaction volume but poor SLA?"
+
+"Which marketing campaigns acquired customers with high repeat purchase rates?"
+
+"Which projects are consuming more budget while missing milestones?"
+
+"Which operational problems are associated with customer churn?"
+
+These analyses require governed relationships between domains.
+
+---
+
+# 128. ANALYTICS SECURITY TESTING
+
+Verify users cannot retrieve restricted information through:
+
+- Dashboard
+- Filter
+- Drill-down
+- Drill-through
+- Export
+- API
+- Search
+- Saved analysis
+- Scheduled report
+- AI
+- Embedded analytics
+
+---
+
+# 129. AI SECURITY TESTING
+
+Verify AI cannot:
+
+- Query unauthorized datasets
+- Bypass row-level security
+- Reveal hidden columns
+- Reveal restricted employees
+- Reveal confidential legal records
+- Reveal sensitive security information
+- Infer restricted information from unauthorized data
+
+---
+
+# 130. SEED DATA
+
+Create realistic development data:
+
+- 20+ KPIs
+- Multiple departments
+- Multiple branches
+- Multiple customers
+- Multiple partners
+- Multiple products
+- Orders
+- Sales
+- Inventory
+- Campaigns
+- Projects
+- Risks
+- Audit findings
+- Sample datasets
+- Sample dashboards
+- Sample reports
+
+Clearly identify seed/demo data.
+
+---
+
+# 131. ACCEPTANCE TEST — KPI
+
+Verify:
+
+KPI
+
+→ Definition
+
+→ Owner
+
+→ Source
+
+→ Semantic Model
+
+→ Dashboard
+
+→ Report
+
+→ AI
+
+all use the same approved definition.
+
+---
+
+# 132. ACCEPTANCE TEST — LINEAGE
+
+Verify:
+
+Source
+
+→ Transformation
+
+→ Dataset
+
+→ Metric
+
+→ Dashboard
+
+can be traced.
+
+---
+
+# 133. ACCEPTANCE TEST — DATA QUALITY
+
+Verify:
+
+Quality Rule
+
+→ Failure
+
+→ Alert
+
+→ Owner
+
+→ Resolution
+
+→ Retest
+
+---
+
+# 134. ACCEPTANCE TEST — SECURITY
+
+Verify:
+
+Authorized User
+
+→ Correct Data
+
+Unauthorized User
+
+→ No Access
+
+including through AI and exports.
+
+---
+
+# 135. ACCEPTANCE TEST — FINANCE
+
+Verify analytics financial measures reconcile to Finance.
+
+Do not create competing accounting numbers.
+
+---
+
+# 136. ACCEPTANCE TEST — PARTNER ECONOMICS
+
+Verify:
+
+Transaction Value
+
+≠
+
+Partner Earnings
+
+≠
+
+Click Revenue
+
+≠
+
+Commission
+
+≠
+
+Platform Fee
+
+unless the applicable commercial model explicitly makes them equal.
+
+---
+
+# 137. ACCEPTANCE TEST — DATA FRESHNESS
+
+If a dataset is delayed:
+
+Dashboard must show:
+
+- Last successful refresh
+- Expected refresh
+- Delay
+- Status
+
+Do not display stale information as current.
+
+---
+
+# 138. ACCEPTANCE TEST — FORECAST
+
+Verify:
+
+Forecast
+
+≠
+
+Actual
+
+and that forecast assumptions and model version are visible.
+
+---
+
+# 139. ACCEPTANCE TEST — AI
+
+Verify AI:
+
+- Uses governed metrics
+- Respects permissions
+- Shows sources
+- Does not invent data
+- Identifies uncertainty
+- Does not make unsupported causal claims
+
+---
+
+# 140. FINAL SOURCE-OF-TRUTH MODEL
+
+The final architecture must follow:
+
+**Operational Modules**
+
+↓
+
+**Authoritative Data**
+
+↓
+
+**Analytical Data Layer**
+
+↓
+
+**Semantic Layer**
+
+↓
+
+**Certified Metrics**
+
+↓
+
+**Analytics / BI**
+
+↓
+
+**Insights**
+
+↓
+
+**Decision Support**
+
+↓
+
+**Approved Actions**
+
+Analytics must not become a hidden replacement for operational systems.
+
+---
+
+# 141. FINAL GOVERNANCE MODEL
+
+Every important analytical asset must answer:
+
+**What is it?**
+
+**Who owns it?**
+
+**Where did the data come from?**
+
+**What does it mean?**
+
+**How is it calculated?**
+
+**When was it refreshed?**
+
+**How reliable is it?**
+
+**Who can access it?**
+
+**What reports use it?**
+
+**What AI systems use it?**
+
+**What happens if it changes?**
+
+---
+
+# 142. FINAL DESIGN PRINCIPLE
+
+Build Analytics & BI as the **decision intelligence layer of Click Business OS**.
+
+The complete chain must be:
+
+**SOURCE DATA**
+
+→ **DATA QUALITY**
+
+→ **ANALYTICAL MODEL**
+
+→ **SEMANTIC MEANING**
+
+→ **CERTIFIED KPI**
+
+→ **DASHBOARD / REPORT**
+
+→ **ANALYSIS**
+
+→ **INSIGHT**
+
+→ **FORECAST**
+
+→ **DECISION SUPPORT**
+
+→ **ACTION**
+
+→ **MEASURE OUTCOME**
+
+The most important rule is:
+
+> **One business fact should have one authoritative source, one governed meaning, and traceable analytical consumption.**
+
+Do not create dashboard-specific definitions that silently contradict Finance, CRM, Sales, Inventory, Operations, Risk, Compliance, Security, Audit or other source systems.
+
+Build the module so that Click can eventually operate with:
+
+- Executive BI
+- Department BI
+- Operational analytics
+- Self-service analytics
+- Governed semantic models
+- Enterprise KPI management
+- Data catalog
+- Data quality
+- Data lineage
+- Forecasting
+- Scenario planning
+- Decision intelligence
+- AI analytics
+
+while preserving **security, governance, traceability, performance, data quality and business ownership** throughout the entire analytical lifecycle.

@@ -1,0 +1,37 @@
+from django.urls import path
+
+from . import views as v
+
+urlpatterns = [
+    path("nav", v.NavView.as_view()),
+    path("home", v.HomeView.as_view()),
+    path("lookups", v.LookupsView.as_view()),
+    path("leads", v.LeadsView.as_view()),
+    path("leads/<uuid:pk>", v.LeadDetailView.as_view()),
+    path("leads/<uuid:pk>/<slug:action>", v.LeadDetailView.as_view()),
+    path("opportunities", v.OpportunitiesView.as_view()),
+    path("opportunities/<uuid:pk>", v.OpportunityDetailView.as_view()),
+    path("opportunities/<uuid:pk>/<slug:action>", v.OpportunityDetailView.as_view()),
+    path("quotes", v.QuotesView.as_view()),
+    path("quotes/<uuid:pk>", v.QuoteDetailView.as_view()),
+    path("quotes/<uuid:pk>/<slug:action>", v.QuoteDetailView.as_view()),
+    path("orders", v.OrdersView.as_view()),
+    path("orders/<uuid:pk>", v.OrderDetailView.as_view()),
+    path("orders/<uuid:pk>/<slug:action>", v.OrderDetailView.as_view()),
+    path("accounts", v.AccountsView.as_view()),
+    path("accounts/<uuid:pk>", v.AccountDetailView.as_view()),
+    path("pricing", v.PricingView.as_view()),
+    path("promotions", v.PromotionsView.as_view()),
+    path("promotions/<uuid:pk>/<slug:action>", v.PromotionDetailView.as_view()),
+    path("subscriptions", v.SubscriptionsView.as_view()),
+    path("subscriptions/<uuid:pk>/<slug:action>", v.SubscriptionDetailView.as_view()),
+    path("marketplace", v.MarketplaceView.as_view()),
+    path("after-sales", v.AfterSalesView.as_view()),
+    path("after-sales/<uuid:pk>/<slug:action>", v.AfterSalesDetailView.as_view()),
+    path("targets", v.TargetsView.as_view()),
+    path("forecast", v.ForecastView.as_view()),
+    path("analytics", v.AnalyticsView.as_view()),
+    path("risk", v.RiskView.as_view()),
+    path("risk/<uuid:pk>", v.RiskView.as_view()),
+    path("settings", v.SettingsView.as_view()),
+]

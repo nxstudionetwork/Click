@@ -1,0 +1,64 @@
+/* Click website tokens. Brand (assets/Click Brand Style Guide Board.png): blue #2F3CFF / #4F6BFF, amber #FBBF24,
+   navy #0B1F44, mist #F8FAFC. Same palette, type (Inter) and depth as the Click apps, tuned for large screens. */
+:root {
+  --blue: #2f3cff;
+  --blue-2: #4f6bff;
+  --blue-deep: #1f29b8;
+  --amber: #fbbf24;
+  --amber-2: #f59e0b;
+  --navy: #0b1f44;
+  --night: #060b1a;
+  --night-2: #0c1530;
+  --night-3: #121d3d;
+  --mist: #f8fafc;
+
+  --ink: #0b1f44;
+  --ink-2: #3f4d6d;
+  --ink-3: #6f7b98;
+  --ink-dark: #f8fafc;
+  --ink-dark-2: #bcc6de;
+  --ink-dark-3: #8090b4;
+  --surface: #ffffff;
+  --surface-2: #f2f5fc;
+  --surface-3: #e8edf9;
+  --line: #e4e9f5;
+  --line-strong: #d3dbee;
+  --line-dark: rgb(148 170 255 / 14%);
+  --danger: #d93a4a;
+  --danger-soft: #fdecee;
+  --success: #0f9f6e;
+
+  --hero-bg:
+    radial-gradient(45% 60% at 88% 8%, rgb(251 191 36 / 16%) 0%, transparent 60%),
+    radial-gradient(70% 80% at 100% 0%, rgb(79 107 255 / 45%) 0%, transparent 65%),
+    radial-gradient(60% 70% at 0% 100%, rgb(47 60 255 / 22%) 0%, transparent 70%),
+    linear-gradient(160deg, #0f1d5c 0%, #0b1f44 40%, #060b1a 100%);
+  --grad-text: linear-gradient(95deg, #8ea2ff 0%, #4f6bff 35%, #a78bfa 65%, #fbbf24 100%);
+
+  --font-sans: 'Inter Variable', 'Inter', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(11 31 68 / 6%), 0 1px 1px rgb(11 31 68 / 4%);
+  --shadow-2: 0 14px 34px -12px rgb(11 31 68 / 18%);
+  --shadow-3: 0 30px 70px -20px rgb(11 31 68 / 32%);
+  --glow-blue: 0 14px 34px -10px rgb(47 60 255 / 60%);
+  --glow-amber: 0 14px 34px -10px rgb(251 191 36 / 55%);
+
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 72px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Names used by the shared @click/ui primitives (logo, spinner). */
+  --c-brand: var(--blue);
+  --c-ink: var(--ink);
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+}

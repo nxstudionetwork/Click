@@ -1,0 +1,66 @@
+CLICK PARTNER APP — FINAL INTEGRATION PASS (3 Dec 2026)
+=======================================================
+Follows status_2026-12-02.txt. Brief: "Final completion, integration, testing & production readiness".
+
+1. WHAT WAS DISCONNECTED (AND IS NOW FIXED)
+-------------------------------------------
+a) New partners never reached customers.
+   After Click approved a partner, nothing created their customer-facing listing. Every type except drivers and
+   parcel partners waited for someone at Click to build a Store / Venue / Services profile / Hotels property by hand
+   in Django admin. The Partner App showed "Click connects it after verification" forever.
+   Now (backend/apps/partners/listing.py), approving verification creates the listing, hidden until it's ready:
+     Restaurant / Shop / Grocery / Pharmacy  store in Draft → goes live the first time the partner opens, and only
+                                             once it has at least one item ("Add at least one item … before you open")
+     Services / Manpower                     services profile in the matching Click. Services categories
+     Cinema / Theatre                        venue → customers see it once the partner schedules shows
+     Hotel / Stay                            property, unlisted → Click lists it after inspection (as designed)
+     Events                                  events profile, unlisted → Click lists it after review (as designed)
+     Bus operator                            travel operator → customers see the departures the partner publishes
+   Temples, attractions, tours and travel agencies stay with Click to connect (official place / route checks).
+   For partners approved earlier: `python manage.py connect_partner_listings` (safe to re-run; --dry-run).
+
+b) Suspending a partner left their shop, restaurant, pharmacy, cinema shows, places and buses on sale.
+   Now: suspension / closure takes stores and bus services off the Customer App and reinstatement restores them;
+   shows and places of a suspended partner leave customer search and can't be booked. (Hotels, services, events,
+   drivers and parcel partners already checked this.)
+
+c) Business OS "Restrict: no new orders" only flipped a flag; customers could still order from the store.
+   Now it closes the storefront the same way the partner's own Open/Closed switch does.
+
+d) Manpower partners had no customer category to appear in.
+   Click. Services now has "Security Staff" (quote-only jobs: Click publishes no staffing rate card) and Cleaning
+   includes Housekeeping & Facility Staff (dev seed: devseed/professionals.py).
+
+2. VERIFIED END TO END (automated: backend/apps/partners/test_listing.py)
+-------------------------------------------------------------------------
+New restaurant: sign-in → onboarding → submit → Click approves → draft store (customers get 404) → can't open empty →
+adds a dish → opens → customers see it at the partner's price → price change reaches customers → customer adds to
+cart → another partner can't edit it (404) → Click suspends → store gone, cart add refused → reinstated → back.
+Plus: grocery store, manpower (cleaning + security), cinema venue, hotel (unlisted), events (unlisted), bus operator
+(suspension hides its departures), and a rejected partner gets no listing.
+Existing per-type suites cover menus, products, stock, shows, rooms, packages, prescriptions, parcels, rides, Buzz,
+offers, earnings and partner isolation.
+
+3. CHECKED, ALREADY CORRECT
+---------------------------
+- One shared backend and database; the Customer App reads the same rows the Partner App writes.
+- Stock: checkout reserves with a conditional database update, so the last unit can't be sold twice.
+- OTP (WhatsApp / MSG91 / Twilio) and payments (Razorpay) adapters exist; they switch on with keys only.
+- No secrets in code; backend/.env is git-ignored; the partner web app only reads the API address.
+- No TODO / mock / lorem / "coming soon" content in the Partner App.
+- Phone 320 / 360, tablet 1024, desktop 1440: no sideways scrolling on any main screen.
+
+4. DEPLOY
+---------
+  python manage.py migrate
+  python manage.py sync_partner_catalog
+  python manage.py connect_partner_listings
+  python manage.py check --deploy
+backend/.env.example now lists every production setting (secrets, hosts, proxies, admin path, media volume,
+support and grievance contacts).
+
+5. NEEDS THE BUSINESS (see the final report in the conversation for details)
+---------------------------------------------------------------------------
+OTP provider keys; Razorpay keys + webhook; production hosting (database, domain, HTTPS, media storage);
+launch-city master data with real prices (ride fares, services rate card, hotel destinations, delivery fees,
+commission); legal entity, support and grievance contacts; native-speaker translations.

@@ -1,0 +1,2915 @@
+# BUSINESS OS — SOCIAL MEDIA & DIGITAL PRESENCE
+## Complete Production-Ready Enterprise Module
+
+Build the **Social Media & Digital Presence** module inside Click Business OS as a complete, production-ready enterprise system.
+
+This must NOT be a simple social media scheduler.
+
+It should manage Click's complete external digital presence across:
+
+- Social media
+- Social profiles
+- Business listings
+- Search presence
+- Maps/location presence
+- Reviews and ratings
+- Community engagement
+- Social inbox
+- Content publishing
+- Content calendar
+- Digital brand presence
+- Creator/influencer relationships
+- Partnerships and collaborations
+- Reputation
+- Social listening
+- Mentions
+- Hashtags
+- Digital campaigns
+- Organic content
+- Paid social coordination
+- Platform analytics
+- Digital presence health
+- Brand consistency
+- Account governance
+- Crisis communication
+- Executive/public presence where authorized
+
+The module must integrate with the existing Click Business OS without duplicating Marketing, Communications, CRM, Customer Support, Analytics, Documents, Partners, or Identity systems.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or changing code, thoroughly inspect the existing project.
+
+Inspect:
+
+- Frontend architecture
+- Backend
+- Database/schema
+- Routing
+- Authentication
+- Identity
+- Organizations
+- Employees
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Communications
+- Customer & Partner Communications
+- Call Assistance & Communications
+- CRM
+- Marketing
+- Sales & Commerce
+- Partners & Suppliers
+- Locations & Branches
+- Projects & Work Management
+- Customer Support
+- Documents & Knowledge
+- Analytics & BI
+- AI
+- Automation
+- Audit
+- Search
+- File/media storage
+- Existing image/video handling
+- Existing content management
+- Existing campaign systems
+- Existing integrations
+- Existing social integrations if any
+- Existing design system
+- Reusable components
+- Existing dashboards
+- Existing calendars
+- Existing task systems
+
+Reuse the existing foundation.
+
+Do NOT create duplicate:
+
+- Users
+- Organizations
+- Employees
+- Customers
+- Partners
+- Roles
+- Permissions
+- Approvals
+- Workflows
+- Notifications
+- Audit
+- CRM
+- Marketing campaigns
+- Customer support cases
+- Communication systems
+- Analytics infrastructure
+- AI infrastructure
+- Document storage
+- Search infrastructure
+
+---
+
+# 2. CORE PURPOSE
+
+Social Media & Digital Presence answers:
+
+> **How does Click appear to the outside world, where does Click appear, what is being published, what are people saying about Click, how is the audience engaging, how is Click's reputation changing, and what actions are required?**
+
+It should provide one controlled Business OS workspace for managing Click's external digital presence.
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH BOUNDARY
+
+### Social Media & Digital Presence owns:
+
+- Social accounts
+- Social channel configuration
+- Digital presence profiles
+- Content publishing workflow
+- Social content calendar
+- Social posts
+- Social media assets used for publishing
+- Social engagement records
+- Social mentions
+- Social listening
+- Social inbox references
+- Reviews/reputation monitoring
+- Business listing presence
+- Creator/influencer relationships from a social-presence perspective
+- Social collaborations
+- Social presence analytics
+- Brand presence compliance
+- Social account health
+- Publishing approvals
+- Social governance
+
+### Marketing owns:
+
+- Marketing strategy
+- Campaigns
+- Audiences
+- Marketing automation
+- Marketing attribution
+- Marketing budgets
+- Marketing ROI/ROAS
+- Lead-generation campaigns
+
+Social Media & Digital Presence executes/coordinates social presence and publishing.
+
+### Customer & Partner Communications owns:
+
+- Direct customer/partner communication
+- Communication threads
+- Communication preferences
+- Follow-ups
+- Communication history
+
+Social media interactions may be linked to those systems where appropriate.
+
+### CRM owns:
+
+- Customer relationship
+- Customer profile
+- Customer lifecycle
+- Customer segmentation
+- Customer health
+
+### Customer Support owns:
+
+- Cases
+- Tickets
+- Resolution workflows
+- Support SLA
+
+A social complaint may create/link a Support case.
+
+### Analytics & BI owns:
+
+- Certified enterprise metrics
+- Analytical models
+- Enterprise reporting
+- Cross-business analytics
+
+Social Media & Digital Presence owns social-specific operational analytics and supplies governed data to Analytics & BI.
+
+### Partners & Suppliers owns:
+
+- Partner organization
+- Supplier organization
+- Commercial relationship
+- Partner lifecycle
+
+This module can manage social collaborations involving partners but must not replace Partner Management.
+
+### Finance owns:
+
+- Accounting
+- Payments
+- Financial records
+- Official spend
+
+### Documents & Knowledge owns:
+
+- Enterprise document and knowledge records
+
+Social media assets may be referenced from central content/document storage.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create the following enterprise navigation.
+
+## Social Home
+
+- Social Command Center
+- Presence Health
+- Attention Required
+- Publishing Today
+- Engagement Today
+- Reputation Pulse
+- Account Health
+
+## Social Accounts
+
+- All Accounts
+- Account Groups
+- Platforms
+- Account Health
+- Access & Ownership
+- Connected Accounts
+- Account Permissions
+- Account Audit
+
+## Content
+
+- Content Home
+- Content Library
+- Content Calendar
+- Drafts
+- In Review
+- Approved
+- Scheduled
+- Published
+- Failed
+- Archived
+- Reusable Content
+- Content Series
+
+## Publishing
+
+- Publishing Queue
+- Scheduled Posts
+- Publishing History
+- Failed Publications
+- Approval Queue
+- Cross-Platform Publishing
+
+## Engagement
+
+- Social Inbox
+- Comments
+- Replies
+- Mentions
+- Messages
+- Tags
+- Community
+- Escalations
+
+## Reputation
+
+- Reviews
+- Ratings
+- Review Responses
+- Reputation Health
+- Complaints
+- Sentiment/Theme Analysis
+- Reputation Alerts
+
+## Digital Presence
+
+- Business Profiles
+- Search Presence
+- Maps/Location Presence
+- Directory Listings
+- Website Presence
+- Contact Information
+- Opening Hours
+- Location Profiles
+- Presence Consistency
+
+## Creators & Collaborations
+
+- Creators
+- Influencers
+- Collaborations
+- Campaign Collaborations
+- Deliverables
+- Performance
+- Agreements Reference
+
+## Social Listening
+
+- Mentions
+- Keywords
+- Hashtags
+- Topics
+- Competitor Monitoring
+- Trends
+- Alerts
+- Reputation Signals
+
+## Analytics
+
+- Social Overview
+- Platform Analytics
+- Content Analytics
+- Engagement Analytics
+- Audience Analytics
+- Reputation Analytics
+- Creator Analytics
+- Presence Analytics
+- Trend Analytics
+
+## Governance
+
+- Brand Guidelines
+- Content Policies
+- Approval Rules
+- Publishing Rules
+- Crisis Rules
+- Access Policies
+- Retention
+- Audit
+
+## Administration
+
+- Platform Configuration
+- Integrations
+- Account Configuration
+- Permissions
+- Templates
+- Automation
+- Notifications
+- Settings
+
+---
+
+# 5. SOCIAL COMMAND CENTER
+
+Create a serious operational dashboard.
+
+### Digital Presence Pulse
+
+Show:
+
+- Active social accounts
+- Connected platforms
+- Publishing today
+- Scheduled posts
+- Failed posts
+- Posts awaiting approval
+- New mentions
+- New comments
+- New messages
+- New reviews
+- Reputation alerts
+- Account warnings
+- Platform outages
+- Engagement trends
+
+### Attention Required
+
+Examples:
+
+- Account authentication expired
+- Social platform connection failed
+- Post failed
+- Negative review requires response
+- High-priority complaint
+- Viral mention
+- Sudden negative sentiment signal
+- Brand guideline violation
+- Publishing approval pending
+- Creator deliverable overdue
+- Business listing mismatch
+- Incorrect phone number
+- Incorrect address
+- Incorrect operating hours
+
+### Quick Actions
+
+- Create post
+- Schedule content
+- Open calendar
+- Respond to comment
+- Respond to review
+- Create campaign reference
+- Add social account
+- Add digital location
+- Add creator
+- Create collaboration
+- Create listening topic
+
+---
+
+# 6. SOCIAL ACCOUNT MANAGEMENT
+
+Manage Click's official social presence.
+
+Support platforms through integration adapters rather than hard-coding one platform.
+
+Examples may include:
+
+- Instagram
+- Facebook
+- YouTube
+- LinkedIn
+- X
+- TikTok
+- Threads
+- Other approved platforms
+
+Platform availability depends on official APIs and Click's approved integrations.
+
+Each account should contain:
+
+- Account ID
+- Platform
+- Account name
+- Handle
+- URL
+- Organization
+- Business unit
+- Brand
+- Region
+- Location where applicable
+- Account owner
+- Responsible team
+- Account status
+- Verification status
+- Connected provider
+- Permissions
+- Last synchronization
+- Health status
+- Security status
+- Created date
+- Audit history
+
+---
+
+# 7. ACCOUNT OWNERSHIP
+
+Clearly distinguish:
+
+- Account owner
+- Business owner
+- Content manager
+- Publisher
+- Analyst
+- Community manager
+- Approver
+- Administrator
+
+Never store social platform passwords directly if the platform supports secure OAuth/API authorization.
+
+Use secure credential/token storage.
+
+Never expose access tokens in UI, logs, exports, AI prompts, or analytics.
+
+---
+
+# 8. ACCOUNT HEALTH
+
+Track:
+
+- Connected
+- Authentication expired
+- Permission changed
+- API unavailable
+- Publishing restricted
+- Platform warning
+- Account suspended
+- Account under review
+- Verification issue
+- Unknown
+
+Create alerts when account health changes.
+
+Do not claim an account is healthy merely because API authentication succeeds.
+
+---
+
+# 9. SOCIAL PROFILE GOVERNANCE
+
+Manage official profile information:
+
+- Profile name
+- Handle
+- Description
+- Website
+- Phone
+- Email
+- Address
+- Business category
+- Opening hours
+- Profile image
+- Cover image
+- Brand information
+- Official links
+- Contact methods
+
+Prevent unauthorized profile changes.
+
+Important profile changes should use approval where appropriate.
+
+---
+
+# 10. BRAND PRESENCE CONSISTENCY
+
+Create a **Presence Consistency** system.
+
+Compare approved Click information against:
+
+- Social profiles
+- Business listings
+- Search listings
+- Maps profiles
+- Website references
+- Location pages
+- Partner-facing profiles where applicable
+
+Flag:
+
+- Wrong phone
+- Wrong email
+- Wrong address
+- Wrong opening hours
+- Wrong website
+- Outdated description
+- Wrong logo
+- Wrong business category
+- Duplicate listing
+- Unverified listing
+
+Do not automatically modify external profiles without authorization.
+
+---
+
+# 11. CONTENT MANAGEMENT
+
+Create a central social content workspace.
+
+Every content item should contain:
+
+- Content ID
+- Title
+- Content type
+- Purpose
+- Brand
+- Business unit
+- Platform
+- Campaign reference
+- Owner
+- Creator
+- Approver
+- Status
+- Caption
+- Media
+- Hashtags
+- Mentions
+- CTA
+- Link
+- Target audience reference
+- Scheduled time
+- Published time
+- Performance
+- Version
+- Approval history
+
+---
+
+# 12. CONTENT TYPES
+
+Support:
+
+- Text
+- Image
+- Carousel
+- Video
+- Short video
+- Story
+- Reel/short-form video
+- Live-event reference
+- Poll
+- Announcement
+- Educational content
+- Product/service content
+- Customer story
+- Partner story
+- Employee/community content
+- Event content
+- Recruitment-related social content
+- Corporate content
+- Crisis communication
+- Thought leadership
+- Founder/executive content where authorized
+
+Platform-specific formats must be validated before publishing.
+
+---
+
+# 13. CONTENT LIFECYCLE
+
+Use:
+
+**Idea**
+
+→ Draft
+
+→ Internal Review
+
+→ Brand Review
+
+→ Compliance Review if required
+
+→ Approval
+
+→ Scheduled
+
+→ Publishing
+
+→ Published
+
+→ Monitoring
+
+→ Performance Review
+
+→ Archived
+
+Support:
+
+- Rejected
+- Revision Required
+- Failed
+- Cancelled
+- Expired
+
+---
+
+# 14. CONTENT CALENDAR
+
+Create a professional content calendar.
+
+Views:
+
+- Month
+- Week
+- Day
+- List
+- Platform
+- Campaign
+- Brand
+- Business Unit
+- Content Owner
+
+Show:
+
+- Draft
+- Review
+- Approval
+- Scheduled
+- Published
+- Failed
+
+Avoid publishing conflicts.
+
+Show potential conflicts such as:
+
+- Too many posts
+- Duplicate topic
+- Same audience
+- Same platform
+- Conflicting announcements
+- Restricted quiet period
+
+---
+
+# 15. CONTENT APPROVAL
+
+Use the existing approval engine.
+
+Approval may depend on:
+
+- Platform
+- Content type
+- Audience
+- Business unit
+- Campaign
+- Legal sensitivity
+- Regulatory sensitivity
+- Brand sensitivity
+- Crisis communication
+- Executive/public statement
+
+Workflow:
+
+Draft
+
+→ Review
+
+→ Approve/Reject
+
+→ Schedule
+
+→ Publish
+
+→ Monitor
+
+Never create a separate approval engine.
+
+---
+
+# 16. CONTENT VERSION CONTROL
+
+Maintain:
+
+- Version number
+- Author
+- Change history
+- Approval status
+- Approved version
+- Previous versions
+- Reason for change
+
+Once approved, significant changes should invalidate the previous approval where configured.
+
+Do not silently change approved content.
+
+---
+
+# 17. CONTENT LIBRARY
+
+Create searchable content storage for:
+
+- Images
+- Videos
+- Logos
+- Brand assets
+- Templates
+- Icons
+- Campaign assets
+- Product images
+- Service images
+- Partner assets
+- Event assets
+- Executive assets
+- Reusable content
+
+Reuse existing secure file/media infrastructure.
+
+Do not create duplicate file storage.
+
+---
+
+# 18. BRAND MANAGEMENT
+
+Create a Brand Governance area.
+
+Manage:
+
+- Logo
+- Logo variants
+- Colors
+- Typography
+- Voice
+- Tone
+- Taglines
+- Approved language
+- Restricted language
+- Visual rules
+- Social templates
+- Hashtag guidance
+- Naming rules
+- Product/service naming
+- Crisis communication rules
+
+Brand assets should be versioned.
+
+---
+
+# 19. SOCIAL PUBLISHING
+
+Support:
+
+- Immediate publishing
+- Scheduled publishing
+- Platform-specific publishing
+- Multi-platform publishing
+- Draft scheduling
+- Approval-based publishing
+- Retry
+- Failed publishing
+- Cancellation
+
+Before publishing:
+
+- Validate platform
+- Validate permissions
+- Validate content format
+- Validate media
+- Validate links
+- Validate required approval
+- Validate brand rules
+- Validate scheduling
+- Validate account health
+
+---
+
+# 20. CROSS-PLATFORM PUBLISHING
+
+Allow one content concept to generate platform-specific versions.
+
+Example:
+
+One announcement
+
+→ LinkedIn version
+
+→ Instagram version
+
+→ Facebook version
+
+→ X version
+
+→ YouTube description
+
+Do not blindly publish identical text everywhere.
+
+Platform-specific optimization should be supported.
+
+---
+
+# 21. PUBLISHING FAILURE
+
+If publication fails:
+
+- Show failure reason
+- Preserve content
+- Do not falsely mark published
+- Retry where appropriate
+- Notify owner
+- Allow correction
+- Record provider response
+- Audit retry
+
+Provider webhook/event processing must be idempotent.
+
+---
+
+# 22. SOCIAL INBOX
+
+Create a unified social engagement workspace.
+
+Show:
+
+- Comments
+- Replies
+- Mentions
+- Direct messages where API permits
+- Tags
+- Reviews
+- Public questions
+- Community interactions
+
+Filters:
+
+- Platform
+- Account
+- Customer/unknown user
+- Partner
+- Topic
+- Sentiment signal
+- Priority
+- Status
+- Assigned user
+- Date
+
+---
+
+# 23. SOCIAL ENGAGEMENT WORKFLOW
+
+Example:
+
+Incoming comment
+
+→ Identify platform/account
+
+→ Identify user if permitted
+
+→ Classify intent
+
+→ Check risk
+
+→ Assign
+
+→ Respond
+
+→ Link to CRM/Support if necessary
+
+→ Follow-up if necessary
+
+→ Resolve
+
+→ Record
+
+Do not expose private customer data in public replies.
+
+---
+
+# 24. CUSTOMER SOCIAL INTERACTION
+
+When a social user can be safely matched to a Click customer:
+
+Show authorized CRM context.
+
+Possible context:
+
+- Customer profile
+- Relevant orders
+- Relevant support case
+- Customer communication history
+- Customer preferences
+
+Do NOT expose:
+
+- Sensitive personal data
+- Financial details
+- Internal notes
+- Private support information
+
+Customer identity matching must be carefully controlled.
+
+---
+
+# 25. PARTNER SOCIAL INTERACTION
+
+When a social interaction relates to a partner:
+
+Allow authorized users to link the interaction to:
+
+- Partner
+- Partner organization
+- Service
+- Quality issue
+- Operational issue
+- Campaign
+- Collaboration
+
+Do not expose partner commercial information publicly.
+
+---
+
+# 26. SOCIAL REPLY GOVERNANCE
+
+Before replying publicly, support:
+
+- Response templates
+- Tone guidance
+- Brand rules
+- Privacy warnings
+- Sensitive-topic warnings
+- Approval requirement
+- Escalation
+
+For sensitive topics:
+
+- Legal
+- Security
+- Safety
+- Regulatory
+- Major complaints
+- Public allegations
+- Crisis
+
+require appropriate review.
+
+---
+
+# 27. SOCIAL ESCALATIONS
+
+Create escalation rules.
+
+Escalation triggers:
+
+- High-risk complaint
+- Safety allegation
+- Security allegation
+- Legal threat
+- Regulatory concern
+- Viral negative attention
+- Executive mention
+- Media inquiry
+- Major service disruption
+- Repeated complaint
+- Potential fraud
+- Privacy issue
+
+Route to the appropriate module/team.
+
+Do not make Social Media & Presence the owner of legal, security, support, or risk investigations.
+
+---
+
+# 28. SOCIAL LISTENING
+
+Create a social listening workspace.
+
+Track:
+
+- Brand mentions
+- Product mentions
+- Service mentions
+- Campaign mentions
+- Hashtags
+- Keywords
+- Topics
+- Public conversations
+- Competitor mentions where legally/technically supported
+- Trends
+
+Use configurable listening topics.
+
+---
+
+# 29. SOCIAL LISTENING TOPICS
+
+Each topic should contain:
+
+- Topic ID
+- Name
+- Keywords
+- Variations
+- Hashtags
+- Exclusions
+- Languages
+- Platforms
+- Region
+- Owner
+- Alert thresholds
+- Status
+
+Example:
+
+**Click Brand**
+
+Keywords:
+
+- Click
+- Click app
+- Click services
+- Click marketplace
+
+Exclusions should prevent irrelevant matches.
+
+---
+
+# 30. SOCIAL MENTION MONITORING
+
+Track:
+
+- Mention
+- Platform
+- Account
+- Author
+- Date/time
+- URL/reference
+- Topic
+- Engagement
+- Context
+- Status
+- Assigned owner
+- Response
+- Escalation
+- Related record
+
+Do not automatically classify every mention as positive or negative without context.
+
+---
+
+# 31. SENTIMENT & AI ANALYSIS
+
+AI may classify:
+
+- Positive signal
+- Neutral signal
+- Negative signal
+- Mixed
+- Unknown
+
+But clearly label sentiment as an AI/analytical signal, not objective truth.
+
+AI should also identify themes:
+
+- Delivery
+- Service quality
+- Pricing
+- Product
+- App
+- Partner
+- Support
+- Payment
+- Reliability
+- Experience
+
+Human review should remain possible.
+
+---
+
+# 32. REPUTATION MANAGEMENT
+
+Create a Reputation workspace.
+
+Track:
+
+- Ratings
+- Reviews
+- Review volume
+- Review response rate
+- Response time
+- Positive trends
+- Negative trends
+- Repeated issues
+- Platform reputation
+- Location reputation
+
+Do not manipulate reviews.
+
+Do not create fake reviews.
+
+Do not incentivize misleading reviews.
+
+---
+
+# 33. REVIEW MANAGEMENT
+
+Support:
+
+- Review collection
+- Review monitoring
+- Review response
+- Escalation
+- Review themes
+- Review trends
+
+Workflow:
+
+Review received
+
+→ Classify
+
+→ Identify issue
+
+→ Respond if appropriate
+
+→ Create support case if required
+
+→ Resolve
+
+→ Record
+
+---
+
+# 34. REVIEW RESPONSE
+
+Support:
+
+- Public response
+- Approved response templates
+- Personalized response
+- Escalation
+- Private follow-up where platform allows
+
+Never disclose:
+
+- Customer private information
+- Order details
+- Payment details
+- Internal investigation
+- Employee information
+
+in public responses.
+
+---
+
+# 35. DIGITAL BUSINESS LISTINGS
+
+Manage Click's digital business presence across supported listing providers.
+
+Examples:
+
+- Business directories
+- Search listings
+- Maps
+- Location profiles
+- Industry directories
+
+Each listing should contain:
+
+- Listing ID
+- Provider
+- Business
+- Location
+- Address
+- Phone
+- Website
+- Hours
+- Category
+- Description
+- Status
+- Verification
+- Last sync
+- Data consistency
+- Issues
+
+---
+
+# 36. LOCATIONS & BRANCHES INTEGRATION
+
+Locations & Branches remains the source of truth for:
+
+- Branch
+- Location
+- Address
+- Operating hours
+- Geographic information
+
+Social Media & Presence consumes approved location data.
+
+It should not independently create conflicting location masters.
+
+Support:
+
+- Central brand profile
+- Regional profile
+- Branch profile
+- Service-area profile
+
+---
+
+# 37. LOCAL DIGITAL PRESENCE
+
+For each physical location, support:
+
+- Social profile
+- Maps listing
+- Directory listing
+- Local page
+- Reviews
+- Local content
+- Opening hours
+- Contact details
+- Local announcements
+
+Flag inconsistencies.
+
+---
+
+# 38. WEBSITE PRESENCE
+
+Track external digital presence such as:
+
+- Official website
+- Landing pages
+- Campaign pages
+- Location pages
+- Social links
+- Contact information
+- Brand consistency
+
+Do not replace the website/CMS system.
+
+Provide monitoring and governance.
+
+---
+
+# 39. CREATOR & INFLUENCER MANAGEMENT
+
+Create a creator relationship workspace.
+
+Track:
+
+- Creator
+- Platform
+- Handle
+- Audience size
+- Relevant audience
+- Region
+- Category
+- Contact
+- Status
+- Relationship owner
+- Collaboration
+- Deliverables
+- Performance
+- Agreement reference
+- Disclosure requirements
+
+Do not treat creators automatically as employees, partners, or suppliers.
+
+Their actual legal/commercial relationship must be defined separately.
+
+---
+
+# 40. CREATOR LIFECYCLE
+
+Use:
+
+Prospect
+
+→ Identified
+
+→ Contacted
+
+→ Interested
+
+→ Negotiation
+
+→ Approved
+
+→ Collaboration Planned
+
+→ Content Submitted
+
+→ Reviewed
+
+→ Published
+
+→ Performance Review
+
+→ Completed
+
+→ Archived
+
+---
+
+# 41. CREATOR COLLABORATIONS
+
+Track:
+
+- Campaign reference
+- Creator
+- Deliverables
+- Platform
+- Content deadline
+- Publication deadline
+- Required disclosure
+- Approval
+- Performance
+- Status
+
+Financial agreements must integrate with Finance/Contracts where applicable.
+
+Do not duplicate accounting.
+
+---
+
+# 42. PARTNER COLLABORATIONS
+
+Support social collaboration with Click partners.
+
+Examples:
+
+- Restaurant feature
+- Shop feature
+- Driver/community story
+- Service partner story
+- Local event
+- Partner announcement
+- Co-branded content
+
+Partner relationship remains owned by Partners & Suppliers.
+
+Marketing campaign remains owned by Marketing.
+
+Social execution remains owned here.
+
+---
+
+# 43. SOCIAL CAMPAIGN INTEGRATION
+
+Marketing owns campaigns.
+
+This module should display campaign references and manage social execution.
+
+Campaign relationship:
+
+**Marketing Campaign**
+
+→ Social Strategy
+
+→ Content
+
+→ Platform
+
+→ Publication
+
+→ Engagement
+
+→ Performance
+
+→ Analytics
+
+Do not create duplicate campaign master records.
+
+---
+
+# 44. PAID SOCIAL COORDINATION
+
+Support references to paid social activity:
+
+- Platform
+- Campaign reference
+- Ad set reference
+- Creative
+- Audience reference
+- Spend reference
+- Results
+
+Marketing owns campaign strategy and Finance owns official financial accounting.
+
+Do not duplicate advertising accounting.
+
+---
+
+# 45. ORGANIC VS PAID
+
+Every social activity should clearly identify:
+
+- Organic
+- Paid
+- Partner
+- Creator
+- Sponsored
+- Community
+- Employee/advocacy
+- Other approved type
+
+Do not misrepresent sponsored content as organic.
+
+---
+
+# 46. SOCIAL CONTENT PERFORMANCE
+
+Track:
+
+- Impressions
+- Reach
+- Views
+- Watch time
+- Likes
+- Comments
+- Shares
+- Saves
+- Clicks
+- CTR where applicable
+- Engagement rate
+- Follows
+- Unfollows
+- Profile visits
+- Link activity
+- Conversion reference
+
+Only use metrics supported by the platform.
+
+---
+
+# 47. CONTENT PERFORMANCE
+
+For each content item:
+
+- Performance
+- Engagement
+- Reach
+- Audience
+- Platform
+- Time
+- Content type
+- Topic
+- Campaign
+- Creator
+- Business objective
+
+Identify:
+
+- High-performing content
+- Low-performing content
+- Content trends
+- Repeated themes
+- Platform differences
+
+---
+
+# 48. SOCIAL PRESENCE HEALTH SCORE
+
+Create an operational presence health model based on measurable signals.
+
+Possible components:
+
+- Account connectivity
+- Profile completeness
+- Profile consistency
+- Publishing reliability
+- Engagement
+- Response rate
+- Review response
+- Reputation signals
+- Listing consistency
+- Security status
+- Content freshness
+
+Clearly display how the score is calculated.
+
+Do not present an arbitrary AI score as fact.
+
+---
+
+# 49. CRISIS COMMUNICATION
+
+Create a dedicated crisis workflow.
+
+Potential triggers:
+
+- Major service outage
+- Safety issue
+- Security incident
+- Viral complaint
+- False information
+- Major partner issue
+- Regulatory issue
+- Public controversy
+- Data/privacy concern
+
+Workflow:
+
+Signal
+
+→ Verify
+
+→ Classify
+
+→ Escalate
+
+→ Crisis Team
+
+→ Approved Response
+
+→ Publish
+
+→ Monitor
+
+→ Update
+
+→ Resolve
+
+→ Post-Incident Review
+
+Do not allow social staff to independently make legal/security conclusions.
+
+---
+
+# 50. CRISIS CONTENT CONTROLS
+
+During crisis mode:
+
+- Restrict publishing where configured
+- Pause non-essential scheduled posts
+- Require approval for sensitive content
+- Highlight approved statements
+- Track every publication
+- Maintain timeline
+- Provide emergency stop
+
+Do not automatically delete historical content.
+
+---
+
+# 51. COMMUNITY MANAGEMENT
+
+Manage:
+
+- Followers
+- Community members where supported
+- Comments
+- Questions
+- Polls
+- Events
+- Community posts
+- Responses
+
+Track community health without profiling people unfairly.
+
+---
+
+# 52. EMPLOYEE / EXECUTIVE SOCIAL PRESENCE
+
+Where Click explicitly authorizes it, support:
+
+- Executive social profiles
+- Founder thought leadership
+- Employee advocacy
+- Approved posts
+- Content review
+- Brand guidance
+
+Do NOT automatically treat employees' personal social accounts as company-owned accounts.
+
+Personal accounts require explicit authorization and appropriate privacy boundaries.
+
+---
+
+# 53. SOCIAL ACCOUNT SECURITY
+
+Support:
+
+- OAuth
+- MFA where platform supports
+- Token rotation
+- Access review
+- Account owner
+- Recovery contact
+- Permission review
+- Connected application review
+- Session/security events where available
+
+Alert on:
+
+- Token expiry
+- Unknown connection
+- Permission changes
+- Suspicious activity
+- Account lock
+- Platform warning
+
+---
+
+# 54. ROLE-BASED ACCESS
+
+Reuse centralized permissions.
+
+Possible roles:
+
+### Social Viewer
+
+View analytics and content.
+
+### Content Creator
+
+Create/edit drafts.
+
+### Social Publisher
+
+Publish approved content.
+
+### Community Manager
+
+Manage engagement.
+
+### Reputation Manager
+
+Manage reviews.
+
+### Social Analyst
+
+Analytics.
+
+### Social Manager
+
+Manage social operations.
+
+### Brand Manager
+
+Brand governance.
+
+### Social Administrator
+
+Configuration.
+
+### Auditor
+
+Read audit records.
+
+---
+
+# 55. PERMISSION MODEL
+
+Actions:
+
+- View
+- Create
+- Edit
+- Submit
+- Approve
+- Reject
+- Schedule
+- Publish
+- Pause
+- Cancel
+- Reply
+- Assign
+- Escalate
+- Export
+- Configure
+- Manage Accounts
+- Manage Integrations
+- Manage Brand
+- Manage Policies
+
+Scopes:
+
+- Organization
+- Business Unit
+- Brand
+- Region
+- State
+- City
+- Location
+- Account
+- Team
+- Own Content
+
+Enforce permissions at:
+
+- UI
+- API
+- Database/query
+- Search
+- Export
+- Analytics
+- AI
+- Notifications
+
+---
+
+# 56. SEGREGATION OF DUTIES
+
+Support separation between:
+
+- Creator
+- Reviewer
+- Approver
+- Publisher
+- Analyst
+- Administrator
+
+For sensitive content, the person creating the content should not automatically be allowed to approve it where policy requires separation.
+
+---
+
+# 57. APPROVAL MATRIX
+
+Examples requiring approval:
+
+- Crisis communication
+- Legal statements
+- Regulatory statements
+- Financial announcements
+- Major product announcements
+- Executive statements
+- Sensitive partner statements
+- Security incidents
+- Public allegations
+- High-risk campaigns
+
+Use the centralized approval engine.
+
+---
+
+# 58. SOCIAL AUTOMATION
+
+Use the existing automation engine.
+
+Examples:
+
+If:
+
+Social account authentication expires
+
+→ Alert Social Administrator.
+
+If:
+
+Negative review received
+
+→ Create review task.
+
+If:
+
+High-risk mention detected
+
+→ Escalate.
+
+If:
+
+Scheduled post fails
+
+→ Notify publisher.
+
+If:
+
+Business listing data differs from approved location master
+
+→ Create presence correction task.
+
+Do not create a separate automation engine.
+
+---
+
+# 59. AI SOCIAL ASSISTANT
+
+AI may:
+
+- Draft captions
+- Suggest content ideas
+- Adapt content for platforms
+- Suggest hashtags
+- Summarize comments
+- Summarize mentions
+- Identify themes
+- Identify potential reputation risks
+- Suggest responses
+- Analyze performance
+- Suggest posting times
+- Detect duplicate content
+- Detect brand inconsistencies
+- Suggest content calendar ideas
+- Summarize creator performance
+- Detect emerging topics
+- Generate content variants
+- Translate content
+
+AI must NEVER independently:
+
+- Publish sensitive content
+- Publish crisis communication
+- Change brand guidelines
+- Change account permissions
+- Modify platform credentials
+- Approve content
+- Make legal conclusions
+- Make regulatory conclusions
+- Identify someone as guilty/fraudulent based only on social content
+- Delete reviews
+- Manipulate reviews
+- Create fake engagement
+- Create fake followers
+- Send deceptive messages
+- Expose private customer/partner information
+
+AI recommendation ≠ approval.
+
+---
+
+# 60. AI CONTENT GUARDRAILS
+
+Before AI-generated content can be published:
+
+- Human review
+- Brand validation
+- Policy validation
+- Required approval
+- Platform validation
+
+For high-risk content:
+
+**Human approval is mandatory.**
+
+---
+
+# 61. SOCIAL ANALYTICS
+
+Create:
+
+### Executive
+
+- Digital presence health
+- Brand reach
+- Engagement
+- Reputation
+- Major trends
+- Major risks
+
+### Marketing
+
+- Campaign social performance
+- Engagement
+- Content performance
+- Audience
+- Attribution references
+
+### Social Team
+
+- Publishing
+- Engagement
+- Response
+- Reviews
+- Account health
+
+### Location
+
+- Local reviews
+- Local engagement
+- Listing health
+- Local content
+
+### Creator
+
+- Creator performance
+- Deliverables
+- Reach
+- Engagement
+- Conversion references
+
+---
+
+# 62. SOCIAL BENCHMARKING
+
+Support internal benchmarking:
+
+- Platform vs platform
+- Month vs month
+- Region vs region
+- Location vs location
+- Content type vs content type
+- Campaign vs campaign
+
+External competitor benchmarking should only use legally and technically permitted public data.
+
+Do not imply access to competitors' private analytics.
+
+---
+
+# 63. TREND DETECTION
+
+Detect:
+
+- Rising topics
+- Rising hashtags
+- Sudden engagement
+- Sudden negative attention
+- New customer concerns
+- New partner concerns
+- Emerging content themes
+- Platform changes
+
+Flag as:
+
+- Informational
+- Attention
+- Opportunity
+- Risk
+
+---
+
+# 64. SOCIAL ALERTS
+
+Create configurable alerts:
+
+- Mention spike
+- Negative review spike
+- Engagement drop
+- Follower anomaly
+- Account failure
+- Publishing failure
+- Authentication expiry
+- Viral post
+- High-risk comment
+- High-risk keyword
+- Listing mismatch
+- Creator deadline
+- Approval overdue
+
+Avoid alert fatigue through thresholds and grouping.
+
+---
+
+# 65. SOCIAL DATA GOVERNANCE
+
+Track:
+
+- Data source
+- Platform
+- Timestamp
+- Sync status
+- Metric definition
+- Data freshness
+- Provider limitations
+
+Do not treat platform metrics as identical across platforms.
+
+---
+
+# 66. DATA RETENTION
+
+Support configurable retention for:
+
+- Social messages
+- Comments
+- Mentions
+- Reviews
+- Analytics snapshots
+- Publishing history
+- Audit
+- Content versions
+
+Respect:
+
+- Privacy
+- Legal requirements
+- Platform policies
+- Legal holds
+
+---
+
+# 67. AUDIT
+
+Audit:
+
+- Account connection
+- Account permission changes
+- Content creation
+- Content edits
+- Approval
+- Publication
+- Cancellation
+- Replies
+- Review responses
+- Brand changes
+- Creator changes
+- Integration changes
+- AI-generated drafts
+- AI-assisted actions
+- Export
+- Administrative changes
+
+---
+
+# 68. INTEGRATIONS
+
+Integrate with:
+
+- Marketing
+- CRM
+- Customer & Partner Communications
+- Customer Support
+- Partners & Suppliers
+- Locations & Branches
+- Sales & Commerce
+- Projects
+- Documents & Knowledge
+- Analytics & BI
+- AI & Automation
+- Administration
+- Audit
+
+External integrations should use secure provider adapters.
+
+---
+
+# 69. EVENTS
+
+Where event architecture exists, support:
+
+- social.account.connected
+- social.account.disconnected
+- social.account.health_changed
+- social.content.created
+- social.content.updated
+- social.content.approved
+- social.content.scheduled
+- social.content.published
+- social.content.failed
+- social.engagement.received
+- social.mention.received
+- social.review.received
+- social.review.responded
+- social.alert.created
+- social.creator.deliverable_due
+
+Events must be idempotent.
+
+---
+
+# 70. SEARCH
+
+Search:
+
+- Social account
+- Platform
+- Content
+- Post
+- Campaign
+- Comment
+- Mention
+- Review
+- Creator
+- Collaboration
+- Location
+- Topic
+- Hashtag
+- Keyword
+
+All search results must respect permissions.
+
+---
+
+# 71. NOTIFICATIONS
+
+Use centralized notifications.
+
+Notify for:
+
+- Approval required
+- Publication success/failure
+- Account issue
+- Mention
+- Review
+- Escalation
+- Creator deadline
+- Presence mismatch
+- Reputation alert
+- Security warning
+
+---
+
+# 72. REPORTING
+
+Support:
+
+- Daily social report
+- Weekly social report
+- Monthly social report
+- Platform report
+- Content report
+- Reputation report
+- Location report
+- Creator report
+- Campaign social report
+
+Reports should be exportable according to permission.
+
+---
+
+# 73. DATA MODEL
+
+Use/reuse relational entities such as:
+
+- SocialAccount
+- SocialPlatform
+- SocialAccountConnection
+- SocialAccountPermission
+- SocialAccountHealth
+- SocialContent
+- SocialContentVersion
+- SocialMediaAsset
+- SocialPublication
+- SocialPublicationEvent
+- SocialEngagement
+- SocialComment
+- SocialMessageReference
+- SocialMention
+- SocialReview
+- SocialReviewResponse
+- SocialListeningTopic
+- SocialListeningEvent
+- SocialAlert
+- DigitalPresenceProfile
+- DigitalListing
+- PresenceIssue
+- Creator
+- CreatorRelationship
+- CreatorCollaboration
+- CreatorDeliverable
+- SocialApproval
+- SocialAuditEvent
+- SocialAnalyticsSnapshot
+
+Reuse:
+
+- Organization
+- User
+- Employee
+- Customer
+- Partner
+- Location
+- Campaign
+- Project
+- Document
+- Notification
+- Task
+- Audit
+
+Do not duplicate master records.
+
+---
+
+# 74. IDENTIFIERS
+
+Use stable IDs:
+
+- Social Account ID
+- Content ID
+- Publication ID
+- Engagement ID
+- Mention ID
+- Review ID
+- Listening Topic ID
+- Creator ID
+- Collaboration ID
+- Presence Profile ID
+- Listing ID
+
+---
+
+# 75. API DESIGN
+
+Use the centralized API architecture.
+
+Provide secure APIs for:
+
+- Accounts
+- Content
+- Publishing
+- Engagement
+- Reviews
+- Mentions
+- Listening
+- Digital Presence
+- Creators
+- Collaborations
+- Analytics
+- Approvals
+- Administration
+
+Enforce server-side authorization.
+
+---
+
+# 76. PLATFORM RATE LIMITS
+
+Respect external platform:
+
+- Rate limits
+- API restrictions
+- Content restrictions
+- Authentication requirements
+- Publishing restrictions
+- Webhook rules
+
+Do not build automation that violates platform policies.
+
+---
+
+# 77. PLATFORM API FAILURE
+
+If an external platform is unavailable:
+
+- Preserve local record
+- Mark synchronization status
+- Do not falsely report success
+- Retry safely
+- Notify administrators if necessary
+- Prevent duplicate publishing
+- Record provider error
+
+---
+
+# 78. SOCIAL PRESENCE DATA QUALITY
+
+Create automated checks for:
+
+- Duplicate accounts
+- Duplicate listings
+- Incorrect URLs
+- Missing profile information
+- Outdated hours
+- Broken links
+- Incorrect phone
+- Incorrect address
+- Missing verification
+- Stale content
+- Expired assets
+
+---
+
+# 79. CONTENT SAFETY
+
+Before publishing, validate:
+
+- Required disclosures
+- Copyright/asset permissions where tracked
+- Brand rules
+- Sensitive information
+- Personal information
+- Unsupported claims
+- Restricted content
+- Legal review requirements
+
+Do not claim the system can guarantee legal compliance.
+
+Provide configurable governance controls.
+
+---
+
+# 80. SOCIAL COMMERCE INTEGRATION
+
+Where Click supports social commerce:
+
+Social content
+
+→ Product/service reference
+
+→ Click commerce page
+
+→ Customer interaction
+
+→ Commerce transaction
+
+Sales & Commerce remains the source of truth for:
+
+- Product
+- Pricing
+- Order
+- Discount
+- Transaction
+
+Social Media & Presence manages the social presentation and traffic source.
+
+---
+
+# 81. SOCIAL-TO-SUPPORT FLOW
+
+Example:
+
+Customer comments:
+
+> "My order has not arrived."
+
+Workflow:
+
+Social interaction
+
+→ Identify customer where permitted
+
+→ Link order if authorized
+
+→ Create/link support case
+
+→ Customer Support handles resolution
+
+→ Communication system handles direct follow-up
+
+→ Social system records social interaction outcome
+
+Do not resolve the support case solely by changing a social status.
+
+---
+
+# 82. SOCIAL-TO-CRM FLOW
+
+Example:
+
+Public interaction indicates a potential customer.
+
+Workflow:
+
+Social interaction
+
+→ Qualification
+
+→ CRM lead/contact where appropriate
+
+→ Sales handles opportunity
+
+Social system retains the source interaction.
+
+Do not create a duplicate customer master.
+
+---
+
+# 83. SOCIAL-TO-MARKETING FLOW
+
+Marketing campaign:
+
+→ Campaign reference
+
+→ Social content
+
+→ Publishing
+
+→ Engagement
+
+→ Performance
+
+→ Marketing attribution
+
+Marketing remains the campaign source of truth.
+
+---
+
+# 84. SOCIAL-TO-PARTNER FLOW
+
+Partner collaboration:
+
+→ Partner record
+
+→ Collaboration
+
+→ Content
+
+→ Approval
+
+→ Publication
+
+→ Performance
+
+Partner relationship remains in Partners & Suppliers.
+
+---
+
+# 85. SOCIAL-TO-LOCATION FLOW
+
+Location:
+
+→ Approved location data
+
+→ Digital listings
+
+→ Social location profile
+
+→ Local content
+
+→ Reviews
+
+→ Local reputation
+
+Locations & Branches remains the source of truth for location data.
+
+---
+
+# 86. SECURITY TESTING
+
+Test unauthorized access through:
+
+- Direct URL
+- API
+- Search
+- Export
+- AI
+- Notifications
+- Saved views
+- Analytics
+- Social account controls
+
+Verify that unauthorized users cannot:
+
+- Publish
+- Reply
+- Access credentials
+- See restricted accounts
+- See private communications
+- Export restricted data
+- Approve content
+
+---
+
+# 87. MOBILE
+
+Optimize mobile workflows for:
+
+- Social inbox
+- Approvals
+- Content review
+- Publishing
+- Comments
+- Mentions
+- Reviews
+- Alerts
+- Account health
+
+---
+
+# 88. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible forms
+- Accessible calendars
+- Accessible tables
+- Focus states
+- Labels
+- Contrast
+- Non-color-only statuses
+
+---
+
+# 89. PERFORMANCE
+
+Optimize for:
+
+- Large content libraries
+- Large engagement volumes
+- Large analytics datasets
+- Multiple social accounts
+- Multiple organizations
+- Large media
+- Provider synchronization
+- Background jobs
+- Webhooks
+
+Use pagination, caching, queues and lazy loading where appropriate.
+
+---
+
+# 90. LOADING / EMPTY / ERROR STATES
+
+Every major page must include:
+
+- Loading
+- Skeleton
+- Empty
+- Error
+- Retry
+- Permission denied
+- Provider unavailable
+- Authentication expired
+- Publishing failure
+- Partial synchronization
+
+Never display misleading blank states.
+
+---
+
+# 91. SEED DATA
+
+Create realistic development/test data:
+
+### Accounts
+
+- Multiple platforms
+- Multiple brands
+- Multiple locations
+- Healthy account
+- Expired account
+- Warning account
+
+### Content
+
+- Draft
+- Review
+- Approved
+- Scheduled
+- Published
+- Failed
+- Archived
+
+### Engagement
+
+- Comments
+- Mentions
+- Reviews
+- Replies
+- Escalations
+
+### Creators
+
+- Prospects
+- Active collaborations
+- Completed collaborations
+- Overdue deliverables
+
+### Presence
+
+- Correct listing
+- Incorrect listing
+- Duplicate listing
+- Missing information
+
+---
+
+# 92. TESTING
+
+Test:
+
+### Content
+
+Create
+
+→ Edit
+
+→ Review
+
+→ Approve
+
+→ Schedule
+
+→ Publish
+
+→ Monitor
+
+→ Archive
+
+### Engagement
+
+Receive
+
+→ Assign
+
+→ Respond
+
+→ Escalate
+
+→ Resolve
+
+### Reputation
+
+Review
+
+→ Analyze
+
+→ Respond
+
+→ Escalate if required
+
+### Presence
+
+Location Master
+
+→ Listing
+
+→ Compare
+
+→ Detect mismatch
+
+→ Correct
+
+→ Verify
+
+### Creator
+
+Creator
+
+→ Collaboration
+
+→ Deliverable
+
+→ Review
+
+→ Publish
+
+→ Performance
+
+→ Close
+
+---
+
+# 93. FINAL ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Social accounts work
+- Account permissions work
+- Account health works
+- Content library works
+- Content calendar works
+- Approval works
+- Scheduling works
+- Publishing works
+- Failed publishing works
+- Social inbox works
+- Comments work
+- Mentions work
+- Reviews work
+- Reputation monitoring works
+- Social listening works
+- Digital listings work
+- Presence consistency works
+- Creator management works
+- Collaboration tracking works
+- Analytics work
+- AI assistance works with guardrails
+- Crisis workflows work
+- Search works
+- Notifications work
+- Audit works
+- Permissions work
+- Cross-organization isolation works
+- Mobile works
+- Accessibility works
+- Existing Marketing/CRM/Communications/Support/Analytics modules remain functional
+
+---
+
+# 94. FINAL SOURCE-OF-TRUTH ARCHITECTURE
+
+Use this model:
+
+**Identity & Access**
+→ Users, authentication, roles, permissions
+
+**Locations & Branches**
+→ Location and official location master data
+
+**CRM**
+→ Customer relationship
+
+**Partners & Suppliers**
+→ Partner relationship
+
+**Marketing**
+→ Marketing strategy, campaigns, audiences, attribution
+
+**Customer & Partner Communications**
+→ Direct customer/partner communications
+
+**Customer Support**
+→ Cases and resolution
+
+**Sales & Commerce**
+→ Products, pricing, orders, transactions
+
+**Social Media & Digital Presence**
+→ Social accounts, content publishing, social engagement, social listening, reviews, digital presence, creators/collaborations and social operational analytics
+
+**Analytics & BI**
+→ Certified enterprise analytics and governed metrics
+
+**Finance**
+→ Accounting and official financial records
+
+**Documents & Knowledge**
+→ Central documents and knowledge
+
+**AI & Automation**
+→ AI and automation infrastructure
+
+**Administration**
+→ Global configuration and governance
+
+**Audit**
+→ Independent audit governance
+
+---
+
+# 95. CRITICAL CLICK BUSINESS RULES
+
+1. Click's social account is not the same as an employee's personal account.
+2. A creator is not automatically an employee.
+3. A creator is not automatically a partner.
+4. A creator is not automatically a supplier.
+5. A partner collaboration does not change partner ownership.
+6. A social interaction does not automatically create a customer.
+7. A social comment does not automatically create a support case.
+8. A social campaign does not replace a Marketing campaign.
+9. Social content does not replace product/catalog data.
+10. Social analytics does not replace enterprise Analytics & BI.
+11. Social engagement does not equal revenue.
+12. Likes do not equal customers.
+13. Reach does not equal conversion.
+14. Impressions do not equal unique people unless defined by the platform.
+15. Sentiment is an analytical signal, not objective truth.
+16. AI-generated content is not automatically approved.
+17. AI recommendation is not authorization.
+18. External platform data must be treated according to its provider's definitions.
+19. Do not invent platform metrics that are unavailable.
+20. Do not fake reviews, followers, engagement, comments, ratings or social proof.
+21. Do not manipulate reputation through deceptive practices.
+22. Sponsored content must be appropriately identified where required.
+23. Customer privacy must be protected.
+24. Partner commercial information must be protected.
+25. Internal notes must never become public posts.
+26. Social account credentials must never be exposed.
+27. Publishing must respect approval rules.
+28. Crisis communication requires appropriate authorization.
+29. Location data comes from Locations & Branches.
+30. Campaign data comes from Marketing.
+31. Customer relationship data comes from CRM.
+32. Partner relationship data comes from Partners & Suppliers.
+33. Financial data comes from Finance.
+34. Support cases come from Customer Support.
+35. Social Media & Digital Presence manages the external digital presence, not every business process behind it.
+
+---
+
+# 96. FINAL OPERATING MODEL
+
+Build the complete operating model:
+
+**BRAND**
+
+↓
+
+**DIGITAL PRESENCE**
+
+↓
+
+**SOCIAL ACCOUNTS**
+
+↓
+
+**CONTENT STRATEGY**
+
+↓
+
+**CONTENT**
+
+↓
+
+**REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**SCHEDULING**
+
+↓
+
+**PUBLISHING**
+
+↓
+
+**ENGAGEMENT**
+
+↓
+
+**COMMUNITY**
+
+↓
+
+**MENTIONS / REVIEWS / LISTENING**
+
+↓
+
+**REPUTATION**
+
+↓
+
+**ESCALATION**
+
+↓
+
+**BUSINESS ACTION**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**INSIGHT**
+
+↓
+
+**IMPROVEMENT**
+
+---
+
+# 97. FINAL ARCHITECTURE PRINCIPLE
+
+The module must follow:
+
+**BRAND → PRESENCE → ACCOUNTS → CONTENT → APPROVAL → PUBLISH → ENGAGE → LISTEN → RESPOND → ESCALATE → REPUTATION → ANALYZE → IMPROVE**
+
+Build this as an enterprise-grade **Social Media & Digital Presence operating system**, not a simple social-media scheduler.
+
+It must be scalable for Click's future growth across:
+
+- Customer App
+- Partner App
+- Business OS
+- Marketplace
+- Food
+- Ride
+- Services
+- Hotels
+- Travel
+- Shows
+- Shop
+- Pharmacy
+- Parcel
+- Local businesses
+- Physical locations
+- Partners
+- Creators
+- Communities
+- Future Click businesses
+
+Preserve the existing Business OS architecture and shared platform services. Do not duplicate existing systems. Build the module so that every social interaction, publication, reputation event and digital-presence change has a clear owner, business context, permission model, audit trail and source-of-truth relationship.

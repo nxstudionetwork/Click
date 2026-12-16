@@ -1,0 +1,2993 @@
+# BUSINESS OS — CLICK REVENUE & COMMISSION MANAGEMENT
+## COMPLETE ENTERPRISE MODULE — PRODUCTION-READY SPECIFICATION
+
+Build the **Revenue & Commission Management** module for Click Business OS as a complete enterprise-grade commercial revenue, commission, fee, incentive, earning and attribution management system.
+
+This is **NOT** a simple revenue dashboard, commission calculator, partner payout page, or finance report.
+
+It must manage the commercial logic behind how Click earns money and how partners/service providers/other eligible parties earn money from Click-enabled transactions.
+
+The module must support:
+
+- revenue streams
+- commercial models
+- revenue rules
+- commission plans
+- commission rules
+- partner earnings
+- platform fees
+- service fees
+- marketplace commissions
+- referral commissions
+- affiliate commissions
+- incentive programs
+- performance-based commissions
+- tiered commissions
+- fixed commissions
+- percentage commissions
+- hybrid commission models
+- revenue attribution
+- transaction-level earnings
+- settlement references
+- adjustments
+- reversals
+- clawbacks
+- disputes
+- commission statements
+- partner earnings statements
+- revenue analytics
+- commission analytics
+- profitability references
+- commercial reconciliation
+- revenue forecasting
+- commission forecasting
+- approval workflows
+- audit
+- AI-assisted revenue analysis
+- fraud/risk controls
+
+The module must be designed for Click as a **platform/marketplace/mediator/ecosystem**, while also supporting cases where Click explicitly operates or owns a service.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before coding, inspect the complete existing system.
+
+Inspect:
+
+- frontend
+- backend
+- database/schema
+- routing
+- authentication
+- identity
+- organizations
+- users
+- customers
+- partners
+- suppliers
+- employees
+- roles
+- permissions
+- Finance
+- Billing & Subscription
+- Sales & Commerce
+- CRM
+- Payments
+- Orders
+- Bookings
+- Services
+- Procurement
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Loyalty
+- Marketing
+- Ads
+- Support
+- Trust/Safety/Fraud
+- Contracts
+- Projects
+- Analytics & BI
+- Communications
+- Documents
+- AI
+- Automation
+- workflows
+- approvals
+- audit
+- notifications
+- APIs
+- webhooks
+- jobs/queues
+- existing commission/revenue/settlement logic
+- pricing
+- discounts
+- payment gateway integrations
+- reusable components
+- design system
+- environment/configuration
+
+Do not assume any existing capability is absent.
+
+If an existing revenue, commission, fee, settlement, payment, billing or finance capability already exists, **reuse and extend it instead of creating a competing system**.
+
+Do not create duplicate:
+
+- customer records
+- partner records
+- supplier records
+- transactions
+- orders
+- payments
+- invoices
+- accounting entries
+- subscriptions
+- products
+- pricing
+- commission calculations
+- settlement records
+- authentication
+- permissions
+- approval engines
+- audit engines
+- analytics engines
+
+---
+
+# 2. PURPOSE OF THE MODULE
+
+Revenue & Commission Management answers:
+
+### Revenue side
+
+- How does Click earn money?
+- From which commercial model?
+- From which product/service/category?
+- From which customer transaction?
+- From which partner?
+- From which channel?
+- From which location?
+- From which agreement?
+- At what rate?
+- Under what commercial rule?
+- How much is gross commercial value?
+- How much belongs to the partner?
+- How much belongs to Click?
+- What fees apply?
+- What discounts affect the transaction?
+- What refunds/reversals affect revenue?
+- What costs are associated?
+- What is the expected commercial contribution?
+
+### Commission side
+
+- How much should a partner earn?
+- Which commission rule applies?
+- What is the commission basis?
+- Is it percentage or fixed?
+- Is it tiered?
+- Is it category-specific?
+- Is it location-specific?
+- Is it volume-based?
+- Is it promotion-specific?
+- Is it partner-specific?
+- Is there a minimum/maximum?
+- Are incentives applicable?
+- Are clawbacks applicable?
+- Has it been approved?
+- Has it been settled?
+- Is it disputed?
+
+---
+
+# 3. CRITICAL DOMAIN BOUNDARIES
+
+This is one of the most important parts of the architecture.
+
+## Revenue & Commission Management owns:
+
+- revenue streams
+- commercial earning models
+- revenue rules
+- fee rules
+- commission plans
+- commission rules
+- commission calculations
+- partner earning calculations
+- incentive calculations
+- attribution
+- revenue allocation references
+- commission statements
+- earning statements
+- commission adjustments
+- commission reversals
+- clawbacks
+- commission disputes
+- commercial reconciliation references
+- revenue/commission forecasting
+- commercial earning analytics
+- rule versioning
+- commission configuration
+- commercial approval workflow
+
+## Finance owns:
+
+- accounting ledger
+- journal entries
+- official revenue recognition
+- accounts payable
+- accounts receivable
+- tax accounting
+- financial settlement
+- bank reconciliation
+- official financial statements
+- accounting close
+- accounting treatment
+- official payment/settlement accounting
+
+Revenue & Commission Management provides the **commercial calculation and attribution layer**.
+
+Finance determines the **official accounting treatment**.
+
+---
+
+# 4. SALES & COMMERCE BOUNDARY
+
+Sales & Commerce owns:
+
+- products
+- services
+- pricing
+- quotes
+- orders
+- commercial transactions
+- discounts
+- promotions
+- sales lifecycle
+
+Revenue & Commission Management consumes those commercial events and determines:
+
+- Click earnings
+- partner earnings
+- commissions
+- platform fees
+- service fees
+- incentive amounts
+- attribution
+
+Do not duplicate the order or transaction as a separate commercial source.
+
+---
+
+# 5. BILLING BOUNDARY
+
+Billing & Subscription Management owns:
+
+- subscription billing
+- recurring invoices
+- billing cycles
+- subscription charges
+- usage billing
+- dunning
+- billing lifecycle
+
+Revenue & Commission Management consumes approved billing/commercial events to calculate applicable:
+
+- Click revenue references
+- partner commissions
+- platform fees
+- recurring revenue attribution
+- subscription-related commissions
+
+Billing ≠ Revenue Recognition.
+
+Commission ≠ Billing.
+
+---
+
+# 6. PAYMENT BOUNDARY
+
+Payment systems own:
+
+- payment authorization
+- payment capture
+- payment status
+- payment processing
+- refunds
+- gateway interaction
+- payment settlement
+
+Revenue & Commission Management consumes payment/transaction status where needed.
+
+A payment being successful does not automatically mean:
+
+**revenue = recognized revenue**
+
+Finance determines accounting treatment.
+
+---
+
+# 7. PARTNER BOUNDARY
+
+Partners & Suppliers owns:
+
+- partner organization
+- partner relationship
+- partner onboarding
+- partner qualification
+- partner commercial relationship
+- partner contracts
+- partner risk
+- partner performance
+
+Revenue & Commission Management owns:
+
+- partner commission rules
+- partner earnings calculations
+- incentive calculations
+- earning statements
+- commission adjustments
+- commission disputes
+
+Do not duplicate the partner master.
+
+---
+
+# 8. CORE CLICK COMMERCIAL MODEL
+
+Every transaction must explicitly identify the commercial relationship.
+
+Possible models:
+
+### Marketplace / Mediator
+
+Customer buys from partner through Click.
+
+Click may earn:
+
+- commission
+- platform fee
+- service fee
+- advertising fee
+- transaction fee
+
+Partner receives the applicable partner amount.
+
+### Click-Owned
+
+Click owns the commercial transaction.
+
+Click may retain the applicable revenue and bear associated costs.
+
+### Click-Operated
+
+Click operates the service but may use external partners/providers.
+
+Revenue and cost allocation must be explicit.
+
+### Partner-Provided
+
+Partner provides the service/product.
+
+Click earns the agreed commercial fee/commission.
+
+### Commission-Based
+
+Click earns a commission based on defined transaction value.
+
+### Platform Fee
+
+Click earns a fixed or percentage platform fee.
+
+### Subscription
+
+Customer or partner pays recurring fees.
+
+### Advertising
+
+Advertiser pays Click for advertising.
+
+### Referral / Affiliate
+
+Click or partner receives a referral commission.
+
+### Hybrid
+
+Multiple revenue/commission rules apply to the same commercial relationship.
+
+Do not infer the model from transaction type alone.
+
+---
+
+# 9. CRITICAL FINANCIAL DISTINCTIONS
+
+The UI and database must clearly distinguish:
+
+**Transaction Value**
+
+**GTV / GMV where applicable**
+
+**Gross Customer Charge**
+
+**Discount**
+
+**Tax**
+
+**Refund**
+
+**Partner/Seller Amount**
+
+**Commission**
+
+**Platform Fee**
+
+**Service Fee**
+
+**Advertising Fee**
+
+**Referral Fee**
+
+**Gateway Fee**
+
+**Other Costs**
+
+**Partner Earnings**
+
+**Click Commercial Earnings**
+
+**Net Commercial Amount**
+
+**Accounting Revenue**
+
+**Recognized Revenue**
+
+These are not interchangeable.
+
+Never label the entire customer payment as Click revenue automatically.
+
+---
+
+# 10. MAIN NAVIGATION
+
+Create a professional enterprise navigation.
+
+## Revenue & Commission
+
+### Overview
+- Revenue Home
+- Revenue Command Center
+- Commercial Pulse
+- Revenue Alerts
+- Earnings Overview
+
+### Revenue
+- Revenue Streams
+- Revenue Rules
+- Revenue Sources
+- Revenue Attribution
+- Revenue Allocation
+- Revenue Events
+- Revenue Adjustments
+
+### Commissions
+- Commission Plans
+- Commission Rules
+- Commission Tiers
+- Partner Commissions
+- Referral Commissions
+- Affiliate Commissions
+- Incentives
+- Bonuses
+- Commission Adjustments
+- Clawbacks
+
+### Partner Earnings
+- Partner Earnings
+- Earnings Statements
+- Commission Statements
+- Earnings History
+- Pending Earnings
+- Disputed Earnings
+
+### Reconciliation
+- Commercial Reconciliation
+- Commission Reconciliation
+- Payment Reconciliation Reference
+- Finance Reconciliation Reference
+- Settlement Reconciliation
+
+### Analytics
+- Revenue Analytics
+- Commission Analytics
+- Partner Earnings Analytics
+- Revenue by Product
+- Revenue by Service
+- Revenue by Partner
+- Revenue by Location
+- Revenue by Channel
+- Revenue by Commercial Model
+- Profitability References
+- Forecasting
+
+### Administration
+- Revenue Configuration
+- Commission Configuration
+- Rule Versioning
+- Approval Rules
+- Calculation Policies
+- Statements
+- Notifications
+- Integration Settings
+- Audit
+
+---
+
+# 11. REVENUE HOME
+
+Create a Revenue Command Center.
+
+Show:
+
+### Commercial Pulse
+
+- transaction value
+- gross commercial value
+- Click commercial earnings
+- partner earnings
+- commissions
+- platform fees
+- service fees
+- advertising revenue
+- referral revenue
+- subscription revenue
+- refunds
+- reversals
+- adjustments
+- commercial contribution references
+
+Do not call these all accounting revenue.
+
+Clearly label the metric definitions.
+
+---
+
+# 12. REVENUE STREAMS
+
+Create configurable revenue streams.
+
+Examples:
+
+- marketplace commission
+- platform fee
+- service fee
+- delivery fee
+- booking fee
+- subscription
+- partner subscription
+- advertising
+- sponsored marketplace
+- referral
+- affiliate
+- API usage
+- transaction fee
+- enterprise platform fee
+- premium service
+- membership
+- licensing
+- other approved commercial revenue
+
+Each revenue stream should contain:
+
+- Revenue Stream ID
+- Name
+- Description
+- Commercial Model
+- Revenue Owner
+- Applicable Product/Service
+- Applicable Partner
+- Applicable Customer Segment
+- Applicable Channel
+- Applicable Geography
+- Rule
+- Currency
+- Effective Date
+- Expiry Date
+- Status
+- Approval
+- Version
+- Audit History
+
+---
+
+# 13. REVENUE RULES
+
+Support rules based on:
+
+- percentage
+- fixed amount
+- tier
+- volume
+- transaction value
+- quantity
+- usage
+- subscription
+- category
+- service
+- partner
+- location
+- channel
+- customer segment
+- time period
+- contract
+- campaign
+- promotion
+- membership
+- business tier
+
+Example:
+
+Partner Category A:
+
+0–₹50,000 → 8%
+
+₹50,001–₹2,00,000 → 10%
+
+₹2,00,000+ → 12%
+
+The rule must be versioned and auditable.
+
+---
+
+# 14. COMMISSION PLAN
+
+Create a first-class Commission Plan object.
+
+Fields:
+
+- Commission Plan ID
+- Name
+- Description
+- Partner Type
+- Partner
+- Service/Product
+- Category
+- Location
+- Commercial Model
+- Commission Basis
+- Commission Rate
+- Fixed Amount
+- Tier Structure
+- Minimum
+- Maximum
+- Effective Date
+- Expiry Date
+- Incentive Rules
+- Clawback Rules
+- Approval Status
+- Version
+- Created By
+- Approved By
+- Audit History
+
+---
+
+# 15. COMMISSION BASIS
+
+Support:
+
+### Gross Transaction Value
+
+Commission based on total transaction value.
+
+### Net Transaction Value
+
+Commission after defined deductions.
+
+### Excluding Tax
+
+Commission calculated after removing applicable tax.
+
+### After Discount
+
+Commission based on discounted value.
+
+### Quantity
+
+Commission per item/unit.
+
+### Usage
+
+Commission based on usage.
+
+### Fixed
+
+Fixed amount per transaction.
+
+### Hybrid
+
+Combination of percentage + fixed.
+
+The calculation basis must be explicitly stored.
+
+Never assume the basis.
+
+---
+
+# 16. COMMISSION CALCULATION
+
+Example:
+
+Customer Transaction:
+
+₹1,000
+
+Tax:
+
+₹180
+
+Discount:
+
+₹100
+
+Commission basis:
+
+Net excluding tax
+
+Commission rate:
+
+10%
+
+Commission:
+
+₹72
+
+Do not hard-code this example.
+
+The actual calculation engine must use the configured commercial rule.
+
+---
+
+# 17. COMMISSION TIERS
+
+Support:
+
+- transaction tiers
+- volume tiers
+- monthly tiers
+- quarterly tiers
+- annual tiers
+- category tiers
+- partner performance tiers
+- geographic tiers
+- service tiers
+
+Support:
+
+### Progressive tiers
+
+Each tier applies only to its portion.
+
+### Flat tier
+
+The final tier rate applies to the entire qualifying amount.
+
+This distinction must be configurable.
+
+---
+
+# 18. FIXED COMMISSION
+
+Support:
+
+- fixed per transaction
+- fixed per booking
+- fixed per item
+- fixed per service
+- fixed per referral
+- fixed per successful lead
+- fixed per completed service
+
+Do not confuse fixed commission with fixed platform fee.
+
+---
+
+# 19. HYBRID COMMISSION
+
+Example:
+
+₹20 fixed
+
++
+
+5% transaction commission
+
+Support configurable hybrid rules.
+
+---
+
+# 20. MINIMUM / MAXIMUM COMMISSION
+
+Support:
+
+- minimum commission
+- maximum commission
+- minimum transaction value
+- maximum eligible transaction value
+
+Rules must clearly define whether caps apply:
+
+- per transaction
+- per partner
+- per period
+- per category
+- per campaign
+
+---
+
+# 21. PARTNER EARNINGS
+
+Partner earnings should be calculated transparently.
+
+Example:
+
+Customer Charge
+
+₹1,000
+
+Less:
+
+Tax
+
+₹180
+
+Discount
+
+₹100
+
+Click Commission
+
+₹72
+
+Other approved deductions
+
+₹20
+
+Partner Earnings
+
+₹628
+
+This is only an illustrative structure.
+
+Actual calculations must follow the commercial agreement.
+
+---
+
+# 22. COMMISSION STATEMENT
+
+Create partner-facing/internal commission statements.
+
+Include:
+
+- statement ID
+- partner
+- period
+- transactions
+- gross transaction value
+- eligible value
+- commission rate
+- commission
+- incentives
+- adjustments
+- reversals
+- clawbacks
+- refunds
+- net earnings
+- pending amount
+- settled amount
+- disputes
+- references
+
+---
+
+# 23. EARNING STATUS
+
+Support:
+
+- Pending
+- Calculated
+- Under Review
+- Approved
+- Ready for Settlement
+- Settled
+- Partially Settled
+- Disputed
+- Reversed
+- Clawed Back
+- Cancelled
+
+Do not overwrite historical earning states.
+
+---
+
+# 24. SETTLEMENT BOUNDARY
+
+Revenue & Commission Management calculates commercial earnings.
+
+Finance/Settlement systems handle official payment and accounting settlement.
+
+Flow:
+
+**TRANSACTION → COMMERCIAL CALCULATION → COMMISSION → APPROVAL → SETTLEMENT INSTRUCTION → PAYMENT/SETTLEMENT → FINANCE POSTING**
+
+Do not mark an earning as "Paid" merely because a commission calculation was completed.
+
+---
+
+# 25. COMMISSION ADJUSTMENTS
+
+Support:
+
+- manual correction
+- pricing correction
+- transaction correction
+- customer refund
+- partner dispute
+- system correction
+- contract correction
+- promotional adjustment
+
+Every adjustment requires:
+
+- reason
+- amount
+- source
+- affected transaction
+- affected partner
+- user
+- approval where required
+- timestamp
+- audit trail
+
+---
+
+# 26. REVERSALS
+
+Support reversal when:
+
+- transaction cancelled
+- order refunded
+- booking cancelled
+- service failed
+- fraud confirmed
+- duplicate commission
+- incorrect commission
+- contract changed
+
+Never delete the original commission.
+
+Create:
+
+**Original Commission → Reversal → Corrected Commission**
+
+---
+
+# 27. CLAWBACKS
+
+Support clawback rules.
+
+Examples:
+
+- refund after commission
+- cancellation after commission
+- fraud
+- chargeback
+- failed service
+- partner breach
+- duplicate payout
+- invalid referral
+- promotional abuse
+
+Clawback must identify:
+
+- original earning
+- clawback reason
+- clawback amount
+- affected period
+- approval
+- partner notification
+- settlement impact
+
+---
+
+# 28. REFUNDS & COMMISSIONS
+
+A customer refund may affect partner earnings.
+
+But:
+
+**Refund ≠ automatic commission reversal**
+
+The configured commercial agreement determines the impact.
+
+Support:
+
+- full reversal
+- partial reversal
+- no reversal
+- proportional reversal
+- delayed clawback
+
+Make the rule explicit.
+
+---
+
+# 29. CANCELLATIONS
+
+Support commercial impact for:
+
+- customer cancellation
+- partner cancellation
+- provider cancellation
+- no-show
+- service failure
+- partial completion
+
+Do not assume every cancellation produces the same commission result.
+
+---
+
+# 30. DISPUTES
+
+Create commission disputes.
+
+Types:
+
+- incorrect rate
+- incorrect transaction
+- missing commission
+- incorrect deduction
+- incorrect refund adjustment
+- incorrect clawback
+- duplicate commission
+- missing incentive
+- contract mismatch
+
+Workflow:
+
+**DISPUTE → REVIEW → EVIDENCE → DECISION → ADJUSTMENT → APPROVAL → RESOLUTION**
+
+---
+
+# 31. REVENUE ATTRIBUTION
+
+Support attribution by:
+
+- customer
+- transaction
+- product
+- service
+- category
+- partner
+- channel
+- location
+- business unit
+- commercial model
+- campaign
+- booking
+- subscription
+- advertisement
+- referral
+- API
+- enterprise contract
+
+Every revenue event should have traceable origin.
+
+---
+
+# 32. REVENUE EVENT
+
+Create a standardized revenue/commercial event.
+
+Fields:
+
+- Revenue Event ID
+- Source Transaction
+- Customer
+- Partner
+- Product/Service
+- Commercial Model
+- Revenue Stream
+- Gross Value
+- Discounts
+- Tax
+- Refunds
+- Commission
+- Fees
+- Click Earnings
+- Partner Earnings
+- Currency
+- Event Date
+- Effective Date
+- Status
+- Finance Reference
+- Billing Reference
+- Payment Reference
+- Contract Reference
+- Audit Reference
+
+---
+
+# 33. REVENUE ALLOCATION
+
+Support allocation where a transaction contains multiple earning components.
+
+Example:
+
+Customer pays:
+
+₹10,000
+
+Allocation:
+
+Partner: ₹8,000
+
+Click Commission: ₹1,200
+
+Platform Fee: ₹500
+
+Other Fee: ₹300
+
+Tax treatment must remain separately identified.
+
+Do not assume these components are accounting revenue.
+
+---
+
+# 34. MULTI-PARTY TRANSACTIONS
+
+Click may facilitate transactions involving:
+
+- customer
+- partner
+- service provider
+- merchant
+- carrier
+- affiliate
+- advertiser
+- Click
+
+Support multi-party commercial allocation.
+
+Every party must have an explicit role.
+
+---
+
+# 35. MARKETPLACE COMMISSION
+
+Support:
+
+**Customer → Click Platform → Partner**
+
+Calculate:
+
+- transaction value
+- eligible value
+- partner amount
+- Click commission
+- platform fee
+- taxes
+- refunds
+- adjustments
+- settlement reference
+
+Do not classify the entire customer payment as Click revenue automatically.
+
+---
+
+# 36. REFERRAL COMMISSION
+
+Support:
+
+- referral source
+- referred customer
+- qualifying event
+- commission rule
+- qualification period
+- commission amount
+- fraud validation
+- approval
+- clawback
+
+Example:
+
+Referral created → Customer registers → Customer completes qualifying transaction → Commission becomes eligible.
+
+Registration alone does not necessarily mean commission is earned.
+
+---
+
+# 37. AFFILIATE COMMISSION
+
+Support:
+
+- affiliate
+- campaign
+- tracking reference
+- attribution
+- qualifying action
+- commission
+- reversal
+- fraud check
+- payout reference
+
+Prevent duplicate attribution.
+
+---
+
+# 38. INCENTIVES & BONUSES
+
+Support:
+
+- volume incentives
+- performance bonuses
+- milestone bonuses
+- growth incentives
+- seasonal incentives
+- category incentives
+- location incentives
+- new partner incentives
+- retention incentives
+
+Incentive rules must be versioned.
+
+---
+
+# 39. PARTNER PERFORMANCE INCENTIVES
+
+Example:
+
+Monthly completed transactions:
+
+0–100 → 0%
+
+101–500 → +1%
+
+501–1,000 → +2%
+
+1,000+ → +3%
+
+Clearly distinguish:
+
+**Base Commission**
+
+from
+
+**Performance Incentive**
+
+from
+
+**Bonus**
+
+---
+
+# 40. PROMOTION-FUNDED COMMISSIONS
+
+Support:
+
+- Click-funded
+- Partner-funded
+- Shared-funded
+- Advertiser-funded
+- Campaign-funded
+
+Do not assume the discount or incentive is paid by Click.
+
+Funding responsibility must be stored.
+
+---
+
+# 41. COMMISSION CONTRACT INTEGRATION
+
+Commission rules may originate from:
+
+- partner agreement
+- supplier agreement
+- commercial agreement
+- campaign agreement
+- enterprise contract
+
+Contract Management remains the legal source of truth.
+
+Revenue & Commission Management consumes approved commercial terms.
+
+---
+
+# 42. RULE VERSIONING
+
+Never overwrite historical commission rules.
+
+Example:
+
+Partner A:
+
+01 Jan–30 Jun:
+
+8%
+
+01 Jul–31 Dec:
+
+10%
+
+Historical transactions must continue to reference the applicable version.
+
+---
+
+# 43. EFFECTIVE-DATE ENGINE
+
+Commission rules must support:
+
+- effective date
+- expiry date
+- timezone
+- region
+- partner
+- service
+- category
+- channel
+
+At calculation time, determine the correct rule based on transaction context and effective date.
+
+---
+
+# 44. COMMISSION PRIORITY
+
+If multiple rules apply, use an explicit priority model.
+
+Example:
+
+1. Contract-specific
+2. Partner-specific
+3. Service-specific
+4. Category-specific
+5. Location-specific
+6. Channel-specific
+7. Default
+
+Do not silently choose a rule.
+
+Conflicts must be detected and resolved through configured precedence or approval.
+
+---
+
+# 45. COMMISSION SIMULATOR
+
+Build a powerful commission simulator.
+
+Allow authorized users to enter:
+
+- partner
+- product/service
+- transaction value
+- category
+- location
+- channel
+- customer segment
+- date
+- promotion
+- discount
+- tax treatment reference
+
+Then show:
+
+- applicable rule
+- rule version
+- commission basis
+- calculation
+- Click earnings
+- partner earnings
+- incentives
+- deductions
+- final result
+
+Clearly mark simulations as **not actual financial records**.
+
+---
+
+# 46. COMMISSION EXPLANATION
+
+Every calculated commission should be explainable.
+
+Example:
+
+**Commission: ₹1,250**
+
+Reason:
+
+- Rule: Partner Premium v4
+- Basis: Net transaction value
+- Eligible value: ₹25,000
+- Rate: 5%
+- Incentive: ₹0
+- Clawback: ₹0
+
+This is essential for partner disputes.
+
+---
+
+# 47. REVENUE RECOGNITION BOUNDARY
+
+Revenue & Commission Management may calculate:
+
+- commercial earnings
+- expected revenue
+- revenue attribution
+- revenue event references
+
+But:
+
+**Finance owns official revenue recognition.**
+
+Do not build accounting logic into this module unless it is explicitly required as an integration/reference.
+
+---
+
+# 48. PROFITABILITY REFERENCES
+
+Where appropriate, show:
+
+- transaction value
+- Click earnings
+- partner earnings
+- payment fees
+- commissions
+- incentives
+- operational cost references
+- marketing cost references
+- refunds
+- contribution references
+
+Do not claim a true profit figure unless the required cost/accounting data is available.
+
+---
+
+# 49. REVENUE FORECASTING
+
+Support:
+
+- recurring revenue forecast
+- commission forecast
+- partner earning forecast
+- transaction forecast
+- seasonal forecast
+- scenario analysis
+- expected renewals
+- expected churn impact
+
+Clearly distinguish:
+
+**Forecast**
+
+from
+
+**Actual**
+
+from
+
+**Accounting Revenue**
+
+---
+
+# 50. REVENUE ANALYTICS
+
+Support:
+
+### By Partner
+- transaction value
+- Click earnings
+- commission
+- partner earnings
+- incentives
+
+### By Product
+- commercial value
+- Click earnings
+- commission
+- margin reference
+
+### By Service
+- bookings
+- transaction value
+- Click earnings
+- partner earnings
+
+### By Location
+- transaction value
+- earnings
+- commission
+
+### By Channel
+- app
+- website
+- API
+- physical
+- assisted service
+- partner channel
+
+### By Commercial Model
+- marketplace
+- subscription
+- platform fee
+- advertising
+- referral
+- affiliate
+- service fee
+
+---
+
+# 51. PARTNER EARNINGS ANALYTICS
+
+Show:
+
+- total earnings
+- pending earnings
+- settled earnings
+- disputed earnings
+- commission rate
+- incentive
+- clawback
+- refund impact
+- average transaction
+- earnings trend
+- effective commission rate
+
+---
+
+# 52. EFFECTIVE COMMISSION RATE
+
+Calculate:
+
+**Commission ÷ Eligible Commission Basis**
+
+Do not calculate commission rate using transaction value if the commission basis is different.
+
+Show both:
+
+- configured rate
+- effective realized rate
+
+---
+
+# 53. COMMISSION LEAKAGE
+
+Detect:
+
+- missed commission
+- incorrect rule
+- expired rule
+- incorrect partner mapping
+- incorrect category
+- duplicate commission
+- missing commission
+- unauthorized discount
+- incorrect commission cap
+- incorrect tier
+- failed calculation
+
+This is a major revenue-control feature.
+
+---
+
+# 54. REVENUE LEAKAGE
+
+Detect:
+
+- transactions with no revenue rule
+- incorrect commercial model
+- missing platform fee
+- incorrect fee
+- unbilled usage
+- incorrect commission
+- unrecorded refunds
+- duplicate credits
+- expired pricing
+- contract mismatch
+
+---
+
+# 55. COMMERCIAL RECONCILIATION
+
+Reconcile:
+
+**Sales & Commerce**
+
+vs
+
+**Billing**
+
+vs
+
+**Payments**
+
+vs
+
+**Revenue & Commission**
+
+vs
+
+**Finance**
+
+vs
+
+**Partner Settlements**
+
+Identify mismatches.
+
+Example:
+
+Order = ₹10,000
+
+Billing = ₹10,000
+
+Payment = ₹10,000
+
+Commission calculation = ₹800
+
+Partner earnings = ₹9,200
+
+Finance posting = different
+
+Flag discrepancy.
+
+Do not silently correct it.
+
+---
+
+# 56. SETTLEMENT RECONCILIATION
+
+Compare:
+
+- calculated partner earnings
+- approved earnings
+- settlement instruction
+- actual payment
+- Finance posting
+
+Statuses:
+
+- Matched
+- Partially Matched
+- Unmatched
+- Under Review
+- Resolved
+
+---
+
+# 57. PARTNER STATEMENTS
+
+Provide:
+
+- monthly statement
+- weekly statement
+- custom period
+- transaction details
+- commission details
+- incentives
+- deductions
+- reversals
+- clawbacks
+- refunds
+- net earnings
+- settlement status
+
+Statements must be reproducible historically.
+
+---
+
+# 58. PARTNER DISPUTE EXPERIENCE
+
+Partner should be able to identify:
+
+- transaction
+- commission
+- applicable rule
+- rate
+- basis
+- adjustment
+- reason
+
+Where allowed, partner can submit a dispute.
+
+Do not expose confidential internal information.
+
+---
+
+# 59. COMMISSION APPROVALS
+
+Use the central approval engine.
+
+Approval examples:
+
+- custom commission rate
+- exceptional incentive
+- manual adjustment
+- clawback override
+- high-value commission
+- partner-specific commercial exception
+- revenue allocation exception
+- manual revenue correction
+
+---
+
+# 60. SEGREGATION OF DUTIES
+
+Prevent one user from automatically:
+
+- creating a commission rule
+- approving the same rule
+- calculating a manual adjustment
+- approving the adjustment
+- authorizing settlement
+
+Use SoD controls.
+
+---
+
+# 61. REVENUE SECURITY
+
+Protect:
+
+- partner earnings
+- commission rates
+- commercial agreements
+- revenue rules
+- transaction values
+- customer data
+- settlement references
+- financial information
+
+Commercial pricing and commission rules may be confidential.
+
+---
+
+# 62. PERMISSIONS
+
+Use:
+
+**MODULE → RESOURCE → ACTION → SCOPE**
+
+Actions:
+
+- View
+- Create
+- Edit
+- Calculate
+- Simulate
+- Approve
+- Reject
+- Adjust
+- Reverse
+- Clawback
+- Dispute
+- Resolve
+- Export
+- Configure
+- Manage
+- Reconcile
+
+Scope:
+
+- Organization
+- Business Unit
+- Region
+- Location
+- Partner
+- Product
+- Service
+- Category
+- Own Records
+
+---
+
+# 63. AUDIT
+
+Audit:
+
+- revenue rule creation
+- commission rule creation
+- rule changes
+- pricing changes
+- commission calculations
+- manual adjustments
+- reversals
+- clawbacks
+- approvals
+- disputes
+- settlements
+- revenue allocation
+- commercial model changes
+- partner-specific exceptions
+
+Preserve:
+
+- before
+- after
+- who
+- when
+- reason
+- approval
+- source
+- affected records
+
+---
+
+# 64. AI REVENUE ASSISTANT
+
+Build an AI Revenue & Commission Assistant.
+
+It may:
+
+- identify revenue leakage
+- identify commission leakage
+- compare partner performance
+- detect unusual commission rates
+- identify rule conflicts
+- explain commission calculations
+- summarize partner earnings
+- forecast revenue
+- forecast commission
+- identify churn/revenue risk
+- recommend commission structures
+- compare commercial models
+- identify anomalous earnings
+- detect duplicate commissions
+- detect missing commission
+- suggest reconciliation actions
+- summarize disputes
+- analyze revenue by channel/service/location
+
+AI must NOT independently:
+
+- approve commission
+- change commission rates
+- approve revenue adjustments
+- approve clawbacks
+- authorize settlements
+- modify Finance records
+- change contracts
+- change partner agreements
+- hide revenue leakage
+- alter historical calculations
+- override approvals
+- reveal confidential commercial data
+
+**AI recommendation ≠ commercial authorization.**
+
+---
+
+# 65. AI CALCULATION EXPLANATION
+
+AI may explain:
+
+> Why did this partner receive ₹X?
+
+But the explanation must be generated from actual structured calculation data.
+
+Do not let AI invent the reason.
+
+---
+
+# 66. COMMISSION RULE ENGINE
+
+Build a deterministic calculation engine.
+
+Inputs:
+
+- transaction
+- customer
+- partner
+- product
+- service
+- category
+- location
+- channel
+- commercial model
+- contract
+- date
+- currency
+- discount
+- tax reference
+- refund status
+- promotion
+- usage
+
+Output:
+
+- eligible amount
+- commission
+- fee
+- incentive
+- adjustment
+- clawback
+- partner earnings
+- Click commercial earnings
+- rule IDs
+- rule versions
+- calculation explanation
+
+The same input should produce the same result unless an explicitly versioned rule changes.
+
+---
+
+# 67. IDEMPOTENCY
+
+Commission calculation must be idempotent.
+
+If the same transaction is processed twice:
+
+Do not create duplicate commission.
+
+Use:
+
+- transaction ID
+- commission event ID
+- calculation version
+- idempotency key
+
+---
+
+# 68. EVENT PROCESSING
+
+Support events such as:
+
+- order.completed
+- booking.completed
+- service.completed
+- subscription.activated
+- subscription.renewed
+- transaction.refunded
+- order.cancelled
+- booking.cancelled
+- payment.completed
+- payment.refunded
+- partner.joined
+- referral.completed
+- ad.completed
+- usage.recorded
+
+Revenue & Commission Management consumes these events.
+
+It should not become the source of truth for the originating transaction.
+
+---
+
+# 69. REVERSAL EVENT PROCESSING
+
+When an original transaction changes:
+
+Example:
+
+**Order Completed**
+
+↓
+
+Commission calculated
+
+↓
+
+Customer refund
+
+↓
+
+Commission reversal required
+
+The original commission must remain visible.
+
+Create a linked reversal.
+
+---
+
+# 70. MULTI-CURRENCY
+
+Support:
+
+- transaction currency
+- commission currency
+- settlement currency
+- reporting currency
+- exchange-rate reference
+
+Never silently convert amounts.
+
+Historical calculations must preserve original values.
+
+---
+
+# 71. TAX BOUNDARY
+
+Tax treatment must be explicit.
+
+Do not automatically assume:
+
+- tax belongs to Click
+- tax belongs to partner
+- tax is commissionable
+- tax is excluded from commission basis
+
+Use configured commercial/tax rules and Finance integration.
+
+---
+
+# 72. DISCOUNT BOUNDARY
+
+Discount funding must be identified:
+
+- Click-funded
+- Partner-funded
+- Shared
+- Advertiser-funded
+- Campaign-funded
+- Other approved source
+
+The commission basis must explicitly define whether discount is included/excluded.
+
+---
+
+# 73. MARKETPLACE EXAMPLE
+
+Customer buys:
+
+Product:
+
+₹2,000
+
+Discount:
+
+₹200
+
+Tax:
+
+₹324
+
+Customer pays:
+
+₹2,124
+
+Commercial rule:
+
+Partner commission = 10% of eligible net amount
+
+The system must calculate using the configured basis.
+
+It must NOT simply calculate:
+
+10% × ₹2,124
+
+unless the rule explicitly says so.
+
+---
+
+# 74. CLICK REVENUE EXAMPLE
+
+A transaction may contain:
+
+Customer payment: ₹2,124
+
+Partner amount: ₹1,620
+
+Click commission: ₹180
+
+Platform fee: ₹100
+
+Tax: ₹324
+
+Gateway fee: ₹40
+
+Refund reserve/reference: ₹0
+
+These amounts are distinct.
+
+Finance determines final accounting treatment.
+
+---
+
+# 75. ADVERTISING REVENUE
+
+Integrate with Ads & Sponsored Marketplace.
+
+Ads owns:
+
+- campaigns
+- advertisers
+- ad delivery
+- impressions
+- clicks
+- conversions
+
+Revenue & Commission owns:
+
+- advertiser commercial earning
+- ad fee
+- commission
+- partner-funded advertising allocation
+- commercial attribution
+
+Finance owns accounting.
+
+---
+
+# 76. SUBSCRIPTION REVENUE
+
+Integrate with Billing & Subscription Management.
+
+Billing owns:
+
+- subscription
+- invoice
+- billing cycle
+- charge
+
+Revenue & Commission owns:
+
+- commercial revenue attribution
+- partner commission if applicable
+- channel attribution
+- revenue stream classification
+
+Finance owns accounting/revenue recognition.
+
+---
+
+# 77. BOOKING REVENUE
+
+Bookings owns:
+
+- reservation
+- capacity
+- check-in
+- completion
+
+Revenue & Commission owns:
+
+- booking commercial value
+- commission
+- platform fee
+- partner earning
+- cancellation/refund commission impact
+
+Finance owns accounting.
+
+---
+
+# 78. SERVICE REVENUE
+
+Services owns service execution.
+
+Revenue & Commission owns:
+
+- service commercial earning
+- partner commission
+- service fee
+- incentive
+- attribution
+
+---
+
+# 79. LOYALTY INTEGRATION
+
+Loyalty may create:
+
+- reward cost
+- partner-funded reward
+- Click-funded reward
+
+Revenue & Commission must distinguish:
+
+- reward value
+- discount
+- funding source
+- commission impact
+
+Loyalty remains the source of truth for points/reward ledger.
+
+---
+
+# 80. PARTNER COMMISSION + PERFORMANCE
+
+Integrate with Partner Performance.
+
+Performance can provide:
+
+- completed transactions
+- service quality
+- SLA
+- customer ratings
+- cancellations
+- reliability
+
+Revenue & Commission can use approved performance criteria for incentive calculation.
+
+Do not let performance data automatically change commission without an approved rule.
+
+---
+
+# 81. REVENUE FORECASTING
+
+Support scenarios:
+
+### Base
+Expected transaction growth.
+
+### Conservative
+Lower transaction volume / higher churn.
+
+### Growth
+Higher acquisition / higher usage.
+
+### Partner Expansion
+More active partners.
+
+### Price Change
+Commission rate changes.
+
+### Fee Change
+Platform fee changes.
+
+Every forecast should clearly identify assumptions.
+
+---
+
+# 82. REVENUE SIMULATION
+
+Allow authorized users to model:
+
+- commission rate changes
+- partner growth
+- transaction growth
+- pricing changes
+- fee changes
+- discount changes
+- churn
+- new service categories
+
+Example:
+
+“What happens if commission changes from 8% to 10%?”
+
+Show:
+
+- partner impact
+- Click commercial earnings impact
+- customer impact reference
+- transaction impact
+- expected revenue change
+
+Mark as simulation, not actual accounting.
+
+---
+
+# 83. REVENUE ALERTS
+
+Examples:
+
+- commission leakage
+- missing revenue rule
+- expired commission rule
+- unusual commission
+- sudden revenue drop
+- sudden commission increase
+- partner earning anomaly
+- duplicate commission
+- unmatched settlement
+- abnormal refund impact
+- unexpected revenue allocation
+- contract mismatch
+
+---
+
+# 84. COMMISSION QUALITY CONTROLS
+
+Before final calculation validate:
+
+- transaction exists
+- transaction completed
+- correct partner
+- correct commercial model
+- correct product/service
+- correct rule
+- correct effective date
+- correct currency
+- correct discount
+- correct tax reference
+- refund status
+- cancellation status
+- duplicate processing
+- contract applicability
+
+---
+
+# 85. REVENUE GOVERNANCE
+
+Every revenue stream and commission plan must have:
+
+- owner
+- business purpose
+- commercial model
+- calculation basis
+- effective date
+- expiry
+- approval
+- version
+- documentation
+- audit history
+
+No undocumented revenue rule should be deployed into production.
+
+---
+
+# 86. COMMISSION RULE CHANGE MANAGEMENT
+
+Flow:
+
+**DRAFT → SIMULATE → REVIEW → APPROVE → SCHEDULE → ACTIVATE → MONITOR → AUDIT**
+
+Before activation show expected impact.
+
+---
+
+# 87. COMMERCIAL EXPERIMENTS
+
+Support controlled testing of:
+
+- commission rates
+- platform fees
+- partner incentives
+- referral rates
+
+But experiments must:
+
+- have defined scope
+- have start/end dates
+- have approved participants
+- have clear attribution
+- preserve historical rules
+- avoid accidental cross-partner leakage
+
+---
+
+# 88. PARTNER TRANSPARENCY
+
+Where partner access exists, partner should see:
+
+- applicable commission rule
+- eligible transaction
+- commission
+- incentives
+- adjustments
+- clawbacks
+- disputes
+- settlement status
+
+Do not expose:
+
+- other partner data
+- Click confidential margins
+- internal fraud rules
+- confidential commercial agreements
+- restricted customer information
+
+---
+
+# 89. REVENUE REPORTING
+
+Provide:
+
+### Executive Revenue Report
+
+- commercial value
+- Click earnings
+- revenue streams
+- growth
+- partner earnings
+- commission expense/reference
+- refunds
+- revenue leakage
+- forecast
+
+### Partner Report
+
+- partner earnings
+- commission
+- incentives
+- clawbacks
+- settlement
+
+### Product Report
+
+- transaction value
+- Click earnings
+- partner earnings
+- commission rate
+- volume
+
+### Service Report
+
+- bookings/transactions
+- earnings
+- commissions
+
+### Channel Report
+
+- app
+- web
+- API
+- assisted
+- partner
+
+---
+
+# 90. DATA MODEL
+
+Core entities may include:
+
+- RevenueStream
+- RevenueRule
+- RevenueRuleVersion
+- RevenueEvent
+- RevenueAllocation
+- CommercialModel
+- CommissionPlan
+- CommissionPlanVersion
+- CommissionRule
+- CommissionTier
+- CommissionCalculation
+- CommissionLine
+- PartnerEarning
+- EarningStatement
+- CommissionStatement
+- IncentivePlan
+- IncentiveRule
+- Bonus
+- Clawback
+- Reversal
+- RevenueAdjustment
+- CommissionAdjustment
+- CommissionDispute
+- RevenueAttribution
+- SettlementReference
+- Reconciliation
+- RevenueForecast
+- RevenueSimulation
+- CommercialException
+- RevenueAuditReference
+
+Reuse:
+
+- Customer
+- Organization
+- Partner
+- Product
+- Service
+- Order
+- Booking
+- Subscription
+- Invoice
+- Payment
+- Contract
+- Campaign
+- Finance
+- Audit
+
+Do not duplicate them.
+
+---
+
+# 91. SEARCH
+
+Global search must support:
+
+- Revenue Event ID
+- Commission ID
+- Partner
+- Transaction
+- Order
+- Booking
+- Subscription
+- Invoice
+- Revenue Stream
+- Commission Plan
+- Rule
+- Statement
+- Dispute
+- Settlement reference
+
+Search must respect permissions.
+
+---
+
+# 92. API
+
+Use the central API & Developer Platform.
+
+Potential APIs:
+
+- calculate commission
+- simulate commission
+- retrieve partner earnings
+- retrieve revenue event
+- retrieve commission statement
+- retrieve revenue stream
+- retrieve commission rule
+- submit dispute
+- retrieve settlement status
+- retrieve attribution
+
+External consumers must only receive authorized data.
+
+---
+
+# 93. AUDIT + IMMUTABILITY
+
+Historical commission calculations should not be silently rewritten.
+
+If corrected:
+
+**Original → Correction → Reversal/Adjustment → New Calculation**
+
+Preserve the complete chain.
+
+---
+
+# 94. PERFORMANCE
+
+Design for high transaction volumes.
+
+Support:
+
+- asynchronous calculation
+- batch processing
+- indexed transaction references
+- event-driven processing
+- queue workers
+- caching of stable rule definitions
+- rule version lookup
+- idempotency
+- retry
+- dead-letter handling
+- reconciliation jobs
+
+Do not recalculate millions of historical records unnecessarily.
+
+---
+
+# 95. FAILURE HANDLING
+
+If commission calculation fails:
+
+Do not mark it as calculated.
+
+Use:
+
+- Pending
+- Processing
+- Failed
+- Retry
+- Under Review
+- Completed
+
+Capture:
+
+- error
+- source event
+- attempt
+- timestamp
+- correlation ID
+
+---
+
+# 96. RESPONSIVE / ACCESSIBILITY
+
+Support:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Use accessible:
+
+- tables
+- filters
+- dialogs
+- charts
+- forms
+- approval actions
+
+---
+
+# 97. LOADING / EMPTY / ERROR STATES
+
+Every page must include:
+
+- loading
+- empty
+- error
+- retry
+- permission denied
+- partial/degraded integration state
+
+Never show a broken or blank page.
+
+---
+
+# 98. SEED DATA
+
+Create realistic connected demo data.
+
+Include:
+
+- 20+ revenue streams
+- 30+ commission plans
+- multiple plan versions
+- multiple partner types
+- marketplace transactions
+- subscription transactions
+- booking transactions
+- service transactions
+- advertising transactions
+- referral transactions
+- fixed commissions
+- percentage commissions
+- tiered commissions
+- hybrid commissions
+- incentives
+- clawbacks
+- reversals
+- disputes
+- reconciliations
+- settlements
+- revenue anomalies
+- commission leakage examples
+
+All records must connect to actual seeded customers, partners, products/services and transactions.
+
+---
+
+# 99. SECURITY TESTING
+
+Test:
+
+- cross-organization access
+- partner data isolation
+- customer data isolation
+- commission rule leakage
+- confidential pricing leakage
+- unauthorized adjustment
+- unauthorized clawback
+- unauthorized settlement
+- unauthorized export
+- API access
+- search access
+- AI access
+- notification leakage
+- direct URL access
+
+---
+
+# 100. CRITICAL BUSINESS RULES
+
+Implement these rules at backend/database/business-logic level.
+
+1. Revenue Event ≠ Accounting Entry.
+2. Commercial Earnings ≠ Accounting Revenue automatically.
+3. Transaction Value ≠ Click Revenue.
+4. Customer Payment ≠ Click Revenue.
+5. Partner Earnings ≠ Click Revenue.
+6. Commission ≠ Transaction Value.
+7. Platform Fee ≠ Commission unless explicitly defined.
+8. Service Fee ≠ Commission unless explicitly defined.
+9. Discount ≠ Revenue.
+10. Tax ≠ Revenue automatically.
+11. Refund ≠ Commission reversal automatically.
+12. Cancellation ≠ Commission reversal automatically.
+13. Payment Success ≠ Revenue Recognition.
+14. Invoice ≠ Revenue Recognition.
+15. Billing ≠ Revenue Recognition.
+16. Partner ≠ Supplier.
+17. Partner ≠ Employee.
+18. Organization ≠ User.
+19. Partner Earnings ≠ Supplier Spend.
+20. Commission Rule ≠ Contract unless contract is the source of the commercial term.
+21. Contract ≠ Commission Calculation.
+22. Commission Calculation ≠ Settlement.
+23. Settlement ≠ Finance Posting automatically.
+24. Performance Incentive ≠ Base Commission.
+25. Incentive ≠ Discount.
+26. Revenue Forecast ≠ Actual Revenue.
+27. Revenue Simulation ≠ Actual Revenue.
+28. AI Recommendation ≠ Approval.
+29. AI Prediction ≠ Financial Fact.
+30. Historical calculations must remain traceable.
+31. Rules must be versioned.
+32. Effective dates must be respected.
+33. Duplicate events must be idempotent.
+34. Duplicate commissions must be prevented.
+35. Reversals must preserve original records.
+36. Clawbacks must be auditable.
+37. Disputes must preserve evidence.
+38. Commission basis must be explicit.
+39. Discount funding must be explicit.
+40. Tax treatment must be explicit.
+41. Click's commercial role must be explicit.
+42. Partner commercial terms must be explicit.
+43. High-value commercial exceptions require approval.
+44. Finance remains the accounting source of truth.
+45. Sales & Commerce remains the transaction/commercial source of truth.
+46. Billing remains the billing/subscription source of truth.
+47. Payment systems remain the payment-processing source of truth.
+48. Partner Management remains the partner relationship source of truth.
+49. Analytics & BI remains the certified analytical source of truth.
+50. No module may silently rewrite historical commercial data.
+
+---
+
+# 101. CLICK-SPECIFIC RULE
+
+For every transaction, preserve:
+
+**WHO**
+
+Customer / Organization
+
+**WHAT**
+
+Product / Service / Subscription / Booking / Advertisement
+
+**WHO PROVIDED IT**
+
+Click / Partner / Merchant / Service Provider / Third Party
+
+**WHO RECEIVES THE COMMERCIAL VALUE**
+
+Click / Partner / Multiple Parties
+
+**HOW CLICK EARNS**
+
+Commission / Fee / Subscription / Advertising / Referral / Other
+
+**HOW PARTNER EARNS**
+
+Sale Amount / Commission / Service Fee / Incentive / Other
+
+**WHO FUNDS DISCOUNT**
+
+Click / Partner / Shared / Advertiser / Campaign
+
+**WHO BEARS REFUND IMPACT**
+
+Explicitly identified
+
+**WHO OWNS FULFILLMENT**
+
+Explicitly identified
+
+**WHO ACCOUNTS FOR IT**
+
+Finance
+
+This prevents incorrect revenue attribution.
+
+---
+
+# 102. FINAL SOURCE-OF-TRUTH MODEL
+
+Use:
+
+**Sales & Commerce**
+→ What was sold/transacted
+
+**Billing & Subscription**
+→ How recurring/usage billing is generated
+
+**Payments**
+→ How money was processed
+
+**Revenue & Commission**
+→ How commercial earnings and commissions are calculated and attributed
+
+**Partners & Suppliers**
+→ Who the external organization is and what relationship exists
+
+**Contracts**
+→ What commercial terms were legally agreed
+
+**Finance**
+→ Official accounting and financial reporting
+
+**CRM**
+→ Customer relationship
+
+**Bookings**
+→ Reservation lifecycle
+
+**Services**
+→ Service execution
+
+**Ads**
+→ Advertising delivery
+
+**Loyalty**
+→ Rewards and points
+
+**Analytics & BI**
+→ Certified business analytics
+
+**Audit**
+→ Independent audit trail
+
+---
+
+# 103. FINAL OPERATING MODEL
+
+The complete operating lifecycle must be:
+
+**COMMERCIAL EVENT**
+
+↓
+
+**IDENTIFY COMMERCIAL MODEL**
+
+↓
+
+**IDENTIFY REVENUE STREAM**
+
+↓
+
+**IDENTIFY PARTNER / CLICK ROLE**
+
+↓
+
+**LOAD APPROVED COMMERCIAL RULE**
+
+↓
+
+**VALIDATE ELIGIBILITY**
+
+↓
+
+**CALCULATE TRANSACTION VALUE**
+
+↓
+
+**CALCULATE DISCOUNTS / TAX REFERENCES**
+
+↓
+
+**CALCULATE CLICK EARNINGS**
+
+↓
+
+**CALCULATE PARTNER EARNINGS**
+
+↓
+
+**CALCULATE INCENTIVES**
+
+↓
+
+**APPLY REVERSALS / CLAWBACKS WHERE VALID**
+
+↓
+
+**APPROVAL WHERE REQUIRED**
+
+↓
+
+**GENERATE STATEMENT**
+
+↓
+
+**SETTLEMENT INSTRUCTION**
+
+↓
+
+**FINANCE POSTING**
+
+↓
+
+**RECONCILIATION**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**FORECAST**
+
+↓
+
+**OPTIMIZE**
+
+---
+
+# 104. FINAL ARCHITECTURE PRINCIPLE
+
+The module must follow:
+
+**COMMERCIAL EVENT → COMMERCIAL MODEL → REVENUE RULE → COMMISSION RULE → CALCULATION → ATTRIBUTION → APPROVAL → EARNINGS → SETTLEMENT → FINANCE → RECONCILIATION → ANALYTICS → OPTIMIZATION**
+
+And the critical distinction is:
+
+### SALES & COMMERCE
+**WHAT WAS SOLD**
+
+### BILLING & SUBSCRIPTION
+**HOW THE CUSTOMER IS BILLED**
+
+### REVENUE & COMMISSION
+**HOW THE COMMERCIAL VALUE IS ALLOCATED AND WHO EARNS WHAT**
+
+### PAYMENTS
+**HOW MONEY MOVED**
+
+### FINANCE
+**HOW MONEY IS OFFICIALLY ACCOUNTED FOR**
+
+### PARTNERS & SUPPLIERS
+**WHO THE EXTERNAL BUSINESS IS AND WHAT RELATIONSHIP EXISTS**
+
+### ANALYTICS & BI
+**WHAT THE BUSINESS LEARNS**
+
+---
+
+# 105. FINAL IMPLEMENTATION REQUIREMENT
+
+Build this as a **complete production-ready enterprise module**, not an MVP and not a visual prototype.
+
+Before implementation:
+
+1. Inspect the existing architecture.
+2. Reuse existing systems.
+3. Identify existing revenue/commission/settlement logic.
+4. Establish source-of-truth boundaries.
+5. Reuse Finance integration.
+6. Reuse Sales & Commerce transactions.
+7. Reuse Billing & Subscription.
+8. Reuse Payment infrastructure.
+9. Reuse Partner Management.
+10. Reuse Contracts.
+11. Reuse centralized approvals.
+12. Reuse workflows.
+13. Reuse notifications.
+14. Reuse communications.
+15. Reuse audit.
+16. Reuse Analytics & BI.
+17. Reuse AI & Automation.
+18. Reuse API & Developer Platform.
+19. Implement deterministic commission calculations.
+20. Implement versioned commercial rules.
+21. Implement effective-date logic.
+22. Implement idempotency.
+23. Implement reconciliation.
+24. Implement dispute handling.
+25. Implement reversal and clawback logic.
+26. Implement security and segregation of duties.
+27. Implement realistic connected seed data.
+28. Implement comprehensive tests.
+29. Preserve existing functionality.
+30. Do not redesign unrelated modules.
+31. Do not create duplicate financial or commercial records.
+32. Do not treat every customer payment as Click revenue.
+33. Do not treat every partner relationship as a supplier relationship.
+34. Do not allow AI to independently approve or modify commercial/financial decisions.
+
+The final result must feel like a serious enterprise **Revenue & Commission Management platform inside Click Business OS**, capable of supporting Click's marketplace, partner ecosystem, subscriptions, services, bookings, advertising, referrals, affiliate models, enterprise relationships and future commercial models.
+
+## CORE PRINCIPLE
+
+> **REVENUE & COMMISSION MANAGEMENT = THE CONTROLLED COMMERCIAL LAYER THAT DETERMINES HOW CLICK EARNS, HOW PARTNERS EARN, HOW COMMERCIAL VALUE IS ALLOCATED, AND HOW THOSE CALCULATIONS ARE GOVERNED, RECONCILED AND HANDED OFF TO FINANCE FOR OFFICIAL ACCOUNTING.**
+
+**COMMERCIAL EVENT → CALCULATE → ATTRIBUTE → APPROVE → EARN → SETTLE → RECONCILE → ANALYZE → OPTIMIZE**

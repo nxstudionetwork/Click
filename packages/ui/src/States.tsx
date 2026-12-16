@@ -13,14 +13,17 @@ export function EmptyState({ icon = 'search', title, message, action }: { icon?:
   );
 }
 
-export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
-  const message = error instanceof Error ? error.message : 'Something went wrong.';
+/** Labels are optional so each app can pass its own translations; English is the default. */
+export function ErrorState({ error, onRetry, title = 'We couldn’t load this', retryLabel = 'Try again', message: override }: {
+  error: unknown; onRetry?: () => void; title?: string; retryLabel?: string; message?: string;
+}) {
+  const message = override ?? (error instanceof Error ? error.message : 'Something went wrong.');
   return (
     <div className="state state--error" role="alert">
       <div className="state__icon"><Icon name="alert" /></div>
-      <h3>We couldn’t load this</h3>
+      <h3>{title}</h3>
       <p>{message}</p>
-      {onRetry && <Button variant="outline" onClick={onRetry}>Try again</Button>}
+      {onRetry && <Button variant="outline" onClick={onRetry}>{retryLabel}</Button>}
     </div>
   );
 }

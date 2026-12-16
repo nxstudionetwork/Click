@@ -1,0 +1,1604 @@
+# CLICK PARTNER APP — HOME PAGE
+## Page 02 — Partner Home / Operations Dashboard
+
+You are working on the **CLICK PARTNER APP**.
+
+This is NOT the Click Customer App.
+
+The Customer App is for customers to discover, order, book, ride, shop, request services, etc.
+
+The **Partner App is for people/businesses/organizations that provide those products, services, rides, deliveries, bookings, experiences, or other offerings through Click.**
+
+The Partner App must therefore feel operational, professional, business-focused, and action-oriented while still using the overall Click brand identity.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before changing or creating anything:
+
+1. Inspect the entire existing Partner App codebase.
+2. Understand:
+   - frontend framework
+   - routing
+   - authentication
+   - Firebase integration
+   - backend/API structure
+   - database
+   - models
+   - existing Partner authentication flow
+   - Partner ID implementation
+   - Partner Type/Category implementation
+   - profile implementation
+   - reusable components
+   - navigation
+   - theme/design system
+   - API services
+   - state management
+   - notification system
+   - location handling
+   - existing loading/error handling
+3. Check what was already implemented in the Login → OTP → Partner Type → Profile flow.
+4. Reuse existing architecture and components wherever appropriate.
+5. Do NOT create duplicate authentication, APIs, database models, navigation systems, dialogs, cards, or utility functions.
+6. Do NOT rebuild the entire application.
+7. Do NOT break existing working pages.
+8. Do NOT change finalized functionality unless it is required for the Home page to work correctly.
+9. If something already exists, extend it instead of creating a second version.
+
+This is a **production-oriented startup application**, not an MVP or throwaway prototype.
+
+---
+
+# 2. CORE HOME PAGE PRINCIPLE
+
+The Partner Home page must have:
+
+## ONE COMMON PARTNER HOME FRAMEWORK
+
+but
+
+## CATEGORY-SPECIFIC CONTENT AND OPERATIONS.
+
+Every Partner gets the same basic Home structure.
+
+However, the actual work cards, actions, metrics, requests, tasks, and modules shown on Home must be determined by the Partner's category and enabled capabilities.
+
+For example:
+
+### Driver
+Home should focus on:
+- Online/Offline
+- Ride requests
+- Active trip
+- Today's trips
+- Earnings
+- Distance/time
+- Navigation
+- Driver performance
+
+### Restaurant
+Home should focus on:
+- Restaurant open/closed
+- New orders
+- Preparing orders
+- Ready orders
+- Today's sales
+- Menu
+- Kitchen activity
+- Pickup/delivery status
+
+### Parcel Partner
+Home should focus on:
+- Available parcel jobs
+- Pickup requests
+- Active deliveries
+- Delivery status
+- Today's deliveries
+- Earnings
+- Route/location
+
+### Manpower / Service Partner
+Home should focus on:
+- New service requests
+- Accepted jobs
+- Upcoming jobs
+- Today's schedule
+- Customer requests
+- Earnings
+- Availability
+
+### Hotel / Venue
+Home should focus on:
+- Today's bookings
+- Check-ins
+- Check-outs
+- Room/venue availability
+- Upcoming reservations
+- Revenue
+- Occupancy
+
+### Cinema
+Home should focus on:
+- Today's shows
+- Bookings
+- Occupancy
+- Upcoming shows
+- Tickets/check-ins
+- Revenue
+
+### Shop / Retail
+Home should focus on:
+- New orders
+- Products
+- Inventory alerts
+- Pending packing
+- Ready orders
+- Sales
+- Earnings
+
+Do NOT hard-code the Home page around one category.
+
+Build a scalable category-driven system.
+
+---
+
+# 3. PARTNER IDENTITY MUST ALWAYS BE CLEAR
+
+The Home page must make it obvious that this is the **Partner's workspace**.
+
+The header should show relevant Partner identity such as:
+
+- Partner profile image/logo
+- Partner/business name
+- Partner ID
+- Partner category
+- Verification status where appropriate
+- Availability/open/closed status where appropriate
+
+Example:
+
+**Ravi Transport**
+Partner ID: CLK-PT-000001
+Driver
+
+or:
+
+**Fresh Bowl Restaurant**
+Partner ID: CLK-PT-000245
+Restaurant
+
+Do not show customer-style identity elements that belong to the Customer App.
+
+---
+
+# 4. HOME HEADER
+
+Create a premium, modern Partner header.
+
+It should include:
+
+### Left
+- Partner logo/profile image
+- Partner/business name
+- Partner type/category
+- verification indicator where applicable
+
+### Right
+- Notifications
+- Help/support
+- Profile/settings access
+
+For mobile, keep the header compact and responsive.
+
+For tablet/desktop, allow a more spacious professional layout.
+
+Do not overcrowd the header.
+
+---
+
+# 5. AVAILABILITY / BUSINESS STATUS
+
+One of the most important elements of Partner Home is the partner's current working status.
+
+This must be category-aware.
+
+Examples:
+
+### Driver
+
+**ONLINE**
+or
+**OFFLINE**
+
+### Restaurant
+
+**OPEN**
+or
+**CLOSED**
+
+### Service/Manpower
+
+**AVAILABLE**
+or
+**UNAVAILABLE**
+
+### Hotel
+
+**ACCEPTING BOOKINGS**
+or appropriate availability state
+
+### Shop
+
+**OPEN**
+or
+**CLOSED**
+
+The system should use a reusable status component whose label and behavior depend on the Partner Type.
+
+Do not use "Online" for every partner.
+
+The Partner should be able to change the appropriate availability state from Home where allowed.
+
+Include confirmation only where changing the state has meaningful consequences.
+
+The status must be persisted through the backend, not just changed visually on the frontend.
+
+---
+
+# 6. HOME WELCOME / CONTEXT SECTION
+
+Below the header, provide a concise contextual section.
+
+Examples:
+
+**Good morning, Ravi**
+You're ready to earn today.
+
+or:
+
+**Good morning, Fresh Bowl**
+You have 8 orders waiting for action.
+
+or:
+
+**Today's business**
+Your next booking starts at 11:30 AM.
+
+This must be dynamically generated from real Partner data.
+
+Do NOT invent fake customer activity.
+
+If there is no real activity, show an appropriate empty state.
+
+---
+
+# 7. PRIORITY ACTION AREA
+
+The most important thing on Partner Home should be the work that requires action NOW.
+
+Create a dynamic:
+
+## "Action Required"
+
+or equivalent priority section.
+
+Examples:
+
+Driver:
+- New ride request
+- Active trip
+- Passenger waiting
+
+Restaurant:
+- 4 new orders
+- Order #123 needs acceptance
+- Order #118 ready for pickup
+
+Parcel:
+- Pickup waiting
+- Delivery needs attention
+
+Manpower:
+- New job request
+- Upcoming appointment
+
+Hotel:
+- Guest check-in approaching
+- Booking requires confirmation
+
+Cinema:
+- Upcoming show
+- Check-in activity
+
+Shop:
+- New order
+- Low inventory warning
+
+The system should prioritize urgent/active work over general statistics.
+
+This is one of the most important UX principles for the Home page.
+
+---
+
+# 8. QUICK ACTIONS
+
+Create a category-aware Quick Actions section.
+
+Common possible actions:
+
+- View Work
+- Orders
+- Bookings
+- Requests
+- Products
+- Services
+- Schedule
+- Earnings
+- Customers
+- Availability
+
+But DO NOT show every action to every partner.
+
+The available Quick Actions must depend on the Partner Type and capabilities.
+
+For example:
+
+Driver:
+- Go Online
+- View Requests
+- Active Trip
+- Earnings
+
+Restaurant:
+- New Orders
+- Menu
+- Kitchen
+- Inventory
+
+Hotel:
+- Bookings
+- Rooms
+- Availability
+- Guests
+
+Use professional icons.
+
+Icons should communicate meaning clearly.
+
+Avoid excessive decorative icons.
+
+---
+
+# 9. TODAY'S OVERVIEW
+
+Create a reusable metrics section called something like:
+
+## Today's Overview
+
+The metrics must be dynamically determined by partner category.
+
+Examples for Driver:
+
+- Trips
+- Earnings
+- Distance
+- Online time
+
+Restaurant:
+
+- Orders
+- Sales
+- Completed
+- Pending
+
+Parcel:
+
+- Deliveries
+- Earnings
+- Completed
+- Pending
+
+Hotel:
+
+- Bookings
+- Check-ins
+- Check-outs
+- Revenue
+
+Cinema:
+
+- Shows
+- Tickets
+- Occupancy
+- Revenue
+
+Shop:
+
+- Orders
+- Sales
+- Items sold
+- Pending
+
+These numbers MUST come from the backend/database.
+
+Do not use fake hard-coded numbers in the production implementation.
+
+During development, use properly isolated development seed data only if the existing project requires it, and clearly separate it from production data.
+
+---
+
+# 10. ACTIVE WORK
+
+If the partner currently has an active job/order/ride/booking, it should receive strong visual priority.
+
+Examples:
+
+### Driver
+
+ACTIVE TRIP
+
+Customer:
+[customer name]
+
+Pickup:
+[location]
+
+Destination:
+[location]
+
+Status:
+Trip in progress
+
+Actions:
+- Open navigation
+- View trip
+- Contact customer where permitted
+
+### Restaurant
+
+ACTIVE ORDER
+
+Order #XXXX
+
+Items:
+X items
+
+Status:
+Preparing
+
+Actions:
+- View order
+- Update status
+
+### Parcel
+
+ACTIVE DELIVERY
+
+Parcel:
+#XXXX
+
+Pickup:
+[location]
+
+Drop:
+[location]
+
+Status:
+Out for delivery
+
+### Service Partner
+
+ACTIVE JOB
+
+Service:
+[service]
+
+Customer:
+[customer]
+
+Appointment:
+[time]
+
+Status:
+In progress
+
+The exact UI must adapt to category.
+
+---
+
+# 11. REQUESTS / INCOMING WORK
+
+Where applicable, show incoming work.
+
+For example:
+
+## New Requests
+
+A driver could see:
+- ride request
+- pickup location
+- destination
+- estimated earning
+- distance
+- relevant timing
+
+A restaurant could see:
+- order
+- items
+- order value
+- requested preparation time
+
+A service partner could see:
+- service type
+- customer location
+- requested time
+- estimated earnings
+
+Use clear actions such as:
+
+**Accept**
+**Reject**
+**View Details**
+
+Do not hide important information needed for the partner to make the decision.
+
+Acceptance/rejection must connect to real backend APIs.
+
+Never show "accepted" simply because the UI button was clicked if the backend request failed.
+
+---
+
+# 12. EARNINGS / REVENUE
+
+Create a Home earnings/revenue preview.
+
+This should adapt to partner type.
+
+Examples:
+
+Driver:
+**Today's Earnings**
+₹X,XXX
+
+Restaurant:
+**Today's Sales**
+₹X,XXX
+
+Hotel:
+**Today's Revenue**
+₹X,XXX
+
+Service Partner:
+**Today's Earnings**
+₹X,XXX
+
+Provide a link/action to the full Earnings page.
+
+The Home card should show a useful short-term summary rather than becoming a complete financial dashboard.
+
+Where appropriate, include:
+- Today
+- This week
+- Pending
+- Available
+
+Do not confuse Partner Wallet with earnings/revenue.
+
+If the platform already has a Wallet system, connect to it correctly instead of duplicating financial logic.
+
+---
+
+# 13. PERFORMANCE SNAPSHOT
+
+Include a small Partner performance section.
+
+Depending on category, this can include:
+
+- Rating
+- Completion rate
+- Acceptance rate
+- On-time performance
+- Response rate
+- Customer satisfaction
+- Cancellation rate
+- Repeat customers
+- Order fulfillment
+- Booking performance
+
+Only display metrics that actually apply to the partner category.
+
+Do not overwhelm Home with analytics.
+
+Home should provide a snapshot and link to detailed Insights/Analytics.
+
+---
+
+# 14. CUSTOMER CONNECTION
+
+The Partner Home must be connected to the Click Customer App through the backend.
+
+Do NOT make the two apps operate as isolated mock systems.
+
+Whenever a customer creates an eligible transaction/request in the Customer App:
+
+Customer App
+→ Click Backend
+→ eligible Partner(s)
+→ Partner Home / Work queue
+→ Partner accepts
+→ Click Backend
+→ Customer App receives updated status
+
+Examples:
+
+Customer books ride
+→ Driver receives request
+
+Customer orders food
+→ Restaurant receives order
+
+Customer books hotel
+→ Hotel receives booking
+
+Customer requests service
+→ Service Partner receives job
+
+Customer books cinema ticket
+→ Cinema partner sees booking/check-in data
+
+Customer sends parcel request
+→ eligible parcel partner receives request
+
+The Home page must consume the real backend state.
+
+---
+
+# 15. BUSINESS OS CONNECTION
+
+Every important Partner Home action should be designed to integrate with the Click Business OS.
+
+The Business OS should eventually be able to monitor/manage:
+
+- Partner
+- Partner category
+- Partner verification
+- Availability
+- Orders
+- Rides
+- Bookings
+- Jobs
+- Deliveries
+- Revenue
+- Earnings
+- Commissions
+- Customer interactions
+- Reviews
+- Complaints
+- Support
+- Performance
+- Operational status
+
+Do not build a separate hidden data system just for Home.
+
+Use the same central Click backend/data model.
+
+The Partner App is an operational interface.
+
+The Business OS is the management/control interface.
+
+---
+
+# 16. NOTIFICATIONS
+
+The Home page should show relevant Partner notifications.
+
+Examples:
+
+- New order
+- New ride
+- New booking
+- New job
+- Payment update
+- Verification update
+- Support response
+- Policy/update
+- Important operational alert
+
+Use real notification state.
+
+Unread count should be accurate.
+
+Do not create fake notification badges.
+
+---
+
+# 17. LOCATION
+
+Where the Partner category requires location:
+
+- use the Partner's saved/approved location
+- use current location only when permission is granted and required
+- handle location permission correctly
+- clearly explain why location is needed
+- do not silently track location when it is not required
+
+Driver and delivery workflows may require live location.
+
+Restaurant/shop/hotel may primarily require business location.
+
+The architecture must support category-specific location requirements.
+
+---
+
+# 18. CATEGORY-SPECIFIC HOME CONFIGURATION
+
+Do NOT create separate hard-coded Home pages like:
+
+```text
+DriverHome.tsx
+RestaurantHome.tsx
+HotelHome.tsx
+CinemaHome.tsx
+...
+```
+
+unless the existing architecture genuinely requires that structure.
+
+Prefer a reusable configuration/module system where possible.
+
+For example:
+
+```text
+Partner Category
+        ↓
+Capabilities
+        ↓
+Home Configuration
+        ↓
+Visible Modules
+        ↓
+Real Backend Data
+```
+
+A category configuration may determine:
+
+- status type
+- primary action
+- metrics
+- work module
+- quick actions
+- active-work card
+- earnings label
+- performance metrics
+- location requirements
+- navigation items
+
+This allows future Partner categories to be added without rewriting the entire Home architecture.
+
+---
+
+# 19. COMMON + CATEGORY-SPECIFIC NAVIGATION
+
+The Partner App should have a consistent navigation system.
+
+However, navigation items can change based on category.
+
+Common areas could include:
+
+- Home
+- Work
+- Earnings
+- Insights
+- Menu
+
+Category-specific Work can then contain:
+
+Driver:
+- Rides
+- Requests
+- Trips
+
+Restaurant:
+- Orders
+- Kitchen
+- Menu
+- Inventory
+
+Hotel:
+- Reservations
+- Rooms
+- Guests
+
+Cinema:
+- Shows
+- Bookings
+- Check-in
+
+Parcel:
+- Pickups
+- Deliveries
+- Tracking
+
+Do not create unnecessary navigation items.
+
+The most important Partner tasks should be reachable quickly.
+
+---
+
+# 20. PARTNER HOME SHOULD NOT FEEL LIKE CUSTOMER HOME
+
+This is extremely important.
+
+Do NOT simply copy the Customer App Home and replace the text.
+
+Customer Home is designed around:
+
+> "What can I buy/book/use?"
+
+Partner Home is designed around:
+
+> "What do I need to do/manage/complete?"
+
+The Partner experience should feel like a professional operations dashboard while remaining easy for a small business owner, driver, worker, or service provider to understand.
+
+---
+
+# 21. VISUAL DESIGN
+
+Use the Click brand identity, but create a distinct Partner visual language.
+
+The design should feel:
+
+- Premium
+- Modern
+- Professional
+- Trustworthy
+- Fast
+- Operational
+- Clean
+- Tech-forward
+- Business-oriented
+
+Do not make it look like a generic admin panel.
+
+Use:
+
+- modern cards
+- subtle depth
+- clean typography
+- meaningful icons
+- refined spacing
+- responsive grids
+- subtle animations
+- clear status indicators
+- strong visual hierarchy
+- tasteful gradients where appropriate
+- restrained glass/3D effects where they improve the interface
+
+Do not overuse:
+- gradients
+- glowing effects
+- huge text
+- excessive glassmorphism
+- unnecessary animations
+- decorative elements
+
+The interface must remain practical.
+
+---
+
+# 22. CATEGORY-SPECIFIC VISUALS
+
+The Partner App can use relevant visuals based on Partner Type.
+
+Examples:
+
+Driver:
+- driving
+- roads
+- vehicle
+- navigation
+
+Restaurant:
+- cooking
+- kitchen
+- food preparation
+
+Parcel:
+- parcel handling
+- pickup
+- delivery
+- logistics
+
+Manpower:
+- professional service work
+- technicians
+- field work
+
+Hotel:
+- hospitality
+- rooms
+- reception
+
+Cinema:
+- theatre
+- screen
+- seating
+- entertainment
+
+Shop:
+- retail
+- inventory
+- products
+
+Use real, high-quality images or properly licensed assets where visuals are actually useful.
+
+Do NOT randomly fill the dashboard with stock images.
+
+Do not use AI-generated people pretending to represent real partners unless explicitly intended.
+
+Prefer functional visuals over decorative visuals.
+
+---
+
+# 23. VIDEO USAGE
+
+Where a video adds value, use short optimized category-specific visual media.
+
+Examples:
+
+Driver:
+short driving/vehicle motion background
+
+Restaurant:
+food preparation/kitchen activity
+
+Parcel:
+parcel sorting/delivery movement
+
+Hotel:
+hospitality/room preparation
+
+Cinema:
+cinema environment
+
+However:
+
+- videos must not block page loading
+- autoplay should be muted
+- provide poster/fallback
+- optimize file size
+- respect reduced-motion preferences
+- do not use video merely for decoration
+- do not slow down Home
+
+If the project already contains approved video assets, reuse them.
+
+---
+
+# 24. EMPTY STATES
+
+Every Home module must handle empty states correctly.
+
+Examples:
+
+No active work:
+
+**You're all caught up.**
+No active requests right now.
+
+No earnings:
+
+**No earnings recorded yet.**
+
+No bookings:
+
+**No upcoming bookings.**
+
+No orders:
+
+**No new orders.**
+
+Do not show fake numbers simply to make the page look populated.
+
+Provide useful next actions where appropriate.
+
+---
+
+# 25. LOADING STATES
+
+Use proper skeleton/loading states.
+
+Do not show:
+
+- blank white screen
+- random spinners everywhere
+- fake data while waiting for the backend
+
+Use skeletons for:
+
+- metrics
+- active work
+- requests
+- earnings
+- profile information
+
+Keep loading transitions smooth.
+
+---
+
+# 26. ERROR HANDLING
+
+If Home data fails:
+
+Show a useful error state.
+
+Example:
+
+**Couldn't load your dashboard**
+
+Try again
+
+Do not silently show incorrect data.
+
+Individual modules should be able to fail gracefully where possible without crashing the entire Home page.
+
+---
+
+# 27. REAL-TIME UPDATES
+
+Where operationally necessary, Home should update without requiring constant manual refresh.
+
+Examples:
+
+- new ride request
+- new order
+- booking update
+- job assignment
+- status change
+- cancellation
+- payment update
+
+Use the existing backend/realtime architecture if already available.
+
+Do not introduce unnecessary new realtime technology if the project already has a suitable solution.
+
+---
+
+# 28. SECURITY
+
+The Partner App must NEVER trust the frontend for authorization.
+
+Every backend request must validate:
+
+- authenticated Firebase user
+- Firebase UID
+- Partner record
+- Partner ID
+- ownership/authorization
+- permitted category/capability
+- permitted operation
+
+A Partner must never be able to access another Partner's:
+
+- orders
+- customers
+- earnings
+- bookings
+- requests
+- profile
+- documents
+- analytics
+- transactions
+
+Do not rely only on hiding UI elements.
+
+Enforce access control on the backend.
+
+---
+
+# 29. DATA ARCHITECTURE
+
+Use:
+
+**Firebase Authentication**
+for authentication/OTP.
+
+Use the Click backend/database as the source of truth for:
+
+- Partner profile
+- Partner type
+- Partner capabilities
+- Partner ID
+- business information
+- orders
+- bookings
+- jobs
+- earnings
+- operational data
+- permissions
+- relationships with customers
+
+Firebase UID should be linked to the Click Partner record.
+
+Do not store the entire Partner business system only inside Firebase Authentication.
+
+---
+
+# 30. PERFORMANCE
+
+Home must be fast.
+
+Do not load every possible category module at startup.
+
+Only load what the current Partner needs.
+
+Use:
+
+- lazy loading where appropriate
+- optimized images
+- compressed media
+- pagination
+- caching where appropriate
+- efficient API requests
+- reusable components
+- minimal unnecessary rerenders
+
+Do not make 15 API requests just to render the first screen if the same information can be returned efficiently.
+
+---
+
+# 31. RESPONSIVE DESIGN
+
+Home must work properly on:
+
+- mobile
+- small mobile
+- tablet
+- desktop
+- large desktop
+
+Do not simply stretch the mobile UI onto desktop.
+
+Mobile:
+- compact header
+- priority actions first
+- bottom navigation if already established
+- swipe-friendly cards
+
+Tablet:
+- two-column layouts where useful
+
+Desktop:
+- wider dashboard
+- multiple information columns
+- efficient operational overview
+
+All touch targets must be comfortable.
+
+---
+
+# 32. ACCESSIBILITY
+
+Include:
+
+- readable typography
+- sufficient contrast
+- semantic buttons
+- keyboard navigation
+- visible focus states
+- screen-reader-friendly labels
+- meaningful icons
+- reduced-motion support
+- error messages that explain what happened
+
+Do not communicate important information only through color.
+
+---
+
+# 33. DO NOT INVENT FUNCTIONALITY
+
+If a feature is not supported by the current backend:
+
+Do NOT create a fake working-looking button.
+
+Instead:
+
+1. inspect the architecture
+2. determine what is already supported
+3. implement the required backend/API/database work if appropriate
+4. connect the UI to the real functionality
+
+No fake success messages.
+
+No fake orders.
+
+No fake earnings.
+
+No fake partner activity.
+
+No fake customer data.
+
+---
+
+# 34. DO NOT BREAK THE CUSTOMER APP
+
+The Customer App and Partner App must remain connected through the shared Click backend, but changes to Partner Home must not break Customer functionality.
+
+If the repository contains both apps:
+
+- identify shared components
+- identify shared API layer
+- identify shared models
+- preserve compatibility
+- avoid duplicated logic
+
+If the apps are separate projects, maintain the agreed API/data contract.
+
+---
+
+# 35. BUSINESS OS READY
+
+Every important Home operation should be structured so the Business OS can later consume the same data.
+
+For example:
+
+```text
+Customer creates request
+        ↓
+Click Backend
+        ↓
+Partner receives request
+        ↓
+Partner accepts
+        ↓
+Backend updates transaction
+        ↓
+Customer receives update
+        ↓
+Business OS receives operational state
+```
+
+Do not create Partner-only data that cannot be tracked centrally when it should be.
+
+---
+
+# 36. HOME PAGE STRUCTURE
+
+Implement a polished structure approximately like:
+
+```text
+┌─────────────────────────────────────┐
+│ Partner Logo  Partner Name     🔔 👤│
+│ Partner ID • Category               │
+├─────────────────────────────────────┤
+│                                     │
+│ Good morning, Partner               │
+│ Here's what needs your attention.   │
+│                                     │
+├─────────────────────────────────────┤
+│ STATUS                               │
+│ 🟢 AVAILABLE / OPEN / ONLINE         │
+│                         [Change]     │
+├─────────────────────────────────────┤
+│ ⚡ ACTION REQUIRED                   │
+│                                     │
+│ [Priority work card]                │
+│                                     │
+├─────────────────────────────────────┤
+│ QUICK ACTIONS                        │
+│ [Action] [Action] [Action] [Action] │
+├─────────────────────────────────────┤
+│ TODAY'S OVERVIEW                     │
+│                                     │
+│ [Metric] [Metric] [Metric] [Metric] │
+├─────────────────────────────────────┤
+│ ACTIVE WORK                          │
+│                                     │
+│ [Current work card]                 │
+├─────────────────────────────────────┤
+│ EARNINGS / REVENUE                  │
+│                                     │
+│ ₹XXXX       View details →          │
+├─────────────────────────────────────┤
+│ PERFORMANCE                          │
+│                                     │
+│ Rating • Completion • Other metrics │
+├─────────────────────────────────────┤
+│ RECENT ACTIVITY                     │
+│                                     │
+│ Activity timeline/list               │
+└─────────────────────────────────────┘
+```
+
+But this is a structural guide, NOT a requirement to literally copy this layout.
+
+Use your design judgment to create the best premium interface.
+
+---
+
+# 37. IMPORTANT: CATEGORY CONFIGURATION EXAMPLES
+
+Create the architecture so these configurations are possible.
+
+### DRIVER
+
+Primary status:
+Online / Offline
+
+Primary work:
+Ride requests
+
+Metrics:
+Trips / Earnings / Distance / Online time
+
+Quick actions:
+Go Online / Requests / Active Trip / Earnings
+
+Home priority:
+Active ride > new ride request > earnings > performance
+
+---
+
+### RESTAURANT
+
+Primary status:
+Open / Closed
+
+Primary work:
+Orders
+
+Metrics:
+Orders / Sales / Completed / Pending
+
+Quick actions:
+Orders / Menu / Kitchen / Inventory
+
+Home priority:
+New order > preparing orders > ready orders > sales
+
+---
+
+### PARCEL
+
+Primary status:
+Available / Unavailable
+
+Primary work:
+Pickup and delivery
+
+Metrics:
+Deliveries / Completed / Earnings / Pending
+
+Quick actions:
+Requests / Pickups / Deliveries / Earnings
+
+Home priority:
+Active delivery > pickup request > pending delivery > earnings
+
+---
+
+### MANPOWER / SERVICE
+
+Primary status:
+Available / Unavailable
+
+Primary work:
+Service requests
+
+Metrics:
+Jobs / Completed / Earnings / Rating
+
+Quick actions:
+Requests / Schedule / Active Job / Earnings
+
+Home priority:
+Active job > new request > upcoming appointment > earnings
+
+---
+
+### HOTEL
+
+Primary status:
+Accepting bookings / Not accepting
+
+Primary work:
+Reservations
+
+Metrics:
+Bookings / Check-ins / Check-outs / Revenue
+
+Quick actions:
+Bookings / Rooms / Guests / Availability
+
+Home priority:
+Guest arrival > booking request > room availability > revenue
+
+---
+
+### CINEMA
+
+Primary status:
+Open / Closed or appropriate venue state
+
+Primary work:
+Shows and bookings
+
+Metrics:
+Shows / Tickets / Occupancy / Revenue
+
+Quick actions:
+Shows / Bookings / Check-in / Reports
+
+Home priority:
+Upcoming show > check-in > booking activity > occupancy
+
+---
+
+### SHOP / RETAIL
+
+Primary status:
+Open / Closed
+
+Primary work:
+Orders
+
+Metrics:
+Orders / Sales / Products / Pending
+
+Quick actions:
+Orders / Products / Inventory / Sales
+
+Home priority:
+New order > inventory alert > pending fulfillment > sales
+
+---
+
+# 38. FUTURE CATEGORY SUPPORT
+
+Design the system so additional categories can be added later:
+
+- Grocery
+- Pharmacy where legally appropriate
+- Travel
+- Tour operator
+- Event venue
+- Beauty
+- Fitness
+- Cleaning
+- Repair
+- Electrician
+- Plumber
+- Education
+- Local services
+- Other Click marketplace partners
+
+Do not hard-code the current category list into the fundamental architecture.
+
+---
+
+# 39. QUALITY REQUIREMENT
+
+This must look like a serious startup product.
+
+Do NOT deliver:
+
+- placeholder-looking UI
+- generic admin dashboard
+- fake statistics
+- unfinished cards
+- dead buttons
+- broken responsive layouts
+- duplicate components
+- console errors
+- unnecessary redesigns
+- hard-coded production data
+
+Every visible action should either work or clearly lead to a real implemented page/function.
+
+---
+
+# 40. TEST THE HOME PAGE
+
+After implementation, test:
+
+### Authentication
+- authenticated Partner reaches Home
+- unauthenticated user cannot access Home
+
+### Partner identity
+- correct Partner profile
+- correct Partner ID
+- correct Partner category
+
+### Category
+- Driver sees Driver Home configuration
+- Restaurant sees Restaurant configuration
+- Parcel sees Parcel configuration
+- Manpower sees Service configuration
+- Hotel sees Hotel configuration
+- Cinema sees Cinema configuration
+- Shop sees Shop configuration
+
+### Data
+- correct Partner-specific data
+- no cross-partner data leakage
+- backend failures handled correctly
+- empty states handled correctly
+
+### Responsive
+- mobile
+- tablet
+- desktop
+
+### Customer connection
+- incoming Customer activity reaches the correct Partner workflow where supported
+
+### Business OS
+- relevant operational state is stored in the shared backend model
+
+### Performance
+- no unnecessary API calls
+- no blocking media
+- no major console errors
+
+---
+
+# 41. FINAL IMPLEMENTATION RULE
+
+Do not stop after creating the visual Home page.
+
+The objective is:
+
+**REAL PARTNER HOME + REAL DATA + REAL CATEGORY BEHAVIOR + REAL BACKEND CONNECTION + CUSTOMER APP CONNECTION + BUSINESS OS-READY ARCHITECTURE.**
+
+The Partner Home should become the central operational starting point for every Partner.
+
+The architecture should be:
+
+```text
+                  CLICK PARTNER
+                       │
+                Firebase Auth
+                       │
+                  Partner ID
+                       │
+                 Partner Type
+                       │
+                Capabilities
+                       │
+                ┌──────┴──────┐
+                │             │
+          Common Home    Category Home
+                │             │
+                └──────┬──────┘
+                       │
+                 Click Backend
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+    Customer App              Business OS
+```
+
+Implement this carefully using the existing project architecture.
+
+Do not create unnecessary parallel systems.
+
+Do not break existing Login/OTP/Partner Type functionality.
+
+Do not replace working architecture merely to make implementation easier.
+
+At the end, provide a concise implementation report containing:
+
+1. Files/components created
+2. Files/components modified
+3. Backend/API/database changes
+4. Category configuration implemented
+5. Customer App connection implemented
+6. Business OS integration/readiness
+7. Real functionality completed
+8. Tests performed
+9. Any genuinely remaining blockers
+
+Only report work that was actually completed and verified.

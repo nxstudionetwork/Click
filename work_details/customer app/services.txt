@@ -1,0 +1,1702 @@
+# CLICK. CUSTOMER APP — SERVICES
+## FULL PRODUCTION PAGE IMPLEMENTATION
+
+Build the **Services** page of the Click. Customer App as one of Click.’s **main pillars**.
+
+Services is the platform for finding and booking trusted local professionals for **instant, scheduled, home and business work**.
+
+Examples:
+
+- Plumber
+- Electrician
+- Carpenter
+- Painter
+- Cleaner
+- Laundry
+- Cook
+- AC Technician
+- Appliance Repair
+- Washing Machine Repair
+- Refrigerator Repair
+- TV Repair
+- RO / Water Purifier Service
+- Pest Control
+- Beauty / Salon at Home
+- Home Cleaning
+- Deep Cleaning
+- Driver
+- Movers & Packers
+- Gardener
+- Carpenter / Furniture Work
+- Mason
+- Handyman
+- Computer / Laptop Repair
+- Mobile Repair
+- Other supported local services
+
+Do not limit the architecture to this list. Use the existing Click. feature/service registry where available and make the service catalog data-driven.
+
+This should feel like a **premium Click. marketplace for real people doing real work**, not a generic service-category webpage.
+
+Use established home-service products such as Urban Company, TaskRabbit, Thumbtack, Handy and similar platforms as **functional inspiration only**. Do not copy their branding, UI, proprietary content or exact layouts.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK. PROJECT
+
+Before implementing anything:
+
+Inspect the existing:
+
+- Customer App
+- routing
+- global header
+- bottom navigation
+- Explore
+- authentication
+- Firebase integration
+- Django backend
+- PostgreSQL models
+- API architecture
+- customer profile
+- addresses
+- payments
+- orders
+- notifications
+- support
+- reviews
+- existing partner architecture
+- existing service-related components/routes
+- shared UI components
+- design system
+- feature registry
+
+Reuse existing architecture.
+
+Do NOT create duplicate:
+
+- authentication
+- location system
+- customer system
+- address system
+- payment system
+- notification system
+- review system
+- support system
+- feature registry
+- API clients
+- backend logic
+
+Preserve all working Click. features.
+
+---
+
+# 2. SERVICES — CORE PRODUCT IDEA
+
+The core experience should be:
+
+**Need something fixed, cleaned, installed, moved or done? Click. a professional.**
+
+The customer should be able to:
+
+1. Discover a service.
+2. Select a service category.
+3. Understand what the service includes.
+4. See real available professionals.
+5. Compare professionals.
+6. View experience and ratings.
+7. Choose instant or scheduled service.
+8. Enter the work/location details.
+9. Receive an estimate or service pricing.
+10. Select a professional/service option.
+11. Book.
+12. Track booking status.
+13. Communicate through supported Click. functionality.
+14. Get the work completed.
+15. Confirm completion.
+16. Pay.
+17. Rate/review.
+18. Rebook the same professional.
+
+The entire journey must work.
+
+---
+
+# 3. UNIQUE PAGE DESIGN
+
+Do NOT copy the layout of:
+
+- Food
+- Groceries
+- Shopping
+- Parcel
+- Ride
+
+Services needs its own visual language.
+
+Create a **premium "Local Professionals" experience**.
+
+Visual concept:
+
+**People + skills + trust + instant help**
+
+Use:
+
+- deep graphite / charcoal base
+- warm neutral surfaces
+- subtle cyan/teal accents
+- professional service-specific accent colors
+- glass cards
+- soft gradients
+- subtle depth
+- premium worker profile imagery
+- clean typography
+- elegant motion
+
+The worker should be the visual focus.
+
+Do NOT make the page look like a catalog of generic icons.
+
+---
+
+# 4. CLICK. HEADER
+
+Use the existing Click. global header.
+
+Top:
+
+**Click.**
+
+Right side:
+
+- Buddy
+- Notifications
+- Profile
+
+Location selector below/within the existing header system.
+
+The selected location is extremely important because service availability depends on the service area.
+
+Use the existing saved Profile → Addresses system.
+
+Do not create a duplicate address system.
+
+---
+
+# 5. SERVICES HERO
+
+Create a strong hero section.
+
+Title:
+
+**Services**
+
+Possible supporting line:
+
+**"Skilled people. Right when you need them."**
+
+or another premium Click. tagline if appropriate.
+
+The hero should visually show the idea of getting professional help quickly.
+
+Use real supplied/licensed professional images where available.
+
+Do NOT use AI-generated fake worker photographs.
+
+---
+
+# 6. EMERGENCY / INSTANT SERVICE ACTION
+
+Make the primary action extremely obvious.
+
+Create a large premium action card:
+
+### Need help now?
+
+**Find an available professional near you.**
+
+Button:
+
+**Get Help Now**
+
+This should launch the instant-service flow.
+
+Examples:
+
+- leaking pipe
+- power issue
+- broken appliance
+- cleaning requirement
+- urgent carpenter work
+- laundry pickup
+- cook requirement
+
+Do not promise instant availability unless backend availability confirms it.
+
+---
+
+# 7. SERVICE SEARCH
+
+Create a prominent search system.
+
+Placeholder:
+
+**"What do you need help with?"**
+
+Examples:
+
+"Plumber"
+
+"AC repair"
+
+"Clean my house"
+
+"Need a carpenter"
+
+"Need a cook"
+
+"Fix washing machine"
+
+Search should search the real service catalog.
+
+Support:
+
+- service names
+- service categories
+- synonyms
+- popular services
+- supported locations
+
+Do not hardcode search results.
+
+---
+
+# 8. QUICK SERVICE CATEGORIES
+
+Below search, create a compact horizontal service rail.
+
+Use professional icons/images.
+
+Examples:
+
+Plumber
+
+Electrician
+
+Carpenter
+
+Cleaner
+
+Laundry
+
+Cook
+
+AC Repair
+
+Appliance Repair
+
+Painter
+
+Beauty
+
+Moving
+
+Other Services
+
+The category rail must be horizontally scrollable.
+
+Each category must navigate to the correct service results.
+
+---
+
+# 9. SERVICE DISCOVERY — DIFFERENT FORMAT
+
+Do not make the entire page a simple grid.
+
+Use multiple discovery formats.
+
+Example:
+
+### Popular near you
+
+Horizontal professional cards.
+
+### Need it now?
+
+Instant availability cards.
+
+### Home care
+
+Cleaning, plumbing, electrical, carpentry, repairs.
+
+### Personal services
+
+Cook, beauty, laundry, etc.
+
+### Repair & installation
+
+AC, appliance, electronics, RO, etc.
+
+### Moving & assistance
+
+Movers, packers, loading/unloading, etc.
+
+### Trusted professionals
+
+Highly rated professionals.
+
+Only display categories/services that exist in the backend/catalog.
+
+---
+
+# 10. PROFESSIONAL / WORKER CARDS
+
+This is one of the most important parts of the page.
+
+Do NOT show only service names.
+
+Show the **actual service professional**.
+
+Each professional card should include:
+
+### Profile photo
+
+Real worker photograph from the partner profile where available.
+
+Use the partner's actual uploaded profile image.
+
+Do not generate fake workers.
+
+If no profile photo exists, use a professional neutral placeholder rather than an AI-generated human.
+
+### Name
+
+Example:
+
+**Ramesh Kumar**
+
+### Profession
+
+**Plumber**
+
+### Experience
+
+**8 years experience**
+
+### Rating
+
+★★★★★ 4.8
+
+### Jobs completed
+
+**1,240 jobs**
+
+Only show values that exist in the backend.
+
+### Verification
+
+Show a clear badge when actually verified:
+
+**Verified Professional**
+
+### Availability
+
+Examples:
+
+**Available now**
+
+**Available today**
+
+**Available tomorrow**
+
+### Distance
+
+Only show distance when location calculation is actually available.
+
+### Starting price / estimate
+
+Example:
+
+**From ₹299**
+
+Only display backend-calculated pricing.
+
+### Action
+
+**View Profile**
+
+or
+
+**Book**
+
+---
+
+# 11. TRUST SYSTEM
+
+Services depend heavily on trust.
+
+Build a strong trust layer.
+
+Professional profile should be able to show:
+
+- Verified identity
+- Experience
+- Skills
+- Certifications where provided
+- Jobs completed
+- Rating
+- Reviews
+- Service area
+- Response rate where supported
+- Completion rate where supported
+- Languages
+- Availability
+- Partner status
+
+Do not invent credentials.
+
+Only show verified information from the Partner/Business system.
+
+---
+
+# 12. PROFESSIONAL PROFILE PAGE
+
+When the customer taps a worker:
+
+Open a dedicated professional profile.
+
+Show:
+
+Profile photo
+
+Name
+
+Profession
+
+Verification badge
+
+Rating
+
+Reviews
+
+Years of experience
+
+Completed jobs
+
+Skills
+
+Service categories
+
+Languages
+
+Service area
+
+Availability
+
+Starting price / pricing model
+
+About
+
+Portfolio/work photos if uploaded
+
+Customer reviews
+
+Book button
+
+Do not expose the worker's private phone number.
+
+Use Click communication/contact mechanisms where implemented.
+
+---
+
+# 13. WORKER PORTFOLIO
+
+For applicable services, allow professionals to upload work examples.
+
+Examples:
+
+Carpenter:
+
+- furniture
+- cabinets
+- doors
+
+Painter:
+
+- rooms
+- walls
+- interiors
+
+Cleaner:
+
+- before/after
+
+Electrician:
+
+- installations
+
+AC technician:
+
+- installations/repairs
+
+These images should come from the partner's actual uploaded portfolio.
+
+Do not use fake portfolio images.
+
+---
+
+# 14. SERVICE DETAIL PAGE
+
+When selecting a service category, show:
+
+### Service name
+
+### What we can help with
+
+### Common jobs
+
+Examples:
+
+Plumber:
+
+- Tap repair
+- Pipe leakage
+- Sink repair
+- Toilet repair
+- Installation
+- Other plumbing work
+
+Carpenter:
+
+- Furniture repair
+- Door repair
+- Shelf installation
+- Furniture assembly
+- Custom work
+
+Cleaner:
+
+- Home cleaning
+- Bathroom cleaning
+- Kitchen cleaning
+- Deep cleaning
+
+The catalog must be data-driven.
+
+---
+
+# 15. SERVICE REQUIREMENT FLOW
+
+Before showing final professionals, collect the minimum information needed to understand the job.
+
+Example:
+
+### What do you need?
+
+Select job type.
+
+### Tell us about the problem
+
+Text description.
+
+### Upload photos
+
+Allow customer to upload relevant photos where useful.
+
+Examples:
+
+Broken pipe
+
+Damaged furniture
+
+AC issue
+
+Electrical problem
+
+The backend must securely handle uploads.
+
+Validate:
+
+- file type
+- file size
+- number of files
+
+Do not store uploads directly in the frontend.
+
+---
+
+# 16. LOCATION
+
+Ask for service location only when required.
+
+Use the customer's existing saved addresses.
+
+Options:
+
+Home
+
+Work
+
+Other saved location
+
+Select another saved address
+
+The customer should NOT have to repeatedly recreate addresses.
+
+Location should determine:
+
+- available professionals
+- service availability
+- service area
+- estimated arrival
+- pricing where applicable
+
+Do not fake availability.
+
+---
+
+# 17. INSTANT VS SCHEDULED
+
+This should be a major interaction.
+
+Give the customer:
+
+### NOW
+
+**Get help as soon as possible**
+
+### SCHEDULE
+
+**Choose a date and time**
+
+Allow scheduling when the service supports it.
+
+Do not show unavailable time slots.
+
+Availability must come from the backend/partner schedule.
+
+---
+
+# 18. SERVICE PRICING
+
+Services may have different pricing models.
+
+Support data-driven pricing models such as:
+
+### Fixed price
+
+Example:
+
+Fan installation — ₹X
+
+### Starting price
+
+Example:
+
+Plumbing visit from ₹X
+
+### Hourly
+
+Example:
+
+Carpenter — ₹X/hour
+
+### Quote required
+
+For complex work.
+
+Example:
+
+Custom furniture
+
+Large painting project
+
+Major repairs
+
+The system must clearly tell the customer which pricing model applies.
+
+Do NOT pretend a complex service has a fixed price when the professional needs to inspect the job.
+
+---
+
+# 19. ESTIMATE FLOW
+
+For services requiring inspection:
+
+Show:
+
+**Estimated / starting price**
+
+Then:
+
+Professional visits
+
+↓
+
+Inspects work
+
+↓
+
+Provides final quote
+
+↓
+
+Customer approves
+
+↓
+
+Work begins
+
+The customer must control approval.
+
+Do not allow a professional to silently increase the final price.
+
+---
+
+# 20. BOOKING SUMMARY
+
+Before confirming:
+
+Show:
+
+Professional
+
+Service
+
+Location
+
+Date
+
+Time
+
+Job description
+
+Photos if applicable
+
+Pricing model
+
+Estimated price / fixed price
+
+Potential additional charges
+
+Cancellation policy
+
+Then:
+
+**Confirm Booking**
+
+---
+
+# 21. PAYMENT
+
+Use the existing Click. payment architecture.
+
+Support genuinely implemented methods such as:
+
+- UPI
+- Card
+- Wallet
+- other supported Click. methods
+
+For quote-based jobs:
+
+Do not charge the final amount before customer approval unless the existing payment model explicitly requires a legitimate authorization/hold.
+
+Connect:
+
+Customer
+
+→ Service Booking
+
+→ Payment
+
+→ Professional
+
+→ Completion
+
+---
+
+# 22. BOOKING STATUS
+
+Create a clear service lifecycle.
+
+Example:
+
+Requested
+
+→ Searching for Professional
+
+→ Professional Found
+
+→ Booking Confirmed
+
+→ Professional On the Way
+
+→ Arrived
+
+→ Work Started
+
+→ Quote Pending
+
+→ Quote Approved
+
+→ Work In Progress
+
+→ Work Completed
+
+→ Payment Completed
+
+→ Reviewed
+
+Cancelled
+
+Support Required
+
+Use the existing order/booking architecture if applicable.
+
+Do not create a second generic status system if one already exists.
+
+---
+
+# 23. PROFESSIONAL ARRIVAL
+
+Where supported, show:
+
+Professional name
+
+Profile photo
+
+Rating
+
+Service
+
+Arrival estimate
+
+Status
+
+Contact/support options
+
+Do not claim real-time tracking unless actual location tracking is implemented.
+
+If live tracking is unavailable, show the last confirmed status instead.
+
+---
+
+# 24. JOB COMPLETION
+
+After work:
+
+Professional marks job complete.
+
+Customer sees:
+
+### Work completed?
+
+Review:
+
+- Work quality
+- Professional behavior
+- Timeliness
+- Overall rating
+
+Optional:
+
+Comment
+
+Photo
+
+Issue/report
+
+Do not mark the job complete solely from a frontend button.
+
+Backend must validate the state transition.
+
+---
+
+# 25. REBOOK
+
+After successful completion:
+
+Show:
+
+**Book again**
+
+The customer can quickly repeat:
+
+- same service
+- same professional
+- same address
+
+But availability must be checked again.
+
+---
+
+# 26. FAVORITE PROFESSIONALS
+
+Allow customers to save trusted professionals.
+
+Create:
+
+**My Professionals**
+
+Customers can:
+
+- Favorite
+- Remove favorite
+- View profile
+- Book again
+
+Use the existing Wishlist architecture if it can be extended correctly.
+
+Do not create a duplicate favorites database system unnecessarily.
+
+---
+
+# 27. SERVICE HISTORY
+
+Create a service history area.
+
+Show:
+
+Upcoming
+
+Active
+
+Completed
+
+Cancelled
+
+Each booking:
+
+Service
+
+Professional
+
+Date
+
+Location
+
+Amount
+
+Status
+
+View details
+
+Rebook
+
+Support
+
+---
+
+# 28. REVIEWS
+
+Use the existing Click. review architecture.
+
+Customer can review only completed eligible services.
+
+Prevent:
+
+- duplicate reviews
+- fake ratings
+- reviewing someone else's booking
+
+Display aggregate rating from backend.
+
+---
+
+# 29. OFFERS
+
+Services can have service-specific offers.
+
+Examples:
+
+First service discount
+
+Cleaning offer
+
+AC service offer
+
+Repeat customer offer
+
+Partner offer
+
+Only display actual backend offers.
+
+Do not hardcode permanent fake discounts.
+
+---
+
+# 30. "NEED SOMETHING ELSE?"
+
+Add a flexible request option:
+
+### Can't find your service?
+
+**Tell Click. what you need.**
+
+Customer enters:
+
+What they need
+
+Location
+
+Preferred time
+
+Optional photos
+
+Click creates a service request.
+
+Business OS can review unsupported requests and determine whether to onboard a suitable partner/service.
+
+This can become a major future marketplace advantage.
+
+---
+
+# 31. BUDDY INTEGRATION
+
+Buddy should make Services much easier.
+
+Examples:
+
+User:
+
+**"My kitchen tap is leaking."**
+
+Buddy should be able to:
+
+Identify likely service → Plumbing
+
+Ask necessary questions
+
+Use selected location
+
+Find available professionals
+
+Show options
+
+Explain pricing
+
+Prepare booking
+
+Customer confirms
+
+Buddy must NOT:
+
+- invent professionals
+- invent prices
+- invent availability
+- book without required confirmation
+- make payment silently
+
+Customer remains in control.
+
+---
+
+# 32. CUSTOMER ↔ PARTNER APP CONNECTION
+
+This is critical.
+
+Customer App:
+
+Service request
+
+↓
+
+Backend
+
+↓
+
+Eligible Partners
+
+↓
+
+Partner App
+
+Professional receives job
+
+↓
+
+Accepts
+
+↓
+
+Travels to customer
+
+↓
+
+Starts work
+
+↓
+
+Updates status
+
+↓
+
+Completes work
+
+↓
+
+Customer confirms/reviews
+
+This must use the shared Click. backend.
+
+Do not create fake independent partner data.
+
+---
+
+# 33. PARTNER PROFILE DATA
+
+Partner App should eventually manage:
+
+- Name
+- Profile photo
+- Profession
+- Categories
+- Skills
+- Experience
+- Certifications
+- Service area
+- Availability
+- Pricing
+- Portfolio
+- Documents
+- Verification
+- Jobs
+- Ratings
+- Earnings
+
+Customer Services page should consume this shared data.
+
+---
+
+# 34. BUSINESS OS CONNECTION
+
+Business OS should eventually manage:
+
+- Service categories
+- Service areas
+- Professionals
+- Verification
+- Partner approvals
+- Pricing rules
+- Commission
+- Bookings
+- Disputes
+- Refunds
+- Support
+- Quality
+- Ratings
+- Performance
+- Service demand
+- Partner availability
+- Analytics
+
+Services must be designed to support this from the beginning.
+
+---
+
+# 35. DATABASE
+
+Use the existing Django + PostgreSQL architecture.
+
+Reuse equivalent models where they already exist.
+
+Conceptually the domain may include:
+
+ServiceCategory
+
+Service
+
+ServiceProvider
+
+ProviderSkill
+
+ProviderAvailability
+
+ProviderServiceArea
+
+ProviderPortfolio
+
+ServiceBooking
+
+ServiceRequest
+
+ServiceJob
+
+ServiceQuote
+
+ServiceStatusEvent
+
+ServiceReview
+
+ProviderFavorite
+
+ServiceAttachment
+
+Payment
+
+SupportTicket
+
+Notification
+
+Do not create duplicate models if equivalent structures already exist.
+
+Use proper relational relationships.
+
+Do not store the complete booking lifecycle as one giant JSON object.
+
+---
+
+# 36. API ARCHITECTURE
+
+Follow existing API conventions.
+
+Conceptually the system may require endpoints for:
+
+service discovery
+
+service search
+
+service details
+
+provider discovery
+
+provider profile
+
+availability
+
+quote
+
+booking creation
+
+booking details
+
+booking cancellation
+
+booking status
+
+quote approval
+
+job completion
+
+reviews
+
+favorites
+
+history
+
+support
+
+But inspect the existing backend first and integrate into its architecture rather than blindly creating duplicate APIs.
+
+---
+
+# 37. SECURITY
+
+Firebase UID/token
+
+↓
+
+Django authentication
+
+↓
+
+Customer identity
+
+↓
+
+PostgreSQL
+
+Backend must enforce ownership.
+
+Never trust frontend-supplied customer IDs.
+
+Protect:
+
+- customer addresses
+- provider information
+- phone numbers
+- booking information
+- uploaded photos
+- payment information
+- reviews
+- support tickets
+
+Validate all service booking data server-side.
+
+---
+
+# 38. WORKER PHOTOS — IMPORTANT
+
+The page should visibly feature the actual professionals.
+
+Use:
+
+**Partner profile photo**
+
+when available.
+
+Use:
+
+**Partner portfolio images**
+
+when available.
+
+Do NOT generate AI worker photos.
+
+Do NOT download random people's photos from the internet.
+
+Do NOT misrepresent stock photography as actual Click. professionals.
+
+If development seed data is required, use clearly isolated development assets and make sure the architecture is ready for actual partner-uploaded images.
+
+---
+
+# 39. DEVELOPMENT SEED DATA
+
+If there are currently no real service partners:
+
+Create isolated development seed data for testing.
+
+Include realistic providers across categories.
+
+For example:
+
+Plumber
+
+Electrician
+
+Carpenter
+
+Cleaner
+
+Cook
+
+Laundry
+
+AC Technician
+
+Appliance Repair
+
+Painter
+
+Beauty
+
+Moving
+
+etc.
+
+Each development provider can have:
+
+Name
+
+Profile image
+
+Profession
+
+Experience
+
+Rating
+
+Completed jobs
+
+Skills
+
+Service area
+
+Availability
+
+Pricing model
+
+But this must be development data only.
+
+Do not hardcode it into production UI.
+
+---
+
+# 40. PREMIUM INTERACTIONS
+
+Add subtle premium motion:
+
+- service card entrance
+- worker card hover/tap
+- smooth category scrolling
+- profile image transitions
+- booking step transitions
+- success animation
+- status progression
+- bottom sheets
+- smooth modal transitions
+
+Do not over-animate.
+
+Support reduced motion.
+
+---
+
+# 41. MOBILE EXPERIENCE
+
+Mobile is the primary use case.
+
+At 320–430px:
+
+- no horizontal overflow
+- worker cards remain readable
+- worker photos remain visible
+- price remains visible
+- Book button remains accessible
+- category rail scrolls horizontally
+- bottom navigation does not overlap content
+- booking flow is easy with one hand
+
+Use bottom sheets for:
+
+- filters
+- provider selection
+- schedule
+- booking confirmation
+- quote approval
+
+where appropriate.
+
+---
+
+# 42. FILTERS
+
+Add useful filters:
+
+Service type
+
+Available now
+
+Rating
+
+Experience
+
+Price
+
+Distance
+
+Verified
+
+Schedule
+
+Do not show filters that the backend cannot actually support.
+
+Sort:
+
+Recommended
+
+Nearest
+
+Highest Rated
+
+Most Experienced
+
+Price
+
+Available Now
+
+Use backend-supported sorting where necessary.
+
+---
+
+# 43. NO FAKE FUNCTIONALITY
+
+Do not fake:
+
+- availability
+- ratings
+- experience
+- completed jobs
+- location
+- price
+- arrival time
+- worker status
+- live tracking
+- verification
+- certificates
+
+Everything shown as factual must come from the backend or clearly isolated development seed data.
+
+---
+
+# 44. FINAL TEST FLOWS
+
+Test at least:
+
+### Instant service
+
+Services
+
+→ Plumber
+
+→ Select service
+
+→ Select location
+
+→ Now
+
+→ Available professionals
+
+→ Professional profile
+
+→ Select
+
+→ Booking details
+
+→ Price/estimate
+
+→ Confirm
+
+→ Payment
+
+→ Booking confirmed
+
+→ Professional assigned
+
+→ Status updates
+
+→ Work completed
+
+→ Review
+
+---
+
+### Scheduled service
+
+Services
+
+→ Service
+
+→ Professional
+
+→ Schedule
+
+→ Date
+
+→ Time
+
+→ Confirm
+
+→ Booking
+
+---
+
+### Quote service
+
+Service
+
+→ Describe work
+
+→ Photos
+
+→ Request professional
+
+→ Professional inspection
+
+→ Quote
+
+→ Customer approval
+
+→ Work starts
+
+→ Completion
+
+---
+
+### Rebook
+
+History
+
+→ Completed service
+
+→ Book again
+
+→ Check availability
+
+→ New booking
+
+---
+
+### Support
+
+Active booking
+
+→ Support
+
+→ Issue type
+
+→ Ticket
+
+→ Status
+
+---
+
+# 45. FINAL DEFINITION OF DONE
+
+Do not consider Services complete if only the UI exists.
+
+It is complete only when:
+
+- Premium Services page exists
+- Unique Services layout exists
+- Service search works
+- Categories work
+- Provider discovery works
+- Worker photos display correctly
+- Provider profiles work
+- Experience is shown from real data
+- Ratings are real/backend-driven
+- Verification is real/backend-driven
+- Location works
+- Instant service works where available
+- Scheduling works where available
+- Service requirements work
+- Photo uploads work
+- Pricing/quotes work
+- Booking works
+- Payment connects correctly
+- Provider/Partner integration is structurally functional
+- Booking status works
+- Completion works
+- Reviews work
+- Rebooking works
+- Favorites work
+- History works
+- Support works
+- Notifications work
+- Buddy integration works
+- Business OS integration is structurally supported
+- PostgreSQL persistence works
+- Django APIs work
+- Firebase authentication works
+- Authorization works
+- Loading states work
+- Empty states work
+- Error states work
+- Responsive design works
+- Accessibility is checked
+- No dead buttons
+- No duplicate systems
+- No fake production functionality
+- No console errors
+
+Finally:
+
+1. Run frontend tests/build.
+2. Run Django checks/tests.
+3. Test complete booking flows.
+4. Test mobile and desktop.
+5. Verify worker images and backend data.
+6. Verify API/network errors.
+7. Inspect Git diff.
+8. Never use `git reset --hard`.
+9. Never use `git clean -fd`.
+10. Never force-push.
+11. Preserve all existing Click. functionality.
+12. Report what is genuinely functional and what still requires external configuration.
+
+The final result should make a customer think:
+
+**"I need something done → Click. finds me the right person → I know who they are → I know their experience → I know what I'm paying → I can track the job → I can trust the process."**

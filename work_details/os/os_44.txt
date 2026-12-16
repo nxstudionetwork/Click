@@ -1,0 +1,4082 @@
+# BUSINESS OS — CLICK INFRASTRUCTURE & PLATFORM OPERATIONS
+## Complete Production-Ready Infrastructure, Cloud, Platform Engineering, SRE, DevOps, Runtime Operations & Reliability Module
+
+Build the **Infrastructure & Platform Operations** module inside Click Business OS as a complete enterprise-grade technical infrastructure and platform operations system.
+
+This is NOT a generic IT dashboard.
+
+It is NOT merely:
+
+- A server list
+- A cloud-cost dashboard
+- A DevOps page
+- A monitoring page
+- A Kubernetes dashboard
+- A deployment page
+- A database page
+- An IT helpdesk
+- A simple infrastructure inventory
+
+It is the **technical operating layer responsible for the infrastructure and platform foundations on which Click's Customer App, Partner App, Business OS, APIs, services, databases, integrations, AI systems, jobs, storage and internal technology operate.**
+
+The module must support:
+
+**ARCHITECT → PROVISION → CONFIGURE → DEPLOY → OPERATE → OBSERVE → SCALE → PROTECT → RECOVER → OPTIMIZE → RETIRE**
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before coding anything, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- API architecture
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization model
+- Environments
+- Configuration
+- Environment variables
+- Deployment configuration
+- Hosting
+- Cloud integrations
+- Server configuration
+- Containers
+- Docker
+- Kubernetes if present
+- CI/CD
+- Git repositories
+- Branching
+- Build pipelines
+- Background jobs
+- Queues
+- Caches
+- Storage
+- Databases
+- Monitoring
+- Logging
+- Error tracking
+- Analytics
+- Webhooks
+- APIs
+- CDN
+- DNS
+- SSL/TLS
+- Secrets management
+- Backups
+- Disaster recovery
+- Existing IT module
+- Existing Security module
+- Existing Administration module
+- Existing DevOps/platform functionality
+
+Understand the actual architecture before making changes.
+
+Do not assume the project uses a particular cloud provider, Kubernetes, Docker, PostgreSQL, Redis, Kafka, Terraform, or any other technology.
+
+Use the technology that actually exists.
+
+If a capability does not exist, design the module so it can integrate with an appropriate provider later.
+
+---
+
+# 2. DO NOT DUPLICATE EXISTING SYSTEMS
+
+Reuse existing:
+
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organizations
+- Approval engine
+- Workflow engine
+- Notifications
+- Audit
+- Search
+- Documents
+- Knowledge
+- Analytics
+- AI
+- Administration
+- IT Service Management
+- Security
+- Finance
+- Procurement
+- Projects
+
+Do not create a second:
+
+- User database
+- Permission system
+- Organization system
+- Audit system
+- Notification engine
+- Configuration engine
+- AI engine
+- Secrets system
+- Monitoring system
+- Billing/accounting system
+
+Integrate with the existing systems.
+
+---
+
+# 3. CORE PURPOSE
+
+Infrastructure & Platform Operations answers:
+
+> **What technical infrastructure runs Click, where does it run, what depends on it, is it healthy, how is it deployed, how does it scale, how is it protected, how is it recovered, and how do we operate it safely?**
+
+It manages the technical foundation underneath:
+
+- Customer App
+- Partner App
+- Business OS
+- APIs
+- Backend services
+- Databases
+- Storage
+- Queues
+- Workers
+- AI services
+- Search
+- Notifications
+- Communications
+- Payments integrations
+- External integrations
+- Internal services
+
+---
+
+# 4. CRITICAL BOUNDARY
+
+This module owns:
+
+- Infrastructure
+- Platform runtime
+- Environments
+- Compute
+- Containers
+- Kubernetes/platform orchestration where applicable
+- Cloud resources
+- Networks
+- Databases as infrastructure/runtime resources
+- Storage
+- Caches
+- Queues
+- Messaging infrastructure
+- Load balancing
+- CDN
+- DNS infrastructure references
+- TLS infrastructure references
+- Observability
+- Monitoring
+- Logging
+- Metrics
+- Tracing
+- Reliability
+- Availability
+- Capacity
+- Scaling
+- Deployment infrastructure
+- CI/CD infrastructure
+- Infrastructure automation
+- Infrastructure configuration
+- Platform services
+- Backup/recovery execution
+- Disaster recovery technical execution
+- Infrastructure lifecycle
+
+It does NOT replace:
+
+### IT & Internal Technology
+
+IT owns:
+
+- Internal employee technology
+- IT services
+- IT requests
+- IT incidents
+- Internal device lifecycle
+- Internal application support
+- IT service management
+
+Infrastructure & Platform Operations provides the technical infrastructure underneath those services.
+
+---
+
+### Identity & Permissions
+
+Owns:
+
+- Users
+- Authentication
+- Roles
+- Permissions
+- Access decisions
+
+Infrastructure consumes identity/access controls.
+
+---
+
+### Risk, Compliance & Security
+
+Owns:
+
+- Cybersecurity governance
+- Security controls
+- Security incidents
+- Enterprise technology risk
+- Compliance
+
+Infrastructure executes technical controls.
+
+---
+
+### Finance
+
+Owns:
+
+- Accounting
+- Financial transactions
+- Official infrastructure costs
+- Cloud accounting
+- Vendor payments
+
+Infrastructure provides cost/usage data.
+
+---
+
+### Procurement
+
+Owns:
+
+- Purchasing
+- Supplier sourcing
+- Purchase orders
+
+---
+
+### Projects & Work Management
+
+Owns:
+
+- Project governance
+- Project portfolio
+- Project execution
+
+Infrastructure work may be executed through projects.
+
+---
+
+### Administration
+
+Owns:
+
+- Global Business OS configuration
+- Platform-wide administrative configuration
+
+Infrastructure owns technical runtime configuration.
+
+---
+
+### Analytics & BI
+
+Owns:
+
+- Certified analytical models
+- Enterprise KPIs
+- BI governance
+
+Infrastructure supplies technical telemetry and operational metrics.
+
+---
+
+# 5. MAIN NAVIGATION
+
+Create:
+
+## Infrastructure & Platform Operations
+
+### 1. Infrastructure Home
+- Infrastructure Command Center
+- Platform Health
+- Service Health
+- Reliability
+- Critical Alerts
+- Active Incidents
+- Capacity
+- Maintenance
+- Deployments
+- Infrastructure Risks
+
+### 2. Compute
+- Servers
+- Virtual Machines
+- Containers
+- Container Platforms
+- Kubernetes
+- Serverless
+- Compute Pools
+- Auto Scaling
+
+### 3. Cloud
+- Cloud Accounts
+- Subscriptions
+- Projects
+- Regions
+- Resources
+- Resource Groups
+- Cloud Services
+- Cloud Dependencies
+
+### 4. Platform
+- Platform Services
+- Runtime
+- API Platform
+- Service Discovery
+- Configuration
+- Secrets References
+- Feature Infrastructure
+- Internal Developer Platform
+
+### 5. Databases & Data Infrastructure
+- Databases
+- Database Clusters
+- Replication
+- Storage
+- Caches
+- Queues
+- Message Brokers
+- Search Infrastructure
+
+### 6. Networking
+- Networks
+- Subnets
+- Load Balancers
+- Gateways
+- DNS
+- CDN
+- Firewalls Reference
+- VPN
+- Connectivity
+- Network Health
+
+### 7. Environments
+- Development
+- Test
+- Staging
+- Production
+- Disaster Recovery
+- Sandbox
+
+### 8. Deployments & DevOps
+- Pipelines
+- Builds
+- Deployments
+- Releases
+- Artifacts
+- Rollbacks
+- Deployment History
+- CI/CD
+
+### 9. Observability
+- Metrics
+- Logs
+- Traces
+- Alerts
+- Dashboards
+- Synthetic Monitoring
+- Error Tracking
+- Service Health
+
+### 10. Reliability & SRE
+- SLOs
+- SLIs
+- Error Budgets
+- Reliability
+- Capacity
+- Resilience
+- Incident References
+- Postmortems
+
+### 11. Backup & Recovery
+- Backups
+- Restore
+- Recovery
+- Disaster Recovery
+- Recovery Tests
+- Replication
+- Failover
+
+### 12. Infrastructure Lifecycle
+- Provisioning
+- Configuration
+- Upgrades
+- Patching
+- Scaling
+- Decommissioning
+- Technology Debt
+
+### 13. Cost & Capacity
+- Resource Usage
+- Capacity
+- Utilization
+- Cost References
+- Optimization
+- Idle Resources
+- Forecasting
+
+### 14. Automation
+- Infrastructure as Code
+- Automation
+- Jobs
+- Schedules
+- Runbooks
+- Pipelines
+- Policies
+
+### 15. Analytics
+- Infrastructure Analytics
+- Platform Analytics
+- Reliability Analytics
+- Deployment Analytics
+- Capacity Analytics
+- Availability
+- Performance
+
+### 16. Administration
+- Environments
+- Providers
+- Resource Types
+- Policies
+- Thresholds
+- Maintenance
+- Monitoring
+- Automation
+- Integrations
+
+---
+
+# 6. INFRASTRUCTURE COMMAND CENTER
+
+Create a real-time command center.
+
+Display:
+
+- Overall platform health
+- Production health
+- Critical services
+- Infrastructure incidents
+- Active alerts
+- Deployment status
+- Failed deployments
+- Database health
+- Network health
+- Storage health
+- Queue health
+- Compute health
+- Capacity warnings
+- Backup failures
+- Recovery readiness
+- Certificate risks
+- Provider outages
+- Platform dependencies
+- SLO status
+
+---
+
+# 7. INFRASTRUCTURE HEALTH MODEL
+
+Each infrastructure component should support:
+
+- Healthy
+- Degraded
+- Warning
+- Critical
+- Unknown
+- Maintenance
+- Provisioning
+- Decommissioning
+
+Never convert:
+
+**Unknown**
+
+into:
+
+**Healthy**
+
+---
+
+# 8. INFRASTRUCTURE OBJECT MODEL
+
+Every infrastructure resource should have:
+
+- Resource ID
+- Name
+- Type
+- Provider
+- Environment
+- Region
+- Organization
+- Business owner
+- Technical owner
+- Service owner
+- Application
+- Criticality
+- Status
+- Lifecycle
+- Dependencies
+- Monitoring
+- Backup
+- Recovery requirements
+- Security classification
+- Data classification
+- Created date
+- Updated date
+- Last verified
+- Audit history
+
+---
+
+# 9. INFRASTRUCTURE HIERARCHY
+
+Support:
+
+**Organization**
+
+→
+
+**Cloud Account**
+
+→
+
+**Region**
+
+→
+
+**Environment**
+
+→
+
+**Platform**
+
+→
+
+**Service**
+
+→
+
+**Resource**
+
+→
+
+**Component**
+
+→
+
+**Dependency**
+
+---
+
+# 10. CLOUD MANAGEMENT
+
+Support multiple cloud providers through an abstraction layer.
+
+Do not hard-code Click to one provider.
+
+Support:
+
+- Cloud accounts
+- Subscriptions
+- Projects
+- Regions
+- Zones
+- Resource groups
+- Compute
+- Storage
+- Database
+- Networking
+- Managed services
+- Serverless
+- Containers
+
+---
+
+# 11. MULTI-CLOUD
+
+Where applicable, support:
+
+- Primary provider
+- Secondary provider
+- Disaster recovery provider
+- Specialized provider
+
+Do not introduce multi-cloud complexity without business justification.
+
+---
+
+# 12. CLOUD ACCOUNT INVENTORY
+
+Track:
+
+- Account ID
+- Provider
+- Organization
+- Environment
+- Owner
+- Region
+- Purpose
+- Criticality
+- Status
+- Billing reference
+- Security reference
+
+Never display credentials.
+
+---
+
+# 13. COMPUTE
+
+Manage:
+
+- Virtual machines
+- Bare metal where applicable
+- Containers
+- Container clusters
+- Serverless
+- Compute pools
+- Auto-scaling groups
+
+---
+
+# 14. VIRTUAL MACHINE
+
+Track:
+
+- VM ID
+- Name
+- Provider
+- Region
+- Environment
+- OS
+- CPU
+- Memory
+- Storage
+- Network
+- Application
+- Owner
+- Status
+- Monitoring
+- Backup
+- Lifecycle
+
+---
+
+# 15. CONTAINER MANAGEMENT
+
+Support:
+
+- Images
+- Registries
+- Containers
+- Services
+- Deployments
+- Replicas
+- Health checks
+- Resource limits
+- Resource requests
+- Versions
+
+---
+
+# 16. CONTAINER REGISTRY
+
+Track:
+
+- Repository
+- Image
+- Tag
+- Digest
+- Build
+- Security scan reference
+- Owner
+- Environment
+- Retention
+
+Never treat mutable tags as immutable release identity.
+
+Prefer immutable image digests for production deployment tracking.
+
+---
+
+# 17. KUBERNETES / ORCHESTRATION
+
+If Kubernetes exists or is adopted, support:
+
+- Clusters
+- Nodes
+- Namespaces
+- Workloads
+- Deployments
+- StatefulSets
+- DaemonSets
+- Jobs
+- CronJobs
+- Services
+- Ingress
+- ConfigMaps references
+- Secrets references
+- Autoscaling
+- Resource limits
+- Health checks
+
+Do not assume Kubernetes if the current architecture does not use it.
+
+---
+
+# 18. KUBERNETES HEALTH
+
+Track:
+
+- Cluster health
+- Node health
+- Pod health
+- Deployment health
+- Pending workloads
+- Crash loops
+- Resource pressure
+- Failed jobs
+
+---
+
+# 19. PLATFORM SERVICES
+
+Create a catalog of shared technical platform services.
+
+Examples:
+
+- API gateway
+- Authentication infrastructure reference
+- Notification infrastructure
+- Queue
+- Cache
+- Search
+- File storage
+- Object storage
+- Database
+- Observability
+- Configuration service
+- Secrets service
+- Feature flag infrastructure
+- Event bus
+- Scheduler
+
+---
+
+# 20. PLATFORM SERVICE RECORD
+
+Include:
+
+- Service ID
+- Name
+- Purpose
+- Owner
+- Technical owner
+- Consumers
+- Dependencies
+- Environment
+- Criticality
+- Availability
+- SLO
+- Version
+- Deployment
+- Monitoring
+- Backup
+- Recovery
+- Vendor
+- Lifecycle
+
+---
+
+# 21. SERVICE DISCOVERY
+
+Where applicable, track:
+
+- Service
+- Endpoint
+- Environment
+- Version
+- Health
+- Owner
+- Dependencies
+
+Do not expose internal service endpoints to unauthorized users.
+
+---
+
+# 22. API GATEWAY
+
+Track:
+
+- Gateway
+- Routes
+- Services
+- Authentication reference
+- Rate limits
+- Version
+- Health
+- Traffic
+- Errors
+
+---
+
+# 23. LOAD BALANCING
+
+Track:
+
+- Load balancer
+- Frontend
+- Backend pool
+- Health checks
+- Routing
+- TLS reference
+- Capacity
+- Status
+
+---
+
+# 24. AUTO-SCALING
+
+Support:
+
+- Horizontal scaling
+- Vertical scaling
+- Scheduled scaling
+- Event-driven scaling
+
+Track:
+
+- Minimum
+- Desired
+- Maximum
+- Trigger
+- Cooldown
+- Scaling history
+
+---
+
+# 25. SCALING SAFETY
+
+Never allow uncontrolled scaling.
+
+Protect against:
+
+- Cost explosions
+- Infinite scaling
+- Runaway jobs
+- Traffic amplification
+
+---
+
+# 26. DATABASE PLATFORM
+
+Manage infrastructure references for:
+
+- PostgreSQL
+- MySQL
+- MongoDB
+- Redis
+- Other supported databases
+
+Do not force one database technology.
+
+---
+
+# 27. DATABASE CLUSTER
+
+Track:
+
+- Cluster
+- Engine
+- Version
+- Nodes
+- Primary
+- Replicas
+- Region
+- Environment
+- Storage
+- Backup
+- Replication
+- Monitoring
+- Recovery
+
+---
+
+# 28. DATABASE HIGH AVAILABILITY
+
+Support:
+
+- Replication
+- Failover
+- Read replicas
+- Multi-zone deployment where applicable
+- Recovery testing
+
+---
+
+# 29. DATABASE BACKUP
+
+Track:
+
+- Backup schedule
+- Last successful backup
+- Last failed backup
+- Retention
+- Restore point
+- Restore test
+- Recovery objective
+
+---
+
+# 30. DATABASE MIGRATIONS
+
+Track:
+
+- Migration ID
+- Version
+- Application
+- Environment
+- Status
+- Applied time
+- Rollback capability
+- Change reference
+
+Production database migrations must be controlled.
+
+---
+
+# 31. DATABASE PERFORMANCE
+
+Monitor:
+
+- CPU
+- Memory
+- Connections
+- Query latency
+- Slow queries
+- Storage
+- Replication lag
+- Locks
+- Errors
+
+---
+
+# 32. CACHE INFRASTRUCTURE
+
+Support:
+
+- Cache clusters
+- Capacity
+- Hit rate
+- Miss rate
+- Memory
+- Evictions
+- Failover
+- Health
+
+---
+
+# 33. MESSAGE QUEUES
+
+Track:
+
+- Queue
+- Producer
+- Consumer
+- Message rate
+- Queue depth
+- Retry
+- Dead-letter messages
+- Failure
+- Lag
+
+---
+
+# 34. EVENT INFRASTRUCTURE
+
+Track:
+
+- Event bus
+- Topics
+- Producers
+- Consumers
+- Schemas
+- Versions
+- Retention
+- Delivery status
+
+---
+
+# 35. DEAD-LETTER MANAGEMENT
+
+Track failed messages separately.
+
+Do not silently delete failed events.
+
+Support:
+
+- Investigation
+- Retry
+- Reprocess
+- Quarantine
+- Resolution
+
+---
+
+# 36. STORAGE
+
+Support:
+
+- Object storage
+- Block storage
+- File storage
+- Database storage
+- Backup storage
+
+Track:
+
+- Capacity
+- Usage
+- Growth
+- Lifecycle
+- Replication
+- Retention
+
+---
+
+# 37. OBJECT STORAGE
+
+Track:
+
+- Bucket/container
+- Owner
+- Region
+- Purpose
+- Data classification
+- Lifecycle
+- Encryption reference
+- Backup
+- Access policy reference
+
+---
+
+# 38. CDN
+
+Track:
+
+- CDN
+- Domains
+- Origins
+- Cache policy
+- Health
+- Traffic
+- Purge history
+
+---
+
+# 39. NETWORKING
+
+Manage:
+
+- VPC/VNet
+- Subnets
+- Routing
+- Gateways
+- Load balancers
+- Firewalls reference
+- VPN
+- Private networking
+- Connectivity
+
+---
+
+# 40. NETWORK TOPOLOGY
+
+Visualize:
+
+**Internet**
+
+→
+
+**CDN**
+
+→
+
+**Edge**
+
+→
+
+**Load Balancer**
+
+→
+
+**API Gateway**
+
+→
+
+**Application**
+
+→
+
+**Database/Queue/Storage**
+
+---
+
+# 41. NETWORK HEALTH
+
+Track:
+
+- Latency
+- Packet loss
+- Throughput
+- Availability
+- Connection failures
+- Routing failures
+
+---
+
+# 42. DNS
+
+Track infrastructure references for:
+
+- Domain
+- Zone
+- Record
+- Environment
+- Provider
+- Owner
+
+DNS changes require appropriate change control.
+
+---
+
+# 43. TLS / CERTIFICATES
+
+Track:
+
+- Certificate
+- Domain
+- Issuer
+- Environment
+- Expiry
+- Renewal
+- Deployment status
+
+Alerts:
+
+- 90 days
+- 60 days
+- 30 days
+- 7 days
+- Expired
+
+Make thresholds configurable.
+
+---
+
+# 44. ENVIRONMENT MANAGEMENT
+
+Support:
+
+### Development
+
+For development.
+
+### Test
+
+For automated/manual testing.
+
+### Staging
+
+Production-like validation.
+
+### Production
+
+Live business operations.
+
+### Disaster Recovery
+
+Recovery infrastructure.
+
+### Sandbox
+
+Controlled experimentation.
+
+---
+
+# 45. ENVIRONMENT ISOLATION
+
+Production must be protected from:
+
+- Development credentials
+- Test data
+- Unauthorized deployments
+- Experimental workloads
+- Unapproved configuration
+
+---
+
+# 46. CONFIGURATION MANAGEMENT
+
+Track:
+
+- Runtime configuration
+- Environment configuration
+- Service configuration
+- Feature infrastructure
+- Deployment configuration
+
+Never expose secrets.
+
+---
+
+# 47. SECRETS
+
+Integrate with an approved secret-management system.
+
+Store only:
+
+- Secret reference
+- Owner
+- Rotation status
+- Expiry
+- Usage
+
+Never display secret values.
+
+---
+
+# 48. SECRET ROTATION
+
+Track:
+
+- Secret
+- Owner
+- Rotation schedule
+- Last rotation
+- Next rotation
+- Consumers
+- Failure status
+
+---
+
+# 49. FEATURE FLAGS
+
+Infrastructure may support feature-flag infrastructure.
+
+But business feature ownership remains with the appropriate application/module.
+
+Track:
+
+- Flag
+- Environment
+- Owner
+- Status
+- Rollout
+- Expiry
+- Audit
+
+---
+
+# 50. DEPLOYMENT PIPELINES
+
+Manage references to:
+
+- Repository
+- Branch
+- Commit
+- Build
+- Artifact
+- Environment
+- Deployment
+- Approval
+- Result
+
+---
+
+# 51. CI/CD
+
+Support:
+
+**CODE**
+
+→
+
+**BUILD**
+
+→
+
+**TEST**
+
+→
+
+**SCAN**
+
+→
+
+**PACKAGE**
+
+→
+
+**APPROVE**
+
+→
+
+**DEPLOY**
+
+→
+
+**VERIFY**
+
+→
+
+**MONITOR**
+
+---
+
+# 52. BUILD MANAGEMENT
+
+Track:
+
+- Build ID
+- Commit
+- Branch
+- Trigger
+- Duration
+- Test result
+- Artifact
+- Security scan
+- Status
+
+---
+
+# 53. ARTIFACT MANAGEMENT
+
+Track:
+
+- Artifact
+- Version
+- Digest
+- Source
+- Build
+- Repository
+- Environment
+- Retention
+
+---
+
+# 54. DEPLOYMENT MANAGEMENT
+
+Track:
+
+- Deployment ID
+- Application
+- Version
+- Environment
+- Commit
+- Artifact
+- Change reference
+- Approver
+- Operator
+- Start
+- End
+- Result
+- Rollback
+
+---
+
+# 55. DEPLOYMENT STRATEGIES
+
+Support where appropriate:
+
+- Rolling
+- Blue/Green
+- Canary
+- Recreate
+- Feature-flag rollout
+
+---
+
+# 56. CANARY DEPLOYMENT
+
+Track:
+
+- Initial percentage
+- Metrics
+- Error threshold
+- Latency threshold
+- Decision
+- Expansion
+- Rollback
+
+Do not automatically continue rollout if defined safety conditions fail.
+
+---
+
+# 57. ROLLBACK
+
+Every critical deployment should identify:
+
+- Rollback method
+- Previous version
+- Data compatibility
+- Owner
+- Validation
+
+---
+
+# 58. DATABASE + APPLICATION COMPATIBILITY
+
+Prevent unsafe deployments where:
+
+- Application expects newer schema
+- Database expects incompatible application
+- Rollback is impossible
+
+Require compatibility validation.
+
+---
+
+# 59. OBSERVABILITY
+
+Create a unified observability layer for:
+
+- Metrics
+- Logs
+- Traces
+- Events
+- Profiles where supported
+- Synthetic tests
+
+---
+
+# 60. METRICS
+
+Track:
+
+- CPU
+- Memory
+- Storage
+- Network
+- Requests
+- Latency
+- Errors
+- Throughput
+- Queue depth
+- Database performance
+
+---
+
+# 61. LOG MANAGEMENT
+
+Track:
+
+- Source
+- Service
+- Environment
+- Severity
+- Timestamp
+- Correlation ID
+- Trace ID
+- Request ID
+
+Do not expose sensitive log content to unauthorized users.
+
+---
+
+# 62. LOG RETENTION
+
+Configure:
+
+- Retention
+- Archive
+- Deletion
+- Legal hold
+- Security restrictions
+
+Do not delete logs that are under required retention/legal hold.
+
+---
+
+# 63. DISTRIBUTED TRACING
+
+Where supported:
+
+**REQUEST**
+
+→
+
+**API**
+
+→
+
+**SERVICE**
+
+→
+
+**DATABASE**
+
+→
+
+**QUEUE**
+
+→
+
+**EXTERNAL API**
+
+Track correlation.
+
+---
+
+# 64. CORRELATION IDs
+
+Every major request/event should support correlation where technically possible.
+
+This enables:
+
+- Incident investigation
+- Traceability
+- Performance analysis
+- Debugging
+
+---
+
+# 65. ALERTING
+
+Create alerts based on:
+
+- Availability
+- Error rate
+- Latency
+- Capacity
+- Resource health
+- Backup failure
+- Certificate expiry
+- Deployment failure
+- Queue growth
+- Database replication
+- SLO breach
+
+---
+
+# 66. ALERT CORRELATION
+
+Combine related alerts.
+
+Example:
+
+Database failure:
+
+→ Database alert
+
+→ API errors
+
+→ Application latency
+
+→ Customer service degradation
+
+These should be correlated rather than treated as unrelated failures.
+
+---
+
+# 67. ALERT → INCIDENT
+
+Critical alerts may automatically create incidents according to configured rules.
+
+Use:
+
+- Deduplication
+- Correlation
+- Suppression
+- Maintenance awareness
+- Idempotency
+
+---
+
+# 68. SRE MODEL
+
+Implement Site Reliability Engineering concepts.
+
+Support:
+
+- SLI
+- SLO
+- SLA reference
+- Error budget
+- Availability
+- Reliability
+- Incident
+- Postmortem
+
+---
+
+# 69. SLIs
+
+Examples:
+
+- Availability
+- Request success rate
+- Latency
+- Queue processing time
+- Deployment success
+- Data freshness
+
+---
+
+# 70. SLO
+
+Each critical service may have:
+
+- SLO target
+- Measurement window
+- Measurement method
+- Owner
+- Current performance
+- Error budget
+
+---
+
+# 71. ERROR BUDGET
+
+Track:
+
+- Budget
+- Consumed
+- Remaining
+- Trend
+
+Use this to inform release/reliability decisions.
+
+---
+
+# 72. ERROR BUDGET POLICY
+
+If reliability deteriorates:
+
+- Increase review
+- Reduce risky changes
+- Prioritize reliability work
+- Review capacity
+- Investigate recurring incidents
+
+Do not blindly block all releases unless configured policy requires it.
+
+---
+
+# 73. RELIABILITY ENGINEERING
+
+Track:
+
+- Availability
+- Failure frequency
+- Recovery time
+- Dependency risk
+- Single points of failure
+- Change failure rate
+- Recovery success
+
+---
+
+# 74. RESILIENCE
+
+Support:
+
+- Redundancy
+- Failover
+- Replication
+- Retry
+- Timeout
+- Circuit breaker
+- Rate limiting
+- Backpressure
+- Graceful degradation
+
+---
+
+# 75. FAILURE MODE MANAGEMENT
+
+Document:
+
+- Failure
+- Impact
+- Detection
+- Containment
+- Recovery
+- Prevention
+
+---
+
+# 76. CHAOS / RESILIENCE TESTING
+
+If adopted, track controlled resilience experiments.
+
+Examples:
+
+- Service failure
+- Node failure
+- Network degradation
+- Dependency failure
+- Database failover
+
+Every experiment requires:
+
+- Scope
+- Owner
+- Approval
+- Safety boundaries
+- Start/end
+- Result
+- Lessons learned
+
+Never run uncontrolled destructive tests in production.
+
+---
+
+# 77. INCIDENT INTEGRATION
+
+Infrastructure incidents integrate with:
+
+IT & Internal Technology:
+
+- Incident
+- Major incident
+- Problem
+- Change
+
+Trust/Security:
+
+- Security incident
+
+Risk:
+
+- Technology risk
+
+Audit:
+
+- Evidence/audit reference
+
+Communications:
+
+- Incident communication
+
+Customer Support:
+
+- Customer-facing service impact
+
+---
+
+# 78. INCIDENT ROOT CAUSE
+
+Never automatically classify:
+
+**First detected component**
+
+as:
+
+**Root cause**
+
+Root cause requires investigation/validation.
+
+---
+
+# 79. POSTMORTEM
+
+Create:
+
+- Incident summary
+- Impact
+- Timeline
+- Detection
+- Root cause
+- Contributing factors
+- What worked
+- What failed
+- Corrective actions
+- Preventive actions
+- Owner
+- Due date
+- Follow-up
+
+---
+
+# 80. BACKUP
+
+Support:
+
+- Database backup
+- File backup
+- Object storage backup
+- Configuration backup
+- Infrastructure state backup
+
+---
+
+# 81. BACKUP MONITORING
+
+Track:
+
+- Last successful
+- Last failed
+- Duration
+- Size
+- Retention
+- Verification
+
+---
+
+# 82. RESTORE
+
+Support:
+
+- Restore request
+- Restore point
+- Target
+- Authorization
+- Execution
+- Verification
+- Result
+
+---
+
+# 83. RESTORE TESTING
+
+A backup is not considered reliable solely because it completed.
+
+Track actual restore tests.
+
+---
+
+# 84. DISASTER RECOVERY
+
+Support:
+
+- Recovery sites
+- Recovery environments
+- Replication
+- Failover
+- Recovery sequence
+- Dependencies
+- RTO
+- RPO
+- Test results
+
+---
+
+# 85. FAILOVER
+
+Track:
+
+- Trigger
+- Decision
+- Approver
+- Primary
+- Secondary
+- Start
+- Recovery
+- Validation
+- Failback
+
+---
+
+# 86. FAILBACK
+
+Do not immediately return to primary.
+
+Require:
+
+- Primary health validation
+- Data synchronization
+- Approval
+- Controlled failback
+- Verification
+
+---
+
+# 87. RTO / RPO
+
+Every critical service should have:
+
+**RTO = maximum acceptable recovery time**
+
+**RPO = maximum acceptable data loss window**
+
+These should be configurable and owned through appropriate business continuity governance.
+
+---
+
+# 88. INFRASTRUCTURE CAPACITY
+
+Track:
+
+- Compute
+- Memory
+- Storage
+- Database
+- Network
+- Queue
+- API
+- Connections
+
+---
+
+# 89. CAPACITY FORECASTING
+
+Use historical usage to estimate:
+
+- Growth
+- Saturation
+- Scaling requirement
+- Resource exhaustion
+
+---
+
+# 90. RESOURCE UTILIZATION
+
+Track:
+
+- CPU utilization
+- Memory
+- Storage
+- Network
+- Database
+- Queue
+- Compute instances
+
+---
+
+# 91. IDLE RESOURCE DETECTION
+
+Identify:
+
+- Unused servers
+- Idle databases
+- Unused volumes
+- Idle load balancers
+- Unused environments
+- Unused IPs
+- Unused cloud resources
+
+Do not automatically delete.
+
+Require owner confirmation and policy.
+
+---
+
+# 92. INFRASTRUCTURE COST VISIBILITY
+
+Show:
+
+- Provider
+- Resource
+- Environment
+- Usage
+- Cost reference
+- Owner
+- Business service
+- Trend
+
+Finance remains accounting source of truth.
+
+---
+
+# 93. FINOPS INTEGRATION
+
+Support:
+
+- Cost allocation
+- Tagging
+- Budgets
+- Forecast
+- Optimization
+- Idle resource detection
+- Rightsizing
+
+Do not duplicate Finance accounting.
+
+---
+
+# 94. COST ALLOCATION
+
+Use tags such as:
+
+- Organization
+- Business unit
+- Application
+- Service
+- Environment
+- Project
+- Owner
+
+---
+
+# 95. RESOURCE TAGGING
+
+Standardize required tags:
+
+- owner
+- environment
+- service
+- application
+- business_unit
+- project
+- criticality
+- lifecycle
+
+---
+
+# 96. TAG GOVERNANCE
+
+Flag:
+
+- Missing tags
+- Invalid tags
+- Incorrect ownership
+- Orphan resources
+
+---
+
+# 97. INFRASTRUCTURE AS CODE
+
+Where applicable support:
+
+- Terraform
+- OpenTofu
+- Cloud templates
+- Kubernetes manifests
+- Helm
+- Other approved IaC
+
+Do not hard-code a specific technology if the existing project uses another.
+
+---
+
+# 98. INFRASTRUCTURE REPOSITORIES
+
+Track:
+
+- Repository
+- Owner
+- Environment
+- Module
+- Version
+- Deployment
+- Change reference
+
+---
+
+# 99. INFRASTRUCTURE DRIFT
+
+Detect differences between:
+
+**Declared Configuration**
+
+and
+
+**Actual Infrastructure**
+
+---
+
+# 100. DRIFT MANAGEMENT
+
+Workflow:
+
+**DETECT**
+
+→
+
+**ASSESS**
+
+→
+
+**APPROVE**
+
+→
+
+**RECONCILE**
+
+→
+
+**VERIFY**
+
+Do not blindly overwrite production configuration.
+
+---
+
+# 101. PLATFORM AUTOMATION
+
+Automate:
+
+- Provisioning
+- Scaling
+- Deployment
+- Monitoring
+- Backup
+- Recovery
+- Certificate renewal
+- Routine maintenance
+
+High-risk actions require authorization.
+
+---
+
+# 102. RUNBOOK AUTOMATION
+
+Each automated runbook must include:
+
+- Purpose
+- Preconditions
+- Inputs
+- Permissions
+- Steps
+- Validation
+- Rollback
+- Owner
+- Audit
+
+---
+
+# 103. PLATFORM SELF-SERVICE
+
+Authorized developers/IT users may request:
+
+- Environment
+- Database
+- Storage
+- Queue
+- Service
+- Deployment
+- Infrastructure resource
+
+Requests must follow policy.
+
+---
+
+# 104. INTERNAL DEVELOPER PLATFORM
+
+Where appropriate, provide standardized service creation.
+
+Example:
+
+**Create Service**
+
+→
+
+Repository
+
+→
+
+CI/CD
+
+→
+
+Environment
+
+→
+
+Observability
+
+→
+
+Secrets references
+
+→
+
+Deployment
+
+→
+
+Health checks
+
+→
+
+Documentation
+
+Do not allow self-service to bypass security or architecture policies.
+
+---
+
+# 105. GOLDEN PATHS
+
+Provide approved templates for:
+
+- Backend service
+- Frontend service
+- API
+- Worker
+- Scheduled job
+- Database-backed service
+- Event consumer
+
+---
+
+# 106. PLATFORM STANDARDS
+
+Maintain approved:
+
+- Runtime versions
+- Base images
+- Frameworks
+- Deployment patterns
+- Monitoring
+- Logging
+- Security controls
+
+---
+
+# 107. VERSION MANAGEMENT
+
+Track:
+
+- Runtime
+- OS
+- Container image
+- Framework
+- Database
+- Platform component
+
+---
+
+# 108. END-OF-SUPPORT
+
+Alert for:
+
+- Runtime EOL
+- OS EOL
+- Database EOL
+- Container base image EOL
+- Platform version EOL
+
+---
+
+# 109. PLATFORM PATCHING
+
+Support:
+
+- Patch
+- Test
+- Approve
+- Deploy
+- Verify
+- Rollback
+
+---
+
+# 110. PLATFORM UPGRADE
+
+For major upgrades:
+
+- Compatibility assessment
+- Dependency analysis
+- Test
+- Change
+- Rollout
+- Monitoring
+- Rollback
+
+---
+
+# 111. SECURITY INTEGRATION
+
+Integrate with Risk, Compliance & Security for:
+
+- Vulnerability findings
+- Security posture
+- Threat detection
+- Security incidents
+- Configuration findings
+- Patch risk
+- Access risk
+
+Infrastructure executes technical remediation.
+
+---
+
+# 112. INFRASTRUCTURE ACCESS
+
+Identity & Permissions controls:
+
+- Who
+- What
+- Scope
+- Duration
+
+Infrastructure records:
+
+- Administrative action
+- Resource
+- Time
+- Result
+
+---
+
+# 113. PRIVILEGED ACCESS
+
+For production:
+
+- Strong authentication
+- Least privilege
+- Justification
+- Approval where required
+- Time limitation
+- Audit
+
+---
+
+# 114. BREAK-GLASS
+
+Emergency infrastructure access:
+
+- Reason
+- User
+- Time
+- Resource
+- Action
+- Automatic expiry
+- Review
+
+---
+
+# 115. SECRETS AND KEYS
+
+Never expose:
+
+- Private keys
+- API keys
+- Passwords
+- Tokens
+- Database credentials
+- Cloud credentials
+
+---
+
+# 116. CERTIFICATE EXPIRY
+
+Automatic alerts and ownership.
+
+Critical certificate expiry may create:
+
+- Alert
+- IT incident
+- Change request
+
+according to configured rules.
+
+---
+
+# 117. PLATFORM DEPENDENCY GRAPH
+
+Visualize:
+
+**Business Service**
+
+→
+
+**Application**
+
+→
+
+**Platform Service**
+
+→
+
+**Infrastructure**
+
+→
+
+**Cloud**
+
+→
+
+**External Provider**
+
+This is essential for impact analysis.
+
+---
+
+# 118. EXTERNAL DEPENDENCIES
+
+Track:
+
+- Payment provider
+- SMS provider
+- Email provider
+- Maps provider
+- Cloud provider
+- AI provider
+- Storage provider
+- CDN
+- Monitoring provider
+
+---
+
+# 119. PROVIDER HEALTH
+
+Track:
+
+- Availability
+- Incidents
+- Latency
+- Status
+- SLA
+- Dependency
+- Failover
+
+---
+
+# 120. PROVIDER FAILURE
+
+Workflow:
+
+**DETECT**
+
+→
+
+**ASSESS IMPACT**
+
+→
+
+**ACTIVATE FALLBACK**
+
+→
+
+**COMMUNICATE**
+
+→
+
+**MONITOR**
+
+→
+
+**RECOVER**
+
+→
+
+**REVIEW**
+
+---
+
+# 121. MULTI-REGION
+
+If required, support:
+
+- Primary region
+- Secondary region
+- Traffic routing
+- Replication
+- Failover
+- Regional health
+
+Do not implement multi-region purely for appearance.
+
+Use it when justified by availability, latency, compliance, or resilience requirements.
+
+---
+
+# 122. EDGE / CDN OPERATIONS
+
+Track:
+
+- Edge locations
+- Cache
+- Origin
+- Traffic
+- Errors
+- Latency
+- Purges
+- Configuration
+
+---
+
+# 123. PLATFORM PERFORMANCE
+
+Track:
+
+- API latency
+- Page/service latency
+- Database latency
+- Queue latency
+- Deployment time
+- Build time
+- Infrastructure provisioning time
+
+---
+
+# 124. PERFORMANCE BASELINES
+
+Maintain normal ranges.
+
+Detect:
+
+- Sudden degradation
+- Gradual degradation
+- Capacity saturation
+
+---
+
+# 125. ANOMALY DETECTION
+
+AI/analytics may identify:
+
+- Traffic spikes
+- Error spikes
+- Latency changes
+- Resource anomalies
+- Cost anomalies
+- Capacity anomalies
+- Deployment-related degradation
+
+Anomaly ≠ confirmed incident.
+
+---
+
+# 126. AI PLATFORM OPERATIONS ASSISTANT
+
+AI may:
+
+- Summarize platform health
+- Correlate alerts
+- Suggest root causes
+- Analyze dependencies
+- Recommend scaling
+- Summarize deployments
+- Detect configuration drift
+- Suggest remediation
+- Forecast capacity
+- Analyze cost
+- Draft incident summaries
+- Find relevant runbooks
+
+---
+
+# 127. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Delete infrastructure
+- Destroy databases
+- Disable backups
+- Disable security controls
+- Change production secrets
+- Grant privileged access
+- Deploy high-risk changes
+- Fail over production without authorization
+- Modify critical network configuration
+- Suppress monitoring
+- Alter audit records
+
+AI recommendation ≠ authorization.
+
+---
+
+# 128. AUTOMATED REMEDIATION
+
+Safe automated remediation may include:
+
+- Restart failed non-critical worker
+- Retry failed job
+- Clear approved cache
+- Reprocess dead-letter message
+- Scale within approved limits
+
+Every automated remediation must have:
+
+- Policy
+- Scope
+- Preconditions
+- Limit
+- Audit
+- Rollback where possible
+
+---
+
+# 129. AUTO-REMEDIATION SAFETY
+
+Never allow an automation loop to continuously:
+
+**FAIL → RESTART → FAIL → RESTART**
+
+without escalation.
+
+Set:
+
+- Retry limit
+- Time window
+- Escalation threshold
+
+---
+
+# 130. INFRASTRUCTURE INCIDENT MANAGEMENT
+
+Infrastructure incident states:
+
+- Detected
+- Investigating
+- Identified
+- Contained
+- Recovering
+- Monitoring
+- Resolved
+- Closed
+
+---
+
+# 131. MAJOR INFRASTRUCTURE INCIDENT
+
+For critical production outage:
+
+- Incident commander
+- Technical lead
+- Communications lead
+- Business representative
+- Vendor contact
+
+---
+
+# 132. INFRASTRUCTURE CHANGE MANAGEMENT
+
+All material infrastructure changes integrate with centralized change management.
+
+Examples:
+
+- Network change
+- Database change
+- Infrastructure provisioning
+- Cluster upgrade
+- DNS change
+- Load balancer change
+- Firewall change
+- Deployment infrastructure change
+
+---
+
+# 133. INFRASTRUCTURE MAINTENANCE
+
+Track:
+
+- Resource
+- Service
+- Maintenance
+- Owner
+- Window
+- Expected impact
+- Change reference
+- Result
+
+---
+
+# 134. MAINTENANCE AWARENESS
+
+Monitoring should understand maintenance windows to prevent unnecessary incidents.
+
+---
+
+# 135. BLUE/GREEN
+
+Support infrastructure for:
+
+- Blue environment
+- Green environment
+- Traffic switch
+- Validation
+- Rollback
+
+---
+
+# 136. DISASTER RECOVERY TESTING
+
+Perform controlled tests:
+
+- Backup restore
+- Database failover
+- Region failover
+- Service recovery
+- Infrastructure rebuild
+
+Record:
+
+- Scope
+- Start
+- End
+- Result
+- Issues
+- Recovery time
+- Data recovery
+- Lessons
+
+---
+
+# 137. INFRASTRUCTURE REBUILDABILITY
+
+Critical infrastructure should have documented rebuild procedures.
+
+Where IaC is used:
+
+**SOURCE → PLAN → APPLY → VALIDATE**
+
+---
+
+# 138. IMMUTABILITY
+
+Prefer immutable infrastructure patterns where appropriate.
+
+Do not rely on undocumented manual server modifications.
+
+---
+
+# 139. CONFIGURATION DRIFT
+
+Flag:
+
+- Manual production changes
+- Untracked configuration
+- Different versions
+- Missing tags
+- Missing monitoring
+- Missing backups
+
+---
+
+# 140. INFRASTRUCTURE INVENTORY RECONCILIATION
+
+Reconcile:
+
+- Cloud provider
+- IaC
+- CMDB/configuration inventory
+- Monitoring
+- Finance
+- Procurement
+
+Do not make one system overwrite another blindly.
+
+---
+
+# 141. TECHNOLOGY LIFECYCLE
+
+Infrastructure lifecycle:
+
+**DESIGN**
+
+→
+
+**PROVISION**
+
+→
+
+**CONFIGURE**
+
+→
+
+**OPERATE**
+
+→
+
+**UPGRADE**
+
+→
+
+**MIGRATE**
+
+→
+
+**DECOMMISSION**
+
+---
+
+# 142. DECOMMISSIONING
+
+Before removing infrastructure:
+
+- Owner confirmation
+- Dependency analysis
+- Data check
+- Backup
+- Retention
+- Security review
+- Change approval
+- Shutdown
+- Validation
+- Documentation
+
+---
+
+# 143. ORPHAN RESOURCE DETECTION
+
+Find resources with:
+
+- No owner
+- No service
+- No application
+- No project
+- No environment
+- No tags
+
+Do not automatically delete.
+
+---
+
+# 144. PLATFORM RESOURCE OWNERSHIP
+
+Every production resource must have:
+
+- Technical owner
+- Business owner or service owner
+- Environment
+- Criticality
+- Lifecycle
+
+---
+
+# 145. INFRASTRUCTURE POLICY
+
+Support policy checks:
+
+- Required tags
+- Backup required
+- Monitoring required
+- Encryption reference
+- Approved region
+- Approved runtime
+- Approved image
+- Resource limits
+- Environment restrictions
+
+---
+
+# 146. POLICY AS CODE
+
+Where appropriate, support automated policy validation.
+
+Example:
+
+**Infrastructure Change**
+
+→
+
+**Policy Check**
+
+→
+
+**Pass**
+
+or
+
+**Violation**
+
+→
+
+**Review**
+
+Do not automatically deploy policy-violating production infrastructure.
+
+---
+
+# 147. PLATFORM COMPLIANCE
+
+Track technical compliance status:
+
+- Compliant
+- Non-compliant
+- Exception
+- Unknown
+
+---
+
+# 148. EXCEPTIONS
+
+Each infrastructure exception:
+
+- Resource
+- Requirement
+- Reason
+- Risk
+- Owner
+- Approval
+- Expiry
+- Compensating control
+
+---
+
+# 149. INFRASTRUCTURE ANALYTICS
+
+Create:
+
+### Availability
+
+- Uptime
+- Downtime
+- SLO
+
+### Reliability
+
+- MTTR
+- Failure frequency
+- Change failure rate
+
+### Performance
+
+- Latency
+- Throughput
+- Error rate
+
+### Capacity
+
+- Utilization
+- Growth
+- Forecast
+
+### Deployment
+
+- Frequency
+- Lead time
+- Failure
+- Rollback
+
+### Cost
+
+- Usage
+- Idle resources
+- Forecast
+- Optimization
+
+---
+
+# 150. PLATFORM ENGINEERING KPIs
+
+Track:
+
+- Deployment frequency
+- Lead time for change
+- Change failure rate
+- Mean time to restore
+- Availability
+- SLO attainment
+- Error budget consumption
+- Infrastructure utilization
+- Provisioning time
+- Incident volume
+- Backup success
+- Restore success
+- Recovery test success
+- Infrastructure drift
+- Patch/version compliance
+- Cost efficiency
+
+---
+
+# 151. IMPORTANT — DO NOT GAME KPIs
+
+For example:
+
+- A short incident is not automatically a good incident.
+- A closed alert is not automatically a resolved issue.
+- High deployment frequency is not automatically good.
+- Low infrastructure cost is not automatically good.
+- High availability without correct measurement is meaningless.
+
+Measure outcomes, not cosmetic numbers.
+
+---
+
+# 152. INTERNAL DEVELOPER EXPERIENCE
+
+Provide developers with:
+
+- Service catalog
+- Environment visibility
+- Deployment status
+- Logs
+- Metrics
+- Traces
+- Runbooks
+- Documentation
+- Service dependencies
+- Request workflows
+
+Respect permissions.
+
+---
+
+# 153. DEVELOPER SELF-SERVICE
+
+Support approved self-service for:
+
+- Create environment
+- Create service
+- Request database
+- Request storage
+- Request queue
+- Deploy application
+- View logs
+- View metrics
+- Request temporary infrastructure
+
+---
+
+# 154. SELF-SERVICE APPROVAL
+
+High-risk requests must use the centralized approval engine.
+
+---
+
+# 155. PLATFORM TEMPLATES
+
+Create reusable templates for:
+
+- API service
+- Worker
+- Scheduled job
+- Frontend
+- Backend
+- Database
+- Queue consumer
+- Event producer
+- Monitoring
+- CI/CD
+
+---
+
+# 156. STANDARD SERVICE BOOTSTRAP
+
+A new service should be able to receive:
+
+- Repository
+- Build pipeline
+- Deployment
+- Environment
+- Monitoring
+- Logging
+- Health check
+- Documentation
+- Ownership
+- Dependency registration
+
+---
+
+# 157. HEALTH CHECKS
+
+Every critical service should define:
+
+- Liveness
+- Readiness
+- Dependency health
+- Version
+
+Do not use one endpoint to falsely indicate complete system health.
+
+---
+
+# 158. GRACEFUL DEGRADATION
+
+Where appropriate:
+
+If dependency fails:
+
+- Reduce functionality
+- Queue work
+- Show controlled fallback
+- Preserve data
+- Inform users
+
+Do not allow one dependency failure to unnecessarily bring down unrelated services.
+
+---
+
+# 159. RATE LIMITING
+
+Support:
+
+- API rate limits
+- Service limits
+- Queue limits
+- Resource limits
+
+Prevent:
+
+- Abuse
+- Overload
+- Cascading failure
+
+---
+
+# 160. CIRCUIT BREAKERS
+
+Where appropriate:
+
+**Repeated dependency failure**
+
+→
+
+**Circuit opens**
+
+→
+
+**Fallback**
+
+→
+
+**Recovery check**
+
+→
+
+**Circuit closes**
+
+---
+
+# 161. RETRY POLICY
+
+Retries must use:
+
+- Maximum attempts
+- Backoff
+- Jitter
+- Idempotency where required
+
+Do not create retry storms.
+
+---
+
+# 162. DATA PROTECTION
+
+Infrastructure should support:
+
+- Encryption
+- Backup
+- Replication
+- Access control
+- Retention
+- Secure deletion
+
+Security governance remains with Risk/Security.
+
+---
+
+# 163. DATA CLASSIFICATION
+
+Infrastructure resources may reference:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+
+Use existing enterprise classification standards.
+
+---
+
+# 164. TENANCY / ORGANIZATION ISOLATION
+
+Click Business OS is multi-organization capable.
+
+Infrastructure metadata must clearly identify:
+
+- Organization
+- Business unit
+- Environment
+- Service
+- Owner
+
+Never expose one organization's infrastructure metadata to another unless authorized.
+
+---
+
+# 165. PRODUCTION PROTECTION
+
+Production actions must have stricter controls than development.
+
+Examples:
+
+- Re-authentication
+- Approval
+- Change reference
+- Elevated permission
+- Audit
+- Confirmation
+
+---
+
+# 166. AUDIT TRAIL
+
+Record:
+
+- Provision
+- Modify
+- Deploy
+- Scale
+- Restart
+- Failover
+- Restore
+- Delete
+- Configuration change
+- Permission-sensitive operation
+- Automation action
+
+Audit records must not be editable by ordinary users.
+
+---
+
+# 167. NOTIFICATIONS
+
+Integrate with centralized Communications/Notifications.
+
+Notify:
+
+- Incident owner
+- On-call engineer
+- Service owner
+- Approver
+- Change owner
+- Recovery owner
+
+Do not build a separate notification platform.
+
+---
+
+# 168. ON-CALL
+
+Where required, support:
+
+- On-call team
+- Schedule
+- Escalation
+- Primary
+- Secondary
+- Handoff
+- Acknowledgement
+
+---
+
+# 169. ESCALATION
+
+Example:
+
+**Alert**
+
+→
+
+**Primary**
+
+→
+
+**Secondary**
+
+→
+
+**Incident Commander**
+
+→
+
+**Leadership**
+
+according to configured severity.
+
+---
+
+# 170. MAINTENANCE HANDOFF
+
+Shift handoffs should capture:
+
+- Active incidents
+- Active changes
+- Risks
+- Maintenance
+- Alerts
+- Pending actions
+
+---
+
+# 171. PLATFORM DOCUMENTATION
+
+Every critical platform component should have:
+
+- Purpose
+- Owner
+- Architecture
+- Dependencies
+- Deployment
+- Monitoring
+- Backup
+- Recovery
+- Runbook
+- Change history
+
+---
+
+# 172. PLATFORM KNOWLEDGE
+
+Integrate with Documents & Knowledge.
+
+Do not duplicate the official document repository.
+
+---
+
+# 173. API & EVENT INTEGRATION
+
+Support events such as:
+
+- infrastructure.resource.created
+- infrastructure.resource.updated
+- infrastructure.resource.decommissioned
+- platform.service.created
+- platform.service.degraded
+- platform.service.recovered
+- deployment.started
+- deployment.completed
+- deployment.failed
+- deployment.rolled_back
+- incident.detected
+- backup.completed
+- backup.failed
+- recovery.started
+- recovery.completed
+- certificate.expiring
+- capacity.threshold_reached
+- drift.detected
+
+Use:
+
+- Event ID
+- Timestamp
+- Source
+- Resource
+- Environment
+- Correlation ID
+- Idempotency
+
+---
+
+# 174. FAILURE HANDLING
+
+If infrastructure provider/API is unavailable:
+
+- Show provider unavailable
+- Do not falsely display healthy
+- Preserve last known state with timestamp
+- Mark stale data
+- Retry safely
+- Alert if critical
+- Prevent duplicate actions
+
+---
+
+# 175. STALE DATA
+
+Every important infrastructure status should indicate:
+
+- Current
+- Last updated
+- Stale
+- Unknown
+
+Do not present stale telemetry as real-time truth.
+
+---
+
+# 176. PERFORMANCE
+
+Optimize for:
+
+- Thousands of resources
+- Large telemetry volumes
+- High alert volume
+- Large logs
+- Large deployment histories
+- Large asset/configuration inventories
+- Real-time dashboards
+
+Use:
+
+- Pagination
+- Indexing
+- Aggregation
+- Caching
+- Streaming where appropriate
+- Background processing
+- Time-series storage where appropriate
+
+---
+
+# 177. MOBILE
+
+Mobile should support:
+
+- Alerts
+- Incident acknowledgement
+- Incident updates
+- Approvals
+- Service health
+- Deployment status
+- On-call
+- Emergency actions
+
+High-risk destructive actions should have stricter controls.
+
+---
+
+# 178. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible status
+- Tables
+- Forms
+- Charts
+- Reduced motion
+
+---
+
+# 179. ERROR / EMPTY / LOADING STATES
+
+Every screen must support:
+
+- Loading
+- Empty
+- Error
+- Retry
+- Permission denied
+- Provider unavailable
+- Stale data
+- Partial data
+- Sync pending
+
+---
+
+# 180. SEED DATA
+
+Create realistic synthetic development data:
+
+- 50+ infrastructure resources
+- 30+ cloud resources
+- 20+ applications
+- 30+ platform services
+- 20+ databases
+- 20+ queues
+- 20+ storage resources
+- 30+ network components
+- 100+ deployments
+- 100+ alerts
+- 50+ incidents
+- 30+ changes
+- 20+ SLOs
+- 20+ backup configurations
+- 20+ recovery plans
+- 30+ platform runbooks
+
+Clearly label all seed data as development/test data.
+
+---
+
+# 181. ACCEPTANCE TESTS
+
+## Test 1 — Infrastructure Provisioning
+
+Request:
+
+→ Approval
+
+→ IaC/provisioning
+
+→ Resource created
+
+→ Monitoring
+
+→ Backup
+
+→ Ownership
+
+→ Audit
+
+---
+
+## Test 2 — Deployment
+
+Code:
+
+→ Build
+
+→ Test
+
+→ Artifact
+
+→ Approval
+
+→ Deployment
+
+→ Health check
+
+→ Monitoring
+
+→ Complete
+
+---
+
+## Test 3 — Failed Deployment
+
+Deployment fails:
+
+→ Detect
+
+→ Stop/rollback according to policy
+
+→ Alert
+
+→ Incident if required
+
+→ Verify previous version
+
+→ Audit
+
+---
+
+## Test 4 — Database Failure
+
+Database fails:
+
+→ Alert
+
+→ Incident
+
+→ Failover/recovery
+
+→ Validation
+
+→ Service recovery
+
+→ Postmortem
+
+---
+
+## Test 5 — Capacity
+
+CPU/storage reaches threshold:
+
+→ Alert
+
+→ Forecast
+
+→ Scaling recommendation
+
+→ Approval if required
+
+→ Scale
+
+→ Validate
+
+---
+
+## Test 6 — Certificate
+
+Certificate nearing expiry:
+
+→ Alert
+
+→ Owner
+
+→ Renewal
+
+→ Deployment
+
+→ Validation
+
+→ Close
+
+---
+
+## Test 7 — Backup
+
+Backup fails:
+
+→ Alert
+
+→ Incident
+
+→ Retry/recovery
+
+→ Verification
+
+---
+
+## Test 8 — Restore
+
+Restore request:
+
+→ Authorization
+
+→ Restore point
+
+→ Restore
+
+→ Validation
+
+→ Audit
+
+---
+
+## Test 9 — Infrastructure Drift
+
+Actual infrastructure differs from declared configuration:
+
+→ Detect
+
+→ Assess
+
+→ Owner
+
+→ Reconcile
+
+→ Verify
+
+---
+
+## Test 10 — Production Change
+
+Production infrastructure change:
+
+→ Change request
+
+→ Risk assessment
+
+→ Approval
+
+→ Implementation
+
+→ Monitoring
+
+→ Validation
+
+→ Closure
+
+---
+
+## Test 11 — Provider Outage
+
+Cloud provider dependency fails:
+
+→ Detection
+
+→ Impact analysis
+
+→ Incident
+
+→ Fallback/recovery
+
+→ Communication
+
+→ Recovery
+
+→ Review
+
+---
+
+## Test 12 — AI
+
+AI recommends scaling:
+
+→ Recommendation
+
+→ Human review
+
+→ Authorization
+
+→ Execute
+
+→ Monitor
+
+AI must not independently perform high-risk infrastructure actions.
+
+---
+
+# 182. CRITICAL BUSINESS RULES
+
+1. Infrastructure & Platform Operations ≠ IT Service Management.
+2. Infrastructure ≠ application.
+3. Application ≠ business service.
+4. Platform service ≠ business transaction.
+5. Cloud resource ≠ financial accounting record.
+6. Infrastructure cost ≠ accounting truth.
+7. Alert ≠ incident automatically.
+8. Incident ≠ root cause.
+9. First detected component ≠ confirmed root cause.
+10. Backup ≠ proven recovery.
+11. Restore success ≠ disaster recovery readiness.
+12. Deployment success ≠ business success.
+13. Build success ≠ production readiness.
+14. Monitoring health ≠ complete business health.
+15. Unknown ≠ healthy.
+16. Stale telemetry ≠ current state.
+17. Auto-scaling ≠ unlimited scaling.
+18. Retry ≠ recovery.
+19. Restart ≠ root-cause resolution.
+20. Security vulnerability ≠ confirmed breach.
+21. Infrastructure drift ≠ automatically safe to overwrite.
+22. Production ≠ development.
+23. Emergency action ≠ no audit.
+24. AI recommendation ≠ authorization.
+25. Infrastructure deletion requires dependency and retention checks.
+26. Secrets must never be exposed in ordinary records.
+27. Production privileged actions must be auditable.
+28. Cross-organization infrastructure data must be isolated.
+29. Every critical production resource must have an owner.
+30. Every critical production service must have monitoring.
+31. Every critical data system must have appropriate backup/recovery.
+32. Every critical deployment must have validation.
+33. Every critical service must have defined reliability expectations.
+34. Failed external API calls must not be falsely marked successful.
+35. Duplicate events must not create duplicate infrastructure actions.
+36. Automation must have safety limits.
+37. Automated remediation must be auditable.
+38. Infrastructure should be reproducible wherever practical.
+39. Manual production configuration must be controlled.
+40. Infrastructure & Platform Operations operates the technical foundation; specialized Business OS modules remain the source of truth for their business domains.
+
+---
+
+# 183. FINAL SOURCE-OF-TRUTH MODEL
+
+### IT & INTERNAL TECHNOLOGY
+
+Owns:
+
+**Internal technology services, employee technology, IT requests, IT incidents, internal support and IT lifecycle.**
+
+### INFRASTRUCTURE & PLATFORM OPERATIONS
+
+Owns:
+
+**Technical runtime, infrastructure, cloud, platform, environments, deployments, observability, reliability, capacity, backup/recovery and infrastructure lifecycle.**
+
+### IDENTITY & PERMISSIONS
+
+Owns:
+
+**Who can access what.**
+
+### RISK, COMPLIANCE & SECURITY
+
+Owns:
+
+**Security governance, cybersecurity, enterprise technology risk and compliance.**
+
+### FINANCE
+
+Owns:
+
+**Official accounting and financial impact.**
+
+### PROCUREMENT
+
+Owns:
+
+**Purchasing and supplier sourcing.**
+
+### PROJECTS & WORK MANAGEMENT
+
+Owns:
+
+**Project governance and project execution.**
+
+### ADMINISTRATION
+
+Owns:
+
+**Global Business OS configuration and platform administration.**
+
+### ANALYTICS & BI
+
+Owns:
+
+**Certified analytical models, metrics and enterprise reporting.**
+
+---
+
+# 184. FINAL CLICK INFRASTRUCTURE OPERATING MODEL
+
+## INFRASTRUCTURE
+
+**DESIGN**
+
+→
+
+**PROVISION**
+
+→
+
+**CONFIGURE**
+
+→
+
+**DEPLOY**
+
+→
+
+**OPERATE**
+
+→
+
+**OBSERVE**
+
+→
+
+**SCALE**
+
+→
+
+**PROTECT**
+
+→
+
+**RECOVER**
+
+→
+
+**OPTIMIZE**
+
+→
+
+**RETIRE**
+
+---
+
+## PLATFORM
+
+**SERVICE DESIGN**
+
+→
+
+**STANDARDIZE**
+
+→
+
+**BUILD**
+
+→
+
+**DEPLOY**
+
+→
+
+**MONITOR**
+
+→
+
+**SUPPORT**
+
+→
+
+**IMPROVE**
+
+---
+
+## RELIABILITY
+
+**MEASURE**
+
+→
+
+**DETECT**
+
+→
+
+**ASSESS**
+
+→
+
+**RESPOND**
+
+→
+
+**RECOVER**
+
+→
+
+**LEARN**
+
+→
+
+**IMPROVE**
+
+---
+
+## DEPLOYMENT
+
+**CODE**
+
+→
+
+**BUILD**
+
+→
+
+**TEST**
+
+→
+
+**SCAN**
+
+→
+
+**APPROVE**
+
+→
+
+**DEPLOY**
+
+→
+
+**VERIFY**
+
+→
+
+**MONITOR**
+
+→
+
+**ROLLBACK / CONTINUE**
+
+---
+
+## RECOVERY
+
+**DETECT**
+
+→
+
+**ASSESS**
+
+→
+
+**DECLARE**
+
+→
+
+**FAILOVER**
+
+→
+
+**RECOVER**
+
+→
+
+**VALIDATE**
+
+→
+
+**RESTORE NORMAL OPERATIONS**
+
+→
+
+**REVIEW**
+
+---
+
+# 185. FINAL ARCHITECTURE PRINCIPLE
+
+The Click Business OS technology stack should conceptually operate as:
+
+**BUSINESS CAPABILITIES**
+
+↓
+
+**APPLICATIONS**
+
+↓
+
+**PLATFORM SERVICES**
+
+↓
+
+**RUNTIME**
+
+↓
+
+**COMPUTE**
+
+↓
+
+**DATABASE / STORAGE / QUEUES**
+
+↓
+
+**NETWORK**
+
+↓
+
+**CLOUD / PHYSICAL INFRASTRUCTURE**
+
+↓
+
+**OBSERVABILITY**
+
+↓
+
+**RELIABILITY**
+
+↓
+
+**SECURITY**
+
+↓
+
+**RECOVERY**
+
+↓
+
+**CONTINUOUS IMPROVEMENT**
+
+---
+
+# 186. FINAL PRINCIPLE
+
+> **INFRASTRUCTURE & PLATFORM OPERATIONS = THE TECHNICAL FOUNDATION THAT KEEPS CLICK RUNNING.**
+
+Its responsibility is to make Click's technology:
+
+**AVAILABLE**
+
+**RELIABLE**
+
+**SCALABLE**
+
+**OBSERVABLE**
+
+**RECOVERABLE**
+
+**AUTOMATABLE**
+
+**SECURE**
+
+**PERFORMANT**
+
+**COST-AWARE**
+
+**REPRODUCIBLE**
+
+**AUDITABLE**
+
+**AND READY FOR GROWTH.**
+
+The final operating principle is:
+
+# **ARCHITECT → PROVISION → CONFIGURE → DEPLOY → OPERATE → OBSERVE → SCALE → PROTECT → RECOVER → OPTIMIZE → RETIRE**

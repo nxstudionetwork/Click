@@ -1,0 +1,3146 @@
+# BUSINESS OS — CLICK MERCHANT & BUSINESS MANAGEMENT
+## Complete Production-Ready Enterprise Merchant and Business Management Module
+
+Build the **Merchant & Business Management** module inside Click Business OS as a complete, production-ready enterprise platform for managing businesses and merchants participating in the Click ecosystem.
+
+This must NOT be a simple merchant list, business profile page, seller dashboard, or partner directory.
+
+It must manage the complete lifecycle of businesses that operate through Click, including:
+
+- Business discovery
+- Business application
+- Merchant onboarding
+- Business verification
+- Organization profile
+- Business ownership
+- Legal/business information
+- Locations
+- Branches
+- Operating hours
+- Business capabilities
+- Business categories
+- Merchant types
+- Services offered
+- Products offered
+- Catalog readiness
+- Staff and authorized users
+- Merchant roles
+- Commercial configuration
+- Marketplace participation
+- Service participation
+- Delivery/fulfillment capability
+- Payment readiness
+- Settlement readiness
+- Tax information
+- Compliance
+- Documents
+- Contracts
+- Service areas
+- Availability
+- Capacity
+- Performance
+- Quality
+- Customer experience
+- Complaints
+- Disputes
+- Merchant support
+- Risk
+- Suspension
+- Reinstatement
+- Offboarding
+- Merchant analytics
+
+The module must work with:
+
+- Customer App
+- Partner App
+- Business OS
+- Shared backend
+- Shared database
+- Shared identity
+- Shared permissions
+- Shared AI
+- Shared communications
+- Shared notifications
+- Shared analytics
+
+Do NOT create duplicate enterprise systems.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or modifying code, inspect the complete existing architecture.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- Routing
+- Authentication
+- Identity
+- Organizations
+- Users
+- Employees
+- Customers
+- Partners
+- Suppliers
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Communications
+- Finance
+- Procurement
+- Inventory
+- Supply Chain
+- Sales & Commerce
+- Customer / CRM
+- Marketing
+- Operations
+- Locations & Branches
+- Services
+- Quality Management
+- Risk / Compliance / Security
+- Legal & Contracts
+- Documents & Knowledge
+- Analytics & BI
+- AI & Automation
+- Audit
+- Search
+- Payments
+- Settlements
+- Catalog
+- Orders
+- Bookings
+- Service providers
+- Existing merchant/business systems
+
+Understand the existing architecture before coding.
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- Authentication
+- Users
+- Organizations
+- Customers
+- Partners
+- Supplier records
+- Permissions
+- Approval engine
+- Workflow engine
+- Finance ledger
+- Payment system
+- Settlement system
+- Inventory
+- Product master
+- Service master
+- CRM
+- Support
+- Communications
+- Notifications
+- Analytics
+- Audit
+- AI
+- Documents
+- Search
+
+---
+
+# 2. CORE PURPOSE
+
+Merchant & Business Management answers:
+
+> **Who is this business, what does it legally and commercially represent, what does it offer through Click, where does it operate, who is authorized to manage it, what capabilities does it have, what is its current relationship with Click, and is it eligible to continue operating?**
+
+The core lifecycle is:
+
+**DISCOVER → APPLY → VERIFY → ONBOARD → CONFIGURE → ACTIVATE → OPERATE → MONITOR → IMPROVE → SUSPEND/REINSTATE → OFFBOARD**
+
+---
+
+# 3. CRITICAL CLICK BUSINESS MODEL
+
+A merchant/business is an **organization/business participant** in the Click ecosystem.
+
+Do not automatically classify every business as:
+
+- Supplier
+- Partner
+- Employee
+- Customer
+- Seller
+- Service Provider
+
+Instead, model relationships explicitly.
+
+One business may simultaneously be:
+
+- Merchant
+- Partner
+- Supplier
+- Service Provider
+- Customer
+- Carrier
+- 3PL
+- Advertiser
+- Contractor
+- Marketplace seller
+
+These are **relationships**, not necessarily different organizations.
+
+Example:
+
+A restaurant may be:
+
+**Business Organization**
+
+→ Merchant
+
+→ Marketplace Partner
+
+→ Food Seller
+
+→ Service Provider
+
+but it should still have one organization master record.
+
+---
+
+# 4. MERCHANT VS PARTNER VS SUPPLIER
+
+Maintain strict separation.
+
+### Merchant
+
+A business operating commercially through Click.
+
+### Partner
+
+An organization with an approved commercial/operational relationship with Click.
+
+### Supplier
+
+An organization from which Click purchases goods/services or otherwise maintains a procurement relationship.
+
+### Employee
+
+A person employed by Click.
+
+### Customer
+
+A person or organization buying/using Click offerings.
+
+A merchant may also be a partner or supplier, but those relationships must be explicit.
+
+---
+
+# 5. MAIN NAVIGATION
+
+Create:
+
+## Merchant Home
+
+- Merchant Command Center
+- Merchant Pulse
+- New Applications
+- Pending Verification
+- Onboarding Progress
+- Active Merchants
+- At-Risk Merchants
+- Suspended Merchants
+- Expiring Documents
+- Compliance Alerts
+- Performance Alerts
+- Support Alerts
+
+## Businesses
+
+- All Businesses
+- Business Profiles
+- Business Types
+- Business Categories
+- Ownership
+- Contacts
+- Relationships
+- Business Status
+
+## Merchants
+
+- Merchant Directory
+- Merchant Applications
+- Merchant Onboarding
+- Merchant Verification
+- Merchant Accounts
+- Merchant Capabilities
+- Merchant Configuration
+- Merchant Status
+
+## Locations
+
+- Business Locations
+- Branches
+- Service Areas
+- Operating Hours
+- Holidays
+- Coverage
+- Location Capabilities
+
+## Commercial
+
+- Commercial Relationships
+- Agreements
+- Commission
+- Fees
+- Pricing References
+- Promotions References
+- Settlement References
+- Commercial Models
+
+## Catalog & Offerings
+
+- Products
+- Services
+- Packages
+- Categories
+- Availability
+- Catalog Readiness
+- Content Readiness
+
+## Operations
+
+- Fulfillment Capability
+- Delivery Capability
+- Service Capability
+- Capacity
+- Operating Schedule
+- Order/Booking Readiness
+- Operational Performance
+
+## People & Access
+
+- Merchant Users
+- Authorized Representatives
+- Staff
+- Roles
+- Permissions
+- Access Requests
+- Access Reviews
+
+## Compliance
+
+- Business Verification
+- Documents
+- Tax Information
+- Licenses
+- Certifications
+- Insurance
+- Compliance Status
+- Expiry Tracking
+
+## Performance
+
+- Merchant Performance
+- Sales Performance
+- Service Performance
+- Quality
+- Customer Experience
+- SLA
+- Complaints
+- Cancellations
+- Ratings
+
+## Risk
+
+- Risk Profile
+- Risk Alerts
+- Fraud Indicators
+- Compliance Risks
+- Concentration Risk
+- Operational Risk
+- Suspension Review
+
+## Support
+
+- Merchant Support
+- Requests
+- Cases
+- Complaints
+- Escalations
+- Knowledge
+
+## Analytics
+
+- Merchant Analytics
+- Business Analytics
+- Onboarding Analytics
+- Performance Analytics
+- Location Analytics
+- Category Analytics
+- Risk Analytics
+
+## Administration
+
+- Merchant Types
+- Business Types
+- Onboarding Templates
+- Verification Rules
+- Statuses
+- Required Documents
+- Commercial Models
+- Capability Types
+- Policies
+- Workflows
+- Permissions
+- Integrations
+- Audit
+
+---
+
+# 6. MERCHANT COMMAND CENTER
+
+Create an operational merchant dashboard.
+
+Show:
+
+- Total businesses
+- Active merchants
+- Pending applications
+- Verification pending
+- Onboarding pending
+- Activation pending
+- Suspended merchants
+- At-risk merchants
+- Expiring documents
+- Compliance issues
+- Performance issues
+- New merchants
+- Merchant churn
+- Merchant support cases
+- Service failures
+- Order issues
+- Customer complaints
+
+### Merchant Health
+
+Show:
+
+- Commercial health
+- Operational health
+- Quality health
+- Compliance health
+- Customer experience
+- Financial readiness
+- Capacity
+- Risk
+
+Do not reduce merchant health to one score without explanation.
+
+---
+
+# 7. BUSINESS MASTER
+
+Every business should have a master organization record.
+
+Possible fields:
+
+- Business ID
+- Legal name
+- Trading name
+- Display name
+- Business type
+- Industry
+- Category
+- Subcategory
+- Organization type
+- Ownership type
+- Registration information
+- Tax information reference
+- Primary contact
+- Authorized representative
+- Website
+- Email
+- Phone
+- Description
+- Logo
+- Brand references
+- Country
+- State
+- City
+- Status
+- Verification status
+- Compliance status
+- Risk status
+- Created date
+- Activated date
+- Last activity
+- Relationship types
+
+Do not duplicate the organization master from Partners & Suppliers.
+
+---
+
+# 8. BUSINESS TYPES
+
+Support configurable business types such as:
+
+- Restaurant
+- Retail Store
+- Grocery Store
+- Pharmacy
+- Hotel
+- Cinema
+- Travel Business
+- Transport Business
+- Delivery Business
+- Service Provider
+- Professional Service
+- Manpower Provider
+- Healthcare Provider where legally permitted
+- Education Provider
+- Agricultural Business
+- Manufacturer
+- Distributor
+- Wholesaler
+- Local Business
+- Enterprise
+- Freelancer/Independent Provider where appropriate
+
+Do not hard-code this list.
+
+---
+
+# 9. MERCHANT TYPES
+
+Support:
+
+- Marketplace Merchant
+- Service Merchant
+- Product Merchant
+- Food Merchant
+- Retail Merchant
+- Business Service Merchant
+- Enterprise Merchant
+- Subscription Merchant
+- Digital Merchant
+- Physical Location Merchant
+- Multi-branch Merchant
+- Hybrid Merchant
+
+A merchant can have multiple merchant capabilities.
+
+---
+
+# 10. RELATIONSHIP MODEL
+
+Every relationship must define:
+
+- Organization
+- Relationship type
+- Effective date
+- Expiry date
+- Commercial model
+- Operational model
+- Responsible Click team
+- Status
+- Agreement
+- Terms
+- Capabilities
+- Restrictions
+
+Examples:
+
+Business
+
+→ Merchant
+
+Business
+
+→ Supplier
+
+Business
+
+→ Service Provider
+
+Business
+
+→ Partner
+
+Business
+
+→ Carrier
+
+Business
+
+→ Advertiser
+
+Do not create duplicate organizations for each relationship.
+
+---
+
+# 11. MERCHANT APPLICATION
+
+Create an onboarding application flow.
+
+### Step 1 — Business Information
+
+- Business name
+- Business type
+- Category
+- Description
+
+### Step 2 — Ownership
+
+- Owner
+- Authorized representative
+- Contact
+
+### Step 3 — Legal/Verification Information
+
+- Registration
+- Tax information
+- Required licenses
+- Required certificates
+
+### Step 4 — Location
+
+- Address
+- Branches
+- Service area
+
+### Step 5 — Offerings
+
+- Products
+- Services
+- Categories
+
+### Step 6 — Operations
+
+- Hours
+- Capacity
+- Fulfillment
+- Delivery
+- Service capability
+
+### Step 7 — Commercial
+
+- Commercial model
+- Pricing model
+- Commission model
+- Settlement configuration reference
+
+### Step 8 — Documents
+
+- Required documents
+- Upload
+- Verification
+
+### Step 9 — Review
+
+- Application summary
+- Missing information
+- Risk flags
+- Approval
+
+### Step 10 — Activation
+
+- Merchant account
+- Authorized users
+- Configuration
+- Go live
+
+---
+
+# 12. APPLICATION STATUS
+
+Support:
+
+- Draft
+- Submitted
+- Information Required
+- Verification Pending
+- Under Review
+- Approved
+- Rejected
+- Conditional Approval
+- Onboarding
+- Activation Pending
+- Active
+- Suspended
+- Closed
+- Withdrawn
+
+---
+
+# 13. VERIFICATION
+
+Verification may include:
+
+- Business identity
+- Ownership
+- Authorized representative
+- Registration
+- Tax information
+- Address
+- Bank/payment information
+- Licenses
+- Certifications
+- Insurance
+- Service-specific requirements
+
+Use configurable verification workflows.
+
+Do not hard-code legal assumptions.
+
+---
+
+# 14. KYC / KYB READINESS
+
+Build architecture ready for:
+
+- KYB
+- KYC for authorized persons where legally required
+- Business registration verification
+- Tax verification
+- Bank verification
+- Document verification
+
+External verification providers should be integration-ready.
+
+Do not store unnecessary sensitive data.
+
+---
+
+# 15. DOCUMENT MANAGEMENT
+
+Track:
+
+- Document type
+- Document number/reference
+- Issuer
+- Issue date
+- Expiry date
+- Business
+- Verification status
+- Verified by
+- Verification date
+- Restrictions
+- Version
+
+Examples:
+
+- Business registration
+- Tax certificate
+- License
+- Insurance
+- Certification
+- Agreement
+- Bank verification document
+
+Documents & Knowledge remains the document storage/governance source of truth.
+
+Merchant module maintains business-specific references and status.
+
+---
+
+# 16. EXPIRY MANAGEMENT
+
+Alert for:
+
+- 90 days
+- 60 days
+- 30 days
+- 7 days
+- Expired
+
+Configurable by document type.
+
+Expired critical documents may trigger:
+
+**Warning → Restriction → Suspension Review**
+
+Do not automatically suspend unless the configured policy allows it.
+
+---
+
+# 17. BUSINESS OWNERSHIP
+
+Support:
+
+- Individual ownership
+- Partnership
+- Private company
+- Public company
+- Cooperative
+- Trust
+- Other configurable structures
+
+Do not assume ownership structure.
+
+---
+
+# 18. AUTHORIZED REPRESENTATIVES
+
+Separate:
+
+**Organization**
+
+from:
+
+**Authorized Person**
+
+from:
+
+**User Account**
+
+A person may represent an organization without being an employee of Click.
+
+---
+
+# 19. MERCHANT USERS
+
+Merchant users may include:
+
+- Owner
+- Administrator
+- Manager
+- Branch Manager
+- Operations Manager
+- Catalog Manager
+- Finance User
+- Support User
+- Staff
+- Dispatcher
+- Service Provider
+- Delivery Staff
+
+These are merchant-side users.
+
+Do not create them as Click employees.
+
+---
+
+# 20. MERCHANT ACCESS
+
+Use centralized Identity & Permissions.
+
+Support:
+
+- Merchant admin
+- Branch manager
+- Location manager
+- Staff
+- Catalog manager
+- Finance access
+- Operations access
+- Support access
+
+Scope permissions by:
+
+- Organization
+- Business
+- Region
+- Branch
+- Department
+- Function
+
+---
+
+# 21. MERCHANT ACCESS RULE
+
+A merchant user must never automatically gain:
+
+- Click Finance access
+- Click HR access
+- Click Administration access
+- Other merchant data
+- Customer restricted data
+- Partner restricted data
+
+External merchant access must be isolated.
+
+---
+
+# 22. BUSINESS LOCATIONS
+
+Integrate with Locations & Branches.
+
+Support:
+
+- Headquarters
+- Branch
+- Store
+- Restaurant
+- Warehouse
+- Service center
+- Office
+- Pickup point
+- Delivery point
+
+Each location can have:
+
+- Address
+- Coordinates
+- Contact
+- Operating hours
+- Holidays
+- Capabilities
+- Service area
+- Delivery area
+- Capacity
+- Status
+
+Locations & Branches remains the official location master.
+
+---
+
+# 23. MULTI-BRANCH MERCHANT
+
+Support:
+
+One Business
+
+→ Multiple Locations
+
+→ Multiple Users
+
+→ Multiple Offerings
+
+→ Multiple Operating Hours
+
+→ Multiple Capacities
+
+→ Multiple Service Areas
+
+→ Multiple Performance records
+
+Do not duplicate the business organization for every branch.
+
+---
+
+# 24. BUSINESS HOURS
+
+Support:
+
+- Daily hours
+- Split shifts
+- Holidays
+- Special hours
+- Temporary closure
+- Seasonal hours
+- Service-specific hours
+
+---
+
+# 25. MERCHANT CAPABILITIES
+
+Track capabilities such as:
+
+- Product selling
+- Food preparation
+- Delivery
+- Pickup
+- Service fulfillment
+- At-home service
+- Appointment
+- On-demand service
+- Subscription
+- Business-to-business
+- Wholesale
+- Marketplace
+- Advertising
+- Promotions
+
+---
+
+# 26. CATALOG READINESS
+
+Merchant & Business Management should track whether the merchant is ready to offer:
+
+- Products
+- Services
+- Packages
+- Add-ons
+- Variants
+
+But Product/Catalog remains the source of truth for the actual product/service master.
+
+---
+
+# 27. PRODUCT MERCHANT
+
+For product merchants track readiness for:
+
+- Catalog
+- Pricing
+- Inventory
+- Order acceptance
+- Fulfillment
+- Pickup
+- Delivery
+- Returns
+- Customer support
+
+Do not store duplicate product master data.
+
+---
+
+# 28. SERVICE MERCHANT
+
+For service merchants track:
+
+- Services
+- Capabilities
+- Availability
+- Service areas
+- Capacity
+- Staff
+- Equipment
+- Appointment readiness
+- SLA readiness
+
+Services remains the service execution source of truth.
+
+---
+
+# 29. FOOD MERCHANT
+
+Support readiness for:
+
+- Restaurant profile
+- Menu/catalog
+- Kitchen operating hours
+- Preparation time
+- Pickup
+- Delivery
+- Order acceptance
+- Capacity
+- Quality
+- Food-related compliance references
+
+Do not create a separate food ecosystem that duplicates the core Merchant architecture.
+
+---
+
+# 30. RETAIL MERCHANT
+
+Support:
+
+- Store
+- Products
+- Inventory integration
+- Pickup
+- Delivery
+- Returns
+- Operating hours
+- Capacity
+- Staff
+
+Inventory remains the stock source of truth.
+
+---
+
+# 31. MARKETPLACE PARTICIPATION
+
+Track:
+
+- Marketplace status
+- Seller status
+- Service status
+- Product status
+- Location status
+- Eligibility
+- Commercial model
+- Commission reference
+- Fees
+- Settlement reference
+- Performance
+
+---
+
+# 32. COMMERCIAL MODEL
+
+Support:
+
+- Commission
+- Fixed platform fee
+- Subscription
+- Listing fee
+- Service fee
+- Revenue share
+- Hybrid
+- Direct sale
+- Managed service
+- Other approved models
+
+The commercial model must be explicit.
+
+---
+
+# 33. COMMISSION
+
+Merchant commission may be:
+
+- Percentage
+- Fixed
+- Tiered
+- Category-based
+- Location-based
+- Volume-based
+- Promotional
+
+Finance remains the accounting source of truth.
+
+Merchant module stores configuration/reference.
+
+---
+
+# 34. FEES
+
+Support references for:
+
+- Platform fee
+- Listing fee
+- Subscription fee
+- Service fee
+- Delivery-related fee
+- Promotional fee
+- Advertising fee
+
+Clearly distinguish Click fees from merchant charges.
+
+---
+
+# 35. SETTLEMENT READINESS
+
+Track:
+
+- Settlement method
+- Settlement schedule
+- Settlement status
+- Bank/payment readiness
+- Required verification
+- Hold status
+- Settlement exceptions
+
+Finance owns actual settlement accounting.
+
+---
+
+# 36. TAX INFORMATION
+
+Support configurable references for:
+
+- Tax registration
+- Tax category
+- Tax jurisdiction
+- Tax applicability
+- Required documents
+
+Do not implement tax law as hard-coded business logic.
+
+Finance remains the financial/tax accounting source.
+
+---
+
+# 37. BANK INFORMATION
+
+Bank/payment information must be:
+
+- Restricted
+- Encrypted where appropriate
+- Field-level protected
+- Audit logged
+- Change controlled
+- Approval protected
+
+Never display full sensitive banking information unnecessarily.
+
+A bank-detail change should trigger:
+
+**Change Request → Verification → Approval → Effective Change → Audit**
+
+where required.
+
+---
+
+# 38. OFFERINGS
+
+Merchant offerings may include:
+
+- Products
+- Services
+- Packages
+- Subscriptions
+- Memberships
+- Promotions
+
+Merchant module tracks readiness and relationship.
+
+Catalog/Commerce/Services remain their respective sources of truth.
+
+---
+
+# 39. OPERATING READINESS
+
+Create a Merchant Readiness Checklist:
+
+### Identity
+
+✓ Business verified
+
+### Compliance
+
+✓ Required documents
+
+### Location
+
+✓ Location verified
+
+### Commercial
+
+✓ Agreement
+
+### Finance
+
+✓ Settlement ready
+
+### Catalog
+
+✓ Offerings ready
+
+### Operations
+
+✓ Capacity configured
+
+### Service
+
+✓ Service configuration
+
+### Communications
+
+✓ Contact channels
+
+### Support
+
+✓ Support process
+
+### Quality
+
+✓ Quality requirements
+
+### Security
+
+✓ Users configured
+
+### Activation
+
+✓ Approved for launch
+
+---
+
+# 40. MERCHANT ACTIVATION
+
+Activation must not be a single boolean.
+
+Use readiness gates.
+
+Example:
+
+Identity
+
+→ Verification
+
+→ Compliance
+
+→ Commercial
+
+→ Finance
+
+→ Location
+
+→ Catalog
+
+→ Operations
+
+→ Quality
+
+→ Support
+
+→ Final Approval
+
+→ Active
+
+---
+
+# 41. GO-LIVE CHECKLIST
+
+Before activation verify:
+
+- Business verified
+- Required documents valid
+- Agreement approved
+- Commercial terms approved
+- Settlement ready
+- Location ready
+- Catalog ready
+- Pricing ready
+- Inventory ready where required
+- Service availability ready where required
+- Operating hours ready
+- User access ready
+- Support path ready
+- Quality requirements ready
+- Customer communication ready
+
+---
+
+# 42. MERCHANT STATUS
+
+Support:
+
+- Applicant
+- Pending Verification
+- Onboarding
+- Active
+- Limited
+- At Risk
+- Temporarily Restricted
+- Suspended
+- Reinstatement Pending
+- Closed
+- Offboarded
+
+Suspension ≠ deletion.
+
+---
+
+# 43. MERCHANT RESTRICTIONS
+
+Restrictions may apply to:
+
+- New orders
+- New bookings
+- New services
+- Promotions
+- Withdrawals/settlements
+- Catalog changes
+- New locations
+- New users
+
+Do not automatically block everything when only one capability is affected.
+
+---
+
+# 44. PARTIAL RESTRICTION
+
+Example:
+
+Merchant has:
+
+✓ Food ordering active
+
+✓ Pickup active
+
+✗ Delivery suspended
+
+The entire merchant should not automatically be suspended.
+
+Use capability-level restrictions.
+
+---
+
+# 45. SUSPENSION
+
+Suspension may occur because of:
+
+- Compliance
+- Quality
+- Fraud
+- Safety
+- Repeated SLA failure
+- Severe customer complaints
+- Payment issues
+- Document expiry
+- Legal requirement
+- Operational failure
+
+Suspension requires:
+
+- Reason
+- Evidence/reference
+- Authority
+- Effective time
+- Scope
+- Communication
+- Review date
+
+---
+
+# 46. REINSTATEMENT
+
+Support:
+
+Suspension
+
+→ Investigation
+
+→ Corrective Action
+
+→ Verification
+
+→ Approval
+
+→ Reinstatement
+
+→ Monitoring
+
+---
+
+# 47. OFFBOARDING
+
+Support:
+
+- Merchant closure request
+- Review
+- Outstanding orders
+- Outstanding services
+- Customer obligations
+- Financial reconciliation
+- Settlement completion
+- Returns
+- Support cases
+- Document retention
+- User access revocation
+- Catalog handling
+- Location closure
+- Contract closure
+- Final approval
+- Offboarding
+
+Never delete historical merchant activity.
+
+---
+
+# 48. MERCHANT PERFORMANCE
+
+Track:
+
+### Commercial
+
+- Transaction volume
+- Sales
+- Booking volume
+- Service volume
+- Commission reference
+- Conversion
+
+### Operational
+
+- Acceptance
+- Fulfillment
+- Completion
+- Cancellation
+- Delay
+- SLA
+
+### Customer
+
+- Rating
+- Reviews
+- Complaints
+- Repeat usage
+- Retention
+
+### Quality
+
+- Defects
+- Re-service
+- Quality failures
+
+### Compliance
+
+- Document validity
+- Verification status
+- Violations
+
+### Risk
+
+- Fraud indicators
+- Disputes
+- Abnormal behavior
+
+---
+
+# 49. MERCHANT HEALTH
+
+Create separate dimensions:
+
+- Commercial Health
+- Operational Health
+- Customer Health
+- Quality Health
+- Compliance Health
+- Risk Health
+- Financial Readiness
+
+Then calculate an explainable overall status.
+
+Do not hide serious risk behind a single average score.
+
+---
+
+# 50. MERCHANT SCORECARD
+
+Example:
+
+| Dimension | Metrics |
+|---|---|
+| Commercial | Sales, conversion, growth |
+| Operations | Fulfillment, acceptance, SLA |
+| Customer | Rating, complaints, retention |
+| Quality | Defects, re-service |
+| Compliance | Document validity |
+| Risk | Disputes, anomalies |
+| Finance | Settlement readiness |
+
+---
+
+# 51. CUSTOMER EXPERIENCE
+
+Track:
+
+- Ratings
+- Reviews
+- Complaints
+- Refund requests
+- Cancellations
+- Service failures
+- Order issues
+- Response time
+- Resolution
+
+Customer Support remains the source of truth for support cases.
+
+---
+
+# 52. QUALITY INTEGRATION
+
+Quality Management owns:
+
+- Quality standards
+- Inspections
+- Nonconformance
+- CAPA
+- Quality audits
+
+Merchant module displays:
+
+- Quality status
+- Quality score
+- Open issues
+- Corrective action status
+- Provider/merchant quality trend
+
+---
+
+# 53. RISK MANAGEMENT
+
+Track merchant risks:
+
+- Identity risk
+- Compliance risk
+- Fraud risk
+- Financial risk
+- Operational risk
+- Quality risk
+- Customer risk
+- Concentration risk
+- Reputation risk
+
+Risk/Compliance/Security remains the source of truth for formal enterprise risk records.
+
+---
+
+# 54. FRAUD DETECTION
+
+Flag patterns such as:
+
+- Duplicate businesses
+- Duplicate bank details
+- Suspicious transaction patterns
+- Fake reviews
+- Excessive cancellations
+- Abnormal refunds
+- Account sharing
+- Unusual location activity
+- Artificial transactions
+- Repeated disputes
+- Promotional abuse
+
+AI may flag anomalies.
+
+Human review is required for consequential actions unless a formally approved automated control exists.
+
+---
+
+# 55. MERCHANT DUPLICATE DETECTION
+
+Use:
+
+- Business registration
+- Tax identifiers where legally permitted
+- Phone
+- Email
+- Address
+- Domain
+- Bank reference
+- Ownership
+- Name similarity
+
+Do not automatically merge businesses without review.
+
+---
+
+# 56. MERCHANT SUPPORT
+
+Create merchant support capabilities:
+
+- Support requests
+- Onboarding help
+- Catalog help
+- Payment help
+- Settlement help
+- Operational support
+- Technical support
+- Compliance support
+- Account support
+
+Customer Support remains the central support-case source.
+
+---
+
+# 57. MERCHANT COMMUNICATION
+
+Use centralized Communications.
+
+Support:
+
+- Onboarding reminders
+- Verification requests
+- Document expiry
+- Activation
+- Suspension
+- Reinstatement
+- Operational alerts
+- Settlement notifications
+- Policy updates
+- Support responses
+
+Do not create another messaging system.
+
+---
+
+# 58. MERCHANT NOTIFICATIONS
+
+Events may include:
+
+- Application submitted
+- Verification required
+- Document expiring
+- Application approved
+- Onboarding incomplete
+- Activation approved
+- Merchant activated
+- Order issue
+- Service issue
+- Quality issue
+- Compliance warning
+- Suspension
+- Reinstatement
+- Support response
+
+---
+
+# 59. MERCHANT KNOWLEDGE
+
+Provide merchant access to approved:
+
+- Policies
+- SOPs
+- Guides
+- FAQs
+- Catalog instructions
+- Service instructions
+- Quality requirements
+- Compliance requirements
+
+Documents & Knowledge remains the source of truth.
+
+---
+
+# 60. MERCHANT ADMINISTRATION
+
+Authorized admins can configure:
+
+- Merchant types
+- Business categories
+- Onboarding templates
+- Required documents
+- Verification rules
+- Capabilities
+- Statuses
+- Readiness gates
+- Risk thresholds
+- Performance thresholds
+- Commercial relationship types
+- Activation workflows
+- Suspension workflows
+
+High-risk changes require approval.
+
+---
+
+# 61. WORKFLOW ENGINE
+
+Use centralized workflow engine.
+
+### Merchant onboarding
+
+Application
+
+→ Verification
+
+→ Review
+
+→ Approval
+
+→ Configuration
+
+→ Activation
+
+### Suspension
+
+Alert
+
+→ Investigation
+
+→ Decision
+
+→ Restriction/Suspension
+
+→ Review
+
+### Reinstatement
+
+Corrective Action
+
+→ Verification
+
+→ Approval
+
+→ Reinstatement
+
+---
+
+# 62. APPROVAL ENGINE
+
+Use centralized approval engine for:
+
+- Merchant activation
+- High-risk merchant approval
+- Special commercial terms
+- Commission changes
+- Fee exceptions
+- Bank detail changes
+- Suspension
+- Reinstatement
+- High-value exceptions
+- Contract exceptions
+
+---
+
+# 63. CONTRACT INTEGRATION
+
+Legal & Contracts owns:
+
+- Contract
+- Legal terms
+- Obligations
+- Renewals
+- Legal approvals
+
+Merchant module maintains:
+
+- Contract status
+- Effective date
+- Expiry
+- Relationship reference
+- Commercial readiness
+
+Do not duplicate the legal contract record.
+
+---
+
+# 64. MARKETING INTEGRATION
+
+Marketing may use merchant information for:
+
+- Merchant promotions
+- Sponsored listings
+- Co-marketing
+- Merchant campaigns
+
+Marketing owns campaigns.
+
+Merchant module provides merchant eligibility and business information.
+
+---
+
+# 65. ADVERTISING
+
+Support merchant readiness for:
+
+- Sponsored placement
+- Ads
+- Promotions
+- Featured listings
+
+Marketing owns advertising campaigns and spend.
+
+Finance owns financial accounting.
+
+---
+
+# 66. CUSTOMER / CRM INTEGRATION
+
+CRM may show:
+
+- Merchant interactions
+- Customer experience
+- Relationship history
+
+Merchant module provides business context.
+
+CRM remains customer relationship source of truth.
+
+---
+
+# 67. SALES & COMMERCE INTEGRATION
+
+Sales & Commerce owns:
+
+- Products sold
+- Services sold
+- Pricing
+- Orders
+- Commercial transactions
+- Promotions
+
+Merchant module owns:
+
+- Merchant participation
+- Merchant readiness
+- Merchant capabilities
+- Merchant status
+
+---
+
+# 68. SERVICES INTEGRATION
+
+Services owns:
+
+- Service definitions
+- Bookings
+- Assignments
+- Service execution
+- Completion
+
+Merchant module owns:
+
+- Provider/service capability readiness
+- Merchant status
+- Merchant eligibility
+
+---
+
+# 69. INVENTORY INTEGRATION
+
+Inventory owns:
+
+- Stock
+- Warehouse
+- Inventory movement
+- Reservation
+- Valuation reference
+
+Merchant module tracks inventory capability/readiness only.
+
+---
+
+# 70. FINANCE INTEGRATION
+
+Finance owns:
+
+- Ledger
+- Payments
+- Revenue
+- Tax accounting
+- Settlements
+- Refund accounting
+- Reconciliation
+
+Merchant module tracks:
+
+- Financial readiness
+- Settlement status reference
+- Commercial configuration reference
+- Restrictions
+
+---
+
+# 71. OPERATIONS INTEGRATION
+
+Operations owns execution.
+
+Merchant module provides:
+
+- Merchant capability
+- Operating hours
+- Location
+- Capacity
+- Status
+- Restrictions
+
+---
+
+# 72. ANALYTICS INTEGRATION
+
+Analytics & BI owns:
+
+- Certified KPIs
+- Metrics
+- Dashboards
+- Forecasts
+- Business intelligence
+
+Merchant module provides operational data.
+
+---
+
+# 73. AI MERCHANT ASSISTANT
+
+AI may:
+
+- Summarize merchant profile
+- Summarize onboarding status
+- Identify missing onboarding requirements
+- Recommend next onboarding action
+- Detect unusual merchant behavior
+- Identify performance decline
+- Recommend operational improvements
+- Predict document expiry impact
+- Identify capacity gaps
+- Recommend merchant support actions
+- Summarize merchant complaints
+- Identify catalog readiness gaps
+- Predict churn risk
+- Compare merchant performance
+- Explain merchant health
+
+---
+
+# 74. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Approve merchant
+- Reject merchant
+- Suspend merchant
+- Reinstate merchant
+- Change bank details
+- Change commission
+- Change settlement
+- Change legal status
+- Modify tax records
+- Grant permissions
+- Expose confidential merchant data
+- Approve contracts
+- Make legal conclusions
+- Override compliance
+- Override quality
+- Override Finance
+- Override Risk
+- Delete merchant history
+
+AI recommendation ≠ approval.
+
+---
+
+# 75. MERCHANT AI EXPLANABILITY
+
+Every important AI recommendation should provide:
+
+- Recommendation
+- Reason
+- Supporting data
+- Confidence where appropriate
+- Relevant timeframe
+- Suggested action
+- Human decision required
+
+---
+
+# 76. MERCHANT SEARCH
+
+Search:
+
+- Business name
+- Merchant ID
+- Business ID
+- Owner
+- Authorized representative
+- Category
+- Location
+- Branch
+- Status
+- Capability
+- Service
+- Product
+- Risk
+- Compliance
+- Performance
+
+Search must respect permissions.
+
+---
+
+# 77. GLOBAL SEARCH
+
+Merchant records must be searchable through the central Business OS search.
+
+Do not create an isolated search engine unless technically required.
+
+---
+
+# 78. AUDIT
+
+Audit:
+
+- Business creation
+- Application
+- Verification
+- Approval
+- Rejection
+- Document changes
+- User changes
+- Permission changes
+- Location changes
+- Capability changes
+- Commercial changes
+- Bank-detail workflow
+- Suspension
+- Reinstatement
+- Offboarding
+- Risk decisions
+- AI recommendations
+- Administrative changes
+
+---
+
+# 79. SECURITY
+
+Protect:
+
+- Business identity
+- Ownership
+- Authorized persons
+- Tax information
+- Banking information
+- Contracts
+- Performance
+- Customer-related data
+- Internal notes
+- Risk information
+
+Use:
+
+- Role-based access
+- Scope-based access
+- Field-level permissions
+- Organization isolation
+- Audit
+- Encryption
+- Secure file access
+- Secure external access
+
+---
+
+# 80. DATA ISOLATION
+
+A merchant must only see:
+
+- Its own organization
+- Its own locations
+- Its own users
+- Its own catalog references
+- Its own services
+- Its own orders/bookings where authorized
+- Its own performance
+- Its own financial/settlement information where authorized
+
+Merchant A must never access Merchant B's restricted data.
+
+---
+
+# 81. CLICK INTERNAL VS MERCHANT USER
+
+Clearly distinguish:
+
+### Click Employee
+
+Internal organization user.
+
+### Merchant User
+
+External organization user.
+
+### Partner User
+
+External partner user.
+
+### Customer
+
+Customer user.
+
+### System Account
+
+Machine/service identity.
+
+Do not mix these identity types.
+
+---
+
+# 82. MULTI-ORGANIZATION
+
+Support:
+
+- Multiple organizations
+- Multiple business units
+- Multiple branches
+- Multiple merchant relationships
+- Multiple regions
+- Multiple legal entities
+
+A user may have different roles across organizations if explicitly authorized.
+
+---
+
+# 83. MERCHANT MULTI-BRAND
+
+Support:
+
+One organization
+
+→ Multiple brands
+
+→ Multiple locations
+
+→ Multiple merchant profiles where appropriate
+
+Do not create separate organizations just because the business operates multiple brands.
+
+---
+
+# 84. MERCHANT MULTI-CATEGORY
+
+A merchant may operate:
+
+- Food
+- Retail
+- Services
+- Delivery
+
+simultaneously.
+
+Capabilities should be modular.
+
+---
+
+# 85. MERCHANT ONBOARDING ANALYTICS
+
+Track:
+
+- Applications
+- Approval rate
+- Rejection rate
+- Average onboarding time
+- Verification delays
+- Missing documents
+- Activation rate
+- Drop-off stage
+- Time to first transaction
+- Time to first booking
+- Merchant activation success
+
+---
+
+# 86. MERCHANT CHURN
+
+Track:
+
+- Active → inactive
+- Declining sales
+- Declining bookings
+- Increased cancellations
+- Reduced availability
+- Support complaints
+- Compliance issues
+- Commercial dissatisfaction
+
+AI may identify churn risk.
+
+Do not automatically classify a merchant as churned without defined business rules.
+
+---
+
+# 87. MERCHANT GROWTH
+
+Track:
+
+- New locations
+- New categories
+- New services
+- New products
+- Increased capacity
+- Sales growth
+- Booking growth
+- Customer growth
+
+Recommend expansion opportunities.
+
+---
+
+# 88. MERCHANT 360
+
+Create a complete Merchant 360 page.
+
+Tabs:
+
+### Overview
+
+### Business
+
+### Ownership
+
+### Relationships
+
+### Locations
+
+### Users
+
+### Offerings
+
+### Services
+
+### Operations
+
+### Commercial
+
+### Finance Readiness
+
+### Compliance
+
+### Documents
+
+### Quality
+
+### Customer Experience
+
+### Performance
+
+### Risk
+
+### Support
+
+### Communications
+
+### Activity
+
+### Audit
+
+---
+
+# 89. MERCHANT TIMELINE
+
+Show:
+
+- Application
+- Verification
+- Approval
+- Onboarding
+- Activation
+- Configuration
+- Major changes
+- Support
+- Quality events
+- Compliance events
+- Restrictions
+- Suspension
+- Reinstatement
+- Offboarding
+
+Maintain historical traceability.
+
+---
+
+# 90. BUSINESS RELATIONSHIP GRAPH
+
+Show:
+
+Business
+
+→ Owners
+
+→ Authorized People
+
+→ Locations
+
+→ Brands
+
+→ Merchants
+
+→ Partners
+
+→ Suppliers
+
+→ Services
+
+→ Products
+
+→ Contracts
+
+→ Commercial Terms
+
+→ Support
+
+→ Quality
+
+→ Performance
+
+This should be a relationship view, not duplicate records.
+
+---
+
+# 91. MERCHANT RISK STATES
+
+Support:
+
+- Low
+- Standard
+- Elevated
+- High
+- Critical
+- Under Review
+
+Risk scores must be explainable and governed.
+
+---
+
+# 92. MERCHANT QUALITY STATES
+
+Support:
+
+- Excellent
+- Good
+- Normal
+- Watch
+- Improvement Required
+- Restricted
+
+Do not let a quality score automatically change legal/commercial status without an approved policy.
+
+---
+
+# 93. MERCHANT SERVICE AREAS
+
+Track:
+
+- Current coverage
+- Requested coverage
+- Approved coverage
+- Restricted coverage
+- Capacity
+- Service type
+
+Services/Locations remain source of truth for actual service execution/geographic configuration.
+
+---
+
+# 94. MERCHANT CAPACITY
+
+Track:
+
+- Daily capacity
+- Hourly capacity
+- Staff capacity
+- Service capacity
+- Order capacity
+- Delivery capacity
+- Location capacity
+
+Use appropriate operational systems for actual execution.
+
+---
+
+# 95. MERCHANT OPERATING STATUS
+
+Support:
+
+- Open
+- Closed
+- Temporarily Closed
+- Busy
+- Limited Capacity
+- Service Restricted
+- Delivery Restricted
+- Pickup Only
+- Suspended
+
+Do not confuse operating status with legal merchant status.
+
+---
+
+# 96. BUSINESS CONTINUITY
+
+Track:
+
+- Emergency closure
+- Disaster impact
+- Operational outage
+- Alternate location
+- Alternate provider
+- Recovery plan
+
+Risk/Business Continuity remains the formal risk source of truth.
+
+---
+
+# 97. MERCHANT POLICIES
+
+Maintain references to:
+
+- Marketplace policies
+- Service policies
+- Quality policies
+- Cancellation policies
+- Customer policies
+- Compliance policies
+- Data/privacy policies
+- Commercial policies
+
+Documents & Knowledge/Legal/Compliance remain the respective sources of truth.
+
+---
+
+# 98. MERCHANT COMMERCIAL AGREEMENT
+
+A merchant relationship may contain:
+
+- Agreement
+- Effective date
+- Expiry
+- Commission
+- Fees
+- Service terms
+- Settlement terms
+- Promotional terms
+- SLA
+- Responsibilities
+- Restrictions
+
+Legal & Contracts owns the formal contract.
+
+Merchant module displays commercial relationship status.
+
+---
+
+# 99. CHANGE MANAGEMENT
+
+Important changes must use controlled workflows.
+
+Examples:
+
+Business legal name
+
+→ Review
+
+→ Verification
+
+→ Approval
+
+→ Update
+
+Bank details
+
+→ Verification
+
+→ Approval
+
+→ Update
+
+Commission
+
+→ Commercial Review
+
+→ Approval
+
+→ Effective Date
+
+High-risk changes must never silently update production records.
+
+---
+
+# 100. CONFIGURATION VERSIONING
+
+Version:
+
+- Merchant configuration
+- Commercial configuration
+- Capability
+- Service readiness
+- Policies
+- Approval rules
+
+Maintain effective dates and history.
+
+---
+
+# 101. EVENT ARCHITECTURE
+
+Support events such as:
+
+- merchant.created
+- merchant.application.submitted
+- merchant.verification.started
+- merchant.verification.completed
+- merchant.approved
+- merchant.rejected
+- merchant.onboarding.started
+- merchant.onboarding.completed
+- merchant.activated
+- merchant.restricted
+- merchant.suspended
+- merchant.reinstated
+- merchant.offboarded
+- merchant.document.expiring
+- merchant.document.expired
+- merchant.capability.changed
+- merchant.location.added
+- merchant.user.added
+- merchant.commercial.updated
+
+Use idempotency.
+
+---
+
+# 102. INTEGRATION RULE
+
+External systems may fail.
+
+Implement:
+
+- Retry
+- Idempotency
+- Reconciliation
+- Event logging
+- Failure handling
+- Dead-letter handling where appropriate
+- Operational alerts
+
+Never mark an important state as successful only because an API request was sent.
+
+---
+
+# 103. SEED DATA
+
+Create realistic development data.
+
+At least:
+
+### Businesses
+
+20+ businesses.
+
+Include:
+
+- Restaurant
+- Grocery
+- Retail
+- Pharmacy
+- Hotel
+- Service provider
+- Transport provider
+- Professional service
+- Multi-location business
+
+### Statuses
+
+Include:
+
+- Applicant
+- Verification Pending
+- Onboarding
+- Active
+- Limited
+- At Risk
+- Suspended
+- Reinstatement Pending
+
+### Locations
+
+Multiple locations.
+
+### Users
+
+Multiple merchant users with different roles.
+
+### Compliance
+
+Documents with:
+
+- Valid
+- Expiring
+- Expired
+- Pending verification
+
+### Performance
+
+Include realistic:
+
+- Good
+- Average
+- Poor
+- At-risk
+
+Do not use generic "Test Merchant 1" data in the main interface.
+
+---
+
+# 104. TESTING
+
+Test:
+
+### Onboarding
+
+Application
+
+→ Verification
+
+→ Approval
+
+→ Configuration
+
+→ Activation
+
+### Merchant access
+
+Merchant A
+
+→ own data only
+
+Merchant B
+
+→ own data only
+
+### Multi-branch
+
+Business
+
+→ Branch 1
+
+→ Branch 2
+
+→ Branch users
+
+### Suspension
+
+Active
+
+→ Restricted
+
+→ Suspended
+
+→ Review
+
+→ Reinstatement
+
+### Compliance
+
+Document
+
+→ Expiry warning
+
+→ Expired
+
+→ Restriction review
+
+### Commercial
+
+Merchant
+
+→ Commission
+
+→ Fees
+
+→ Finance reference
+
+### Security
+
+Unauthorized:
+
+- URL
+- API
+- Search
+- Export
+- Notification
+- AI
+
+must be blocked.
+
+---
+
+# 105. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Business master works
+- Merchant master works
+- Application works
+- Verification works
+- Onboarding works
+- Ownership works
+- Authorized representatives work
+- Merchant users work
+- Roles work
+- Permissions work
+- Multi-branch works
+- Locations integrate correctly
+- Capabilities work
+- Catalog readiness works
+- Service readiness works
+- Operating configuration works
+- Commercial relationship works
+- Settlement readiness works
+- Compliance works
+- Documents integrate correctly
+- Expiry tracking works
+- Risk works
+- Quality integration works
+- Customer experience works
+- Performance works
+- Support works
+- Communications work
+- Suspension works
+- Restriction works
+- Reinstatement works
+- Offboarding works
+- Audit works
+- Search works
+- Analytics integration works
+- AI works with guardrails
+- Multi-organization isolation works
+- Existing modules remain functional
+
+---
+
+# 106. SOURCE-OF-TRUTH ARCHITECTURE
+
+Use this separation carefully.
+
+### Merchant & Business Management
+
+Owns:
+
+- Merchant lifecycle
+- Business participation in Click
+- Merchant onboarding
+- Merchant verification workflow
+- Merchant readiness
+- Merchant capabilities
+- Merchant status
+- Merchant configuration
+- Merchant users/access references
+- Merchant performance context
+- Merchant operational readiness
+- Merchant relationship configuration
+
+### Partners & Suppliers
+
+Owns:
+
+- External organization relationship master
+- Partner relationship
+- Supplier relationship
+- Partner qualification
+- Supplier qualification
+- Partner/supplier compliance relationship
+
+### Identity & Permissions
+
+Owns:
+
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Sessions
+- Access
+
+### Locations & Branches
+
+Owns:
+
+- Official locations
+- Branch master
+- Geographic hierarchy
+
+### Product/Catalog
+
+Owns:
+
+- Product
+- Service/product master where applicable
+- Categories
+- Variants
+- Catalog structure
+
+### Services
+
+Owns:
+
+- Service execution
+- Booking
+- Assignment
+- Dispatch
+- Service completion
+
+### Sales & Commerce
+
+Owns:
+
+- Pricing
+- Orders
+- Commercial transactions
+- Promotions
+- Offers
+
+### Finance
+
+Owns:
+
+- Accounting
+- Payments
+- Revenue
+- Settlement
+- Tax accounting
+- Refund accounting
+
+### Inventory
+
+Owns:
+
+- Stock
+- Inventory movement
+- Reservation
+- Valuation
+
+### Quality
+
+Owns:
+
+- Quality standards
+- Inspections
+- Defects
+- CAPA
+
+### CRM
+
+Owns:
+
+- Customer relationship
+- Customer lifecycle
+- Customer health
+
+### Customer Support
+
+Owns:
+
+- Support cases
+- Complaints
+- Escalations
+
+### Legal & Contracts
+
+Owns:
+
+- Legal contracts
+- Obligations
+- Legal approvals
+
+### Risk / Compliance / Security
+
+Owns:
+
+- Formal enterprise risks
+- Compliance controls
+- Security incidents
+- Security governance
+
+### Analytics & BI
+
+Owns:
+
+- Certified metrics
+- Analytical models
+- Dashboards
+- Forecasts
+- Business intelligence
+
+### Documents & Knowledge
+
+Owns:
+
+- Documents
+- Knowledge
+- Records
+
+### Communications
+
+Owns:
+
+- Calls
+- Messages
+- Emails
+- Communication sessions
+
+---
+
+# 107. CRITICAL BUSINESS RULES
+
+The implementation must enforce:
+
+1. Merchant ≠ Partner by default.
+2. Merchant ≠ Supplier by default.
+3. Merchant ≠ Employee.
+4. Merchant user ≠ Click employee.
+5. Organization ≠ User.
+6. Authorized representative ≠ employee.
+7. One organization may have multiple relationships.
+8. One organization may have multiple merchant accounts/capabilities where the business model requires it.
+9. One organization may have multiple branches.
+10. Branch ≠ separate organization.
+11. Merchant profile ≠ product catalog.
+12. Merchant profile ≠ service execution.
+13. Merchant status ≠ financial account status.
+14. Merchant suspension ≠ deletion.
+15. Merchant restriction can be capability-specific.
+16. Merchant approval ≠ automatic legal approval.
+17. Merchant verification ≠ permanent compliance.
+18. Document expiry must be tracked.
+19. Commercial configuration ≠ accounting.
+20. Settlement readiness ≠ settlement completion.
+21. Customer payment ≠ Click revenue.
+22. Merchant earnings ≠ Click revenue.
+23. Commission ≠ transaction value.
+24. Merchant performance ≠ financial performance alone.
+25. Customer complaint ≠ confirmed merchant fault.
+26. Quality score ≠ legal/compliance decision.
+27. AI recommendation ≠ approval.
+28. AI risk flag ≠ confirmed fraud.
+29. AI cannot independently suspend merchants.
+30. Bank-detail changes require controlled verification.
+31. Sensitive merchant data must be restricted.
+32. Historical merchant records must remain traceable.
+33. Offboarding must preserve historical transactions and records.
+34. Merchant data must be organization-isolated.
+35. Merchant access must be scope-controlled.
+36. External users must not access internal Click administration.
+37. Financial records remain owned by Finance.
+38. Customer records remain owned by CRM.
+39. Product records remain owned by Catalog.
+40. Service execution remains owned by Services.
+41. Stock remains owned by Inventory.
+42. Formal quality records remain owned by Quality Management.
+43. Formal risk/compliance/security records remain owned by their respective modules.
+44. Legal contracts remain owned by Legal & Contracts.
+45. Merchant Management must orchestrate relationships without duplicating source-of-truth records.
+
+---
+
+# 108. FINAL MERCHANT LIFECYCLE
+
+Implement:
+
+**BUSINESS DISCOVERY**
+
+↓
+
+**APPLICATION**
+
+↓
+
+**IDENTITY + BUSINESS VERIFICATION**
+
+↓
+
+**DOCUMENT / COMPLIANCE CHECK**
+
+↓
+
+**RELATIONSHIP REVIEW**
+
+↓
+
+**COMMERCIAL CONFIGURATION**
+
+↓
+
+**LOCATION CONFIGURATION**
+
+↓
+
+**USER / ACCESS CONFIGURATION**
+
+↓
+
+**CATALOG / SERVICE READINESS**
+
+↓
+
+**OPERATIONAL READINESS**
+
+↓
+
+**QUALITY / SUPPORT READINESS**
+
+↓
+
+**FINAL APPROVAL**
+
+↓
+
+**ACTIVATION**
+
+↓
+
+**OPERATE**
+
+↓
+
+**MONITOR**
+
+↓
+
+**IMPROVE**
+
+↓
+
+**RESTRICT / SUSPEND IF NECESSARY**
+
+↓
+
+**REVIEW**
+
+↓
+
+**REINSTATE**
+
+OR
+
+↓
+
+**OFFBOARD**
+
+---
+
+# 109. FINAL ARCHITECTURE PRINCIPLE
+
+Build Merchant & Business Management around:
+
+**BUSINESS → RELATIONSHIP → VERIFICATION → ONBOARDING → CONFIGURATION → READINESS → ACTIVATION → OPERATION → PERFORMANCE → GOVERNANCE → LIFECYCLE**
+
+The module must answer:
+
+**WHO IS THE BUSINESS?**
+→ Business/Organization master
+
+**WHAT IS ITS RELATIONSHIP WITH CLICK?**
+→ Merchant/Partner/Supplier relationship model
+
+**IS IT VERIFIED?**
+→ Verification/Compliance
+
+**WHERE DOES IT OPERATE?**
+→ Locations & Branches
+
+**WHAT CAN IT OFFER?**
+→ Capability + Catalog/Services integration
+
+**WHO CAN MANAGE IT?**
+→ Identity & Permissions
+
+**HOW DOES IT MAKE MONEY / HOW DOES CLICK COMMERCIALIZE IT?**
+→ Sales & Commerce + Finance
+
+**IS IT READY TO OPERATE?**
+→ Merchant Readiness
+
+**IS IT PERFORMING WELL?**
+→ Performance + Analytics
+
+**IS IT SAFE/COMPLIANT?**
+→ Risk/Compliance/Quality
+
+**WHAT HAPPENS IF THERE IS A PROBLEM?**
+→ Restriction → Investigation → Corrective Action → Suspension/Reinstatement
+
+**HOW DOES THE RELATIONSHIP END?**
+→ Controlled Offboarding
+
+---
+
+# 110. FINAL CLICK PRINCIPLE
+
+Click is the **platform/mediator/ecosystem operator** unless a specific business model explicitly makes Click the seller, service provider, inventory owner, or fulfillment operator.
+
+Therefore:
+
+**MERCHANT MANAGEMENT = WHO THE BUSINESS IS AND HOW IT PARTICIPATES IN CLICK**
+
+**PARTNERS & SUPPLIERS = WHAT EXTERNAL RELATIONSHIPS CLICK HAS WITH THAT ORGANIZATION**
+
+**CATALOG = WHAT IS OFFERED**
+
+**SALES & COMMERCE = WHAT IS SOLD AND UNDER WHAT COMMERCIAL TERMS**
+
+**SERVICES = HOW SERVICES ARE EXECUTED**
+
+**OPERATIONS = HOW BUSINESS OPERATIONS ARE RUN**
+
+**INVENTORY = WHAT STOCK EXISTS**
+
+**FINANCE = WHAT THE OFFICIAL FINANCIAL IMPACT IS**
+
+**CRM = WHO THE CUSTOMER IS AND THE RELATIONSHIP WITH THEM**
+
+**QUALITY = WHETHER THE OUTPUT/SERVICE MEETS QUALITY REQUIREMENTS**
+
+**RISK/COMPLIANCE = WHETHER THE BUSINESS/ACTIVITY IS WITHIN ACCEPTABLE RISK AND CONTROL BOUNDARIES**
+
+**MERCHANT & BUSINESS MANAGEMENT = THE CONTROLLED BUSINESS PARTICIPATION LAYER CONNECTING THE BUSINESS TO THE CLICK ECOSYSTEM**

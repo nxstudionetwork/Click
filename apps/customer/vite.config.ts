@@ -4,6 +4,11 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // Pages load on demand. The largest remaining files are single libraries fetched only by the screens that use
+    // them (maps ~770 KB, the Live video player, ...), so warn only above that; a new bundle past it is a real regression.
+    chunkSizeWarningLimit: 800,
+  },
   server: {
     port: 5173,
     // Same-origin in development so the httpOnly refresh cookie just works.

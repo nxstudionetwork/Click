@@ -1,0 +1,3159 @@
+# Click Business OS — Module 15: Legal & Contracts
+
+## 1. MODULE OBJECTIVE
+
+Build a complete, enterprise-grade **Legal & Contracts** module for Click Business OS.
+
+This module must manage the complete legal and contractual lifecycle across Click, including:
+
+- Legal entities
+- Legal matters
+- Contracts
+- Agreements
+- Contract requests
+- Contract drafting
+- Review
+- Negotiation
+- Approvals
+- Signing
+- Execution
+- Contract obligations
+- Renewals
+- Amendments
+- Expiry
+- Termination
+- Disputes
+- Claims
+- Litigation tracking
+- Legal documents
+- Legal risk
+- Regulatory obligations
+- Compliance coordination
+- Legal requests
+- External counsel
+- Legal vendors
+- Templates
+- Clauses
+- Signatories
+- Legal approvals
+- Contract performance
+- Contract analytics
+- Legal reporting
+- Audit
+
+This must be a **full enterprise Legal & Contract Management system**, not simply a document folder.
+
+---
+
+# 2. CORE PURPOSE
+
+Legal & Contracts answers:
+
+> **What legal relationship or obligation does Click have, what are the terms, who approved it, who signed it, what obligations exist, what risks exist, when are important dates, and what must happen next?**
+
+The module must provide a central legal operating layer while respecting the source of truth of Finance, Procurement, HR, Partners & Suppliers, Sales & Commerce, Customer/CRM and other modules.
+
+---
+
+# 3. CRITICAL ARCHITECTURAL PRINCIPLE
+
+Legal & Contracts owns the **legal lifecycle, legal review, contractual terms, obligations, legal risk and legal matter management**.
+
+It does NOT replace specialized modules.
+
+### Legal & Contracts
+
+Owns:
+
+- Legal matters
+- Contracts
+- Agreements
+- Legal requests
+- Contract lifecycle
+- Contract terms
+- Clauses
+- Legal review
+- Legal approvals
+- Signature workflow
+- Contract obligations
+- Renewals
+- Amendments
+- Terminations
+- Legal risk
+- Disputes
+- Claims
+- Litigation tracking
+- External counsel
+- Legal templates
+- Legal repository metadata
+- Legal deadlines
+- Contract compliance monitoring
+
+### Finance
+
+Owns:
+
+- Accounting
+- Payments
+- Invoices
+- Financial postings
+- Official financial balances
+
+Legal may reference financial terms but must not duplicate Finance.
+
+### Procurement
+
+Owns:
+
+- Procurement process
+- Purchase requests
+- RFQs
+- Purchase orders
+- Supplier sourcing
+
+Legal handles legal review of procurement contracts.
+
+### Partners & Suppliers
+
+Owns:
+
+- External organization relationship
+- Partner master
+- Supplier master
+- Relationship lifecycle
+
+Legal manages the legal relationship and contracts connected to those organizations.
+
+### People & HR
+
+Owns:
+
+- Employee master
+- Employment lifecycle
+- Compensation
+- Attendance
+- Leave
+
+Legal may manage employment agreements and HR legal matters but must not duplicate employee data.
+
+### Sales & Commerce
+
+Owns:
+
+- Commercial selling
+- Quotes
+- Orders
+- Pricing
+- Commercial transactions
+
+Legal handles commercial contracts and terms.
+
+### Customer / CRM
+
+Owns:
+
+- Customer relationship
+- Customer profile
+- Customer lifecycle
+
+Legal may manage customer agreements.
+
+---
+
+# 4. INSPECT EXISTING SYSTEM FIRST
+
+Before writing new code:
+
+Inspect the complete existing Click Business OS.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- APIs
+- Routing
+- Authentication
+- Identity
+- Roles
+- Permissions
+- Organization hierarchy
+- Finance
+- Procurement
+- People & HR
+- Partners & Suppliers
+- Sales & Commerce
+- Customer/CRM
+- Operations
+- Projects & Work Management
+- Locations & Branches
+- Documents
+- Notifications
+- Search
+- Audit
+- Approvals
+- Workflows
+- AI
+- Existing contract/document functionality
+
+If contract, document, approval, signature, legal, compliance or matter-management functionality already exists:
+
+**extend it instead of creating duplicate infrastructure.**
+
+Do not create duplicate:
+
+- Users
+- Employees
+- Customers
+- Partners
+- Suppliers
+- Organizations
+- Documents
+- Notifications
+- Approvals
+- Audit
+- Permissions
+- Finance records
+- Procurement records
+
+---
+
+# 5. MAIN NAVIGATION
+
+Create a dedicated Legal & Contracts workspace.
+
+## Overview
+
+- Legal Command Center
+- Legal workload
+- Contract status
+- Expiring contracts
+- Obligations
+- Legal risks
+- Open matters
+- Disputes
+- Pending reviews
+- Pending signatures
+
+## Contracts
+
+- All Contracts
+- Contract Requests
+- Drafting
+- Review
+- Negotiation
+- Approval
+- Signature
+- Active
+- Expiring
+- Expired
+- Terminated
+- Amendments
+
+## Legal Matters
+
+- All Matters
+- Open Matters
+- Litigation
+- Disputes
+- Claims
+- Investigations
+- Regulatory Matters
+- Advisory Matters
+- Closed Matters
+
+## Obligations
+
+- All Obligations
+- Upcoming
+- Overdue
+- Critical
+- Assigned to Me
+- By Contract
+
+## Templates & Clauses
+
+- Contract Templates
+- Clause Library
+- Approved Clauses
+- Restricted Clauses
+- Fallback Clauses
+
+## Legal Parties
+
+- Organizations
+- Customers
+- Partners
+- Suppliers
+- Employees
+- External Counsel
+
+## Compliance & Risk
+
+- Legal Risks
+- Regulatory Obligations
+- Compliance Reviews
+- Legal Controls
+
+## External Counsel
+
+- Law Firms
+- Lawyers
+- Matters
+- Engagements
+- Fees
+
+## Documents
+
+Use centralized document management.
+
+## Analytics
+
+- Contract Analytics
+- Legal Workload
+- Risk
+- Obligations
+- Renewals
+- Disputes
+- Counsel Spend Reference
+
+## Administration
+
+- Templates
+- Clauses
+- Workflows
+- Approval Rules
+- Legal Settings
+- Retention
+- Permissions
+
+---
+
+# 6. LEGAL COMMAND CENTER
+
+Create a Legal Home / Command Center.
+
+Show:
+
+### Contracts
+
+- Total contracts
+- Active
+- Draft
+- Under review
+- Awaiting approval
+- Awaiting signature
+- Expiring soon
+- Expired
+- Terminated
+
+### Obligations
+
+- Due this week
+- Due this month
+- Overdue
+- Critical
+
+### Matters
+
+- Open matters
+- High-risk matters
+- Litigation
+- Regulatory
+- Claims
+- Investigations
+
+### Workload
+
+- Legal requests
+- Pending reviews
+- Negotiations
+- Approvals
+- Signatures
+
+### Risk
+
+- High-risk contracts
+- High-risk clauses
+- Missing documents
+- Upcoming legal deadlines
+
+### Decisions
+
+- Pending legal decisions
+- Executive approvals
+
+---
+
+# 7. LEGAL ENTITY MANAGEMENT
+
+Support multiple legal entities where Click's structure requires it.
+
+Each legal entity may contain:
+
+- Legal name
+- Trading name
+- Registration information
+- Jurisdiction
+- Registered address
+- Tax references where applicable
+- Corporate identifiers
+- Directors/officers where legally appropriate
+- Authorized signatories
+- Status
+- Effective dates
+- Supporting documents
+
+Do not duplicate organization data unnecessarily.
+
+Legal Entity should be linked to the appropriate organizational/legal master.
+
+---
+
+# 8. CONTRACT MASTER
+
+Every contract should have a unique Contract ID.
+
+Example:
+
+`CTR-000001`
+
+Contract record should contain:
+
+- Contract ID
+- Contract title
+- Contract type
+- Contract status
+- Owning organization
+- Legal entity
+- Counterparty
+- Contract owner
+- Business owner
+- Legal owner
+- Effective date
+- Start date
+- End date
+- Renewal type
+- Renewal date
+- Termination notice period
+- Governing law
+- Jurisdiction
+- Currency
+- Contract value reference
+- Payment terms reference
+- Risk rating
+- Confidentiality classification
+- Signature status
+- Document references
+
+---
+
+# 9. CONTRACT TYPES
+
+Support configurable types such as:
+
+- Master Services Agreement
+- Service Agreement
+- Supplier Agreement
+- Partner Agreement
+- Customer Agreement
+- Employment Agreement
+- Contractor Agreement
+- Non-Disclosure Agreement
+- Confidentiality Agreement
+- Data Processing Agreement
+- Software License
+- SaaS Agreement
+- Lease Agreement
+- Logistics Agreement
+- Transportation Agreement
+- Marketing Agreement
+- Advertising Agreement
+- Agency Agreement
+- Franchise Agreement
+- Distribution Agreement
+- Reseller Agreement
+- Consulting Agreement
+- Statement of Work
+- Purchase Agreement
+- Memorandum of Understanding
+- Letter of Intent
+- Settlement Agreement
+- Amendment
+- Addendum
+- Other
+
+Allow administrators to configure contract types.
+
+---
+
+# 10. CONTRACT REQUEST
+
+Any authorized business user should be able to request a contract.
+
+Request fields:
+
+- Requester
+- Department
+- Business unit
+- Contract type
+- Counterparty
+- Purpose
+- Business requirement
+- Expected value
+- Required date
+- Duration
+- Key terms
+- Supporting documents
+- Related project
+- Related procurement
+- Related sales opportunity
+- Related partner
+- Related customer
+- Risk information
+
+---
+
+# 11. CONTRACT REQUEST WORKFLOW
+
+Example:
+
+Request
+→ Initial Review
+→ Legal Triage
+→ Business Review
+→ Drafting
+→ Negotiation
+→ Legal Review
+→ Approval
+→ Signature
+→ Execution
+→ Obligation Monitoring
+
+Not every contract requires every stage.
+
+Workflow must be configurable.
+
+---
+
+# 12. LEGAL TRIAGE
+
+When a request arrives, Legal should determine:
+
+- Contract required?
+- Existing template available?
+- Standard terms?
+- Non-standard terms?
+- Legal risk?
+- Regulatory implications?
+- Data/privacy implications?
+- Financial implications?
+- Executive approval required?
+- External counsel required?
+
+---
+
+# 13. CONTRACT PRIORITY
+
+Support:
+
+- Low
+- Normal
+- High
+- Urgent
+- Critical
+
+Urgency should not automatically bypass required controls.
+
+---
+
+# 14. CONTRACT DRAFTING
+
+Support drafting using:
+
+- Approved templates
+- Approved clauses
+- Standard fallback language
+- Contract metadata
+- Party information
+- Commercial references
+
+AI may assist with drafting but must not independently finalize legal language without authorized human review.
+
+---
+
+# 15. CONTRACT TEMPLATE LIBRARY
+
+Create centrally managed templates.
+
+Each template contains:
+
+- Template ID
+- Name
+- Contract type
+- Version
+- Owner
+- Jurisdiction
+- Approved date
+- Expiry/review date
+- Status
+- Approved clauses
+- Required fields
+- Approval requirements
+
+Statuses:
+
+- Draft
+- Under Review
+- Approved
+- Active
+- Retired
+
+---
+
+# 16. CLAUSE LIBRARY
+
+Create reusable clause management.
+
+Categories:
+
+- Confidentiality
+- Liability
+- Indemnification
+- Payment
+- Termination
+- Renewal
+- Intellectual Property
+- Data Protection
+- Security
+- Audit
+- Insurance
+- Warranties
+- Service Levels
+- Force Majeure
+- Governing Law
+- Jurisdiction
+- Dispute Resolution
+- Non-Solicitation
+- Non-Competition where legally appropriate
+- Limitation of Liability
+- Assignment
+- Subcontracting
+
+---
+
+# 17. CLAUSE APPROVAL
+
+Each clause may have:
+
+- Standard version
+- Approved fallback
+- Restricted version
+- Prohibited version
+
+Non-standard clauses should trigger appropriate legal review.
+
+---
+
+# 18. CONTRACT RISK DETECTION
+
+Identify:
+
+- Unlimited liability
+- Unusual indemnity
+- Missing termination rights
+- Automatic renewal
+- Long notice periods
+- Unfavorable payment terms
+- Broad warranties
+- Unclear IP ownership
+- Data/privacy exposure
+- Weak security obligations
+- Unfavorable jurisdiction
+- Unusual dispute resolution
+- Missing insurance
+- Missing SLA
+- Excessive exclusivity
+- Unusual penalties
+
+Risk detection should be advisory.
+
+It must not substitute for legal judgment.
+
+---
+
+# 19. CONTRACT NEGOTIATION
+
+Support negotiation versions.
+
+Track:
+
+- Original draft
+- Counterparty version
+- Internal revision
+- Negotiated version
+- Final version
+
+Record:
+
+- Change
+- Party
+- Date
+- Comment
+- Reason
+- Approval
+
+---
+
+# 20. REDLINE MANAGEMENT
+
+Support document/version references for:
+
+- Added clauses
+- Removed clauses
+- Modified clauses
+
+Maintain a clear version history.
+
+Do not overwrite previous versions.
+
+---
+
+# 21. CONTRACT VERSIONING
+
+Each contract version should contain:
+
+- Version number
+- Created date
+- Created by
+- Change summary
+- Approval status
+- Signature status
+
+Final executed version must be clearly identified.
+
+---
+
+# 22. CONTRACT APPROVAL
+
+Use the centralized approval engine.
+
+Approvals may depend on:
+
+- Contract type
+- Value
+- Risk
+- Legal entity
+- Business unit
+- Counterparty
+- Jurisdiction
+- Non-standard clauses
+- Data access
+- Liability exposure
+
+---
+
+# 23. SEGREGATION OF DUTIES
+
+Do not allow one user to automatically:
+
+- Request
+- Draft
+- Approve
+- Sign
+- Modify
+- Execute
+
+the same high-risk contract without appropriate controls.
+
+Configure separation based on risk and organization policy.
+
+---
+
+# 24. SIGNATORY MANAGEMENT
+
+Maintain authorized signatories.
+
+Each signatory should reference:
+
+- Person
+- Legal entity
+- Authority level
+- Effective date
+- Expiry/review date
+- Signature permissions
+
+Do not allow unauthorized users to sign on behalf of a legal entity.
+
+---
+
+# 25. ELECTRONIC SIGNATURE
+
+Integrate with an approved e-signature provider where required.
+
+Workflow:
+
+Approved Contract
+→ Signature Request
+→ Signatory Authentication
+→ Signing
+→ Completed
+→ Executed Contract
+→ Archive
+
+Store signature status and audit references.
+
+Do not build a legally binding signature system from scratch unless explicitly required and legally reviewed.
+
+---
+
+# 26. EXECUTED CONTRACT
+
+Once signed:
+
+Mark:
+
+**Executed**
+
+Store:
+
+- Final signed document
+- Signature metadata
+- Signed date
+- Parties
+- Signatories
+- Execution evidence
+- Contract version
+
+The executed version must be protected from unauthorized modification.
+
+---
+
+# 27. CONTRACT EFFECTIVE DATE
+
+Separate:
+
+- Signing date
+- Effective date
+- Start date
+- Expiry date
+
+These are not necessarily the same.
+
+---
+
+# 28. CONTRACT RENEWAL
+
+Support:
+
+- Automatic renewal
+- Manual renewal
+- Non-renewal
+- Renewal negotiation
+
+Track:
+
+- Renewal date
+- Notice deadline
+- Owner
+- Renewal decision
+- New terms
+- Approval
+
+---
+
+# 29. RENEWAL ALERTS
+
+Configurable reminders:
+
+- 180 days
+- 120 days
+- 90 days
+- 60 days
+- 30 days
+- 15 days
+- 7 days
+
+Do not hard-code these periods.
+
+Allow organization-specific configuration.
+
+---
+
+# 30. AUTO-RENEWAL RISK
+
+Flag contracts containing:
+
+- Automatic renewal
+- Long notice periods
+- Penalties for non-renewal
+
+Notify responsible owners before the notice deadline.
+
+---
+
+# 31. CONTRACT AMENDMENTS
+
+Support:
+
+- Amendment request
+- Draft
+- Review
+- Approval
+- Signature
+- Execution
+
+Every amendment must reference the parent contract.
+
+---
+
+# 32. ADDENDUMS
+
+Support addenda without losing the original contract.
+
+Relationship:
+
+Master Contract
+→ Addendum
+→ Amendment
+→ Renewal
+
+---
+
+# 33. CONTRACT TERMINATION
+
+Support:
+
+- Termination request
+- Legal review
+- Business approval
+- Notice
+- Counterparty notification
+- Termination effective date
+- Obligations remaining
+- Asset/data return
+- Final settlement reference
+- Closure
+
+---
+
+# 34. TERMINATION TYPES
+
+Support:
+
+- Expiry
+- Mutual termination
+- Termination for convenience
+- Termination for cause
+- Non-renewal
+- Regulatory termination
+- Breach termination
+
+Exact options should be configurable by contract type and jurisdiction.
+
+---
+
+# 35. CONTRACT OBLIGATION MANAGEMENT
+
+This is a major part of the module.
+
+Every important contractual obligation should be represented separately.
+
+Example:
+
+Contract:
+Partner Agreement
+
+Obligations:
+
+- Monthly reporting
+- SLA
+- Insurance renewal
+- Payment
+- Data deletion
+- Audit
+- Compliance certificate
+
+---
+
+# 36. OBLIGATION RECORD
+
+Each obligation contains:
+
+- Obligation ID
+- Contract
+- Description
+- Responsible party
+- Internal owner
+- Counterparty
+- Frequency
+- Due date
+- Notice date
+- Evidence required
+- Status
+- Risk
+- Escalation rule
+
+---
+
+# 37. OBLIGATION TYPES
+
+Examples:
+
+- Payment
+- Reporting
+- Delivery
+- SLA
+- Insurance
+- Certification
+- Audit
+- Data deletion
+- Data retention
+- Security review
+- Compliance submission
+- Renewal
+- Notice
+- Maintenance
+- Service commitment
+
+---
+
+# 38. OBLIGATION STATUS
+
+Support:
+
+- Upcoming
+- Due
+- Submitted
+- Under Review
+- Completed
+- Overdue
+- Breached
+- Waived
+- Cancelled
+
+---
+
+# 39. OBLIGATION EVIDENCE
+
+Allow evidence such as:
+
+- Document
+- Report
+- Certificate
+- Invoice reference
+- System record
+- Approval
+- Audit result
+
+Use centralized document management.
+
+---
+
+# 40. OBLIGATION ESCALATION
+
+If an obligation becomes overdue:
+
+Owner
+→ Manager
+→ Legal
+→ Business Owner
+→ Executive escalation where configured
+
+---
+
+# 41. CONTRACT COMPLIANCE
+
+Compare:
+
+Contractual obligations
+vs
+Actual performance.
+
+Flag:
+
+- Missed SLA
+- Missing certificate
+- Late payment
+- Missing report
+- Breach
+- Expired insurance
+- Unfulfilled obligation
+
+---
+
+# 42. CONTRACT BREACH
+
+Support breach records:
+
+- Contract
+- Breach description
+- Date
+- Party responsible
+- Evidence
+- Legal impact
+- Financial impact reference
+- Operational impact
+- Remedy
+- Notice
+- Resolution
+- Status
+
+---
+
+# 43. LEGAL MATTERS
+
+Create a dedicated Legal Matter system.
+
+Matter types:
+
+- Advisory
+- Litigation
+- Dispute
+- Claim
+- Regulatory
+- Investigation
+- Employment
+- Contract
+- Intellectual Property
+- Data Privacy
+- Compliance
+- Insurance
+- Corporate
+- Tax legal matter
+- Other
+
+---
+
+# 44. MATTER RECORD
+
+Each matter should contain:
+
+- Matter ID
+- Title
+- Type
+- Status
+- Priority
+- Risk
+- Owner
+- Legal counsel
+- Business owner
+- Related organization
+- Related contract
+- Related project
+- Related customer
+- Related partner
+- Related supplier
+- Important dates
+- Documents
+- Communications
+- Tasks
+- Decisions
+- Financial reference
+- Outcome
+
+---
+
+# 45. MATTER LIFECYCLE
+
+Intake
+→ Triage
+→ Assignment
+→ Investigation
+→ Strategy
+→ Action
+→ Resolution
+→ Closure
+→ Lessons Learned
+
+---
+
+# 46. LEGAL REQUESTS
+
+Create a central Legal Request queue.
+
+Examples:
+
+- Contract review
+- Legal advice
+- NDA request
+- Compliance question
+- Dispute
+- Trademark question
+- Data/privacy question
+- Employment legal question
+- Regulatory question
+- Corporate document request
+
+---
+
+# 47. LEGAL INTAKE FORM
+
+Capture:
+
+- Requester
+- Department
+- Issue
+- Urgency
+- Business impact
+- Counterparty
+- Contract
+- Deadline
+- Documents
+- Confidentiality
+- Requested outcome
+
+---
+
+# 48. LEGAL TRIAGE QUEUE
+
+Legal team should see:
+
+- New
+- Assigned
+- Waiting for information
+- In Review
+- External Counsel
+- Pending Approval
+- Resolved
+- Closed
+
+---
+
+# 49. LEGAL DEADLINES
+
+Centralize critical dates:
+
+- Court deadline
+- Filing deadline
+- Renewal
+- Notice
+- Contract expiry
+- Response deadline
+- Regulatory deadline
+- Obligation deadline
+- Signature deadline
+
+Use centralized notifications.
+
+---
+
+# 50. DISPUTE MANAGEMENT
+
+Track:
+
+- Dispute
+- Parties
+- Contract
+- Issue
+- Amount reference
+- Jurisdiction
+- Stage
+- Counsel
+- Important dates
+- Evidence
+- Communications
+- Resolution
+- Settlement
+- Outcome
+
+---
+
+# 51. CLAIM MANAGEMENT
+
+Support:
+
+- Claim ID
+- Claimant
+- Respondent
+- Contract
+- Event
+- Claim amount reference
+- Evidence
+- Legal assessment
+- Status
+- Resolution
+
+Finance remains the source of truth for financial accounting.
+
+---
+
+# 52. LITIGATION MANAGEMENT
+
+Track:
+
+- Case
+- Court/authority
+- Jurisdiction
+- Case number
+- Parties
+- Counsel
+- Filing date
+- Hearings
+- Deadlines
+- Documents
+- Decisions
+- Outcome
+
+This is a management system, not a substitute for legal counsel.
+
+---
+
+# 53. EXTERNAL COUNSEL
+
+Manage law firms and external lawyers.
+
+Track:
+
+- Organization
+- Lawyer
+- Specialization
+- Jurisdiction
+- Contact
+- Engagement
+- Matters
+- Rates/reference terms
+- Performance
+- Conflicts
+- Documents
+
+External counsel should be linked to the existing organization/partner/supplier master where applicable.
+
+---
+
+# 54. LEGAL COUNSEL ENGAGEMENT
+
+Support:
+
+- Engagement request
+- Scope
+- Matter
+- Fee arrangement
+- Approval
+- Start date
+- End date
+- Documents
+- Performance
+
+---
+
+# 55. COUNSEL CONFLICT CHECK
+
+Where supported, track whether a conflict check is required/completed before engagement.
+
+Do not treat a system flag as legal confirmation.
+
+---
+
+# 56. LEGAL SPEND
+
+Legal may track:
+
+- Budget reference
+- External counsel spend reference
+- Matter cost reference
+- Forecast
+- Variance
+
+Finance remains the accounting source of truth.
+
+---
+
+# 57. LEGAL ENTITY / SIGNATORY CONTROLS
+
+Before signing:
+
+Verify:
+
+- Legal entity
+- Counterparty
+- Signatory
+- Authority
+- Contract status
+- Approval status
+- Final version
+
+Do not permit execution if mandatory controls fail.
+
+---
+
+# 58. COUNTERPARTY MANAGEMENT
+
+Reference existing:
+
+- Customer
+- Partner
+- Supplier
+- Vendor
+- Employee
+- Government entity
+- External organization
+
+Do not create duplicate organizations.
+
+---
+
+# 59. CONTRACT RELATIONSHIP GRAPH
+
+Show:
+
+Organization
+→ Relationship
+→ Contract
+→ Amendment
+→ Obligations
+→ Project
+→ Purchase Order
+→ Sales Agreement
+→ Legal Matter
+
+This should help Legal understand the complete relationship.
+
+---
+
+# 60. CONTRACT COMMERCIAL TERMS
+
+Capture structured terms such as:
+
+- Contract value
+- Currency
+- Payment terms
+- Pricing reference
+- Commission
+- Fees
+- Discounts
+- Minimum commitment
+- Volume commitment
+- SLA
+- Penalties
+- Renewal terms
+
+Do not make Legal the accounting source of truth.
+
+---
+
+# 61. CONTRACT FINANCIAL INTEGRATION
+
+Contract:
+
+→ Commercial Terms
+
+Finance:
+
+→ Accounting / Invoice / Payment / Revenue / Cost
+
+Keep the distinction clear.
+
+---
+
+# 62. PROCUREMENT CONTRACT INTEGRATION
+
+Procurement:
+
+- Supplier selection
+- RFQ
+- PO
+
+Legal:
+
+- Contract review
+- Legal terms
+- Risk
+- Obligations
+- Signature
+
+Finance:
+
+- Invoice
+- Payment
+- Accounting
+
+---
+
+# 63. PARTNER CONTRACT INTEGRATION
+
+Partners & Suppliers:
+
+- Partner master
+- Relationship
+
+Legal:
+
+- Partner agreement
+- Terms
+- Obligations
+- Risk
+- Amendments
+- Renewal
+- Termination
+
+Finance:
+
+- Settlement/accounting
+
+---
+
+# 64. SALES CONTRACT INTEGRATION
+
+Sales & Commerce:
+
+- Opportunity
+- Quote
+- Commercial terms
+- Order
+
+Legal:
+
+- Customer agreement
+- Terms
+- Negotiation
+- Approval
+- Signature
+
+Finance:
+
+- Accounting
+
+---
+
+# 65. HR CONTRACT INTEGRATION
+
+HR:
+
+- Employee
+
+Legal:
+
+- Employment agreement
+- Legal matter
+- Confidential legal documentation
+
+Do not duplicate employee master data.
+
+---
+
+# 66. PROJECT CONTRACT INTEGRATION
+
+Projects:
+
+- Project
+- Deliverables
+- Tasks
+
+Legal:
+
+- Project contract
+- Obligations
+- Legal terms
+- Contract risks
+
+A project should be able to display relevant contract obligations.
+
+---
+
+# 67. LOCATION CONTRACT INTEGRATION
+
+Locations & Branches may reference:
+
+- Lease
+- Property agreement
+- Service agreement
+- Facility agreement
+
+Legal manages the agreement.
+
+Locations manages the physical location.
+
+---
+
+# 68. INTELLECTUAL PROPERTY
+
+Support tracking of:
+
+- Trademarks
+- Copyrights
+- Patents
+- Domains
+- Licenses
+- IP assignments
+- IP agreements
+
+Track:
+
+- Owner
+- Jurisdiction
+- Registration
+- Renewal
+- Expiry
+- Related contracts
+- Documents
+
+---
+
+# 69. LICENSE MANAGEMENT
+
+Track business licenses where appropriate:
+
+- License
+- Authority
+- Jurisdiction
+- Issue date
+- Expiry date
+- Renewal
+- Responsible owner
+- Document
+
+Regulatory-specific source systems may remain authoritative where applicable.
+
+---
+
+# 70. REGULATORY OBLIGATIONS
+
+Support:
+
+- Regulation
+- Jurisdiction
+- Requirement
+- Owner
+- Due date
+- Evidence
+- Status
+- Risk
+
+Do not present generic system logic as legal advice.
+
+---
+
+# 71. COMPLIANCE INTEGRATION
+
+Legal should coordinate with:
+
+- Compliance
+- Security
+- Finance
+- HR
+- Operations
+- Data/privacy
+- Procurement
+
+Where a separate Compliance module exists, Legal should integrate rather than duplicate it.
+
+---
+
+# 72. DATA PRIVACY CONTRACTS
+
+Support references to:
+
+- Data Processing Agreements
+- Privacy clauses
+- Data transfer provisions
+- Security obligations
+- Data deletion requirements
+- Breach notification obligations
+
+Do not expose sensitive customer data to unauthorized legal users.
+
+---
+
+# 73. CONFIDENTIALITY CLASSIFICATION
+
+Contracts and matters should support:
+
+- Public
+- Internal
+- Confidential
+- Highly Confidential
+- Restricted / Legal Privileged where applicable
+
+Use appropriate access controls.
+
+---
+
+# 74. LEGAL PRIVILEGE
+
+Where legally applicable, support restricted matter/document classifications for privileged legal communications.
+
+Do not assume every document created by Legal is privileged.
+
+Access should be explicitly controlled.
+
+---
+
+# 75. LEGAL HOLD / PRESERVATION
+
+Where required, support preservation of relevant records.
+
+Legal Hold may include:
+
+- Matter
+- Scope
+- People
+- Records
+- Documents
+- Start date
+- Release date
+- Instructions
+
+Do not delete preserved records.
+
+---
+
+# 76. DOCUMENT RETENTION
+
+Support configurable retention policies based on:
+
+- Contract type
+- Matter type
+- Jurisdiction
+- Legal requirement
+- Organization policy
+
+Retention rules must be configurable and reviewable.
+
+---
+
+# 77. CONTRACT EXPIRY
+
+When contract expiry approaches:
+
+Notify:
+
+- Contract owner
+- Business owner
+- Legal
+- Relevant manager
+
+Do not automatically renew unless explicitly configured and authorized.
+
+---
+
+# 78. CONTRACT STATUS
+
+Support:
+
+- Draft
+- Review
+- Negotiation
+- Pending Approval
+- Pending Signature
+- Signed
+- Executed
+- Active
+- Expiring
+- Expired
+- Terminated
+- Superseded
+- Cancelled
+- Archived
+
+---
+
+# 79. CONTRACT OBLIGATION DASHBOARD
+
+Show:
+
+- Upcoming
+- Due today
+- Due soon
+- Overdue
+- Breached
+- Completed
+- High-risk
+
+Allow filtering by:
+
+- Contract
+- Owner
+- Department
+- Counterparty
+- Type
+- Risk
+- Date
+
+---
+
+# 80. CONTRACT RISK SCORE
+
+Support configurable risk scoring based on:
+
+- Liability
+- Value
+- Jurisdiction
+- Non-standard clauses
+- Data access
+- Regulatory exposure
+- Termination terms
+- Counterparty risk
+- Duration
+- Renewal
+- Strategic importance
+
+AI may assist but final risk classification should remain under authorized governance.
+
+---
+
+# 81. CONTRACT REVIEW CHECKLIST
+
+Different contract types should have different checklists.
+
+Example:
+
+Supplier Agreement:
+
+- Pricing
+- SLA
+- Liability
+- Insurance
+- Data
+- Termination
+- Compliance
+- Audit
+- IP
+
+---
+
+# 82. CONTRACT COMPARISON
+
+Allow authorized Legal users to compare:
+
+- Template vs draft
+- Draft vs counterparty version
+- Version A vs Version B
+- Existing contract vs renewal
+
+Highlight:
+
+- Added
+- Removed
+- Modified
+
+---
+
+# 83. CONTRACT SEARCH
+
+Global search should support:
+
+- Contract ID
+- Contract name
+- Counterparty
+- Contract type
+- Owner
+- Legal entity
+- Clause
+- Obligation
+- Matter
+- Expiry
+- Jurisdiction
+
+Search must respect confidentiality.
+
+---
+
+# 84. LEGAL SEARCH SECURITY
+
+Restricted contracts must not appear in:
+
+- Search results
+- AI responses
+- Suggestions
+- Notifications
+- Exports
+- Reports
+
+unless the user has permission.
+
+---
+
+# 85. LEGAL AI ASSISTANT
+
+AI may assist with:
+
+- Contract summarization
+- Clause extraction
+- Risk identification
+- Obligation extraction
+- Renewal reminders
+- Contract comparison
+- Drafting suggestions
+- Legal request triage
+- Matter summaries
+- Timeline summaries
+- Deadline detection
+- Missing clause detection
+- Contract metadata extraction
+- Search across authorized legal documents
+
+AI must clearly distinguish:
+
+**Extracted fact**
+
+from
+
+**AI interpretation**
+
+and
+
+**Recommendation**.
+
+---
+
+# 86. AI LEGAL RESTRICTIONS
+
+AI must NOT independently:
+
+- Give definitive legal advice
+- Approve contracts
+- Sign contracts
+- Change legal terms
+- Override legal review
+- Change permissions
+- Delete legal records
+- Release legal holds
+- Determine legal privilege
+- Make final litigation decisions
+- Approve settlements
+- Bypass required approvals
+
+Human legal professionals remain responsible for legal decisions.
+
+---
+
+# 87. LEGAL AI DATA SECURITY
+
+AI must inherit:
+
+- User permissions
+- Organization
+- Legal matter access
+- Contract access
+- Document permissions
+- Confidentiality classification
+
+No cross-matter leakage.
+
+No cross-organization leakage.
+
+---
+
+# 88. LEGAL APPROVAL ENGINE
+
+Use the centralized approval engine.
+
+Possible approval levels:
+
+- Department
+- Business Unit
+- Finance
+- Procurement
+- Legal
+- Security
+- Privacy
+- Executive
+
+Approval requirements should be configurable.
+
+---
+
+# 89. CONTRACT APPROVAL MATRIX
+
+Example:
+
+Low-risk standard contract
+→ Legal review
+
+Non-standard contract
+→ Legal + Business Owner
+
+High-value contract
+→ Legal + Finance + Executive
+
+High-liability contract
+→ Legal + Executive
+
+Data-sensitive contract
+→ Legal + Privacy/Security
+
+Do not hard-code organizational assumptions.
+
+---
+
+# 90. LEGAL NOTIFICATIONS
+
+Use centralized notification infrastructure.
+
+Examples:
+
+- New legal request
+- Contract assigned
+- Review required
+- Negotiation update
+- Approval required
+- Signature required
+- Contract expiring
+- Obligation due
+- Obligation overdue
+- Breach identified
+- Matter deadline
+- Hearing date
+- Renewal decision needed
+
+---
+
+# 91. LEGAL WORK QUEUE
+
+Provide:
+
+### My Reviews
+
+Contracts awaiting my review.
+
+### My Approvals
+
+Approvals requiring me.
+
+### My Matters
+
+Assigned matters.
+
+### My Obligations
+
+Obligations assigned to me.
+
+### My Deadlines
+
+Legal deadlines.
+
+### My Renewals
+
+Contracts requiring action.
+
+---
+
+# 92. LEGAL ANALYTICS
+
+Provide:
+
+### Contracts
+
+- Active contracts
+- Contract volume
+- Contract types
+- Renewal rate
+- Expiry
+- Terminations
+
+### Risk
+
+- High-risk contracts
+- High-risk clauses
+- Contract risk trends
+
+### Obligations
+
+- Completion
+- Overdue
+- Breaches
+
+### Legal Matters
+
+- Open
+- Closed
+- Aging
+- By type
+- By risk
+
+### Workload
+
+- Requests
+- Reviews
+- Turnaround time
+
+---
+
+# 93. CONTRACT LIFECYCLE ANALYTICS
+
+Measure:
+
+- Request → Draft
+- Draft → Review
+- Review → Negotiation
+- Negotiation → Approval
+- Approval → Signature
+- Signature → Execution
+
+Identify bottlenecks.
+
+---
+
+# 94. LEGAL SERVICE LEVELS
+
+Track internal legal turnaround where appropriate:
+
+- Contract review time
+- Request response time
+- Matter response time
+- Approval time
+- Signature time
+
+Do not use simplistic metrics that encourage unsafe legal shortcuts.
+
+---
+
+# 95. CONTRACT VALUE ANALYTICS
+
+Show authorized commercial metadata:
+
+- Total contract value
+- Annual value
+- Renewal value
+- Cost
+- Revenue reference
+- Commission reference
+
+Finance remains authoritative for accounting.
+
+---
+
+# 96. CONTRACT RENEWAL FORECAST
+
+Show:
+
+- Contracts expiring
+- Estimated renewal value
+- Renewal owner
+- Renewal likelihood
+- Risk
+- Action required
+
+AI may assist with prioritization.
+
+---
+
+# 97. CONTRACT PERFORMANCE
+
+Where contractual performance data exists:
+
+Compare:
+
+Contract obligations
+vs
+Actual performance.
+
+Examples:
+
+- SLA
+- Delivery
+- Quality
+- Response time
+- Availability
+- Compliance
+
+Source operational performance from the appropriate module.
+
+---
+
+# 98. CONTRACT BREACH ALERTS
+
+Integrate with:
+
+- Operations
+- Supply Chain
+- Customer Support
+- Finance
+- Procurement
+- Projects
+
+Example:
+
+Supplier SLA failure
+→ Operations detects issue
+→ Contract obligation affected
+→ Legal notified if threshold met.
+
+---
+
+# 99. DISPUTE ESCALATION
+
+Support:
+
+Operational issue
+→ Contractual breach
+→ Legal review
+→ Matter
+→ Resolution
+
+Do not automatically classify every operational problem as a legal dispute.
+
+---
+
+# 100. LEGAL CASE DOCUMENTS
+
+Use centralized Documents for:
+
+- Pleadings
+- Notices
+- Agreements
+- Evidence
+- Correspondence
+- Opinions
+- Reports
+- Court documents
+
+Maintain strict permissions.
+
+---
+
+# 101. EXTERNAL PARTY COMMUNICATION
+
+Legal users may record:
+
+- Notice sent
+- Email reference
+- Letter
+- Response
+- Meeting
+- Negotiation
+
+Do not automatically send legally significant communication without required approval.
+
+---
+
+# 102. LEGAL NOTICES
+
+Support templates for internal workflow purposes:
+
+- Renewal notice
+- Termination notice
+- Breach notice
+- Contract response
+- Legal request
+
+Final legal documents require authorized review.
+
+---
+
+# 103. CONTRACT SIGNATURE AUTHORITY
+
+Maintain a clear relationship:
+
+User
+→ Role
+→ Legal Entity
+→ Signing Authority
+→ Contract Type
+→ Value/Risk Limit
+
+Do not assume a senior employee can sign every contract.
+
+---
+
+# 104. CONTRACT AUDIT TRAIL
+
+Record:
+
+- Creation
+- Drafting
+- Version
+- Review
+- Negotiation
+- Approval
+- Signature
+- Execution
+- Amendment
+- Renewal
+- Termination
+- Obligation updates
+- Risk changes
+
+Audit must be immutable for ordinary users.
+
+---
+
+# 105. LEGAL MATTER AUDIT
+
+Record:
+
+- Assignment
+- Status changes
+- Risk changes
+- Deadline changes
+- Document access where required
+- Decisions
+- Closure
+- External counsel changes
+
+---
+
+# 106. CONTRACT SECURITY
+
+Enforce:
+
+- Role permissions
+- Matter permissions
+- Contract permissions
+- Field-level permissions
+- Document permissions
+- Legal entity scope
+- Organization scope
+
+Sensitive legal data must not be visible merely because a user works in the same department.
+
+---
+
+# 107. MULTI-ORGANIZATION SUPPORT
+
+Every legal record should be scoped appropriately to:
+
+- Organization
+- Legal entity
+- Business unit
+- Region
+- Location
+
+Do not allow accidental cross-organization access.
+
+---
+
+# 108. EXTERNAL COUNSEL ACCESS
+
+External counsel should receive only explicitly shared:
+
+- Matters
+- Documents
+- Tasks
+- Deadlines
+- Communications
+
+They must never receive unrestricted Business OS access.
+
+---
+
+# 109. CUSTOMER / PARTNER / SUPPLIER PORTAL
+
+Where appropriate, support controlled external workflows:
+
+- Contract review
+- Document exchange
+- Signature
+- Obligation submission
+- Renewal discussion
+
+External users must not see internal legal notes.
+
+---
+
+# 110. CONTRACT DATA EXPORT
+
+Exports should require appropriate permission.
+
+For sensitive exports:
+
+- Log exporter
+- Timestamp
+- Reason where configured
+- Scope
+- Records exported
+
+---
+
+# 111. CONTRACT DELETION
+
+Do not allow ordinary users to delete executed contracts.
+
+Use:
+
+- Archive
+- Retention
+- Legal hold
+- Controlled deletion workflow
+
+where legally and organizationally permitted.
+
+---
+
+# 112. HISTORICAL CONTRACTS
+
+Historical contracts must remain linked to:
+
+- Previous versions
+- Amendments
+- Parties
+- Obligations
+- Matters
+- Projects
+- Procurement
+- Sales
+
+Do not overwrite historical agreements.
+
+---
+
+# 113. CONTRACT RELATIONSHIPS
+
+Support:
+
+Master Agreement
+→ Statement of Work
+→ Amendment
+→ Addendum
+→ Renewal
+→ Termination
+
+and:
+
+Organization
+→ Relationship
+→ Contract
+→ Obligations
+→ Matter
+
+---
+
+# 114. PROJECT + CONTRACT RELATIONSHIP
+
+Example:
+
+Project:
+New Branch Launch
+
+Contract:
+Property Lease
+
+Contracts:
+Vendor Agreement
+
+Partner:
+Service Agreement
+
+Projects should display these relationships without owning the contracts.
+
+---
+
+# 115. CONTRACT + PROCUREMENT RELATIONSHIP
+
+Example:
+
+Supplier
+→ Procurement
+→ PO
+→ Contract
+→ Obligations
+→ Invoice
+
+Each module retains its own source of truth.
+
+---
+
+# 116. CONTRACT + SALES RELATIONSHIP
+
+Example:
+
+Customer
+→ Opportunity
+→ Quote
+→ Agreement
+→ Order
+
+Sales owns the commercial transaction.
+
+Legal owns the agreement.
+
+Finance owns accounting.
+
+---
+
+# 117. CONTRACT + PARTNER RELATIONSHIP
+
+Example:
+
+Partner Organization
+→ Partner Relationship
+→ Partner Agreement
+→ Commission Terms
+→ Obligations
+→ Renewal
+
+Partner & Supplier owns the relationship.
+
+Legal owns the contract.
+
+Finance owns settlement/accounting.
+
+---
+
+# 118. CONTRACT + HR RELATIONSHIP
+
+Example:
+
+Employee
+→ Employment Relationship
+→ Employment Agreement
+→ Amendment
+
+HR owns employee lifecycle.
+
+Legal owns legal contract management.
+
+---
+
+# 119. CONTRACT + FINANCE RELATIONSHIP
+
+Contracts may contain financial terms.
+
+Finance owns:
+
+- Invoice
+- Payment
+- Accounting
+- Ledger
+- Revenue
+- Cost
+
+Legal owns:
+
+- Contractual terms
+- Obligations
+- Legal rights
+- Legal risk
+
+---
+
+# 120. LEGAL RISK REGISTER
+
+Create a Legal Risk Register.
+
+Each risk:
+
+- Risk ID
+- Description
+- Related contract/matter
+- Category
+- Probability
+- Impact
+- Risk score
+- Owner
+- Mitigation
+- Due date
+- Status
+
+---
+
+# 121. LEGAL RISK CATEGORIES
+
+Examples:
+
+- Contractual
+- Regulatory
+- Litigation
+- Data Privacy
+- Intellectual Property
+- Employment
+- Financial
+- Operational
+- Partner
+- Supplier
+- Customer
+- Security
+- Reputation
+
+---
+
+# 122. REGULATORY CALENDAR
+
+Provide:
+
+- Filing deadlines
+- License renewals
+- Regulatory reviews
+- Contract deadlines
+- Compliance certifications
+
+Where a dedicated compliance module exists, integrate rather than duplicate.
+
+---
+
+# 123. LEGAL KNOWLEDGE BASE
+
+Support an internal Legal knowledge base containing:
+
+- Approved templates
+- Clause guidance
+- Internal policies
+- Legal process guides
+- FAQs
+- Standard review checklists
+
+Do not present internal guidance as public legal advice.
+
+---
+
+# 124. LEGAL POLICY MANAGEMENT
+
+Support legal-related policies:
+
+- Contracting policy
+- Signing authority policy
+- NDA policy
+- Data protection policy
+- Retention policy
+- Legal request policy
+- External counsel policy
+
+Policies should use centralized document/version management.
+
+---
+
+# 125. LEGAL WORKFLOW BUILDER
+
+Allow authorized administrators to configure workflows.
+
+Examples:
+
+Contract request
+→ Review
+→ Approval
+→ Signature
+
+Renewal
+→ Review
+→ Negotiation
+→ Approval
+
+Breach
+→ Legal assessment
+→ Matter
+→ Resolution
+
+---
+
+# 126. WORKFLOW VERSIONING
+
+Every workflow change should maintain:
+
+- Version
+- Effective date
+- Owner
+- Change reason
+- Audit
+
+Existing workflows should not silently change historical records.
+
+---
+
+# 127. LEGAL AUTOMATION
+
+Support:
+
+- Renewal reminders
+- Obligation reminders
+- Deadline reminders
+- Contract expiry alerts
+- Missing document alerts
+- Signature reminders
+- Review escalation
+- Matter deadline escalation
+
+Automation must be auditable and configurable.
+
+---
+
+# 128. LEGAL DASHBOARD CUSTOMIZATION
+
+Allow authorized users to configure:
+
+- Widgets
+- Filters
+- Saved views
+- Personal work queues
+
+Role-based defaults should remain available.
+
+---
+
+# 129. ROLE-BASED VIEWS
+
+### Executive
+
+- Major contracts
+- Legal risk
+- Disputes
+- Strategic matters
+
+### Legal Counsel
+
+- Reviews
+- Matters
+- Contracts
+- Risks
+- Obligations
+
+### Contract Manager
+
+- Contract lifecycle
+- Renewals
+- Obligations
+- Documents
+
+### Business Owner
+
+- Their contracts
+- Obligations
+- Renewals
+- Approvals
+
+### Procurement
+
+- Procurement contracts
+- Legal review status
+
+### HR
+
+- HR agreements
+- Employment-related legal matters according to permission
+
+---
+
+# 130. PERFORMANCE
+
+Design for:
+
+- Thousands of contracts
+- Large document volumes
+- Large obligation datasets
+- Thousands of legal matters
+- Long audit histories
+- Multiple legal entities
+- Multiple organizations
+
+Use:
+
+- Pagination
+- Indexed queries
+- Lazy loading
+- Efficient APIs
+- Search indexing
+- Background processing
+- Caching where appropriate
+
+---
+
+# 131. RESPONSIVE DESIGN
+
+Desktop:
+
+Full legal workspace.
+
+Tablet:
+
+Contracts, matters, approvals, obligations.
+
+Mobile:
+
+- My approvals
+- Signature requests
+- Deadlines
+- Obligations
+- Reviews
+- Notifications
+
+---
+
+# 132. LOADING / EMPTY / ERROR STATES
+
+Every screen must support:
+
+- Loading
+- Empty
+- Error
+- Unauthorized
+- No results
+- Retry
+- Partial data
+
+Never fabricate legal status, contract terms or legal conclusions.
+
+---
+
+# 133. DEVELOPMENT SEED DATA
+
+Create realistic development data:
+
+- 15+ contracts
+- Multiple contract types
+- Multiple counterparties
+- Several amendments
+- 20+ obligations
+- Multiple renewals
+- 5+ legal matters
+- Several risks
+- Several disputes
+- External counsel examples
+- Contract templates
+- Clause library
+
+Clearly mark all development data.
+
+Never use seed data as production legal records.
+
+---
+
+# 134. TESTING
+
+Test:
+
+### Contract
+
+- Request
+- Draft
+- Review
+- Negotiation
+- Approval
+- Signature
+- Execution
+- Renewal
+- Amendment
+- Termination
+
+### Obligations
+
+- Create
+- Assign
+- Reminder
+- Completion
+- Overdue
+- Breach
+
+### Matters
+
+- Intake
+- Assignment
+- Investigation
+- Resolution
+- Closure
+
+### Approvals
+
+- Approve
+- Reject
+- Delegate
+- Escalate
+
+### Security
+
+Test:
+
+- Direct URL
+- API
+- Search
+- Export
+- Notifications
+- AI
+- External access
+
+---
+
+# 135. SECURITY ACCEPTANCE TEST
+
+Verify:
+
+A user without access to a confidential contract cannot discover it through:
+
+- URL
+- Search
+- Global search
+- Reports
+- AI
+- Notifications
+- API
+- Exports
+
+A user without access to a privileged matter must not receive its contents through AI summaries or related-record suggestions.
+
+---
+
+# 136. DATA INTEGRITY TEST
+
+Verify:
+
+- Executed contract cannot be silently overwritten.
+- Historical versions remain accessible according to permission.
+- Amendments remain linked to parent contract.
+- Obligations remain linked to correct contract.
+- Termination does not delete historical records.
+- Renewal creates correct lifecycle history.
+- Legal entity remains correctly associated.
+
+---
+
+# 137. APPROVAL TEST
+
+Verify:
+
+No contract can reach execution if required:
+
+- Legal approval
+- Business approval
+- Finance approval
+- Security/privacy approval
+- Executive approval
+
+is incomplete.
+
+Rules must be configurable.
+
+---
+
+# 138. SIGNATURE TEST
+
+Verify:
+
+Only authorized signatories can execute contracts for a legal entity.
+
+The system must validate:
+
+- Final version
+- Approval status
+- Signatory authority
+- Contract entity
+- Required approvals
+
+before signature.
+
+---
+
+# 139. CONTRACT RENEWAL TEST
+
+Verify:
+
+Contract:
+
+Expiry approaching
+→ Owner notified
+→ Renewal decision
+→ Approval if required
+→ New agreement/amendment
+→ Execution
+→ Updated lifecycle
+
+No silent renewal.
+
+---
+
+# 140. FINAL ACCEPTANCE CRITERIA
+
+Legal & Contracts is complete only when it supports:
+
+- Legal entities
+- Legal requests
+- Contract requests
+- Contract master
+- Contract types
+- Contract drafting
+- Templates
+- Clause library
+- Contract review
+- Negotiation
+- Versioning
+- Approval
+- Signatory management
+- Electronic signature integration
+- Execution
+- Obligations
+- Contract compliance
+- Renewals
+- Amendments
+- Addendums
+- Termination
+- Breach management
+- Legal matters
+- Claims
+- Disputes
+- Litigation tracking
+- Regulatory matters
+- Legal risks
+- Intellectual property
+- Licenses
+- External counsel
+- Legal spend references
+- Legal deadlines
+- Legal holds
+- Retention
+- Document integration
+- Search
+- Notifications
+- Audit
+- AI assistance
+- Analytics
+- Security
+- Multi-organization support
+- External collaboration
+- Approval workflows
+- Contract lifecycle reporting
+
+---
+
+# 141. MOST IMPORTANT SOURCE-OF-TRUTH RULE
+
+### Legal & Contracts owns:
+
+**Legal matters + contracts + agreements + clauses + legal review + legal approvals + signatures + contractual obligations + legal risks + disputes + claims + legal deadlines + amendments + renewals + terminations.**
+
+### Finance owns:
+
+**Accounting + payments + invoices + financial postings + official financial balances.**
+
+### Procurement owns:
+
+**Purchasing + sourcing + purchase orders.**
+
+### HR owns:
+
+**Employees + employment lifecycle.**
+
+### Partners & Suppliers owns:
+
+**External organization relationships.**
+
+### Sales & Commerce owns:
+
+**Commercial selling and transactions.**
+
+### CRM owns:
+
+**Customer relationships.**
+
+### Projects owns:
+
+**Project delivery and work management.**
+
+### Documents owns:
+
+**Central document storage, versioning and document infrastructure.**
+
+Legal & Contracts should connect all of these without duplicating their source-of-truth records.
+
+---
+
+# 142. MOST IMPORTANT CLICK LEGAL RULE
+
+Never treat:
+
+**Contract = Transaction**
+
+and never treat:
+
+**Contract Value = Accounting Revenue**
+
+and never treat:
+
+**Partner = Supplier**
+
+and never treat:
+
+**Supplier = Partner**
+
+and never treat:
+
+**Legal Approval = Financial Approval**
+
+and never treat:
+
+**Contract Signature = Contract Performance**
+
+A contract establishes legal rights and obligations.
+
+The relevant operational, commercial and financial modules execute and record what happens under that contract.
+
+---
+
+# 143. FINAL DESIGN PRINCIPLE
+
+Build Legal & Contracts as Click's **central legal control and contract lifecycle system**.
+
+The complete lifecycle should be:
+
+**Legal Request**
+
+→ Contract Requirement
+
+→ Legal Triage
+
+→ Draft
+
+→ Review
+
+→ Negotiation
+
+→ Risk Assessment
+
+→ Business Approval
+
+→ Legal Approval
+
+→ Executive/Other Approval where required
+
+→ Authorized Signature
+
+→ Execution
+
+→ Obligation Monitoring
+
+→ Performance Monitoring
+
+→ Renewal / Amendment / Termination
+
+→ Closure
+
+→ Retention / Archive
+
+At the same time:
+
+**Legal Matter**
+
+→ Intake
+
+→ Triage
+
+→ Assignment
+
+→ Investigation
+
+→ Strategy
+
+→ Action
+
+→ Resolution
+
+→ Closure
+
+→ Lessons Learned
+
+The final system must give Click a reliable answer to:
+
+> **What agreements do we have?**
+
+> **Who are they with?**
+
+> **What did we agree to?**
+
+> **Who approved it?**
+
+> **Who signed it?**
+
+> **What obligations exist?**
+
+> **What deadlines are approaching?**
+
+> **What risks exist?**
+
+> **What contracts are expiring?**
+
+> **What disputes or claims are open?**
+
+> **What legal matters require attention?**
+
+> **Are we complying with our contractual obligations?**
+
+> **Can we prove the history of every important legal decision and contract change?**
+
+This is the standard the implementation must follow.

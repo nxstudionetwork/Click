@@ -35,6 +35,7 @@ class BuddyReply:
     content: str
     cards: list[dict] = field(default_factory=list)  # {"type": "store"|"product"|"event"|"order"|"booking"|"offer", ...}
     actions: list[dict] = field(default_factory=list)  # {"label", "path"} or {"label", "prompt"}
+    outcome: str = "answered"  # "not_understood" | "no_result" — what apps.ai.learning learns from
 
 
 class AIProvider(Protocol):

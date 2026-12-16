@@ -1,0 +1,1635 @@
+# CLICK CUSTOMER APP — PAGE 01
+## SPLASH → LOGIN → SIGNUP → OTP → CLICK ID → PROFILE CARD → HOME
+
+You are now implementing the **first complete customer-facing flow of the Click Customer App**.
+
+Do NOT jump ahead and build unrelated Customer App pages yet.
+
+We are building Click **page by page and flow by flow**, with production-quality architecture and real functionality.
+
+This is not a visual prototype.
+
+The complete flow must actually work from application opening through authenticated customer creation/login and finally into the Home page.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before modifying anything:
+
+Inspect the existing Click repository and determine:
+
+- current frontend framework
+- Customer App location
+- routing
+- existing layouts
+- authentication code
+- backend
+- Django configuration
+- PostgreSQL configuration
+- API structure
+- environment variables
+- existing customer/user models
+- existing database migrations
+- existing reusable components
+- existing Click logo/assets
+- existing design system
+- existing responsive system
+- existing animation system
+- existing mock data
+
+Do NOT delete existing work.
+
+Do NOT rebuild working architecture unnecessarily.
+
+If an authentication/customer model already exists and is correctly designed, extend it instead of creating a duplicate system.
+
+---
+
+# 2. BRAND ASSETS — USE THE PROVIDED CLICK LOGO
+
+The provided Click logo and brand style assets are the source of truth for the Click visual identity.
+
+Use the supplied Click logo correctly throughout this flow.
+
+Do NOT redesign the logo.
+
+Do NOT distort it.
+
+Do NOT change its proportions.
+
+Do NOT randomly recolor the logo.
+
+Use appropriate logo variants depending on the background.
+
+The supplied brand direction includes:
+
+- deep/navy blue
+- electric blue
+- cyan/blue highlights
+- warm yellow/orange accent
+- white/light backgrounds
+- dark backgrounds
+- glossy/depth effects where appropriate
+
+Use these as the base brand language.
+
+However, do NOT make every screen blue.
+
+Use additional supporting colors and subtle gradients where they improve the experience.
+
+The authentication flow should feel like a premium Click product.
+
+---
+
+# 3. OVERALL ENTRY EXPERIENCE
+
+When the Click Customer App is opened for the first time, the customer should experience:
+
+**Splash → Login / Signup → OTP → Customer Profile Setup → Click ID → Customer Card → Home**
+
+Returning authenticated customers should not be forced through signup again.
+
+The system must recognize the authenticated customer and take them to Home appropriately.
+
+---
+
+# 4. SPLASH SCREEN
+
+Create a polished Click splash screen.
+
+The splash screen should not just be:
+
+"Click" + loading spinner.
+
+It should establish the brand.
+
+Use the provided Click logo.
+
+Use a subtle animated visual background.
+
+The splash experience can contain short, tasteful motion graphics representing Click's ecosystem, for example:
+
+- shopping
+- food
+- groceries
+- delivery
+- rides
+- packages
+- entertainment
+- services
+- people discovering products
+- fresh goods
+- local businesses
+- delivery activity
+
+The imagery should feel like a connected real-world ecosystem.
+
+---
+
+# 5. SPLASH VIDEO / VISUAL STORY
+
+Where technically appropriate, use a short optimized visual sequence/video.
+
+The visual sequence can show scenes such as:
+
+- customer buying something
+- fresh produce being selected
+- food being prepared
+- groceries being packed
+- fresh goods being unloaded
+- package being delivered
+- customer receiving an order
+- person entering a ride
+- people discovering services
+- local business activity
+
+Do not make it look like a random stock-video montage.
+
+It should communicate:
+
+**Everything you need. One Click away.**
+
+Use smooth transitions between scenes.
+
+Keep the splash fast.
+
+Do not make customers wait unnecessarily.
+
+Provide a graceful fallback if the video/asset cannot load.
+
+---
+
+# 6. SPLASH ANIMATION
+
+Use tasteful animations:
+
+- logo reveal
+- subtle glow
+- soft scale
+- fade
+- background movement
+- scene transitions
+- progress/loading transition
+
+Do NOT use:
+
+- excessive bouncing
+- cartoon effects
+- long animations
+- distracting movement
+
+The animation should feel premium and modern.
+
+Respect:
+
+`prefers-reduced-motion`
+
+---
+
+# 7. FIRST-TIME USER → LOGIN / SIGNUP
+
+After splash:
+
+Show the Click authentication experience.
+
+The authentication page should have a polished visual hierarchy.
+
+Suggested structure:
+
+### Top
+
+Click logo / brand identity.
+
+### Main visual area
+
+An automatically changing/scrolling visual carousel.
+
+The carousel can show:
+
+- shopping
+- food
+- groceries
+- rides
+- deliveries
+- services
+- fresh products
+- entertainment
+- Click ecosystem scenes
+
+Use smooth automatic transitions.
+
+Do not make the carousel interfere with authentication.
+
+---
+
+# 8. AUTHENTICATION SCREEN
+
+The customer should be able to login using their phone number.
+
+Primary authentication:
+
+**Mobile Number + OTP**
+
+Do not use passwords as the primary authentication method unless the existing architecture explicitly requires another secure mechanism.
+
+Show:
+
+- country code
+- phone number field
+- continue button
+- clear validation
+- terms/privacy acknowledgement where required
+
+Example:
+
+**Welcome to Click**
+
+"Everything you need. One Click away."
+
+Enter your mobile number.
+
+[ +91 | Mobile number ]
+
+[ Continue ]
+
+---
+
+# 9. OTP FLOW
+
+After the customer submits a valid phone number:
+
+Frontend:
+
+→ Click Backend
+
+→ OTP service
+
+→ SMS sent
+
+→ OTP screen
+
+The OTP should never be generated or validated only in React.
+
+The backend must control verification.
+
+---
+
+# 10. OTP PROVIDER
+
+For the first implementation, use a dedicated OTP/SMS provider such as:
+
+**MSG91**
+
+MSG91 currently provides a dedicated SendOTP API where OTP generation, expiry and verification can be handled through its OTP service.
+
+Alternative provider architecture may support another provider later.
+
+IMPORTANT:
+
+Do not hardcode provider credentials.
+
+Use environment variables.
+
+Example concept:
+
+```text
+MSG91_AUTH_KEY
+MSG91_OTP_TEMPLATE_ID
+```
+
+Never expose these to the frontend.
+
+The React app must communicate only with Click's backend.
+
+---
+
+# 11. OTP BACKEND ARCHITECTURE
+
+Required architecture:
+
+```text
+Customer App
+      ↓
+Click API :4000
+      ↓
+Authentication Service
+      ↓
+OTP Provider
+      ↓
+Customer Phone
+```
+
+Verification:
+
+```text
+Customer enters OTP
+      ↓
+Customer App
+      ↓
+Click API :4000
+      ↓
+OTP verification
+      ↓
+Customer identity lookup/create
+      ↓
+Authentication session/token
+      ↓
+Customer App
+```
+
+Do not allow the frontend to bypass verification.
+
+---
+
+# 12. OTP SCREEN
+
+Create a polished OTP screen.
+
+Show:
+
+- masked phone number
+- 4–6 digit OTP input depending on provider/configuration
+- countdown
+- resend OTP
+- change phone number
+- verification status
+- error handling
+
+Example:
+
+**Verify your number**
+
+"Enter the code sent to +91 XXXXX XXXXX"
+
+[ _ _ _ _ _ _ ]
+
+Resend in 00:xx
+
+[ Resend OTP ]
+
+[ Change number ]
+
+After successful verification:
+
+→ continue automatically where appropriate.
+
+---
+
+# 13. OTP ERROR HANDLING
+
+Handle:
+
+- invalid OTP
+- expired OTP
+- too many attempts
+- OTP delivery failure
+- resend limit
+- network failure
+- invalid phone number
+- provider failure
+- backend failure
+
+Do not display technical backend errors to customers.
+
+Show useful messages.
+
+Example:
+
+"That code isn't correct. Please try again."
+
+"Your code expired. Send a new code."
+
+"Unable to send a code right now. Please try again."
+
+---
+
+# 14. LOGIN VS NEW CUSTOMER
+
+After successful OTP verification:
+
+Check the database.
+
+If customer exists:
+
+```text
+Verified
+↓
+Load customer profile
+↓
+Load customer preferences
+↓
+Load saved addresses
+↓
+Load account state
+↓
+Create authenticated session
+↓
+Home
+```
+
+If customer does not exist:
+
+```text
+Verified
+↓
+Create customer profile
+↓
+Collect required information
+↓
+Generate Click ID
+↓
+Create customer card
+↓
+Save
+↓
+Home
+```
+
+Do not create duplicate customer records for the same verified phone number.
+
+---
+
+# 15. CUSTOMER DATABASE IDENTITY
+
+The customer must have a permanent unique database identity.
+
+Recommended architecture:
+
+```text
+Customer
+├── internal database primary key
+├── Click Customer ID
+├── phone
+├── email
+├── name
+├── profile
+├── addresses
+├── preferences
+├── wallet
+├── rewards
+├── wishlist
+├── carts
+├── orders
+├── bookings
+├── rides
+├── deliveries
+├── support tickets
+├── notifications
+├── activity
+└── audit history
+```
+
+The internal database primary key must be unique and immutable.
+
+Do NOT use phone number as the database primary key.
+
+Phone number should be a unique verified identifier.
+
+---
+
+# 16. CLICK CUSTOMER ID
+
+After signup, generate a permanent customer-facing Click ID.
+
+Use the previously defined Click customer ID pattern:
+
+**FA-CS-000000**
+
+However, because this is Click rather than Farm Assist, do NOT blindly carry the old Farm Assist prefix into production.
+
+Create a proper Click-specific customer ID format.
+
+Recommended:
+
+**CLK-CS-000000**
+
+Example:
+
+`CLK-CS-000001`
+
+`CLK-CS-000002`
+
+This ID must:
+
+- be unique
+- remain permanent
+- be customer-facing
+- be searchable by authorized Business OS staff
+- not expose sensitive database information
+- not change when the customer changes their phone/email
+
+If the existing Click project already defines an official ID format, preserve that format instead.
+
+---
+
+# 17. SIGNUP PROFILE
+
+For a new customer, collect the required profile information.
+
+Minimum:
+
+- full name
+- email
+- verified mobile number
+
+Optional / progressive profile fields can include:
+
+- profile photo
+- date of birth where genuinely needed
+- preferred language
+- communication preferences
+- interests
+- preferred categories
+
+Do NOT ask for unnecessary information during initial signup.
+
+Keep signup fast.
+
+---
+
+# 18. LOCATION / ADDRESS SETUP
+
+During signup, allow the customer to add saved locations.
+
+The customer can save up to:
+
+**5 addresses/locations**
+
+Examples:
+
+- Home
+- Work
+- College
+- Family
+- Other
+
+Each address should support appropriate fields such as:
+
+- label
+- recipient name
+- phone where required
+- address line
+- apartment/house
+- landmark
+- area
+- city
+- state
+- postal code
+- country
+- latitude/longitude when available
+- delivery instructions
+
+Do not require the customer to enter all five.
+
+Allow:
+
+1 address → continue
+
+or
+
+Add more → up to 5.
+
+---
+
+# 19. LOCATION UX
+
+Use a proper location/address experience.
+
+Customer should be able to:
+
+- enter address manually
+- search address
+- select location where supported
+- edit address
+- delete address
+- mark default address
+- select Home/Work/etc.
+
+Do not silently assume the customer's exact location.
+
+Ask permission when location access is required.
+
+If location services are unavailable, manual address entry must still work.
+
+---
+
+# 20. LOCATION SECURITY / PRIVACY
+
+Do not expose customer coordinates unnecessarily.
+
+Store only what is required.
+
+Backend authorization must ensure one customer cannot access another customer's addresses.
+
+---
+
+# 21. PROFILE CREATION EXPERIENCE
+
+After phone verification and required profile information:
+
+Show a smooth profile creation experience.
+
+Example:
+
+**Welcome to Click, Hemanth**
+
+"Let's set up your Click profile."
+
+Show:
+
+Name
+
+Email
+
+Phone
+
+Location
+
+Profile image option
+
+Continue.
+
+Use progressive disclosure rather than one enormous form.
+
+---
+
+# 22. CLICK CUSTOMER CARD
+
+After successful profile creation, generate and display the customer's Click identity card.
+
+This should feel like a digital membership/profile card.
+
+Show:
+
+### Click logo
+
+### Customer name
+
+### Click Customer ID
+
+Example:
+
+`CLK-CS-000001`
+
+### Verified phone
+
+### Email
+
+### Profile image
+
+Optional:
+
+- member since
+- rewards level
+- QR representation of Click ID
+- verified badge
+
+Do not expose unnecessary sensitive information.
+
+---
+
+# 23. CUSTOMER CARD ACTIONS
+
+Provide:
+
+**Save**
+
+and
+
+**Share**
+
+Save can allow the customer to save their Click card/contact representation where supported.
+
+Share should use the platform's native share functionality when available.
+
+If native sharing is unavailable, provide a safe fallback.
+
+Do NOT expose private account information through public sharing.
+
+---
+
+# 24. CUSTOMER CARD DESIGN
+
+Use the Click brand.
+
+Use:
+
+- Click blue
+- navy
+- cyan
+- warm yellow/orange accent
+- subtle gradients
+- depth
+- glass effects where appropriate
+- clean typography
+- correct Click logo
+
+The card should look premium.
+
+It should feel like a real Click identity card rather than a plain database profile.
+
+---
+
+# 25. AUTHENTICATED SESSION
+
+After signup/login:
+
+Create a secure authenticated session/token system.
+
+Do not store sensitive authentication secrets insecurely.
+
+The frontend should be able to determine:
+
+- authenticated state
+- customer ID
+- profile
+- permissions
+- session validity
+
+Protected routes must require authentication.
+
+Example:
+
+```text
+/login
+/signup
+/verify-otp
+/profile-setup
+/customer-card
+```
+
+then:
+
+```text
+/home
+```
+
+---
+
+# 26. RETURNING CUSTOMER
+
+When an existing customer opens Click again:
+
+Splash
+
+→ authentication/session check
+
+→ if session valid:
+
+Home
+
+If session expired:
+
+Login/OTP
+
+Do not unnecessarily ask the customer to recreate their profile.
+
+---
+
+# 27. CUSTOMER DATA MODEL
+
+The customer system must be designed for the future Click ecosystem.
+
+The customer identity becomes the root relationship for future activity.
+
+For example:
+
+```text
+Customer
+    ↓
+Addresses
+    ↓
+Cart
+    ↓
+Wishlist
+    ↓
+Orders
+    ↓
+Order Items
+    ↓
+Payments
+    ↓
+Wallet
+    ↓
+Rewards
+    ↓
+Rides
+    ↓
+Deliveries
+    ↓
+Bookings
+    ↓
+Services
+    ↓
+Buzz Activity
+    ↓
+Notifications
+    ↓
+Support
+    ↓
+Reviews
+    ↓
+AI/Buddy Activity
+```
+
+Do NOT put all of this into one enormous customer table.
+
+Use proper relational models.
+
+---
+
+# 28. CUSTOMER ACTIVITY HISTORY
+
+The architecture must be ready to track customer activity correctly.
+
+Examples:
+
+- products viewed
+- products searched
+- products wishlisted
+- products added to cart
+- products removed from cart
+- orders placed
+- orders cancelled
+- orders completed
+- rides booked
+- rides completed
+- deliveries booked
+- bookings made
+- bookings cancelled
+- offers viewed/redeemed
+- rewards earned/redeemed
+- wallet transactions
+- support requests
+- reviews
+- Buzz interactions
+
+Use appropriate event/activity models instead of bloating the Customer table.
+
+---
+
+# 29. CART DATA
+
+Customer cart must be persistent.
+
+If the customer:
+
+→ adds product
+
+→ closes app
+
+→ returns
+
+the cart should remain where appropriate.
+
+Cart should be associated with the authenticated customer.
+
+Support future multi-service cart architecture where appropriate, but do not force incompatible services into one checkout.
+
+---
+
+# 30. PURCHASE HISTORY
+
+Every successful order/booking/rental/etc. must be associated with the authenticated customer.
+
+The customer should eventually be able to see:
+
+- what they bought
+- when
+- from whom
+- quantity
+- price
+- payment method
+- status
+- delivery/booking information
+- refunds
+- cancellations
+- rewards earned
+
+Do not fabricate this data.
+
+---
+
+# 31. DATA PRIVACY
+
+Customer data must be protected.
+
+Never allow:
+
+Customer A
+
+to access:
+
+Customer B's
+
+- profile
+- phone
+- email
+- addresses
+- cart
+- orders
+- wallet
+- rewards
+- bookings
+- support tickets
+- private activity
+
+Enforce this at the backend/database/API authorization level.
+
+Do not rely only on frontend route hiding.
+
+---
+
+# 32. REAL API ARCHITECTURE
+
+Backend must run on:
+
+**PORT 4000**
+
+Example architecture:
+
+```text
+React Customer App
+        ↓
+Click API
+localhost:4000
+        ↓
+Django REST Framework
+        ↓
+PostgreSQL
+```
+
+Authentication:
+
+```text
+Customer App
+        ↓
+POST /api/auth/send-otp
+        ↓
+Django
+        ↓
+MSG91
+```
+
+Verification:
+
+```text
+Customer App
+        ↓
+POST /api/auth/verify-otp
+        ↓
+Django
+        ↓
+Verify OTP
+        ↓
+Create/find customer
+        ↓
+Return authenticated session
+```
+
+Profile:
+
+```text
+POST /api/customers/profile
+```
+
+Addresses:
+
+```text
+GET    /api/customers/addresses
+POST   /api/customers/addresses
+PATCH  /api/customers/addresses/:id
+DELETE /api/customers/addresses/:id
+```
+
+Do not blindly use these exact endpoint names if the existing architecture has a better established convention.
+
+Reuse the existing API architecture where appropriate.
+
+---
+
+# 33. DATABASE MIGRATIONS
+
+Create proper Django migrations.
+
+Do not manually edit production database structures without migrations.
+
+Test:
+
+- new customer
+- existing customer
+- duplicate phone
+- duplicate email where applicable
+- incomplete signup
+- OTP expiration
+- resend
+- failed verification
+- session expiry
+
+---
+
+# 34. FORM VALIDATION
+
+Validate both frontend and backend.
+
+Examples:
+
+Phone:
+
+- valid country code
+- valid number format
+
+Email:
+
+- valid format
+
+Name:
+
+- appropriate length
+- safe characters
+
+Address:
+
+- required fields
+- valid postal code
+
+Do not rely on frontend validation alone.
+
+---
+
+# 35. RATE LIMITING / ABUSE PROTECTION
+
+Protect OTP endpoints.
+
+Implement appropriate:
+
+- rate limiting
+- resend limits
+- verification attempt limits
+- cooldown
+- abuse protection
+- suspicious activity handling
+
+Do not allow someone to repeatedly trigger unlimited OTP SMS requests.
+
+---
+
+# 36. ERROR / LOADING STATES
+
+Every step must have proper states.
+
+Examples:
+
+### Sending OTP
+
+"Sending verification code..."
+
+### OTP sent
+
+"Code sent."
+
+### Invalid OTP
+
+"That code isn't correct."
+
+### Expired OTP
+
+"Your code expired."
+
+### Backend unavailable
+
+"We couldn't connect to Click. Please try again."
+
+### Profile save
+
+"Saving your profile..."
+
+### Success
+
+"Your Click profile is ready."
+
+Never leave the user staring at a disabled button without explanation.
+
+---
+
+# 37. RESPONSIVE DESIGN
+
+This flow must work on:
+
+- very small phones
+- normal phones
+- large phones
+- tablets
+- laptops
+- desktops
+- large desktop screens
+
+Do NOT simply scale the desktop version down.
+
+Mobile should receive its own layout decisions.
+
+Forms must remain comfortable to use.
+
+OTP boxes must be touch-friendly.
+
+Buttons must be easy to tap.
+
+The customer card must adapt to different screen sizes.
+
+Splash visuals must not crop important content.
+
+---
+
+# 38. ANIMATIONS
+
+Use polished motion throughout the flow.
+
+Examples:
+
+Splash:
+
+→ logo reveal
+
+→ visual transition
+
+Login:
+
+→ content fade/slide
+
+Carousel:
+
+→ smooth automatic transition
+
+OTP:
+
+→ field focus animation
+
+Profile:
+
+→ progressive step transition
+
+Customer card:
+
+→ card reveal
+
+Save:
+
+→ confirmation animation
+
+Share:
+
+→ interaction feedback
+
+Home:
+
+→ smooth transition from onboarding
+
+Keep animation fast and premium.
+
+Respect reduced-motion settings.
+
+---
+
+# 39. IMAGES AND GRAPHICS
+
+Use the supplied Click logo.
+
+Use relevant visual assets for the splash/login carousel.
+
+Use high-quality imagery appropriate to:
+
+- food
+- shopping
+- groceries
+- delivery
+- rides
+- services
+- entertainment
+- fresh goods
+- local commerce
+
+Do not use unrelated images.
+
+Do not overload the page with images.
+
+Images should support the Click story.
+
+Optimize image loading.
+
+Use correct aspect ratios.
+
+Use fallbacks.
+
+Use alt text.
+
+---
+
+# 40. BRAND THEMING
+
+The authentication experience should establish the overall Click visual system that later pages will inherit.
+
+Use:
+
+- blue
+- navy
+- cyan
+- yellow/orange
+- white/light surfaces
+- dark surfaces where appropriate
+
+Use subtle gradients.
+
+Use depth.
+
+Use rounded surfaces.
+
+Use appropriate shadows.
+
+Use clean typography.
+
+Do not make it look like a generic template.
+
+---
+
+# 41. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- proper focus states
+- readable text
+- contrast
+- semantic labels
+- accessible form fields
+- screen reader labels
+- touch-friendly controls
+- reduced motion
+
+---
+
+# 42. SECURITY
+
+Do NOT:
+
+- expose OTP provider credentials
+- expose database credentials
+- store secrets in React
+- trust customer ID from frontend
+- trust price/data from frontend
+- allow unauthorized customer access
+- bypass OTP verification
+- log OTP values
+- expose sensitive personal data in errors
+
+Use environment variables and secure backend configuration.
+
+---
+
+# 43. GOOGLE PROHIBITION
+
+Do NOT introduce:
+
+- Google Cloud
+- Google Gemini
+- Vertex AI
+- Google AI Studio
+- Google authentication
+- Google Cloud SDK
+- Google Cloud credentials
+
+The Click project must not depend on Google services.
+
+This includes authentication and OTP architecture.
+
+---
+
+# 44. TEST THE COMPLETE FLOW
+
+Test the complete journey:
+
+## First-time customer
+
+Open Click
+
+↓
+
+Splash
+
+↓
+
+Login
+
+↓
+
+Enter phone
+
+↓
+
+Send OTP
+
+↓
+
+Receive OTP
+
+↓
+
+Verify OTP
+
+↓
+
+New customer detected
+
+↓
+
+Enter name
+
+↓
+
+Enter email
+
+↓
+
+Add location
+
+↓
+
+Save
+
+↓
+
+Generate Click Customer ID
+
+↓
+
+Display customer card
+
+↓
+
+Save/share card
+
+↓
+
+Continue
+
+↓
+
+Home
+
+---
+
+# 45. RETURNING CUSTOMER
+
+Test:
+
+Open Click
+
+↓
+
+Splash
+
+↓
+
+Existing authenticated session detected
+
+↓
+
+Home
+
+If session expired:
+
+↓
+
+Phone
+
+↓
+
+OTP
+
+↓
+
+Verification
+
+↓
+
+Existing customer loaded
+
+↓
+
+Home
+
+No duplicate customer.
+
+---
+
+# 46. FAILURE SCENARIOS
+
+Test:
+
+- invalid phone
+- invalid OTP
+- expired OTP
+- resend OTP
+- multiple OTP requests
+- wrong OTP repeatedly
+- network failure
+- backend unavailable
+- OTP provider unavailable
+- duplicate signup
+- duplicate email
+- incomplete profile
+- invalid address
+- database failure
+- session expiry
+- logout
+- login again
+
+Fix actual problems.
+
+Do not simply document them.
+
+---
+
+# 47. DEFINITION OF DONE
+
+This first Customer App phase is complete only when:
+
+- Splash works
+- Splash animation works
+- Login works
+- Signup works
+- OTP sending works
+- OTP verification works
+- Customer creation works
+- Existing customer detection works
+- Customer profile works
+- Address setup works
+- Up to 5 addresses can be stored
+- Click Customer ID is generated
+- Customer card works
+- Save works
+- Share works
+- Authentication/session works
+- PostgreSQL stores the customer
+- Customer data is properly related
+- Backend runs on port 4000
+- APIs work
+- Validation works
+- Rate limiting/OTP protection exists
+- Loading states work
+- Error states work
+- Responsive design works
+- Animations work
+- Click logo is correctly used
+- No Google services are introduced
+- No secrets are exposed
+- No fake success states are used
+
+---
+
+# 48. DO NOT BUILD THE HOME PAGE YET UNLESS REQUIRED FOR THE FINAL REDIRECT
+
+The only reason to create Home during this task is to provide the authenticated destination after successful onboarding.
+
+Do not spend this task building all Home features.
+
+Create only the minimum real authenticated Home shell required for:
+
+```text
+Customer Card
+↓
+Continue
+↓
+Home
+```
+
+The full Home page will be built in the next page-by-page phase.
+
+---
+
+# 49. IMPORTANT — DO NOT USE FAKE OTP IN PRODUCTION FLOW
+
+Do not create:
+
+```text
+OTP = 123456
+```
+
+as the actual authentication mechanism.
+
+For local development/testing, you may provide a clearly isolated development-only OTP/test mode if necessary, but:
+
+- never enable it accidentally in production
+- clearly mark it
+- do not store real OTPs insecurely
+- keep production provider integration separate
+
+---
+
+# 50. AFTER IMPLEMENTATION
+
+Run and verify the actual system.
+
+Backend:
+
+**PORT 4000**
+
+Verify frontend connects to the correct API.
+
+Verify database migrations.
+
+Verify OTP integration.
+
+Verify customer creation.
+
+Verify returning customer login.
+
+Verify responsive layouts.
+
+Verify animations.
+
+Verify security.
+
+Then report:
+
+### COMPLETED
+What actually works.
+
+### DATABASE
+What models/tables were created or updated.
+
+### API
+What endpoints were added/updated.
+
+### AUTH
+How OTP and session authentication work.
+
+### UI
+What screens were implemented.
+
+### RESPONSIVE
+What screen sizes were tested.
+
+### BRAND
+How the provided Click logo/assets were integrated.
+
+### TESTING
+What flows were actually tested.
+
+### TEMPORARY
+Any temporary/mock development functionality.
+
+### REMAINING
+Only genuine remaining work.
+
+Do not claim completion for something that is only visually implemented.
+
+---
+
+# FINAL PRODUCT FLOW
+
+The final result of this phase must be:
+
+```text
+OPEN CLICK
+   ↓
+CLICK SPLASH
+   ↓
+BRANDED VISUAL EXPERIENCE
+   ↓
+LOGIN / SIGN UP
+   ↓
+ENTER PHONE
+   ↓
+SEND OTP
+   ↓
+VERIFY OTP
+   ↓
+ ┌─────────────────────┐
+ │ Existing Customer?  │
+ └──────────┬──────────┘
+            │
+       YES  │  NO
+        ↓   │   ↓
+     PROFILE   PROFILE SETUP
+        ↓       ↓
+        │   NAME + EMAIL
+        │       ↓
+        │   ADD LOCATIONS
+        │       ↓
+        │   SAVE PROFILE
+        │       ↓
+        │   GENERATE CLICK ID
+        │       ↓
+        │   CUSTOMER CARD
+        │       ↓
+        └───────┘
+            ↓
+     SAVE / SHARE CARD
+            ↓
+           HOME
+```
+
+make sure to use real photos and graphics and also make sure to have full responsive and user friendly. 
+
+Build this exact flow correctly and completely before moving to the next Customer App page.

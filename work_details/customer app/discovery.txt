@@ -1,0 +1,1719 @@
+You are working on the existing Click. startup application.
+
+I want to add a completely new customer-facing page/feature called **Discover**.
+
+This is NOT a simple promotional page and NOT a static list of advertisements.
+
+Discover should become Click.'s **discovery, local discovery, recommendations, sponsored marketplace, and business promotion layer** where customers can discover relevant restaurants, dark stores, products, services, places, events, experiences, offers, and other Click ecosystem content.
+
+IMPORTANT:
+Before making changes, inspect the entire existing repository and understand the current architecture, routing, authentication, shared components, design system, backend APIs, database schema, search system, Explore bottom sheet, Offers, Food, Groceries, Shop, Services, Events, Bookings, Orders, Reviews, Ratings, Notifications, Rewards, Wallet, Payments, Buddy/AI, Partner App, and Business OS.
+
+Do NOT rebuild existing systems unnecessarily.
+Do NOT create duplicate APIs, duplicate search systems, duplicate cart/checkout systems, duplicate notification systems, duplicate vendor systems, or duplicate business/advertising infrastructure.
+
+Reuse the existing architecture wherever possible.
+
+Build this as a real production-ready Click. feature, not an MVP, mockup, placeholder page, or fake frontend-only implementation.
+
+---
+
+# 1. DISCOVER'S PURPOSE
+
+Create a dedicated **Discover** page for customers.
+
+Discover should answer:
+
+**"What is interesting, useful, popular, nearby, new, recommended, or worth trying on Click. right now?"**
+
+It should combine:
+
+- Local discovery
+- Personalized recommendations
+- Sponsored discovery
+- Trending businesses
+- New businesses
+- Offers
+- Food discovery
+- Grocery/dark-store discovery
+- Shopping discovery
+- Services
+- Events
+- Experiences
+- Places
+- Activities
+- Travel inspiration
+- Hotels
+- Shows
+- Click Buzz content where relevant
+- Seasonal campaigns
+- Community/business discovery
+
+Do NOT turn Discover into another generic Home page.
+
+Home remains the customer's primary dashboard.
+
+Discover is specifically for **exploration and discovery**.
+
+---
+
+# 2. DISCOVER NAVIGATION
+
+Add Discover as a proper customer feature.
+
+Use the existing Click. navigation architecture.
+
+Do not randomly duplicate the Explore bottom sheet.
+
+Discover and Explore have different purposes:
+
+## Explore
+Explore remains the quick-access feature launcher/bottom sheet.
+
+## Discover
+Discover is a full discovery experience.
+
+Discover should have its own route/page and deep-link support.
+
+Where appropriate, the Explore sheet can contain:
+
+**Discover**
+
+which opens the full Discover page.
+
+---
+
+# 3. DISCOVER PAGE HEADER
+
+Use the existing Click. design system and shared global header architecture.
+
+Header should include:
+
+- Back/navigation behavior where appropriate
+- Discover title
+- Search/discovery input
+- Notification access where the existing global architecture requires it
+- Profile access where the existing architecture requires it
+
+Do NOT create a completely unrelated header design.
+
+Search should support queries such as:
+
+- restaurants
+- food
+- groceries
+- shops
+- products
+- services
+- events
+- hotels
+- places
+- activities
+- experiences
+- offers
+- businesses
+- categories
+- brands
+
+Example:
+
+"best biryani near me"
+
+"new restaurants"
+
+"offers near me"
+
+"late night food"
+
+"things to do this weekend"
+
+"salons"
+
+"electronics"
+
+"grocery delivery"
+
+"events near me"
+
+"hotels"
+
+"movie shows"
+
+"services"
+
+The search should connect to the existing Global Search architecture rather than creating another isolated search engine.
+
+---
+
+# 4. LOCATION-AWARE DISCOVERY
+
+Discover should use the customer's existing selected location/address context.
+
+Do NOT create a second location-management system.
+
+The customer should be able to see:
+
+**Discovering around [selected location]**
+
+Allow changing the discovery location where appropriate.
+
+Use the existing saved address/location system.
+
+Important:
+
+The customer's active home location and a temporary destination used for Travel/Hotels/Bookings remain conceptually different.
+
+Do not mix them incorrectly.
+
+---
+
+# 5. DISCOVER TOP SECTION
+
+Create a strong visual discovery area.
+
+Possible sections:
+
+### "Discover near you"
+
+Cards for relevant local businesses, restaurants, stores, services, places, or experiences.
+
+### "Trending now"
+
+Businesses/content/products receiving strong current engagement.
+
+### "New on Click."
+
+Recently onboarded businesses or services.
+
+### "Popular around you"
+
+High-performing local options.
+
+### "Because you may like"
+
+Personalized recommendations.
+
+### "Offers near you"
+
+Relevant offers.
+
+### "This weekend"
+
+Events, activities, shows, experiences, restaurants, travel opportunities, etc.
+
+### "Hidden gems"
+
+Smaller/local businesses with strong customer satisfaction but lower visibility.
+
+Do not show every section blindly.
+
+The backend should determine which sections are eligible and relevant.
+
+---
+
+# 6. PERSONALIZATION ENGINE
+
+Discover should become increasingly personalized.
+
+Use available Click customer behavior such as:
+
+- Previous orders
+- Previous bookings
+- Wishlist
+- Search history
+- Viewed businesses
+- Viewed products
+- Categories interacted with
+- Reviews
+- Ratings
+- Location context
+- Time of day
+- Day of week
+- Offers interacted with
+- Rewards activity
+- Service usage
+- Travel/booking interests
+- Food preferences inferred from behavior
+
+Do NOT make sensitive or inappropriate assumptions about users.
+
+Recommendations must be explainable at a basic level.
+
+Examples:
+
+- "Because you ordered here before"
+- "Popular near you"
+- "New nearby"
+- "Based on your recent searches"
+- "Trending this evening"
+- "Recommended for this weekend"
+
+Do not expose private/internal recommendation logic.
+
+---
+
+# 7. IN-APP SPONSORED REAL ESTATE
+
+This is a major part of Discover.
+
+Create a **Click Sponsored Discovery Platform**.
+
+Local businesses should be able to promote themselves inside Discover.
+
+Initial eligible advertiser types should include:
+
+- Restaurants
+- Dark stores
+- Grocery businesses
+- Shops
+- Local brands
+- Service providers
+- Hotels
+- Event organizers
+- Entertainment businesses
+- Experience providers
+- Other approved Click partners
+
+Do NOT restrict the architecture to restaurants and dark stores.
+
+It must be extensible.
+
+---
+
+# 8. PROGRAMMATIC AUCTION MODEL
+
+Implement sponsored placements using a proper auction architecture.
+
+Do NOT simply sort advertisers by "highest amount paid".
+
+A sponsored placement should consider multiple factors.
+
+For example:
+
+**Ad Rank = Bid × Relevance × Quality × Eligibility × Estimated Engagement**
+
+The exact production formula should be configurable by the backend/admin.
+
+Possible factors:
+
+- Maximum bid
+- Campaign budget
+- Relevance to search/discovery context
+- Customer location
+- Category relevance
+- Historical engagement
+- Conversion performance
+- Customer rating
+- Business quality
+- Availability
+- Delivery/service coverage
+- Estimated click-through probability
+- Frequency limits
+- Campaign priority
+- Time/day targeting
+- Inventory availability
+
+The system must support different auction models in the future.
+
+Examples:
+
+- CPC
+- CPM
+- CPA
+- Sponsored placement
+- Featured listing
+- Promotional campaign
+
+Do not hard-code the system so it can only support one pricing model.
+
+---
+
+# 9. SPONSORED PLACEMENT TYPES
+
+Support different sponsored placements.
+
+Examples:
+
+### Sponsored Discovery Card
+
+A business appears inside the Discover feed.
+
+### Sponsored Top Placement
+
+Eligible business appears near the top of a relevant discovery section.
+
+### Sponsored Category Placement
+
+Example:
+
+Food → Restaurants
+
+Groceries → Dark Stores
+
+Services → Local Services
+
+### Sponsored Search Result
+
+Relevant businesses can participate in sponsored search placement.
+
+### Sponsored Collection
+
+Example:
+
+"Top Weekend Food Deals"
+
+"Best Family Dining"
+
+"Late Night Picks"
+
+### Sponsored Offer
+
+A business can promote a specific offer.
+
+### Sponsored Launch
+
+New businesses can purchase approved launch visibility.
+
+### Sponsored Event
+
+Event organizers can promote events.
+
+### Sponsored Experience
+
+Businesses can promote experiences/activities.
+
+Every sponsored placement must clearly display:
+
+**Sponsored**
+
+or an equivalent unmistakable label.
+
+Never disguise advertising as an organic recommendation.
+
+---
+
+# 10. AD AUCTION SAFETY AND QUALITY
+
+The highest bidder should NOT automatically win.
+
+Implement:
+
+- Minimum relevance score
+- Minimum quality threshold
+- Business verification
+- Campaign approval
+- Content moderation
+- Fraud detection
+- Budget limits
+- Frequency caps
+- Customer experience protection
+- Category restrictions
+- Duplicate-ad prevention
+- Excessive advertising prevention
+
+If a business has a poor customer experience or violates Click policies, its campaigns can be paused or made ineligible.
+
+The system should prevent one advertiser from dominating the entire Discover page.
+
+---
+
+# 11. SPONSORED DISCOVERY FEED
+
+Create a mixed feed containing:
+
+### Organic content
+
+- Trending businesses
+- Popular businesses
+- New businesses
+- Recommendations
+- Offers
+- Events
+- Places
+- Experiences
+- Products
+
+### Sponsored content
+
+Clearly labelled sponsored cards.
+
+Maintain a healthy ratio between organic and sponsored discovery.
+
+Do NOT turn Discover into an advertising wall.
+
+The backend should control sponsored density.
+
+Example configuration:
+
+- maximum sponsored cards per feed
+- minimum distance between sponsored placements
+- maximum sponsored percentage
+- category diversity
+- advertiser frequency cap
+
+These should be admin-configurable.
+
+---
+
+# 12. SPONSORED BUSINESS CARD
+
+Design a premium business card.
+
+Possible information:
+
+- Business image/logo
+- Business name
+- Sponsored label
+- Category
+- Rating
+- Review count
+- Distance
+- Delivery/service availability
+- Estimated delivery/service time
+- Offer
+- Starting price where applicable
+- Open/closed status
+- CTA
+
+Examples:
+
+**Sponsored**
+
+"Spice House"
+
+4.7 ★
+
+25–35 min
+
+20% OFF
+
+**Order Now**
+
+OR:
+
+**Sponsored**
+
+"QuickMart"
+
+4.5 ★
+
+Groceries • 15–25 min
+
+**Shop Now**
+
+Do not show information that the backend does not actually know.
+
+---
+
+# 13. BUSINESS PROFILE DEEP LINK
+
+Clicking a Discover business card should open the correct existing business/vendor/store/service profile.
+
+Do NOT create a second business-profile system.
+
+The profile should connect to:
+
+- Menu/products
+- Services
+- Offers
+- Reviews
+- Ratings
+- Location
+- Hours
+- Delivery/service coverage
+- Booking
+- Ordering
+- Wishlist
+- Follow/save where supported
+
+Use the existing systems.
+
+---
+
+# 14. SPONSORED OFFERS
+
+Advertisers should be able to promote offers.
+
+Examples:
+
+- Percentage discounts
+- Flat discounts
+- Buy-one-get-one
+- Free delivery
+- First-order offers
+- Limited-time offers
+- Category offers
+- New customer offers
+- Repeat customer offers
+
+Offers must connect to the existing Click Offers system.
+
+Do NOT create a second coupon engine.
+
+Eligibility and redemption must be server-controlled.
+
+---
+
+# 15. ADVERTISER CAMPAIGN OBJECT
+
+Create a proper backend campaign model.
+
+At minimum support:
+
+- Campaign ID
+- Advertiser/business ID
+- Campaign name
+- Campaign type
+- Placement type
+- Start date
+- End date
+- Daily budget
+- Total budget
+- Bid amount
+- Bid model
+- Target categories
+- Target locations
+- Target service areas
+- Target time periods
+- Target audience rules where legally/technically appropriate
+- Creative/content
+- CTA
+- Landing destination
+- Status
+- Approval status
+- Spend
+- Impressions
+- Clicks
+- Conversions
+- Remaining budget
+- Frequency cap
+- Quality score
+- Relevance score
+
+Do not store sensitive personal targeting data unnecessarily.
+
+---
+
+# 16. CAMPAIGN STATES
+
+Support:
+
+- Draft
+- Pending Review
+- Approved
+- Scheduled
+- Active
+- Paused
+- Budget Exhausted
+- Expired
+- Rejected
+- Completed
+
+Business OS/admin users must be able to control these states.
+
+---
+
+# 17. AD BUDGET PROTECTION
+
+The advertiser must never spend beyond the configured campaign budget.
+
+Implement server-side enforcement.
+
+Support:
+
+- Daily budget
+- Lifetime budget
+- Spend tracking
+- Budget reservation
+- Budget release
+- Automatic pause when budget is exhausted
+
+Do not rely on frontend calculations.
+
+---
+
+# 18. IMPRESSION / CLICK TRACKING
+
+Track sponsored campaign events securely.
+
+Examples:
+
+- Impression
+- View
+- Click
+- Business profile open
+- Product open
+- Add to cart
+- Checkout
+- Order
+- Booking
+- Conversion
+
+Prevent obvious duplicate/fraudulent event counting.
+
+Use server-side validation where appropriate.
+
+Do not count every frontend render as a valid impression blindly.
+
+---
+
+# 19. AD ANALYTICS
+
+Advertisers should eventually be able to see:
+
+- Impressions
+- Reach
+- Clicks
+- CTR
+- Spend
+- Average CPC/CPM/CPA
+- Conversions
+- Conversion rate
+- Revenue attributed
+- Cost per conversion
+- Top placements
+- Top products
+- Top locations
+- Top time periods
+- Campaign performance
+
+Business OS should be able to see platform-wide advertising analytics.
+
+---
+
+# 20. BUSINESS OS INTEGRATION
+
+Do NOT build a separate advertiser admin application if Business OS already handles partner/business operations.
+
+Extend Business OS.
+
+Add an appropriate module such as:
+
+**Marketing / Ads / Sponsored Discovery**
+
+It should support:
+
+- Advertiser accounts
+- Campaign management
+- Creative review
+- Campaign approval
+- Budget
+- Bids
+- Auction configuration
+- Placements
+- Targeting
+- Analytics
+- Billing
+- Refunds/adjustments
+- Fraud monitoring
+- Policy violations
+- Campaign pause
+- Business-level advertising history
+
+---
+
+# 21. PARTNER APP INTEGRATION
+
+Where appropriate, eligible partners should eventually be able to access advertising capabilities through Partner App.
+
+For example:
+
+Restaurant partner:
+
+**Promote Restaurant**
+
+Dark store:
+
+**Promote Store**
+
+Service provider:
+
+**Promote Service**
+
+Event organizer:
+
+**Promote Event**
+
+The Partner App should not expose Business OS administrative controls.
+
+Use role-based permissions.
+
+---
+
+# 22. DISCOVER CATEGORIES
+
+Create a flexible category system.
+
+Possible categories:
+
+- Food
+- Groceries
+- Shop
+- Services
+- Parcel
+- Hotels
+- Travel
+- Shows
+- Events
+- Bookings
+- Experiences
+- Activities
+- Local Businesses
+- Offers
+- Trending
+- New
+- Nearby
+
+The category system must be backend-configurable.
+
+Do not hard-code the entire Discover experience into one React component.
+
+---
+
+# 23. DISCOVERY COLLECTIONS
+
+Support curated collections.
+
+Examples:
+
+**Best Biryani Near You**
+
+**New Restaurants This Week**
+
+**Top-Rated Local Businesses**
+
+**Weekend Experiences**
+
+**Family-Friendly Activities**
+
+**Late-Night Food**
+
+**Best Grocery Deals**
+
+**New on Click.**
+
+**Hidden Gems**
+
+**Trending Near You**
+
+Collections should be generated from real backend data.
+
+Where appropriate, Business OS/admin users can create curated collections.
+
+---
+
+# 24. SEASONAL DISCOVERY
+
+Support seasonal campaigns.
+
+Examples:
+
+- Diwali
+- Sankranti
+- Christmas
+- New Year
+- Summer
+- Monsoon
+- Back to school
+- Local festivals
+- Sports/event periods
+
+Do not hard-code specific dates.
+
+Business OS should be able to schedule campaigns.
+
+---
+
+# 25. DISCOVER + BUZZ
+
+Integrate Click Buzz carefully.
+
+Buzz should not become the entire Discover page.
+
+Instead provide sections such as:
+
+**Trending on Click**
+
+or
+
+**From the Click Community**
+
+where appropriate.
+
+Buzz content should deep-link into the existing Buzz system.
+
+Do not duplicate Buzz infrastructure.
+
+---
+
+# 26. DISCOVER + OFFERS
+
+Integrate the existing Offers system.
+
+Examples:
+
+**Offers near you**
+
+**Ending soon**
+
+**Best value**
+
+**New customer offers**
+
+**Restaurant deals**
+
+**Grocery deals**
+
+**Shop deals**
+
+**Service offers**
+
+Clicking an offer must open the correct existing offer/order/business flow.
+
+---
+
+# 27. DISCOVER + WISHLIST
+
+Allow customers to save eligible:
+
+- Businesses
+- Products
+- Events
+- Hotels
+- Experiences
+- Services
+- Offers
+
+Use the existing Wishlist system.
+
+Do not create a second wishlist.
+
+---
+
+# 28. DISCOVER + REVIEWS
+
+Business cards can show verified ratings.
+
+Examples:
+
+4.8 ★
+
+4.6 ★
+
+However, ratings must come from the existing Reviews & Ratings system.
+
+Do not fabricate ratings.
+
+Do not allow advertisers to artificially manipulate ratings through the advertising system.
+
+---
+
+# 29. DISCOVER + REWARDS
+
+Where applicable, show:
+
+- Earn Click Points
+- Extra rewards
+- Cashback
+- Reward multiplier
+
+Example:
+
+**2X Click Points today**
+
+The reward calculation must use the existing Rewards backend.
+
+Do not duplicate reward logic.
+
+---
+
+# 30. DISCOVER + WALLET / PAYMENTS
+
+Sponsored campaigns are advertiser-side financial transactions.
+
+Use the existing Payments architecture for actual payment processing where applicable.
+
+Use Wallet only where the existing Wallet system is intended to support advertiser/business balances.
+
+Do not mix customer Wallet balance with advertiser campaign budget incorrectly.
+
+---
+
+# 31. DISCOVER + BUDDY
+
+Buddy should be able to use Discover.
+
+Examples:
+
+User:
+
+"Find me a good restaurant nearby."
+
+Buddy:
+
+"Here are some highly rated options near you."
+
+User:
+
+"Show me offers."
+
+Buddy:
+
+"Here are the current Click offers."
+
+User:
+
+"What is trending near me?"
+
+Buddy:
+
+"These are currently trending."
+
+Buddy may surface sponsored results only when appropriate and must clearly identify them as sponsored.
+
+Buddy must never secretly prioritize an advertiser because it paid more.
+
+Never invent availability, price, rating, location, or offers.
+
+---
+
+# 32. DISCOVER + GLOBAL SEARCH
+
+Global Search and Discover must work together.
+
+Search results can include sponsored results, but they must be clearly marked.
+
+Example:
+
+Search:
+
+"pizza"
+
+Results:
+
+Sponsored results
+
+Organic results
+
+Offers
+
+Businesses
+
+Products
+
+Relevant categories
+
+Do not let paid results completely replace relevant organic results.
+
+---
+
+# 33. CUSTOMER CONTROLS
+
+Provide a simple mechanism such as:
+
+**Why am I seeing this?**
+
+for sponsored recommendations.
+
+Explain basic reasons such as:
+
+- Sponsored placement
+- Relevant to your selected location
+- Relevant to the category you're browsing
+- Business promotion
+
+Do not expose internal confidential auction calculations.
+
+Where appropriate allow:
+
+**Not interested**
+
+**Hide this**
+
+**See fewer like this**
+
+Use these signals to improve recommendation quality.
+
+---
+
+# 34. AD PRIVACY
+
+Build advertising with privacy as a core requirement.
+
+Do NOT use sensitive personal information for advertising targeting.
+
+Do not expose customer identity to advertisers unnecessarily.
+
+Advertisers should receive aggregated campaign analytics rather than private customer information.
+
+Use consent/privacy settings where required.
+
+Respect Click's privacy and notification settings.
+
+---
+
+# 35. AD FRAUD PREVENTION
+
+Design for abuse prevention.
+
+Potential abuse:
+
+- Fake clicks
+- Automated impressions
+- Repeated clicking
+- Budget draining
+- Fake conversions
+- Business self-clicking
+- Incentivized manipulation
+- Duplicate events
+
+Implement appropriate server-side detection and rate limiting.
+
+Do not make the frontend responsible for advertising integrity.
+
+---
+
+# 36. DISCOVER FEED API
+
+Create a proper backend feed endpoint/service.
+
+The feed should be assembled server-side from:
+
+- Organic recommendations
+- Sponsored auction results
+- Offers
+- Business data
+- Events
+- Products
+- Services
+- Trending signals
+- Location relevance
+
+The frontend should receive structured feed blocks.
+
+Example conceptual structure:
+
+- Hero/featured
+- Category shortcuts
+- Sponsored
+- Trending
+- Recommended
+- Offers
+- New
+- Events
+- Experiences
+- More discovery
+
+Do not hard-code feed ordering entirely in the frontend.
+
+---
+
+# 37. DISCOVER PERFORMANCE
+
+Discover must be fast.
+
+Implement:
+
+- Pagination
+- Lazy loading
+- Image optimization
+- API caching where safe
+- Efficient database queries
+- Proper indexes
+- Feed caching where appropriate
+- Auction query optimization
+- Avoid N+1 queries
+- Incremental loading
+- Skeleton states
+
+Do not load the entire Discover database at once.
+
+---
+
+# 38. EMPTY / ERROR / LOADING STATES
+
+Implement professional states.
+
+Loading:
+
+Premium Click skeletons.
+
+Empty:
+
+"No new discoveries here yet."
+
+Error:
+
+"Discover is temporarily unavailable."
+
+Retry button.
+
+No broken white screens.
+
+---
+
+# 39. RESPONSIVE DESIGN
+
+Must work correctly on:
+
+- 320px mobile
+- 360px
+- 375px
+- 390px
+- 414px
+- Tablets
+- Desktop
+
+Do not simply stretch the mobile UI onto desktop.
+
+Use responsive layouts.
+
+---
+
+# 40. CLICK DESIGN LANGUAGE
+
+Follow the existing Click. brand.
+
+Use:
+
+- Dark-first premium UI
+- Graphite
+- Charcoal
+- Dark slate
+- Controlled gradients
+- Soft glass surfaces
+- Subtle shadows
+- Restrained glow
+- Strong typography
+- Premium cards
+- Clean spacing
+- Professional icons
+
+Use service-specific accent colors where useful.
+
+Do not make Discover look like a generic advertising platform.
+
+Do not use emoji as interface icons.
+
+---
+
+# 41. ACCESSIBILITY
+
+Implement:
+
+- Keyboard navigation
+- Screen-reader labels
+- Proper button semantics
+- Focus states
+- Adequate contrast
+- Touch targets
+- Reduced-motion support
+- Accessible form labels
+
+---
+
+# 42. DATABASE ARCHITECTURE
+
+Extend PostgreSQL cleanly.
+
+Use proper relationships.
+
+Potential models/entities:
+
+- DiscoverFeed
+- DiscoverCollection
+- DiscoverItem
+- SponsoredCampaign
+- CampaignPlacement
+- CampaignCreative
+- CampaignBudget
+- CampaignBid
+- CampaignTargeting
+- CampaignMetric
+- AdImpression
+- AdClick
+- AdConversion
+- Advertiser
+- AdvertiserBilling
+- CampaignApproval
+- CampaignAuditLog
+
+Reuse existing:
+
+- Customer
+- Business
+- Partner
+- Restaurant
+- Store
+- Product
+- Service
+- Event
+- Offer
+- Order
+- Booking
+- Review
+- Rating
+- Wishlist
+- Reward
+- Payment
+
+Do not duplicate these entities.
+
+---
+
+# 43. API SECURITY
+
+All advertiser/business operations must be authenticated and authorized.
+
+Customer feed APIs must not expose:
+
+- advertiser private budgets
+- bids
+- internal quality scores
+- private targeting configuration
+- billing information
+- internal fraud signals
+
+Only return information required by the customer UI.
+
+Use:
+
+- Authentication
+- Authorization
+- Input validation
+- Rate limiting
+- Object-level permission checks
+- Secure API responses
+- Audit logging
+
+---
+
+# 44. ROLE-BASED ACCESS
+
+Different roles must see different capabilities.
+
+Customer:
+
+- Discover
+- Browse
+- Click sponsored content
+- Hide/not interested
+- Save
+- Order/book
+
+Partner:
+
+- Eligible promotion tools
+
+Business OS:
+
+- Campaign management
+- Approval
+- Analytics
+- Platform controls
+
+Admin:
+
+- Full advertising governance
+
+Never trust role claims from the frontend alone.
+
+---
+
+# 45. BILLING ARCHITECTURE
+
+The advertising system must be designed for real monetization.
+
+Support future:
+
+- CPC billing
+- CPM billing
+- CPA billing
+- Sponsored placement pricing
+- Promotional packages
+
+Keep billing logic server-side.
+
+Use idempotent transaction handling.
+
+Campaign spend must reconcile with payment records.
+
+---
+
+# 46. AD APPROVAL WORKFLOW
+
+Do not allow every business to instantly publish arbitrary advertising.
+
+Create:
+
+Business submits campaign
+
+↓
+
+Campaign validation
+
+↓
+
+Creative/content checks
+
+↓
+
+Policy checks
+
+↓
+
+Approval
+
+↓
+
+Scheduled
+
+↓
+
+Live
+
+↓
+
+Monitoring
+
+↓
+
+Completed/paused
+
+Business OS/admin can reject or request changes.
+
+---
+
+# 47. RECOMMENDATION QUALITY
+
+A sponsored listing should still be useful.
+
+For example, if the customer is searching for:
+
+"vegetarian food"
+
+Do not show an unrelated advertiser just because they bid the highest.
+
+Relevance must remain a requirement.
+
+The platform should optimize for:
+
+**Customer value + business value + Click revenue**
+
+not revenue alone.
+
+---
+
+# 48. DISCOVER REVENUE MODEL
+
+Design the architecture so Click can eventually monetize through:
+
+- Sponsored listings
+- Sponsored search
+- CPC
+- CPM
+- CPA
+- Featured businesses
+- Sponsored offers
+- Sponsored collections
+- New-business launch campaigns
+- Event promotion
+- Experience promotion
+- Seasonal campaigns
+- Local area promotion
+
+Do not hard-code pricing.
+
+Business OS should eventually control pricing/configuration.
+
+---
+
+# 49. DISCOVER ANALYTICS FOR CLICK
+
+Business OS/admin analytics should include:
+
+- Total campaigns
+- Active campaigns
+- Total advertiser spend
+- Revenue
+- Impressions
+- Clicks
+- CTR
+- Conversions
+- Conversion value
+- Top advertisers
+- Top categories
+- Top locations
+- Top placements
+- Failed campaigns
+- Rejected campaigns
+- Fraud alerts
+- Campaign ROI
+- Organic vs sponsored engagement
+
+Provide date filtering and category filtering.
+
+---
+
+# 50. DISCOVER BUSINESS OPPORTUNITY
+
+Design Discover so it can eventually become a major Click revenue engine.
+
+The architecture should allow:
+
+**Local business → Click Business/Partner account → Campaign → Bid → Auction → Discover placement → Customer interaction → Conversion → Analytics → Billing**
+
+This should become a complete closed-loop advertising system.
+
+---
+
+# 51. IMPORTANT CUSTOMER EXPERIENCE RULES
+
+Never:
+
+- Spam sponsored cards
+- Hide the Sponsored label
+- Make every section paid
+- Manipulate ratings
+- Invent business information
+- Invent offers
+- Invent availability
+- Show irrelevant ads simply because they bid more
+- Leak customer data
+- Allow advertisers to manipulate organic rankings
+- Create fake engagement
+- Duplicate existing systems
+
+Always:
+
+- Prioritize relevance
+- Clearly label sponsorship
+- Protect customer experience
+- Protect customer privacy
+- Enforce campaign budgets
+- Validate advertiser eligibility
+- Track performance accurately
+- Connect to real business/order/booking systems
+
+---
+
+# 52. TESTING
+
+Implement proper testing.
+
+Test:
+
+### Customer
+- Discover loading
+- Feed pagination
+- Search
+- Category filters
+- Business deep links
+- Sponsored labels
+- Organic/sponsored mixing
+- Wishlist
+- Offers
+- Buddy
+- Notifications
+- Responsive UI
+
+### Advertising
+- Campaign creation
+- Campaign approval
+- Bid validation
+- Auction selection
+- Budget enforcement
+- Daily budget
+- Lifetime budget
+- Campaign expiry
+- Impression tracking
+- Click tracking
+- Conversion tracking
+- Fraud prevention
+- Frequency caps
+
+### Security
+- Customer cannot access advertiser data
+- Advertiser cannot access another advertiser's campaigns
+- Partner permissions
+- Business OS permissions
+- Admin permissions
+- Backend ownership validation
+
+### Performance
+- Large Discover feed
+- Many campaigns
+- Many advertisers
+- High impression volume
+- Pagination
+- Database indexes
+- API response time
+
+---
+
+# 53. SEED / TEST DATA
+
+For development/testing only, create realistic relational test data where the existing project uses seed data.
+
+Include examples for:
+
+- Restaurants
+- Dark stores
+- Shops
+- Services
+- Events
+- Offers
+- Sponsored campaigns
+- Advertisers
+- Campaign bids
+- Campaign budgets
+- Impressions
+- Clicks
+- Conversions
+
+Do not expose "mock", "fake", or "test" labels in customer-facing UI.
+
+Keep development seed data isolated from production.
+
+---
+
+# 54. DO NOT BREAK EXISTING CLICK FEATURES
+
+Before implementation, inspect and preserve:
+
+- Firebase OTP
+- Customer identity
+- Customer ID
+- Home
+- Ride
+- Food
+- Shop
+- Explore
+- Offers
+- Rewards
+- Wallet
+- Payments
+- Orders
+- Bookings
+- Hotels
+- Travel
+- Shows
+- Events
+- Services
+- Parcel
+- Streaming
+- Wishlist
+- Activity
+- Notifications
+- Profile
+- Buddy
+- Buzz
+- Global Search
+- Cart
+- Checkout
+- Reviews
+- Invoices
+- Gift Cards
+- Safety Center
+- Pharma
+- Partner App
+- Business OS
+
+Do not regress existing functionality.
+
+---
+
+# 55. FINAL IMPLEMENTATION REQUIREMENT
+
+Do not stop at UI.
+
+Implement the complete vertical slice:
+
+**UI → routing → components → state → API → Django service → PostgreSQL models → migrations → validation → authorization → business logic → auction logic → analytics → error handling → testing**
+
+If something already exists, integrate with it.
+
+If something is missing, create it properly.
+
+Do not create placeholder buttons that do nothing.
+
+Do not leave TODOs for core functionality.
+
+Do not use fake API responses for production functionality.
+
+Do not create duplicate architecture.
+
+---
+
+# 56. FINAL VERIFICATION
+
+After implementation:
+
+1. Run the frontend.
+2. Run the backend.
+3. Run database migrations.
+4. Run tests.
+5. Check API endpoints.
+6. Check authentication.
+7. Check authorization.
+8. Check Discover feed.
+9. Check sponsored campaign flow.
+10. Check auction logic.
+11. Check budget enforcement.
+12. Check tracking.
+13. Check Business OS integration.
+14. Check Partner App integration where applicable.
+15. Check mobile responsiveness.
+16. Check desktop responsiveness.
+17. Check loading/empty/error states.
+18. Check existing Click features for regressions.
+
+Fix actual errors instead of merely reporting them.
+
+---
+
+# 57. GIT / CODE SAFETY
+
+Do NOT use:
+
+- git reset --hard
+- git clean -fd
+- force push
+- destructive database resets
+
+Preserve existing work.
+
+Reuse existing files/components/services where appropriate.
+
+Remove only genuinely obsolete code created by this implementation and verify it is unused before deletion.
+
+Keep the code maintainable.
+
+---
+
+# 58. FINAL REPORT
+
+When finished, report:
+
+- Files created
+- Files modified
+- Database models/migrations
+- APIs added/changed
+- Discover architecture
+- Auction architecture
+- Sponsored placement logic
+- Budget/billing logic
+- Analytics
+- Business OS integration
+- Partner integration
+- Customer UI
+- Tests performed
+- Any remaining limitations
+- Any configuration/environment variables required
+- Exact commands needed to run the feature
+
+Most importantly:
+
+**Build Discover as a real Click. platform capability, not a decorative page.**
+
+The long-term architecture should allow Click. to become a local discovery marketplace where customers discover useful things and businesses can compete fairly for relevant visibility through Click's advertising platform.

@@ -1,0 +1,3575 @@
+# BUSINESS OS — CLICK CUSTOMER EXPERIENCE & SUPPORT
+## Complete Production-Ready Customer Service, Customer Experience, Case Management, Service Recovery & Voice of Customer Module
+
+Build the **Customer Experience & Support** module inside Click Business OS as a complete enterprise-grade customer service, customer experience, case management, service recovery, feedback, complaint, escalation, and customer-care platform.
+
+This is NOT merely a:
+
+- Ticketing system
+- Helpdesk
+- FAQ page
+- Contact-us page
+- Chat screen
+- Call center
+- Complaint register
+- Customer feedback page
+
+It must become the centralized **customer-care and experience orchestration layer** for the Click ecosystem.
+
+It must support the complete customer journey from:
+
+**DISCOVERY → PURCHASE/BOOKING → SERVICE → DELIVERY → USAGE → SUPPORT → COMPLAINT → RECOVERY → FEEDBACK → RETENTION → LOYALTY**
+
+while keeping the underlying business modules as their own sources of truth.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before coding, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- API architecture
+- Authentication
+- Identity
+- Organization
+- Roles
+- Permissions
+- Customers
+- CRM
+- Sales & Commerce
+- Orders
+- Services
+- Bookings
+- Partners
+- Suppliers
+- Inventory
+- Supply Chain
+- Field Workforce
+- Locations
+- Projects
+- Finance
+- Payments
+- Loyalty
+- Gift Cards
+- Marketing
+- Communications
+- Call Assistance
+- Content & Media
+- Documents & Knowledge
+- Quality
+- Trust, Safety & Fraud
+- Risk, Compliance & Security
+- Analytics & BI
+- AI & Automation
+- Administration
+- Audit
+- Notifications
+- Search
+- Existing support/case systems
+- Existing chat systems
+- Existing feedback systems
+- Existing help-center systems
+- Existing complaint systems
+
+Understand existing architecture before changing anything.
+
+Reuse existing infrastructure.
+
+DO NOT create duplicate:
+
+- Customer identity
+- Customer profile
+- CRM
+- Authentication
+- Authorization
+- Communications
+- Notifications
+- Call systems
+- Knowledge base
+- Documents
+- AI
+- Audit
+- Workflow
+- Approval engine
+- Orders
+- Bookings
+- Services
+- Finance
+- Loyalty
+- Analytics
+
+---
+
+# 2. CORE PURPOSE
+
+Customer Experience & Support answers:
+
+> **What does the customer need help with, what happened, what is the current situation, who owns the issue, what action is required, what resolution is appropriate, and did the customer actually have a good experience?**
+
+Core lifecycle:
+
+**CONTACT → IDENTIFY → UNDERSTAND → TRIAGE → ASSIGN → INVESTIGATE → ACT → RESOLVE → CONFIRM → FOLLOW UP → MEASURE → IMPROVE**
+
+For complaints:
+
+**REPORT → TRIAGE → INVESTIGATE → CONTAIN → RESOLVE → RECOVER → CONFIRM → CLOSE → LEARN**
+
+For service recovery:
+
+**FAILURE → DETECT → ASSESS → APOLOGIZE/EXPLAIN → RECOVER → RESOLVE → FOLLOW-UP → PREVENT RECURRENCE**
+
+---
+
+# 3. IMPORTANT ARCHITECTURAL BOUNDARY
+
+### Customer Experience & Support owns:
+
+- Customer support cases
+- Customer inquiries
+- Complaints
+- Requests
+- Service issues
+- Escalations
+- Case assignment
+- Case lifecycle
+- Customer contact history references
+- Support interactions
+- Support queues
+- Support SLAs
+- Resolution workflows
+- Service recovery
+- Customer compensation requests/recommendations
+- Refund/replacement requests
+- Knowledge-assisted support
+- Customer feedback
+- Voice of Customer
+- Customer satisfaction
+- Support quality
+- Customer experience analytics
+- Customer support automation
+- Customer support AI
+- Customer support governance
+
+### CRM owns:
+
+- Customer identity
+- Customer relationship
+- Customer profile
+- Lifecycle
+- Segmentation
+- Customer health
+
+### Communications owns:
+
+- Calls
+- Messages
+- Emails
+- SMS
+- Communication delivery
+- Communication records
+
+### Sales & Commerce owns:
+
+- Products
+- Pricing
+- Promotions
+- Orders
+- Commercial transactions
+
+### Bookings owns:
+
+- Bookings
+- Reservations
+- Appointment lifecycle
+
+### Services owns:
+
+- Service definitions
+- Service execution model
+
+### Finance owns:
+
+- Accounting
+- Payments
+- Refund accounting
+- Revenue
+- Settlements
+
+### Trust, Safety & Fraud owns:
+
+- Fraud investigations
+- Safety incidents
+- Trust decisions
+- Protective restrictions
+
+### Quality owns:
+
+- Quality inspections
+- Nonconformance
+- CAPA
+- Quality decisions
+
+### Loyalty owns:
+
+- Points
+- Tiers
+- Rewards
+- Loyalty ledger
+
+### Marketing owns:
+
+- Campaigns
+- Marketing communication
+
+### Documents & Knowledge owns:
+
+- Official knowledge
+- Controlled documents
+
+Customer Experience & Support is the **customer-facing issue and experience orchestration layer**.
+
+---
+
+# 4. CUSTOMER EXPERIENCE COMMAND CENTER
+
+Create:
+
+## Customer Experience Home
+
+Show:
+
+- Open cases
+- New cases today
+- Unassigned cases
+- Critical cases
+- SLA risks
+- Overdue cases
+- Escalations
+- Complaints
+- Refund requests
+- Service recovery cases
+- Customer dissatisfaction signals
+- CSAT
+- NPS
+- First response time
+- Resolution time
+- First contact resolution
+- Reopen rate
+- Repeat contact
+- Contact volume
+- Channel volume
+- Agent workload
+- Queue health
+- Customer experience alerts
+
+---
+
+# 5. SUPPORT COMMAND CENTER
+
+Create a real-time operational view:
+
+### Queue View
+
+- Queue
+- Waiting
+- Assigned
+- Active
+- SLA risk
+- Overdue
+
+### Agent View
+
+- Available
+- Busy
+- Break
+- Offline
+- Assigned
+- Escalated
+
+### Case View
+
+- New
+- Open
+- Pending
+- Escalated
+- Waiting customer
+- Waiting partner
+- Waiting internal team
+- Resolved
+- Closed
+
+---
+
+# 6. CUSTOMER 360 INTEGRATION
+
+Do not create another customer profile.
+
+Use CRM as the source of truth.
+
+Display authorized customer context:
+
+- Customer profile
+- Customer lifecycle
+- Orders
+- Bookings
+- Services
+- Support history
+- Communications
+- Loyalty
+- Subscriptions
+- Feedback
+- Relevant preferences
+- Relevant customer journey
+
+Only show information required for support.
+
+---
+
+# 7. CASE MANAGEMENT
+
+Create a central Case object.
+
+Fields:
+
+- Case ID
+- Customer
+- Organization
+- Channel
+- Category
+- Subcategory
+- Subject
+- Description
+- Priority
+- Severity
+- Status
+- Queue
+- Assigned agent
+- Supervisor
+- SLA
+- Related order
+- Related booking
+- Related service
+- Related payment reference
+- Related partner
+- Related shipment
+- Related communication
+- Related complaint
+- Related safety/fraud case
+- Related quality issue
+- Attachments
+- Internal notes
+- Customer-visible notes
+- Resolution
+- Root cause
+- Follow-up
+- Created
+- Updated
+- Resolved
+- Closed
+
+---
+
+# 8. CASE TYPES
+
+Support:
+
+### Inquiry
+
+Customer needs information.
+
+### Request
+
+Customer asks Click to perform an action.
+
+### Complaint
+
+Customer reports dissatisfaction or failure.
+
+### Incident
+
+A significant service/customer-impacting event.
+
+### Service Issue
+
+Service execution problem.
+
+### Order Issue
+
+Order-related issue.
+
+### Booking Issue
+
+Reservation-related issue.
+
+### Payment Issue
+
+Payment-related support request.
+
+### Delivery Issue
+
+Delivery-related support.
+
+### Product Issue
+
+Product-related concern.
+
+### Partner Issue
+
+Partner-related service concern.
+
+### Safety Report
+
+Potential safety issue.
+
+### Fraud Report
+
+Potential fraudulent activity.
+
+### Technical Issue
+
+Application/platform issue.
+
+### Feedback
+
+General feedback.
+
+### Suggestion
+
+Improvement idea.
+
+---
+
+# 9. CASE PRIORITY
+
+Support:
+
+- Critical
+- Urgent
+- High
+- Normal
+- Low
+
+Priority must be determined using configurable business rules.
+
+---
+
+# 10. CASE SEVERITY
+
+Separate priority from severity.
+
+Severity may represent:
+
+- Minor
+- Moderate
+- Major
+- Critical
+
+Example:
+
+A customer may have a normal-priority question but a critical safety issue.
+
+---
+
+# 11. CASE STATUS
+
+Support:
+
+- New
+- Triaging
+- Assigned
+- In Progress
+- Waiting Customer
+- Waiting Partner
+- Waiting Internal Team
+- Waiting External Provider
+- Escalated
+- Resolved
+- Closed
+- Reopened
+- Cancelled
+
+---
+
+# 12. CASE LIFECYCLE
+
+**NEW**
+
+→
+
+**TRIAGE**
+
+→
+
+**ASSIGN**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ACT**
+
+→
+
+**WAITING**
+
+→
+
+**RESOLVE**
+
+→
+
+**CUSTOMER CONFIRMATION**
+
+→
+
+**CLOSE**
+
+If customer responds:
+
+**REOPEN**
+
+---
+
+# 13. CASE OWNERSHIP
+
+Every active case must have:
+
+- Queue
+- Owner
+- Responsible team
+- SLA
+- Next action
+
+Avoid cases with no accountable owner.
+
+---
+
+# 14. CASE QUEUES
+
+Create configurable queues:
+
+- General Support
+- Orders
+- Bookings
+- Payments
+- Delivery
+- Services
+- Technical
+- Partner
+- Safety
+- Fraud
+- Complaints
+- VIP/High Value
+- Enterprise
+- Regional
+- Language-specific
+
+---
+
+# 15. ROUTING
+
+Route cases based on:
+
+- Category
+- Customer
+- Language
+- Location
+- Service
+- Order
+- Booking
+- Severity
+- Skill
+- Queue
+- Availability
+- SLA
+- Partner
+- Product
+
+---
+
+# 16. SKILL-BASED SUPPORT
+
+Support agent skills:
+
+- Language
+- Product
+- Service
+- Technical
+- Payments
+- Bookings
+- Partner management
+- Safety
+- Fraud
+- Enterprise support
+
+---
+
+# 17. MULTILINGUAL SUPPORT
+
+Support configured languages.
+
+Customer language preference should come from CRM/preferences.
+
+Do not assume language based solely on location.
+
+---
+
+# 18. SUPPORT CHANNELS
+
+Integrate with:
+
+- In-app support
+- Chat
+- Voice
+- Email
+- SMS
+- Web
+- Social channels where approved
+- WhatsApp or other approved channels where integrated
+- Partner support channels
+- Internal escalation
+
+Communications remains the channel infrastructure source of truth.
+
+---
+
+# 19. UNIFIED SUPPORT INBOX
+
+Create a unified workspace showing authorized conversations across channels.
+
+Support agents should see:
+
+- Customer
+- Channel
+- Conversation
+- Case
+- Related order
+- Related booking
+- Related service
+- Previous support history
+
+---
+
+# 20. CHAT SUPPORT
+
+Support:
+
+- Real-time chat
+- Conversation history
+- Agent assignment
+- Transfer
+- Escalation
+- Attachments
+- Templates
+- Knowledge suggestions
+- Customer verification
+- Resolution
+
+---
+
+# 21. CALL SUPPORT
+
+Integrate with Call Assistance & Communications.
+
+Display:
+
+- Caller
+- Customer context
+- Case
+- Previous interactions
+- Orders
+- Bookings
+- Services
+- Notes
+- Disposition
+
+Do not duplicate call recordings/transcripts.
+
+---
+
+# 22. EMAIL SUPPORT
+
+Support:
+
+- Customer email
+- Case creation
+- Threading
+- Attachments
+- Templates
+- Auto-routing
+- SLA
+- Reply
+- Escalation
+
+---
+
+# 23. SOCIAL SUPPORT
+
+Where approved, support social-originated customer issues.
+
+Separate:
+
+- Public interaction
+- Private support conversation
+- Case
+
+Social Media & Digital Presence remains source of truth for social accounts and public publishing.
+
+---
+
+# 24. CUSTOMER IDENTIFICATION
+
+Before handling sensitive information:
+
+Verify customer appropriately.
+
+Use:
+
+- Login identity
+- OTP
+- Verified contact
+- Order/booking reference
+- Approved verification method
+
+Never expose sensitive information merely because someone knows a name or order number.
+
+---
+
+# 25. CUSTOMER AUTHENTICATION
+
+Support risk-based verification.
+
+Low-risk request:
+
+→ Basic verification.
+
+Sensitive request:
+
+→ Stronger verification.
+
+High-risk action:
+
+→ Additional verification/authorization.
+
+---
+
+# 26. ACCOUNT SECURITY
+
+If customer reports:
+
+- Account takeover
+- Suspicious login
+- Unauthorized transaction
+- Credential compromise
+
+Integrate with Trust, Safety & Fraud and Identity.
+
+Do not let support bypass security controls.
+
+---
+
+# 27. KNOWLEDGE ASSISTANCE
+
+Integrate with Documents & Knowledge.
+
+Agents should receive:
+
+- Relevant articles
+- SOPs
+- Troubleshooting
+- Policies
+- Product/service information
+- Approved scripts
+- Escalation procedures
+
+---
+
+# 28. KNOWLEDGE SOURCE-OF-TRUTH
+
+Customer Support must not create uncontrolled copies of official policies.
+
+Official knowledge remains in Documents & Knowledge.
+
+Support may create:
+
+- Internal support notes
+- Case-specific guidance
+- Agent feedback
+- Knowledge improvement requests
+
+---
+
+# 29. KNOWLEDGE FEEDBACK LOOP
+
+If agents repeatedly encounter missing information:
+
+**Support Case**
+
+→
+
+**Knowledge Gap**
+
+→
+
+**Knowledge Request**
+
+→
+
+**Knowledge Review**
+
+→
+
+**Approved Article**
+
+→
+
+**Support Usage**
+
+---
+
+# 30. AI SUPPORT ASSISTANT
+
+AI may:
+
+- Summarize case
+- Summarize conversation
+- Suggest classification
+- Suggest priority
+- Suggest knowledge article
+- Draft response
+- Translate
+- Extract key facts
+- Identify missing information
+- Suggest next action
+- Detect SLA risk
+- Suggest escalation
+- Suggest case resolution
+- Summarize customer history
+- Identify repeat contacts
+- Detect common complaints
+- Generate case notes
+
+---
+
+# 31. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Issue unauthorized refunds
+- Change customer identity
+- Change permissions
+- Override fraud controls
+- Override safety controls
+- Make legal determinations
+- Promise compensation
+- Change accounting
+- Delete cases
+- Hide complaints
+- Close critical safety cases
+- Suppress negative feedback
+- Fabricate information
+- Invent policy
+- Reveal restricted information
+
+**AI recommendation ≠ authorized support action.**
+
+---
+
+# 32. AI RESPONSE DRAFTING
+
+AI may draft:
+
+- Email
+- Chat reply
+- Case note
+- Follow-up
+- Apology
+- Explanation
+- Troubleshooting instructions
+
+Agent approval required where policy requires it.
+
+---
+
+# 33. CUSTOMER-FACING AI
+
+Support a customer-facing assistant where appropriate.
+
+It can:
+
+- Answer approved FAQs
+- Help find orders
+- Explain booking status
+- Guide troubleshooting
+- Create support requests
+- Check approved status information
+- Escalate to human support
+
+It must not:
+
+- Invent policies
+- Expose internal notes
+- Reveal fraud logic
+- Expose employee information
+- Make unauthorized financial decisions
+- Bypass verification
+- Promise outcomes it cannot guarantee
+
+---
+
+# 34. AI HANDOFF
+
+When AI cannot resolve:
+
+**AI**
+
+→
+
+**Human Handoff**
+
+→
+
+**Case**
+
+→
+
+**Agent**
+
+Preserve conversation context.
+
+Customer should not have to repeat everything unnecessarily.
+
+---
+
+# 35. CUSTOMER INTENT
+
+Classify intent:
+
+- Information
+- Order issue
+- Booking issue
+- Payment
+- Delivery
+- Service
+- Cancellation
+- Refund
+- Complaint
+- Safety
+- Fraud
+- Technical
+- Feedback
+- Other
+
+---
+
+# 36. SENTIMENT
+
+Sentiment may be used as a support signal.
+
+Do NOT treat sentiment as definitive truth.
+
+A negative sentiment score is not automatically:
+
+- Customer abuse
+- Complaint validity
+- Fraud
+- Agent failure
+
+---
+
+# 37. CUSTOMER EFFORT
+
+Measure:
+
+- Number of contacts
+- Transfers
+- Repeated questions
+- Authentication steps
+- Time to resolution
+- Channel switching
+- Reopened cases
+
+---
+
+# 38. FIRST CONTACT RESOLUTION
+
+Track:
+
+**Resolved without requiring additional customer contact**
+
+Do not manipulate metrics by prematurely closing cases.
+
+---
+
+# 39. REPEAT CONTACT
+
+Detect:
+
+- Same customer
+- Same issue
+- Same order
+- Same booking
+- Same service
+- Related cases
+
+Link cases rather than creating endless duplicates.
+
+---
+
+# 40. DUPLICATE CASES
+
+Detect duplicates using:
+
+- Customer
+- Topic
+- Order
+- Booking
+- Service
+- Time
+- Description
+
+Allow authorized merge/linking.
+
+Never delete evidence silently.
+
+---
+
+# 41. CASE MERGING
+
+Support:
+
+- Primary case
+- Duplicate cases
+- Reason
+- Linked history
+- Audit
+
+---
+
+# 42. CASE SPLITTING
+
+If one case contains unrelated issues:
+
+Support controlled split.
+
+Preserve original history.
+
+---
+
+# 43. SLA MANAGEMENT
+
+Support:
+
+- First response SLA
+- Resolution SLA
+- Escalation SLA
+- Customer callback SLA
+- Complaint SLA
+- Critical incident SLA
+
+---
+
+# 44. SLA CLOCK
+
+SLA rules must support:
+
+- Business hours
+- Holidays
+- Queue
+- Severity
+- Customer type
+- Service
+- Region
+- Channel
+
+---
+
+# 45. SLA PAUSE
+
+Allow controlled pause for:
+
+- Waiting customer
+- Waiting external provider
+- Waiting partner
+
+Pause rules must be auditable.
+
+---
+
+# 46. SLA ESCALATION
+
+Escalate:
+
+- Before breach
+- At breach
+- After breach
+
+Notify:
+
+- Agent
+- Supervisor
+- Manager
+- Responsible team
+
+---
+
+# 47. CUSTOMER ESCALATION
+
+Support:
+
+**Agent**
+
+→
+
+**Senior Agent**
+
+→
+
+**Supervisor**
+
+→
+
+**Specialist**
+
+→
+
+**Manager**
+
+→
+
+**Executive/Resolution Team**
+
+Escalation should be based on issue and severity, not simply customer pressure.
+
+---
+
+# 48. INTERNAL ESCALATION
+
+Support escalation to:
+
+- Finance
+- Operations
+- Sales
+- Booking
+- Service
+- Partner
+- Quality
+- Trust & Safety
+- Fraud
+- Legal
+- Engineering
+- Field Workforce
+
+---
+
+# 49. CROSS-MODULE CASE LINKING
+
+A support case can link to:
+
+- Order
+- Booking
+- Service
+- Shipment
+- Payment reference
+- Partner
+- Product
+- Project
+- Customer
+- Communication
+- Quality issue
+- Safety case
+- Fraud case
+
+Do not duplicate those records.
+
+---
+
+# 50. ORDER SUPPORT
+
+Support views:
+
+- Order status
+- Items
+- Delivery status
+- Cancellation status
+- Return status
+
+Sales/Commerce/Orders remain sources of truth.
+
+---
+
+# 51. BOOKING SUPPORT
+
+Support views:
+
+- Booking
+- Appointment
+- Provider
+- Time
+- Cancellation
+- Reschedule
+
+Bookings remains source of truth.
+
+---
+
+# 52. SERVICE SUPPORT
+
+Support views:
+
+- Service
+- Assigned personnel
+- Appointment
+- Execution status
+- Completion
+
+Services/Field Workforce remain sources of truth.
+
+---
+
+# 53. PAYMENT SUPPORT
+
+Support may view authorized payment references.
+
+Finance remains source of truth.
+
+Support must never manually alter accounting records.
+
+---
+
+# 54. REFUND SUPPORT
+
+Workflow:
+
+**Customer Request**
+
+→
+
+**Eligibility Check**
+
+→
+
+**Commercial/Policy Review**
+
+→
+
+**Approval if required**
+
+→
+
+**Finance/Payment Action**
+
+→
+
+**Result**
+
+→
+
+**Customer Notification**
+
+A support agent marking “refund requested” does NOT mean money was refunded.
+
+---
+
+# 55. COMPENSATION
+
+Support may recommend:
+
+- Coupon
+- Credit
+- Points
+- Refund
+- Replacement
+- Fee waiver
+- Goodwill gesture
+
+Rules and approval thresholds must apply.
+
+Finance/Commerce/Loyalty remain owners of their respective financial/commercial records.
+
+---
+
+# 56. SERVICE RECOVERY
+
+Create a dedicated Service Recovery workflow.
+
+Examples:
+
+- Late delivery
+- Failed service
+- Poor experience
+- Booking disruption
+- Partner failure
+- Product problem
+- Repeated support failure
+
+---
+
+# 57. SERVICE RECOVERY ACTIONS
+
+Possible actions:
+
+- Apology
+- Explanation
+- Rebooking
+- Replacement
+- Priority service
+- Refund request
+- Credit
+- Loyalty compensation
+- Escalation
+- Follow-up
+
+---
+
+# 58. SERVICE RECOVERY GOVERNANCE
+
+Every recovery action should record:
+
+- Reason
+- Customer impact
+- Action
+- Cost reference
+- Approver
+- Outcome
+
+---
+
+# 59. COMPLAINT MANAGEMENT
+
+Complaints must receive:
+
+- Complaint ID
+- Category
+- Severity
+- Owner
+- SLA
+- Investigation
+- Response
+- Resolution
+- Root cause
+- Corrective action reference
+- Customer outcome
+
+---
+
+# 60. COMPLAINT LIFECYCLE
+
+**RECEIVED**
+
+→
+
+**ACKNOWLEDGED**
+
+→
+
+**TRIAGED**
+
+→
+
+**INVESTIGATED**
+
+→
+
+**RESOLUTION PROPOSED**
+
+→
+
+**RESOLVED**
+
+→
+
+**CUSTOMER CONFIRMED**
+
+→
+
+**CLOSED**
+
+---
+
+# 61. SERIOUS COMPLAINTS
+
+Escalate complaints involving:
+
+- Safety
+- Fraud
+- Discrimination allegations
+- Serious injury
+- Legal threat
+- Regulatory issue
+- Major service failure
+- Data/privacy issue
+
+Do not let normal support workflows hide serious cases.
+
+---
+
+# 62. TRUST & SAFETY INTEGRATION
+
+If customer reports:
+
+- Abuse
+- Threat
+- Safety concern
+- Fraud
+- Account takeover
+- Scam
+- Dangerous behavior
+
+Create/link appropriate Trust & Safety case.
+
+Support remains the customer-facing coordination layer.
+
+Trust & Safety owns the risk/safety investigation.
+
+---
+
+# 63. QUALITY INTEGRATION
+
+If repeated customer complaints indicate a quality problem:
+
+**Support**
+
+→
+
+**Quality Issue**
+
+→
+
+**Quality Investigation**
+
+→
+
+**CAPA**
+
+→
+
+**Support Follow-up**
+
+---
+
+# 64. PARTNER COMPLAINTS
+
+Partner-related complaint:
+
+**Customer**
+
+→
+
+**Support Case**
+
+→
+
+**Partner Reference**
+
+→
+
+**Partner Investigation**
+
+→
+
+**Resolution**
+
+→
+
+**Partner Performance**
+
+Partner Management remains source of truth for partner relationship.
+
+---
+
+# 65. CUSTOMER FEEDBACK
+
+Support:
+
+- Rating
+- Comment
+- Suggestion
+- Complaint
+- Appreciation
+- Feature request
+
+---
+
+# 66. VOICE OF CUSTOMER
+
+Create:
+
+## Voice of Customer Center
+
+Aggregate:
+
+- Support complaints
+- Feedback
+- Reviews
+- Surveys
+- NPS
+- CSAT
+- CES
+- Social feedback references
+- Call themes
+- Chat themes
+- Repeat issues
+
+---
+
+# 67. CUSTOMER SATISFACTION
+
+Support:
+
+### CSAT
+
+Customer satisfaction after interaction.
+
+### NPS
+
+Relationship-level loyalty measure.
+
+### CES
+
+Customer effort.
+
+Do not treat these metrics as interchangeable.
+
+---
+
+# 68. SURVEYS
+
+Support configurable surveys:
+
+- Post-support
+- Post-service
+- Post-booking
+- Post-delivery
+- Post-resolution
+- Periodic relationship survey
+
+Marketing/communications consent rules still apply where relevant.
+
+---
+
+# 69. SURVEY GOVERNANCE
+
+Avoid:
+
+- Survey spam
+- Duplicate surveys
+- Biased triggering
+- Manipulation of response rates
+
+---
+
+# 70. CUSTOMER FEEDBACK LOOP
+
+**Feedback**
+
+→
+
+**Classification**
+
+→
+
+**Theme**
+
+→
+
+**Root Cause**
+
+→
+
+**Owner**
+
+→
+
+**Action**
+
+→
+
+**Outcome**
+
+→
+
+**Customer Experience Improvement**
+
+---
+
+# 71. ROOT CAUSE ANALYSIS
+
+Support structured root causes:
+
+- Product
+- Service
+- Partner
+- Delivery
+- Booking
+- Payment
+- Technology
+- Communication
+- Policy
+- Process
+- Workforce
+- Quality
+- Customer misunderstanding
+- External event
+
+Do not automatically blame the customer.
+
+---
+
+# 72. CUSTOMER JOURNEY ANALYSIS
+
+Analyze:
+
+- Discovery
+- Signup
+- First purchase
+- Booking
+- Service
+- Delivery
+- Payment
+- Support
+- Resolution
+- Repeat purchase
+
+---
+
+# 73. CUSTOMER JOURNEY FAILURE
+
+Identify:
+
+- Friction
+- Drop-off
+- Repeated contact
+- Delays
+- Confusing policies
+- Failed transactions
+- Service failures
+
+---
+
+# 74. CUSTOMER EFFORT REDUCTION
+
+Identify opportunities to reduce:
+
+- Repeated verification
+- Repeated explanations
+- Transfers
+- Waiting
+- Forms
+- Duplicate contact
+
+---
+
+# 75. CUSTOMER EXPERIENCE ALERTS
+
+Create alerts for:
+
+- Spike in complaints
+- SLA breach
+- Sudden low CSAT
+- Repeat service failures
+- Partner complaint spike
+- Delivery complaint spike
+- Payment complaint spike
+- App outage
+- Booking failure spike
+- Refund backlog
+- Safety complaints
+- Fraud reports
+
+---
+
+# 76. INCIDENT EXPERIENCE
+
+For major incidents:
+
+**Incident**
+
+→
+
+**Affected Customers**
+
+→
+
+**Support Playbook**
+
+→
+
+**Communication**
+
+→
+
+**Case Linking**
+
+→
+
+**Resolution**
+
+→
+
+**Recovery**
+
+→
+
+**Post-Incident Review**
+
+---
+
+# 77. MASS CASE LINKING
+
+If one system incident affects many customers:
+
+Create one parent incident and link affected cases.
+
+Do not create an entirely independent investigation for every customer unless necessary.
+
+---
+
+# 78. CUSTOMER COMMUNICATION DURING INCIDENTS
+
+Communications owns actual delivery.
+
+Support provides:
+
+- Customer impact
+- Support script
+- FAQ
+- Resolution guidance
+
+Content & Media provides approved content if needed.
+
+---
+
+# 79. SUPPORT PLAYBOOKS
+
+Create reusable playbooks:
+
+- Refund request
+- Failed payment
+- Late delivery
+- Missing order
+- Booking cancellation
+- Service failure
+- Account compromise
+- Safety complaint
+- Fraud report
+- Partner complaint
+- Technical outage
+
+---
+
+# 80. PLAYBOOK GOVERNANCE
+
+Playbooks should include:
+
+- Trigger
+- Required verification
+- Steps
+- Escalation
+- SLA
+- Approved responses
+- Restrictions
+- Closure requirements
+
+---
+
+# 81. SUPPORT MACROS
+
+Create approved response templates.
+
+Examples:
+
+- Greeting
+- Verification
+- Delay explanation
+- Refund request
+- Cancellation
+- Rebooking
+- Escalation
+- Resolution
+- Follow-up
+
+---
+
+# 82. CUSTOMER COMMUNICATION PREFERENCES
+
+Respect:
+
+- Language
+- Preferred channel
+- Contact restrictions
+- Consent
+- Quiet periods
+
+CRM/Communications remain sources of truth for customer preferences and communication delivery.
+
+---
+
+# 83. SUPPORT AGENT WORKSPACE
+
+Create a powerful agent workspace.
+
+### Left
+
+Case/queue.
+
+### Center
+
+Conversation.
+
+### Right
+
+Customer 360 context.
+
+### Action area
+
+- Assign
+- Escalate
+- Link record
+- Resolve
+- Request refund
+- Request replacement
+- Create task
+- Add note
+- Send response
+- Follow up
+
+---
+
+# 84. INTERNAL NOTES
+
+Support internal notes must be clearly separated from customer-visible communication.
+
+Never accidentally expose internal notes.
+
+---
+
+# 85. CUSTOMER-VISIBLE NOTES
+
+Allow controlled customer-facing updates.
+
+---
+
+# 86. CASE TIMELINE
+
+Display:
+
+- Case creation
+- Messages
+- Calls
+- Assignments
+- Escalations
+- Internal actions
+- Customer responses
+- Linked records
+- Resolution
+- Follow-up
+
+---
+
+# 87. CASE ATTACHMENTS
+
+Support:
+
+- Images
+- Videos
+- Documents
+- Screenshots
+
+Use existing secure media/document storage.
+
+---
+
+# 88. ATTACHMENT SECURITY
+
+Scan uploads.
+
+Protect:
+
+- Personal data
+- Financial data
+- Identity documents
+- Sensitive evidence
+
+---
+
+# 89. CUSTOMER SELF-SERVICE
+
+Provide:
+
+- Help center
+- FAQs
+- Order help
+- Booking help
+- Service help
+- Refund status
+- Complaint status
+- Case status
+- Troubleshooting
+- Contact support
+
+---
+
+# 90. CUSTOMER CASE PORTAL
+
+Customers can see:
+
+- Case ID
+- Status
+- Topic
+- Updates
+- Required action
+- Resolution
+- Follow-up
+
+Do not expose internal notes or restricted information.
+
+---
+
+# 91. CASE REOPENING
+
+Allow reopening when:
+
+- Customer responds
+- Resolution failed
+- New evidence
+- Same issue recurs
+
+Track reopening count.
+
+---
+
+# 92. CASE CLOSURE
+
+Closure should require:
+
+- Resolution
+- Appropriate disposition
+- Required notes
+- Customer communication
+- Follow-up where required
+
+Critical cases may require supervisor approval.
+
+---
+
+# 93. DISPOSITION
+
+Support structured outcomes:
+
+- Resolved
+- Information provided
+- Refund requested
+- Refund completed
+- Replacement
+- Rebooked
+- Escalated
+- Duplicate
+- Customer cancelled
+- No action required
+- Invalid request
+- Referred to another team
+- Safety case created
+- Fraud case created
+
+---
+
+# 94. RESOLUTION CODES
+
+Use standardized resolution codes for analytics.
+
+---
+
+# 95. CUSTOMER SUPPORT QUALITY
+
+Create QA reviews for:
+
+- Accuracy
+- Policy adherence
+- Customer handling
+- Resolution quality
+- Communication
+- Documentation
+- Security
+- Verification
+
+---
+
+# 96. AGENT COACHING
+
+Track:
+
+- QA feedback
+- Training needs
+- Knowledge gaps
+- Repeated errors
+- Coaching actions
+
+HR remains source of truth for employee lifecycle/training records.
+
+---
+
+# 97. AGENT PERFORMANCE
+
+Measure:
+
+- First response
+- Resolution time
+- First contact resolution
+- Reopen rate
+- Transfer rate
+- QA score
+- CSAT
+- Workload
+- SLA adherence
+
+Do not optimize solely for short handle time.
+
+---
+
+# 98. SUPPORT ABUSE
+
+Detect:
+
+- Spam cases
+- Repeated abusive submissions
+- Bot-generated cases
+- Duplicate claims
+- Suspicious refund requests
+
+Trust/Safety/Fraud owns fraud/risk decisions.
+
+---
+
+# 99. CUSTOMER ABUSE
+
+Support agents may encounter abusive behavior.
+
+Provide:
+
+- Warning
+- Supervisor escalation
+- Contact restriction reference
+- Safety escalation
+
+Do not retaliate against legitimate complaints.
+
+---
+
+# 100. CUSTOMER PROTECTION
+
+Protect customers from:
+
+- Fraud
+- Scams
+- Unauthorized transactions
+- Unsafe services
+- Misleading information
+- Data exposure
+
+---
+
+# 101. PARTNER EXPERIENCE
+
+Support partner-related customer issues without confusing customer support with partner management.
+
+Partner-specific workflows should link to:
+
+- Partner
+- Service
+- Order
+- Booking
+- Complaint
+- Performance
+
+---
+
+# 102. ENTERPRISE CUSTOMER SUPPORT
+
+Support B2B customers:
+
+- Account
+- Contacts
+- Service agreements
+- Support SLA
+- Cases
+- Priority
+- Escalation
+- Account manager
+
+CRM owns business relationship.
+
+---
+
+# 103. VIP / PRIORITY CUSTOMERS
+
+Support configurable priority based on approved business rules.
+
+Do not let VIP status override:
+
+- Safety
+- Fraud controls
+- Legal requirements
+- Fairness
+- Security
+
+---
+
+# 104. SLA BY CUSTOMER TYPE
+
+Support:
+
+- Standard
+- Premium
+- Enterprise
+- Contract-based
+- Service-specific
+
+---
+
+# 105. SUPPORT CONTRACTS
+
+If a customer has contractual support terms:
+
+Link to Contracts/CRM.
+
+Do not duplicate legal contracts.
+
+---
+
+# 106. CUSTOMER SUPPORT CALENDAR
+
+Support:
+
+- Business hours
+- Holidays
+- Agent schedules
+- Queue availability
+- Callback slots
+
+---
+
+# 107. CALLBACKS
+
+Support:
+
+- Requested callback
+- Preferred time
+- Assigned agent
+- Callback status
+- Outcome
+
+Communications owns actual call execution.
+
+---
+
+# 108. FOLLOW-UP TASKS
+
+Create:
+
+- Customer callback
+- Internal investigation
+- Partner follow-up
+- Finance follow-up
+- Quality follow-up
+- Engineering follow-up
+
+Use existing task/work-management infrastructure where possible.
+
+---
+
+# 109. CUSTOMER CASE AUTOMATION
+
+Automate safe tasks:
+
+- Classification
+- Routing
+- SLA timers
+- Reminders
+- Notifications
+- Case linking
+- Follow-up creation
+- Survey trigger
+- Knowledge suggestions
+
+High-impact actions require authorization.
+
+---
+
+# 110. AUTOMATION GUARDRAILS
+
+Automation must not:
+
+- Issue unauthorized refunds
+- Delete cases
+- Hide complaints
+- Override fraud controls
+- Close safety cases
+- Change financial records
+- Change customer identity
+- Bypass authentication
+
+---
+
+# 111. CUSTOMER EXPERIENCE ANALYTICS
+
+Create:
+
+### Support
+
+- Case volume
+- Resolution
+- SLA
+- FCR
+- Reopen
+- Transfer
+
+### Customer Experience
+
+- CSAT
+- NPS
+- CES
+- Complaints
+- Repeat contacts
+- Customer effort
+
+### Service Recovery
+
+- Recovery cases
+- Recovery cost reference
+- Recovery effectiveness
+- Repeat failure
+
+### Voice of Customer
+
+- Themes
+- Trends
+- Sentiment signals
+- Root causes
+- Suggestions
+
+---
+
+# 112. SUPPORT FUNNEL
+
+Analyze:
+
+**CONTACT**
+
+→
+
+**IDENTIFICATION**
+
+→
+
+**TRIAGE**
+
+→
+
+**ASSIGNMENT**
+
+→
+
+**INVESTIGATION**
+
+→
+
+**RESOLUTION**
+
+→
+
+**CONFIRMATION**
+
+→
+
+**CLOSURE**
+
+---
+
+# 113. CONTACT CENTER ANALYTICS
+
+Integrate with Communications for:
+
+- Calls
+- Wait time
+- Abandonment
+- Transfers
+- Handle time
+- First response
+- Resolution
+
+Communications owns communication events.
+
+Support owns case outcomes.
+
+---
+
+# 114. CUSTOMER EXPERIENCE SCORECARD
+
+Create organization-level:
+
+- CSAT
+- NPS
+- CES
+- FCR
+- SLA
+- Resolution time
+- Complaint rate
+- Repeat contact
+- Reopen rate
+- Service recovery rate
+- Customer retention reference
+
+---
+
+# 115. ROOT CAUSE ANALYTICS
+
+Identify:
+
+- Product failures
+- Partner failures
+- Service failures
+- Delivery failures
+- Payment failures
+- Booking failures
+- Technology failures
+- Process failures
+- Policy friction
+- Communication failures
+
+---
+
+# 116. CUSTOMER EXPERIENCE IMPROVEMENT
+
+Create:
+
+## Experience Improvement Center
+
+Each improvement:
+
+- Problem
+- Evidence
+- Customer impact
+- Root cause
+- Recommendation
+- Owner
+- Action
+- Expected outcome
+- Measurement
+- Status
+
+---
+
+# 117. CUSTOMER FEEDBACK TO PRODUCT
+
+Support feature requests:
+
+**Customer Feedback**
+
+→
+
+**Feature Request**
+
+→
+
+**Product/Project Team**
+
+→
+
+**Decision**
+
+→
+
+**Implementation**
+
+→
+
+**Customer Follow-up**
+
+---
+
+# 118. CUSTOMER FEEDBACK TO OPERATIONS
+
+Repeated operational complaints:
+
+→ Operations improvement.
+
+---
+
+# 119. CUSTOMER FEEDBACK TO QUALITY
+
+Repeated product/service complaints:
+
+→ Quality investigation.
+
+---
+
+# 120. CUSTOMER FEEDBACK TO PARTNERS
+
+Partner-related complaints:
+
+→ Partner performance review.
+
+---
+
+# 121. CUSTOMER FEEDBACK TO MARKETING
+
+Misleading campaign/content complaints:
+
+→ Marketing/Content review.
+
+---
+
+# 122. CUSTOMER FEEDBACK TO LEGAL/COMPLIANCE
+
+Potential:
+
+- Privacy issue
+- Regulatory issue
+- Contract issue
+- Legal threat
+
+→ Appropriate escalation.
+
+---
+
+# 123. CUSTOMER EXPERIENCE AI ANALYTICS
+
+AI may:
+
+- Cluster complaints
+- Detect emerging issues
+- Summarize VOC
+- Identify repeat failures
+- Suggest root causes
+- Detect SLA risks
+- Suggest knowledge improvements
+- Recommend service recovery
+- Identify customer effort
+- Predict support demand
+
+AI conclusions must be presented as analytical signals, not unquestionable truth.
+
+---
+
+# 124. CUSTOMER EXPERIENCE PREDICTION
+
+Possible signals:
+
+- Churn risk
+- Repeat contact
+- Frustration
+- Service failure
+
+CRM owns customer health/churn relationship records.
+
+Support provides support-derived signals.
+
+---
+
+# 125. PRIVACY
+
+Protect:
+
+- Customer personal information
+- Payment references
+- Communication content
+- Support history
+- Complaint details
+- Safety reports
+- Fraud-related information
+- Sensitive customer information
+
+Use least privilege.
+
+---
+
+# 126. SUPPORT DATA SEGREGATION
+
+Separate:
+
+### Customer-visible
+
+Information safe for customer.
+
+### Agent-visible
+
+Operational support information.
+
+### Restricted
+
+Fraud, safety, legal, security, investigation data.
+
+### Administrative
+
+Configuration and audit data.
+
+---
+
+# 127. SECURITY
+
+Test:
+
+- Unauthorized case access
+- Cross-customer access
+- Cross-organization access
+- Direct URL access
+- API access
+- Search leakage
+- Notification leakage
+- AI leakage
+- Export leakage
+- Attachment leakage
+- Internal note leakage
+- Fraud case leakage
+- Safety case leakage
+
+---
+
+# 128. AUDIT
+
+Audit:
+
+- Case creation
+- Assignment
+- Reassignment
+- Priority change
+- Severity change
+- Status change
+- Escalation
+- Internal note
+- Customer communication
+- Refund request
+- Compensation
+- Resolution
+- Closure
+- Reopening
+- Export
+- Sensitive record access
+
+---
+
+# 129. DATA RETENTION
+
+Apply retention rules by:
+
+- Case type
+- Customer data sensitivity
+- Legal requirement
+- Safety
+- Fraud
+- Financial reference
+- Business policy
+
+Legal hold must override normal deletion where applicable.
+
+---
+
+# 130. SEARCH
+
+Search:
+
+- Case ID
+- Customer
+- Order
+- Booking
+- Service
+- Partner
+- Topic
+- Status
+- Agent
+- Queue
+- SLA
+- Complaint
+- Resolution
+
+Respect permissions.
+
+---
+
+# 131. GLOBAL SEARCH
+
+Global search may surface authorized support references.
+
+Never expose restricted case content through search previews.
+
+---
+
+# 132. NOTIFICATIONS
+
+Notify:
+
+- Customer
+- Agent
+- Supervisor
+- Partner
+- Internal team
+
+Use centralized Notifications/Communications.
+
+---
+
+# 133. CUSTOMER NOTIFICATION EVENTS
+
+Examples:
+
+- Case created
+- Case assigned
+- Update
+- Additional information required
+- Escalated
+- Resolved
+- Reopened
+- Refund status changed
+- Follow-up scheduled
+
+---
+
+# 134. ADMINISTRATION
+
+Configure:
+
+- Case types
+- Categories
+- Priorities
+- Severity
+- Queues
+- SLAs
+- Routing rules
+- Escalation
+- Dispositions
+- Resolution codes
+- Survey rules
+- Support hours
+- Playbooks
+- Templates
+- Compensation rules
+- Knowledge linking
+- Automation
+
+Global system configuration remains in Administration.
+
+---
+
+# 135. APPROVALS
+
+Use centralized approval engine for:
+
+- High-value compensation
+- Exceptional refund
+- Large goodwill credit
+- Policy exception
+- Sensitive customer resolution
+- Critical complaint closure
+- Mass customer recovery
+
+---
+
+# 136. FINANCIAL BOUNDARY
+
+Customer Support may initiate:
+
+- Refund request
+- Credit request
+- Compensation request
+- Payment investigation
+
+Finance owns:
+
+- Actual refund
+- Payment
+- Accounting
+- Revenue
+- Settlement
+- Financial posting
+
+Never mark:
+
+**Refund Requested**
+
+as:
+
+**Refund Completed**
+
+unless Finance/payment integration confirms it.
+
+---
+
+# 137. CUSTOMER EXPERIENCE EVENTS
+
+Support events such as:
+
+- case.created
+- case.assigned
+- case.escalated
+- case.updated
+- case.resolved
+- case.closed
+- case.reopened
+- complaint.created
+- complaint.escalated
+- complaint.resolved
+- recovery.created
+- recovery.completed
+- feedback.received
+- survey.sent
+- survey.completed
+- sla.warning
+- sla.breached
+- knowledge_gap.created
+
+Use event IDs and idempotency.
+
+---
+
+# 138. API DESIGN
+
+Create secure APIs for:
+
+- Cases
+- Queues
+- Assignments
+- Conversations references
+- Complaints
+- Escalations
+- SLA
+- Feedback
+- Surveys
+- Service recovery
+- Knowledge references
+- Customer support analytics
+
+---
+
+# 139. PERFORMANCE
+
+Optimize for:
+
+- High case volume
+- Large conversation history
+- Large customer base
+- Concurrent agents
+- Real-time queues
+- Search
+- Analytics
+
+Use:
+
+- Indexing
+- Pagination
+- Background jobs
+- Queues
+- Caching
+- Search indexes
+- Efficient case queries
+
+---
+
+# 140. RESPONSIVE DESIGN
+
+### Desktop
+
+Full support agent workspace.
+
+### Tablet
+
+Supervisor/agent support.
+
+### Mobile
+
+Support management, escalation, notifications and simplified case handling.
+
+---
+
+# 141. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible forms
+- High contrast
+- Clear status indicators
+- Accessible charts
+- Reduced motion
+
+---
+
+# 142. ERROR STATES
+
+Every important workflow must support:
+
+- Loading
+- Empty
+- Error
+- Retry
+- Permission denied
+- Offline
+- Partial data
+- Integration unavailable
+- Customer verification required
+
+---
+
+# 143. OFFLINE
+
+For mobile support where appropriate:
+
+- Cached assigned cases
+- Draft notes
+- Queued updates
+
+Never falsely show an update as synchronized if it has not reached the server.
+
+---
+
+# 144. DATA MODEL
+
+Create or integrate entities such as:
+
+- Case
+- CaseType
+- CaseCategory
+- CasePriority
+- CaseSeverity
+- CaseStatus
+- Queue
+- QueueMember
+- CaseAssignment
+- CaseTimeline
+- CaseNote
+- CustomerInteractionReference
+- Complaint
+- Escalation
+- SLA
+- SLAEvent
+- Resolution
+- Disposition
+- ResolutionCode
+- ServiceRecovery
+- CompensationRequest
+- Feedback
+- Survey
+- SurveyResponse
+- VoiceOfCustomerTheme
+- KnowledgeGap
+- SupportPlaybook
+- SupportMacro
+- SupportTask
+- CaseLink
+- CaseAttachment
+- CustomerConfirmation
+- CustomerFollowUp
+- SupportQAReview
+- AgentCoaching
+- SupportMetric
+
+Reuse existing:
+
+- Customer
+- Employee
+- Organization
+- Communication
+- Order
+- Booking
+- Service
+- Partner
+- Product
+- Payment
+- Finance
+- Loyalty
+- Quality
+- Trust/Safety
+- Documents
+- Knowledge
+- Audit
+
+---
+
+# 145. SOURCE-OF-TRUTH MODEL
+
+### CRM
+
+→ Customer identity, relationship, lifecycle, segmentation, health.
+
+### Customer Experience & Support
+
+→ **Cases, complaints, support workflows, customer issue resolution, service recovery, support feedback, support experience.**
+
+### Communications
+
+→ Calls, messages, emails, delivery.
+
+### Sales & Commerce
+
+→ Products, pricing, orders, commercial transactions.
+
+### Bookings
+
+→ Reservations and appointments.
+
+### Services
+
+→ Service definitions.
+
+### Finance
+
+→ Accounting, payments, refunds, settlement.
+
+### Loyalty
+
+→ Points, tiers, rewards, loyalty ledger.
+
+### Quality
+
+→ Quality investigation and CAPA.
+
+### Trust, Safety & Fraud
+
+→ Fraud/safety/trust investigation.
+
+### Partners & Suppliers
+
+→ External organization relationships.
+
+### Documents & Knowledge
+
+→ Official knowledge and documents.
+
+### Marketing
+
+→ Marketing campaigns.
+
+### Analytics & BI
+
+→ Certified analytics and KPIs.
+
+---
+
+# 146. CRITICAL BUSINESS RULES
+
+1. Customer Support ≠ CRM.
+2. Customer Support ≠ Communications.
+3. Customer Support ≠ Finance.
+4. Customer Support ≠ Orders.
+5. Customer Support ≠ Bookings.
+6. Customer Support ≠ Services.
+7. Customer Support ≠ Trust & Safety.
+8. Customer Support ≠ Quality.
+9. A case ≠ an order.
+10. A case ≠ a booking.
+11. A case ≠ a payment.
+12. A complaint ≠ proof of wrongdoing.
+13. A customer allegation ≠ confirmed fact.
+14. A fraud report ≠ confirmed fraud.
+15. A safety report ≠ confirmed incident.
+16. A refund request ≠ completed refund.
+17. A compensation request ≠ approved compensation.
+18. A customer rating ≠ complete service-quality measurement.
+19. A negative review ≠ fake review automatically.
+20. AI recommendation ≠ authorized action.
+21. Support must not bypass identity verification.
+22. Support must not bypass fraud controls.
+23. Support must not bypass safety controls.
+24. Support must not modify accounting directly.
+25. Internal notes must never leak to customers.
+26. Restricted investigation information must not leak to normal support users.
+27. Critical safety/legal/security cases require appropriate escalation.
+28. Cases must preserve historical audit trails.
+29. Reopened cases must retain previous resolution history.
+30. Duplicate cases must be linked/merged carefully.
+31. Customer experience metrics must not be gamed by premature closure.
+32. Short handling time does not automatically mean good support.
+33. High CSAT does not automatically mean low operational failure.
+34. Low CSAT does not automatically prove agent misconduct.
+35. Customer feedback should drive improvement, not simply reporting.
+36. Support may orchestrate action but the specialized module remains source of truth for the underlying transaction.
+37. Click remains a mediator/platform unless a specific business relationship says otherwise.
+38. Partner ≠ Employee.
+39. Partner ≠ Supplier.
+40. Customer payment value ≠ Click revenue.
+
+---
+
+# 147. END-TO-END EXAMPLE — ORDER ISSUE
+
+**Customer**
+
+→
+
+**Support Request**
+
+→
+
+**Customer Verification**
+
+→
+
+**Case**
+
+→
+
+**Order Reference**
+
+→
+
+**Issue Investigation**
+
+→
+
+**Operations/Partner/Delivery**
+
+→
+
+**Resolution**
+
+→
+
+**Refund/Replacement Request if applicable**
+
+→
+
+**Finance/Commerce Action**
+
+→
+
+**Customer Notification**
+
+→
+
+**Feedback**
+
+→
+
+**Root Cause**
+
+→
+
+**Improvement**
+
+---
+
+# 148. END-TO-END EXAMPLE — BOOKING FAILURE
+
+**Customer**
+
+→
+
+**Support Case**
+
+→
+
+**Booking Reference**
+
+→
+
+**Provider Investigation**
+
+→
+
+**Reschedule / Recovery**
+
+→
+
+**Booking Update**
+
+→
+
+**Compensation Request if applicable**
+
+→
+
+**Customer Confirmation**
+
+→
+
+**Feedback**
+
+---
+
+# 149. END-TO-END EXAMPLE — SAFETY REPORT
+
+**Customer**
+
+→
+
+**Support Contact**
+
+→
+
+**Identity Verification**
+
+→
+
+**Safety Report**
+
+→
+
+**Trust & Safety Case**
+
+→
+
+**Immediate Protection**
+
+→
+
+**Investigation**
+
+→
+
+**Resolution**
+
+→
+
+**Customer Follow-up**
+
+Support coordinates the customer experience; Trust & Safety owns the safety investigation.
+
+---
+
+# 150. END-TO-END EXAMPLE — SERVICE FAILURE
+
+**Customer**
+
+→
+
+**Support Case**
+
+→
+
+**Service Reference**
+
+→
+
+**Field Workforce / Partner**
+
+→
+
+**Investigation**
+
+→
+
+**Quality Review if required**
+
+→
+
+**Service Recovery**
+
+→
+
+**Rework / Rebooking / Refund**
+
+→
+
+**Customer Confirmation**
+
+→
+
+**Root Cause**
+
+→
+
+**Improvement**
+
+---
+
+# 151. END-TO-END EXAMPLE — MAJOR INCIDENT
+
+**System/Operations Incident**
+
+→
+
+**Affected Customer Identification**
+
+→
+
+**Parent Incident**
+
+→
+
+**Linked Customer Cases**
+
+→
+
+**Approved Communication**
+
+→
+
+**Support Playbook**
+
+→
+
+**Resolution**
+
+→
+
+**Service Recovery**
+
+→
+
+**Post-Incident Review**
+
+---
+
+# 152. SEED DATA
+
+Create realistic synthetic development data:
+
+- 100+ customers
+- 200+ cases
+- 20+ categories
+- 10+ queues
+- 20+ agents
+- 50+ escalations
+- 50+ complaints
+- 50+ feedback records
+- 30+ surveys
+- 20+ service recovery cases
+- 30+ SLA events
+- 20+ knowledge gaps
+- 20+ support playbooks
+- 50+ case links
+
+Use clearly synthetic development data.
+
+---
+
+# 153. ACCEPTANCE TESTS
+
+### Test 1
+
+Customer creates a case:
+
+→ Correct queue assignment.
+
+### Test 2
+
+Sensitive request:
+
+→ Customer verification required.
+
+### Test 3
+
+Critical safety report:
+
+→ Trust & Safety escalation.
+
+### Test 4
+
+Refund request:
+
+→ Finance workflow, not direct accounting change.
+
+### Test 5
+
+Duplicate case:
+
+→ Link/merge without losing history.
+
+### Test 6
+
+Customer responds to closed case:
+
+→ Reopen according to policy.
+
+### Test 7
+
+SLA nearing breach:
+
+→ Escalation/alert.
+
+### Test 8
+
+Agent accesses another customer's case:
+
+→ Blocked unless authorized.
+
+### Test 9
+
+Internal note:
+
+→ Never visible to customer.
+
+### Test 10
+
+AI response:
+
+→ Draft only unless policy explicitly allows automated low-risk response.
+
+### Test 11
+
+Customer requests fraud investigation:
+
+→ Appropriate Trust & Safety/Fraud linkage.
+
+### Test 12
+
+Repeated complaint:
+
+→ Voice of Customer theme detection.
+
+### Test 13
+
+Major incident:
+
+→ Parent incident with linked customer cases.
+
+### Test 14
+
+Support agent requests compensation:
+
+→ Approval workflow if threshold requires.
+
+### Test 15
+
+Customer case contains restricted safety information:
+
+→ Normal support users cannot access restricted investigation details.
+
+---
+
+# 154. FINAL CUSTOMER EXPERIENCE ARCHITECTURE
+
+## CUSTOMER
+
+**IDENTIFY**
+
+→
+
+**CONTACT**
+
+→
+
+**UNDERSTAND**
+
+→
+
+**TRIAGE**
+
+→
+
+**ASSIGN**
+
+→
+
+**INVESTIGATE**
+
+→
+
+**ACT**
+
+→
+
+**RESOLVE**
+
+→
+
+**CONFIRM**
+
+→
+
+**FOLLOW UP**
+
+→
+
+**MEASURE**
+
+→
+
+**IMPROVE**
+
+## SUPPORT
+
+**CASE**
+
+→
+
+**QUEUE**
+
+→
+
+**OWNER**
+
+→
+
+**SLA**
+
+→
+
+**ACTION**
+
+→
+
+**ESCALATION**
+
+→
+
+**RESOLUTION**
+
+→
+
+**CLOSURE**
+
+## EXPERIENCE
+
+**FEEDBACK**
+
+→
+
+**VOICE OF CUSTOMER**
+
+→
+
+**THEME**
+
+→
+
+**ROOT CAUSE**
+
+→
+
+**ACTION**
+
+→
+
+**OUTCOME**
+
+→
+
+**CONTINUOUS IMPROVEMENT**
+
+---
+
+# 155. FINAL CLICK CUSTOMER EXPERIENCE MODEL
+
+**CUSTOMER**
+
+→
+
+**CUSTOMER 360**
+
+→
+
+**CONTACT**
+
+→
+
+**CASE**
+
+→
+
+**CONTEXT**
+
+→
+
+**TRIAGE**
+
+→
+
+**SUPPORT**
+
+→
+
+**ESCALATION**
+
+→
+
+**RESOLUTION**
+
+→
+
+**SERVICE RECOVERY**
+
+→
+
+**CUSTOMER CONFIRMATION**
+
+→
+
+**FEEDBACK**
+
+→
+
+**VOICE OF CUSTOMER**
+
+→
+
+**ROOT CAUSE**
+
+→
+
+**BUSINESS IMPROVEMENT**
+
+---
+
+# 156. FINAL PRINCIPLE
+
+**CUSTOMER EXPERIENCE & SUPPORT = CLICK'S CUSTOMER CARE, ISSUE RESOLUTION, SERVICE RECOVERY AND EXPERIENCE IMPROVEMENT LAYER.**
+
+It should answer:
+
+> **What does the customer need?**
+
+> **What happened?**
+
+> **What is the customer trying to accomplish?**
+
+> **Who owns the issue?**
+
+> **What is blocking resolution?**
+
+> **What action is required?**
+
+> **Is the customer protected?**
+
+> **Was the issue actually resolved?**
+
+> **Did the customer confirm the outcome?**
+
+> **Why did the issue happen?**
+
+> **How do we prevent it from happening again?**
+
+The architecture must remain:
+
+**CUSTOMER → CONTACT → CASE → CONTEXT → TRIAGE → ASSIGN → INVESTIGATE → RESOLVE → RECOVER → CONFIRM → FEEDBACK → ROOT CAUSE → IMPROVE**
+
+### FINAL CLICK RULE
+
+**CRM = WHO THE CUSTOMER IS AND OUR RELATIONSHIP**
+
+**CUSTOMER EXPERIENCE & SUPPORT = WHAT THE CUSTOMER NEEDS AND HOW CLICK RESOLVES IT**
+
+**COMMUNICATIONS = HOW THE COMMUNICATION IS DELIVERED**
+
+**SALES & COMMERCE = WHAT WAS SOLD**
+
+**ORDERS = WHAT WAS ORDERED/EXECUTED**
+
+**BOOKINGS = WHAT WAS RESERVED**
+
+**SERVICES = WHAT SERVICE EXISTS**
+
+**FINANCE = WHAT THE OFFICIAL FINANCIAL IMPACT IS**
+
+**QUALITY = WHETHER QUALITY REQUIREMENTS WERE MET**
+
+**TRUST, SAFETY & FRAUD = WHETHER TRUST/SAFETY/FRAUD RISK EXISTS**
+
+**LOYALTY = POINTS, TIERS AND REWARDS**
+
+**MARKETING = HOW CUSTOMERS ARE ACQUIRED AND ENGAGED**
+
+**ANALYTICS & BI = WHAT THE BUSINESS LEARNS**
+
+**CUSTOMER EXPERIENCE & SUPPORT = HOW CLICK CARES FOR THE CUSTOMER, RESOLVES PROBLEMS, RECOVERS FAILED EXPERIENCES, AND TURNS CUSTOMER FEEDBACK INTO IMPROVEMENT**
+
+**CONTACT → UNDERSTAND → RESOLVE → RECOVER → LEARN → IMPROVE**

@@ -1,0 +1,2753 @@
+# BUSINESS OS — CONTENT & MEDIA
+## Complete Production-Ready Enterprise Module
+
+Build the **Content & Media** module inside Click Business OS as a complete, production-ready enterprise content and media management system.
+
+This must NOT be a simple file manager, image gallery, CMS page, or social-media content scheduler.
+
+It must become the central enterprise layer for creating, managing, organizing, reviewing, approving, versioning, governing, distributing, and measuring Click's:
+
+- Written content
+- Images
+- Graphics
+- Videos
+- Audio
+- Documents used as content
+- Brand assets
+- Marketing assets
+- Product/service media
+- Educational content
+- Editorial content
+- Corporate content
+- Campaign assets
+- Social media assets
+- Website content
+- App content
+- Location content
+- Partner content
+- Creator content
+- Event media
+- Training media
+- Knowledge media
+- User-generated content where permitted
+- Rich media packages
+- Reusable content components
+
+The module must integrate with the existing Click Business OS and must NOT duplicate:
+
+- Document & Knowledge management
+- Social Media & Digital Presence
+- Marketing
+- CRM
+- Customer & Partner Communications
+- Customer Support
+- Product/Catalog systems
+- Partners & Suppliers
+- Projects & Work Management
+- Analytics & BI
+- AI & Automation
+- Identity & Permissions
+- Audit
+- File storage infrastructure
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing any code, thoroughly inspect:
+
+- Frontend architecture
+- Backend architecture
+- Database
+- Routing
+- Authentication
+- Identity
+- Organizations
+- Users
+- Employees
+- Customers
+- Partners
+- Suppliers
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Communications
+- Marketing
+- Social Media & Digital Presence
+- CRM
+- Customer Support
+- Product/Catalog
+- Partners & Suppliers
+- Projects
+- Documents & Knowledge
+- Analytics & BI
+- AI
+- Automation
+- Audit
+- Search
+- File storage
+- Media storage
+- Upload systems
+- Image processing
+- Video processing
+- Existing CMS
+- Existing reusable components
+- Design system
+- API layer
+- Background jobs
+- Queues
+- CDN/storage integrations
+- Existing integrations
+
+Reuse existing infrastructure.
+
+Do NOT create another:
+
+- Authentication system
+- User system
+- Organization system
+- Permission system
+- Approval engine
+- Workflow engine
+- Notification system
+- Audit system
+- Search system
+- File storage system
+- Analytics system
+- AI system
+
+If an existing media/file system already exists, extend it rather than replacing it.
+
+---
+
+# 2. CORE PURPOSE
+
+Content & Media answers:
+
+> **What content and media does Click own or have permission to use, where did it come from, who created it, what rights apply, what version is approved, where can it be used, where has it been published, and how is it performing?**
+
+It should provide a centralized lifecycle:
+
+**IDEA → BRIEF → CREATE → UPLOAD → EDIT → REVIEW → RIGHTS CHECK → APPROVAL → VERSION → PACKAGE → DISTRIBUTE → PUBLISH → MONITOR → ARCHIVE → RETIRE**
+
+---
+
+# 3. SOURCE-OF-TRUTH BOUNDARY
+
+### Content & Media owns:
+
+- Content records
+- Media assets
+- Asset metadata
+- Content briefs
+- Content production
+- Editorial workflows
+- Media versions
+- Asset relationships
+- Rights/licensing metadata
+- Usage restrictions
+- Content approvals
+- Content packages
+- Content distribution records
+- Content lifecycle
+- Media quality
+- Content governance
+- Content library
+- Editorial calendar
+- Content performance references
+
+### Documents & Knowledge owns:
+
+- Enterprise documents
+- Knowledge articles
+- Policies
+- SOPs
+- Official knowledge records
+- Document lifecycle
+
+Content & Media can reference documents and knowledge records but should not duplicate them.
+
+### Marketing owns:
+
+- Marketing strategy
+- Campaign master
+- Audience
+- Marketing budget
+- Marketing attribution
+
+Content & Media creates and manages the content used by campaigns.
+
+### Social Media & Digital Presence owns:
+
+- Social accounts
+- Social publishing
+- Social engagement
+- Social listening
+- Social reputation
+
+Content & Media supplies approved content/assets to Social Media & Presence.
+
+### Product/Catalog owns:
+
+- Product/service master
+- Product attributes
+- Product pricing
+- Product categories
+
+Content & Media stores media associated with those products/services.
+
+### CRM owns:
+
+- Customer relationship
+
+### Customer Support owns:
+
+- Support cases
+
+### Partners & Suppliers owns:
+
+- Partner/supplier relationships
+
+### Analytics & BI owns:
+
+- Certified enterprise metrics
+- Analytical models
+- Enterprise reporting
+
+Content & Media supplies governed content/media analytics data.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create this navigation:
+
+## Content Home
+
+- Content Command Center
+- Content Pulse
+- Production Queue
+- Review Queue
+- Approval Queue
+- Publishing Overview
+- Content Health
+- Media Health
+
+## Content Planning
+
+- Ideas
+- Content Briefs
+- Editorial Calendar
+- Content Plans
+- Content Series
+- Themes
+- Campaign Content
+
+## Content Library
+
+- All Content
+- Articles
+- Posts
+- Pages
+- Stories
+- Guides
+- Announcements
+- Educational Content
+- Corporate Content
+- Product Content
+- Service Content
+- Location Content
+- Partner Content
+- Event Content
+
+## Media Library
+
+- All Media
+- Images
+- Videos
+- Audio
+- Graphics
+- Illustrations
+- Logos
+- Brand Assets
+- Product Media
+- Service Media
+- Event Media
+- Creator Media
+- User-Generated Media
+
+## Production
+
+- Drafts
+- In Production
+- Editing
+- Review
+- Revisions
+- Approved
+- Scheduled
+- Published
+- Archived
+- Retired
+
+## Rights & Governance
+
+- Ownership
+- Licenses
+- Usage Rights
+- Releases
+- Expiry
+- Restrictions
+- Copyright
+- Attribution
+- Brand Compliance
+- Content Policies
+
+## Distribution
+
+- Website
+- Customer App
+- Partner App
+- Social
+- Email
+- Notifications
+- Campaigns
+- Internal
+- Partner Channels
+- External Channels
+
+## Performance
+
+- Content Analytics
+- Media Analytics
+- Engagement
+- Distribution
+- Performance
+- Content Effectiveness
+- Asset Usage
+- Search Performance
+
+## Administration
+
+- Content Types
+- Metadata
+- Templates
+- Workflows
+- Approval Rules
+- Rights Rules
+- Retention
+- Storage
+- Media Processing
+- Integrations
+- Permissions
+- Audit
+- Settings
+
+---
+
+# 5. CONTENT COMMAND CENTER
+
+Create an enterprise content dashboard.
+
+### Content Pulse
+
+Show:
+
+- Total active content
+- Content in production
+- Awaiting review
+- Awaiting approval
+- Scheduled
+- Published
+- Expiring content
+- Expiring licenses
+- Missing metadata
+- Rights issues
+- Failed processing
+- Failed distribution
+- Content requiring update
+- Outdated content
+
+### Media Pulse
+
+Show:
+
+- Total assets
+- Images
+- Videos
+- Audio
+- Graphics
+- Large files
+- Processing failures
+- Duplicate assets
+- Unused assets
+- Expiring assets
+- Restricted assets
+
+### Attention Required
+
+Examples:
+
+- License expiring
+- Talent release expiring
+- Content approval overdue
+- Missing attribution
+- Broken media
+- Unsupported format
+- Duplicate asset
+- Outdated content
+- Incorrect brand asset
+- Restricted usage
+- Publishing failure
+
+---
+
+# 6. CONTENT OBJECT
+
+Every content record should support:
+
+- Content ID
+- Title
+- Content type
+- Description
+- Purpose
+- Business owner
+- Content owner
+- Creator
+- Reviewer
+- Approver
+- Organization
+- Business unit
+- Brand
+- Region
+- Language
+- Audience reference
+- Campaign reference
+- Project reference
+- Related product/service
+- Related location
+- Related partner
+- Status
+- Version
+- Effective date
+- Expiry date
+- Tags
+- Topics
+- Keywords
+- Media
+- Rights
+- Distribution channels
+- Publication status
+- Performance
+- Audit history
+
+---
+
+# 7. CONTENT TYPES
+
+Support configurable content types.
+
+Examples:
+
+### Editorial
+
+- Article
+- News
+- Announcement
+- Story
+- Interview
+- Opinion
+- Editorial
+
+### Educational
+
+- Guide
+- Tutorial
+- Course content
+- Lesson
+- Explainer
+- FAQ
+- How-to
+
+### Commercial
+
+- Product content
+- Service content
+- Offer content
+- Promotional content
+- Landing page
+- Campaign content
+
+### Corporate
+
+- Company announcement
+- Investor content
+- Corporate profile
+- Executive content
+- Press material
+- Event material
+
+### Operational
+
+- Internal announcement
+- Partner communication asset
+- Training content
+- SOP-related content reference
+
+### Community
+
+- Community story
+- User story
+- Event content
+- Creator content
+- Partner story
+
+---
+
+# 8. MEDIA TYPES
+
+Support:
+
+- JPEG
+- PNG
+- WebP
+- SVG where appropriate
+- GIF where appropriate
+- MP4
+- WebM where supported
+- MOV where supported
+- MP3
+- WAV
+- Other approved formats
+
+Do not blindly accept every file type.
+
+Use secure validation.
+
+---
+
+# 9. MEDIA ASSET OBJECT
+
+Each media asset should contain:
+
+- Asset ID
+- Filename
+- Title
+- Description
+- Type
+- MIME type
+- File size
+- Dimensions
+- Duration
+- Resolution
+- Aspect ratio
+- Color/profile metadata where useful
+- Creator
+- Owner
+- Source
+- Upload date
+- Version
+- Rights status
+- License
+- Attribution
+- Expiry
+- Restrictions
+- Tags
+- Keywords
+- Related content
+- Related product
+- Related service
+- Related campaign
+- Related location
+- Related partner
+- Usage count
+- Status
+- Storage location/reference
+- Processing status
+- Security scan status
+
+---
+
+# 10. MEDIA PROCESSING
+
+For uploaded media, support:
+
+Upload
+
+→ Validation
+
+→ Security scan
+
+→ Metadata extraction
+
+→ Processing
+
+→ Thumbnail/preview
+
+→ Optimization
+
+→ Storage
+
+→ Indexing
+
+→ Available
+
+Where video/audio processing is required, use background jobs.
+
+Do not block the entire UI while large media is processing.
+
+---
+
+# 11. MEDIA VARIANTS
+
+Support derived variants where appropriate:
+
+- Thumbnail
+- Preview
+- Web-optimized
+- Mobile version
+- Desktop version
+- Social version
+- High-resolution original
+- Streaming version
+- Different aspect ratios
+
+Preserve the original.
+
+Do not destroy the source asset when generating variants.
+
+---
+
+# 12. ORIGINAL VS DERIVED ASSET
+
+Clearly distinguish:
+
+**Original**
+
+from:
+
+**Derived Variant**
+
+and:
+
+**Edited Version**
+
+Maintain relationships between them.
+
+This is important for rights and audit.
+
+---
+
+# 13. CONTENT VERSION CONTROL
+
+Every significant content change should create a version.
+
+Track:
+
+- Version
+- Author
+- Timestamp
+- Changes
+- Reason
+- Approval
+- Previous version
+- Current version
+- Published version
+
+Support:
+
+- Compare versions
+- Restore version where permitted
+- View history
+- Rollback
+
+Never silently overwrite approved historical content.
+
+---
+
+# 14. CONTENT LIFECYCLE
+
+Use:
+
+**Idea**
+
+→ Brief
+
+→ Draft
+
+→ In Production
+
+→ Review
+
+→ Revision Required
+
+→ Approval
+
+→ Approved
+
+→ Scheduled
+
+→ Published
+
+→ Monitoring
+
+→ Archived
+
+→ Retired
+
+Support:
+
+- Rejected
+- Cancelled
+- Expired
+- Suspended
+
+---
+
+# 15. CONTENT BRIEFS
+
+Create a structured brief system.
+
+A brief should contain:
+
+- Objective
+- Audience
+- Topic
+- Business purpose
+- Key message
+- Tone
+- Format
+- Platform
+- Required assets
+- CTA
+- Keywords
+- Deadline
+- Owner
+- Approver
+- Campaign reference
+- Brand
+- Legal/compliance requirements
+- Required disclosures
+- Success criteria
+
+---
+
+# 16. CONTENT IDEAS
+
+Create an idea backlog.
+
+Each idea:
+
+- Idea ID
+- Title
+- Description
+- Source
+- Creator
+- Theme
+- Audience
+- Business objective
+- Priority
+- Related campaign
+- Related product/service
+- Estimated effort
+- Status
+
+Statuses:
+
+- New
+- Under Review
+- Accepted
+- Planned
+- In Production
+- Rejected
+- Archived
+
+---
+
+# 17. EDITORIAL CALENDAR
+
+Create:
+
+- Monthly view
+- Weekly view
+- Daily view
+- List view
+- Calendar by platform
+- Calendar by business unit
+- Calendar by campaign
+- Calendar by content owner
+
+Display:
+
+- Draft
+- Review
+- Approval
+- Scheduled
+- Published
+- Expiring
+
+Detect:
+
+- Content conflicts
+- Duplicate themes
+- Audience saturation
+- Missing content
+- Deadline conflicts
+
+---
+
+# 18. CONTENT SERIES
+
+Support recurring content series.
+
+Examples:
+
+- Weekly Click Tips
+- Partner Spotlight
+- Customer Story
+- Product Education
+- Local Business Story
+- Community Story
+- Founder/Executive Series
+
+A series should contain:
+
+- Series ID
+- Name
+- Purpose
+- Owner
+- Schedule
+- Content template
+- Brand
+- Audience
+- Episodes/items
+- Performance
+
+---
+
+# 19. CONTENT TEMPLATES
+
+Support reusable templates:
+
+- Article
+- Announcement
+- Social caption
+- Video script
+- Product description
+- Service description
+- Email content
+- Landing page
+- Partner story
+- Customer story
+- Event announcement
+
+Templates must support versioning and approval.
+
+---
+
+# 20. CONTENT PRODUCTION WORKSPACE
+
+Create a production workspace.
+
+Show:
+
+- Brief
+- Requirements
+- Content draft
+- Assets
+- Tasks
+- Comments
+- Review
+- Approvals
+- Versions
+- Rights
+- Distribution
+- Performance
+
+Do not create another project management system.
+
+Use Projects & Work Management for complex project/task governance.
+
+Content production can create/link tasks.
+
+---
+
+# 21. COLLABORATION
+
+Support:
+
+- Comments
+- Mentions
+- Review requests
+- Approval requests
+- Revision requests
+- Internal notes
+- Version discussion
+
+Clearly separate:
+
+**Internal Comment**
+
+from:
+
+**Published Content**
+
+---
+
+# 22. CONTENT REVIEW
+
+Review should support:
+
+- Editorial review
+- Brand review
+- Legal review where required
+- Compliance review where required
+- Product/service accuracy review
+- Localization review
+- Accessibility review
+- Technical review
+
+Reviewers should be configurable based on content type.
+
+---
+
+# 23. APPROVAL
+
+Use the existing centralized approval engine.
+
+Example:
+
+Draft
+
+→ Editorial Review
+
+→ Brand Review
+
+→ Legal/Compliance if required
+
+→ Business Owner Approval
+
+→ Approved
+
+→ Distribution
+
+Do not build another approval engine.
+
+---
+
+# 24. CONTENT QUALITY CONTROL
+
+Check:
+
+- Spelling
+- Grammar
+- Required metadata
+- Brand consistency
+- Broken links
+- Missing images
+- Accessibility
+- Missing alt text
+- Copyright status
+- License
+- Attribution
+- Expiry
+- Unsupported claims
+- Required disclosures
+
+AI can assist but must not be treated as definitive legal/compliance approval.
+
+---
+
+# 25. RIGHTS & LICENSING
+
+This is a critical part of the module.
+
+Track:
+
+- Ownership
+- Copyright status
+- License type
+- License provider
+- License ID
+- Start date
+- Expiry date
+- Territory
+- Allowed channels
+- Allowed purposes
+- Commercial/non-commercial
+- Attribution requirement
+- Modification rights
+- Redistribution rights
+- Exclusivity where applicable
+- Restrictions
+
+---
+
+# 26. TALENT / MODEL RELEASES
+
+For photos/videos containing identifiable people where applicable, support:
+
+- Release record
+- Person reference where appropriately stored
+- Consent/release status
+- Usage scope
+- Territory
+- Expiry
+- Restrictions
+
+Do not assume every photograph has unrestricted usage rights.
+
+---
+
+# 27. MUSIC / AUDIO RIGHTS
+
+Track:
+
+- Music source
+- License
+- Rights scope
+- Platform restrictions
+- Territory
+- Expiry
+- Attribution
+- Usage limitations
+
+Prevent publication of assets whose rights have expired where rules require blocking.
+
+---
+
+# 28. THIRD-PARTY ASSET RIGHTS
+
+For externally sourced:
+
+- Images
+- Videos
+- Fonts
+- Music
+- Icons
+- Graphics
+- Templates
+
+Track provenance and license.
+
+Do not assume internet availability means commercial usage rights.
+
+---
+
+# 29. RIGHTS ALERTS
+
+Alert when:
+
+- License expiring
+- Release expiring
+- Attribution missing
+- Usage exceeds scope
+- Restricted channel
+- Restricted territory
+- Asset retired
+- Ownership unclear
+
+---
+
+# 30. CONTENT EXPIRY
+
+Content may have an expiry date.
+
+Examples:
+
+- Temporary offer
+- Event
+- Campaign
+- Seasonal content
+- Temporary announcement
+- Expiring legal statement
+
+At expiry:
+
+- Alert owner
+- Mark expired
+- Prevent new distribution where configured
+- Identify published copies
+- Require review
+
+Do not automatically delete historical content.
+
+---
+
+# 31. CONTENT RETIREMENT
+
+Retirement workflow:
+
+Active
+
+→ Review
+
+→ Retire
+
+→ Archive
+
+→ Retain according to policy
+
+Maintain historical records.
+
+---
+
+# 32. CONTENT DISTRIBUTION
+
+Create a distribution layer.
+
+Content may be distributed to:
+
+- Website
+- Customer App
+- Partner App
+- Social Media
+- Email
+- Push notifications
+- Marketing campaigns
+- Partner portals
+- Internal channels
+- External approved channels
+
+Distribution should create a traceable record.
+
+---
+
+# 33. DISTRIBUTION PACKAGE
+
+A content package can include:
+
+- Content
+- Images
+- Video
+- Audio
+- Captions
+- Metadata
+- CTA
+- Links
+- Localization
+- Platform-specific variants
+
+Example:
+
+One campaign asset
+
+→ Website package
+
+→ Customer App package
+
+→ Social package
+
+→ Email package
+
+---
+
+# 34. SOCIAL MEDIA INTEGRATION
+
+Social Media & Digital Presence remains the source of truth for:
+
+- Social accounts
+- Social publishing
+- Social engagement
+
+Content & Media supplies approved:
+
+- Content
+- Captions
+- Images
+- Videos
+- Graphics
+- Platform variants
+
+Flow:
+
+**Content & Media**
+
+→ Approved Asset
+
+→ Social Media & Presence
+
+→ Platform Publication
+
+→ Engagement
+
+→ Analytics
+
+Do not duplicate social accounts.
+
+---
+
+# 35. WEBSITE / APP CONTENT
+
+Support structured content for:
+
+- Website pages
+- Customer app sections
+- Partner app sections
+- Banners
+- Cards
+- Announcements
+- Promotional blocks
+- Educational sections
+- Help content
+- Campaign landing pages
+
+Do not create a second website/app CMS if one already exists.
+
+Extend the existing system where possible.
+
+---
+
+# 36. CONTENT COMPONENTS
+
+Support reusable components:
+
+- Hero
+- Banner
+- Card
+- Carousel
+- Video block
+- Image block
+- CTA
+- Quote
+- FAQ
+- Table
+- Announcement
+- Product block
+- Service block
+- Partner block
+- Location block
+
+Components should support approved data sources.
+
+---
+
+# 37. STRUCTURED CONTENT
+
+Separate:
+
+**Content**
+
+from:
+
+**Presentation**
+
+This allows the same content to be used across:
+
+- Website
+- Customer App
+- Partner App
+- Social
+- Email
+- Other channels
+
+Do not hard-code content directly into individual pages when reusable structured content is appropriate.
+
+---
+
+# 38. LOCALIZATION
+
+Support multilingual content.
+
+Each content item may have:
+
+- Base language
+- Translation
+- Translator
+- Review
+- Approval
+- Publication status
+
+Do not overwrite the original language.
+
+Track translation versions separately.
+
+---
+
+# 39. LANGUAGE WORKFLOW
+
+Original
+
+→ Translation Required
+
+→ Translation
+
+→ Language Review
+
+→ Approval
+
+→ Publish
+
+Support Click's configured languages.
+
+AI translation may assist but important content should remain reviewable.
+
+---
+
+# 40. ACCESSIBILITY
+
+Content should support:
+
+- Alt text
+- Captions
+- Transcripts
+- Audio descriptions where appropriate
+- Accessible headings
+- Accessible links
+- Readable contrast
+- Keyboard-friendly content
+
+Do not treat accessibility as optional metadata.
+
+---
+
+# 41. VIDEO MANAGEMENT
+
+Support:
+
+- Video upload
+- Metadata
+- Thumbnail
+- Duration
+- Resolution
+- Aspect ratio
+- Captions
+- Transcript
+- Chapters
+- Versioning
+- Rights
+- Distribution
+- Performance
+
+Video processing should happen asynchronously.
+
+---
+
+# 42. AUDIO MANAGEMENT
+
+Support:
+
+- Audio upload
+- Metadata
+- Transcript
+- Duration
+- Speaker/reference metadata where appropriate
+- Rights
+- Distribution
+- Versioning
+
+---
+
+# 43. IMAGE MANAGEMENT
+
+Support:
+
+- Original
+- Preview
+- Thumbnail
+- Variants
+- Dimensions
+- Alt text
+- Caption
+- Rights
+- Attribution
+- Tags
+- Usage
+
+---
+
+# 44. DUPLICATE DETECTION
+
+Detect likely duplicate:
+
+- Images
+- Videos
+- Audio
+- Documents
+- Content
+
+Use hashes and metadata where appropriate.
+
+Do not automatically delete duplicates.
+
+Allow users to review:
+
+- Exact duplicate
+- Similar asset
+- Related version
+
+---
+
+# 45. ASSET RELATIONSHIPS
+
+An asset may be associated with:
+
+- Content
+- Product
+- Service
+- Campaign
+- Partner
+- Location
+- Project
+- Event
+- Social post
+- Website page
+- App screen
+
+Show:
+
+**Where is this asset being used?**
+
+This is critical for safe retirement.
+
+---
+
+# 46. USAGE IMPACT ANALYSIS
+
+Before retiring or deleting an asset, show:
+
+- Published content
+- Social posts
+- Website pages
+- App screens
+- Campaigns
+- Emails
+- Partner content
+- Locations
+- Other dependencies
+
+Do not allow deletion of critical assets without appropriate authorization.
+
+---
+
+# 47. MEDIA SEARCH
+
+Search by:
+
+- Title
+- Filename
+- Content type
+- Media type
+- Tag
+- Keyword
+- Campaign
+- Product
+- Service
+- Partner
+- Location
+- Creator
+- Owner
+- License
+- Rights
+- Date
+- Status
+- Language
+
+Use centralized search where available.
+
+---
+
+# 48. CONTENT TAXONOMY
+
+Create controlled:
+
+- Categories
+- Topics
+- Tags
+- Keywords
+- Content types
+- Audience references
+- Business areas
+- Brands
+- Regions
+- Languages
+
+Avoid uncontrolled tag explosion.
+
+Support taxonomy governance.
+
+---
+
+# 49. CONTENT METADATA
+
+Required metadata should vary by content type.
+
+Example:
+
+Video:
+
+- Title
+- Description
+- Duration
+- Language
+- Creator
+- Rights
+- Thumbnail
+- Transcript
+
+Image:
+
+- Title
+- Description
+- Alt text
+- Rights
+- Attribution
+- Creator
+
+Article:
+
+- Title
+- Summary
+- Author
+- Category
+- Language
+- Publication date
+- Expiry
+- SEO metadata where applicable
+
+---
+
+# 50. SEO CONTENT
+
+Where website content supports SEO, manage:
+
+- Meta title
+- Meta description
+- Canonical reference
+- Slug
+- Structured content
+- Keywords where appropriate
+- Open Graph metadata
+- Social preview
+- Search preview
+
+Do not treat keyword stuffing as a quality strategy.
+
+---
+
+# 51. CONTENT PERFORMANCE
+
+Track content-specific metrics:
+
+- Views
+- Reach
+- Engagement
+- Watch time
+- Completion
+- Clicks
+- Shares
+- Saves
+- Downloads
+- Search discovery
+- Conversion reference
+- Content reuse
+- Distribution success
+
+Use platform-specific metric definitions.
+
+---
+
+# 52. CONTENT EFFECTIVENESS
+
+Analyze:
+
+- High-performing content
+- Low-performing content
+- Content by topic
+- Content by format
+- Content by channel
+- Content by audience
+- Content by campaign
+- Content by location
+- Content by language
+
+Do not claim causality from correlation alone.
+
+---
+
+# 53. MEDIA UTILIZATION
+
+Track:
+
+- Most-used assets
+- Unused assets
+- Recently used
+- Expiring assets
+- High-value assets
+- Duplicate assets
+- Assets with rights issues
+
+---
+
+# 54. AI CONTENT ASSISTANT
+
+Integrate with the existing AI system.
+
+AI may:
+
+- Generate content ideas
+- Draft outlines
+- Draft articles
+- Draft captions
+- Draft scripts
+- Create summaries
+- Rewrite content
+- Translate
+- Generate metadata
+- Suggest tags
+- Suggest alt text
+- Create transcript summaries
+- Identify duplicate content
+- Detect missing metadata
+- Suggest related content
+- Recommend reuse
+- Identify expiring content
+- Analyze content performance
+- Suggest content variants
+
+---
+
+# 55. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Publish content
+- Approve content
+- Approve legal rights
+- Declare copyright ownership
+- Guarantee licensing
+- Change rights records
+- Remove audit history
+- Delete assets
+- Override retention
+- Publish restricted assets
+- Make legal conclusions
+- Invent product claims
+- Invent customer testimonials
+- Invent partner endorsements
+- Create fake media
+- Create fake customer stories
+- Create misleading content
+
+AI-generated content must be clearly identifiable internally as AI-assisted where required by policy.
+
+Human approval remains required for controlled content.
+
+---
+
+# 56. AI MEDIA ASSISTANCE
+
+Where supported, AI may help:
+
+- Generate descriptions
+- Tag images
+- Detect objects
+- Create alt text
+- Transcribe audio
+- Summarize video
+- Detect duplicates
+- Generate thumbnails
+- Suggest crops
+- Identify inappropriate content
+
+Do not automatically make high-impact decisions based solely on AI classification.
+
+---
+
+# 57. USER-GENERATED CONTENT
+
+Support UGC where Click's products/services allow it.
+
+Examples:
+
+- Customer photos
+- Customer videos
+- Reviews with media
+- Community submissions
+- Event submissions
+- Partner submissions
+
+Track:
+
+- Source
+- Consent/permission
+- Rights
+- Usage scope
+- Expiry
+- Moderation
+- Publication status
+
+Never assume a customer upload gives Click unrestricted commercial rights.
+
+---
+
+# 58. UGC MODERATION
+
+Workflow:
+
+Submitted
+
+→ Security scan
+
+→ Rights/permission check
+
+→ Content moderation
+
+→ Review
+
+→ Approve
+
+→ Publish
+
+or
+
+→ Reject
+
+or
+
+→ Request clarification
+
+---
+
+# 59. CONTENT MODERATION
+
+Support configurable moderation for:
+
+- Hate
+- Harassment
+- Violence
+- Sexual content
+- Illegal content
+- Dangerous content
+- Spam
+- Fraud
+- Personal data
+- Copyright concerns
+
+AI may flag content.
+
+Human review should remain available.
+
+Do not treat AI moderation as perfect.
+
+---
+
+# 60. PARTNER CONTENT
+
+Partners may submit:
+
+- Images
+- Product media
+- Service media
+- Promotional assets
+- Stories
+- Business information
+- Event content
+
+Partner submissions must go through:
+
+Submission
+
+→ Validation
+
+→ Rights check
+
+→ Review
+
+→ Approval
+
+→ Distribution
+
+Partner relationship remains owned by Partners & Suppliers.
+
+---
+
+# 61. CREATOR CONTENT
+
+Creator content should link to:
+
+- Creator
+- Collaboration
+- Campaign
+- Deliverable
+- Rights
+- Approval
+- Publication
+- Performance
+
+Do not duplicate Creator master data if it exists in Social Media & Presence or Partners.
+
+---
+
+# 62. PRODUCT / SERVICE MEDIA
+
+Link assets to Product/Catalog records.
+
+Examples:
+
+- Product images
+- Product videos
+- Service images
+- Service demonstrations
+- Instructional media
+
+Catalog remains source of truth for product/service information.
+
+Content & Media manages the media/content layer.
+
+---
+
+# 63. LOCATION CONTENT
+
+Link content to Locations & Branches.
+
+Examples:
+
+- Branch photos
+- Location videos
+- Local announcements
+- Local stories
+- Local event content
+
+Locations & Branches remains source of truth for official address/hours.
+
+---
+
+# 64. CONTENT RIGHTS MATRIX
+
+Support rules such as:
+
+Asset A:
+
+- Website: allowed
+- Customer App: allowed
+- Partner App: allowed
+- Social: allowed
+- Paid advertising: not allowed
+- Territory: India only
+- Expiry: specified date
+
+Before distribution, automatically check applicable rights.
+
+---
+
+# 65. CONTENT COMPLIANCE
+
+Support checks for:
+
+- Required disclosures
+- Copyright
+- Licensing
+- Brand rules
+- Privacy
+- Consent
+- Accessibility
+- Regulatory review
+- Product claim review
+- Partner approval
+
+Do not claim the software guarantees legal compliance.
+
+It should provide configurable governance and evidence.
+
+---
+
+# 66. CONTENT SECURITY
+
+Protect:
+
+- Original assets
+- Restricted media
+- Unpublished content
+- Internal drafts
+- Confidential campaign material
+- Executive content
+- Partner-submitted media
+- Customer-submitted media
+
+Use:
+
+- Access controls
+- Secure storage
+- Signed URLs where appropriate
+- Expiring download links
+- Encryption
+- Audit
+- Malware scanning
+
+---
+
+# 67. DOWNLOAD / EXPORT CONTROLS
+
+Support permission-controlled:
+
+- Download original
+- Download preview
+- Export
+- Share
+- Copy link
+
+Sensitive assets may allow preview but not original download.
+
+---
+
+# 68. CONTENT SHARING
+
+Internal sharing:
+
+- User
+- Team
+- Department
+- Business unit
+- Organization
+
+External sharing:
+
+- Approved secure link
+- Expiration
+- Password/access control where appropriate
+- Audit
+
+Never create publicly accessible links by default for restricted assets.
+
+---
+
+# 69. CONTENT WORKFLOW AUTOMATION
+
+Use the existing automation engine.
+
+Examples:
+
+If:
+
+License expires in 30 days
+
+→ Notify asset owner.
+
+If:
+
+Content is missing alt text
+
+→ Create accessibility task.
+
+If:
+
+Approved content is changed
+
+→ Return to review.
+
+If:
+
+Asset is used in active published content
+
+AND
+
+rights expire soon
+
+→ Escalate.
+
+If:
+
+Video processing fails
+
+→ Notify content owner.
+
+---
+
+# 70. NOTIFICATIONS
+
+Use centralized notifications for:
+
+- Review request
+- Approval request
+- Revision request
+- Rights expiry
+- Content expiry
+- Publishing failure
+- Processing failure
+- Assignment
+- Mention
+- Comment
+- Collaboration request
+- Asset issue
+- Compliance issue
+
+---
+
+# 71. AUDIT
+
+Audit:
+
+- Upload
+- Edit
+- Delete
+- Version
+- Rights change
+- License change
+- Download
+- Share
+- Approval
+- Publication
+- Distribution
+- Metadata change
+- Access change
+- AI assistance
+- Export
+
+Historical records must remain traceable.
+
+---
+
+# 72. RETENTION
+
+Support:
+
+- Content retention
+- Asset retention
+- Version retention
+- Published content retention
+- Legal hold
+- Archive
+- Retirement
+
+Legal hold must override ordinary deletion where applicable.
+
+---
+
+# 73. CONTENT DELETION
+
+Do not hard-delete important published content without appropriate governance.
+
+Before deletion:
+
+- Check dependencies
+- Check published usage
+- Check rights
+- Check legal hold
+- Check retention
+- Require authorization
+
+Prefer archive/retire where appropriate.
+
+---
+
+# 74. INTEGRATION WITH MARKETING
+
+Marketing:
+
+**Campaign → Audience → Objective → Budget**
+
+Content & Media:
+
+**Brief → Content → Asset → Approval → Distribution**
+
+Flow:
+
+Marketing Campaign
+
+→ Content Brief
+
+→ Content Production
+
+→ Approval
+
+→ Distribution
+
+→ Marketing Performance
+
+Do not duplicate campaign master records.
+
+---
+
+# 75. INTEGRATION WITH SOCIAL MEDIA & PRESENCE
+
+Flow:
+
+Content & Media
+
+→ Approved Content
+
+→ Platform Variant
+
+→ Social Media & Presence
+
+→ Publish
+
+→ Engagement
+
+→ Social Analytics
+
+Social Media & Presence remains responsible for platform publishing and social engagement.
+
+---
+
+# 76. INTEGRATION WITH CUSTOMER & PARTNER COMMUNICATIONS
+
+Content & Media provides approved:
+
+- Email content
+- Message templates
+- Images
+- Videos
+- Documents
+- Communication assets
+
+Customer & Partner Communications manages actual communication delivery and conversation.
+
+---
+
+# 77. INTEGRATION WITH DOCUMENTS & KNOWLEDGE
+
+A content item may reference:
+
+- Knowledge article
+- Document
+- Policy
+- SOP
+- Guide
+
+Documents & Knowledge remains the source of truth for official documents and knowledge.
+
+---
+
+# 78. INTEGRATION WITH ANALYTICS & BI
+
+Provide governed events/data:
+
+- Content created
+- Content published
+- Asset used
+- Content viewed
+- Content engaged
+- Distribution
+- Performance
+
+Analytics & BI owns certified enterprise metrics.
+
+---
+
+# 79. INTEGRATION WITH PROJECTS
+
+Content projects can be linked to Projects & Work Management.
+
+Example:
+
+Campaign Project
+
+→ Content Workstream
+
+→ Brief
+
+→ Production Tasks
+
+→ Review
+
+→ Assets
+
+→ Publication
+
+Projects remains the source of truth for project governance.
+
+---
+
+# 80. INTEGRATION WITH PARTNERS
+
+Partner content:
+
+Partner
+
+→ Submission
+
+→ Rights Check
+
+→ Review
+
+→ Approval
+
+→ Content
+
+→ Distribution
+
+Partner relationship remains in Partners & Suppliers.
+
+---
+
+# 81. INTEGRATION WITH PRODUCT/CATALOG
+
+Product:
+
+→ Product Master
+
+→ Content/Media Assets
+
+→ Approved Media
+
+→ Distribution
+
+Product/Catalog remains the source of truth for product information.
+
+---
+
+# 82. API ARCHITECTURE
+
+Use centralized API infrastructure.
+
+APIs should support:
+
+- Content
+- Assets
+- Versions
+- Rights
+- Licenses
+- Reviews
+- Approvals
+- Distribution
+- Search
+- Analytics
+- Media processing
+- Metadata
+- UGC
+- Moderation
+
+Enforce authorization server-side.
+
+---
+
+# 83. EVENT ARCHITECTURE
+
+Where existing architecture supports events:
+
+- content.created
+- content.updated
+- content.submitted
+- content.approved
+- content.rejected
+- content.published
+- content.expired
+- content.retired
+- asset.uploaded
+- asset.processed
+- asset.failed
+- rights.expiring
+- rights.expired
+- distribution.completed
+- distribution.failed
+
+Use idempotency.
+
+---
+
+# 84. SEARCH
+
+Search:
+
+- Content
+- Asset
+- Filename
+- Title
+- Creator
+- Owner
+- Campaign
+- Product
+- Service
+- Partner
+- Location
+- License
+- Rights
+- Tag
+- Keyword
+- Language
+- Version
+
+Search must respect permissions.
+
+---
+
+# 85. PERFORMANCE
+
+Optimize:
+
+- Large media
+- Large libraries
+- Video processing
+- Thumbnail generation
+- Search
+- Metadata extraction
+- Bulk upload
+- Bulk tagging
+- Bulk operations
+- Background processing
+- CDN delivery
+
+Do not load large media files directly into the main application unnecessarily.
+
+---
+
+# 86. MEDIA STORAGE ARCHITECTURE
+
+Use existing storage architecture.
+
+Where appropriate:
+
+- Object storage
+- CDN
+- Signed URLs
+- Thumbnail service
+- Media processing workers
+- Virus/security scanning
+- Backup
+- Lifecycle policies
+
+Do not expose storage credentials.
+
+---
+
+# 87. LARGE FILE HANDLING
+
+Support:
+
+- Resumable uploads
+- Upload progress
+- Chunked upload where supported
+- Retry
+- Background processing
+- Processing status
+
+Do not make users re-upload an entire large video because a small network interruption occurred.
+
+---
+
+# 88. MOBILE
+
+Support:
+
+- Browse
+- Search
+- Preview
+- Review
+- Approve
+- Comment
+- Share
+- Upload where appropriate
+
+Heavy media editing should remain optimized for desktop where necessary.
+
+---
+
+# 89. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible media controls
+- Captions
+- Alt text
+- Transcript
+- Focus management
+- Contrast
+- Accessible forms
+- Accessible tables
+
+---
+
+# 90. LOADING / EMPTY / ERROR STATES
+
+Every page must support:
+
+- Loading
+- Skeleton
+- Empty
+- Error
+- Retry
+- Processing
+- Uploading
+- Upload failed
+- Permission denied
+- Rights restricted
+- Expired asset
+- Provider unavailable
+
+Never display misleading empty states.
+
+---
+
+# 91. SEED DATA
+
+Create realistic development/test data.
+
+### Content
+
+- Articles
+- Announcements
+- Guides
+- Product content
+- Service content
+- Partner stories
+- Event content
+- Drafts
+- Approved content
+- Expired content
+
+### Media
+
+- Images
+- Videos
+- Audio
+- Graphics
+- Brand assets
+- Product media
+- Restricted assets
+- Expiring assets
+
+### Rights
+
+- Valid license
+- Expiring license
+- Expired license
+- Restricted channel
+- Attribution required
+
+### Workflow
+
+- Draft
+- Review
+- Revision
+- Approval
+- Scheduled
+- Published
+- Archived
+
+---
+
+# 92. TESTING
+
+Test complete lifecycle:
+
+### Content
+
+Idea
+
+→ Brief
+
+→ Draft
+
+→ Review
+
+→ Approval
+
+→ Distribution
+
+→ Publish
+
+→ Performance
+
+→ Archive
+
+### Asset
+
+Upload
+
+→ Scan
+
+→ Process
+
+→ Metadata
+
+→ Rights
+
+→ Approve
+
+→ Use
+
+→ Retire
+
+### Rights
+
+Valid
+
+→ Warning
+
+→ Expiry
+
+→ Restriction
+
+→ Retirement
+
+### Distribution
+
+Approved
+
+→ Channel validation
+
+→ Publish
+
+→ Success/failure
+
+→ Audit
+
+---
+
+# 93. SECURITY TESTING
+
+Attempt unauthorized access through:
+
+- URL
+- API
+- Search
+- Export
+- Download
+- Share link
+- AI
+- Notifications
+- Analytics
+
+Verify restricted content remains protected.
+
+---
+
+# 94. FINAL ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Content library works
+- Media library works
+- Upload works
+- Security scanning works
+- Media processing works
+- Metadata works
+- Content briefs work
+- Content ideas work
+- Editorial calendar works
+- Production workflow works
+- Review works
+- Approval works
+- Versioning works
+- Rights management works
+- License tracking works
+- Expiry alerts work
+- Distribution works
+- Social integration works
+- Website/app content integration works
+- Product/service media works
+- Partner content works
+- UGC workflow works
+- Moderation works
+- Search works
+- Analytics works
+- AI assistance works with guardrails
+- Audit works
+- Permissions work
+- Retention works
+- Mobile works
+- Accessibility works
+- Large media handling works
+- Existing Business OS modules remain functional
+
+---
+
+# 95. FINAL SOURCE-OF-TRUTH MODEL
+
+Use this architecture:
+
+**Identity & Access**
+→ Users, authentication, roles, permissions
+
+**Content & Media**
+→ Content, media assets, production, versions, rights metadata, content approvals, distribution packages, media governance
+
+**Documents & Knowledge**
+→ Official documents and knowledge
+
+**Marketing**
+→ Campaigns, audiences, marketing strategy, attribution
+
+**Social Media & Digital Presence**
+→ Social accounts, social publishing, engagement, reputation, social listening
+
+**Customer & Partner Communications**
+→ Direct customer/partner communication
+
+**Product/Catalog**
+→ Products and services
+
+**Partners & Suppliers**
+→ Partner/supplier relationships
+
+**Locations & Branches**
+→ Location master data
+
+**Projects & Work Management**
+→ Project governance and project tasks
+
+**Analytics & BI**
+→ Certified analytics and enterprise reporting
+
+**Finance**
+→ Accounting and financial truth
+
+**AI & Automation**
+→ AI and automation infrastructure
+
+**Administration**
+→ Platform configuration
+
+**Audit**
+→ Audit governance
+
+---
+
+# 96. CRITICAL CLICK BUSINESS RULES
+
+1. Content ≠ Document.
+2. Media asset ≠ Product.
+3. Content ≠ Marketing campaign.
+4. Content ≠ Social account.
+5. Content ≠ Social publication.
+6. Content ≠ Customer communication.
+7. Content ≠ Knowledge article unless explicitly classified and governed as such.
+8. Product information remains owned by Product/Catalog.
+9. Campaign information remains owned by Marketing.
+10. Social account and social engagement remain owned by Social Media & Presence.
+11. Direct customer/partner communication remains owned by Customer & Partner Communications.
+12. Official documents remain owned by Documents & Knowledge.
+13. Content rights must be explicit where required.
+14. Internet availability does not equal usage rights.
+15. Uploading an asset does not prove ownership.
+16. Customer submission does not automatically grant commercial usage rights.
+17. Partner submission does not automatically grant Click unrestricted rights.
+18. Creator content requires appropriate rights/relationship controls.
+19. Approved content must not be silently changed.
+20. Published history must remain traceable.
+21. AI-generated content is not automatically approved.
+22. AI cannot independently grant copyright or licensing rights.
+23. AI cannot invent testimonials, endorsements, claims, statistics or customer stories.
+24. Expired rights must be detected before new distribution where applicable.
+25. Retiring an asset must consider all dependencies.
+26. Deleting an asset must not silently break published content.
+27. Content performance does not automatically equal business causality.
+28. Content views do not automatically equal revenue.
+29. Social engagement does not automatically equal customer conversion.
+30. Click is not automatically the owner of third-party submitted content.
+31. Partner ≠ Employee.
+32. Partner ≠ Supplier.
+33. Creator ≠ Employee.
+34. Customer ≠ Content owner merely because they submitted content.
+35. Finance remains the source of truth for financial records.
+
+---
+
+# 97. FINAL OPERATING MODEL
+
+The module must implement:
+
+**IDEA**
+
+↓
+
+**BRIEF**
+
+↓
+
+**PLAN**
+
+↓
+
+**CREATE**
+
+↓
+
+**UPLOAD / PRODUCE**
+
+↓
+
+**EDIT**
+
+↓
+
+**QUALITY CHECK**
+
+↓
+
+**RIGHTS CHECK**
+
+↓
+
+**REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**VERSION**
+
+↓
+
+**PACKAGE**
+
+↓
+
+**DISTRIBUTE**
+
+↓
+
+**PUBLISH**
+
+↓
+
+**MONITOR**
+
+↓
+
+**MEASURE**
+
+↓
+
+**IMPROVE**
+
+↓
+
+**ARCHIVE / RETIRE**
+
+---
+
+# 98. FINAL ARCHITECTURE PRINCIPLE
+
+Build Content & Media around:
+
+**CREATE → ORGANIZE → GOVERN → PROTECT → APPROVE → DISTRIBUTE → PUBLISH → MEASURE → REUSE → RETIRE**
+
+The finished module must function as Click's central **content and media supply layer**.
+
+Social Media & Digital Presence should consume approved social-ready content from this system.
+
+Marketing should consume campaign-ready content.
+
+Customer & Partner Communications should consume communication-ready content.
+
+Website and Customer/Partner Apps should consume structured content.
+
+Product/Catalog should consume approved product media.
+
+Analytics & BI should consume governed performance data.
+
+This creates a clean enterprise architecture:
+
+**CONTENT & MEDIA = WHAT CLICK CREATES AND MANAGES**
+
+**SOCIAL MEDIA & PRESENCE = WHERE CLICK APPEARS PUBLICLY**
+
+**MARKETING = WHY/WHO CLICK PROMOTES TO**
+
+**COMMUNICATIONS = HOW CLICK DIRECTLY COMMUNICATES**
+
+**CRM = WHO THE CUSTOMER IS AND THE RELATIONSHIP**
+
+**PRODUCT/CATALOG = WHAT CLICK SELLS/OFFERS**
+
+**DOCUMENTS & KNOWLEDGE = WHAT CLICK OFFICIALLY KNOWS/DOCUMENTS**
+
+**ANALYTICS & BI = WHAT THE BUSINESS LEARNS FROM THE DATA**

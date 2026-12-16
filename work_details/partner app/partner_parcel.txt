@@ -1,0 +1,1795 @@
+# CLICK PARTNER APP — PARCEL / LOGISTICS MODE
+
+You are building the **PARCEL / LOGISTICS Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a generic Driver Mode renamed to Parcel.
+
+Build a complete, production-level parcel and logistics operating system for Click that connects:
+
+**Customer App ↔ Parcel Partner App ↔ Click Backend/Database ↔ Click Driver/Delivery Network ↔ Click Business OS**
+
+The goal is to allow customers and businesses to send parcels while allowing approved Parcel Partners to manage shipment acceptance, pickup, sorting/handling where applicable, delivery, tracking, proof of delivery, failed deliveries, returns, earnings, and operations.
+
+Do NOT build an MVP or visual demo.
+
+Build the complete foundation for a scalable Click logistics ecosystem.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the entire existing Partner App.
+2. Inspect:
+   - Firebase Phone OTP
+   - Partner Type selection
+   - authentication
+   - routing/navigation
+   - backend/API architecture
+   - database
+   - shared components
+   - Customer App integration
+   - Driver/Delivery integration
+   - Business OS integration
+   - Restaurant Mode
+   - Shop Mode
+   - Services Mode
+   - Travel Mode
+   - Hotel Mode
+   - Show/Cinema Mode
+   - Pharmacy Mode
+   - Buzz
+   - Offers
+   - Earnings
+   - Reviews
+   - Notifications
+   - Support
+   - Profile/Settings
+   - Location services
+   - Maps/location handling
+   - Media upload
+3. Reuse existing systems wherever possible.
+4. Do NOT create duplicate authentication, APIs, databases, components, map systems, notification systems, or payment systems.
+5. Do NOT break existing Partner Modes.
+6. Do NOT redesign unrelated completed pages.
+7. Extend the existing Driver/Delivery infrastructure where appropriate rather than duplicating it.
+
+---
+
+# 2. PARTNER TYPE
+
+Partner Type:
+
+**PARCEL / LOGISTICS**
+
+This selection must persist against the partner account.
+
+After selecting Parcel / Logistics:
+
+- load Parcel-specific onboarding
+- load Parcel dashboard
+- load shipment management
+- load pickup/delivery operations
+- load tracking
+- load earnings
+- load analytics
+- load offers
+- load Buzz
+- load support
+- load settings
+
+Parcel partners must NOT see unrelated Restaurant, Hotel, Pharmacy, Cinema, Travel, or Shop operations.
+
+Backend authorization must enforce the same isolation.
+
+---
+
+# 3. PARCEL BUSINESS MODELS
+
+Do not assume every Parcel Partner operates the same way.
+
+Design the architecture to support:
+
+### Local delivery partner
+
+Handles local pickup and delivery.
+
+### Courier / parcel partner
+
+Handles customer-to-customer shipments.
+
+### Business logistics partner
+
+Handles merchant/business shipments.
+
+### Multi-stop delivery partner
+
+Handles multiple shipments in one operational route.
+
+### Fleet-based logistics partner
+
+Manages multiple delivery agents/vehicles.
+
+### Hub-based logistics partner
+
+Can receive, sort, transfer, and dispatch parcels through hubs.
+
+Do not force all of these into separate applications.
+
+Use configurable capabilities.
+
+---
+
+# 4. PARCEL ONBOARDING
+
+Build a complete partner onboarding flow.
+
+Collect:
+
+### Business information
+
+- business name
+- legal name
+- owner information
+- phone
+- email
+- address
+- operating area
+- business type
+- description
+- logo
+- cover image
+
+### Service information
+
+- local delivery
+- intercity delivery where supported
+- scheduled delivery
+- same-day delivery
+- express delivery
+- standard delivery
+- business shipments
+- return handling
+
+Only show services enabled for the partner.
+
+---
+
+# 5. VERIFICATION
+
+Create verification states:
+
+- Draft
+- Submitted
+- Under Review
+- Additional Information Required
+- Verified
+- Rejected
+- Suspended
+
+Support secure document upload where required.
+
+Possible documents:
+
+- business verification
+- identity verification
+- vehicle information where applicable
+- insurance where applicable
+- tax information
+- permits/licenses where applicable
+
+Do not hard-code jurisdiction-specific legal requirements as universal rules.
+
+Business OS should control configurable verification requirements.
+
+---
+
+# 6. SERVICE AREA
+
+Allow Parcel Partners to configure their operating area.
+
+Support:
+
+- city
+- zones
+- pin codes/postal codes where appropriate
+- radius
+- pickup areas
+- delivery areas
+- restricted areas
+
+Show service availability to the Customer App.
+
+Do not allow customers to book unsupported routes.
+
+---
+
+# 7. PARCEL HOME DASHBOARD
+
+The Parcel Home page should answer:
+
+**"What shipments need my attention right now?"**
+
+Show:
+
+- new pickup requests
+- accepted shipments
+- pickups pending
+- pickups in progress
+- parcels received
+- parcels ready for dispatch
+- parcels out for delivery
+- delivered today
+- failed deliveries
+- return shipments
+- COD pending
+- customer issues
+- today's earnings
+- pending settlement
+- important alerts
+
+Prioritize operational actions.
+
+---
+
+# 8. SHIPMENT LIFECYCLE
+
+Create a proper shipment state machine.
+
+Example:
+
+**Created**
+→ **Payment Pending**
+→ **Pickup Requested**
+→ **Partner Accepted**
+→ **Pickup Assigned**
+→ **Pickup In Progress**
+→ **Picked Up**
+→ **Received / Scanned**
+→ **Processing**
+→ **Out for Delivery**
+→ **Delivered**
+
+Alternative states:
+
+- Cancelled
+- Failed Pickup
+- Delivery Attempted
+- Delivery Failed
+- Customer Unavailable
+- Address Issue
+- Damaged
+- Lost / Investigation
+- Return Requested
+- Return In Transit
+- Returned
+- Refund Pending
+- Refunded
+
+Do not allow arbitrary status manipulation.
+
+Validate transitions server-side.
+
+---
+
+# 9. CUSTOMER APP PARCEL FLOW
+
+Customer flow should support:
+
+**Create Parcel → Enter Pickup → Enter Drop → Package Details → Delivery Option → Price → Payment → Booking → Tracking → Delivery → Proof → Invoice**
+
+Customer should be able to enter:
+
+### Pickup
+
+- name
+- phone
+- address
+- location
+- instructions
+
+### Receiver
+
+- name
+- phone
+- address
+- location
+- instructions
+
+### Parcel
+
+- category
+- package type
+- approximate weight
+- dimensions
+- quantity
+- fragile indicator
+- special handling where supported
+
+Do not allow prohibited/restricted goods.
+
+---
+
+# 10. PACKAGE DETAILS
+
+Create structured parcel information.
+
+Support:
+
+- package category
+- quantity
+- weight
+- length
+- width
+- height
+- declared value where required
+- fragile
+- liquid where permitted
+- special handling
+- package description
+
+Allow multiple packages under one shipment where supported.
+
+Calculate shipment pricing using backend rules.
+
+---
+
+# 11. PROHIBITED / RESTRICTED ITEMS
+
+Build a configurable restricted-item system.
+
+The system should allow Click/Business OS to maintain:
+
+- prohibited items
+- restricted items
+- special handling items
+- required declarations
+- category restrictions
+
+Show customers appropriate warnings before booking.
+
+Partners should be able to report a parcel that appears to violate policy.
+
+Do not create an arbitrary legal list that is presented as universally applicable.
+
+---
+
+# 12. PRICING ENGINE
+
+Do not hard-code a single delivery price.
+
+Support pricing based on:
+
+- pickup location
+- destination
+- distance
+- weight
+- dimensions
+- package count
+- delivery speed
+- service type
+- vehicle type
+- demand
+- partner pricing rules
+- additional handling
+- waiting time
+- COD where applicable
+- insurance/declared value where supported
+
+Price must be calculated and validated server-side.
+
+Customer should receive a transparent breakdown.
+
+---
+
+# 13. DELIVERY OPTIONS
+
+Support configurable delivery types:
+
+- Standard
+- Same Day
+- Express
+- Scheduled
+- Priority
+- Business Delivery
+
+Availability depends on:
+
+- route
+- time
+- partner
+- capacity
+- service area
+
+Do not promise a delivery time that cannot actually be supported.
+
+---
+
+# 14. PICKUP REQUESTS
+
+Create a dedicated Pickup Requests page.
+
+Show:
+
+- shipment ID
+- pickup address
+- receiver destination
+- package count
+- estimated distance
+- delivery type
+- expected payout
+- scheduled pickup
+- customer instructions
+
+Actions:
+
+- accept
+- reject
+- request clarification where supported
+
+Record rejection reasons where appropriate.
+
+---
+
+# 15. PICKUP WORKFLOW
+
+When a pickup is accepted:
+
+**Accepted → Assigned → En Route → Arrived → Package Verification → Picked Up**
+
+Show:
+
+- pickup location
+- navigation
+- customer details required for pickup
+- package details
+- instructions
+
+Support:
+
+- pickup OTP
+- pickup code
+- scan
+- photo proof
+- signature where applicable
+
+Do not mark a parcel picked up without appropriate confirmation.
+
+---
+
+# 16. PACKAGE VERIFICATION AT PICKUP
+
+At pickup, allow the partner/agent to verify:
+
+- shipment ID
+- package count
+- approximate weight
+- package condition
+- packaging
+- labels
+- special handling
+- prohibited-item warning
+
+If a serious mismatch exists:
+
+- flag issue
+- pause pickup
+- request customer clarification
+- escalate
+
+Do not silently modify shipment details.
+
+---
+
+# 17. QR / BARCODE / LABEL SYSTEM
+
+Build the architecture for parcel identification.
+
+Support where applicable:
+
+- QR code
+- barcode
+- shipment ID
+- printable label
+- scan at pickup
+- scan at hub
+- scan at dispatch
+- scan at delivery
+
+This should reduce manual data-entry errors.
+
+---
+
+# 18. SHIPMENT TRACKING
+
+Customer should be able to see:
+
+- shipment created
+- pickup scheduled
+- partner assigned
+- pickup completed
+- parcel received
+- processing
+- out for delivery
+- delivered
+
+Partner should see operational tracking information.
+
+Use a timeline rather than exposing unnecessary internal information.
+
+---
+
+# 19. LIVE LOCATION
+
+Where applicable, integrate existing Click location infrastructure.
+
+During active pickup/delivery:
+
+- show partner location
+- calculate ETA
+- update route
+- show destination
+- handle GPS/network interruptions
+
+Do not continuously expose exact partner location when the partner is offline or when tracking is not necessary.
+
+---
+
+# 20. ROUTE OPTIMIZATION
+
+Prepare the system for multi-stop deliveries.
+
+A partner may receive:
+
+- one pickup
+- multiple pickups
+- one delivery
+- multiple deliveries
+
+Support route sequencing based on:
+
+- location
+- delivery deadline
+- priority
+- package constraints
+- traffic/ETA data if available
+
+Do not implement unsafe or impossible routing.
+
+---
+
+# 21. HUB / SORTING SUPPORT
+
+Prepare for logistics hubs.
+
+A hub can support:
+
+- parcel receiving
+- scanning
+- sorting
+- storage
+- dispatch
+- transfer
+- handover
+
+Shipment lifecycle:
+
+**Picked Up → Hub Received → Sorted → Dispatched → Destination Hub → Out for Delivery**
+
+This must be optional for partners that do not operate hubs.
+
+---
+
+# 22. DRIVER / DELIVERY NETWORK INTEGRATION
+
+Do NOT create a second driver system.
+
+Reuse Click's existing Driver Partner infrastructure.
+
+Parcel shipment can be assigned to:
+
+- Parcel Partner
+- Click Driver
+- Delivery Agent
+- Fleet Driver
+
+Use the existing driver identity where possible.
+
+Driver should receive only the information necessary to perform the delivery.
+
+---
+
+# 23. CUSTOMER ↔ DRIVER ↔ PARCEL PARTNER
+
+The architecture should support:
+
+**Customer**
+↓
+**Parcel Partner / Logistics Operation**
+↓
+**Click Driver / Delivery Agent**
+↓
+**Customer Receiver**
+
+Synchronize:
+
+- assignment
+- pickup
+- location
+- shipment status
+- delivery
+- proof
+
+Do not create disconnected delivery records.
+
+---
+
+# 24. PROOF OF DELIVERY
+
+Build strong proof-of-delivery support.
+
+Possible methods:
+
+- OTP
+- QR code
+- recipient confirmation
+- signature
+- photo
+- timestamp
+- GPS/location verification
+
+Allow the Business OS to configure which methods are required for each delivery type.
+
+Store proof securely.
+
+Do not make private proof publicly accessible.
+
+---
+
+# 25. FAILED DELIVERY
+
+Build proper failed-delivery handling.
+
+Reasons:
+
+- customer unavailable
+- wrong address
+- unreachable phone
+- recipient refused
+- access issue
+- damaged package
+- restricted item
+- other operational reason
+
+Actions:
+
+- retry delivery
+- reschedule
+- contact customer
+- return to sender
+- escalate
+
+Do not simply mark every failed delivery as cancelled.
+
+---
+
+# 26. RETURN TO SENDER
+
+Support:
+
+**Delivery Failed → Return Requested → Return Pickup → Return In Transit → Returned**
+
+Track:
+
+- return reason
+- return status
+- fees
+- sender confirmation
+- return proof
+
+Customer and sender should receive appropriate updates.
+
+---
+
+# 27. COD
+
+If Click enables Cash on Delivery for parcel shipments, support:
+
+- COD amount
+- cash collection
+- payment confirmation
+- settlement
+- reconciliation
+- failed COD
+- partial/incorrect collection handling
+
+Never mark COD as collected without confirmation.
+
+Business OS must be able to reconcile COD transactions.
+
+---
+
+# 28. PAYMENTS + REFUNDS
+
+Support:
+
+- online payment
+- COD
+- payment pending
+- payment failed
+- payment successful
+- cancellation
+- refund
+- partial refund
+- refund pending
+- refund completed
+
+Payment state must come from trusted backend/payment verification.
+
+Do not trust frontend payment success.
+
+---
+
+# 29. INVOICES
+
+Generate shipment invoices/receipts.
+
+Include:
+
+- Click shipment ID
+- sender
+- receiver
+- route
+- package information
+- service type
+- delivery charges
+- taxes
+- discounts
+- COD where applicable
+- total
+- payment status
+- date
+
+Customer should be able to access eligible invoices.
+
+Partner should have transaction records.
+
+---
+
+# 30. PARCEL PARTNER EARNINGS
+
+Create Earnings.
+
+Show:
+
+- today's earnings
+- weekly earnings
+- monthly earnings
+- completed shipments
+- delivery payouts
+- pickup payouts
+- bonuses
+- incentives
+- COD handling earnings where applicable
+- Click fees/commission where applicable
+- refunds/adjustments
+- pending settlement
+- completed settlement
+
+Provide transaction history.
+
+---
+
+# 31. INCENTIVES
+
+Build configurable partner incentives.
+
+Examples:
+
+- completed shipment bonus
+- daily target
+- weekly target
+- peak-hour incentive
+- high-success-rate bonus
+- on-time delivery bonus
+
+Business OS should control incentive rules.
+
+Do not hard-code payout promises.
+
+---
+
+# 32. PARCEL ANALYTICS
+
+Create useful analytics.
+
+### Shipments
+
+- total shipments
+- completed
+- cancelled
+- failed
+- returned
+
+### Delivery
+
+- on-time rate
+- average delivery time
+- failed delivery rate
+- return rate
+
+### Operations
+
+- average pickup time
+- average processing time
+- average dispatch time
+
+### Revenue
+
+- gross shipment value
+- partner earnings
+- Click fees
+- refunds
+- settlement
+
+### Customer
+
+- repeat customers
+- business customers
+- shipment frequency
+
+Use charts and actionable insights.
+
+---
+
+# 33. AI LOGISTICS ASSISTANT
+
+Use Click's existing AI infrastructure.
+
+AI can assist with:
+
+- shipment summaries
+- route efficiency insights
+- delivery failure analysis
+- demand forecasting
+- workload analysis
+- operational recommendations
+- peak-time predictions
+- customer issue summaries
+- partner performance insights
+- support ticket summaries
+
+AI must not:
+
+- make unauthorized delivery decisions
+- override safety rules
+- alter financial records
+- fabricate shipment status
+- claim delivery occurred when it did not
+
+---
+
+# 34. PARCEL BUZZ
+
+Integrate Click Buzz.
+
+Parcel partners can create posts about:
+
+- delivery services
+- service-area expansion
+- offers
+- business announcements
+- fleet updates
+- logistics tips
+- seasonal delivery availability
+
+Support:
+
+- images
+- videos
+- captions
+- hashtags
+- publish
+- edit
+- delete
+- archive
+
+Customers and businesses can discover logistics partners.
+
+Do not expose shipment/customer information.
+
+---
+
+# 35. PARCEL OFFERS
+
+Allow configurable offers:
+
+- first shipment discount
+- percentage discount
+- fixed discount
+- business shipment offer
+- bulk shipment offer
+- same-day promotion
+- seasonal offer
+- free pickup
+- delivery discount
+
+Backend must validate:
+
+- eligibility
+- validity
+- usage limit
+- route
+- service type
+- minimum shipment value
+
+---
+
+# 36. BUSINESS / BULK SHIPPING
+
+This is an important Click differentiation.
+
+Allow business customers to create multiple shipments.
+
+Support architecture for:
+
+- bulk shipment creation
+- CSV import where appropriate
+- multiple receivers
+- scheduled pickup
+- recurring shipments
+- business billing
+- shipment history
+- bulk tracking
+- monthly statements
+
+Do not require a business to manually create hundreds of shipments one by one.
+
+---
+
+# 37. BUSINESS CUSTOMER ACCOUNTS
+
+Prepare for business customers.
+
+A business may have:
+
+- company profile
+- multiple users
+- pickup locations
+- billing address
+- recurring shipments
+- shipment history
+- payment terms where supported
+- monthly statements
+
+Use Business OS for centralized management.
+
+---
+
+# 38. CUSTOMER COMMUNICATION
+
+Support shipment-related communication.
+
+Examples:
+
+- pickup clarification
+- address clarification
+- delivery attempt
+- recipient issue
+- rescheduling
+- return confirmation
+
+Keep communication tied to the shipment.
+
+Do not unnecessarily expose personal contact information.
+
+---
+
+# 39. NOTIFICATIONS
+
+Partner notifications:
+
+- new shipment
+- pickup assigned
+- customer clarification
+- pickup reminder
+- parcel picked up
+- hub received
+- dispatch
+- delivery assignment
+- delivery attempt
+- delivery completed
+- failed delivery
+- return request
+- COD update
+- payment update
+- settlement
+- new review
+- support response
+
+Customer notifications should be synchronized through the Customer App.
+
+---
+
+# 40. REVIEWS + RATINGS
+
+After completed shipments, allow customers to rate:
+
+- pickup experience
+- delivery
+- partner
+- overall service
+
+Partner sees:
+
+- rating
+- review
+- shipment reference
+- date
+- rating trends
+
+Allow appropriate response and reporting.
+
+Prevent review manipulation.
+
+---
+
+# 41. PARCEL PROFILE
+
+Create a public partner profile.
+
+Include:
+
+- partner name
+- service type
+- service area
+- operating hours
+- delivery types
+- estimated service levels where configured
+- rating
+- reviews
+- offers
+- Buzz
+- verification status
+- business information
+
+Customers can discover logistics partners through Click.
+
+---
+
+# 42. STAFF / AGENT MANAGEMENT
+
+Prepare for logistics companies with multiple staff.
+
+Roles:
+
+- Owner
+- Manager
+- Dispatcher
+- Hub Staff
+- Delivery Agent
+- Support Staff
+- Finance
+
+Permissions should control:
+
+- shipments
+- assignments
+- customer information
+- COD
+- financial information
+- hub operations
+- analytics
+
+Sensitive information must be restricted.
+
+---
+
+# 43. FLEET MANAGEMENT
+
+Prepare for fleet-based partners.
+
+Support:
+
+- vehicles
+- vehicle type
+- registration
+- driver assignment
+- vehicle availability
+- maintenance
+- capacity
+
+Vehicle types may include:
+
+- Bike
+- Scooter
+- Auto
+- Car
+- Van
+- Mini Truck
+- Truck
+
+Do not hard-code only one vehicle type.
+
+---
+
+# 44. PACKAGE CAPACITY
+
+Different vehicles may support different package capacities.
+
+Prepare rules for:
+
+- weight
+- dimensions
+- quantity
+- vehicle capacity
+- fragile handling
+- special handling
+
+Prevent assignment of incompatible shipments.
+
+---
+
+# 45. SAFETY CENTER
+
+Create Parcel Safety Center.
+
+Include:
+
+- safe pickup
+- safe delivery
+- prohibited items
+- package handling
+- accident reporting
+- suspicious package reporting
+- customer safety
+- driver safety
+- emergency support
+- incident reporting
+
+Allow authorized staff to create incident reports.
+
+Do not expose sensitive incident information publicly.
+
+---
+
+# 46. SUPPORT
+
+Create Parcel Help & Support.
+
+Categories:
+
+- Pickup
+- Delivery
+- Shipment
+- Tracking
+- Payment
+- COD
+- Refund
+- Return
+- Partner
+- Driver
+- Verification
+- Safety
+- Account
+- Technical issue
+
+Support:
+
+- search
+- FAQ
+- ticket
+- ticket status
+- history
+- escalation
+
+---
+
+# 47. BUSINESS OS CONNECTION
+
+Business OS should manage:
+
+- parcel partners
+- verification
+- service areas
+- shipment types
+- pricing
+- shipments
+- hubs
+- vehicles
+- agents
+- drivers
+- COD
+- payments
+- refunds
+- settlements
+- offers
+- Buzz
+- reviews
+- analytics
+- support
+- incidents
+- audit logs
+
+Partner App handles daily operational work.
+
+Business OS handles centralized control.
+
+---
+
+# 48. MULTI-HUB ARCHITECTURE
+
+Do not design the system around one location.
+
+Prepare:
+
+**Logistics Partner → Region → Hub → Sorting Area → Route → Shipment**
+
+Each hub can have:
+
+- address
+- operating hours
+- staff
+- storage capacity
+- incoming shipments
+- outgoing shipments
+- scanning
+- dispatch
+
+A shipment may pass through multiple hubs.
+
+Do not implement fake hub tracking; build the data model so it can work when enabled.
+
+---
+
+# 49. SHIPMENT EVENT TIMELINE
+
+Every shipment should have an event history.
+
+Example:
+
+- Shipment Created
+- Payment Confirmed
+- Pickup Assigned
+- Partner Accepted
+- Pickup Started
+- Pickup Completed
+- Parcel Scanned
+- Hub Received
+- Sorted
+- Dispatched
+- Destination Hub Received
+- Delivery Assigned
+- Out for Delivery
+- Delivery Attempted
+- Delivered
+
+Each event should store:
+
+- event type
+- timestamp
+- actor
+- location where appropriate
+- notes
+- reference data
+
+This creates a reliable shipment audit trail.
+
+---
+
+# 50. SECURITY + DATA ISOLATION
+
+A Parcel Partner must only access:
+
+- their shipments
+- their customers where necessary
+- their staff
+- their vehicles
+- their hubs
+- their earnings
+- their documents
+- their operational data
+
+Use backend authorization.
+
+Do not trust frontend permissions.
+
+Protect:
+
+- customer addresses
+- phone numbers
+- payment data
+- proof of delivery
+- shipment information
+
+Sensitive delivery information must not be public.
+
+---
+
+# 51. FRAUD / ABUSE PROTECTION
+
+Prepare the architecture for:
+
+- fake pickup requests
+- suspicious shipments
+- COD abuse
+- repeated failed deliveries
+- fake delivery confirmation
+- duplicate shipment IDs
+- payment manipulation
+- partner fraud
+- customer abuse
+
+Use:
+
+- risk flags
+- audit logs
+- rate limits
+- verification
+- anomaly detection
+- manual review
+
+Do not automatically accuse customers or partners based solely on AI predictions.
+
+---
+
+# 52. REAL-TIME SYNCHRONIZATION
+
+Synchronize:
+
+**Customer App**
+↕
+**Parcel Partner**
+↕
+**Driver/Delivery**
+↕
+**Backend**
+↕
+**Business OS**
+
+Real-time events where appropriate:
+
+- shipment status
+- driver assignment
+- pickup
+- delivery
+- location
+- failed delivery
+- COD
+- notifications
+
+Prevent duplicate events.
+
+---
+
+# 53. OFFLINE / NETWORK FAILURE
+
+Delivery agents may have weak connectivity.
+
+Prepare for:
+
+- temporary offline state
+- queued operational actions
+- retry
+- sync conflict handling
+- GPS interruptions
+- duplicate submission prevention
+
+Do not lose a delivery event because the network briefly failed.
+
+Do not mark an operation complete locally without safely synchronizing it.
+
+---
+
+# 54. PERFORMANCE
+
+Optimize:
+
+- shipment list
+- tracking
+- map/location updates
+- event timeline
+- bulk shipments
+- search
+- analytics
+- notifications
+
+Use:
+
+- pagination
+- indexed queries
+- caching
+- lazy loading
+- efficient real-time subscriptions
+
+Do not load thousands of shipments at once.
+
+---
+
+# 55. RESPONSIVE DESIGN
+
+Support:
+
+- mobile
+- tablet
+- desktop
+
+Mobile should prioritize:
+
+- pickup
+- delivery
+- tracking
+- scanning
+- navigation
+- proof of delivery
+
+Desktop should provide richer:
+
+- dispatch board
+- shipment management
+- hub operations
+- analytics
+- bulk shipments
+
+---
+
+# 56. ERROR / EMPTY / LOADING STATES
+
+Every important screen needs:
+
+- loading
+- empty
+- error
+- retry
+- success
+- validation
+
+Examples:
+
+"No pickup requests"
+
+"No active shipments"
+
+"Shipment unavailable"
+
+"Delivery assignment failed"
+
+"Network connection lost — changes will retry"
+
+Never leave blank screens.
+
+---
+
+# 57. CLICK DIFFERENTIATION
+
+Click Parcel should not feel like a basic courier booking app.
+
+The ecosystem should connect:
+
+**Customer**
+↓
+**Shipment Creation**
+↓
+**Parcel Partner**
+↓
+**Pickup**
+↓
+**Verification**
+↓
+**Hub / Processing**
+↓
+**Dispatch**
+↓
+**Click Driver / Delivery Agent**
+↓
+**Live Tracking**
+↓
+**Proof of Delivery**
+↓
+**Invoice**
+↓
+**Review**
+↓
+**Settlement**
+↓
+**Business OS**
+
+The major Click advantage is the shared ecosystem.
+
+A restaurant, shop, pharmacy, hotel, service provider, business, or individual customer should eventually be able to use the same Click logistics network.
+
+---
+
+# 58. CROSS-CLICK BUSINESS INTEGRATION
+
+Design Parcel so it can later serve other Click partners.
+
+Examples:
+
+### Restaurant
+Restaurant → Parcel → Customer
+
+### Shop
+Shop → Parcel → Customer
+
+### Pharmacy
+Pharmacy → Parcel/Driver → Customer
+
+### Hotel
+Hotel → Parcel/Driver → Guest
+
+### Business
+Business → Bulk Parcel → Customers
+
+### Customer
+Customer → Parcel → Another Customer
+
+Do not create separate delivery systems for every Click Partner Mode.
+
+Use the shared logistics layer.
+
+---
+
+# 59. FUTURE-READY FEATURES
+
+Prepare architecture for:
+
+- multi-city logistics
+- multi-hub routing
+- scheduled recurring shipments
+- business accounts
+- bulk shipping
+- fleet management
+- route optimization
+- package lockers
+- pickup points
+- merchant integrations
+- return centers
+- warehouse integration
+- cross-city shipping
+- intercity transport
+- shipment insurance integration
+- automated sorting
+- barcode scanners
+- handheld devices
+- advanced logistics analytics
+
+Do not implement fake integrations.
+
+Build extensible foundations.
+
+---
+
+# 60. DATA MODEL
+
+Use existing database architecture where possible.
+
+Support at minimum:
+
+- Partner
+- LogisticsBusiness
+- Hub
+- Staff
+- Agent
+- Vehicle
+- Shipment
+- ShipmentItem
+- Package
+- Pickup
+- Delivery
+- ShipmentEvent
+- Route
+- Assignment
+- Customer
+- Sender
+- Receiver
+- PricingRule
+- ServiceType
+- Payment
+- Refund
+- CODTransaction
+- Invoice
+- ProofOfDelivery
+- Return
+- Offer
+- BuzzPost
+- Review
+- Earnings
+- Settlement
+- Document
+- Incident
+- SupportTicket
+- Notification
+- AuditLog
+
+Use proper relationships, indexes and constraints.
+
+---
+
+# 61. TESTING
+
+Test the complete Parcel Mode.
+
+### Partner
+
+- Firebase OTP
+- Partner Type
+- onboarding
+- verification
+- profile
+- documents
+
+### Shipment
+
+- create
+- pricing
+- payment
+- acceptance
+- pickup
+- verification
+- scanning
+- processing
+- dispatch
+- delivery
+- proof
+- completion
+
+### Failure
+
+- failed pickup
+- failed delivery
+- customer unavailable
+- wrong address
+- return
+- cancellation
+- refund
+
+### Driver
+
+- assignment
+- navigation
+- pickup
+- delivery
+- proof
+
+### Customer
+
+- parcel booking
+- tracking
+- notifications
+- invoice
+- review
+
+### Business
+
+- bulk shipments
+- business account
+- shipment history
+
+### Business OS
+
+- partner
+- shipments
+- pricing
+- hubs
+- vehicles
+- earnings
+- settlements
+- analytics
+- incidents
+
+### Security
+
+Verify:
+
+- Partner A cannot access Partner B shipments
+- unauthorized staff cannot access COD/financial information
+- customers cannot access partner administration
+- proof of delivery is protected
+- frontend manipulation cannot bypass backend authorization
+
+### Concurrency
+
+Test:
+
+- duplicate pickup acceptance
+- duplicate delivery completion
+- simultaneous shipment creation
+- payment race conditions
+- inventory/capacity race conditions
+
+---
+
+# 62. DEFINITION OF DONE
+
+Do not call Parcel Mode complete just because screens exist.
+
+It is complete only when:
+
+- Parcel Partner Type works
+- onboarding works
+- verification works
+- service areas work
+- pricing works
+- shipment creation works
+- pickup requests work
+- pickup workflow works
+- package verification works
+- QR/barcode architecture works
+- tracking works
+- driver integration works
+- hub architecture works
+- dispatch works
+- proof of delivery works
+- failed delivery works
+- return workflow works
+- COD works where enabled
+- payments work
+- refunds work
+- invoices work
+- earnings work
+- incentives work
+- analytics work
+- Buzz works
+- offers work
+- reviews work
+- customer communication works
+- notifications work
+- safety center works
+- support works
+- Business OS integration works
+- bulk/business shipping foundation works
+- fleet foundation works
+- backend authorization works
+- sensitive customer data is protected
+- real-time synchronization works
+- offline/network failure handling is implemented where required
+- responsive UI works
+- loading/error/empty states work
+- existing Partner Modes remain functional
+- tests pass
+- build passes
+- no critical runtime/console errors remain
+
+---
+
+# 63. FINAL IMPLEMENTATION REQUIREMENT
+
+After implementation:
+
+1. Run tests.
+2. Run lint/type checks if configured.
+3. Build the application.
+4. Fix actual errors.
+5. Verify API/database integration.
+6. Verify Firebase OTP.
+7. Verify Customer App ↔ Parcel synchronization.
+8. Verify Parcel ↔ Driver synchronization.
+9. Verify Parcel ↔ Business OS synchronization.
+10. Verify shipment state transitions.
+11. Verify proof-of-delivery security.
+12. Verify payment/COD handling.
+13. Verify concurrency protection.
+14. Verify responsive layouts.
+15. Test complete shipment flow end-to-end.
+
+Do not use fake production data.
+
+If development seed data is required, isolate it as development/test data.
+
+At the end, provide a concise implementation report:
+
+- files changed
+- pages/routes added
+- components added/updated
+- database changes
+- API changes
+- integrations completed
+- tests run
+- build result
+- remaining issues
+
+Do not claim a feature is implemented unless it actually works.
+
+Build this as a **production-ready Click Parcel / Logistics Partner Mode**, not a visual mockup.

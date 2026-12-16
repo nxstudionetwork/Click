@@ -1,0 +1,2127 @@
+# Click Business OS — Module 9: Sales & Commerce
+
+## 1. MODULE OBJECTIVE
+
+Build an enterprise-grade **Sales & Commerce** module for Click Business OS.
+
+This module must manage Click's complete commercial selling lifecycle across:
+
+- Customer acquisition
+- Leads and opportunities
+- Sales pipeline
+- B2B sales
+- B2C commerce
+- Marketplace commerce
+- Click-operated commerce
+- Partner/merchant commerce
+- Orders
+- Quotes
+- Sales agreements
+- Pricing
+- Discounts
+- Promotions
+- Offers
+- Products/services/packages
+- Subscriptions
+- Checkout
+- Payments integration
+- Order lifecycle
+- Returns/cancellations
+- Refund requests
+- Commissions
+- Click platform fees
+- Partner earnings
+- Sales performance
+- Revenue-generating commercial activity
+- Customer and business relationships
+- Sales analytics
+- Commerce configuration
+
+This must be a **full enterprise module**, not an MVP or a simple sales dashboard.
+
+The module must work across the Click ecosystem while respecting the critical rule:
+
+> **Click is primarily a technology/platform/marketplace/mediator connecting customers with participating businesses and service providers. Click must NOT automatically be treated as the supplier, merchant, inventory owner, or service provider.**
+
+The commercial relationship and ownership model must determine who sells, who owns inventory, who fulfills, who receives the money, who earns the commission, who bears the liability, and what Click records as revenue.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before writing or changing code:
+
+1. Inspect the entire existing project.
+2. Understand the current:
+   - Frontend
+   - Backend
+   - Routing
+   - Database
+   - API architecture
+   - Authentication
+   - Identity system
+   - Organization hierarchy
+   - Roles
+   - Permissions
+   - Approval workflows
+   - Finance
+   - Procurement
+   - Inventory
+   - Supply Chain
+   - Partners & Suppliers
+   - Orders if already implemented
+   - Product/catalog system
+   - Customer records
+   - Notifications
+   - Documents
+   - Search
+   - Audit logs
+   - Analytics
+   - AI services
+   - Payments
+   - Integrations
+3. Reuse existing systems wherever they already exist.
+4. Do NOT create duplicate:
+   - Users
+   - Customers
+   - Organizations
+   - Partners
+   - Suppliers
+   - Products
+   - Inventory
+   - Finance records
+   - Authentication
+   - Permissions
+   - Approval systems
+   - Notifications
+   - Audit systems
+   - Search
+   - Document storage
+   - Payment systems
+5. Do not create parallel databases for Sales & Commerce.
+6. Use the centralized API and shared database architecture.
+7. Do not rebuild existing working functionality unnecessarily.
+8. Preserve existing UI/design language and navigation architecture where appropriate.
+9. Build this as a real enterprise module that can scale.
+
+---
+
+# 3. SALES & COMMERCE POSITION IN THE BUSINESS OS
+
+Sales & Commerce sits between several existing modules.
+
+### Customer/Market side
+
+Customer
+↓
+Discovery
+↓
+Product / Service / Offer
+↓
+Sales
+↓
+Quote / Cart / Checkout
+↓
+Order
+↓
+Payment
+↓
+Fulfillment
+↓
+Delivery / Service Completion
+↓
+Returns / Cancellation / Refund
+↓
+Settlement
+
+### Internal business side
+
+Sales & Commerce
+→ Finance
+
+Sales & Commerce
+→ Inventory
+
+Sales & Commerce
+→ Supply Chain & Logistics
+
+Sales & Commerce
+→ Partners & Suppliers
+
+Sales & Commerce
+→ Customer Support
+
+Sales & Commerce
+→ Catalog/Product Management
+
+Sales & Commerce
+→ Marketing
+
+Sales & Commerce
+→ Contracts
+
+Sales & Commerce
+→ Analytics
+
+Sales & Commerce
+→ Identity & Permissions
+
+---
+
+# 4. CRITICAL CLICK COMMERCE MODEL
+
+Every commercial transaction must identify its **commercial model**.
+
+Do not assume all Click transactions are the same.
+
+Support at least:
+
+### A. Marketplace / Mediator
+
+Click connects customer and partner.
+
+Example:
+
+Customer purchases food from a restaurant partner.
+
+Click may earn:
+
+- Commission
+- Platform fee
+- Convenience fee
+- Service fee
+- Delivery fee where applicable
+- Other approved commercial charges
+
+The restaurant remains the merchant/supplier of the underlying product or service unless the contract says otherwise.
+
+---
+
+### B. Click-operated service
+
+Click itself operates/provides the service.
+
+Example:
+
+A service directly operated by Click.
+
+Click may be the actual service provider.
+
+---
+
+### C. Click-owned inventory
+
+Click owns the goods/inventory and sells them.
+
+Revenue, COGS, inventory ownership and accounting must be handled accordingly.
+
+---
+
+### D. Partner-owned inventory
+
+Partner owns the inventory.
+
+Click facilitates the transaction.
+
+Do NOT record the full transaction value as Click revenue merely because the transaction happened through Click.
+
+---
+
+### E. Third-party fulfillment
+
+Another organization fulfills the order.
+
+The system must identify:
+
+- Seller
+- Inventory owner
+- Fulfillment provider
+- Carrier
+- Delivery responsibility
+- Click's commercial role
+
+---
+
+### F. Commission model
+
+Partner sells the product/service.
+
+Click earns an agreed commission.
+
+---
+
+### G. Subscription / recurring commerce
+
+Customer purchases:
+
+- Subscription
+- Membership
+- Recurring service
+- Recurring delivery
+- Business plan
+
+---
+
+### H. B2B commerce
+
+Business customer purchases products/services from Click or Click-connected partners.
+
+---
+
+# 5. SALES & COMMERCE HOME
+
+Create a dedicated **Sales & Commerce Home / Command Center**.
+
+It should not be just a collection of charts.
+
+It should answer:
+
+> What are we selling?
+> Who are we selling to?
+> What is currently in the sales pipeline?
+> What has been sold?
+> What needs action?
+> What is at risk?
+> What is generating commercial value?
+> What is generating Click revenue?
+> What is generating partner revenue?
+
+### Business Pulse
+
+Show configurable metrics such as:
+
+- Sales value
+- Gross transaction value (GTV/GMV where applicable)
+- Click revenue
+- Partner earnings
+- Commission
+- Platform fees
+- Service fees
+- Discounts
+- Refunds
+- Cancellations
+- Net sales
+- Orders
+- Conversion rate
+- Average order value
+- Active customers
+- New customers
+- Repeat customers
+- Open opportunities
+- Pipeline value
+- Pending quotes
+- Pending orders
+- Failed payments
+- At-risk orders
+
+Never mix these figures into one misleading "Revenue" number.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create dedicated Sales & Commerce navigation.
+
+## Overview
+- Sales & Commerce Home
+- Commercial Pulse
+- My Work
+- Alerts
+- Approvals
+- Sales Calendar
+
+## Sales
+- Leads
+- Accounts
+- Contacts
+- Opportunities
+- Sales Pipeline
+- Activities
+- Tasks
+- Quotes
+- Sales Orders
+- Sales Agreements
+- Sales Territories
+- Sales Targets
+
+## Commerce
+- Commerce Overview
+- Products
+- Services
+- Packages
+- Bundles
+- Catalog Integration
+- Pricing
+- Price Lists
+- Offers
+- Discounts
+- Promotions
+- Coupons
+- Subscriptions
+- Memberships
+- Checkout
+- Orders
+- Order Exceptions
+
+## Customers
+- Customer Accounts
+- Customer 360
+- Segments
+- Customer History
+- Purchase History
+- Customer Value
+- Business Customers
+- B2B Accounts
+
+## Marketplace
+- Marketplace Transactions
+- Partner Sales
+- Commission Rules
+- Platform Fees
+- Partner Commercial Terms
+- Partner Sales Performance
+- Seller Performance
+
+## Revenue & Commercial
+- Revenue Streams
+- Commission
+- Platform Fees
+- Service Fees
+- Sales Channels
+- Commercial Models
+- Revenue Attribution
+- Commercial Agreements
+
+## Returns & After-Sales
+- Cancellations
+- Returns
+- Refund Requests
+- Exchanges
+- Credits
+- Disputes
+- After-Sales Cases
+
+## Analytics
+- Sales Analytics
+- Commerce Analytics
+- Product Performance
+- Customer Analytics
+- Channel Analytics
+- Partner Sales Analytics
+- Conversion Analytics
+- Revenue Analytics
+- Forecasting
+
+## Administration
+- Sales Settings
+- Commerce Settings
+- Pricing Rules
+- Discount Rules
+- Promotion Rules
+- Sales Policies
+- Approval Rules
+- Territories
+- Numbering
+- Templates
+- Workflow Configuration
+
+---
+
+# 7. CUSTOMER & ACCOUNT MANAGEMENT
+
+Do not create a duplicate customer master.
+
+Use the existing centralized customer/identity system.
+
+Sales & Commerce should provide a commercial view of the customer.
+
+Customer 360 should show:
+
+- Customer identity
+- Customer type
+- Individual/business
+- Contact information according to permission
+- Locations
+- Orders
+- Purchases
+- Quotes
+- Opportunities
+- Subscriptions
+- Memberships
+- Offers
+- Returns
+- Refunds
+- Support cases
+- Payment status
+- Commercial history
+- Customer value
+- Last purchase
+- Repeat purchase behavior
+- Sales activity
+- Communication history
+- Consent/preferences where applicable
+
+Sensitive customer information must follow the centralized permission system.
+
+---
+
+# 8. B2B SALES
+
+Support enterprise/business sales.
+
+Business accounts should support:
+
+- Organization
+- Business type
+- Contacts
+- Decision makers
+- Billing information
+- Shipping locations
+- Contracts
+- Price agreements
+- Credit terms
+- Purchase limits
+- Sales territory
+- Account owner
+- Opportunities
+- Quotes
+- Orders
+- Invoices through Finance
+- Payment status
+- Commercial history
+
+Support multiple contacts per business.
+
+Example roles:
+
+- Buyer
+- Procurement
+- Finance
+- Approver
+- Decision Maker
+- Admin
+- End User
+
+---
+
+# 9. LEADS
+
+Lead management should include:
+
+- Lead creation
+- Lead source
+- Lead type
+- Contact
+- Organization
+- Product/service interest
+- Expected value
+- Expected close date
+- Sales owner
+- Territory
+- Priority
+- Status
+- Qualification
+- Notes
+- Activities
+- Next action
+
+Lead sources can include:
+
+- Website
+- Customer app
+- Partner referrals
+- Campaigns
+- Social media
+- Events
+- Direct sales
+- Existing customer
+- Marketplace
+- Business referral
+- API/integration
+
+Support lead scoring.
+
+---
+
+# 10. OPPORTUNITIES
+
+Opportunity lifecycle:
+
+Lead
+→ Qualified
+→ Discovery
+→ Proposal
+→ Negotiation
+→ Approval
+→ Won/Lost
+
+Opportunity fields:
+
+- Opportunity ID
+- Account
+- Contact
+- Owner
+- Products/services
+- Quantity
+- Estimated value
+- Probability
+- Expected close
+- Competition
+- Source
+- Territory
+- Sales stage
+- Next action
+- Risk
+- Notes
+- Documents
+
+Support multiple products/services in one opportunity.
+
+---
+
+# 11. SALES PIPELINE
+
+Create visual pipeline management.
+
+Stages must be configurable.
+
+Example:
+
+- New
+- Qualification
+- Discovery
+- Solution
+- Proposal
+- Negotiation
+- Approval
+- Closed Won
+- Closed Lost
+
+Provide:
+
+- Kanban view
+- List view
+- Forecast view
+- Timeline
+- Filters
+- Territory
+- Salesperson
+- Product
+- Customer
+- Value
+- Probability
+- Close date
+
+---
+
+# 12. SALES ACTIVITIES
+
+Track:
+
+- Calls
+- Meetings
+- Emails
+- Messages
+- Follow-ups
+- Demonstrations
+- Site visits
+- Proposals
+- Tasks
+- Notes
+
+Every activity should support:
+
+- Owner
+- Date
+- Time
+- Related account
+- Related opportunity
+- Next action
+- Status
+- Attachments
+
+---
+
+# 13. QUOTATIONS
+
+Create enterprise quotation management.
+
+Quote lifecycle:
+
+Draft
+→ Review
+→ Approval
+→ Sent
+→ Viewed
+→ Negotiation
+→ Accepted
+→ Rejected
+→ Expired
+→ Converted
+
+Quote should support:
+
+- Customer
+- Products/services
+- Quantity
+- Unit price
+- Taxes
+- Discounts
+- Fees
+- Delivery charges
+- Terms
+- Validity
+- Commercial model
+- Payment terms
+- Delivery terms
+- Notes
+- Attachments
+
+Do not calculate taxes independently if a centralized tax engine already exists.
+
+---
+
+# 14. SALES ORDERS
+
+Sales orders must represent the accepted commercial transaction.
+
+Order should include:
+
+- Order ID
+- Customer
+- Seller
+- Partner
+- Commercial model
+- Products/services
+- Quantity
+- Price
+- Discounts
+- Taxes
+- Fees
+- Total
+- Payment status
+- Fulfillment status
+- Delivery/service status
+- Cancellation status
+- Return status
+- Refund status
+- Ownership
+- Fulfillment responsibility
+- Commission
+- Settlement information
+- Timeline
+
+Order status must be configurable but controlled.
+
+Example:
+
+Created
+→ Confirmed
+→ Payment Pending
+→ Paid
+→ Processing
+→ Ready
+→ Fulfillment
+→ Delivered/Completed
+→ Closed
+
+Exceptions must be separately tracked.
+
+---
+
+# 15. PRODUCT & SERVICE COMMERCE
+
+Do NOT duplicate the Product/Catalog master.
+
+Use the central Catalog system.
+
+Sales & Commerce can configure the commercial selling aspects:
+
+- Sellable/not sellable
+- Sales channels
+- Price
+- Price lists
+- Offers
+- Discounts
+- Bundles
+- Minimum quantity
+- Maximum quantity
+- Customer eligibility
+- Territory restrictions
+- Availability
+- Subscription eligibility
+
+Product ownership must remain explicit:
+
+- Click-owned
+- Partner-owned
+- Supplier-owned
+- Third-party
+
+---
+
+# 16. PRICING ENGINE
+
+Build centralized commercial pricing capability.
+
+Support:
+
+- Base price
+- Customer-specific pricing
+- Business pricing
+- Partner pricing
+- Location-based pricing
+- Channel pricing
+- Time-based pricing
+- Volume pricing
+- Tier pricing
+- Promotional pricing
+- Subscription pricing
+- Contract pricing
+
+Pricing rules must support:
+
+- Effective date
+- Expiry
+- Priority
+- Approval
+- Scope
+- Conditions
+
+Never allow unauthorized users to change live prices.
+
+---
+
+# 17. DISCOUNTS
+
+Support:
+
+- Percentage discount
+- Fixed discount
+- Item discount
+- Cart discount
+- Customer-specific discount
+- Business discount
+- Volume discount
+- Promotional discount
+- Partner-funded discount
+- Click-funded discount
+- Shared-funded discount
+
+Important:
+
+Track **who funds the discount**.
+
+Example:
+
+Customer receives ₹100 discount.
+
+Possible funding:
+
+- Click
+- Partner
+- Shared Click + Partner
+- Campaign sponsor
+
+Do not treat every discount as a Click expense automatically.
+
+---
+
+# 18. PROMOTIONS & OFFERS
+
+Support:
+
+- Coupons
+- Promo codes
+- Campaign offers
+- Buy X Get Y
+- Bundle offers
+- First-order offers
+- Referral offers
+- Seasonal offers
+- Partner offers
+- Location-based offers
+- Time-based offers
+- Customer-segment offers
+- Subscription offers
+
+Every promotion needs:
+
+- Start date
+- End date
+- Eligibility
+- Usage limits
+- Funding source
+- Approval
+- Terms
+- Audit trail
+
+---
+
+# 19. SUBSCRIPTIONS & MEMBERSHIPS
+
+Support recurring commercial relationships.
+
+Examples:
+
+- Click membership
+- Business subscription
+- Partner subscription
+- Service subscription
+- Recurring delivery
+- Recurring product
+
+Track:
+
+- Plan
+- Customer
+- Start date
+- Renewal date
+- Billing frequency
+- Price
+- Discounts
+- Status
+- Payment status
+- Cancellation
+- Pause/resume
+- Renewal history
+
+Finance remains the accounting source of truth.
+
+---
+
+# 20. COMMERCE CHANNELS
+
+Support multiple sales channels:
+
+- Click Customer App
+- Click Website
+- Partner App
+- Business/Enterprise Sales
+- Physical location
+- Call-assisted sales
+- Social commerce
+- API
+- External integrations
+- Marketplace channels
+
+Track sales by channel.
+
+---
+
+# 21. CLICK MARKETPLACE COMMERCE
+
+This is especially important.
+
+For every marketplace transaction, record:
+
+### Transaction Value
+
+What the customer paid.
+
+### Partner/Seller Value
+
+Amount attributable to the seller.
+
+### Click Commercial Earnings
+
+Such as:
+
+- Commission
+- Platform fee
+- Service fee
+- Other approved Click revenue
+
+### Other Costs
+
+Such as:
+
+- Payment gateway fee
+- Delivery/fulfillment cost
+- Promotions funded by Click
+- Refunds attributable to Click
+- Other approved costs
+
+### Settlement
+
+Amount eventually payable to the partner.
+
+Never simply classify the entire customer payment as Click revenue.
+
+---
+
+# 22. COMMISSION ENGINE
+
+Support configurable commission rules.
+
+Examples:
+
+- Percentage commission
+- Fixed commission
+- Tiered commission
+- Category-based commission
+- Partner-specific commission
+- Location-based commission
+- Volume-based commission
+- Promotional commission
+
+Commission configuration must include:
+
+- Partner
+- Product/service/category
+- Commercial model
+- Rate
+- Effective date
+- Expiry
+- Conditions
+- Approval
+- Version history
+
+Finance should receive the resulting financial records.
+
+---
+
+# 23. PLATFORM FEES
+
+Support:
+
+- Platform fee
+- Convenience fee
+- Service fee
+- Booking fee
+- Transaction fee
+- Subscription fee
+- Other approved commercial fees
+
+Each fee must have:
+
+- Definition
+- Amount/rule
+- Funding party
+- Tax treatment through centralized tax capability
+- Effective date
+- Approval
+- Audit
+
+---
+
+# 24. SALES & PARTNER RELATIONSHIP
+
+Integrate with Partners & Suppliers.
+
+For each partner sale, identify:
+
+- Partner organization
+- Partner type
+- Commercial relationship
+- Seller
+- Inventory owner
+- Fulfillment owner
+- Commission
+- Fees
+- Settlement
+- SLA
+- Contract
+- Territory
+
+Do not duplicate partner data.
+
+---
+
+# 25. ORDER FULFILLMENT INTEGRATION
+
+Sales & Commerce creates the commercial order.
+
+Inventory handles physical stock.
+
+Supply Chain & Logistics handles fulfillment movement.
+
+Example:
+
+Sales Order
+→ Inventory Reservation
+→ Warehouse Pick
+→ Pack
+→ Dispatch
+→ Logistics Shipment
+→ Delivery
+→ Completion
+
+For services:
+
+Sales Order
+→ Booking
+→ Partner Assignment
+→ Service Delivery
+→ Completion
+
+Sales & Commerce should display fulfillment status but should not become the source of truth for warehouse quantities or shipment operations.
+
+---
+
+# 26. CANCELLATIONS
+
+Support cancellation workflow.
+
+Cancellation reasons:
+
+- Customer request
+- Partner request
+- Payment failure
+- Inventory unavailable
+- Service unavailable
+- Operational failure
+- Fraud/risk hold
+- Policy violation
+- Other configured reasons
+
+Track:
+
+- Requested by
+- Approved by
+- Reason
+- Time
+- Financial impact
+- Inventory impact
+- Partner impact
+- Refund impact
+
+---
+
+# 27. RETURNS
+
+Support product returns.
+
+Return lifecycle:
+
+Return Request
+→ Eligibility Check
+→ Approval
+→ Pickup/Drop-off
+→ Receipt
+→ Inspection
+→ Decision
+→ Refund/Replacement/Credit
+→ Closure
+
+Return reasons:
+
+- Damaged
+- Wrong item
+- Missing item
+- Quality issue
+- Customer changed mind
+- Incorrect quantity
+- Other approved reason
+
+Inventory controls returned stock status.
+
+Finance handles accounting/refund posting.
+
+---
+
+# 28. REFUNDS
+
+Sales & Commerce should initiate/request the commercial refund event.
+
+Finance/payment systems remain responsible for actual financial posting and payment execution.
+
+Track:
+
+- Refund requested
+- Refund reason
+- Amount
+- Eligible amount
+- Funding source
+- Payment method
+- Approval
+- Refund status
+- Transaction reference
+- Customer communication
+
+---
+
+# 29. CUSTOMER DISPUTES
+
+Support commercial disputes:
+
+- Order dispute
+- Price dispute
+- Refund dispute
+- Partner dispute
+- Service dispute
+- Delivery dispute
+- Commission dispute
+
+Route customer service cases to Customer Support.
+
+Do not create a duplicate support case system.
+
+---
+
+# 30. SALES TARGETS
+
+Support:
+
+- Company targets
+- Business unit targets
+- Region targets
+- Territory targets
+- Team targets
+- Individual targets
+
+Targets can include:
+
+- Sales value
+- Orders
+- New customers
+- Conversion
+- Gross margin where available
+- Recurring revenue
+- Partner sales
+- Subscription sales
+
+Track:
+
+Target
+vs
+Actual
+vs
+Forecast
+
+---
+
+# 31. SALES TERRITORIES
+
+Support:
+
+- Country
+- State
+- City
+- Region
+- Business unit
+- Customer segment
+- Product category
+- Partner category
+
+Territories should integrate with the existing organization structure.
+
+---
+
+# 32. SALES FORECASTING
+
+Support:
+
+- Pipeline forecast
+- Weighted forecast
+- Commit
+- Best case
+- Worst case
+- Historical forecast
+- Actual vs forecast
+
+AI may assist with forecasting, but:
+
+> AI forecast ≠ financial commitment.
+
+---
+
+# 33. CUSTOMER SEGMENTATION
+
+Support segmentation based on permitted business data:
+
+- New customer
+- Returning customer
+- High-value customer
+- Business customer
+- Subscription customer
+- Category buyer
+- Location
+- Purchase frequency
+- Order value
+
+Do not expose sensitive customer data beyond authorization.
+
+---
+
+# 34. COMMERCE ANALYTICS
+
+Provide:
+
+### Sales
+
+- Sales trend
+- Sales by product
+- Sales by service
+- Sales by category
+- Sales by channel
+- Sales by territory
+- Salesperson performance
+- Conversion
+- Average order value
+
+### Commerce
+
+- Orders
+- Cart conversion where available
+- Checkout conversion
+- Payment failures
+- Cancellations
+- Returns
+- Refunds
+- Discounts
+- Promotions
+
+### Marketplace
+
+- GTV/GMV
+- Partner sales
+- Commission
+- Platform fees
+- Partner earnings
+- Settlement value
+- Partner conversion
+- Partner performance
+
+### Customer
+
+- New customers
+- Repeat customers
+- Customer lifetime value
+- Purchase frequency
+- Retention
+- Churn
+
+---
+
+# 35. COMMERCIAL PROFITABILITY
+
+Where data is available, show commercial contribution separately from accounting.
+
+For example:
+
+Transaction Value
+− Discounts
+− Refunds
+− Partner Share
+− Payment Fees
+− Fulfillment Costs
+− Click-funded Promotions
+= Commercial Contribution
+
+Do not call this accounting profit unless Finance has confirmed the accounting treatment.
+
+Finance remains the source of truth for official financial statements and profit.
+
+---
+
+# 36. AI FOR SALES & COMMERCE
+
+Create an AI assistant connected to the existing Click AI foundation.
+
+It may help with:
+
+- Sales summaries
+- Opportunity prioritization
+- Lead scoring
+- Quote drafting
+- Sales forecasting
+- Customer insights
+- Product recommendations
+- Promotion analysis
+- Price recommendations
+- Partner performance analysis
+- Sales anomaly detection
+- Return pattern analysis
+- Commercial trend analysis
+- Next-best-action suggestions
+- Pipeline risk detection
+
+AI must never independently:
+
+- Approve discounts outside authority
+- Approve quotes
+- Change prices
+- Change commission
+- Approve refunds
+- Change partner bank details
+- Execute payments
+- Override permissions
+- Bypass approvals
+- Modify accounting records
+
+AI recommendations must remain auditable.
+
+---
+
+# 37. APPROVALS
+
+Use the centralized approval engine.
+
+Examples:
+
+- High-value quote
+- Large discount
+- Special pricing
+- Custom commission
+- Refund above threshold
+- Contract pricing
+- Customer credit terms
+- Promotional budget
+- Exceptional cancellation
+- Commercial agreement
+
+Approval rules should support:
+
+- Amount
+- Product
+- Category
+- Customer
+- Territory
+- Business unit
+- Risk
+- Commercial model
+
+---
+
+# 38. SALES CONTRACTS
+
+Integrate with the central Contract Management capability.
+
+Support:
+
+- Sales agreements
+- Commercial terms
+- Partner agreements
+- Customer agreements
+- Pricing agreements
+- Commission agreements
+- Service agreements
+- Subscription agreements
+
+Do not create a duplicate contract repository if Contract Management already exists.
+
+---
+
+# 39. SALES DOCUMENTS
+
+Use the central Document system.
+
+Documents may include:
+
+- Quotes
+- Proposals
+- Agreements
+- Order documents
+- Terms
+- Receipts
+- Commercial attachments
+- Partner documents
+
+Apply document-level permissions.
+
+---
+
+# 40. SECURITY & PERMISSIONS
+
+Use Module 3 — Identity, Roles & Permissions.
+
+Example roles:
+
+- Chief Commercial Officer
+- Sales Director
+- Sales Manager
+- Sales Executive
+- Account Manager
+- Business Development
+- Commerce Manager
+- Marketplace Manager
+- Pricing Manager
+- Promotion Manager
+- Order Manager
+- Sales Analyst
+- Customer Service Representative
+- Finance User
+- Executive
+
+Permissions must support:
+
+- View
+- Create
+- Edit
+- Delete where appropriate
+- Submit
+- Approve
+- Reject
+- Export
+- Configure
+- Publish
+- Manage pricing
+- Manage promotions
+- Manage commission
+- Manage refunds
+
+Use scope:
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Branch
+- Territory
+- Team
+- Assigned accounts
+- Own records
+
+Sensitive commercial data must be restricted.
+
+---
+
+# 41. SEGREGATION OF DUTIES
+
+Do not allow one person to control every stage of a sensitive transaction.
+
+Examples:
+
+A salesperson should not automatically be able to:
+
+- Create a high-value quote
+- Approve their own discount
+- Change commission
+- Approve refund
+- Modify payment details
+- Approve settlement
+
+Use the centralized segregation-of-duties controls from Identity & Access.
+
+---
+
+# 42. FRAUD & COMMERCIAL RISK
+
+Detect and flag suspicious patterns such as:
+
+- Repeated unusually large discounts
+- Manual price changes
+- Excessive refunds
+- Repeated cancellations
+- Abnormal commission changes
+- Suspicious customer accounts
+- Duplicate orders
+- Multiple accounts using the same patterns
+- Unusual promotion usage
+- Sales manipulation
+- Artificial order creation
+- Unusual partner transaction patterns
+
+These should create alerts or investigation workflows.
+
+Do not automatically accuse a person or organization of fraud.
+
+---
+
+# 43. AUDIT TRAIL
+
+Every important commercial action must be auditable.
+
+Track:
+
+- Who
+- What
+- When
+- Previous value
+- New value
+- Reason
+- Approval
+- IP/device where appropriate
+- Related transaction
+- Related customer
+- Related partner
+
+Audit:
+
+- Price changes
+- Discount changes
+- Commission changes
+- Promotions
+- Quotes
+- Orders
+- Refunds
+- Cancellations
+- Returns
+- Commercial model changes
+- Permissions
+- Approvals
+
+Audit logs must not be editable by normal users.
+
+---
+
+# 44. SEARCH
+
+Global search must support authorized searching across:
+
+- Customers
+- Accounts
+- Leads
+- Opportunities
+- Quotes
+- Orders
+- Products
+- Services
+- Partners
+- Transactions
+- Promotions
+- Subscriptions
+
+Search results must obey permissions and organizational scope.
+
+---
+
+# 45. NOTIFICATIONS
+
+Use the centralized notification system.
+
+Examples:
+
+- New lead
+- Opportunity assigned
+- Quote awaiting approval
+- Quote accepted
+- Order created
+- Payment failure
+- Order exception
+- Cancellation
+- Return request
+- Refund status
+- Promotion expiring
+- Subscription renewal
+- Sales target warning
+- Pipeline risk
+- Approval request
+
+Do not create another notification engine.
+
+---
+
+# 46. REPORTING & EXPORT
+
+Reports should support:
+
+- Filters
+- Date ranges
+- Organization
+- Business unit
+- Region
+- Territory
+- Channel
+- Product
+- Partner
+- Customer segment
+- Commercial model
+
+Export must respect permissions.
+
+Sensitive financial/customer information must not be exportable by unauthorized users.
+
+---
+
+# 47. DATA MODEL
+
+Use existing centralized entities where available.
+
+Core relationships should conceptually support:
+
+Organization
+→ Customer
+→ Account
+→ Contact
+→ Lead
+→ Opportunity
+→ Quote
+→ Sales Order
+→ Order Line
+→ Product/Service
+→ Pricing
+→ Discount
+→ Promotion
+→ Payment Reference
+→ Fulfillment
+→ Return
+→ Refund
+→ Partner
+→ Commercial Agreement
+→ Commission
+→ Settlement Reference
+
+Do not create duplicate Customer, Organization, Product, Partner, Finance, Inventory or Shipment master records.
+
+---
+
+# 48. SOURCE-OF-TRUTH BOUNDARIES
+
+This is mandatory.
+
+### Identity & Access
+Source of truth for:
+
+- Users
+- Authentication
+- Roles
+- Permissions
+- Access
+
+### People & HR
+Source of truth for:
+
+- Employees
+- Employment lifecycle
+
+### Customers
+Use centralized customer/identity system.
+
+### Partners & Suppliers
+Source of truth for:
+
+- External organizations
+- Partner relationships
+- Supplier relationships
+- Partner lifecycle
+
+### Catalog/Product
+Source of truth for:
+
+- Products
+- Services
+- Categories
+- Product master
+
+### Sales & Commerce
+Source of truth for:
+
+- Leads
+- Opportunities
+- Quotes
+- Sales pipeline
+- Commercial pricing configuration
+- Promotions
+- Sales orders
+- Commercial transaction lifecycle
+- Commission rules
+- Sales performance
+
+### Inventory & Warehouse
+Source of truth for:
+
+- Physical inventory
+- Stock quantity
+- Warehouse locations
+- Inventory movements
+
+### Supply Chain & Logistics
+Source of truth for:
+
+- Shipments
+- Transportation
+- Delivery
+- Logistics execution
+
+### Finance
+Source of truth for:
+
+- Accounting
+- General ledger
+- Accounts receivable
+- Accounts payable
+- Financial postings
+- Official revenue recognition
+- Payments
+- Reconciliation
+- Settlements
+- Financial statements
+
+### Customer Support
+Source of truth for:
+
+- Support cases
+- Customer complaints
+- Service cases
+
+### Documents
+Source of truth for:
+
+- Document storage and lifecycle
+
+---
+
+# 49. CLICK-SPECIFIC BUSINESS RULES
+
+These rules must be enforced throughout the module:
+
+1. Click is not automatically the seller.
+2. Click is not automatically the supplier.
+3. Click is not automatically the inventory owner.
+4. Click is not automatically the fulfillment provider.
+5. Partner is not automatically a supplier.
+6. Partner is not automatically an employee.
+7. Partner inventory is not automatically Click inventory.
+8. Partner earnings are not automatically Click revenue.
+9. Customer payment value is not automatically Click revenue.
+10. Commission is not the same as total transaction value.
+11. Platform fee is not the same as partner earnings.
+12. Discount funding must be identified.
+13. Refund responsibility must be identified.
+14. Fulfillment responsibility must be identified.
+15. Commercial ownership must be explicit.
+16. Every transaction must have a commercial model.
+17. Every sensitive commercial change must be auditable.
+18. AI recommendation is not approval.
+19. Suspension is not deletion.
+20. Financial accounting remains under Finance.
+
+---
+
+# 50. INTEGRATION WITH PREVIOUS MODULES
+
+### Identity & Roles
+Use centralized authentication, authorization, roles, permissions and approval authority.
+
+### People & HR
+Use employee identity for sales employees and sales targets.
+
+### Finance
+Send financial events and references for:
+
+- Revenue
+- Commission
+- Fees
+- Refunds
+- Receivables
+- Settlements
+- Taxes
+- Payment transactions
+
+Do not duplicate accounting.
+
+### Procurement
+Sales must not become a procurement system.
+
+### Inventory & Warehouse
+Sales creates demand/reservation signals; Inventory controls stock.
+
+### Supply Chain & Logistics
+Sales creates fulfillment requirements; Logistics controls shipment execution.
+
+### Partners & Suppliers
+Use centralized partner records and commercial relationships.
+
+### Customer Support
+Route complaints/disputes into the centralized support system.
+
+### Marketing
+Consume campaign/lead/promotion information where appropriate.
+
+### Contract Management
+Use centralized agreements and commercial contracts.
+
+---
+
+# 51. MULTI-ORGANIZATION & MULTI-LOCATION
+
+Support:
+
+- Multiple legal entities
+- Business units
+- Regions
+- States
+- Cities
+- Branches
+- Sales territories
+- Multiple sales channels
+- Multiple partner networks
+
+Every record must have appropriate organizational scope.
+
+Do not expose data between organizations without authorization.
+
+---
+
+# 52. MULTI-CURRENCY & TAX READINESS
+
+Architecture must be ready for:
+
+- Multiple currencies
+- Currency conversion
+- Currency-specific pricing
+- Tax-inclusive pricing
+- Tax-exclusive pricing
+- Tax rules
+- Jurisdiction-specific tax handling
+
+For India, design the system to integrate with applicable tax processes such as GST, while keeping tax calculation/configuration centralized and configurable.
+
+Do not hard-code tax assumptions into individual pages.
+
+---
+
+# 53. COMMERCE EVENT ARCHITECTURE
+
+Important events should be available to other systems.
+
+Examples:
+
+- LeadCreated
+- OpportunityCreated
+- OpportunityWon
+- QuoteCreated
+- QuoteApproved
+- QuoteAccepted
+- OrderCreated
+- OrderConfirmed
+- PaymentConfirmed
+- OrderCancelled
+- ReturnCreated
+- RefundRequested
+- RefundCompleted
+- CommissionCalculated
+- SettlementGenerated
+- SubscriptionCreated
+- SubscriptionRenewed
+- SubscriptionCancelled
+
+Use the existing event/API architecture where available.
+
+---
+
+# 54. PERFORMANCE
+
+The module must be designed for large-scale commerce.
+
+Avoid:
+
+- Loading all customers at once
+- Loading all orders at once
+- Unnecessary API calls
+- Duplicate queries
+- Slow dashboards
+- Client-side filtering of huge datasets
+- Repeated database queries
+
+Use:
+
+- Pagination
+- Filtering
+- Sorting
+- Search indexes
+- Caching where appropriate
+- Server-side aggregation
+- Lazy loading
+- Efficient database queries
+
+---
+
+# 55. RESPONSIVE DESIGN
+
+The module must work across:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile where appropriate
+
+Enterprise-heavy screens should remain usable without destroying information density.
+
+---
+
+# 56. UI/UX REQUIREMENTS
+
+Use the existing Click Business OS design system.
+
+The Sales & Commerce module should feel like a serious enterprise application.
+
+Include:
+
+- Clear hierarchy
+- Tables
+- Advanced filters
+- Saved views
+- Kanban
+- Charts
+- Timeline
+- Detail drawers/pages
+- Bulk actions
+- Context menus
+- Command palette
+- Keyboard shortcuts where appropriate
+- Breadcrumbs
+- Status indicators
+- Approval indicators
+- Exception indicators
+
+Do not turn every page into a card-grid dashboard.
+
+---
+
+# 57. EMPTY / ERROR / LOADING STATES
+
+Every major page must support:
+
+- Loading
+- Empty
+- Error
+- Permission denied
+- No results
+- Partial data
+- Offline/retry where applicable
+
+Never display fake business numbers when real data is unavailable.
+
+---
+
+# 58. DEMO / DEVELOPMENT DATA
+
+If development seed data is required:
+
+- Clearly mark it as development/test data.
+- Do not mix it with production data.
+- Use realistic relationships between customers, products, partners, orders and transactions.
+- Ensure seed data respects permissions and organization scope.
+
+Do not hard-code fake transactions into production UI.
+
+---
+
+# 59. TESTING
+
+Test at minimum:
+
+### Functional
+- Lead creation
+- Opportunity lifecycle
+- Quote
+- Approval
+- Order
+- Pricing
+- Discount
+- Promotion
+- Commission
+- Cancellation
+- Return
+- Refund
+- Subscription
+
+### Permission
+Test:
+
+- Employee access
+- Manager access
+- Finance access
+- Partner access
+- Admin access
+- Unauthorized direct URL
+- Unauthorized API call
+- Search permissions
+- Export permissions
+- AI permissions
+- Notification permissions
+
+### Commercial
+Verify:
+
+- Click revenue is separated from partner earnings.
+- GTV/GMV is not incorrectly treated as Click revenue.
+- Commission calculations are correct.
+- Platform fees are correct.
+- Discount funding is correct.
+- Refund responsibility is correct.
+- Partner ownership is correct.
+- Click-owned inventory is distinguished from partner-owned inventory.
+
+### Integration
+Test:
+
+Sales
+→ Inventory
+
+Sales
+→ Logistics
+
+Sales
+→ Partners
+
+Sales
+→ Finance
+
+Sales
+→ Support
+
+Sales
+→ Marketing
+
+without creating duplicate records.
+
+---
+
+# 60. FINAL ACCEPTANCE CRITERIA
+
+The Sales & Commerce module is complete only when:
+
+- It is integrated with the existing Business OS foundation.
+- It uses the centralized Identity & Access system.
+- It uses the centralized customer/organization system.
+- It uses the centralized partner system.
+- It uses the centralized product/catalog system.
+- It integrates correctly with Finance.
+- It integrates correctly with Inventory.
+- It integrates correctly with Supply Chain & Logistics.
+- It integrates correctly with Customer Support.
+- It supports B2B and B2C commerce.
+- It supports marketplace/mediator commerce.
+- It supports Click-operated commerce.
+- It supports Click-owned inventory commerce.
+- It supports partner-owned inventory.
+- It clearly separates GTV/GMV, partner earnings, Click revenue, commission, fees, discounts, refunds and settlements.
+- It supports pricing, promotions and commissions.
+- It supports sales pipeline and opportunities.
+- It supports quotations and sales orders.
+- It supports cancellations, returns and refunds.
+- It supports subscriptions.
+- It supports approval workflows.
+- It supports audit.
+- It supports enterprise permissions.
+- It supports analytics.
+- It supports AI assistance without allowing AI to bypass controls.
+- It is scalable.
+- It is responsive.
+- It has proper loading, empty and error states.
+- It contains no duplicate core systems.
+- It contains no unauthorized data exposure.
+- It contains no hard-coded production business logic that should be configurable.
+- It is ready for future integration with the Click Customer App, Partner App and other Business OS modules.
+
+## MOST IMPORTANT ARCHITECTURAL RULE
+
+Do not build Sales & Commerce as an isolated module.
+
+It must operate as the **commercial layer of the Click ecosystem**:
+
+Customer/Business
+→ Discovery
+→ Product/Service
+→ Sales
+→ Quote/Cart
+→ Checkout
+→ Order
+→ Payment
+→ Fulfillment
+→ Delivery/Service
+→ Return/Cancellation
+→ Refund
+→ Partner Settlement
+→ Finance
+
+while preserving the distinction between:
+
+**Transaction Value ≠ Click Revenue ≠ Partner Earnings ≠ Commission ≠ Fees ≠ Profit.**
+
+Implement this module as a production-ready enterprise system and preserve all previously established Business OS architecture, permissions, workflows, audit, organization hierarchy, source-of-truth boundaries and Click mediator/business-model rules.

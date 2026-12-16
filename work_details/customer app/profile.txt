@@ -1,0 +1,2056 @@
+# CLICK. CUSTOMER APP — PROFILE PAGE
+## FULL PRODUCTION IMPLEMENTATION PROMPT
+
+You are now building the **Profile page** of the Click. Customer App.
+
+This is a **full production Customer App feature**, not an MVP, prototype, mockup, or static UI.
+
+The Profile page is the customer's personal identity and account center.
+
+When the customer taps the **Profile icon** from the Click. Home page or bottom navigation, navigate to this dedicated Profile page.
+
+---
+
+# 1. FIRST: INSPECT EVERYTHING
+
+Before making changes, inspect the existing project.
+
+Inspect:
+
+- React frontend
+- TypeScript
+- current routing
+- Customer App
+- existing Profile page
+- Home page
+- bottom navigation
+- Firebase authentication
+- Firebase UID handling
+- Django backend
+- PostgreSQL
+- customer model
+- customer ID
+- profile image/avatar handling
+- customer locations
+- orders
+- rides
+- bookings
+- wishlist
+- payments
+- wallet
+- rewards
+- notifications
+- support
+- settings
+- shared components
+- icon system
+- design system
+- assets
+- API services
+- state management
+- tests
+- Git status
+
+Do not rebuild working architecture.
+
+Do not create duplicate:
+
+- customer models
+- APIs
+- routes
+- components
+- authentication
+- profile systems
+- CSS
+- navigation
+
+Reuse existing systems.
+
+---
+
+# 2. CORE PROFILE CONCEPT
+
+Profile should answer:
+
+> **"Who am I on Click., and where can I manage everything related to me?"**
+
+This page should contain:
+
+- customer identity
+- profile picture
+- name
+- Click. Customer ID
+- verified phone
+- email
+- personal activity
+- wishlist
+- bookings/orders/etc.
+- addresses
+- payments
+- rewards
+- wallet
+- settings
+- support
+- security
+- account controls
+
+But do not make the page overwhelming.
+
+Use clear hierarchy.
+
+---
+
+# 3. IMPORTANT: PROFILE IS A DEDICATED PAGE
+
+When Profile is opened:
+
+**Do NOT show the normal Home header.**
+
+Do NOT show:
+
+- Click. Home header
+- Home search
+- location bar
+- Buddy header
+- Home hero
+- normal bottom navigation
+
+Profile has its **own page structure**.
+
+---
+
+# 4. PROFILE HEADER
+
+At the top create a simple dedicated profile header.
+
+Example:
+
+```text id="i9td7v"
+                         ←
+
+                         Profile
+```
+
+The exact back navigation should follow the existing routing/navigation behavior.
+
+There should be **no large global header**.
+
+The page title should simply be:
+
+# Profile
+
+Use Click.'s premium dark theme.
+
+---
+
+# 5. PROFILE THEME
+
+Profile should use the same Click. visual language as Home and Explore:
+
+- deep charcoal
+- near-black
+- graphite
+- dark slate
+- soft white text
+- muted secondary text
+- subtle borders
+- restrained gradients
+- subtle shadows
+- service accent colors
+
+Do not make Profile a completely different design language.
+
+It should feel like the same Click. product.
+
+---
+
+# 6. CUSTOMER IDENTITY SECTION
+
+At the top of the page create the customer's identity area.
+
+It should visually prioritize the customer.
+
+Structure:
+
+```text id="4b5k2s"
+                 [ PROFILE PHOTO ]
+
+                    Hemanth
+
+               CLK-CS-000001
+
+          +91 XXXXX XXXXX
+          customer@email.com
+```
+
+Use actual authenticated customer data.
+
+Do NOT hard-code:
+
+- name
+- ID
+- phone
+- email
+
+---
+
+# 7. PROFILE PHOTO
+
+The customer should see their profile image/avatar.
+
+Provide an obvious edit/change interaction.
+
+Example:
+
+```text id="f0u1q3"
+        ┌─────────────┐
+        │             │
+        │   PHOTO     │
+        │      ✎      │
+        └─────────────┘
+```
+
+The edit icon should be subtle.
+
+---
+
+# 8. CHANGE PROFILE PHOTO
+
+When the customer taps the profile image/edit icon, provide appropriate options:
+
+### Take Photo
+
+If camera support is available.
+
+### Choose from Gallery
+
+Use device file selection.
+
+### Remove Photo
+
+If a custom image exists.
+
+### Cancel
+
+Close the selector.
+
+Do not fake upload functionality.
+
+---
+
+# 9. PROFILE IMAGE BACKEND
+
+If the backend already supports profile image storage:
+
+reuse it.
+
+If not, create the proper architecture for:
+
+- upload
+- validation
+- storage
+- retrieval
+- replacement
+- deletion
+
+Do not store large image binary data directly inside PostgreSQL unless the existing architecture intentionally does so.
+
+Use the project's approved storage architecture.
+
+Validate:
+
+- file type
+- size
+- dimensions where appropriate
+
+Do not allow arbitrary unsafe file uploads.
+
+---
+
+# 10. CUSTOMER NAME
+
+Show the customer's real name.
+
+Allow editing if the product's profile rules permit it.
+
+If editable:
+
+```text
+Name
+Hemanth
+                     ✎
+```
+
+Use a proper edit flow.
+
+Validate the name.
+
+Do not change the authenticated identity incorrectly.
+
+---
+
+# 11. CLICK. CUSTOMER ID
+
+Show the customer's Click. Customer ID.
+
+Example:
+
+```text
+Click. ID
+CLK-CS-000001
+```
+
+IMPORTANT:
+
+The Click. Customer ID is **immutable**.
+
+The customer must NOT be able to edit it.
+
+Provide a copy icon if useful.
+
+Example:
+
+```text
+CLK-CS-000001     [Copy]
+```
+
+After copying:
+
+```text
+Copied
+```
+
+Do not expose internal PostgreSQL primary keys.
+
+Use the customer-facing Click. ID.
+
+---
+
+# 12. PHONE NUMBER
+
+Show the verified phone number.
+
+Example:
+
+```text
+Phone
++91 XXXXX XXXXX     ✓ Verified
+```
+
+Do not expose unnecessary sensitive information.
+
+If phone editing is supported by the existing authentication architecture, use a secure re-verification process.
+
+Do not simply modify the phone number in PostgreSQL from the frontend.
+
+---
+
+# 13. EMAIL
+
+Show the customer's email.
+
+Example:
+
+```text
+Email
+customer@example.com
+```
+
+If email is editable:
+
+- validate email
+- update through backend
+- require appropriate verification if the security architecture requires it
+
+Do not accept arbitrary frontend-only changes.
+
+---
+
+# 14. PROFILE COMPLETENESS
+
+Optional but recommended:
+
+Show a subtle profile completion indicator only if it provides real value.
+
+Example:
+
+```text
+Profile completeness
+████████░░ 80%
+
+Complete your profile
+```
+
+Do not make this annoying.
+
+Do not create artificial requirements simply to increase the percentage.
+
+---
+
+# 15. PERSONAL QUICK ACCESS BADGES
+
+Immediately after the identity section, create **four major personal badges**.
+
+These should be prominent.
+
+Required:
+
+### Activity
+
+### Wishlist
+
+### Rewards
+
+### Wallet
+
+However, if the product's finalized terminology uses another name for Activity, preserve that official terminology.
+
+---
+
+# 16. ACTIVITY BADGE
+
+This is the section that should contain the customer's complete history.
+
+Use:
+
+# Activity
+
+NOT "Freeze" unless "Freeze" is officially finalized as the Click. product name.
+
+Activity should contain:
+
+- food orders
+- shopping orders
+- grocery orders
+- parcel/delivery history
+- rides
+- movie bookings
+- event bookings
+- service bookings
+- ticket bookings
+- other Click. transactions/actions
+
+This becomes the customer's unified history.
+
+---
+
+# 17. ACTIVITY PAGE
+
+When Activity is opened, it should have filtering.
+
+Possible filters:
+
+```text
+All
+Orders
+Rides
+Bookings
+Deliveries
+Services
+Payments
+```
+
+Only show filters for domains that actually exist.
+
+Activity items should show:
+
+- service icon
+- title
+- date/time
+- status
+- amount where appropriate
+- relevant reference/order ID
+- action
+
+Example:
+
+```text
+🍔 Restaurant Order
+Order #CLK-ORD-10231
+
+Delivered
+₹420
+
+12 Nov 2026
+```
+
+Use actual backend data.
+
+Do not fabricate history.
+
+---
+
+# 18. WISHLIST BADGE
+
+Create:
+
+# Wishlist
+
+This should contain everything the customer has intentionally saved.
+
+Depending on Click. services, wishlist may include:
+
+- restaurants
+- products
+- stores
+- movies
+- events
+- services
+- other supported content
+
+Do not create separate unrelated wishlist systems unless the existing architecture requires domain-specific wishlists.
+
+---
+
+# 19. WISHLIST PAGE
+
+Show:
+
+- item image
+- name
+- category/service
+- relevant price/rating
+- availability
+- remove/save control
+
+Clicking the item should open its actual detail page.
+
+Allow:
+
+- add/remove wishlist
+- empty state
+- loading
+- error
+- refresh
+
+Use the real Wishlist API.
+
+---
+
+# 20. REWARDS BADGE
+
+Create:
+
+# Rewards
+
+Show the customer's actual rewards summary.
+
+Example:
+
+```text
+⭐ Click. Rewards
+
+1,250 points
+
+View Rewards →
+```
+
+Clicking opens the full Rewards page.
+
+Do not fake points.
+
+---
+
+# 21. WALLET BADGE
+
+Create:
+
+# Wallet
+
+Show a safe wallet summary.
+
+Example:
+
+```text
+Wallet
+
+₹••••
+
+Open Wallet →
+```
+
+Do not expose sensitive financial information unnecessarily.
+
+Clicking opens the full Wallet page.
+
+Do not fake the balance.
+
+---
+
+# 22. BADGE DESIGN
+
+The four primary badges should feel like premium personal cards.
+
+Example:
+
+```text id="2y7y3t"
+┌──────────────┐  ┌──────────────┐
+│   Activity   │  │   Wishlist   │
+│      ↗       │  │      ♡       │
+│   View all   │  │   Saved      │
+└──────────────┘  └──────────────┘
+
+┌──────────────┐  ┌──────────────┐
+│   Rewards    │  │    Wallet    │
+│      ⭐      │  │      ◉       │
+│   1,250 pts  │  │   Open       │
+└──────────────┘  └──────────────┘
+```
+
+Use proper professional icons.
+
+Do not use emoji as the main icon system.
+
+Each badge may have a subtle accent:
+
+Activity → cyan
+
+Wishlist → pink/red
+
+Rewards → gold
+
+Wallet → blue
+
+---
+
+# 23. ACCOUNT SECTION
+
+After the four primary badges, create a clear:
+
+# Account
+
+section.
+
+Include:
+
+### Addresses
+
+### Payments
+
+### Notifications
+
+### Settings
+
+### Help & Support
+
+Use clean list rows.
+
+---
+
+# 24. ADDRESSES
+
+Addresses opens the customer's saved locations.
+
+Support:
+
+- Home
+- Work
+- Other
+- Add address
+- Edit
+- Delete
+- default address
+- delivery instructions
+- address details
+
+Use actual PostgreSQL customer address data.
+
+Do not hard-code addresses.
+
+---
+
+# 25. PAYMENTS
+
+Payments opens the secure payment-management area.
+
+Potentially include:
+
+- saved payment methods
+- UPI where supported
+- cards where supported
+- payment history
+- default payment preference
+
+Never expose:
+
+- CVV
+- raw card numbers
+- secrets
+- payment credentials
+
+Use the approved payment provider architecture.
+
+---
+
+# 26. NOTIFICATIONS
+
+Notifications opens the customer's notifications.
+
+Show:
+
+- unread state
+- notification list
+- date/time
+- relevant action
+- mark read where supported
+
+Use actual notification data.
+
+Do not fabricate notifications.
+
+---
+
+# 27. SETTINGS
+
+Settings opens the existing Settings system.
+
+Potential options:
+
+- profile preferences
+- notifications
+- privacy
+- security
+- language
+- appearance
+- app preferences
+- account controls
+
+Do not create a second Settings implementation.
+
+---
+
+# 28. HELP & SUPPORT
+
+Help & Support opens the actual support system.
+
+Possible capabilities:
+
+- search help
+- FAQs
+- issue categories
+- order help
+- ride help
+- payment help
+- support ticket
+- contact support
+
+Do not create fake support conversations.
+
+---
+
+# 29. SECURITY SECTION
+
+Add a small security/account-management area if appropriate.
+
+Possible:
+
+### Security
+
+- authenticated session information
+- account security
+- sign out
+
+Do not display Firebase tokens or technical credentials.
+
+---
+
+# 30. LOG OUT
+
+Provide a clear but non-aggressive:
+
+**Log out**
+
+action near the bottom.
+
+When tapped:
+
+show confirmation:
+
+```text
+Log out of Click.?
+
+You'll need to sign in again to access your account.
+
+[Cancel] [Log out]
+```
+
+On confirmation:
+
+- securely sign out Firebase
+- clear appropriate client session state
+- clear sensitive cached customer data
+- return to login
+
+Do not delete the customer's PostgreSQL account.
+
+Logging out is not account deletion.
+
+---
+
+# 31. DELETE ACCOUNT
+
+If account deletion is part of the product requirements, do NOT place it next to the normal logout button.
+
+Place it under an appropriate account/security area.
+
+It must require:
+
+- clear confirmation
+- appropriate authentication/re-verification
+- backend account deletion/deactivation workflow
+- handling of legally required records
+
+Never implement account deletion as a simple frontend DELETE request.
+
+If account deletion is not currently supported, do not create a fake button.
+
+---
+
+# 32. CUSTOMER IDENTITY CARD
+
+The customer should be able to access their Click. identity card from Profile.
+
+Provide an action such as:
+
+**My Click. ID**
+
+or:
+
+**Customer Card**
+
+This can open the existing identity card created during signup.
+
+The card should contain:
+
+- Click. logo
+- profile photo
+- customer name
+- Click. Customer ID
+- verified phone
+- email
+- QR code if already implemented
+
+Provide:
+
+### Save
+
+### Share
+
+where technically supported.
+
+---
+
+# 33. SHARE IDENTITY
+
+Use native device sharing where supported.
+
+Do not fake sharing.
+
+Fallback:
+
+- copy ID
+- save/download where supported
+
+Do not expose unnecessary private information in shared content.
+
+---
+
+# 34. PROFILE EDITING
+
+Profile editing should be deliberate.
+
+Editable:
+
+- profile photo
+- name
+- email if allowed
+- appropriate personal preferences
+
+Immutable:
+
+- Click. Customer ID
+- internal database ID
+- Firebase UID
+
+Phone number should only be changed through secure authentication/re-verification.
+
+---
+
+# 35. DATA SOURCE
+
+Profile is not a static frontend object.
+
+Customer identity must come from:
+
+```text
+Firebase Authentication
+        ↓
+Firebase UID / ID token
+        ↓
+Django backend
+        ↓
+Customer record
+        ↓
+PostgreSQL
+        ↓
+Profile
+```
+
+The frontend must not be trusted to provide another customer's ID.
+
+Backend must resolve the authenticated customer.
+
+---
+
+# 36. PROFILE API
+
+Use the existing centralized API architecture.
+
+Potential endpoints:
+
+```text
+GET    /customer/profile
+PATCH  /customer/profile
+GET    /customer/activity
+GET    /customer/wishlist
+GET    /customer/rewards/summary
+GET    /customer/wallet/summary
+GET    /customer/addresses
+GET    /customer/payment-methods
+GET    /customer/notifications
+```
+
+IMPORTANT:
+
+Do not create duplicate endpoints if equivalent APIs already exist.
+
+Use existing naming conventions.
+
+---
+
+# 37. DATABASE RELATIONSHIPS
+
+Profile should connect correctly to:
+
+- customer
+- customer addresses
+- orders
+- order items
+- rides
+- deliveries
+- bookings
+- wishlist
+- rewards
+- wallet
+- payment methods
+- notifications
+- support
+- customer activity
+
+Do not create one giant profile JSON object.
+
+Keep transactional and relational information properly modeled.
+
+---
+
+# 38. ACTIVITY ARCHITECTURE
+
+Activity should be extensible.
+
+Do not hard-code only Food orders.
+
+The system should be able to represent:
+
+```text
+Food Order
+Shopping Order
+Grocery Order
+Ride
+Parcel
+Movie Booking
+Event Booking
+Service Booking
+Payment
+Other Click. activity
+```
+
+Use a clean activity/reference architecture.
+
+Do not duplicate complete order records into Activity.
+
+Activity can reference the original domain transaction.
+
+---
+
+# 39. WISHLIST ARCHITECTURE
+
+Wishlist should support multiple entity types cleanly.
+
+For example:
+
+```text
+WishlistItem
+├── customer
+├── entity type
+├── entity ID
+├── created_at
+```
+
+Do not duplicate product/restaurant/movie data into Wishlist unnecessarily.
+
+Use relationships/references to the source entity where appropriate.
+
+---
+
+# 40. LOADING STATES
+
+Profile must have polished loading states.
+
+Use:
+
+- profile skeleton
+- badge skeleton
+- account row skeleton
+
+Do not show a blank page while data loads.
+
+---
+
+# 41. EMPTY STATES
+
+Examples:
+
+### Wishlist
+
+```text
+Your wishlist is empty.
+
+Save things you love and find them here later.
+```
+
+### Activity
+
+```text
+No activity yet.
+
+Your Click. orders, rides and bookings will appear here.
+```
+
+### Rewards
+
+```text
+Start using Click. to earn rewards.
+```
+
+### Wallet
+
+```text
+Your wallet is ready when you are.
+```
+
+Only use these where actual data is empty.
+
+---
+
+# 42. ERROR STATES
+
+If profile data cannot load:
+
+```text
+We couldn't load your profile.
+
+[ Try again ]
+```
+
+Do not show:
+
+- stack traces
+- raw API errors
+- database errors
+- Firebase technical errors
+
+---
+
+# 43. OFFLINE HANDLING
+
+Handle:
+
+- temporary network loss
+- slow requests
+- retry
+- safe cached profile information where appropriate
+
+Do not display stale sensitive financial data as current.
+
+---
+
+# 44. PROFILE PHOTO UPLOAD STATES
+
+When uploading:
+
+```text
+Uploading...
+```
+
+Then:
+
+```text
+Profile photo updated
+```
+
+If failed:
+
+```text
+Couldn't update your photo.
+Try again.
+```
+
+Do not update the UI permanently until the backend/storage operation succeeds.
+
+---
+
+# 45. PROFILE PAGE LAYOUT
+
+Recommended structure:
+
+```text id="w6wq5s"
+← Profile
+
+              [Profile Photo]
+                    ✎
+
+                 Hemanth
+              CLK-CS-000001
+
+       +91 XXXXX XXXXX ✓
+       customer@email.com
+
+────────────────────────────────
+
+YOUR CLICK.
+
+[ Activity ]       [ Wishlist ]
+
+[ Rewards ]        [ Wallet ]
+
+────────────────────────────────
+
+ACCOUNT
+
+👤 Customer Card                 >
+
+📍 Addresses                     >
+
+💳 Payments                      >
+
+🔔 Notifications                 >
+
+⚙ Settings                      >
+
+❓ Help & Support                >
+
+────────────────────────────────
+
+SECURITY
+
+🔐 Security                      >
+
+🚪 Log out                       >
+
+────────────────────────────────
+
+Click.
+A venture of IFX Group
+```
+
+Use proper icons rather than emoji.
+
+This is a structural guide; adapt it to the established design system.
+
+---
+
+# 46. NO BOTTOM NAVIGATION
+
+IMPORTANT:
+
+Profile must not show the standard:
+
+```text
+Home | Ride | Food | Explore | Profile
+```
+
+bottom navigation.
+
+Profile is intentionally a dedicated personal page.
+
+Navigation back should be handled by:
+
+- back button
+- router history
+- appropriate platform behavior
+
+Do not trap the user.
+
+---
+
+# 47. NO NORMAL HOME HEADER
+
+Do not show:
+
+- location
+- search
+- Buddy
+- notifications
+- Home header
+
+unless a specific profile interaction requires it.
+
+Profile should feel focused.
+
+---
+
+# 48. MOBILE DESIGN
+
+On mobile:
+
+- identity centered or carefully aligned
+- badges in 2-column grid
+- account rows full width
+- comfortable touch targets
+- profile image large enough
+- no horizontal overflow
+- bottom of page accessible
+
+---
+
+# 49. TABLET / DESKTOP
+
+On larger screens:
+
+- use a centered max-width
+- avoid excessively wide content
+- maintain visual hierarchy
+- badges can remain in a balanced grid
+- account list should remain comfortable
+- profile identity can use a wider layout if appropriate
+
+Do not turn Profile into an enterprise dashboard.
+
+---
+
+# 50. VISUAL PERSONALITY
+
+Profile should feel:
+
+**personal**
+
+rather than:
+
+**commercial**
+
+Home = discovery
+
+Explore = ecosystem
+
+Profile = identity + personal account
+
+Keep this distinction.
+
+---
+
+# 51. COLOR SYSTEM
+
+Use Click. dark theme.
+
+Suggested badge accents:
+
+```text
+Activity   → Cyan
+Wishlist   → Pink
+Rewards    → Gold
+Wallet     → Blue
+Addresses  → Green
+Payments   → Blue
+Notifications → Purple
+Settings   → Neutral/Click accent
+Support    → Teal
+Security   → Red/orange only when warning-related
+```
+
+Use these subtly.
+
+Do not turn every row into a bright colored card.
+
+---
+
+# 52. ICON SYSTEM
+
+Use one professional icon family.
+
+Icons required for:
+
+- profile
+- edit
+- copy
+- activity
+- wishlist
+- rewards
+- wallet
+- customer card
+- addresses
+- payments
+- notifications
+- settings
+- support
+- security
+- logout
+- back
+
+Do not mix icon styles.
+
+Do not use emoji as primary UI icons.
+
+---
+
+# 53. ANIMATIONS
+
+Use subtle:
+
+- profile photo interaction
+- badge press
+- page transition
+- list-row press
+- copy feedback
+- upload progress
+- success states
+
+Do not overanimate.
+
+Support reduced motion.
+
+---
+
+# 54. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- focus states
+- screen-reader labels
+- accessible buttons
+- contrast
+- touch targets
+- reduced motion
+
+Profile photo edit icon must have an accessible label.
+
+Copy button must have an accessible label.
+
+---
+
+# 55. SECURITY
+
+Protect customer information.
+
+Never expose:
+
+- Firebase tokens
+- database credentials
+- internal database IDs
+- payment secrets
+- other customers' data
+
+Backend authorization must enforce ownership.
+
+---
+
+# 56. PERFORMANCE
+
+Profile should load quickly.
+
+Do not fetch the entire order history when opening Profile.
+
+Load:
+
+- summary data first
+- detailed Activity only when opened
+
+Similarly:
+
+- load Wishlist when opened
+- load Wallet detail when opened
+- load Rewards detail when opened
+
+Use appropriate API boundaries.
+
+---
+
+# 57. DATA FETCHING
+
+Avoid unnecessary requests.
+
+Profile initial load should ideally need only:
+
+```text
+customer profile
+summary counts/badges
+```
+
+Then detailed pages fetch their own data.
+
+Do not load:
+
+- thousands of orders
+- complete wishlist
+- all transactions
+
+just to render Profile.
+
+---
+
+# 58. PROFILE SUMMARY COUNTS
+
+Where useful, show real counts.
+
+For example:
+
+```text
+Activity
+24
+
+Wishlist
+8
+
+Rewards
+1,250 pts
+
+Wallet
+₹••••
+```
+
+But only display a count if the backend can provide it reliably.
+
+Do not fake counts.
+
+---
+
+# 59. CUSTOMER CARD ACCESS
+
+The Customer Card should be easy to find.
+
+Place it near the identity section or Account section.
+
+Example:
+
+```text
+My Click. ID Card
+Your digital Click. identity
+                                      >
+```
+
+Clicking opens the existing Customer Card.
+
+---
+
+# 60. SETTINGS INTEGRATION
+
+Do not duplicate:
+
+- language selector
+- appearance
+- notification preferences
+- privacy
+- security
+
+If these already exist in Settings, Profile should simply navigate there.
+
+---
+
+# 61. SUPPORT INTEGRATION
+
+Do not create a new support system.
+
+Connect to existing Help & Support architecture.
+
+If the customer has existing support tickets, the support page should show them there.
+
+---
+
+# 62. ACCOUNT DATA CONSISTENCY
+
+When customer updates:
+
+- name
+- email
+- profile photo
+- address
+
+Profile should refresh/update correctly.
+
+Do not require app restart.
+
+Do not show old information after successful update.
+
+---
+
+# 63. REAL FUNCTIONALITY
+
+Every button and row must work.
+
+No:
+
+- fake navigation
+- dead buttons
+- fake profile photo upload
+- fake balance
+- fake reward points
+- fake activity
+- fake wishlist
+- fake payment methods
+
+If a backend dependency does not yet exist:
+
+1. identify it
+2. build the correct API/data contract
+3. integrate where possible
+4. clearly report what remains
+
+Do not hide missing functionality behind a fake UI.
+
+---
+
+# 64. DEVELOPMENT DATA
+
+Temporary development/seed data may be used to test:
+
+- Activity
+- Wishlist
+- Rewards
+- Wallet
+- notifications
+- addresses
+
+But:
+
+- keep it separate from production
+- do not hard-code it in React
+- use realistic records
+- make the UI use the same shape as real API responses
+
+---
+
+# 65. ROUTING
+
+Use existing routing conventions.
+
+Expected conceptual routes:
+
+```text
+/profile
+/profile/activity
+/profile/wishlist
+/profile/rewards
+/profile/wallet
+/profile/addresses
+/profile/payments
+/profile/notifications
+/profile/settings
+/profile/support
+/profile/card
+```
+
+If the project already has different routes, preserve those routes.
+
+Do not duplicate pages.
+
+---
+
+# 66. BACK BUTTON
+
+The dedicated Profile page should have a clear back control.
+
+On mobile, ensure:
+
+- tap works
+- browser back works
+- Android back works where applicable
+
+Do not trap navigation.
+
+---
+
+# 67. PROFILE ENTRY POINTS
+
+Profile must be reachable from:
+
+### Home header
+
+Profile icon → Profile
+
+### Bottom navigation
+
+Profile → Profile
+
+### Explore
+
+Account/Profile-related destinations → Profile or relevant child page
+
+All routes should resolve to the same customer identity.
+
+---
+
+# 68. LOGOUT FLOW
+
+Test:
+
+```text
+Profile
+↓
+Log out
+↓
+Confirmation
+↓
+Firebase sign out
+↓
+Clear sensitive session state
+↓
+Login
+```
+
+After logout, the customer must not be able to access protected Profile pages using browser back alone.
+
+---
+
+# 69. TESTING
+
+Test:
+
+### Identity
+
+- correct customer
+- correct name
+- correct Click. ID
+- correct phone
+- correct email
+- profile image
+
+### Profile photo
+
+- upload
+- replace
+- remove
+- invalid file
+- upload error
+
+### Activity
+
+- open
+- filter
+- details
+- empty state
+
+### Wishlist
+
+- open
+- add/remove
+- details
+- empty state
+
+### Rewards
+
+- correct balance
+- navigation
+
+### Wallet
+
+- correct summary
+- navigation
+- secure display
+
+### Account
+
+- addresses
+- payments
+- notifications
+- settings
+- support
+
+### Customer Card
+
+- open
+- copy
+- save/share where supported
+
+### Logout
+
+- confirmation
+- sign out
+- protected route behavior
+
+### Responsive
+
+Test:
+
+```text
+320px
+360px
+390px
+414px
+768px
+1024px
+1440px+
+```
+
+---
+
+# 70. CODE QUALITY
+
+Keep the implementation:
+
+- modular
+- typed
+- reusable
+- clean
+- production-ready
+
+Avoid:
+
+- giant Profile component
+- duplicated components
+- duplicated CSS
+- hard-coded customer data
+- API URLs inside JSX
+- unnecessary dependencies
+- dead CSS
+- unused imports
+- duplicate profile systems
+
+Use reusable components where appropriate:
+
+```text id="4l7m6u"
+ProfilePage
+ProfileHeader
+ProfileIdentity
+ProfileAvatar
+CustomerIdRow
+ProfileBadgeGrid
+ActivityBadge
+WishlistBadge
+RewardsBadge
+WalletBadge
+AccountSection
+AccountRow
+SecuritySection
+LogoutDialog
+CustomerCardEntry
+```
+
+Reuse existing components if they already exist.
+
+---
+
+# 71. BACKEND
+
+Follow existing Django REST Framework architecture.
+
+Use:
+
+- serializers
+- views/viewsets
+- permissions
+- services
+- validation
+- proper query optimization
+
+Do not put all profile logic in one huge view.
+
+---
+
+# 72. DATABASE
+
+Use PostgreSQL correctly.
+
+Do not create unnecessary duplicate customer records.
+
+Do not store entire Activity/Wishlist/Orders as one profile JSON object.
+
+Use proper relationships.
+
+---
+
+# 73. SECURITY REVIEW
+
+Verify:
+
+- authenticated customer only
+- ownership checks
+- Firebase token validation
+- safe file upload
+- safe profile updates
+- protected wallet/payment data
+- no internal IDs exposed unnecessarily
+- no sensitive logs
+
+---
+
+# 74. FINAL VISUAL STANDARD
+
+Profile should look like a premium consumer app.
+
+It should feel:
+
+**Personal**
+**Clean**
+**Premium**
+**Trustworthy**
+**Simple**
+**Fast**
+
+It should NOT feel like:
+
+- an admin dashboard
+- a settings dump
+- a generic template
+- a developer page
+
+---
+
+# 75. IMPORTANT — DO NOT BREAK OTHER PAGES
+
+After implementing Profile, verify:
+
+- Home still works
+- Explore still works
+- Ride navigation still works
+- Food navigation still works
+- Buddy still works
+- Firebase authentication still works
+- customer data remains correct
+- bottom navigation remains correct on pages where it should exist
+
+Profile itself intentionally has no bottom navbar.
+
+---
+
+# 76. GIT SAFETY
+
+Before changes:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never run:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Do not delete unrelated work.
+
+Review changed files before committing.
+
+---
+
+# 77. IMPLEMENTATION ORDER
+
+Follow this sequence:
+
+### STEP 1
+Inspect existing Profile/customer architecture.
+
+### STEP 2
+Inspect customer data and API structure.
+
+### STEP 3
+Inspect existing Customer Card.
+
+### STEP 4
+Build dedicated Profile shell.
+
+### STEP 5
+Build identity section.
+
+### STEP 6
+Build profile photo editing.
+
+### STEP 7
+Build immutable Click. Customer ID.
+
+### STEP 8
+Build Activity/Wishlist/Rewards/Wallet badges.
+
+### STEP 9
+Build Account section.
+
+### STEP 10
+Build Customer Card access.
+
+### STEP 11
+Build Security/Logout.
+
+### STEP 12
+Connect real APIs.
+
+### STEP 13
+Implement loading/empty/error states.
+
+### STEP 14
+Implement responsive behavior.
+
+### STEP 15
+Accessibility review.
+
+### STEP 16
+Security review.
+
+### STEP 17
+Performance review.
+
+### STEP 18
+Test all navigation and authentication.
+
+### STEP 19
+Git review and safe commit.
+
+---
+
+# 78. FINAL REPORT
+
+At completion report:
+
+```text
+CLICK. PROFILE — COMPLETED
+
+Profile identity:
+- ...
+
+Profile photo:
+- ...
+
+Customer ID:
+- Immutable / ...
+
+Phone:
+- ...
+
+Email:
+- ...
+
+Primary badges:
+- Activity
+- Wishlist
+- Rewards
+- Wallet
+
+Activity:
+- ...
+
+Wishlist:
+- ...
+
+Rewards:
+- ...
+
+Wallet:
+- ...
+
+Account:
+- Addresses
+- Payments
+- Notifications
+- Settings
+- Help & Support
+
+Customer Card:
+- ...
+
+Security:
+- ...
+
+Logout:
+- ...
+
+Backend:
+- ...
+
+Database:
+- ...
+
+APIs:
+- ...
+
+Responsive:
+- ...
+
+Accessibility:
+- ...
+
+Testing:
+- ...
+
+Build:
+- ...
+
+Git:
+- ...
+
+Remaining blockers:
+- ...
+
+Next recommended Customer App page:
+- ...
+```
+
+Do not claim a feature is fully functional if only the UI exists.
+
+---
+
+# FINAL PRODUCT REQUIREMENT
+
+The customer should open Profile and immediately understand:
+
+**This is my Click. identity.**
+
+They should be able to see who they are, manage their profile, access their complete Click. activity, wishlist, rewards, wallet, addresses, payments, notifications, settings and support—all from one clean personal space.
+
+The Profile page must be **simple for the customer but technically production-ready underneath.**
+
+
+
+
+### CLICK. — EXPLORE BOTTOM SHEET CORRECTION
+
+Make a **small UI correction to the existing Explore feature only**. Do not rebuild the page or change the existing functionality.
+
+- Explore should **NOT open as a full page** when tapped from the bottom navigation.
+- Instead, tapping **Explore** must open a **premium bottom-sheet/dialogue box** that slides upward smoothly from the bottom.
+- The bottom sheet should cover approximately **80% (4/5) of the screen height**.
+- The rest of the screen behind it must remain visible but become **strongly blurred + slightly darkened**, creating a premium modal effect.
+- The bottom sheet should have rounded top corners, smooth entrance/exit animation, proper shadow/elevation, and feel like a native premium Click. interaction.
+- It must be **scrollable internally** if the feature list is longer than the available height.
+- Keep the existing Click. branding, typography, theme, animations, and responsive behavior.
+
+### Feature icons
+Inside the Explore bottom sheet:
+
+- **Reduce the size of the feature tiles/icons** so more features can fit on screen.
+- Show **every existing Click. customer feature/service** in the Explore list.
+- **Do NOT omit Home services such as Food, Ride, Groceries, Shopping, Shows, Parcels/Delivery, Services, etc.**
+- Include **Food, Ride, and every other existing feature** from the current feature registry/routes.
+- Use **professional icons** for every feature, with each feature's subtle theme/accent color.
+- Do not use emoji as the primary icons.
+- Keep the feature names clear and readable.
+- Use a compact responsive grid so the bottom sheet feels like a **quick-access Click. hub**, not a large webpage.
+
+### Important
+- Reuse the **existing feature registry/configuration and routes**.
+- Do not create duplicate feature definitions.
+- Every icon/tile must open its existing real route/functionality.
+- Do not remove or modify the existing Home, Ride, Food, or Profile behavior.
+- Keep the existing Explore functionality; **only change how Explore opens and make the feature grid more compact**.
+- Test the bottom-sheet behavior on mobile, tablet, and desktop.
