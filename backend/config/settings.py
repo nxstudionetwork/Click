@@ -130,6 +130,7 @@ INSTALLED_APPS = [
     "apps.knowledge",
     "apps.comms",
     "apps.sysadmin",
+    "apps.integrations",
     "apps.marketing",
     "apps.website",
 ]

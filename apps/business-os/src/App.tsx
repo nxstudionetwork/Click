@@ -407,6 +407,30 @@ const AdminDiagnostics = lazyPage(pAdmin, 'DiagnosticsPage');
 const AdminConfiguration = lazyPage(pAdmin, 'ConfigurationPage');
 const AdminHistory = lazyPage(pAdmin, 'HistoryPage');
 const AdminSearch = lazyPage(pAdmin, 'SearchPage');
+const pInt = () => import('./pages/integrations');
+const IntLayout = lazyPage(pInt, 'IntegrationsLayout');
+const IntHome = lazyPage(pInt, 'IntHome');
+const IntCatalog = lazyPage(pInt, 'CatalogPage');
+const IntList = lazyPage(pInt, 'IntegrationsPage');
+const IntGraph = lazyPage(pInt, 'DependencyMapPage');
+const IntConnections = lazyPage(pInt, 'ConnectionsPage');
+const IntApis = lazyPage(pInt, 'ApisPage');
+const IntClients = lazyPage(pInt, 'ApiClientsPage');
+const IntEventTypes = lazyPage(pInt, 'EventTypesPage');
+const IntStream = lazyPage(pInt, 'EventStreamPage');
+const IntSubs = lazyPage(pInt, 'SubscriptionsPage');
+const IntWebhooks = lazyPage(pInt, 'WebhooksPage');
+const IntDeliveries = lazyPage(pInt, 'DeliveriesPage');
+const IntDlq = lazyPage(pInt, 'DeadLettersPage');
+const IntInbound = lazyPage(pInt, 'InboundPage');
+const IntMappings = lazyPage(pInt, 'MappingsPage');
+const IntSyncs = lazyPage(pInt, 'SyncsPage');
+const IntConflicts = lazyPage(pInt, 'ConflictsPage');
+const IntRecon = lazyPage(pInt, 'ReconciliationPage');
+const IntMonitoring = lazyPage(pInt, 'MonitoringPage');
+const IntLogs = lazyPage(pInt, 'LogsPage');
+const IntConsole = lazyPage(pInt, 'ConsolePage');
+const IntSearch = lazyPage(pInt, 'IntSearchPage');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -851,6 +875,30 @@ export function App() {
           <Route path="configuration" element={<RequirePerm any={['system.configuration.export']}><AdminConfiguration /></RequirePerm>} />
           <Route path="history" element={<RequirePerm any={['system.settings.view']}><AdminHistory /></RequirePerm>} />
           <Route path="search" element={<RequirePerm any={['system.settings.view']}><AdminSearch /></RequirePerm>} />
+        </Route>
+        <Route path="/integrations" element={<InShell><IntLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['integrations.integration.view', 'integrations.monitor.view']}><IntHome /></RequirePerm>} />
+          <Route path="catalog" element={<RequirePerm any={['integrations.integration.view']}><IntCatalog /></RequirePerm>} />
+          <Route path="integrations" element={<RequirePerm any={['integrations.integration.view']}><IntList /></RequirePerm>} />
+          <Route path="dependencies" element={<RequirePerm any={['integrations.integration.view']}><IntGraph /></RequirePerm>} />
+          <Route path="connections" element={<RequirePerm any={['integrations.connection.view']}><IntConnections /></RequirePerm>} />
+          <Route path="apis" element={<RequirePerm any={['integrations.api.view']}><IntApis /></RequirePerm>} />
+          <Route path="api-clients" element={<RequirePerm any={['integrations.api.view']}><IntClients /></RequirePerm>} />
+          <Route path="event-types" element={<RequirePerm any={['integrations.event.view']}><IntEventTypes /></RequirePerm>} />
+          <Route path="events" element={<RequirePerm any={['integrations.event.view']}><IntStream /></RequirePerm>} />
+          <Route path="subscriptions" element={<RequirePerm any={['integrations.event.view']}><IntSubs /></RequirePerm>} />
+          <Route path="webhooks" element={<RequirePerm any={['integrations.webhook.view']}><IntWebhooks /></RequirePerm>} />
+          <Route path="deliveries" element={<RequirePerm any={['integrations.event.view']}><IntDeliveries /></RequirePerm>} />
+          <Route path="dead-letters" element={<RequirePerm any={['integrations.event.view']}><IntDlq /></RequirePerm>} />
+          <Route path="inbound" element={<RequirePerm any={['integrations.webhook.view']}><IntInbound /></RequirePerm>} />
+          <Route path="mappings" element={<RequirePerm any={['integrations.sync.view']}><IntMappings /></RequirePerm>} />
+          <Route path="syncs" element={<RequirePerm any={['integrations.sync.view']}><IntSyncs /></RequirePerm>} />
+          <Route path="conflicts" element={<RequirePerm any={['integrations.sync.view']}><IntConflicts /></RequirePerm>} />
+          <Route path="reconciliation" element={<RequirePerm any={['integrations.sync.view']}><IntRecon /></RequirePerm>} />
+          <Route path="monitoring" element={<RequirePerm any={['integrations.monitor.view']}><IntMonitoring /></RequirePerm>} />
+          <Route path="logs" element={<RequirePerm any={['integrations.monitor.view']}><IntLogs /></RequirePerm>} />
+          <Route path="console" element={<RequirePerm any={['integrations.integration.configure', 'integrations.event.manage', 'integrations.sync.manage']}><IntConsole /></RequirePerm>} />
+          <Route path="search" element={<RequirePerm any={['integrations.integration.view']}><IntSearch /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

@@ -35,6 +35,7 @@ export const aiApi = osModuleApi(http, '/os/ai');
 export const knowledgeApi = osModuleApi(http, '/os/knowledge');
 export const commsApi = osModuleApi(http, '/os/comms');
 export const sysadminApi = osModuleApi(http, '/os/sysadmin');
+export const integrationsApi = osModuleApi(http, '/os/integrations');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;

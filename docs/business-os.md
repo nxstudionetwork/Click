@@ -1103,6 +1103,44 @@ search, analytics or AI — it calls them. Business-module settings stay in thei
   Dev personas: Kunal Bose (Configuration Administrator & Platform Operator), Shalini Pillai (Change Approver & Data
   Administrator).
 
+## Integrations
+
+`backend/apps/integrations/` (API `/api/v1/os/integrations/*`, permission prefix `integrations.`), UI at `/integrations`.
+It connects Click's apps, Business OS and external systems. It never becomes the business record: modules stay the source
+of truth, and imports are staged as sync records for the owning module to apply.
+
+- **Catalog, connections, integrations.** Connectors live in `apps/integrations/catalog.py` (provider, category, operations,
+  events, authentication, environments, security notes, financial/personal-data flags). A *connection* is an account for a
+  connector in one environment; its credential is a reference to an Administration credential (`env:` / `vault:` /
+  `secret:` / `kms:`), never a secret. Testing runs real checks; production needs the secret resolvable on the server.
+  Repeated provider failures open a circuit breaker (5 failures, 5-minute cool-down, then a half-open probe). An
+  *integration* has purpose, owners, pattern, direction, data classification, criticality, SLA, runbook, fallback and
+  dependencies. Production, financial, personal-data, confidential and partner integrations need approval by someone else
+  (`integrations.change`), and production needs full governance. Health (healthy/degraded/failed) comes from the last 24
+  hours of logs; rejected incoming calls count against the caller, not the integration.
+- **APIs and clients.** The API catalog lists Click's APIs with versions, scopes, rate limits and sunset dates. API clients
+  are backed by service accounts (`Authorization: ClickKey <prefix>.<secret>`); keys are shown once and stored hashed.
+  `access/api.py` checks every service-account call: client active, scope `<api>.read|write`, per-minute rate limit (429),
+  retired versions (410). Service accounts reach only views with `allow_service_accounts = True` (e.g. the event feed
+  `GET /os/integrations/feed?after=<sequence>`).
+- **Events and webhooks.** Event types have a schema, version, owner and personal-data fields; `core.publish` validates,
+  de-duplicates by idempotency key and numbers events in sequence. Business modules publish through `hooks.py` (orders,
+  payments and the sales/marketing/operations/locations event lists). Outgoing webhooks are signed
+  (`X-Click-Signature: t=<unix>,v1=<HMAC-SHA256>`), production destinations must be public HTTPS, only network, timeout,
+  rate-limit and provider errors are retried (backoff), others dead-letter; endpoints disable after 20 failures in a row.
+  Replays keep the event ID; financial replays need approval (`integrations.replay`). Incoming endpoints
+  (`POST /os/integrations/inbound/<id>`, no session) check rate, signature, timestamp window, message ID (duplicates are
+  acknowledged, not processed), accepted types and schema. Sandbox endpoints are answered by a simulated receiver.
+- **Data.** Mappings map fields with transformations, per-field ownership, conflict policy and de-duplication keys. Syncs
+  record what happened to every record; a change to a field Click owns becomes a conflict, never an overwrite.
+  Reconciliation keeps every amount apart (transaction value, customer payment, partner amount, Click commission, platform
+  fee, taxes, gateway fee, refunds, net payable). Sandbox providers are simulated; no live provider adapter is installed.
+- **Operations.** Monitoring, masked logs (payloads only if an integration allows it), dependency map, test console and
+  search. Alerts feed the shared alert engine; the AI tool and global search are read-only. Job `os_integration_jobs`
+  (every minute or two): process deliveries, scheduled syncs, health, credential expiry, log retention. Roles:
+  `integration-admin`, `integration-approver`, `integration-operator` (all need two-step verification). Dev personas:
+  Omkar Patil (Integration Administrator), Naina Reddy (Integration Approver), Sameer Joshi (Integration Operator).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

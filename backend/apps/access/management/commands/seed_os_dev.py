@@ -148,6 +148,12 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
      "vikram.shah@click.dev", "Configuration Administrator"),
     ("shalini.pillai@click.dev", "Shalini Pillai", "EMP-000069", "MGR", "TECH", "CORP", [("change-approver", None), ("data-admin", None)],
      "vikram.shah@click.dev", "Change Approver & Data Administrator"),
+    ("omkar.patil@click.dev", "Omkar Patil", "EMP-000070", "MGR", "TECH", "CORP", [("integration-admin", None)], "vikram.shah@click.dev",
+     "Integration Administrator"),
+    ("naina.reddy@click.dev", "Naina Reddy", "EMP-000071", "MGR", "TECH", "CORP", [("integration-approver", None)], "vikram.shah@click.dev",
+     "Integration Approver"),
+    ("sameer.joshi@click.dev", "Sameer Joshi", "EMP-000072", "EXEC", "TECH", "CORP", [("integration-operator", None)], "omkar.patil@click.dev",
+     "Integration Operator"),
 ]
 
 
@@ -230,6 +236,7 @@ class Command(BaseCommand):
         self._knowledge(org, people)
         self._comms(org, people)
         self._sysadmin(org, people)
+        self._integrations(org, people)
         return org
 
     def _analytics(self, org, people):
@@ -510,6 +517,218 @@ class Command(BaseCommand):
             SearchLog.objects.create(organization=org, user=buyer, query=q, scope="ask", results=0, answered=False)
         kc.sweep(org)
         _ = v11
+
+    def _integrations(self, org, people):
+        """DEVELOPMENT integrations, all sandbox (simulated providers — nothing leaves Click): payments, SMS, email, maps, analytics,
+        accounting and logistics integrations in different states (active, testing, failed with an open circuit, authentication
+        expired, waiting for approval), Click's API catalog with a deprecated version and API clients, incoming and outgoing
+        webhooks with delivered, retrying and dead-lettered deliveries, events, a supplier sync with a duplicate, an invalid record
+        and a conflict, and a payment reconciliation with differences. All marked [DEV DATA]."""
+        import hashlib as _hl
+        import json as _json
+        from datetime import timedelta as _td
+
+        from apps.access.models import ServiceAccount
+        from apps.integrations import core as ic
+        from apps.integrations.models import (ApiClient, ApiDefinition, Connection, Integration, Mapping, Subscription, SyncJob,
+                                              WebhookEndpoint)
+        from apps.sysadmin.models import Credential
+        from apps.workflows import engine
+
+        if Integration.objects.filter(organization=org).exists():
+            return
+        ic.install_catalog(org)
+        u = people.get
+        omkar = u("omkar.patil@click.dev")
+        now, today = timezone.now(), timezone.localdate()
+        n = lambda s: ic.num(org, s)  # noqa: E731
+
+        def cred(name, ref, env, expires, kind="api_key"):
+            return Credential.objects.create(organization=org, number=n("sys_cred"), name=f"[DEV DATA] {name}", kind=kind, used_by="Integrations",
+                                             secret_ref=ref, owner=omkar, environment=env, issued_on=today - _td(days=90),
+                                             expires_on=today + _td(days=expires) if expires is not None else None)
+
+        c_pay = cred("Razorpay test key", "env:RAZORPAY_TEST_KEY", "test", 200)
+        c_sms = cred("MSG91 sandbox key", "env:MSG91_SANDBOX_KEY", "test", 120)
+        c_mail = cred("SendGrid sandbox key", "env:SENDGRID_SANDBOX_KEY", "test", None)
+        c_maps = cred("Google Maps dev key", "env:GOOGLE_MAPS_DEV_KEY", "development", 300)
+        c_ship = cred("Shiprocket staging token", "env:SHIPROCKET_STAGING_TOKEN", "staging", 9)
+        c_tally = cred("Tally sandbox password", "env:TALLY_SANDBOX_PASSWORD", "test", -5, "password")
+        c_zoho = cred("Zoho Books sandbox OAuth client", "env:ZOHO_SANDBOX_CLIENT", "test", 150, "oauth")
+        c_bank = cred("ICICI sandbox client certificate", "env:ICICI_SANDBOX_CERT", "test", 60, "certificate")
+
+        def conn(name, connector, auth, credential, env="sandbox", account=""):
+            return Connection.objects.create(organization=org, number=n("int_connection"), name=f"[DEV DATA] {name}", connector=connector, environment=env,
+                                             auth_method=auth, credential=credential, account_ref=account, owner=omkar)
+
+        k_pay = conn("Razorpay sandbox", "razorpay", "api_key", c_pay, account="acc_DEVSANDBOX01")
+        k_sms = conn("MSG91 sandbox", "msg91-sms", "api_key", c_sms)
+        k_mail = conn("SendGrid sandbox", "sendgrid", "api_key", c_mail)
+        k_maps = conn("Google Maps (development)", "google-maps", "api_key", c_maps)
+        k_mix = conn("Mixpanel sandbox project", "mixpanel", "api_key", c_maps)
+        k_ship = conn("Shiprocket staging", "shiprocket", "api_key", c_ship, env="staging")
+        k_tally = conn("Tally sandbox company", "tally", "basic", c_tally)
+        k_zoho = conn("Zoho Books sandbox organization", "zoho-books", "oauth2", c_zoho)
+        k_bank = conn("ICICI sandbox account", "icici-banking", "certificate", c_bank)
+        k_apps = conn("Click apps (internal)", "click-apps", "none", None)
+        for k in (k_pay, k_sms, k_mail, k_maps, k_mix, k_ship, k_tally, k_zoho, k_bank, k_apps):
+            ic.test_connection(None, k)
+
+        runbook = ("1. Check Integrations → Monitoring and the provider's status page. 2. Look at the dead-letter queue and the error class. "
+                   "3. If the provider is down, the circuit breaker pauses calls — switch to the fallback. 4. Tell the business owner; open an incident "
+                   "for critical integrations. 5. After recovery, replay dead-lettered events (financial ones need approval).")
+
+        def integ(name, connector, k, status, crit, pattern, direction, purpose, **kw):
+            i = Integration.objects.create(organization=org, number=n("int_integration"), name=f"[DEV DATA] {name}", connector=connector,
+                                           category=ic.catalog.CONNECTORS[connector].category, connection=k, environment=k.environment if k else "sandbox",
+                                           owner=omkar, technical_owner=omkar, business_owner=kw.pop("business", None) or u("vikram.shah@click.dev"),
+                                           status=status, criticality=crit, pattern=pattern, direction=direction, purpose=purpose, runbook=runbook,
+                                           financial=ic.catalog.CONNECTORS[connector].financial,
+                                           personal_data=ic.catalog.CONNECTORS[connector].personal_data,
+                                           activated_at=now - _td(days=30) if status in ("active", "failed", "auth_expired", "degraded") else None, **kw)
+            ic.ev(i, "created", "[DEV DATA] seeded", omkar, "", status)
+            return i
+
+        i_pay = integ("Razorpay payments", "razorpay", k_pay, "active", "critical", "webhook", "bidirectional",
+                      "Customer payments for orders, rides and bookings; refunds; settlement reports for reconciliation.",
+                      data_classification="confidential", sla_success_pct=99.9, sla_latency_ms=1500, fallback="Wallet and cash on delivery")
+        i_sms = integ("OTP & order SMS", "msg91-sms", k_sms, "active", "high", "api", "outbound", "Sign-in OTPs and order status SMS.",
+                      data_classification="confidential", fallback="WhatsApp OTP")
+        integ("Transactional email", "sendgrid", k_mail, "active", "medium", "api", "outbound", "Receipts, invoices and account emails.")
+        i_maps = integ("Maps & distance", "google-maps", k_maps, "active", "high", "api", "outbound", "Geocoding addresses and delivery distances.")
+        integ("Product analytics", "mixpanel", k_mix, "testing", "low", "event", "outbound", "Anonymous product usage events for the apps.")
+        i_ship = integ("Shiprocket deliveries", "shiprocket", k_ship, "active", "high", "api", "bidirectional",
+                       "Courier bookings and tracking for parcel orders.", fallback="Manual courier booking")
+        i_tally = integ("Tally accounting export", "tally", k_tally, "auth_expired", "medium", "batch", "outbound",
+                        "Daily vouchers export for the statutory books.", sync_every_minutes=1440)
+        i_zoho = integ("Zoho Books suppliers", "zoho-books", k_zoho, "active", "medium", "batch", "inbound",
+                       "Supplier master from the finance team's Zoho Books (Procurement stays the source of truth).", sync_every_minutes=360,
+                       data_classification="confidential", payload_logging=True)
+        i_apps = integ("Click customer & partner apps", "click-apps", k_apps, "active", "critical", "event", "bidirectional",
+                       "Orders, payments and partner events from the Click apps to subscribers.", kind="internal")
+        i_bank = integ("ICICI payouts (pilot)", "icici-banking", k_bank, "testing", "critical", "api", "outbound",
+                       "Partner settlement payouts straight from the current account.", data_classification="restricted")
+        i_ship.dependencies.add(i_maps)
+        i_apps.dependencies.add(i_pay, i_sms, i_maps)
+        i_tally.dependencies.add(i_pay)
+        i_bank.status = "pending_approval"
+        i_bank.approval = engine.submit_external(org, "integrations.change", requested_by=omkar, title=f"Activate integration {i_bank.number}: ICICI payouts",
+                                                 description="[DEV DATA] Sandbox pilot · critical · restricted data. Needs approval: financial data, banking.",
+                                                 resource_type="integrations.integration", resource_id=str(i_bank.pk),
+                                                 metadata={"sod_exclude": [str(omkar.pk)]})
+        i_bank.save()
+
+        # Shiprocket keeps failing: the circuit opens
+        def down():
+            raise ic.IntegrationError("Provider answered 503 Service Unavailable", "provider", 503)
+
+        for _ in range(5):
+            try:
+                ic.call(k_ship, "track shipment", down, integration=i_ship)
+            except ic.IntegrationError:
+                pass
+
+        # APIs: orders v2 replaces v1 (deprecated with a sunset)
+        v1 = ApiDefinition.objects.get(organization=org, key="orders", version="v1")
+        v2 = ApiDefinition.objects.create(organization=org, number=n("int_api"), key="orders", version="v2", name="Orders API", base_path="/api/v2/orders",
+                                          owner_module="orders", audience="partner", scopes=["orders.read", "orders.write"], rate_limit_per_min=240,
+                                          status="active", description="[DEV DATA] Adds partial fulfilment and delivery slots.")
+        v1.status, v1.sunset_on, v1.replaced_by = "deprecated", today + _td(days=90), v2
+        v1.save()
+
+        def client(name, kind, scopes, rate, status, purpose):
+            c = ApiClient.objects.create(organization=org, number=n("int_client"), name=f"[DEV DATA] {name}", kind=kind, scopes=scopes,
+                                         rate_limit_per_min=rate, owner=omkar, status=status, purpose=purpose, environment="sandbox")
+            if status == "active":
+                acct, _key = ServiceAccount.issue(organization=org, name=f"API client {c.number}", created_by=omkar)  # key discarded: dev data
+                c.service_account, c.last_used_at = acct, now - _td(minutes=7)
+                c.save()
+            return c
+
+        pos = client("Spice Route POS", "partner", ["orders.read", "catalog.read", "catalog.write", "events.read"], 120, "active",
+                     "Partner point-of-sale: pulls orders, updates menus and stock.")
+        dwh = client("Data warehouse loader", "internal", ["orders.read", "inventory.read", "finance.read", "events.read"], 60, "active",
+                     "Nightly analytics load (read only).")
+        agg = client("Logistics aggregator", "external", ["orders.read", "events.read"], 60, "review", "Tracking updates for parcel orders.")
+        agg.approval = engine.submit_external(org, "integrations.change", requested_by=omkar, title=f"API access {agg.number}: Logistics aggregator",
+                                              description="[DEV DATA] External · sandbox · orders.read, events.read · 60/min.", resource_type="integrations.api_client",
+                                              resource_id=str(agg.pk), metadata={"sod_exclude": [str(omkar.pk)]})
+        agg.save()
+        for i_, (c_, op, ok, code, cls, ms) in enumerate([(pos, "GET /api/v1/orders", True, 200, "", 84), (pos, "GET /api/v1/orders", True, 200, "", 96),
+                                                          (pos, "POST /api/v1/catalog/items", True, 200, "", 143), (dwh, "GET /api/v1/os/finance", True, 200, "", 410),
+                                                          (pos, "GET /api/v1/orders", False, 429, "rate_limit", 3),
+                                                          (dwh, "POST /api/v1/os/inventory", False, 403, "authorization", 5)]):
+            ic.log(org, "api", op, "success" if ok else "failure", api_client=c_, direction="inbound", status_code=code, error_class=cls, latency_ms=ms,
+                   summary=f"{c_.name}: {op}")
+
+        # Webhooks and subscriptions (sandbox receivers answer as configured)
+        def hook(name, direction, behaviour="accept", types=(), url="", integration=None):
+            w = WebhookEndpoint.objects.create(organization=org, number=n("int_webhook"), name=f"[DEV DATA] {name}", direction=direction,
+                                               url=url, environment="sandbox", event_types=list(types), sandbox_behaviour=behaviour, owner=omkar,
+                                               status="active", integration=integration)
+            if direction == "inbound":
+                w.url = f"/api/v1/os/integrations/inbound/{w.pk}"
+                w.save(update_fields=["url"])
+            return w
+
+        w_pay = hook("Razorpay payment events", "inbound", types=("payment.completed", "payment.failed", "refund.created"), integration=i_pay)
+        hook("Shiprocket tracking", "inbound", types=("shipment.dispatched", "shipment.delivered"), integration=i_ship)
+        w_pos = hook("Spice Route POS orders", "outbound", url="https://pos.spiceroute.example/webhooks/click", integration=i_apps)
+        w_acc = hook("Accounting bridge", "outbound", "reject", url="https://books.click-accounting.example/hooks", integration=i_tally)
+        w_wh = hook("Warehouse system", "outbound", "timeout", url="https://wms.click-warehouse.example/events", integration=i_apps)
+        for name, et, w in (("Orders to POS", "order.created", w_pos), ("Cancellations to POS", "order.cancelled", w_pos),
+                            ("Payments to accounting", "payment.completed", w_acc), ("Stock to warehouse", "inventory.updated", w_wh),
+                            ("Dispatches to POS", "shipment.dispatched", w_pos)):
+            Subscription.objects.create(organization=org, number=n("int_subscription"), name=f"[DEV DATA] {name}", event_type=et, endpoint=w,
+                                        owner=omkar)
+
+        # Events from the apps and modules, then one delivery round
+        ic.publish(org, "customer.created", {"customer_id": "CUS-DEV-0042", "city": "Hyderabad", "email": "meera.k@example.com", "phone": "+919848012345"},
+                   source="click-apps", subject="customer:CUS-DEV-0042", idempotency_key="dev:customer.created:42")
+        for k_, amt in enumerate((486.0, 1250.0, 342.5), 1):
+            ic.publish(org, "order.created", {"order_id": f"ORD-DEV-10{k_}", "store": "Spice Route, Banjara Hills", "amount": amt, "city": "Hyderabad"},
+                       source="click-apps", subject=f"order:ORD-DEV-10{k_}", idempotency_key=f"dev:order.created:{k_}")
+        for k_, (tv, disc) in enumerate(((486.0, 0), (1250.0, 70.0), (342.5, 0), (899.0, 50.0)), 1):
+            pay = tv - disc
+            comm, fee = round(tv * 0.12, 2), 10.0
+            tax, gw = round((comm + fee) * 0.18, 2), round(pay * 0.02, 2)
+            partner = round(tv - comm, 2)
+            ic.publish(org, "payment.completed", {"payment_id": f"PAY-DEV-20{k_}", "order_id": f"ORD-DEV-10{k_}", "transaction_value": tv,
+                                                  "customer_payment": pay, "partner_amount": partner, "click_commission": comm, "click_platform_fee": fee,
+                                                  "taxes": tax, "gateway_fee": gw, "net_payable": partner},
+                       source="payments", subject=f"payment:PAY-DEV-20{k_}", idempotency_key=f"dev:payment.completed:{k_}")
+        ic.publish(org, "refund.created", {"refund_id": "RFD-DEV-301", "payment_id": "PAY-DEV-202", "amount": 70.0}, source="payments",
+                   subject="refund:RFD-DEV-301", idempotency_key="dev:refund.created:1")
+        for k_, (item, qty) in enumerate((("Basmati rice 5 kg", 42), ("Sunflower oil 1 L", 7)), 1):
+            ic.publish(org, "inventory.updated", {"item": item, "location": "Hyderabad DC", "on_hand": qty}, source="inventory",
+                       subject=f"item:{k_}", idempotency_key=f"dev:inventory.updated:{k_}")
+        ic.publish(org, "shipment.dispatched", {"shipment_id": "SHP-DEV-501", "carrier": "Shiprocket", "awb": "SR123456789IN"}, source="supplychain",
+                   subject="shipment:SHP-DEV-501", idempotency_key="dev:shipment.dispatched:1")
+        ic.process_deliveries(org)
+
+        # Incoming: one accepted, one duplicate, one with a bad signature
+        body = _json.dumps({"id": "pay_evt_DEV001", "type": "payment.failed", "data": {"payment_id": "PAY-DEV-299", "reason": "Card declined"}})
+        sig = ic.sign(ic.sandbox_secret(w_pay), body)
+        ic.receive(w_pay.pk, body.encode(), {"X-Click-Signature": sig})
+        ic.receive(w_pay.pk, body.encode(), {"X-Click-Signature": sig})
+        ic.receive(w_pay.pk, body.encode(), {"X-Click-Signature": f"t={int(now.timestamp())},v1=" + _hl.sha256(b"forged").hexdigest()})
+
+        # Supplier sync from Zoho Books: a duplicate, an invalid record, then an upstream rename that Click owns → conflict
+        m = Mapping.objects.create(organization=org, number=n("int_mapping"), name="[DEV DATA] Zoho contacts → suppliers", integration=i_zoho,
+                                   click_entity="supplier", external_entity="contacts", status="active", dedupe_keys=["gstin"], conflict_policy="manual",
+                                   fields=[{"click": "name", "external": "DisplayName", "transform": "title", "required": True, "authority": "click"},
+                                           {"click": "gstin", "external": "GSTIN", "transform": "upper"},
+                                           {"click": "email", "external": "Email", "transform": "lower", "authority": "external"},
+                                           {"click": "phone", "external": "Phone", "transform": "phone_in", "authority": "external"},
+                                           {"click": "city", "external": "City", "transform": "title"}])
+        ic.run_sync(None, i_zoho, m, "full")
+        ic.run_sync(None, i_zoho, m, "incremental")
+        SyncJob.objects.create(organization=org, number=n("int_sync"), integration=i_tally, direction="export", mode="incremental", status="failed",
+                               error="[DEV DATA] Authentication failed: the Tally password expired.", error_class="authentication",
+                               started_at=now - _td(hours=5), finished_at=now - _td(hours=5), counts={"read": 0})
+        ic.reconcile(None, i_pay, today - _td(days=7), today)
+        ic.refresh_health(org)
+        self.stdout.write("Integrations: 10 integrations, 10 connections, 3 API clients, 5 webhooks, events, deliveries, 1 sync conflict (sandbox dev data)")
 
     def _sysadmin(self, org, people):
         """DEVELOPMENT administration data: transaction currencies changed and verified, a fiscal back-dating change waiting for the

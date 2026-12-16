@@ -63,6 +63,8 @@ class OSView(APIView):
 
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
+        if getattr(request, "os_service_account", None) is not None:
+            _api_client_guard(request)
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             _maintenance_guard(self)
 
@@ -87,3 +89,12 @@ def _maintenance_guard(view) -> None:
 
     raise DomainError("Business OS is in read-only maintenance. You can view everything; changes are paused until it ends.", code="maintenance",
                       status_code=503)
+
+
+def _api_client_guard(request) -> None:
+    """Service-account calls made as an Integrations API client: active client, rate limit, API scope, retired versions."""
+    try:
+        from apps.integrations.core import api_guard
+    except ImportError:  # pragma: no cover
+        return
+    api_guard(request)
