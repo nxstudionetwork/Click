@@ -996,6 +996,38 @@ and reuses everything else: permissions (`access`), approvals and tasks (`workfl
   trigger sources). Roles: `ai-admin`, `automation-builder`, `ai-governance`, `ai-agent-reader` (service). Dev
   personas: Zubin Gupta (Head of AI & Automation), Leela Rao (Automation Engineer); the CRO also holds AI governance.
 
+## Documents & Knowledge (module 20)
+
+`backend/apps/knowledge/` (API `/api/v1/os/knowledge/*`, permission prefix `documents.`), UI at `/documents`. Files are
+stored once in the shared document store (`apps.documents`); this module adds control, knowledge and records on top.
+
+- **Controlled documents** get a number from their type's prefix (`SOP-`, `CTD-`, `REC-` …, 43 types), an owner,
+  classification (public → highly restricted), department, effective / review / expiry dates, tags, metadata and
+  links to business records. Lifecycle draft → review (approval `documents.publish`, never by the author) → approved →
+  published → review due / superseded / retired / archived. **Readers only ever get the published version**; a revision
+  is a new working version (v1.1, v2.0) that stays a draft until approved and published. Versions keep a SHA-256 hash;
+  identical or same-titled uploads are flagged as possible duplicates among documents you can see (never deleted).
+- **Access**: classification, department, ownership, open reviews and shares decide visibility in lists, previews,
+  downloads, global search, Ask Knowledge and AI alike. Approvers see drafts within their clearance; records managers see
+  official records. Confidential text previews are watermarked; opening and downloading them is audited. External links
+  stay off until an administrator turns them on, only for published public / internal documents, expire and can be
+  revoked. Highly restricted documents can only be shared with named people.
+- **Knowledge**: articles, SOPs (structured steps linking into modules), FAQs, playbooks and lessons learned with their
+  own approval (`documents.article`) and versions; policies stay owned by Risk & Compliance and are shown with the
+  person's acknowledgement and the SOPs that implement them (policy → SOP → control map). Business glossary with
+  versioned, approved definitions. **Ask Knowledge** answers only from approved, published sources (with version and
+  effective date) and logs unanswered questions as knowledge gaps. Feedback, quality (stale, ownerless, low usage,
+  negative feedback, duplicates) and usage reports.
+- **Records**: retention policies (installed as drafts — confirm periods for your jurisdiction), official records,
+  legal holds (block disposition), dispositions proposed at the end of retention and carried out only after approval
+  (`documents.disposition`), with a certificate listing file hashes; disposal deletes the files and keeps the metadata.
+- Templates with declared `{{placeholders}}` (approved before use; generating creates a draft), document requests,
+  scheduled reviews, AI-assisted summary / tags / classification hints (suggestions only).
+- Jobs (`os_docs_jobs`, daily): expiry alerts at the configured thresholds, review-due flags with review tasks, overdue
+  requests and retention ends. Roles: `docs-admin`, `records-manager`, `knowledge-manager`, `document-contributor`;
+  every employee can read what their clearance allows. Dev personas: Devika Menon (Knowledge & Document Manager), Tarun
+  Bhat (Records Manager).
+
 ## Business AI
 
 `backend/apps/workspace/ai.py`. The AI can only call tools; each tool declares a permission and runs as the asking

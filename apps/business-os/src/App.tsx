@@ -343,6 +343,31 @@ const AiIncidents = lazyPage(pAi, 'Incidents');
 const AiRequests = lazyPage(pAi, 'Requests');
 const AiUsage = lazyPage(pAi, 'Usage');
 const AiSettings = lazyPage(pAi, 'Settings');
+const pDocs = () => import('./pages/documents');
+const DocsLayout = lazyPage(pDocs, 'DocumentsLayout');
+const DocsHome = lazyPage(pDocs, 'DocumentsHome');
+const DocsLibrary = lazyPage(pDocs, 'Library');
+const DocsFiles = lazyPage(pDocs, 'Files');
+const DocsRequests = lazyPage(pDocs, 'Requests');
+const DocsReviews = lazyPage(pDocs, 'Reviews');
+const DocsTemplates = lazyPage(pDocs, 'Templates');
+const DocsKnowledge = lazyPage(pDocs, 'Knowledge');
+const DocsAsk = lazyPage(pDocs, 'Ask');
+const DocsPolicies = lazyPage(pDocs, 'Policies');
+const DocsGraph = lazyPage(pDocs, 'Graph');
+const DocsGlossary = lazyPage(pDocs, 'Glossary');
+const DocsFeedback = lazyPage(pDocs, 'FeedbackPage');
+const DocsQuality = lazyPage(pDocs, 'Quality');
+const DocsRecords = lazyPage(pDocs, 'Records');
+const DocsRetention = lazyPage(pDocs, 'Retention');
+const DocsHolds = lazyPage(pDocs, 'Holds');
+const DocsDispositions = lazyPage(pDocs, 'Dispositions');
+const DocsSearch = lazyPage(pDocs, 'Search');
+const DocsTypes = lazyPage(pDocs, 'Types');
+const DocsTaxonomy = lazyPage(pDocs, 'Taxonomy');
+const DocsShares = lazyPage(pDocs, 'Shares');
+const DocsUsage = lazyPage(pDocs, 'Usage');
+const DocsSettings = lazyPage(pDocs, 'Settings');
 const pMkt = () => import('./pages/marketing');
 const MktLayout = lazyPage(pMkt, 'MktLayout');
 const MktHome = lazyPage(pMkt, 'MktHome');
@@ -723,6 +748,31 @@ export function App() {
           <Route path="requests" element={<RequirePerm any={['ai.assistant.view']}><AiRequests /></RequirePerm>} />
           <Route path="usage" element={<RequirePerm any={['ai.usage.view']}><AiUsage /></RequirePerm>} />
           <Route path="settings" element={<RequirePerm any={['ai.settings.view']}><AiSettings /></RequirePerm>} />
+        </Route>
+        <Route path="/documents" element={<InShell><DocsLayout /></InShell>}>
+          <Route index element={<RequirePerm any={['documents.document.view']}><DocsHome /></RequirePerm>} />
+          <Route path="library" element={<RequirePerm any={['documents.document.view']}><DocsLibrary /></RequirePerm>} />
+          <Route path="files" element={<RequirePerm any={['documents.document.view']}><DocsFiles /></RequirePerm>} />
+          <Route path="requests" element={<RequirePerm any={['documents.document.view']}><DocsRequests /></RequirePerm>} />
+          <Route path="reviews" element={<RequirePerm any={['documents.document.view']}><DocsReviews /></RequirePerm>} />
+          <Route path="templates" element={<RequirePerm any={['documents.template.view']}><DocsTemplates /></RequirePerm>} />
+          <Route path="knowledge" element={<RequirePerm any={['documents.document.view']}><DocsKnowledge /></RequirePerm>} />
+          <Route path="ask" element={<RequirePerm any={['documents.document.view']}><DocsAsk /></RequirePerm>} />
+          <Route path="policies" element={<RequirePerm any={['documents.document.view']}><DocsPolicies /></RequirePerm>} />
+          <Route path="graph" element={<RequirePerm any={['documents.document.view']}><DocsGraph /></RequirePerm>} />
+          <Route path="glossary" element={<RequirePerm any={['documents.document.view']}><DocsGlossary /></RequirePerm>} />
+          <Route path="feedback" element={<RequirePerm any={['documents.document.view']}><DocsFeedback /></RequirePerm>} />
+          <Route path="quality" element={<RequirePerm any={['documents.knowledge.approve']}><DocsQuality /></RequirePerm>} />
+          <Route path="records" element={<RequirePerm any={['documents.record.view']}><DocsRecords /></RequirePerm>} />
+          <Route path="records/retention" element={<RequirePerm any={['documents.record.view']}><DocsRetention /></RequirePerm>} />
+          <Route path="records/holds" element={<RequirePerm any={['documents.record.view']}><DocsHolds /></RequirePerm>} />
+          <Route path="records/dispositions" element={<RequirePerm any={['documents.record.view']}><DocsDispositions /></RequirePerm>} />
+          <Route path="search" element={<RequirePerm any={['documents.document.view']}><DocsSearch /></RequirePerm>} />
+          <Route path="types" element={<RequirePerm any={['documents.settings.configure']}><DocsTypes /></RequirePerm>} />
+          <Route path="taxonomy" element={<RequirePerm any={['documents.settings.configure']}><DocsTaxonomy /></RequirePerm>} />
+          <Route path="shares" element={<RequirePerm any={['documents.document.share']}><DocsShares /></RequirePerm>} />
+          <Route path="usage" element={<RequirePerm any={['documents.knowledge.approve']}><DocsUsage /></RequirePerm>} />
+          <Route path="settings" element={<RequirePerm any={['documents.settings.view']}><DocsSettings /></RequirePerm>} />
         </Route>
         <Route path="/marketing" element={<InShell><MktLayout /></InShell>}>
           <Route index element={<RequirePerm any={['marketing.campaign.view']}><MktHome /></RequirePerm>} />

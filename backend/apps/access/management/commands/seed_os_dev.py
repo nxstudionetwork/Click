@@ -137,6 +137,9 @@ PERSONAS = [  # email, name, employee id, designation, department, unit, roles [
     ("mohan.das@click.dev", "Mohan Das", "EMP-000061", "ENG", "TECH", "CORP", [("data-steward", None)], "harsh.vardhan@click.dev", "Data Steward"),
     ("zubin.gupta@click.dev", "Zubin Gupta", "EMP-000062", "HEAD", "TECH", "CORP", [("ai-admin", None)], "ananya.rao@click.dev", "Head of AI & Automation"),
     ("leela.rao@click.dev", "Leela Rao", "EMP-000063", "ENG", "TECH", "CORP", [("automation-builder", None)], "zubin.gupta@click.dev", "Automation Engineer"),
+    ("devika.menon@click.dev", "Devika Menon", "EMP-000064", "MGR", "RISK", "CORP", [("knowledge-manager", None), ("docs-admin", None)], "meghna.kulkarni@click.dev",
+     "Knowledge & Document Manager"),
+    ("tarun.bhat@click.dev", "Tarun Bhat", "EMP-000065", "MGR", "LEG", "CORP", [("records-manager", None)], "meghna.kulkarni@click.dev", "Records Manager"),
 ]
 
 
@@ -216,6 +219,7 @@ class Command(BaseCommand):
         self._audit(org, people)
         self._analytics(org, people)
         self._automation(org, people)
+        self._knowledge(org, people)
         return org
 
     def _analytics(self, org, people):
@@ -374,6 +378,128 @@ class Command(BaseCommand):
             ctx = load_context(u(em)) if u(em) else None
             if ctx and ctx.organization:
                 ac.assistant(ctx, q)
+
+    def _knowledge(self, org, people):
+        """DEVELOPMENT documents & knowledge: published SOP, how-to and FAQ articles, approved glossary terms, controlled documents in
+        several classifications (one with a draft revision while v1.0 stays live, one confidential certificate about to expire, one
+        restricted draft), an official record past retention (the sweep proposes a disposition), a legal hold, a document request,
+        an approved template and two unanswered searches (a knowledge gap). All marked [DEV DATA]."""
+        import hashlib as _h
+
+        from django.core.files.base import ContentFile
+
+        from apps.knowledge import core as kc
+        from apps.knowledge.models import (ArticleVersion, DocTemplate, DocumentRequest, DocumentType, GlossaryTerm, KnowledgeArticle, LegalHold,
+                                           LibraryDocument, LibraryVersion, RetentionPolicy, SearchLog, TaxonomyNode)
+
+        if LibraryDocument.objects.filter(organization=org).exists():
+            return
+        u = people.get
+        km, rm, ciso = u("devika.menon@click.dev"), u("tarun.bhat@click.dev"), u("meghna.kulkarni@click.dev")
+        comp = u("ishaan.bhatt@click.dev") or ciso
+        today = timezone.localdate()
+        T = lambda key: DocumentType.objects.get(organization=org, key=key)  # noqa: E731
+        ops = RetentionPolicy.objects.filter(organization=org, name="Operational records").first()
+        if ops:
+            ops.status = "active"
+            ops.save(update_fields=["status", "updated_at"])
+
+        def doc(key, title, text, *, cls=None, owner=km, publish=True, **kw):
+            t = T(key)
+            store = kc.new_store(org, owner, title, cls or t.default_classification)
+            d = LibraryDocument.objects.create(organization=org, number=kc.doc_number(org, t), store=store, doc_type=t, title=f"[DEV DATA] {title}",
+                                               owner=owner, author=owner, classification=cls or t.default_classification, is_record=t.is_record,
+                                               retention=t.retention, description=text.split(".")[0][:300], **kw)
+            body = f"[DEV DATA]\n{text}"
+            f = ContentFile(body.encode(), name=f"{d.number}.txt")
+            fv = kc._store_put(d, f, "text/plain", _h.sha256(body.encode()).hexdigest(), owner, "[DEV DATA]")
+            v = LibraryVersion.objects.create(document=d, major=1, minor=0, file_version=fv, sha256=_h.sha256(body.encode()).hexdigest(), text=body,
+                                              author=owner, notes="[DEV DATA] first version", state="approved" if publish else "draft",
+                                              approved_by=ciso if publish else None, approved_at=timezone.now() if publish else None)
+            if publish:
+                kc.publish(d, v, ciso)
+            kc.apply_retention(d)
+            d.save()
+            kc.sync_store(d)
+            return d
+
+        isp = doc("security-policy", "Information Security Policy", "Everyone protects customer and company information. Use multi-factor sign-in, "
+                  "never share passwords, report suspected incidents immediately through Risk > Report an incident, and classify documents before "
+                  "sharing. Confidential documents are shared only with named people.")
+        v11 = LibraryVersion.objects.create(document=isp, major=1, minor=1, text=isp.published_version.text + " Laptops must use full-disk encryption.",
+                                            author=km, notes="[DEV DATA] add device encryption", state="draft")
+        isp.status = "draft"
+        isp.save(update_fields=["status", "updated_at"])
+        doc("supplier-document", "Acme Logistics — insurance certificate", "Public liability insurance certificate for Acme Logistics, valid "
+            "until the expiry date shown. Insurer reference AC-2291.", cls="confidential", owner=comp, expires_on=today + timedelta(days=25),
+            links=[{"type": "procurement.supplier", "id": "dev-acme", "label": "[DEV DATA] Acme Logistics"}], metadata={"issuer": "[DEV DATA] Insurer"})
+        doc("project-charter", "Click Delivery Pune — project charter", "Objective: same-day delivery in Pune. Scope: 3 dark stores, rider app "
+            "rollout, partner onboarding. Sponsor: COO.")
+        doc("board-document", "Board pack — Q3 strategy session", "Strategic options for FY27 expansion. Board only.", owner=km, publish=False)
+        rec = doc("inspection-report", "Kothrud warehouse inspection — 2019", "Fire safety and racking inspection. All items closed.", owner=rm)
+        rec.retention_start = today - timedelta(days=4 * 365)
+        kc.apply_retention(rec)
+        rec.save()
+        contract = doc("contract", "Master services agreement — Acme Logistics", "Services, SLAs and liability terms with Acme Logistics.",
+                       owner=rm, expires_on=today + timedelta(days=200))
+        hold = LegalHold.objects.create(organization=org, number=kc.num(org, "kn_hold"), name="[DEV DATA] Acme delivery dispute",
+                                        matter="Claim about damaged consignments, March", reason="Preserve the contract and related records.", placed_by=rm)
+        hold.documents.add(contract)
+        kc.ev(contract, "legal_hold", f"Legal hold {hold.number} placed", rm)
+
+        cat = lambda n: TaxonomyNode.objects.filter(organization=org, name=n).first()  # noqa: E731
+
+        def article(kind, title, summary, body, category, *, sop=None, tags=(), policy=None):
+            a = KnowledgeArticle.objects.create(organization=org, number=kc.num(org, "kn_article"), kind=kind, title=f"[DEV DATA] {title}", summary=summary,
+                                                body=body, sop=sop or {}, category=cat(category), owner=km, reviewer=comp, author=km, tags=list(tags),
+                                                effective_on=today, review_on=today + timedelta(days=365), policy=policy)
+            v = ArticleVersion.objects.create(article=a, major=1, minor=0, title=a.title, summary=summary, body=body, sop=sop or {}, state="published",
+                                              author=km, approved_by=comp, approved_at=timezone.now(), published_at=timezone.now())
+            a.published_version, a.status = v, "published"
+            a.save()
+            return a
+
+        from apps.grc.models import Policy
+
+        pol = Policy.objects.filter(organization=org).order_by("created_at").first()
+        sop = article("sop", "Supplier onboarding", "How a new supplier is onboarded: application, document verification, risk review, approval, "
+                      "activation.", "Use this SOP for every new supplier before the first purchase order.", "SOPs",
+                      sop={"purpose": "Onboard suppliers safely and consistently.", "scope": "All new suppliers.", "roles": ["Procurement", "Risk"],
+                           "steps": [{"title": "Supplier application", "module": "procurement", "path": "/procurement/suppliers"},
+                                     {"title": "Document verification (GST, insurance, bank proof)", "module": "documents", "path": "/documents/requests"},
+                                     {"title": "Risk review", "module": "risk", "path": "/risk"},
+                                     {"title": "Approval", "module": "workflows", "path": "/approvals"},
+                                     {"title": "Supplier activation", "module": "procurement", "path": "/procurement/suppliers"}],
+                           "controls": "No PO before activation."}, tags=("supplier", "onboarding", "procurement"), policy=pol)
+        sop.related_documents.add(isp)
+        article("howto", "Submit an expense claim", "Claims are filed in Finance > Expenses with receipts within 30 days.",
+                "Open Finance > Expenses, choose New claim, attach each receipt, and submit. Your manager approves; Finance pays in the next run.",
+                "Expenses", tags=("expense", "claim", "reimbursement"))
+        article("faq", "What is the expense approval limit?", "Managers approve claims up to their approval limit; above it the claim goes to "
+                "the next level automatically.", "Approval limits are set per role in Settings > Approval policies. If a claim is above your "
+                "manager's limit it is routed to the next approver.", "Expenses", tags=("expense", "approval", "limit"))
+        for term, definition, kpi in (("GTV", "Gross transaction value: the total value of completed customer orders, before refunds and fees.", "gtv"),
+                                      ("Click Revenue", "Click's own revenue: commission plus platform and service fees, net of discounts Click funds.",
+                                       "click_revenue"),
+                                      ("Commission", "The percentage of an order's value Click earns from the partner under their agreement.", ""),
+                                      ("Partner Earnings", "What a partner earns from completed orders after commission and fees.", ""),
+                                      ("Net Settlement", "The amount actually paid to a partner for a period after adjustments, refunds and holds.", ""),
+                                      ("Active Customer", "A customer with at least one completed order in the last 30 days.", "active_customers")):
+            GlossaryTerm.objects.create(organization=org, number=kc.num(org, "kn_term"), term=term, definition=f"{definition}", owner=km, related_kpi=kpi,
+                                        status="approved", approved_by=comp, synonyms=[], modules=["analytics"])
+        tpl = DocTemplate.objects.filter(organization=org, name="Meeting minutes").first()
+        if tpl:
+            tpl.status, tpl.owner = "approved", km
+            tpl.save(update_fields=["status", "owner", "updated_at"])
+        buyer = u("kabir.malhotra@click.dev") or rm
+        DocumentRequest.objects.create(organization=org, number=kc.num(org, "kn_request"), kind="update", title="[DEV DATA] Upload Acme's renewed insurance certificate",
+                                       reason="The current certificate expires this month.", doc_type=T("supplier-document"), requester=comp, owner=buyer,
+                                       due_on=today + timedelta(days=10), priority="high", related={"type": "procurement.supplier", "id": "dev-acme",
+                                                                                                    "label": "[DEV DATA] Acme Logistics"})
+        for q in ("travel per diem rate", "travel per diem rate", "laptop replacement policy"):
+            SearchLog.objects.create(organization=org, user=buyer, query=q, scope="ask", results=0, answered=False)
+        kc.sweep(org)
+        _ = v11
 
     def _projects(self, org, people):
         """DEVELOPMENT projects: objectives -> initiatives -> 3 portfolios / 5 programs -> 12 projects in different states with

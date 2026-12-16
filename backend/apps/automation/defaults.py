@@ -37,7 +37,8 @@ def roles():
                         "(notifications, tasks, approval requests) and is logged as this service.",
          "grants": [("ai.automation.view", "organization"), ("legal.contract.view", "organization"), ("projects.project.view", "organization"),
                     ("analytics.insight.view", "organization"), ("analytics.kpi.view", "organization"), ("assurance.action.view", "organization"),
-                    ("workflows.request.view", "organization"), ("inventory.stock.view", "organization"), ("crm.customer.view", "organization")],
+                    ("workflows.request.view", "organization"), ("inventory.stock.view", "organization"), ("crm.customer.view", "organization"),
+                    ("documents.document.view", "organization")],
          "widgets": []},
         {"key": "ai-agent-reader", "name": "AI agent · business reader", "priority": 97, "audience": "service",
          "description": "Role for read-only AI agents. An agent invoked by a person can use only the permissions held by both this role and "

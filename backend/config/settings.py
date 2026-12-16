@@ -127,6 +127,7 @@ INSTALLED_APPS = [
     "apps.assurance",
     "apps.bi",
     "apps.automation",
+    "apps.knowledge",
     "apps.marketing",
     "apps.website",
 ]

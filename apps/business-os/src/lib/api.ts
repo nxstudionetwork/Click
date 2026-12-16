@@ -32,6 +32,7 @@ export const riskApi = osModuleApi(http, '/os/risk');
 export const assuranceApi = osModuleApi(http, '/os/assurance');
 export const biApi = osModuleApi(http, '/os/analytics');
 export const aiApi = osModuleApi(http, '/os/ai');
+export const knowledgeApi = osModuleApi(http, '/os/knowledge');
 
 export function apiMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
