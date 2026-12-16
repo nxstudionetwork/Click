@@ -7,10 +7,12 @@ import { Button, EmptyState, ErrorState, Icon, Sheet, Skeleton, useToast } from 
 import { walletKey } from '../features/wallet/useWallet';
 import { MoneyHead, Section, dateOf, groupByDay, iconFor, money, newKey, signed, timeOf } from '../features/money/parts';
 import { api } from '../lib/api';
+import { useT } from '../i18n';
+import type { Key } from '../i18n/en';
 
-const FILTERS: { id: WalletFilter; label: string }[] = [
-  { id: '', label: 'All' }, { id: 'added', label: 'Added' }, { id: 'spent', label: 'Spent' }, { id: 'refunds', label: 'Refunds' },
-  { id: 'cashback', label: 'Cashback' }, { id: 'rewards', label: 'Rewards' }, { id: 'promo', label: 'Promo credit' }, { id: 'expired', label: 'Expired' },
+const FILTERS: { id: WalletFilter; label: Key }[] = [
+  { id: '', label: 'wal.all' }, { id: 'added', label: 'wal.added' }, { id: 'spent', label: 'wal.spent' }, { id: 'refunds', label: 'wal.refunds' },
+  { id: 'cashback', label: 'wal.cashback' }, { id: 'rewards', label: 'wal.rewards' }, { id: 'promo', label: 'wal.promo' }, { id: 'expired', label: 'wal.expired' },
 ];
 const KIND_ICON: Record<string, Parameters<typeof Icon>[0]['name']> = {
   topup: 'plus', refund: 'history', promo: 'gift', cashback: 'tag', reward: 'star', payment: 'card', expiry: 'clock', adjustment: 'settings',
@@ -22,6 +24,7 @@ function readHidden() { try { return localStorage.getItem(HIDE_KEY) === '1'; } c
 /** Click. Wallet: a server-side ledger. The balance shown is the ledger's; money is added only after the payment
  *  provider's signed confirmation is verified on the server. No withdrawals or transfers. */
 export function WalletPage() {
+  const t = useT();
   const wq = useQuery({ queryKey: walletKey, queryFn: api.customer.wallet });
   const [hidden, setHidden] = useState(readHidden);
   const [params, setParams] = useSearchParams();
@@ -39,88 +42,88 @@ export function WalletPage() {
     <div className="mn-page">
       <MoneyHead title="Click. Wallet" />
 
-      <section className="mn-wallet" aria-label="Wallet balance">
+      <section className="mn-wallet" aria-label={t('wal.balanceAria')}>
         <div className="mn-wallet__top">
-          <span className="mn-wallet__label">Available balance</span>
-          <button type="button" className="mn-wallet__eye" onClick={toggleHidden} aria-pressed={hidden} aria-label={hidden ? 'Show balance' : 'Hide balance'}>
+          <span className="mn-wallet__label">{t('wal.available')}</span>
+          <button type="button" className="mn-wallet__eye" onClick={toggleHidden} aria-pressed={hidden} aria-label={hidden ? t('wal.show') : t('wal.hide')}>
             <Icon name={hidden ? 'eye' : 'eyeOff'} size={18} />
           </button>
         </div>
         <strong className="mn-wallet__value" aria-live="polite">{mask(w.balance)}</strong>
         <div className="mn-wallet__split">
-          <span><span className="mn-dot mn-dot--cash" />Wallet balance <b>{mask(w.breakdown.cash)}</b></span>
-          <span><span className="mn-dot mn-dot--promo" />Promo credit <b>{mask(w.breakdown.promo)}</b></span>
+          <span><span className="mn-dot mn-dot--cash" />{t('wal.balanceAria')} <b>{mask(w.breakdown.cash)}</b></span>
+          <span><span className="mn-dot mn-dot--promo" />{t('wal.promo')} <b>{mask(w.breakdown.promo)}</b></span>
         </div>
-        {w.lastUpdated && <span className="mn-wallet__meta">Updated {dateOf(w.lastUpdated)}, {timeOf(w.lastUpdated)} · {w.statusLabel}</span>}
+        {w.lastUpdated && <span className="mn-wallet__meta">{t('wal.updated', { date: dateOf(w.lastUpdated), time: timeOf(w.lastUpdated) })} · {w.statusLabel}</span>}
         <div className="mn-wallet__actions">
           {w.topUpAvailable && (
             <button type="button" className="mn-wallet__btn mn-wallet__btn--main" onClick={() => setAdding(true)}>
-              <Icon name="plus" size={18} /> Add money
+              <Icon name="plus" size={18} /> {t('wal.add')}
             </button>
           )}
-          <Link to="/account/payments" className="mn-wallet__btn"><Icon name="card" size={18} /> Payments</Link>
-          <Link to="/rewards" className="mn-wallet__btn"><Icon name="star" size={18} /> {w.rewardsPoints.toLocaleString('en-IN')} pts</Link>
+          <Link to="/account/payments" className="mn-wallet__btn"><Icon name="card" size={18} /> {t('wal.payments')}</Link>
+          <Link to="/rewards" className="mn-wallet__btn"><Icon name="star" size={18} /> {t('wal.pts', { n: w.rewardsPoints.toLocaleString('en-IN') })}</Link>
         </div>
-        {!w.topUpAvailable && !restricted && <p className="mn-wallet__note">Your Click. Wallet holds refunds, cashback, rewards and promo credit, and you can spend it on any Click. service.</p>}
+        {!w.topUpAvailable && !restricted && <p className="mn-wallet__note">{t('wal.note')}</p>}
       </section>
 
       {restricted && (
         <div className="mn-banner mn-banner--bad" role="status">
           <Icon name="shield" size={20} />
-          <div><strong>Wallet {w.statusLabel.toLowerCase()}</strong><p className="small">{w.statusReason || 'Adding money and paying with the wallet are paused. Your balance is safe.'}</p>
-            <Link to="/help/new?category=wallet" className="mn-link small">Contact support</Link></div>
+          <div><strong>{t('wal.restricted', { status: w.statusLabel })}</strong><p className="small">{w.statusReason || t('wal.paused')}</p>
+            <Link to="/help/new?category=wallet" className="mn-link small">{t('wal.contact')}</Link></div>
         </div>
       )}
 
       {w.expiring.length > 0 && (
         <div className="mn-banner mn-banner--warn" role="status">
           <Icon name="clock" size={20} />
-          <div><strong>{money(w.expiring.reduce((s, c) => s + Number(c.remaining), 0))} of promo credit expires soon</strong>
-            <p className="small">{w.expiring.map((c) => `${money(c.remaining)} on ${dateOf(c.expiresAt!)}`).join(' · ')}. Promo credit is spent first at checkout.</p></div>
+          <div><strong>{t('wal.expiring', { amount: money(w.expiring.reduce((s, c) => s + Number(c.remaining), 0)) })}</strong>
+            <p className="small">{w.expiring.map((c) => t('wal.expOn', { amount: money(c.remaining), date: dateOf(c.expiresAt!) })).join(' · ')}. {t('wal.promoFirst')}</p></div>
         </div>
       )}
 
-      <Section title="This month" id="mn-month">
+      <Section title={t('wal.month')} id="mn-month">
         <div className="mn-stats">
-          <div><span className="small mn-muted">Spent</span><strong>{mask(w.summary.spent)}</strong></div>
-          <div><span className="small mn-muted">Added</span><strong>{mask(w.summary.added)}</strong></div>
-          <div><span className="small mn-muted">Refunds</span><strong>{mask(w.summary.refunds)}</strong></div>
-          <div><span className="small mn-muted">Cashback & rewards</span><strong>{mask(String(Number(w.summary.cashback) + Number(w.summary.rewards)))}</strong></div>
+          <div><span className="small mn-muted">{t('wal.spent')}</span><strong>{mask(w.summary.spent)}</strong></div>
+          <div><span className="small mn-muted">{t('wal.added')}</span><strong>{mask(w.summary.added)}</strong></div>
+          <div><span className="small mn-muted">{t('wal.refunds')}</span><strong>{mask(w.summary.refunds)}</strong></div>
+          <div><span className="small mn-muted">{t('wal.cashRewards')}</span><strong>{mask(String(Number(w.summary.cashback) + Number(w.summary.rewards)))}</strong></div>
         </div>
       </Section>
 
       {w.credits.length > 0 && (
-        <Section title="Promo credit" id="mn-credits">
+        <Section title={t('wal.promo')} id="mn-credits">
           <ul className="mn-list">
             {w.credits.map((c) => (
               <li key={c.id}><Link to={`/wallet/activity/${c.id}`} className="mn-row">
                 <span className="mn-row__icon mn-row__icon--promo"><Icon name={KIND_ICON[c.kind] ?? 'gift'} size={18} /></span>
                 <span className="mn-row__text"><strong className="truncate">{c.description}</strong>
-                  <span className="small mn-muted">{c.kindLabel}{c.expiresAt ? ` · valid till ${dateOf(c.expiresAt)}` : ''}</span></span>
+                  <span className="small mn-muted">{c.kindLabel}{c.expiresAt ? ` · ${t('wal.validTill', { date: dateOf(c.expiresAt) })}` : ''}</span></span>
                 <strong className="mn-row__amt">{money(c.remaining)}</strong>
               </Link></li>
             ))}
           </ul>
-          <p className="small mn-muted">Promo credit is used before your wallet balance, soonest-expiring first, and can’t be withdrawn.</p>
+          <p className="small mn-muted">{t('wal.promoRule')}</p>
         </Section>
       )}
 
-      <Section title="Use your wallet" id="mn-use">
+      <Section title={t('wal.use')} id="mn-use">
         <div className="mn-chips mn-chips--wrap">
           {w.eligibleServices.map((s) => <Link key={s.code} to={s.path} className="mn-chip"><Icon name={iconFor(s.code)} size={16} /> {s.label}</Link>)}
         </div>
-        <p className="small mn-muted">Pay the full amount with Click. Wallet at checkout. Splitting one payment between the wallet and another method isn’t available.</p>
+        <p className="small mn-muted">{t('wal.useRule')}</p>
       </Section>
 
       <WalletActivity hidden={hidden} filter={(params.get('filter') ?? '') as WalletFilter} setFilter={(f) => setParams(f ? { filter: f } : {}, { replace: true })} />
 
-      <Section title="Limits & security" id="mn-limits" action={<button type="button" className="mn-link small" onClick={() => setShowLimits((v) => !v)} aria-expanded={showLimits}>{showLimits ? 'Hide' : 'Show'}</button>}>
+      <Section title={t('wal.limits')} id="mn-limits" action={<button type="button" className="mn-link small" onClick={() => setShowLimits((v) => !v)} aria-expanded={showLimits}>{showLimits ? t('wal.hideL') : t('wal.showL')}</button>}>
         {showLimits && <Limits w={w} />}
         <div className="mn-list">
           <Link to="/help/new?category=wallet" className="mn-row"><span className="mn-row__icon"><Icon name="alert" size={18} /></span>
-            <span className="mn-row__text"><strong>Report a wallet problem</strong><span className="small mn-muted">A transaction you don’t recognise, a missing refund or a failed top-up</span></span><Icon name="right" size={16} /></Link>
+            <span className="mn-row__text"><strong>{t('wal.report')}</strong><span className="small mn-muted">{t('wal.reportHint')}</span></span><Icon name="right" size={16} /></Link>
           <Link to="/help/articles/wallet-credits" className="mn-row"><span className="mn-row__icon"><Icon name="book" size={18} /></span>
-            <span className="mn-row__text"><strong>Promo credit, cashback and expiry</strong><span className="small mn-muted">How credits are used and when they expire</span></span><Icon name="right" size={16} /></Link>
+            <span className="mn-row__text"><strong>{t('wal.credits')}</strong><span className="small mn-muted">{t('wal.creditsHint')}</span></span><Icon name="right" size={16} /></Link>
         </div>
       </Section>
 
@@ -130,22 +133,23 @@ export function WalletPage() {
 }
 
 function Limits({ w }: { w: Wallet }) {
+  const t = useT();
   const sec = useQuery({ queryKey: ['wallet', 'security'], queryFn: api.money.wallet.security });
   return (
     <div className="mn-card">
       <dl className="mn-dl">
         {w.topUpAvailable && <>
-          <div><dt>Add per top-up</dt><dd>{money(w.limits.minTopup)} – {money(w.limits.maxTopup)}</dd></div>
-          <div><dt>Add per day</dt><dd>{money(w.limits.dailyTopup)}</dd></div>
-          <div><dt>Add per month</dt><dd>{money(w.limits.monthlyTopup)}</dd></div>
+          <div><dt>{t('wal.perTopup')}</dt><dd>{money(w.limits.minTopup)} – {money(w.limits.maxTopup)}</dd></div>
+          <div><dt>{t('wal.perDay')}</dt><dd>{money(w.limits.dailyTopup)}</dd></div>
+          <div><dt>{t('wal.perMonth')}</dt><dd>{money(w.limits.monthlyTopup)}</dd></div>
         </>}
-        <div><dt>Maximum balance</dt><dd>{money(w.limits.maxBalance)}</dd></div>
+        <div><dt>{t('wal.maxBal')}</dt><dd>{money(w.limits.maxBalance)}</dd></div>
       </dl>
       {sec.data && (
         <>
-          <h3 className="mn-h3">Protection</h3>
+          <h3 className="mn-h3">{t('wal.protection')}</h3>
           <ul className="mn-bullets small">{sec.data.protections.map((p) => <li key={p}>{p}</li>)}</ul>
-          {sec.data.failedTopups > 0 && <p className="small mn-warn">{sec.data.failedTopups} failed attempt{sec.data.failedTopups > 1 ? 's' : ''} to add money in the last 30 days.</p>}
+          {sec.data.failedTopups > 0 && <p className="small mn-warn">{t('wal.failed', { n: sec.data.failedTopups })}</p>}
         </>
       )}
     </div>
@@ -153,6 +157,7 @@ function Limits({ w }: { w: Wallet }) {
 }
 
 function WalletActivity({ hidden, filter, setFilter }: { hidden: boolean; filter: WalletFilter; setFilter: (f: WalletFilter) => void }) {
+  const t = useT();
   const [q, setQ] = useState('');
   const [term, setTerm] = useState('');
   useEffect(() => { const t = setTimeout(() => setTerm(q.trim()), 300); return () => clearTimeout(t); }, [q]);
@@ -164,16 +169,16 @@ function WalletActivity({ hidden, filter, setFilter }: { hidden: boolean; filter
   });
   const rows = useMemo(() => list.data?.pages.flatMap((p) => p.results) ?? [], [list.data]);
   return (
-    <Section title="Wallet activity" id="mn-activity">
+    <Section title={t('wal.activity')} id="mn-activity">
       <div className="mn-search">
         <Icon name="search" size={18} />
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by amount, order or reference" aria-label="Search wallet activity" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('wal.search')} aria-label={t('wal.search')} />
       </div>
-      <div className="mn-chips" role="group" aria-label="Filter wallet activity">
-        {FILTERS.map((f) => <button key={f.id || 'all'} type="button" className="mn-chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>)}
+      <div className="mn-chips" role="group" aria-label={t('wal.filterAria')}>
+        {FILTERS.map((f) => <button key={f.id || 'all'} type="button" className="mn-chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{t(f.label)}</button>)}
       </div>
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={200} /> : rows.length === 0 ? (
-        <EmptyState icon="wallet" title={term || filter ? 'Nothing matches' : 'No wallet activity yet'} message={term || filter ? 'Try another filter or search.' : 'Money you add, payments, refunds and credits will appear here.'} />
+        <EmptyState icon="wallet" title={term || filter ? t('wal.noMatch') : t('wal.empty')} message={term || filter ? t('wal.noMatchHint') : t('wal.emptyHint')} />
       ) : (
         <>
           {groupByDay(rows, (r) => r.createdAt).map((g) => (
@@ -191,7 +196,7 @@ function WalletActivity({ hidden, filter, setFilter }: { hidden: boolean; filter
               </ul>
             </div>
           ))}
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{t('wal.more')}</Button>}
         </>
       )}
     </Section>

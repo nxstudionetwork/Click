@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon, type IconName } from '../../components/ui';
 import { formatMoney } from '../../lib/format';
+import { currentLanguage, tr } from '../../i18n';
 
 const TZ = 'Asia/Kolkata';
 
@@ -27,11 +28,11 @@ export function dayLabel(iso: string): string {
   const key = (x: Date) => x.toLocaleDateString('en-CA', { timeZone: TZ });
   const today = new Date();
   const yesterday = new Date(Date.now() - 86_400_000);
-  if (key(d) === key(today)) return 'Today';
-  if (key(d) === key(yesterday)) return 'Yesterday';
+  if (key(d) === key(today)) return tr('day.today');
+  if (key(d) === key(yesterday)) return tr('day.yesterday');
   const diff = (today.getTime() - d.getTime()) / 86_400_000;
-  if (diff < 7) return 'This week';
-  return d.toLocaleDateString('en-IN', { timeZone: TZ, month: 'long', year: 'numeric' });
+  if (diff < 7) return tr('day.thisWeek');
+  return d.toLocaleDateString(`${currentLanguage()}-IN`, { timeZone: TZ, month: 'long', year: 'numeric' });
 }
 
 export const timeOf = (iso: string) => new Date(iso).toLocaleTimeString('en-IN', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });

@@ -39,6 +39,8 @@ interface I18n { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Vars
 const fill = (s: string, vars?: Vars) => { let out = s; if (vars) for (const [n, v] of Object.entries(vars)) out = out.replaceAll(`{${n}}`, String(v)); return out; };
 let currentLang: Lang = 'en';
 /** For plain helpers outside components (e.g. order status labels): translates in the language currently in use. */
+/** The language in use, for plain helpers that format dates. */
+export const currentLanguage = (): Lang => currentLang;
 export const tr = (k: Key, vars?: Vars) => fill((DICTIONARIES[currentLang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k, vars);
 const Ctx = createContext<I18n>({ lang: 'en', setLang: () => {}, t: (k, vars) => fill(en[k] ?? k, vars) });
 
