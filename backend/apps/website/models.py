@@ -43,6 +43,12 @@ class Enquiry(BaseModel):
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.NEW, db_index=True)
     internal_note = models.TextField(blank=True)
     os_record = models.CharField(max_length=60, blank=True, help_text="Business OS record created from this enquiry (Sales lead number or CRM feedback).")
+    confirmation_sent = models.BooleanField(default=False, help_text="A confirmation email reached the visitor's mail server.")
+    # Voices of Click.: feedback can appear on the website only if the person agreed AND the team publishes it.
+    may_publish = models.BooleanField(default=False, help_text="The person agreed that their words may appear on the website.")
+    voice_published = models.BooleanField(default=False, db_index=True, help_text="Shown under Voices of Click. on the website.")
+    voice_quote = models.TextField(max_length=400, blank=True, help_text="The words shown on the website (edited for length only).")
+    voice_rating = models.PositiveSmallIntegerField(null=True, blank=True, help_text="1–5, only if the person gave one.")
 
     class Meta(BaseModel.Meta):
         verbose_name_plural = "enquiries"

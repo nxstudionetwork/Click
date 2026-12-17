@@ -6,7 +6,7 @@ from rest_framework import permissions, serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import os_bridge
+from . import mailer, os_bridge
 from .models import Enquiry
 
 PHONE = re.compile(r"^\+?\d{10,15}$")
@@ -19,7 +19,7 @@ class EnquirySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Enquiry
-        fields = ("topic", "name", "email", "phone", "organization", "city", "message", "page", "website", "consent")
+        fields = ("topic", "name", "email", "phone", "organization", "city", "message", "page", "website", "consent", "may_publish")
 
     def validate_name(self, v):
         v = v.strip()
@@ -61,9 +61,15 @@ class EnquiryCreateView(APIView):
         data.pop("consent", None)
         if trap:
             return Response({"reference": Enquiry._meta.get_field("reference").default(), "received": True}, status=status.HTTP_201_CREATED)
+        if data.get("topic") != Enquiry.Topic.FEEDBACK:
+            data["may_publish"] = False
         e = Enquiry.objects.create(**data)
         os_bridge.forward(e)
-        return Response({"reference": e.reference, "received": True}, status=status.HTTP_201_CREATED)
+        e.refresh_from_db(fields=["os_record"])
+        if mailer.send_enquiry_emails(e):
+            Enquiry.objects.filter(pk=e.pk).update(confirmation_sent=True)
+            e.confirmation_sent = True
+        return Response({"reference": e.reference, "received": True, "confirmation_sent": e.confirmation_sent}, status=status.HTTP_201_CREATED)
 
 
 class TopicsView(APIView):
@@ -74,3 +80,19 @@ class TopicsView(APIView):
 
     def get(self, request):
         return Response({"topics": [{"value": v, "label": label} for v, label in Enquiry.Topic.choices]})
+
+
+class VoicesView(APIView):
+    """GET /site/voices — feedback the authors agreed to share and the team published. First name and city only."""
+
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        qs = Enquiry.objects.filter(voice_published=True, may_publish=True).order_by("-created_at")[:12]
+        return Response({"voices": [{
+            "name": (e.name.split() or ["A customer"])[0],
+            "context": f"Customer, {e.city}" if e.city else "Customer",
+            "quote": e.voice_quote or e.message[:400],
+            "rating": e.voice_rating,
+        } for e in qs]})

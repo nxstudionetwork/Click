@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@click/ui';
+import { Link } from 'react-router-dom';
+import { QrCode } from './QrCode';
 import { SocialLinks } from './SocialLinks';
 import { cityList } from '../content/site';
 import { shareLinks } from '../lib/attribution';
@@ -28,34 +30,63 @@ export function ShareClick() {
     try { await navigator.clipboard.writeText(`${url}?utm_source=copy&utm_medium=social&utm_campaign=share`); setCopied(true); setTimeout(() => setCopied(false), 2200); } catch { /* clipboard blocked */ }
   };
 
+  const tagged = `${url}?utm_source=qr&utm_medium=offline&utm_campaign=share`;
+  const links = shareLinks(url, TEXT);
+  const wa = links.find((l) => l.id === 'whatsapp');
+  const partnerText = encodeURIComponent(`You should put your business on Click. Customers in ${cityList()} order, book and ride on it. ${SITE_URL}/partners?utm_source=whatsapp&utm_medium=social&utm_campaign=refer_partner`);
+
   return (
-    <section className="section section--tight" id="share" aria-labelledby="share-title">
+    <section className="section" id="share" aria-labelledby="share-title">
       <div className="container">
-        <div className="share reveal">
-          <div className="share__copy">
-            <p className="eyebrow">Spread the word</p>
-            <h2 id="share-title" className="h3">Know someone who’d love Click.?</h2>
-            <p>Share Click. with friends, family and the local businesses you love. Every new partner makes Click. better for your city.</p>
+        <div className="share2 reveal">
+          <div className="share2__head">
+            <p className="eyebrow eyebrow--dark">Spread the word</p>
+            <h2 id="share-title" className="h2 h2--light">Know someone who’d love Click.?</h2>
+            <p className="lead lead--dark">Click. grows city by city through people telling people. Share it in one tap.</p>
           </div>
-          <div className="share__actions">
-            <ul className="share__list" aria-label="Share Click.">
-              {shareLinks(url, TEXT).map((s) => (
-                <li key={s.id}>
-                  <a className={`share__btn share__btn--${s.id}`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Share Click. on ${s.name} (opens in a new tab)`}>
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d={ICONS[s.id]} /></svg>{s.name}
-                  </a>
-                </li>
-              ))}
-              {native && (
-                <li><button type="button" className="share__btn" onClick={() => void navigator.share({ title: 'Click.', text: TEXT, url: `${url}?utm_source=native_share&utm_medium=social&utm_campaign=share` }).catch(() => undefined)}>
-                  <Icon name="share" size={18} />More</button></li>
-              )}
-              <li><button type="button" className="share__btn" onClick={() => void copy()} aria-live="polite"><Icon name={copied ? 'check' : 'copy'} size={18} />{copied ? 'Link copied' : 'Copy link'}</button></li>
-            </ul>
-            <div className="share__follow"><span>Follow Click.</span><SocialLinks note /></div>
+
+          <div className="share2__grid">
+            <article className="share2__card">
+              <span className="share2__num">1</span>
+              <h3>Tell your friends</h3>
+              <p>Send Click. to a friend or a family group.</p>
+              {wa && <a className="share2__main share__btn--whatsapp" href={wa.href} target="_blank" rel="noopener noreferrer"><Svg id="whatsapp" />Share on WhatsApp</a>}
+              <ul className="share2__row" aria-label="Share Click. on other apps">
+                {links.filter((l) => l.id !== 'whatsapp').map((s) => (
+                  <li key={s.id}><a className={`share2__icon share__btn--${s.id}`} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${s.name} (opens in a new tab)`} title={s.name}><Svg id={s.id} /></a></li>
+                ))}
+                {native && (
+                  <li><button type="button" className="share2__icon" title="More apps" aria-label="Share with another app"
+                    onClick={() => void navigator.share({ title: 'Click.', text: TEXT, url: `${url}?utm_source=native_share&utm_medium=social&utm_campaign=share` }).catch(() => undefined)}><Icon name="share" size={18} /></button></li>
+                )}
+                <li><button type="button" className="share2__icon" onClick={() => void copy()} aria-label={copied ? 'Link copied' : 'Copy link'} title="Copy link"><Icon name={copied ? 'check' : 'copy'} size={18} /></button></li>
+              </ul>
+              <p className="share2__status" aria-live="polite">{copied ? 'Link copied. Paste it anywhere.' : ''}</p>
+            </article>
+
+            <article className="share2__card">
+              <span className="share2__num">2</span>
+              <h3>Invite a local business</h3>
+              <p>Your favourite kitchen, shop or salon could be on Click.</p>
+              <a className="share2__main" href={`https://wa.me/?text=${partnerText}`} target="_blank" rel="noopener noreferrer"><Icon name="store" size={18} />Invite on WhatsApp</a>
+              <Link to="/partners" className="arrow-link arrow-link--light">What partners get<Icon name="right" size={16} /></Link>
+            </article>
+
+            <article className="share2__card share2__card--qr">
+              <span className="share2__num">3</span>
+              <h3>Show the QR code</h3>
+              <p>Friends scan it with their phone camera to open Click.</p>
+              <QrCode value={tagged} label="QR code that opens the Click. website" />
+            </article>
           </div>
+
+          <div className="share__follow share__follow--dark"><span>Follow Click.</span><SocialLinks note /></div>
         </div>
       </div>
     </section>
   );
+}
+
+function Svg({ id }: { id: string }) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d={ICONS[id]} /></svg>;
 }

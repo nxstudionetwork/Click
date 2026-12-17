@@ -1,34 +1,34 @@
-import { useId } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Icon, type IconName } from '@click/ui';
 import { CUSTOMER } from '../lib/config';
 import { vars } from '../lib/style';
 
-/** Buddy's mark, the same orb the Click. app uses (apps/customer/src/components/shell/BuddyMark.tsx). */
+/**
+ * Buddy's mark: a glassy rounded tile with a four-point spark (the universal sign for an AI assistant) and a small
+ * orbiting dot, in the Click. blue-to-violet. Reads clearly from 16px favicons to large hero art.
+ */
 export function BuddyMark({ size = 48 }: { size?: number }) {
   const id = useId().replace(/:/g, '');
   return (
     <svg className="buddy-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <defs>
-        <linearGradient id={`bm-g-${id}`} x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#22d3ee" />
-          <stop offset=".45" stopColor="#4f5bff" />
-          <stop offset="1" stopColor="#a855f7" />
+        <linearGradient id={`bm-g-${id}`} x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset=".5" stopColor="#4f46e5" />
+          <stop offset="1" stopColor="#9333ea" />
         </linearGradient>
-        <radialGradient id={`bm-h-${id}`} cx=".32" cy=".26" r=".6">
-          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
+        <linearGradient id={`bm-s-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".38" />
+          <stop offset=".55" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
       </defs>
-      <circle className="buddy-mark__glow" cx="24" cy="24" r="22" fill={`url(#bm-g-${id})`} opacity=".28" />
-      <circle cx="24" cy="24" r="18.5" fill={`url(#bm-g-${id})`} />
-      <circle cx="24" cy="24" r="18.5" fill={`url(#bm-h-${id})`} />
-      <circle cx="24" cy="24" r="18.5" fill="none" stroke="rgb(255 255 255 / 55%)" strokeWidth="1.5" />
-      <g className="buddy-mark__eyes" fill="#fff">
-        <rect x="16.2" y="19" width="4.2" height="7.4" rx="2.1" />
-        <rect x="27.6" y="19" width="4.2" height="7.4" rx="2.1" />
-      </g>
-      <path d="M19 30.2c2.9 2.6 7.1 2.6 10 0" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-      <path className="buddy-mark__spark" d="M38.5 7.5l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1z" fill="#fbbf24" />
+      <rect className="buddy-mark__glow" x="1" y="1" width="46" height="46" rx="15" fill={`url(#bm-g-${id})`} opacity=".25" />
+      <rect x="4" y="4" width="40" height="40" rx="13" fill={`url(#bm-g-${id})`} />
+      <rect x="4" y="4" width="40" height="40" rx="13" fill={`url(#bm-s-${id})`} />
+      <rect x="4.6" y="4.6" width="38.8" height="38.8" rx="12.4" fill="none" stroke="rgb(255 255 255 / 35%)" strokeWidth="1.2" />
+      <path className="buddy-mark__spark" d="M22 11.5c.9 5.6 3.4 8.1 9 9-5.6.9-8.1 3.4-9 9-.9-5.6-3.4-8.1-9-9 5.6-.9 8.1-3.4 9-9Z" fill="#fff" />
+      <path d="M32.5 27.5c.45 2.6 1.4 3.55 4 4-2.6.45-3.55 1.4-4 4-.45-2.6-1.4-3.55-4-4 2.6-.45 3.55-1.4 4-4Z" fill="#fde68a" />
+      <circle className="buddy-mark__dot" cx="33.5" cy="13.5" r="2" fill="#fff" opacity=".9" />
     </svg>
   );
 }
@@ -79,9 +79,26 @@ export function BuddySection() {
             <p className="bc bc--me" style={vars({ '--i': 3 })}>Yes, under ₹4,000 a night</p>
             <p className="bc bc--buddy bc--short" style={vars({ '--i': 4 })}>Done. I’ve filtered them. Tap one to see rooms, then book in Click.</p>
           </div>
-          <div className="buddy-chat__input" aria-hidden="true"><span>Ask Buddy anything…</span><Icon name="mic" size={18} /></div>
+          <AskBuddyForm />
         </figure>
       </div>
     </section>
+  );
+}
+
+/** A real question box: it opens Buddy in the Click. app with the question, which Buddy answers once signed in. */
+function AskBuddyForm() {
+  const [q, setQ] = useState('');
+  const go = (e: FormEvent) => {
+    e.preventDefault();
+    const text = q.trim();
+    window.location.assign(text ? `${CUSTOMER.buddy}?q=${encodeURIComponent(text.slice(0, 300))}` : CUSTOMER.buddy);
+  };
+  return (
+    <form className="buddy-chat__input buddy-ask" onSubmit={go} role="search" aria-label="Ask Buddy in the Click. app">
+      <label htmlFor="buddy-q" className="sr-only">Ask Buddy</label>
+      <input id="buddy-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask Buddy anything…" maxLength={300} autoComplete="off" />
+      <button type="submit" aria-label="Ask Buddy in the Click. app"><Icon name="send" size={18} /></button>
+    </form>
   );
 }

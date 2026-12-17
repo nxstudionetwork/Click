@@ -36,3 +36,31 @@ export const PARTNER_STEPS = [
   { title: 'Get verified', line: 'The Click. team checks your details. You can track the status in the app.' },
   { title: 'Go live and grow', line: 'Start receiving orders and bookings, and follow your performance every day.' },
 ];
+
+/** What a partner can do in the Click. Partner app (apps/partner). */
+export const PARTNER_TOOLS: { icon: IconName; title: string; line: string }[] = [
+  { icon: 'inbox', title: 'Orders & bookings', line: 'Accept, prepare and hand over, with live status for the customer.' },
+  { icon: 'list', title: 'Menu, catalogue & stock', line: 'Prices, photos, availability and timings, updated in seconds.' },
+  { icon: 'team', title: 'Your team, your roles', line: 'Owner, manager and staff access, so everyone sees what they need.' },
+  { icon: 'wallet', title: 'Earnings & payouts', line: 'Every order and payout in one statement you can download.' },
+  { icon: 'star', title: 'Reviews & ratings', line: 'See what customers say and reply in one place.' },
+  { icon: 'sparkle', title: 'Buddy for business', line: '“How many orders today?” Buddy answers from your own workspace.' },
+];
+
+/** Documents asked for during verification, by business type (backend/apps/partners/catalog.py). */
+export const PARTNER_DOCS: { type: string; icon: IconName; docs: string[] }[] = [
+  { type: 'Restaurant & Food', icon: 'food', docs: ['FSSAI food licence', 'Government photo ID', 'GST registration (if registered)'] },
+  { type: 'Shop & Retail', icon: 'store', docs: ['Shop & establishment licence', 'Government photo ID', 'GST registration (if registered)'] },
+  { type: 'Pharmacy', icon: 'plus', docs: ['Retail drug licence', 'Pharmacist registration certificate', 'Government photo ID'] },
+  { type: 'Hotel & Stay', icon: 'hotel', docs: ['Hotel / trade licence', 'Fire safety NOC', 'Government photo ID'] },
+  { type: 'Services', icon: 'wrench', docs: ['Government photo ID', 'Trade or skill certificate (optional)'] },
+  { type: 'Driver & Ride', icon: 'car', docs: ['Driving licence', 'Vehicle registration (RC)', 'Vehicle insurance', 'Government photo ID'] },
+];
+
+export const PARTNER_FAQ: { q: string; a: string }[] = [
+  { q: 'How long does verification take?', a: 'Once your details and documents are in, the Click. team reviews them. You can follow the status in the Partner app, and we tell you if anything is missing.' },
+  { q: 'Can I start before I have every document?', a: 'Yes. Sign up, get your Partner ID and set up your business. You go live once verification is complete.' },
+  { q: 'Can my staff use the app too?', a: 'Yes. Invite managers and staff with their own phone numbers and the access their role needs. Only the owner manages payouts.' },
+  { q: 'Do I need a smartphone app?', a: 'No. Click. Partner works in any phone or computer browser today. The Android and iPhone apps are on the way.' },
+  { q: 'Do customers see my phone number?', a: 'No. Calls and messages about an order go through Click., so numbers stay private on both sides.' },
+];

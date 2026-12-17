@@ -7,3 +7,4 @@ import './styles/sections.css';
 import './styles/pages.css';
 import './styles/story.css';
 import './styles/auth.css';
+import './styles/experience.css';

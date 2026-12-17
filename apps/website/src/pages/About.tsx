@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ClickMark, Icon, type IconName } from '@click/ui';
 import { PageHero, SectionHead } from '../components/blocks';
-import { initials } from '../auth/AuthProvider';
+import { TeamGrid } from '../components/TeamGrid';
 import { PRINCIPLES, TEAM } from '../content/team';
-import { COMPANY, cityList } from '../content/site';
+import { COMPANY, FACTS, cityList } from '../content/site';
 import { vars } from '../lib/style';
 
 const VISION: { icon: IconName; tag: string; title: string; line: string }[] = [
@@ -35,6 +35,16 @@ export function AboutPage() {
         </div>
       </section>
 
+      <section className="section section--tight" aria-label="Click. at a glance">
+        <div className="container">
+          <ul className="facts-band">
+            {FACTS.map((f, i) => (
+              <li key={f.label} className="reveal" style={vars({ '--d': `${i * 70}ms` })}><strong>{f.value}</strong><span>{f.label}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section section--dark" aria-labelledby="vision-title">
         <div className="hero-glow hero-glow--soft" aria-hidden="true" />
         <div className="container">
@@ -55,18 +65,9 @@ export function AboutPage() {
 
       <section className="section" id="team" aria-labelledby="team-title">
         <div className="container">
-          <SectionHead id="team-title" eyebrow="Our Team" title="The people building Click." lead="A small team that likes to build things properly." />
-          <div className="people">
-            {TEAM.map((p, i) => (
-              <article key={p.name} className="person reveal" style={vars({ '--d': `${i * 70}ms` })}>
-                {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" width={96} height={96} /> : <span className="person__mono" aria-hidden="true">{initials(p.name)}</span>}
-                <h3>{p.name}</h3>
-                <p className="person__role">{p.role}</p>
-                <p>{p.line}</p>
-                {p.linkedin && <a href={p.linkedin} className="arrow-link" rel="noopener noreferrer" target="_blank">LinkedIn<Icon name="right" size={16} /></a>}
-              </article>
-            ))}
-          </div>
+          <SectionHead id="team-title" eyebrow="Our Team" title="The people building Click." lead="A small team in India that likes to build things properly." />
+          <TeamGrid people={TEAM} />
+          <p className="tm-note">Select a person to see their profile.</p>
         </div>
       </section>
 

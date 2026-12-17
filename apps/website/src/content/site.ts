@@ -14,10 +14,15 @@ export const COMPANY = {
 } as const;
 
 /** Official contact details. Leave a value empty until it is real; empty values are hidden. */
-export const CONTACT: { email: string; phone: string; address: string } = {
+export const CONTACT: { email: string; phone: string; hours: string; address: string } = {
   email: 'click.startup2026@gmail.com',
-  /** Full number in international form, e.g. '+91 98xxxxxxxx'. Empty until the official number is confirmed. */
-  phone: '',
+  /**
+   * Full number in international form, e.g. '+91 98765 43210'. Set VITE_CONTACT_PHONE in the website's .env (or write
+   * it here) once the official number is confirmed; empty hides the number and shows "opens soon".
+   */
+  phone: (import.meta.env.VITE_CONTACT_PHONE ?? '').trim(),
+  /** When the phone line is answered, e.g. 'Mon–Sat, 9 am – 7 pm'. */
+  hours: (import.meta.env.VITE_CONTACT_HOURS ?? '').trim(),
   /** Registered or office address, once it is public. */
   address: '',
 };

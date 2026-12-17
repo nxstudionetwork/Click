@@ -15,7 +15,7 @@ const MAX = 3000;
 /** Older links (?topic=support etc.) still land on a sensible type. */
 const LEGACY: Record<string, string> = { support: 'customer', press: 'business', investors: 'business' };
 
-type Form = { topic: string; name: string; email: string; phone: string; organization: string; message: string; consent: boolean; website: string };
+type Form = { topic: string; name: string; email: string; phone: string; organization: string; message: string; consent: boolean; mayPublish: boolean; website: string };
 /** Types that reach the partnerships team (a Sales lead in Business OS): for these we also ask for the business name. */
 const BUSINESS_TOPICS = ['become_partner', 'partner', 'partnership', 'business'];
 type Errors = Partial<Record<keyof Form | '_', string>>;
@@ -40,11 +40,12 @@ export function ContactPage() {
   const [topics, setTopics] = useState(TOPICS);
   const initialTopic = (() => { const t = params.get('topic') ?? ''; return LEGACY[t] ?? (TOPICS.some((x) => x.value === t) ? t : ''); })();
   const cityAsk = params.get('about') === 'city';
-  const [f, setF] = useState<Form>({ topic: initialTopic, name: '', email: '', phone: '', organization: '', message: cityAsk ? 'I’d like Click. in my city: ' : '', consent: false, website: '' });
+  const [f, setF] = useState<Form>({ topic: initialTopic, name: '', email: '', phone: '', organization: '', message: cityAsk ? 'I’d like Click. in my city: ' : '', consent: false, mayPublish: false, website: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Form, boolean>>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [reference, setReference] = useState('');
+  const [mailed, setMailed] = useState(false);
   const card = useRef<HTMLDivElement>(null);
 
   // The server's list of types is the source of truth; the local copy matches it and covers a slow or failed request.
@@ -83,9 +84,10 @@ export function ContactPage() {
       const r = await api.site.sendEnquiry({
         topic: f.topic, name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim(), message: f.message.trim(),
         organization: BUSINESS_TOPICS.includes(f.topic) ? f.organization.trim() : '',
-        consent: f.consent, website: f.website, page: withAttribution(cityAsk ? '/contact?about=city' : '/contact').slice(0, 200),
+        consent: f.consent, mayPublish: f.topic === 'feedback' && f.mayPublish, website: f.website, page: withAttribution(cityAsk ? '/contact?about=city' : '/contact').slice(0, 200),
       });
       setReference(r.reference);
+      setMailed(!!r.confirmationSent);
       setState('sent');
     } catch (ex) {
       setState('idle');
@@ -96,7 +98,7 @@ export function ContactPage() {
     }
   }
 
-  const reset = () => { setState('idle'); setReference(''); setTouched({}); setErrors({}); setF((x) => ({ ...x, message: '', consent: false })); };
+  const reset = () => { setState('idle'); setReference(''); setTouched({}); setErrors({}); setF((x) => ({ ...x, message: '', consent: false, mayPublish: false })); };
   const fieldProps = (k: keyof Form) => ({
     id: `f-${k}`, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `e-${k}` : undefined, onBlur: () => blur(k),
   });
@@ -114,6 +116,7 @@ export function ContactPage() {
                 <h2 className="h3">Message received</h2>
                 <p>Thank you{f.name ? `, ${f.name.trim().split(' ')[0]}` : ''}. Your message is with the Click. team and we’ll reply to <strong>{f.email.trim()}</strong>.</p>
                 <p className="sent__ref">Your reference <strong>{reference}</strong></p>
+                {mailed && <p className="sent__mail"><Icon name="send" size={16} /> We’ve emailed you a copy with this reference. If you can’t see it, check your spam folder.</p>}
                 <button type="button" className="cta cta--outline" onClick={reset}>Send another message</button>
               </div>
             ) : (
@@ -161,6 +164,12 @@ export function ContactPage() {
                   <span>I agree that Click. may use these details to reply to me, as described in the <Link to="/privacy">privacy policy</Link>.</span>
                 </label>
                 {errors.consent && <span id="e-consent" className="field-error">{errors.consent}</span>}
+                {f.topic === 'feedback' && (
+                  <label className="check">
+                    <input id="f-publish" type="checkbox" checked={f.mayPublish} onChange={(e) => set('mayPublish', e.target.checked)} />
+                    <span>Click. may show my words, first name and city under “Voices of Click.” on this website (optional; you can ask us to remove them at any time).</span>
+                  </label>
+                )}
                 {errors._ && <p id="form-error" className="form-error" role="alert"><Icon name="alert" size={18} />{errors._}</p>}
                 <button type="submit" className="cta cta--lg" disabled={state === 'sending'} aria-busy={state === 'sending'}>
                   {state === 'sending' ? <><span className="spinner" aria-hidden="true" /> Sending…</> : <>Send message <Icon name="send" size={18} /></>}
@@ -175,7 +184,9 @@ export function ContactPage() {
               <ul className="reach">
                 <li><Icon name="send" size={20} /><div><strong>Email</strong><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div></li>
                 <li><Icon name="phone" size={20} /><div><strong>Phone</strong>{CONTACT.phone
-                  ? <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+                  ? <><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+                    <a href={`https://wa.me/${CONTACT.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="reach__wa">Message on WhatsApp</a>
+                    {CONTACT.hours && <small>{CONTACT.hours}</small>}</>
                   : <span>Our phone line opens soon. Email us meanwhile.</span>}</div></li>
                 <li><Icon name="help" size={20} /><div><strong>Help with an order</strong><a href={CUSTOMER.help}>Help & Support in the Click. app</a></div></li>
               </ul>

@@ -7,6 +7,9 @@ interface ImportMetaEnv {
   /** Where the Click Partner app runs. */
   readonly VITE_PARTNER_APP_URL?: string;
   readonly VITE_OS_APP_URL?: string;
+  /** Official phone number and hours shown on Contact and in the footer (empty = hidden). */
+  readonly VITE_CONTACT_PHONE?: string;
+  readonly VITE_CONTACT_HOURS?: string;
   readonly VITE_API_BASE_URL?: string;
 }
 interface ImportMeta { readonly env: ImportMetaEnv }

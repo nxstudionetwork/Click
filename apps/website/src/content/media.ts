@@ -5,4 +5,8 @@
  */
 export interface SiteVideo { src: string; webm?: string; poster: string; title: string; captions?: string }
 
-export const VIDEOS: { walkthrough?: SiteVideo } = {};
+/**
+ * `home`: the film under the hero ("Click. in 30 seconds"). Until it is set, an animated film made from the site's
+ * photography plays there. `walkthrough`: the app walkthrough in "How it works".
+ */
+export const VIDEOS: { home?: SiteVideo; walkthrough?: SiteVideo } = {};

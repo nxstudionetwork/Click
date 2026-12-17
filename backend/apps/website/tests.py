@@ -93,3 +93,38 @@ def test_enquiry_is_kept_when_business_os_is_not_set_up():
     r = APIClient().post("/api/v1/site/enquiries", {**OK, "topic": "become_partner"}, format="json")
     assert r.status_code == 201
     assert Enquiry.objects.get().os_record == ""
+
+
+def test_visitor_gets_a_confirmation_and_the_team_a_notification(mailoutbox):
+    r = APIClient().post("/api/v1/site/enquiries", OK, format="json")
+    assert r.status_code == 201 and r.json()["confirmationSent"] is True
+    ref = r.json()["reference"]
+    assert len(mailoutbox) == 2
+    visitor, team = mailoutbox
+    assert visitor.to == ["ravi@example.com"] and ref in visitor.subject and ref in visitor.body
+    assert visitor.alternatives and "text/html" == visitor.alternatives[0][1]
+    assert team.reply_to == ["ravi@example.com"] and "Ravi Kumar" in team.body and "+91 90000 12345" in team.body
+    assert Enquiry.objects.get().confirmation_sent
+
+
+def test_mail_failure_never_breaks_the_form(monkeypatch):
+    from apps.website import mailer
+
+    def boom(*a, **k):
+        raise OSError("smtp down")
+    monkeypatch.setattr(mailer, "_send", boom)
+    r = APIClient().post("/api/v1/site/enquiries", OK, format="json")
+    assert r.status_code == 201 and r.json()["confirmationSent"] is False
+    assert Enquiry.objects.filter(confirmation_sent=False).exists()
+
+
+def test_only_agreed_and_published_feedback_becomes_a_voice():
+    c = APIClient()
+    fb = {**OK, "topic": "feedback", "name": "Asha Rao", "message": "Ordering dinner and a cab from one app was easy."}
+    c.post("/api/v1/site/enquiries", {**fb, "may_publish": True}, format="json")
+    c.post("/api/v1/site/enquiries", {**fb, "name": "Private Person", "may_publish": False}, format="json")
+    c.post("/api/v1/site/enquiries", {**OK, "may_publish": True}, format="json")  # partner topic: never publishable
+    assert c.get("/api/v1/site/voices").json()["voices"] == []
+    Enquiry.objects.update(voice_published=True)
+    voices = c.get("/api/v1/site/voices").json()["voices"]
+    assert voices == [{"name": "Asha", "context": "Customer, Hyderabad", "quote": fb["message"], "rating": None}]

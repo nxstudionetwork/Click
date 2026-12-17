@@ -91,7 +91,9 @@ export function BuddyPage() {
     return (
       <div className="bd-page" data-theme="buddy">
         <div className="bd-gate"><BuddyMark size={30} /><h1>Buddy</h1><p>Sign in so Buddy can use your addresses, orders and bookings — only yours.</p>
-          <Link to="/login?next=/buddy" className="bd-btn">Sign in</Link><Link to="/" className="bd-link small">Back to Click.</Link></div>
+          {/* Keep the question (e.g. one asked on the Click. website) so Buddy answers it right after sign-in. */}
+          {sp.get('q') && <p className="small">After you sign in, Buddy will answer: “{sp.get('q')}”</p>}
+          <Link to={`/login?next=${encodeURIComponent(`/buddy${sp.get('q') ? `?q=${encodeURIComponent(sp.get('q')!)}` : ''}`)}`} className="bd-btn">Sign in</Link><Link to="/" className="bd-link small">Back to Click.</Link></div>
       </div>
     );
   }

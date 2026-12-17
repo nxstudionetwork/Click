@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CITIES } from '../content/site';
 
 const RAD = Math.PI / 180;
@@ -57,6 +57,8 @@ function slerp(a: P, b: P, t: number): P {
  */
 export function Globe3D({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const zoomBy = useRef<(f: number | 'reset') => void>(() => undefined);
+  const [zoomPct, setZoomPct] = useState(100);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -68,6 +70,17 @@ export function Globe3D({ className = '' }: { className?: string }) {
     let w = 0, h = 0, dpr = 1, raf = 0, visible = true, t0 = performance.now();
     let drag: { x: number; y: number; lon: number; lat: number } | null = null;
     let lon0 = HOME.lon, lat0 = HOME.lat, offLon = 0, offLat = 0;
+    // Zoom: 1 shows the whole Earth; it eases towards `target`. On first view it flies in from space to India.
+    const MIN = 0.8, MAX = 3.4, CLOSE = 1.9;
+    let zoom = still ? CLOSE : 0.8, target = CLOSE, intro = !still;
+    const clamp = (z: number) => Math.max(MIN, Math.min(MAX, z));
+    const report = () => setZoomPct(Math.round(target * 100));
+    zoomBy.current = (f) => {
+      intro = false;
+      target = f === 'reset' ? CLOSE : clamp(target * f);
+      report();
+      if (still) { zoom = target; draw(performance.now()); } else start();
+    };
 
     const size = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -79,9 +92,11 @@ export function Globe3D({ className = '' }: { className?: string }) {
     const draw = (now: number) => {
       const t = (now - t0) / 1000;
       if (!drag) { offLon *= 0.94; offLat *= 0.94; }
-      lon0 = HOME.lon + (still ? 0 : Math.sin(t * 0.25) * 18) + offLon;
+      zoom += (target - zoom) * (intro ? 0.035 : 0.12);
+      if (Math.abs(target - zoom) < 0.002) { zoom = target; intro = false; }
+      lon0 = HOME.lon + (still ? 0 : Math.sin(t * 0.25) * (18 / zoom)) + offLon;
       lat0 = Math.max(-60, Math.min(60, HOME.lat + offLat));
-      const R = Math.min(w, h) * 0.42, cx = w / 2, cy = h / 2;
+      const R = Math.min(w, h) * 0.42 * zoom, cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
 
       // Atmosphere and body.
@@ -194,10 +209,15 @@ export function Globe3D({ className = '' }: { className?: string }) {
     const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, lon: offLon, lat: offLat }; canvas.setPointerCapture(e.pointerId); };
     const move = (e: PointerEvent) => {
       if (!drag) return;
-      offLon = drag.lon - (e.clientX - drag.x) * 0.4; offLat = drag.lat + (e.clientY - drag.y) * 0.3;
+      offLon = drag.lon - ((e.clientX - drag.x) * 0.4) / zoom; offLat = drag.lat + ((e.clientY - drag.y) * 0.3) / zoom;
       if (still) draw(performance.now());
     };
     const up = () => { drag = null; if (still) draw(performance.now()); };
+    // Pinch on a trackpad (ctrl + wheel) or ctrl/⌘ + scroll zooms; a plain scroll keeps scrolling the page.
+    const wheel = (e: WheelEvent) => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); zoomBy.current(e.deltaY < 0 ? 1.15 : 1 / 1.15); };
+    const dbl = () => zoomBy.current(target >= MAX - 0.01 ? 'reset' : 1.6);
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    canvas.addEventListener('dblclick', dbl);
     canvas.addEventListener('pointerdown', down);
     canvas.addEventListener('pointermove', move);
     canvas.addEventListener('pointerup', up);
@@ -211,13 +231,23 @@ export function Globe3D({ className = '' }: { className?: string }) {
     if (io) io.observe(canvas); else if (!still) start();
     return () => {
       cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect();
+      canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('dblclick', dbl);
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', up);
     };
   }, []);
 
   return (
-    <canvas ref={ref} className={`globe ${className}`}
-      role="img" aria-label={`A 3D globe showing where Click. is live: ${CITIES.map((c) => c.name).join(' and ')}. Drag to turn it.`} />
+    <div className={`globe-box ${className}`}>
+      <canvas ref={ref} className="globe"
+        role="img" aria-label={`A 3D globe showing where Click. is live: ${CITIES.map((c) => c.name).join(' and ')}. Drag to turn it; use the buttons to zoom.`} />
+      <div className="globe-zoom" role="group" aria-label="Zoom the globe">
+        <button type="button" onClick={() => zoomBy.current(1.35)} aria-label="Zoom in" disabled={zoomPct >= 340}>+</button>
+        <button type="button" onClick={() => zoomBy.current(1 / 1.35)} aria-label="Zoom out" disabled={zoomPct <= 80}>−</button>
+        <button type="button" onClick={() => zoomBy.current('reset')} aria-label="Back to India" className="globe-zoom__home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+        </button>
+      </div>
+    </div>
   );
 }

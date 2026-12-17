@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ClickMark, Icon } from '@click/ui';
 import { CtaBand, PageHero, SectionHead } from '../components/blocks';
 import { StoreBadges } from '../components/StoreBadges';
-import { PARTNER_BENEFITS, PARTNER_SHOWCASE, PARTNER_STEPS, PARTNER_TYPES } from '../content/partners';
+import { PARTNER_BENEFITS, PARTNER_DOCS, PARTNER_FAQ, PARTNER_SHOWCASE, PARTNER_STEPS, PARTNER_TOOLS, PARTNER_TYPES } from '../content/partners';
 import { cityList } from '../content/site';
 import { PARTNER } from '../lib/config';
 import { vars } from '../lib/style';
@@ -91,6 +91,21 @@ export function PartnersPage() {
         </div>
       </section>
 
+      <section className="section section--dark" aria-labelledby="tools-title">
+        <div className="hero-glow hero-glow--soft" aria-hidden="true" />
+        <div className="container">
+          <SectionHead id="tools-title" eyebrow="The Partner app" title={<span className="h2--light">Everything to run your business on Click.</span>}
+            lead="One workspace on your phone or computer, shaped around your type of business." />
+          <div className="ptools">
+            {PARTNER_TOOLS.map((t, i) => (
+              <div key={t.title} className="ptool reveal" style={vars({ '--d': `${i * 60}ms` })}>
+                <span className="ptool__icon"><Icon name={t.icon} size={22} /></span><h3>{t.title}</h3><p>{t.line}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <SectionHead center eyebrow="Getting started" title="Live in four steps." />
@@ -101,6 +116,31 @@ export function PartnersPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section section--mist" aria-labelledby="docs-title">
+        <div className="container">
+          <SectionHead id="docs-title" eyebrow="Be ready" title="What you’ll need for verification." lead="Start without them; you go live once they’re checked. The Partner app shows exactly what your business type needs." />
+          <div className="pdocs">
+            {PARTNER_DOCS.map((d, i) => (
+              <div key={d.type} className="pdoc reveal" style={vars({ '--d': `${(i % 3) * 70}ms` })}>
+                <h3><span><Icon name={d.icon} size={18} /></span>{d.type}</h3>
+                <ul>{d.docs.map((x) => <li key={x}><Icon name="check" size={14} />{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="pfaq-title">
+        <div className="container pfaq">
+          <SectionHead id="pfaq-title" eyebrow="Questions" title="Partner FAQ" />
+          <div className="pfaq__list">
+            {PARTNER_FAQ.map((f) => (
+              <details key={f.q} className="pfaq__item"><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>
+            ))}
+          </div>
         </div>
       </section>
 

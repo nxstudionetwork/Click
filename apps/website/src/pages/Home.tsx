@@ -11,19 +11,23 @@ import { StoreBadges } from '../components/StoreBadges';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { BuddySection } from '../components/Buddy';
 import { ShareClick } from '../components/ShareClick';
-import { VoicesAndPartners } from '../components/Voices';
+import { VoicesSection } from '../components/Voices';
+import { PartnerMarquee } from '../components/PartnerMarquee';
+import { ClickFilm } from '../components/ClickFilm';
 import { VIDEOS } from '../content/media';
 import { SERVICES, photoSrc, photoSrcSet } from '../content/services';
 import { CITIES, COMPANY, FACTS, cityList } from '../content/site';
 import { appLink, CUSTOMER } from '../lib/config';
 import { vars } from '../lib/style';
 
-/* The story: what Click. is → what you can do → how it works → Buddy → why → where → people → use it. */
+/* The story: who it's for → watch it → what Click. is → what you can do → how it works → Buddy → why → where → people → use it. */
 export function HomePage() {
   return (
     <>
       <Hero />
+      <PartnerMarquee />
       <Paths />
+      <ClickFilm />
       <WhatIsClick />
       <Explore />
       <HowItWorks />
@@ -31,7 +35,7 @@ export function HomePage() {
       <BeforeAfter />
       <WhyClick />
       <Cities />
-      <VoicesAndPartners />
+      <VoicesSection />
       <ShareClick />
       <FinalCta />
     </>
@@ -270,7 +274,7 @@ function Cities() {
             lead="We open one city at a time, with the partners and support to do it well." />
         </div>
         <div className="cities-3d">
-        <div className="globe-wrap reveal reveal--scale"><Globe3D /><span className="globe-hint" aria-hidden="true">Drag to turn</span></div>
+        <div className="globe-wrap reveal reveal--scale"><Globe3D /><span className="globe-hint" aria-hidden="true">Drag to turn · + / − or pinch to zoom</span></div>
         <div className="cities">
           {CITIES.map((c, i) => (
             <div key={c.name} className="city reveal" style={vars({ '--d': `${i * 90}ms` })}>
