@@ -8,17 +8,20 @@ import react from '@vitejs/plugin-react';
  * injected script can neither run nor send data out. Hosting should also send `frame-ancestors 'none'` as a header
  * (a meta tag can't), plus HSTS. Partner photos and Buzz media are served by the API, so its origin is allowed for them.
  */
-function contentSecurityPolicy(apiBase: string): Plugin {
+function contentSecurityPolicy(apiBase: string, mapStyle: string): Plugin {
   let api = '';
+  // Trip maps load their style, tiles, fonts and icons from the map host (OpenFreeMap unless VITE_MAP_STYLE_URL says otherwise).
+  let maps = 'https://tiles.openfreemap.org';
+  try { if (mapStyle) maps = new URL(mapStyle).origin; } catch { /* keep the default */ }
   try { api = /^https?:\/\//.test(apiBase) ? new URL(apiBase).origin : ''; } catch { api = ''; }
   const src = (...extra: string[]) => ["'self'", ...extra, api].filter(Boolean).join(' ');
   const policy = [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'", // React style={{}} attributes
-    `img-src ${src('data:', 'blob:')}`,
+    `img-src ${src('data:', 'blob:', maps)}`,
     `media-src ${src('blob:')}`,
-    `connect-src ${src()}`,
+    `connect-src ${src(maps)}`,
     "font-src 'self' data:",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
@@ -37,7 +40,7 @@ function contentSecurityPolicy(apiBase: string): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
-    plugins: [react(), contentSecurityPolicy(env.VITE_API_BASE_URL ?? '')],
+    plugins: [react(), contentSecurityPolicy(env.VITE_API_BASE_URL ?? '', env.VITE_MAP_STYLE_URL ?? '')],
     server: {
       port: 5174,
       // Same-origin in development so the httpOnly refresh cookie just works.

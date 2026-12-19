@@ -26,6 +26,7 @@ export * from './partner-hotel';
 export * from './partner-parcel';
 export * from './partner-pharmacy';
 export * from './partner-services';
+export * from './partner-events';
 export * from './partner-shop';
 export * from './partner-cinema';
 export * from './partner-travel';

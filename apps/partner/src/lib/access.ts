@@ -9,7 +9,7 @@ import type { PartnerState } from '@click/api';
 
 export type Level = 1 | 2 | 3;
 
-const OWNER_ONLY = [/^\/payments/, /^\/wallet/, /^\/documents/, /^\/profile/, /^\/driver\//, /^\/services\//, /^\/onboarding/];
+const OWNER_ONLY = [/^\/payments/, /^\/wallet/, /^\/documents/, /^\/profile/, /^\/driver\//, /^\/services\//, /^\/events\//, /^\/onboarding/];
 const MANAGER_UP = [/^\/earnings/, /\/insights$/, /\/offers$/, /^\/buzz/, /^\/settings/, /^\/team/, /^\/reviews/, /^\/help\/requests/,
   /^\/parcel\/(preferences|earnings)/, /^\/pharmacy\/compliance/, /^\/trips\/photos/];
 

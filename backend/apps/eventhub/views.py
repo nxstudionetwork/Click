@@ -5,6 +5,7 @@ the partner endpoints (their own partner only)."""
 from __future__ import annotations
 
 import uuid
+from decimal import Decimal
 
 from django.db.models import Prefetch, Q
 from django.shortcuts import get_object_or_404
@@ -673,7 +674,10 @@ class PartnerProfileView(APIView):
         return Response({**engine.card(p, request=request), "about": p.about, "faqs": p.faqs, "listed": p.is_listed,
                          **{k: getattr(p, k) for k in self.FIELDS if k not in ("about", "faqs")},
                          "blocked_dates": [d.isoformat() for d in p.blocked_dates.filter(date__gte=engine.today()).values_list("date", flat=True)],
-                         "packages": [engine.package_out(x) for x in p.packages.all()],
+                         "packages": [{**engine.package_out(x), "is_active": x.is_active} for x in p.packages.all()],
+                         "selected_services": [x.slug for x in p.services.all()], "selected_event_types": [x.slug for x in p.event_types.all()],
+                         "options": {"services": [engine.service_out(x) for x in EventService.objects.filter(is_active=True).order_by("group", "name")],
+                                     "event_types": [{"slug": x.slug, "name": x.name} for x in EventType.objects.filter(is_active=True).order_by("name")]},
                          "portfolio": [{"id": str(x.id), "caption": x.caption, **media.urls(x, request)} for x in p.portfolio.all()]})
 
     def patch(self, request):
@@ -739,4 +743,70 @@ class PartnerPortfolioView(APIView):
         x = get_object_or_404(PortfolioItem, pk=pk, provider=own_provider(request))
         media.delete(x)
         x.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PartnerPackagesView(APIView):
+    """POST /partner/eventhub/packages — add a package; PATCH / DELETE .../packages/<id>. Prices are the partner's own,
+    so changes go live at once (the profile itself is listed by Click after review). A package that has bookings is
+    switched off instead of deleted, so past bookings keep their record."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    MAX = 30
+
+    class Input(serializers.Serializer):
+        name = serializers.CharField(max_length=100)
+        description = serializers.CharField(max_length=300, required=False, allow_blank=True)
+        includes = serializers.ListField(child=serializers.CharField(max_length=120), max_length=20, required=False)
+        basis = serializers.ChoiceField(choices=EventPackage.Basis.choices, required=False)
+        price = serializers.DecimalField(max_digits=10, decimal_places=2, min_value=0)
+        min_guests = serializers.IntegerField(min_value=1, max_value=100000, required=False)
+        max_guests = serializers.IntegerField(min_value=1, max_value=100000)
+        duration_hours = serializers.DecimalField(max_digits=4, decimal_places=1, min_value=Decimal("0.5"), max_value=Decimal("240"))
+        terms = serializers.CharField(max_length=3000, required=False, allow_blank=True)
+        is_active = serializers.BooleanField(required=False)
+        services = serializers.ListField(child=serializers.SlugField(), max_length=20, required=False)
+        event_types = serializers.ListField(child=serializers.SlugField(), max_length=30, required=False)
+
+        def validate(self, d):
+            lo = d.get("min_guests", getattr(self.instance, "min_guests", 1) if self.instance else 1)
+            hi = d.get("max_guests", getattr(self.instance, "max_guests", lo) if self.instance else lo)
+            if hi < lo:
+                raise serializers.ValidationError({"max_guests": "Must be at least the minimum guests."})
+            return d
+
+    def _save(self, pkg, d):
+        services, types = d.pop("services", None), d.pop("event_types", None)
+        for k, v in d.items():
+            setattr(pkg, k, v)
+        pkg.save()
+        if services is not None:
+            pkg.services.set(EventService.objects.filter(slug__in=services, is_active=True))
+        if types is not None:
+            pkg.event_types.set(EventType.objects.filter(slug__in=types, is_active=True))
+        return Response({**engine.package_out(pkg), "is_active": pkg.is_active}, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        p = own_provider(request)
+        if p.packages.count() >= self.MAX:
+            raise DomainError(f"You can have up to {self.MAX} packages. Switch off or delete one first.", code="too_many_packages")
+        s = self.Input(data=request.data)
+        s.is_valid(raise_exception=True)
+        r = self._save(EventPackage(provider=p, position=p.packages.count()), dict(s.validated_data))
+        r.status_code = status.HTTP_201_CREATED
+        return r
+
+    def patch(self, request, pk):
+        pkg = get_object_or_404(EventPackage, pk=pk, provider=own_provider(request))
+        s = self.Input(pkg, data=request.data, partial=True)
+        s.is_valid(raise_exception=True)
+        return self._save(pkg, dict(s.validated_data))
+
+    def delete(self, request, pk):
+        pkg = get_object_or_404(EventPackage, pk=pk, provider=own_provider(request))
+        if pkg.bookings.exists():
+            pkg.is_active = False
+            pkg.save(update_fields=["is_active", "updated_at"])
+            return Response({"switched_off": True})
+        pkg.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

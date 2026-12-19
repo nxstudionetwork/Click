@@ -18,6 +18,10 @@ const ProfilePage = lazy(() => import('./pages/onboarding/ProfilePage').then((m)
 const LocationPage = lazy(() => import('./pages/onboarding/LocationPage').then((m) => ({ default: m.LocationPage })));
 const ReviewPage = lazy(() => import('./pages/onboarding/ReviewPage').then((m) => ({ default: m.ReviewPage })));
 const CardPage = lazy(() => import('./pages/CardPage').then((m) => ({ default: m.CardPage })));
+const EventsPackagesPage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsPackagesPage })));
+const EventsProfilePage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsProfilePage })));
+const EventsDatesPage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsDatesPage })));
+const EventsPortfolioPage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsPortfolioPage })));
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const WorkPage = lazy(() => import('./pages/WorkPage').then((m) => ({ default: m.WorkPage })));
 const EarningsPage = lazy(() => import('./pages/EarningsPage').then((m) => ({ default: m.EarningsPage })));
@@ -240,6 +244,10 @@ export function App() {
             <Route path="cinema/food" element={<Onboarded element={<ModeGate mode="cinema"><CinemaFoodPage /></ModeGate>} />} />
             <Route path="cinema/offers" element={<Onboarded element={<ModeGate mode="cinema"><CinemaOffersPage /></ModeGate>} />} />
             <Route path="cinema/insights" element={<Onboarded element={<ModeGate mode="cinema"><CinemaInsightsPage /></ModeGate>} />} />
+            <Route path="events/packages" element={<Onboarded element={<ModeGate mode="events"><EventsPackagesPage /></ModeGate>} />} />
+            <Route path="events/profile" element={<Onboarded element={<ModeGate mode="events"><EventsProfilePage /></ModeGate>} />} />
+            <Route path="events/dates" element={<Onboarded element={<ModeGate mode="events"><EventsDatesPage /></ModeGate>} />} />
+            <Route path="events/portfolio" element={<Onboarded element={<ModeGate mode="events"><EventsPortfolioPage /></ModeGate>} />} />
             <Route path="trips/day" element={<Onboarded element={<ModeGate mode="experiences"><TripsPage /></ModeGate>} />} />
             <Route path="trips/bookings" element={<Onboarded element={<ModeGate mode="experiences"><TripBookingsPage /></ModeGate>} />} />
             <Route path="trips/check-in" element={<Onboarded element={<ModeGate mode="experiences"><TripCheckInPage /></ModeGate>} />} />

@@ -15,6 +15,7 @@
     "@click/phone-auth": "*",
     "@click/ui": "*",
     "@tanstack/react-query": "^5.107.1",
+    "maplibre-gl": "^4.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"

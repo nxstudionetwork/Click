@@ -94,6 +94,7 @@ class ParcelsProvider(Provider):
                     *[(f"Stop {s.position}", f"{s.label}{' · done' if s.completed_at else ''}") for s in p.stops.all()],
                     ("Package", _package(p)), ("Payment", _payment(p))],
             actions=actions if p.status in ACTIVE else [],
+            trip={"pickup": {"lat": float(p.pickup_lat), "lng": float(p.pickup_lng), "label": p.pickup_label}, "drop": {"lat": float(p.drop_lat), "lng": float(p.drop_lng), "label": p.drop_label}},
             navigate=({"lat": float(p.pickup_lat), "lng": float(p.pickup_lng), "label": p.pickup_label} if going_to_pickup
                       else {"lat": float(p.drop_lat), "lng": float(p.drop_lng), "label": p.drop_label}) if p.status in ACTIVE else None,
         )

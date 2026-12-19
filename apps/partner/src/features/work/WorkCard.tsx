@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Icon, useToast, type IconName } from '@click/ui';
 import type { WorkAction, WorkItem } from '@click/api';
@@ -6,6 +6,9 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { apiMessage } from '../../lib/format';
 import { clockTime, formatMoney, timeAgo } from '../../lib/money';
 import { useWorkAction } from '../home/queries';
+
+// The map library loads only when a trip card is on screen.
+const TripMap = lazy(() => import('./TripMap'));
 
 const KIND_ICON: Record<string, IconName> = { ride: 'ride', order: 'receipt', show: 'film', booking: 'ticket', stock: 'grocery' };
 
@@ -77,6 +80,11 @@ export function WorkCard({ item, emphasis = false, body, className = '' }: {
         </div>
       </header>
 
+      {item.trip && (
+        <Suspense fallback={<div className="tmap tmap--loading" aria-hidden="true" />}>
+          <TripMap trip={item.trip} headingTo={item.navigate ? (item.navigate.lat === item.trip.pickup.lat && item.navigate.lng === item.trip.pickup.lng ? 'pickup' : 'drop') : undefined} />
+        </Suspense>
+      )}
       {body}
       {!body && item.fields.length > 0 && (
         <dl className="work__fields">

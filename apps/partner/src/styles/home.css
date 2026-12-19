@@ -261,3 +261,13 @@
 .dialog .muted { color: var(--c-ink-2); }
 .dialog .btn--outline { color: var(--c-ink); border-color: var(--c-line); background: var(--c-surface); }
 .dialog .field__label { color: var(--c-ink-2); }
+
+/* ---- Driver / delivery trip map ------------------------------------------------------------------------------- */
+.tmap { margin: 10px 0 4px; border-radius: 16px; overflow: hidden; border: 1px solid var(--c-line); background: var(--c-surface-2); position: relative; }
+.tmap__canvas, .tmap--loading { height: 220px; width: 100%; }
+@media (min-width: 900px) { .tmap__canvas, .tmap--loading { height: 260px; } }
+.tmap__cap { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--c-surface); color: var(--c-ink); font-weight: 700; box-shadow: var(--shadow-1); max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tmap-pin { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; border: 3px solid #fff; box-shadow: 0 4px 12px rgb(0 0 0 / 30%); }
+.tmap-pin--a { background: #0ea5e9; }
+.tmap-pin--b { background: #0b1f44; border-radius: 7px; }
+.tmap-pin--me { width: 18px; height: 18px; background: #2f3cff; box-shadow: 0 0 0 8px rgb(47 60 255 / 20%); }

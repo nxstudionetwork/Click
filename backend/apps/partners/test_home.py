@@ -231,6 +231,9 @@ def test_ride_request_flows_to_driver_home_and_trip_steps_reach_the_customer(cab
     assert client.post(f"/api/v1/partner/work/ride/{ride['id']}/accept").status_code == 200
     home = client.get("/api/v1/partner/home").json()
     assert home["active"]["data"][0]["navigate"]["label"] == "Home"
+    # The trip map gets both ends of the trip, for the request and the active trip alike.
+    trip = home["active"]["data"][0]["trip"]
+    assert trip["pickup"]["label"] == "Home" and {"lat", "lng"} <= set(trip["drop"]) and req["trip"]["drop"] == trip["drop"]
     # Can't go offline mid-trip.
     assert client.post("/api/v1/partner/availability", {"available": False}).status_code == 409
     for action, status in [("arrived", "driver_arrived"), ("start", "in_progress"), ("complete", "completed")]:

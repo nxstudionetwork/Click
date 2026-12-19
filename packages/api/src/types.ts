@@ -997,6 +997,8 @@ export interface WorkItem {
   fields: { label: string; value: string }[];
   actions: WorkAction[];
   navigate: { lat: number; lng: number; label: string } | null;
+  /** Pickup and drop for the trip map (rides and parcels). */
+  trip?: { pickup: { lat: number; lng: number; label: string }; drop: { lat: number; lng: number; label: string } } | null;
   link: string;
   /** Answer before this time (e.g. a ride request); the app counts down. */
   deadline?: string | null;

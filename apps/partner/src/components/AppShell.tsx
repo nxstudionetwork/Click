@@ -98,6 +98,19 @@ const SERVICES_NAV: NavItem[] = [
   { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
 ];
 
+/** Events mode (planners, decorators, photographers, entertainers, makeup, caterers, staff, venues): Home | Requests | Packages | Dates | Menu. */
+const EVENTS_NAV: NavItem[] = [
+  { to: '/home', label: 'Home', icon: 'home', tab: true },
+  { to: '/work?view=requests', label: 'Requests', icon: 'bell', tab: true },
+  { to: '/events/packages', label: 'Packages', icon: 'tag', tab: true },
+  { to: '/events/dates', label: 'Dates', icon: 'calendar', tab: true },
+  { to: '/events/profile', label: 'Profile', icon: 'store', tab: false },
+  { to: '/events/portfolio', label: 'Portfolio', icon: 'camera', tab: false },
+  { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
+  { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
+  { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
+];
+
 /** Shop mode (retail, grocery): Home | Orders | Products | Insights | Menu; hours, stock history, Buzz and earnings on the rail. */
 const SHOP_NAV: NavItem[] = [
   { to: '/home', label: 'Home', icon: 'home', tab: true },
@@ -163,6 +176,7 @@ export function navItems(home: PartnerHome | undefined, mode?: PartnerMode, type
   if (mode === 'services' && (!home || home.workspace.state === 'live')) return SERVICES_NAV;
   if (mode === 'store' && (!home || home.workspace.state === 'live')) return SHOP_NAV;
   if (mode === 'cinema' && (!home || home.workspace.state === 'live')) return CINEMA_NAV;
+  if (mode === 'events' && (!home || home.workspace.state === 'live')) return EVENTS_NAV;
   if (mode === 'experiences' && (!home || home.workspace.state === 'live')) return travelNav(typeSlug === 'travel');
   const items: NavItem[] = [{ to: '/home', label: 'Home', icon: 'home', tab: true }];
   if (home?.workspace.state === 'live') {

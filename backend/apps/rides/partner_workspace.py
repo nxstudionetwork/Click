@@ -80,6 +80,8 @@ class RidesProvider(Provider):
                     ("Trip", f"{r.distance_km:.1f} km · about {r.duration_minutes} min"),
                     ("To pickup", f"{offer.distance_km:.1f} km away"), ("Payment", _payment(r))],
             actions=[Action("accept", "Accept", "primary"), Action("decline", "Decline", "secondary")],
+            trip={"pickup": {"lat": float(r.pickup_lat), "lng": float(r.pickup_lng), "label": r.pickup_label},
+                  "drop": {"lat": float(r.drop_lat), "lng": float(r.drop_lng), "label": r.drop_label}},
             deadline=offer.expires_at,
         )
 
@@ -113,6 +115,7 @@ class RidesProvider(Provider):
                     ("Drop", _place(r.drop_label, r.drop_address)), ("Trip", f"{r.distance_km:.1f} km · about {r.duration_minutes} min"),
                     ("Payment", _payment(r))],
             actions=actions if r.status in ACTIVE else [],
+            trip={"pickup": {"lat": float(r.pickup_lat), "lng": float(r.pickup_lng), "label": r.pickup_label}, "drop": {"lat": float(r.drop_lat), "lng": float(r.drop_lng), "label": r.drop_label}},
             navigate=({"lat": float(r.pickup_lat), "lng": float(r.pickup_lng), "label": r.pickup_label} if going_to_pickup
                       else {"lat": float(r.drop_lat), "lng": float(r.drop_lng), "label": r.drop_label}) if r.status in ACTIVE else None,
         )

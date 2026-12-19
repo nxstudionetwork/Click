@@ -80,6 +80,7 @@ class WorkItem:
     deadline: datetime | None = None  # answer before this (e.g. a ride request); the app counts down
     actions: list[Action] = field(default_factory=list)
     navigate: dict | None = None  # {"lat", "lng", "label"} for drivers
+    trip: dict | None = None  # {"pickup": {lat, lng, label}, "drop": {...}} — drawn on the driver's trip map
     link: str = ""
 
     def as_dict(self) -> dict:
@@ -89,7 +90,7 @@ class WorkItem:
             "at": self.at.isoformat() if self.at else None,
             "amount": money(self.amount) if self.amount is not None else None, "currency": self.currency,
             "fields": [{"label": k, "value": v} for k, v in self.fields if v not in (None, "")],
-            "actions": [a.as_dict() for a in self.actions], "navigate": self.navigate, "link": self.link,
+            "actions": [a.as_dict() for a in self.actions], "navigate": self.navigate, "trip": self.trip, "link": self.link,
             "deadline": self.deadline.isoformat() if self.deadline else None,
         }
 
