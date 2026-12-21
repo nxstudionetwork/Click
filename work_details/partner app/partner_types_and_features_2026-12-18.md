@@ -91,7 +91,7 @@ staging server should have its own database with enough memory.
   press in, and urgent emphasised work pulses gently three times. All of it is short, animates only position and
   opacity, and turns off for people who set "reduce motion" on their phone.
 * **Bus operators set their own fares and timetables** (Menu → Routes and fares, owner only). Fares from ₹50 to
-  ₹20,000. A new fare reaches customer search at once (checked live: raising Bengaluru → Hyderabad by ₹100 changed the
+  ₹20,000 per seat (range confirmed by Click on 2026-12-21). A new fare reaches customer search at once (checked live: raising Bengaluru → Hyderabad by ₹100 changed the
   customer price), and tickets already sold keep their price. A running day can't be removed while passengers are
   booked on it: the operator cancels that run first, which refunds them. Pausing sales keeps existing bookings.
 * All 21 test logins open a live workspace connected to the store, venue, route or service customers see.
@@ -109,7 +109,5 @@ staging server should have its own database with enough memory.
 
 ## 5. What I need from you
 
-* Bus fare limits: I set ₹50 to ₹20,000 per seat. Tell me if Click wants a different range or an approval step for
-  big changes.
 * For production: a map style URL if you want your own map host (`VITE_MAP_STYLE_URL`, otherwise OpenFreeMap is used),
   and the website URL for terms links (`VITE_WEBSITE_URL`). Both are environment settings, not code.
