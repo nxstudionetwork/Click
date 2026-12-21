@@ -312,3 +312,50 @@ def test_operator_partner_workspace_delays_cancels_and_closes_bookings(net):
     assert r.status_code == 200
     bk.refresh_from_db()
     assert bk.status == "cancelled" and bk.refunded == bk.total
+
+
+def test_bus_operator_runs_own_fares_and_timetable(net):
+    """Click Partner (Travel mode): an operator owner changes its own fares and running days. New fares reach customer
+    search, sold tickets keep their price, a day with booked passengers can't be dropped, and nobody else can edit."""
+    from datetime import date as _date
+
+    from apps.partners.test_home import make_partner
+    from apps.travel.models import TravelBooking
+
+    partner, op_api = make_partner("bus-operator", "fares@ridgeway.test", name="Ridgeway Coaches")
+    _, other_api = make_partner("bus-operator", "fares@other.test", name="Other Travels")
+    U = "/api/v1/partner/bus/services"
+    assert op_api.get(U).status_code == 404  # not connected yet
+    Operator.objects.filter(pk=net["bus"].operator_id).update(partner=partner)
+    assert op_api.post("/api/v1/partner/availability", {"available": True}).status_code == 200
+
+    data = op_api.get(U).json()
+    svc = next(s for s in data["services"] if s["number"] == "RID-1")
+    assert svc["route"] and [c["code"] for c in svc["classes"]] == ["seater", "sleeper"] and svc["classes"][0]["baseFare"] == "500.00"
+
+    # A customer books at today's fare; the operator then raises it.
+    cust = make_customer("fares@x.com")
+    fund(cust)
+    capi = client(cust)
+    o = search(capi, "bus", "hyderabad", "vijayawada").json()["results"][0]
+    assert book(capi, o, "seater", pax(), seats=["2"]).status_code == 201
+    sold = TravelBooking.objects.get(customer=cust.customer_profile)
+    sold_fare = sold.base_fare
+
+    assert op_api.patch(f"{U}/{svc['id']}/classes/seater", {"baseFare": "10"}, format="json").status_code == 400  # below the floor
+    r = op_api.patch(f"{U}/{svc['id']}/classes/seater", {"baseFare": "650"}, format="json")
+    assert r.status_code == 200 and r.json()["classes"][0]["baseFare"] == "650.00"
+    sold.refresh_from_db()
+    assert sold.base_fare == sold_fare  # the sold ticket keeps its price
+    again = search(capi, "bus", "hyderabad", "vijayawada").json()["results"][0]
+    assert again != o  # customer search now prices from the new fare
+
+    # The booked run's weekday can't be dropped while passengers hold tickets.
+    run_day = _date.fromisoformat(day()).weekday()
+    keep = [d for d in range(7) if d != run_day]
+    r = op_api.patch(f"{U}/{svc['id']}", {"runningDays": keep}, format="json")
+    assert r.status_code == 409 and r.json()["error"]["code"] == "booked_runs"
+    # Pausing sales is allowed; other partners can't touch it.
+    assert op_api.patch(f"{U}/{svc['id']}", {"isActive": False}, format="json").json()["isActive"] is False
+    assert other_api.patch(f"{U}/{svc['id']}", {"isActive": True}, format="json").status_code == 404
+    assert other_api.patch(f"{U}/{svc['id']}/classes/seater", {"baseFare": "60"}, format="json").status_code == 404

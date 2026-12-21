@@ -98,14 +98,15 @@ const SERVICES_NAV: NavItem[] = [
   { to: '/menu', label: 'Menu', icon: 'menu', tab: true },
 ];
 
-/** Travel mode (bus operators, tour operators, travel agencies): today's departures, boarding, upcoming runs. Routes, timetables
- *  and fares are set up by Click after the operator's permits are verified. */
+/** Travel mode (bus operators, tour operators, travel agencies): today's departures, boarding, upcoming runs. Routes are
+ *  set up by Click after the operator's permits are verified; the owner then runs fares, running days and sales from Routes and fares. */
 const BUS_NAV: NavItem[] = [
   { to: '/home', label: 'Home', icon: 'home', tab: true },
   { to: '/work?view=today', label: 'Today', icon: 'bus', tab: true },
   { to: '/work?view=boarding', label: 'Boarding', icon: 'check', tab: true },
   { to: '/work?view=upcoming', label: 'Upcoming', icon: 'calendar', tab: true },
   { to: '/work?view=history', label: 'History', icon: 'receipt', tab: false },
+  { to: '/bus/routes', label: 'Routes and fares', icon: 'route', tab: false },
   { to: '/earnings', label: 'Earnings', icon: 'wallet', tab: false },
   { to: '/buzz', label: 'Buzz', icon: 'sparkle', tab: false },
   { to: '/menu', label: 'Menu', icon: 'menu', tab: true },

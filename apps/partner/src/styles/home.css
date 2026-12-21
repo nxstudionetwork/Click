@@ -173,7 +173,7 @@
 .quick__icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--c-brand); background: var(--c-brand-soft); }
 .quick__label { font-size: var(--fs-xs); font-weight: 800; line-height: 1.2; }
 .quick__count { position: absolute; top: 8px; right: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center;
-  font-size: 11px; font-weight: 800; color: #fff; background: var(--c-warm); }
+  font-size: 11px; font-weight: 800; color: #2a1200; background: var(--c-warm); }
 @media (max-width: 359px) { .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---- Metrics / earnings / performance / activity ---------------------------------------- */
@@ -227,7 +227,7 @@
 .tabs__tab { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 99px;
   border: 1px solid var(--c-line); background: var(--c-surface); font-weight: 700; color: var(--c-ink-2); cursor: pointer; }
 .tabs__tab.is-active { background: var(--c-navy); border-color: var(--c-navy); color: #fff; }
-.tabs__count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; font-size: 11.5px; background: var(--c-warm); color: #fff; }
+.tabs__count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; font-size: 11.5px; background: var(--c-warm); color: #2a1200; } /* dark on orange: 7.5:1 */
 .seg { display: inline-flex; max-width: 100%; overflow-x: auto; padding: 4px; border-radius: 12px; background: var(--c-surface-2); border: 1px solid var(--c-line); }
 .seg__btn { min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font-weight: 700; color: var(--c-ink-2); cursor: pointer; }
 .seg__btn.is-active { background: var(--c-surface); color: var(--c-ink); box-shadow: var(--shadow-1); }

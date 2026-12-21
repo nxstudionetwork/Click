@@ -18,6 +18,7 @@ const ProfilePage = lazy(() => import('./pages/onboarding/ProfilePage').then((m)
 const LocationPage = lazy(() => import('./pages/onboarding/LocationPage').then((m) => ({ default: m.LocationPage })));
 const ReviewPage = lazy(() => import('./pages/onboarding/ReviewPage').then((m) => ({ default: m.ReviewPage })));
 const CardPage = lazy(() => import('./pages/CardPage').then((m) => ({ default: m.CardPage })));
+const BusRoutesPage = lazy(() => import('./pages/travel/BusRoutesPage').then((m) => ({ default: m.BusRoutesPage })));
 const EventsEnquiryPage = lazy(() => import('./pages/events/EnquiryPage').then((m) => ({ default: m.EventsEnquiryPage })));
 const EventsPackagesPage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsPackagesPage })));
 const EventsProfilePage = lazy(() => import('./pages/events/EventsPages').then((m) => ({ default: m.EventsProfilePage })));
@@ -245,6 +246,7 @@ export function App() {
             <Route path="cinema/food" element={<Onboarded element={<ModeGate mode="cinema"><CinemaFoodPage /></ModeGate>} />} />
             <Route path="cinema/offers" element={<Onboarded element={<ModeGate mode="cinema"><CinemaOffersPage /></ModeGate>} />} />
             <Route path="cinema/insights" element={<Onboarded element={<ModeGate mode="cinema"><CinemaInsightsPage /></ModeGate>} />} />
+            <Route path="bus/routes" element={<Onboarded element={<ModeGate mode="travel"><BusRoutesPage /></ModeGate>} />} />
             <Route path="events/enquiries/:id" element={<Onboarded element={<ModeGate mode="events"><EventsEnquiryPage /></ModeGate>} />} />
             <Route path="events/packages" element={<Onboarded element={<ModeGate mode="events"><EventsPackagesPage /></ModeGate>} />} />
             <Route path="events/profile" element={<Onboarded element={<ModeGate mode="events"><EventsProfilePage /></ModeGate>} />} />

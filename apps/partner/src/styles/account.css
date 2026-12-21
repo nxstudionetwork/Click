@@ -7,7 +7,7 @@
 .pbrand:hover { text-decoration: none; }
 .pbrand__text { display: flex; align-items: baseline; gap: 6px; }
 .pbrand__word { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-.pbrand__product { font-size: var(--fs-sm); font-weight: 700; color: var(--c-brand); padding: 2px 8px; border-radius: 99px; background: var(--c-brand-soft); }
+.pbrand__product { font-size: var(--fs-sm); font-weight: 700; color: var(--c-brand-strong); padding: 2px 8px; border-radius: 99px; background: var(--c-brand-soft); }
 .pbar__actions { gap: 4px; }
 .pbar__status, .pbar__bell { position: relative; }
 .pbar__dot { position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--c-surface); }
@@ -309,3 +309,5 @@ article.quote + article.quote { margin-top: 10px; }
 .enq__msgs { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
 .enq__msg { max-width: 85%; padding: 10px 12px; border-radius: 14px; background: var(--c-surface-2); display: grid; gap: 4px; }
 .enq__msg--me { justify-self: end; background: color-mix(in srgb, var(--c-brand) 12%, var(--c-surface)); }
+.mod details > summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: var(--c-ink-2); }
+.mod details > summary:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; border-radius: 8px; }

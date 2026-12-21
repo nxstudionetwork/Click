@@ -27,3 +27,12 @@ customer = [
     path("alerts/<uuid:pk>", views.AlertDetailView.as_view(), name="travel-alert"),
     path("preferences", views.PreferencesView.as_view(), name="travel-preferences"),
 ]
+
+# Bus operators in the Partner app: /api/v1/partner/bus/... (owner only, own services only)
+from . import operator_views  # noqa: E402
+
+partner = [
+    path("services", operator_views.OperatorServicesView.as_view(), name="travel-operator-services"),
+    path("services/<uuid:pk>", operator_views.OperatorServiceView.as_view(), name="travel-operator-service"),
+    path("services/<uuid:pk>/classes/<str:code>", operator_views.OperatorFareView.as_view(), name="travel-operator-fare"),
+]

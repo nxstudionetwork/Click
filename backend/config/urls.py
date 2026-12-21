@@ -209,6 +209,7 @@ api_v1 = [
     path("hotels/", include(hotel_urls.public)),
     path("partner/hotels/", include(hotel_urls.partner)),
     path("travel/", include(travel_urls.public)),
+    path("partner/bus/", include(travel_urls.partner)),
     path("experiences/", include(experience_urls.public)),
     path("partner/experiences/", include(experience_urls.partner)),
     path("partner/grocery/", include(grocery_urls.partner_urls)),

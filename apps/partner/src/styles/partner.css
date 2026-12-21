@@ -310,3 +310,25 @@ select.field__input { appearance: none; background: var(--c-surface) url("data:i
 }
 .onb__bar .text-btn { white-space: nowrap; }
 @media (max-width: 359px) { .onb__bar .text-btn { font-size: var(--fs-sm); padding-inline: 2px; } }
+
+/* ---- Motion -----------------------------------------------------------------------------------------------------
+   Short and purposeful: pages settle in, lists arrive in order, cards respond to the pointer, buttons press. Everything
+   here is switched off by the global prefers-reduced-motion rule in base.css. Only transform and opacity animate. */
+@keyframes p-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes p-item-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes p-attention { 0%, 100% { box-shadow: var(--shadow-1); } 50% { box-shadow: 0 0 0 4px rgb(255 138 31 / 22%), var(--shadow-1); } }
+.page, .dash { animation: p-page-in 0.28s var(--ease) both; }
+.mlist > li, .work-list > *, .pf-grid > li { animation: p-item-in 0.26s var(--ease) both; }
+.mlist > li:nth-child(2), .work-list > :nth-child(2), .pf-grid > li:nth-child(2) { animation-delay: 30ms; }
+.mlist > li:nth-child(3), .work-list > :nth-child(3), .pf-grid > li:nth-child(3) { animation-delay: 60ms; }
+.mlist > li:nth-child(4), .work-list > :nth-child(4), .pf-grid > li:nth-child(4) { animation-delay: 90ms; }
+.mlist > li:nth-child(n+5), .work-list > :nth-child(n+5), .pf-grid > li:nth-child(n+5) { animation-delay: 120ms; }
+.work--urgent.work--emphasis { animation: p-attention 1.8s ease-in-out 3; }
+.btn { transition: transform 0.12s var(--ease), background-color 0.15s, box-shadow 0.15s; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.chip, .seg__btn, .evcal__day { transition: background-color 0.15s, color 0.15s, transform 0.12s var(--ease); }
+.chip:active, .evcal__day:active:not(:disabled) { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .work, .type-card, .pf { transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease); }
+  .work:hover, .type-card:hover, .pf:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+}

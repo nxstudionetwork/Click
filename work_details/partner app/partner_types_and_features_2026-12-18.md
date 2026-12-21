@@ -33,7 +33,7 @@ Customer app service  ──books──▶  Click API (Django + PostgreSQL)  ◀
 | **Manpower**: Manpower, Housekeeping, Security staff | Services | Same as Services | Complete |
 | **Events**: Planner, Decorator, Photographer, DJ/Host, Makeup, Caterer, Staff, Venue | Events | Quote requests with an **itemised quote page** (plan, photos, messages, add-ons, decline), bookings and milestones, packages and prices, profile and services, available dates, portfolio | Complete (fixed 2026-12-18/19) |
 | **Experiences**: Temple, Attraction, Activity, Sports venue | Experiences | Today, verify entry (ticket scan or code), slots, earnings | Complete (the Home "Verify entry" button was a dead link; fixed 2026-12-19) |
-| **Travel**: Bus operator, Tour operator, Travel agency | Travel | Bus operators: **Today's departures, Boarding (mark passengers boarded), Upcoming runs, History**, run late / back on time / cancel run with automatic refunds. Routes, timetables and fares are set up by Click after permits are verified. Tour operators and agencies: tour packages via Experiences | Bus: complete (own menu added 2026-12-19). Operators can't edit routes or fares themselves yet |
+| **Travel**: Bus operator, Tour operator, Travel agency | Travel | Bus operators: **Today's departures, Boarding (mark passengers boarded), Upcoming runs, History**, run late / back on time / cancel run with automatic refunds. **Routes and fares** (owner only): seat fares, running days, how far ahead it can be booked, stop or resume sales. New routes and stops are added by Click after permits are verified. Tour operators and agencies: tour packages via Experiences | Bus: complete (fares and timetables added 2026-12-21) |
 
 All 70 live categories map to a working workspace. Test logins now also exist for Cafe (CLK-PT-000119), Bakery (120),
 Cloud Kitchen (121), Food stall (122), Electronics (123), Fashion (124), Home store (125), Theatre (126), Arena (127) and
@@ -81,20 +81,35 @@ Note: this computer has 8 GB of memory and was down to about 1 GB free with seve
 PostgreSQL ran out of memory and restarted twice during testing. That's the machine, not the app, but a production or
 staging server should have its own database with enough memory.
 
+## 3c. Round of 2026-12-21: colours, motion, bus fares
+
+* **Colour contrast** checked on 15 screens across 6 partner types against the WCAG AA standard (4.5:1 for normal
+  text). Four things failed and are fixed: the red used for Reject/danger (3.96:1, now 5.3:1), the green used for
+  success tags (3.83:1, now 5.3:1), the orange count badges on Home and Orders (white on orange, 2.36:1, now dark text,
+  7.5:1) and the "Partner" label in the header (4.2:1, now 6.2:1). The palette looks the same; only these shades moved.
+* **Motion**: screens fade and settle in, lists arrive in order, cards lift on hover (mouse only), buttons and chips
+  press in, and urgent emphasised work pulses gently three times. All of it is short, animates only position and
+  opacity, and turns off for people who set "reduce motion" on their phone.
+* **Bus operators set their own fares and timetables** (Menu → Routes and fares, owner only). Fares from ₹50 to
+  ₹20,000. A new fare reaches customer search at once (checked live: raising Bengaluru → Hyderabad by ₹100 changed the
+  customer price), and tickets already sold keep their price. A running day can't be removed while passengers are
+  booked on it: the operator cancels that run first, which refunds them. Pausing sales keeps existing bookings.
+* All 21 test logins open a live workspace connected to the store, venue, route or service customers see.
+
 ## 4. Suggestions (my recommendations, in order)
 
-1. **Let bus operators edit their own fares and timetables** (today Click sets them up). Departures, boarding, delays
-   and cancellations already work.
-2. **Fleet dashboard** for delivery agencies and cab fleets: one owner, many drivers, assign and track.
-3. **In-app turn-by-turn and road route** on the trip map (the server already has a road-route service for the
+1. **Fleet dashboard** for delivery agencies and cab fleets: one owner, many drivers, assign and track.
+2. **In-app turn-by-turn and road route** on the trip map (the server already has a road-route service for the
    customer app; reuse it for drivers).
-4. **Push notifications** (Firebase/APNs) for new orders and ride requests when the app is in the background.
+3. **Push notifications** (Firebase/APNs) for new orders and ride requests when the app is in the background.
    Today the partner must keep the app open.
-5. **Test logins for the remaining empty categories** (Lodge, Mechanic, Beauty, Sports venue, courier companies).
-6. **OTP sign-in and payouts**: already planned for the next phase.
+4. **Test logins for the remaining empty categories** (Lodge, Mechanic, Beauty, Sports venue, courier companies).
+5. **OTP sign-in and payouts**: already planned for the next phase.
+6. **Seat-map editor for bus operators** (seat layout is still set by Click), and fare rules such as weekend prices.
 
 ## 5. What I need from you
 
-* Decide whether bus operators should edit their own fares and timetables, or whether Click's team keeps doing it.
+* Bus fare limits: I set ₹50 to ₹20,000 per seat. Tell me if Click wants a different range or an approval step for
+  big changes.
 * For production: a map style URL if you want your own map host (`VITE_MAP_STYLE_URL`, otherwise OpenFreeMap is used),
   and the website URL for terms links (`VITE_WEBSITE_URL`). Both are environment settings, not code.
