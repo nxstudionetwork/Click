@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../auth/AuthProvider';
@@ -29,11 +30,11 @@ export function RecentActivity() {
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4);
 
   return (
-    <HomeSection id="activity" title="Your recent activity" to="/activity" linkLabel="All activity" icon="history">
+    <HomeSection id="activity" title={tr('s.your_recent_activity')} to="/activity" linkLabel="All activity" icon="history">
       {failed ? <SectionError onRetry={() => { orders.refetch(); bookings.refetch(); }} /> :
         orders.isPending || bookings.isPending ? <div className="skeleton" style={{ height: 180, borderRadius: 18 }} /> :
           rows.length === 0 ? (
-            <SectionEmpty icon="history" title="Nothing here yet." text="Your Click. activity will appear here." action={<Link to="/food" className="btn btn--primary btn--sm">Order food</Link>} />
+            <SectionEmpty icon="history" title={tr('s.nothing_here_yet')} text="Your Click. activity will appear here." action={<Link to="/food" className="btn btn--primary btn--sm">{tr('cart.cta.restaurant')}</Link>} />
           ) : (
             <ul className="activity">
               {rows.map((r) => (
@@ -58,15 +59,15 @@ export function MoneyCards() {
   const wallet = useWallet();
   if (status !== 'authenticated') return null;
   return (
-    <div className="money" aria-label="Rewards and wallet">
+    <div className="money" aria-label={tr('s.rewards_and_wallet')}>
       <Link to="/rewards" className="money__card" data-theme="rewards">
-        <span className="money__top"><span className="money__icon"><Icon name="star" size={18} /></span>Click. Rewards</span>
+        <span className="money__top"><span className="money__icon"><Icon name="star" size={18} /></span>{tr('s.click_rewards')}</span>
         <span className="money__value">{rewards.isPending ? <span className="skeleton" style={{ display: 'inline-block', width: 90, height: 28 }} /> : rewards.isError ? '—' : `${rewards.data.balance.toLocaleString('en-IN')}`}<small> points</small></span>
         <span className="money__cta">{rewards.isError ? 'Couldn’t load. Open Rewards' : 'View rewards'} <Icon name="right" size={14} /></span>
       </Link>
       <Link to="/wallet" className="money__card" data-theme="wallet">
-        <span className="money__top"><span className="money__icon"><Icon name="wallet" size={18} /></span>Click. Wallet</span>
-        <span className="money__value"><small>Available </small>{wallet.isPending ? <span className="skeleton" style={{ display: 'inline-block', width: 110, height: 28 }} /> : wallet.isError ? '—' : formatMoney(wallet.data.balance, wallet.data.currency)}</span>
+        <span className="money__top"><span className="money__icon"><Icon name="wallet" size={18} /></span>{tr('pay.wallet')}</span>
+        <span className="money__value"><small>{tr('s.available')} </small>{wallet.isPending ? <span className="skeleton" style={{ display: 'inline-block', width: 110, height: 28 }} /> : wallet.isError ? '—' : formatMoney(wallet.data.balance, wallet.data.currency)}</span>
         <span className="money__cta">{wallet.isError ? 'Couldn’t load. Open Wallet' : 'Open wallet'} <Icon name="right" size={14} /></span>
       </Link>
     </div>

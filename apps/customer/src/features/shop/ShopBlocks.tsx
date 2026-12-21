@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ShopBrand, ShopCampaign, ShopCard as Card, ShopCategory, ShopSection } from '@click/api';
@@ -26,7 +27,7 @@ export function CampaignHero({ campaigns }: { campaigns: ShopCampaign[] }) {
   if (!campaigns.length) return null;
   const go = (d: number) => setI((x) => (x + d + campaigns.length) % campaigns.length);
   return (
-    <section className="shop-hero" aria-roledescription="carousel" aria-label="Shop campaigns">
+    <section className="shop-hero" aria-roledescription="carousel" aria-label={tr('s.shop_campaigns')}>
       {campaigns.map((c, n) => (
         <div key={c.id} className={`shop-hero__slide ${n === i ? 'is-on' : ''}`} aria-hidden={n !== i} role="group" aria-roledescription="slide"
           aria-label={`${n + 1} of ${campaigns.length}`}>
@@ -39,9 +40,9 @@ export function CampaignHero({ campaigns }: { campaigns: ShopCampaign[] }) {
       ))}
       {campaigns.length > 1 && (
         <div className="shop-hero__nav">
-          <button type="button" className="shop-hero__arrow" aria-label="Previous campaign" onClick={() => go(-1)}><Icon name="back" size={16} /></button>
+          <button type="button" className="shop-hero__arrow" aria-label={tr('s.previous_campaign')} onClick={() => go(-1)}><Icon name="back" size={16} /></button>
           {campaigns.map((c, n) => <button key={c.id} type="button" className="shop-hero__dot" aria-label={`Show campaign ${n + 1}`} aria-current={n === i} onClick={() => setI(n)} />)}
-          <button type="button" className="shop-hero__arrow" aria-label="Next campaign" onClick={() => go(1)}><Icon name="right" size={16} /></button>
+          <button type="button" className="shop-hero__arrow" aria-label={tr('s.next_campaign')} onClick={() => go(1)}><Icon name="right" size={16} /></button>
         </div>
       )}
     </section>
@@ -109,12 +110,12 @@ export function CompareBar() {
   const items = useCompare();
   if (!items.length) return null;
   return (
-    <div className="compare-bar" role="region" aria-label="Compare products">
+    <div className="compare-bar" role="region" aria-label={tr('s.compare_products')}>
       <strong>{items.length} to compare</strong>
       {items.length >= 2
-        ? <Link to={`/shopping/compare?ids=${items.map((x) => x.id).join(',')}`} className="btn btn--primary btn--sm" data-theme="shopping">Compare now</Link>
-        : <span className="small" style={{ opacity: .8 }}>Add one more</span>}
-      <button type="button" className="compare-bar__clear" aria-label="Clear comparison" onClick={() => compareStore.clear()}><Icon name="close" size={16} /></button>
+        ? <Link to={`/shopping/compare?ids=${items.map((x) => x.id).join(',')}`} className="btn btn--primary btn--sm" data-theme="shopping">{tr('s.compare_now')}</Link>
+        : <span className="small" style={{ opacity: .8 }}>{tr('s.add_one_more')}</span>}
+      <button type="button" className="compare-bar__clear" aria-label={tr('s.clear_comparison')} onClick={() => compareStore.clear()}><Icon name="close" size={16} /></button>
     </div>
   );
 }

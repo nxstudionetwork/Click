@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -39,46 +40,46 @@ export function OffersPage() {
 
   return (
     <div className="mn-page">
-      <MoneyHead title="Offers" back="/" />
+      <MoneyHead title={tr('quick.offers')} back="/" />
       {status === 'authenticated' && (
         <div className="mn-tabs" role="tablist">
-          <button type="button" role="tab" className="mn-tab" aria-selected={tab === 'all'} onClick={() => set('tab', '')}>All offers</button>
-          <button type="button" role="tab" className="mn-tab" aria-selected={tab === 'mine'} onClick={() => set('tab', 'mine')}>My offers & savings</button>
+          <button type="button" role="tab" className="mn-tab" aria-selected={tab === 'all'} onClick={() => set('tab', '')}>{tr('s.all_offers')}</button>
+          <button type="button" role="tab" className="mn-tab" aria-selected={tab === 'mine'} onClick={() => set('tab', 'mine')}>{tr('s.my_offers_savings')}</button>
         </div>
       )}
       {tab === 'mine' ? <Mine onOpen={setOpen} /> : (
         <>
           <div className="mn-search"><Icon name="search" size={18} />
-            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); }} placeholder="Search: biryani, flights, cashback, STAYCLICK…" aria-label="Search offers" /></div>
-          <div className="mn-chips" role="tablist" aria-label="Service">
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); }} placeholder={tr('s.search_biryani_flights_cashback_stay')} aria-label={tr('s.search_offers')} /></div>
+          <div className="mn-chips" role="tablist" aria-label={tr('s.service')}>
             <button type="button" role="tab" className="mn-chip" aria-selected={!service} aria-pressed={!service} onClick={() => set('service', '')}>All{h ? ` · ${h.services.reduce((s, x) => s + x.count, 0)}` : ''}</button>
             {h?.services.map((s) => <button key={s.code} type="button" role="tab" className="mn-chip" aria-selected={service === s.code} aria-pressed={service === s.code} onClick={() => set('service', s.code)}>
               <Icon name={iconFor(s.code)} size={15} />{s.label} · {s.count}</button>)}
           </div>
           <div className="mn-selects">
-            <select value={kind} onChange={(e) => set('kind', e.target.value)} aria-label="Offer type">{KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-            <select value={sort} onChange={(e) => set('sort', e.target.value === 'recommended' ? '' : e.target.value)} aria-label="Sort">{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+            <select value={kind} onChange={(e) => set('kind', e.target.value)} aria-label={tr('s.offer_type')}>{KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+            <select value={sort} onChange={(e) => set('sort', e.target.value === 'recommended' ? '' : e.target.value)} aria-label={tr('s.sort')}>{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
           </div>
           {hub.isError ? <ErrorState error={hub.error} onRetry={() => hub.refetch()} /> : !h ? <Skeleton height={320} /> : browsing ? (
-            h.results.length === 0 ? <EmptyState icon="tag" title="No offers match" message="Try another service or search." action={<button type="button" className="btn btn--outline" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>Clear</button>} />
+            h.results.length === 0 ? <EmptyState icon="tag" title={tr('s.no_offers_match')} message={tr('s.try_another_service_or_search')} action={<button type="button" className="btn btn--outline" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>{tr('s.clear')}</button>} />
               : <><p className="small mn-muted">{h.count} offer{h.count === 1 ? '' : 's'}{sort === 'best_value' ? ` · ${h.bestValueRule}` : ''}</p><Grid rows={h.results} onOpen={setOpen} /></>
-          ) : h.count === 0 ? <EmptyState icon="tag" title="No offers right now" message="New offers from Click. services appear here." /> : (
+          ) : h.count === 0 ? <EmptyState icon="tag" title={tr('s.no_offers_right_now')} message={tr('s.new_offers_from_click_services_appea')} /> : (
             <>
               {h.sections.hero.length > 0 && <div className="mn-hero-rail">{h.sections.hero.map((o) => <HeroCard key={o.id} o={o} onOpen={setOpen} />)}</div>}
-              {h.sections.picked.length > 0 && <Rail title="Picked for you" sub={h.pickedReason} rows={h.sections.picked} onOpen={setOpen} />}
-              {h.sections.endingSoon.length > 0 && <Rail title="Ending soon" rows={h.sections.endingSoon} onOpen={setOpen} />}
-              {h.sections.coupons.length > 0 && <Rail title="Coupons" sub="Claim a code to keep it on your account; it’s suggested at that service’s checkout." rows={h.sections.coupons} onOpen={setOpen} />}
-              {h.sections.cashback.length > 0 && <Rail title="Cashback with Click. Wallet" rows={h.sections.cashback} onOpen={setOpen} />}
-              {h.sections.boosts.length > 0 && <Rail title="Points boosts" rows={h.sections.boosts} onOpen={setOpen} />}
-              {h.sections.newUser.length > 0 && <Rail title="For new customers" rows={h.sections.newUser} onOpen={setOpen} />}
-              {h.sections.partners.length > 0 && <Rail title="From Click. partners" rows={h.sections.partners} onOpen={setOpen} />}
-              {h.sections.bestValue.length > 0 && <Rail title="Best value" sub={h.bestValueRule} rows={h.sections.bestValue} onOpen={setOpen} />}
-              <Section title="Everything" id="mn-all-offers"><Grid rows={h.results} onOpen={setOpen} /></Section>
+              {h.sections.picked.length > 0 && <Rail title={tr('s.picked_for_you')} sub={h.pickedReason} rows={h.sections.picked} onOpen={setOpen} />}
+              {h.sections.endingSoon.length > 0 && <Rail title={tr('s.ending_soon')} rows={h.sections.endingSoon} onOpen={setOpen} />}
+              {h.sections.coupons.length > 0 && <Rail title={tr('s.coupons')} sub="Claim a code to keep it on your account; it’s suggested at that service’s checkout." rows={h.sections.coupons} onOpen={setOpen} />}
+              {h.sections.cashback.length > 0 && <Rail title={tr('s.cashback_with_click_wallet')} rows={h.sections.cashback} onOpen={setOpen} />}
+              {h.sections.boosts.length > 0 && <Rail title={tr('s.points_boosts')} rows={h.sections.boosts} onOpen={setOpen} />}
+              {h.sections.newUser.length > 0 && <Rail title={tr('s.for_new_customers')} rows={h.sections.newUser} onOpen={setOpen} />}
+              {h.sections.partners.length > 0 && <Rail title={tr('s.from_click_partners')} rows={h.sections.partners} onOpen={setOpen} />}
+              {h.sections.bestValue.length > 0 && <Rail title={tr('s.best_value')} sub={h.bestValueRule} rows={h.sections.bestValue} onOpen={setOpen} />}
+              <Section title={tr('s.everything')} id="mn-all-offers"><Grid rows={h.results} onOpen={setOpen} /></Section>
             </>
           )}
           <Link to="/gift-cards" className="mn-row mn-row--card"><span className="mn-row__icon"><Icon name="gift" size={18} /></span>
-            <span className="mn-row__text"><strong>Gift Cards</strong><span className="small mn-muted">Give something they’ll love — for Food, Groceries or Shop</span></span><Icon name="right" size={16} /></Link>
-          <p className="small mn-muted">Offers are set by Click. and its partners. Each one is checked again at checkout (dates, minimum spend, usage), so the price you see there is final.</p>
+            <span className="mn-row__text"><strong>{tr('s.gift_cards')}</strong><span className="small mn-muted">{tr('s.give_something_they_ll_love_for_food')}</span></span><Icon name="right" size={16} /></Link>
+          <p className="small mn-muted">{tr('s.offers_are_set_by_click_and_its_part')}</p>
         </>
       )}
       {open && <OfferSheet offer={open} onClose={() => setOpen(null)} />}
@@ -146,23 +147,23 @@ function OfferSheet({ offer, onClose }: { offer: Offer; onClose: () => void }) {
         {o.description && o.description !== o.title && o.description.toLowerCase() !== o.kind && <p className="small mn-muted">{o.description}</p>}
         <Badges o={o} />
         <dl className="mn-dl">
-          {o.minAmount && <div><dt>Minimum spend</dt><dd>{money(o.minAmount)}</dd></div>}
-          {o.maxDiscount && <div><dt>Maximum discount</dt><dd>{money(o.maxDiscount)}</dd></div>}
-          {o.startsAt && <div><dt>From</dt><dd>{dateOf(o.startsAt)}</dd></div>}
-          <div><dt>Valid till</dt><dd>{o.endsAt ? dateOf(o.endsAt) : 'Until withdrawn'}</dd></div>
+          {o.minAmount && <div><dt>{tr('s.minimum_spend')}</dt><dd>{money(o.minAmount)}</dd></div>}
+          {o.maxDiscount && <div><dt>{tr('s.maximum_discount')}</dt><dd>{money(o.maxDiscount)}</dd></div>}
+          {o.startsAt && <div><dt>{tr('s.from')}</dt><dd>{dateOf(o.startsAt)}</dd></div>}
+          <div><dt>{tr('s.valid_till')}</dt><dd>{o.endsAt ? dateOf(o.endsAt) : 'Until withdrawn'}</dd></div>
         </dl>
         {o.conditions.length > 0 && <ul className="mn-bullets small">{o.conditions.map((c) => <li key={c}>{c}</li>)}</ul>}
         {o.terms && <p className="small mn-muted">{o.terms}</p>}
         {o.code && (
-          <div className="mn-code-box"><span className="mn-code mn-code--lg">{o.code}</span><button type="button" className="mn-link small" onClick={copy}><Icon name="copy" size={14} /> Copy</button></div>
+          <div className="mn-code-box"><span className="mn-code mn-code--lg">{o.code}</span><button type="button" className="mn-link small" onClick={copy}><Icon name="copy" size={14} /> {tr('s.copy')}</button></div>
         )}
         {status === 'authenticated' ? (
           <div className="mn-row2">
             <Button variant="secondary" loading={save.isPending} onClick={() => save.mutate()}><Icon name="heart" size={16} /> {o.saved ? 'Saved' : 'Save'}</Button>
-            {o.code && !o.claimed ? <Button loading={claim.isPending} onClick={() => claim.mutate()}>Claim code</Button>
+            {o.code && !o.claimed ? <Button loading={claim.isPending} onClick={() => claim.mutate()}>{tr('s.claim_code')}</Button>
               : <Link to={o.link} className="btn btn--primary" onClick={onClose}>{o.kind === 'reward_boost' ? 'Start earning' : 'Use now'}</Link>}
           </div>
-        ) : <Link to={o.link} className="btn btn--primary" onClick={onClose}>Use now</Link>}
+        ) : <Link to={o.link} className="btn btn--primary" onClick={onClose}>{tr('s.use_now')}</Link>}
         {o.claimed && <p className="small mn-ok">Claimed · it’s suggested at {o.serviceLabel} checkout.</p>}
       </div>
     </Sheet>
@@ -179,29 +180,29 @@ function Mine({ onOpen }: { onOpen: (o: Offer) => void }) {
   return (
     <>
       <div className="mn-stats">
-        <div><span className="small mn-muted">Saved this month</span><strong className="mn-ok">{money(s.savedThisMonth)}</strong></div>
-        <div><span className="small mn-muted">Saved this year</span><strong>{money(s.savedThisYear)}</strong></div>
-        <div><span className="small mn-muted">Offers used</span><strong>{s.offersUsed}</strong></div>
-        <div><span className="small mn-muted">Cashback earned</span><strong>{money(s.cashbackEarned)}</strong></div>
+        <div><span className="small mn-muted">{tr('s.saved_this_month')}</span><strong className="mn-ok">{money(s.savedThisMonth)}</strong></div>
+        <div><span className="small mn-muted">{tr('s.saved_this_year')}</span><strong>{money(s.savedThisYear)}</strong></div>
+        <div><span className="small mn-muted">{tr('s.offers_used')}</span><strong>{s.offersUsed}</strong></div>
+        <div><span className="small mn-muted">{tr('s.cashback_earned')}</span><strong>{money(s.cashbackEarned)}</strong></div>
       </div>
-      <Section title="Saved offers" id="mn-saved">
-        {live.length === 0 && ended.length === 0 ? <p className="small mn-muted">Tap the heart on an offer to keep it here.</p> : (
+      <Section title={tr('s.saved_offers')} id="mn-saved">
+        {live.length === 0 && ended.length === 0 ? <p className="small mn-muted">{tr('s.tap_the_heart_on_an_offer_to_keep_it')}</p> : (
           <>
             {live.length > 0 && <Grid rows={live} onOpen={onOpen} />}
             {ended.length > 0 && <p className="small mn-muted">{ended.length} saved offer{ended.length > 1 ? 's have' : ' has'} ended.</p>}
           </>
         )}
       </Section>
-      <Section title="Claimed codes" id="mn-claimed">
-        {m.data.claimed.length === 0 ? <p className="small mn-muted">Codes you claim stay here and are suggested at checkout.</p> : (
+      <Section title={tr('s.claimed_codes')} id="mn-claimed">
+        {m.data.claimed.length === 0 ? <p className="small mn-muted">{tr('s.codes_you_claim_stay_here_and_are_su')}</p> : (
           <ul className="mn-list">{m.data.claimed.map((c) => (
             <li key={c.offer} className="mn-row mn-row--static"><span className="mn-row__icon"><Icon name={iconFor(c.service)} size={18} /></span>
               <span className="mn-row__text"><strong>{c.title}</strong><span className="small mn-muted">{c.live ? 'Active' : 'Ended'}</span></span><span className="mn-code">{c.code}</span></li>
           ))}</ul>
         )}
       </Section>
-      <Section title="Where you saved" id="mn-used">
-        {s.history.length === 0 ? <p className="small mn-muted">Discounts you get at checkout appear here.</p> : (
+      <Section title={tr('s.where_you_saved')} id="mn-used">
+        {s.history.length === 0 ? <p className="small mn-muted">{tr('s.discounts_you_get_at_checkout_appear')}</p> : (
           <ul className="mn-list">{s.history.map((x) => (
             <li key={`${x.reference}-${x.at}`} className="mn-row mn-row--static"><span className="mn-row__icon mn-row__icon--ok"><Icon name="tag" size={18} /></span>
               <span className="mn-row__text"><strong className="truncate">{x.title}</strong><span className="small mn-muted">{x.service} · {x.reference} · {dateOf(x.at)}</span></span>

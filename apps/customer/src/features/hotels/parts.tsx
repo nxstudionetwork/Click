@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -31,7 +32,7 @@ export function Stars({ n }: { n: number | null }) {
 }
 
 export function RatingBadge({ r, big = false }: { r: HotelRating | { average: string; count: number; label?: string } | null; big?: boolean }) {
-  if (!r) return <span className="ht-new small">New on Click.</span>;
+  if (!r) return <span className="ht-new small">{tr('s.new_on_click')}</span>;
   return (
     <span className={`ht-score${big ? ' ht-score--big' : ''}`}>
       <span className="ht-score__n">{r.average}</span>
@@ -47,7 +48,7 @@ export function HotelImage({ src, name, accent, className = '' }: { src: string;
   return (
     <span className={`ht-img ht-img--ph ${className}`} style={{ ['--ht-accent' as string]: accent }} role="img" aria-label={`${name} (no photos yet)`}>
       <span className="ht-img__mono" aria-hidden="true">{initials}</span>
-      <span className="ht-img__note">Photos coming soon</span>
+      <span className="ht-img__note">{tr('s.photos_coming_soon')}</span>
     </span>
   );
 }
@@ -90,9 +91,9 @@ export function HotelCardView({ h, stay, compare, onCompare }: { h: HotelCard; s
         <RatingBadge r={h.rating} />
         <div className="ht-amen">{h.amenities.slice(0, 4).map((a) => <span key={a.slug}><Icon name={(a.icon || 'check') as IconName} size={12} /> {a.name}</span>)}</div>
         <div className="ht-badges">
-          {h.freeCancellation && <span className="ht-badge ht-badge--ok"><Icon name="check" size={12} /> Free cancellation</span>}
-          {h.breakfast && <span className="ht-badge">Breakfast included</span>}
-          {h.payAtProperty && <span className="ht-badge">Pay at property option</span>}
+          {h.freeCancellation && <span className="ht-badge ht-badge--ok"><Icon name="check" size={12} /> {tr('s.free_cancellation')}</span>}
+          {h.breakfast && <span className="ht-badge">{tr('s.breakfast_included')}</span>}
+          {h.payAtProperty && <span className="ht-badge">{tr('s.pay_at_property_option')}</span>}
           {h.offer && <span className="ht-badge ht-badge--gold">{h.offer}</span>}
           {h.highlights.slice(1).filter((x) => x !== 'Free cancellation').map((x) => <span key={x} className="ht-badge ht-badge--gold">{x}</span>)}
         </div>
@@ -105,8 +106,8 @@ export function HotelCardView({ h, stay, compare, onCompare }: { h: HotelCard; s
             {h.roomsLeft != null && <span className="small ht-warn">Only {h.roomsLeft} left at this price</span>}
           </div>
           <div className="ht-card__cta">
-            {onCompare && <label className="ht-cmp small"><input type="checkbox" checked={!!compare} onChange={onCompare} /> Compare</label>}
-            <Link to={to} className="ht-btn">View rooms</Link>
+            {onCompare && <label className="ht-cmp small"><input type="checkbox" checked={!!compare} onChange={onCompare} /> {tr('s.compare')}</label>}
+            <Link to={to} className="ht-btn">{tr('s.view_rooms')}</Link>
           </div>
         </div>
       </div>
@@ -130,15 +131,15 @@ export function GuestsPicker({ value, onChange, children }: { value: StayQuery; 
   return (
     <>
       <button type="button" className="ht-field ht-field--btn" onClick={() => { setD(value); setOpen(true); }}>
-        <span className="ht-field__label">Guests &amp; rooms</span><span className="ht-field__value">{partyLabel(value)}</span>{children}
+        <span className="ht-field__label">{tr('s.guests_amp_rooms')}</span><span className="ht-field__value">{partyLabel(value)}</span>{children}
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} label="Guests and rooms">
+      <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.guests_and_rooms')}>
         <div className="ht-sheet">
-          <h2>Guests &amp; rooms</h2>
+          <h2>{tr('s.guests_amp_rooms')}</h2>
           {row('adults', 'Adults', '18 and over', Math.max(1, d.rooms), 48)}
           {row('children', 'Children', '0–17', 0, 24)}
           {row('rooms', 'Rooms', 'Each room needs an adult', 1, Math.min(8, d.adults))}
-          <Button block onClick={() => { onChange(d); setOpen(false); }}>Done</Button>
+          <Button block onClick={() => { onChange(d); setOpen(false); }}>{tr('s.done')}</Button>
         </div>
       </Sheet>
     </>

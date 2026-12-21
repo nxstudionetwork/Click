@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { BuddyMark } from '../components/shell/BuddyMark';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -90,10 +91,10 @@ export function BuddyPage() {
   if (status !== 'authenticated') {
     return (
       <div className="bd-page" data-theme="buddy">
-        <div className="bd-gate"><BuddyMark size={30} /><h1>Buddy</h1><p>Sign in so Buddy can use your addresses, orders and bookings — only yours.</p>
+        <div className="bd-gate"><BuddyMark size={30} /><h1>Buddy</h1><p>{tr('s.sign_in_so_buddy_can_use_your_addres')}</p>
           {/* Keep the question (e.g. one asked on the Click. website) so Buddy answers it right after sign-in. */}
           {sp.get('q') && <p className="small">After you sign in, Buddy will answer: “{sp.get('q')}”</p>}
-          <Link to={`/login?next=${encodeURIComponent(`/buddy${sp.get('q') ? `?q=${encodeURIComponent(sp.get('q')!)}` : ''}`)}`} className="bd-btn">Sign in</Link><Link to="/" className="bd-link small">Back to Click.</Link></div>
+          <Link to={`/login?next=${encodeURIComponent(`/buddy${sp.get('q') ? `?q=${encodeURIComponent(sp.get('q')!)}` : ''}`)}`} className="bd-btn">{tr('common.signIn')}</Link><Link to="/" className="bd-link small">{tr('s.back_to_click')}</Link></div>
       </div>
     );
   }
@@ -103,35 +104,35 @@ export function BuddyPage() {
       <header className="bd-header">
         <div className="bd-brand"><BuddyMark size={30} /><span><strong>Buddy</strong>{chat.title && <span className="small bd-muted">{chat.title}</span>}</span></div>
         <nav className="bd-header__acts" aria-label="Buddy">
-          <button type="button" className="bd-icon" onClick={newChat} aria-label="New chat" title="New chat"><Icon name="plus" size={20} /></button>
-          <button type="button" className="bd-icon" onClick={() => navigate('/')} aria-label="Click. Home" title="Home"><Icon name="home" size={20} /></button>
-          <button type="button" className="bd-icon" onClick={() => setHistoryOpen(true)} aria-label="Recent chats" title="Recent chats"><Icon name="history" size={20} /></button>
+          <button type="button" className="bd-icon" onClick={newChat} aria-label={tr('s.new_chat')} title={tr('s.new_chat')}><Icon name="plus" size={20} /></button>
+          <button type="button" className="bd-icon" onClick={() => navigate('/')} aria-label="Click. Home" title={tr('nav.home')}><Icon name="home" size={20} /></button>
+          <button type="button" className="bd-icon" onClick={() => setHistoryOpen(true)} aria-label={tr('s.recent_chats')} title={tr('s.recent_chats')}><Icon name="history" size={20} /></button>
         </nav>
       </header>
-      {!online && <div className="bd-banner" role="status"><Icon name="alert" size={14} /> You’re offline. Buddy will answer when you’re back.</div>}
+      {!online && <div className="bd-banner" role="status"><Icon name="alert" size={14} /> {tr('s.you_re_offline_buddy_will_answer_whe')}</div>}
 
       <main className="bd-main" aria-live="polite">
         {chat.loading ? <div className="bd-stream"><Skeleton height={60} /><Skeleton height={120} /></div> : chat.messages.length === 0 ? (
           <section className="bd-welcome">
             <BuddyMark size={72} />
-            <h1>Hi, I’m Buddy.</h1>
-            <p>What would you like to do with Click. today?</p>
+            <h1>{tr('s.hi_i_m_buddy')}</h1>
+            <p>{tr('s.what_would_you_like_to_do_with_click')}</p>
             <div className="bd-quick">{QUICK.map((x) => (
               <button key={x.label} type="button" className="bd-quickbtn" onClick={() => chat.send(x.prompt)}><Icon name={x.icon} size={18} /> {x.label}</button>
             ))}</div>
-            <p className="small bd-muted"><Icon name="shield" size={12} /> Buddy uses Click. data only, asks before anything important, and never pays for you.</p>
+            <p className="small bd-muted"><Icon name="shield" size={12} /> {tr('s.buddy_uses_click_data_only_asks_befo')}</p>
           </section>
         ) : (
           <div className="bd-stream">
             {chat.messages.map((m) => (
               <MessageView key={m.id} m={m} acting={chat.acting} onPrompt={(t) => chat.send(t)} onAction={(a) => chat.runAction(a.action, a.args, a.label)} act={chat.runAction} />
             ))}
-            {chat.busy && <div className="bd-msg bd-msg--buddy"><span className="bd-avatar bd-avatar--live" aria-hidden="true" /><div className="bd-thinking" aria-label="Buddy is thinking"><span /><span /><span /> <span className="small bd-muted">Checking Click…</span></div></div>}
+            {chat.busy && <div className="bd-msg bd-msg--buddy"><span className="bd-avatar bd-avatar--live" aria-hidden="true" /><div className="bd-thinking" aria-label={tr('s.buddy_is_thinking')}><span /><span /><span /> <span className="small bd-muted">Checking Click…</span></div></div>}
             {chat.pending && <ConfirmCard p={chat.pending} busy={chat.acting} onDecide={(d) => chat.decide(d)} />}
             {chat.error && (
               <div className="bd-error" role="alert"><Icon name="alert" size={16} /><span>{chat.error.message}</span>
-                {chat.error.text && <button type="button" className="bd-chip" onClick={chat.retry}>Retry</button>}
-                <button type="button" className="bd-x" aria-label="Dismiss" onClick={() => chat.setError(null)}><Icon name="close" size={14} /></button></div>
+                {chat.error.text && <button type="button" className="bd-chip" onClick={chat.retry}>{tr('s.retry')}</button>}
+                <button type="button" className="bd-x" aria-label={tr('s.dismiss')} onClick={() => chat.setError(null)}><Icon name="close" size={14} /></button></div>
             )}
             <div ref={endRef} />
           </div>
@@ -139,14 +140,14 @@ export function BuddyPage() {
       </main>
 
       <form className="bd-input" onSubmit={submit}>
-        {attachment && <div className="bd-attached small"><Icon name="pin" size={12} /> {attachment.label}<button type="button" aria-label="Remove attachment" onClick={() => setAttachment(null)}><Icon name="close" size={12} /></button></div>}
+        {attachment && <div className="bd-attached small"><Icon name="pin" size={12} /> {attachment.label}<button type="button" aria-label={tr('s.remove_attachment')} onClick={() => setAttachment(null)}><Icon name="close" size={12} /></button></div>}
         {(rec.state === 'denied' || speech.state === 'denied' || rec.state === 'unsupported' || transcribe.isError || speech.state === 'nomatch' || speech.state === 'error') && (
           <p className="bd-voicenote small" role="status">{rec.state === 'denied' || speech.state === 'denied' ? 'Microphone access is blocked. Allow it in your browser, or type.' : rec.state === 'unsupported' ? 'This browser can’t record audio.' : speech.state === 'nomatch' ? 'Didn’t catch that. Tap the mic and try again.' : 'Couldn’t hear that clearly. Try again.'}</p>
         )}
         <div className="bd-input__bar">
-          <button type="button" className="bd-icon" aria-label="Attach Click. context" onClick={() => setAttachOpen(true)}><Icon name="pin" size={20} /></button>
+          <button type="button" className="bd-icon" aria-label={tr('s.attach_click_context')} onClick={() => setAttachOpen(true)}><Icon name="pin" size={20} /></button>
           <textarea ref={inputRef} rows={1} value={draft} maxLength={2000} placeholder={listening ? (speech.interim || 'Listening…') : transcribe.isPending ? 'Understanding…' : 'Ask Buddy anything…'}
-            aria-label="Ask Buddy anything" onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} />
+            aria-label={tr('s.ask_buddy_anything')} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} />
           <button type="button" className={`bd-icon bd-mic${listening ? ' is-live' : ''}`} style={{ ['--lvl' as string]: serverVoice ? rec.level : listening ? 0.35 : 0 }}
             disabled={!voiceOn || transcribe.isPending || chat.busy} aria-pressed={listening}
             aria-label={!voiceOn ? 'Voice isn’t available in this browser' : listening ? 'Stop listening' : 'Speak to Buddy'}
@@ -157,8 +158,8 @@ export function BuddyPage() {
             }}>
             <Icon name="mic" size={20} />
           </button>
-          {chat.busy ? <button type="button" className="bd-send bd-send--stop" onClick={chat.stop} aria-label="Stop"><span /></button>
-            : <button type="submit" className="bd-send" disabled={!draft.trim()} aria-label="Send"><Icon name="send" size={18} /></button>}
+          {chat.busy ? <button type="button" className="bd-send bd-send--stop" onClick={chat.stop} aria-label={tr('s.stop')}><span /></button>
+            : <button type="submit" className="bd-send" disabled={!draft.trim()} aria-label={tr('s.send')}><Icon name="send" size={18} /></button>}
         </div>
       </form>
 
@@ -183,11 +184,11 @@ function AttachSheet({ open, onClose, onPick, imageOn }: { open: boolean; onClos
     ...addresses.slice(0, 3).map((a) => ({ kind: 'address' as const, id: a.id, label: `Address: ${a.label}`, detail: a.line1, icon: 'pin' })),
   ];
   return (
-    <Sheet open={open} onClose={onClose} label="Attach">
+    <Sheet open={open} onClose={onClose} label={tr('s.attach')}>
       <div className="bd-sheet">
-        <h2>Attach to your message</h2>
-        <p className="small bd-muted">Point Buddy at one of your Click. items. Only your own items are listed, and only its reference is shared.</p>
-        {orders.isPending ? <Skeleton height={120} /> : items.length === 0 ? <p className="small">Nothing to attach yet.</p> : (
+        <h2>{tr('s.attach_to_your_message')}</h2>
+        <p className="small bd-muted">{tr('s.point_buddy_at_one_of_your_click_ite')}</p>
+        {orders.isPending ? <Skeleton height={120} /> : items.length === 0 ? <p className="small">{tr('s.nothing_to_attach_yet')}</p> : (
           <ul className="bd-attachlist">{items.map((it) => (
             <li key={`${it.kind}-${it.id}`}><button type="button" onClick={() => onPick({ kind: it.kind, id: it.id, label: it.label })}>
               <Icon name={it.icon as never} size={18} /><span><strong>{it.label}</strong><span className="small bd-muted">{it.detail}</span></span></button></li>
@@ -217,18 +218,18 @@ function HistoryPanel({ open, onClose, onOpen, currentId, onDeleted }: {
   const del = useMutation({ mutationFn: (id: string) => api.buddy.remove(id), onSuccess: (_, id) => { onDeleted(id); qc.invalidateQueries({ queryKey: ['buddy', 'conversations'] }); } });
   const rows = list.data?.pages.flatMap((p) => p.results) ?? [];
   return (
-    <Sheet open={open} onClose={onClose} label="Recent chats" variant="full">
+    <Sheet open={open} onClose={onClose} label={tr('s.recent_chats')} variant="full">
       <div className="bd-sheet bd-history">
-        <div className="bd-history__head"><h2>Recent chats</h2>
+        <div className="bd-history__head"><h2>{tr('s.recent_chats')}</h2>
           <button type="button" className="bd-chip" aria-pressed={archived} onClick={() => setArchived(!archived)}>{archived ? 'Show recent' : 'Show archived'}</button></div>
-        {list.isError ? <p className="small">{list.error instanceof ApiError ? list.error.message : 'Couldn’t load chats.'} <button type="button" className="bd-link" onClick={() => list.refetch()}>Retry</button></p>
+        {list.isError ? <p className="small">{list.error instanceof ApiError ? list.error.message : 'Couldn’t load chats.'} <button type="button" className="bd-link" onClick={() => list.refetch()}>{tr('s.retry')}</button></p>
           : list.isPending ? <Skeleton height={200} /> : rows.length === 0 ? <p className="small bd-muted">{archived ? 'No archived chats.' : 'Your chats will appear here.'}</p> : (
             <ul className="bd-convs">{rows.map((c) => (
               <li key={c.id} className={c.id === currentId ? 'is-current' : ''}>
                 {renaming?.id === c.id ? (
                   <form className="bd-rename" onSubmit={(e) => { e.preventDefault(); if (renaming.title.trim()) edit.mutate({ id: c.id, body: { title: renaming.title } }); }}>
-                    <input value={renaming.title} maxLength={80} autoFocus aria-label="Chat name" onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} />
-                    <button type="submit" className="bd-chip bd-chip--primary">Save</button><button type="button" className="bd-chip" onClick={() => setRenaming(null)}>Cancel</button>
+                    <input value={renaming.title} maxLength={80} autoFocus aria-label={tr('s.chat_name')} onChange={(e) => setRenaming({ id: c.id, title: e.target.value })} />
+                    <button type="submit" className="bd-chip bd-chip--primary">{tr('common.save')}</button><button type="button" className="bd-chip" onClick={() => setRenaming(null)}>{tr('common.cancel')}</button>
                   </form>
                 ) : (
                   <button type="button" className="bd-conv" onClick={() => onOpen(c)}>
@@ -246,7 +247,7 @@ function HistoryPanel({ open, onClose, onOpen, currentId, onDeleted }: {
               </li>
             ))}</ul>
           )}
-        {list.hasNextPage && <button type="button" className="bd-chip" onClick={() => list.fetchNextPage()}>Load more</button>}
+        {list.hasNextPage && <button type="button" className="bd-chip" onClick={() => list.fetchNextPage()}>{tr('notif.loadMore')}</button>}
       </div>
     </Sheet>
   );

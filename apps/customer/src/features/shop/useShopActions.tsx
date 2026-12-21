@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError } from '@click/api';
@@ -72,15 +73,15 @@ export function useShopActions() {
   }
 
   const addedSheet = (
-    <Sheet open={!!added} onClose={() => setAdded(null)} label="Added to cart">
+    <Sheet open={!!added} onClose={() => setAdded(null)} label={tr('s.added_to_cart')}>
       <div className="added">
         <div className="added__row">
           <span className="added__check"><Icon name="check" size={22} /></span>
-          <div><strong>Added to cart</strong><div className="small muted">{added?.name}{added?.label ? ` · ${added.label}` : ''}</div></div>
+          <div><strong>{tr('s.added_to_cart')}</strong><div className="small muted">{added?.name}{added?.label ? ` · ${added.label}` : ''}</div></div>
         </div>
         <div className="row">
-          <Link to="/cart" className="btn btn--primary" style={{ flex: 1 }} onClick={() => setAdded(null)}>View cart</Link>
-          <Button variant="secondary" style={{ flex: 1 }} onClick={() => setAdded(null)}>Continue shopping</Button>
+          <Link to="/cart" className="btn btn--primary" style={{ flex: 1 }} onClick={() => setAdded(null)}>{tr('s.view_cart')}</Link>
+          <Button variant="secondary" style={{ flex: 1 }} onClick={() => setAdded(null)}>{tr('cart.continueShopping')}</Button>
         </div>
       </div>
     </Sheet>

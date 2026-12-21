@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import type { ProviderClient } from '@click/api';
 import { useAuth } from '../../auth/AuthProvider';
@@ -29,7 +30,7 @@ export function ProviderCheckout({ client, description, onClosed }: { client: Pr
   const { user } = useAuth();
   const [state, setState] = useState<'idle' | 'opening' | 'error'>('idle');
   if (client.provider !== 'razorpay' || !client.orderId || !client.keyId) {
-    return <p className="small">Finish the payment in the provider’s window. This updates by itself once the provider confirms it.</p>;
+    return <p className="small">{tr('payon.window')}</p>;
   }
   const open = async () => {
     setState('opening');
@@ -51,9 +52,9 @@ export function ProviderCheckout({ client, description, onClosed }: { client: Pr
   };
   return (
     <div className="stack" style={{ gap: 8 }}>
-      <Button onClick={() => void open()} loading={state === 'opening'}><Icon name="shield" size={16} /> Pay securely with Razorpay</Button>
-      {client.testMode && <p className="small muted">Razorpay test mode: use Razorpay’s test cards or UPI IDs. No real money moves.</p>}
-      {state === 'error' && <p className="small" role="alert">Couldn’t open the payment window. Check your connection and try again.</p>}
+      <Button onClick={() => void open()} loading={state === 'opening'}><Icon name="shield" size={16} /> {tr('s.pay_securely_with_razorpay')}</Button>
+      {client.testMode && <p className="small muted">{tr('s.razorpay_test_mode_use_razorpay_s_te')}</p>}
+      {state === 'error' && <p className="small" role="alert">{tr('s.couldn_t_open_the_payment_window_che')}</p>}
       <p className="small muted">{client.instructions}</p>
     </div>
   );

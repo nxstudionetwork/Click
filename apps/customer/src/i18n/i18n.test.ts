@@ -5,8 +5,8 @@ import { DICTIONARIES, LANGUAGES } from './index';
 const placeholders = (s: string) => (s.match(/\{[a-z]+\}/g) ?? []).sort();
 
 describe('translations', () => {
-  it('offers the eight supported languages, each with a dictionary', () => {
-    expect(LANGUAGES.map((l) => l.code)).toEqual(['en', 'hi', 'te', 'ta', 'kn', 'mr', 'bn', 'gu']);
+  it('offers the five supported languages, each with a dictionary', () => {
+    expect(LANGUAGES.map((l) => l.code)).toEqual(['en', 'te', 'ta', 'kn', 'hi']);
     for (const l of LANGUAGES) expect(DICTIONARIES[l.code]).toBeTruthy();
   });
 

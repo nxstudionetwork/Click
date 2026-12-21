@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
@@ -90,15 +91,15 @@ export function BuddyGoPage() {
   };
 
   if (status !== 'authenticated') {
-    return <div className="go-page" data-theme="buddy"><div className="bd-gate"><h1>Buddy GO</h1><p>Sign in to talk to Buddy.</p><Link to="/login?next=/buddy/go" className="bd-btn">Sign in</Link></div></div>;
+    return <div className="go-page" data-theme="buddy"><div className="bd-gate"><h1>Buddy GO</h1><p>{tr('s.sign_in_to_talk_to_buddy')}</p><Link to="/login?next=/buddy/go" className="bd-btn">{tr('common.signIn')}</Link></div></div>;
   }
 
   return (
     <div className="go-page" data-theme="buddy" data-state={state}>
       <header className="go-head">
-        <Link to="/" className="bd-icon" aria-label="Back to Click."><Icon name="close" size={20} /></Link>
+        <Link to="/" className="bd-icon" aria-label={tr('s.back_to_click')}><Icon name="close" size={20} /></Link>
         <span className="go-brand"><BuddyMark size={26} state={state === 'listening' ? 'listening' : state === 'thinking' ? 'thinking' : 'idle'} /> Buddy <strong>GO</strong></span>
-        <Link to={chat.id ? `/buddy?c=${chat.id}` : '/buddy'} className="bd-icon" aria-label="Open this in Buddy MAN"><Icon name="menu" size={20} /></Link>
+        <Link to={chat.id ? `/buddy?c=${chat.id}` : '/buddy'} className="bd-icon" aria-label={tr('s.open_this_in_buddy_man')}><Icon name="menu" size={20} /></Link>
       </header>
 
       <main className="go-main">
@@ -114,10 +115,10 @@ export function BuddyGoPage() {
             : speech.state === 'nomatch' ? 'I didn’t catch that. Tap and try again.'
             : rec.state === 'unsupported' ? 'This browser can’t record audio.' : transcribe.isError ? 'I couldn’t hear that clearly. Tap and try again.'
               : chat.error?.message ?? 'Try again.'}
-            {chat.error?.text && <button type="button" className="bd-chip" onClick={() => chat.retry()}>Retry</button>}</p>
+            {chat.error?.text && <button type="button" className="bd-chip" onClick={() => chat.retry()}>{tr('s.retry')}</button>}</p>
         )}
         {last && (
-          <section className="go-answer" aria-label="Buddy’s answer">
+          <section className="go-answer" aria-label={tr('s.buddy_s_answer')}>
             <p>{last.content}</p>
             {last.actions.length > 0 && <div className="go-actions">{last.actions.slice(0, 3).map((a, i) => (
               <Button key={i} variant={i === 0 ? 'primary' : 'secondary'} disabled={chat.acting} onClick={() => doAction(a)}>{a.label}</Button>
@@ -125,15 +126,15 @@ export function BuddyGoPage() {
           </section>
         )}
         {chat.pending && <ConfirmCard p={chat.pending} busy={chat.acting} onDecide={(d) => chat.decide(d).then((r) => r && speak(d === 'confirm' ? (r.result.message || 'Done.') : 'Okay, I didn’t do it.'))} />}
-        {!last && state !== 'off' && <ul className="go-examples" aria-label="Try saying">{EXAMPLES.map((x) => <li key={x}>“{x}”</li>)}</ul>}
+        {!last && state !== 'off' && <ul className="go-examples" aria-label={tr('s.try_saying')}>{EXAMPLES.map((x) => <li key={x}>“{x}”</li>)}</ul>}
         {(
           <form className="go-type" onSubmit={sendTyped}>
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Type instead, e.g. Track my parcel" aria-label="Type a request" maxLength={500} />
-            <Button type="submit" disabled={!typed.trim() || chat.busy} loading={chat.busy}>Go</Button>
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={tr('s.type_instead_e_g_track_my_parcel')} aria-label={tr('s.type_a_request')} maxLength={500} />
+            <Button type="submit" disabled={!typed.trim() || chat.busy} loading={chat.busy}>{tr('s.go')}</Button>
           </form>
         )}
       </main>
-      <footer className="go-foot small"><Icon name="shield" size={12} /> Recording stops on its own. Voice never pays — payments happen in checkout.</footer>
+      <footer className="go-foot small"><Icon name="shield" size={12} /> {tr('s.recording_stops_on_its_own_voice_nev')}</footer>
     </div>
   );
 }

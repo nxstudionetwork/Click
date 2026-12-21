@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../auth/AuthProvider';
@@ -15,10 +16,10 @@ export function CheckoutRewards({ subtotal }: { subtotal: string | number }) {
   const redeemable = r.catalog.filter((c) => c.available).sort((a, b) => b.pointsCost - a.pointsCost)[0];
   return (
     <section className="card card--pad stack" aria-labelledby="rw-h">
-      <h3 id="rw-h"><Icon name="star" size={16} /> Rewards</h3>
-      <p className="small">You’ll earn about <strong>{earn.toLocaleString('en-IN')} points</strong> when this is delivered ({r.tier.name}, {r.tier.multiplier}×).</p>
+      <h3 id="rw-h"><Icon name="star" size={16} /> {tr('quick.rewards')}</h3>
+      <p className="small">{tr('s.you_ll_earn_about')} <strong>{earn.toLocaleString('en-IN')} points</strong> when this is delivered ({r.tier.name}, {r.tier.multiplier}×).</p>
       <p className="small muted">You have {r.balance.toLocaleString('en-IN')} points.{redeemable ? ` Redeem ${redeemable.pointsCost.toLocaleString('en-IN')} for ${redeemable.title} and pay with Click. Wallet.` : ''}</p>
-      {redeemable && <Link to="/rewards?tab=redeem" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>Redeem points</Link>}
+      {redeemable && <Link to="/rewards?tab=redeem" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>{tr('s.redeem_points')}</Link>}
     </section>
   );
 }

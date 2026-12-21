@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import type { StoreCategory } from '@click/api';
 import { Icon, Sheet } from '../../components/ui';
@@ -25,7 +26,7 @@ export function HorizontalDiscovery({ config, categories, loading, selected, onS
       <ul>
         <li>
           <button type="button" className="svc-cat" aria-pressed={!selected} onClick={() => onSelect('')}>
-            <span className="svc-cat__icon"><Icon name="menu" size={22} /></span><span className="svc-cat__name">All</span>
+            <span className="svc-cat__icon"><Icon name="menu" size={22} /></span><span className="svc-cat__name">{tr('notif.all')}</span>
           </button>
         </li>
         {loading ? Array.from({ length: 6 }, (_, i) => <li key={i}><span className="skeleton svc-cat__skel" /></li>) : categories.map((c) => (
@@ -49,14 +50,14 @@ export function ServiceSearch({ config, value, onChange }: { config: ServicePage
       <div className="svc-search" role="search">
         <Icon name="search" size={20} className="svc-search__lead" />
         <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={config.searchPlaceholder} aria-label={config.searchPlaceholder} enterKeyHint="search" />
-        {value && <button type="button" className="gsearch__tool" aria-label="Clear text" onClick={() => onChange('')}><Icon name="close" size={18} /></button>}
-        <button type="button" className="gsearch__tool" aria-label="Search by voice" onClick={() => setPanel('voice')}><Icon name="mic" size={18} /></button>
-        <button type="button" className="gsearch__tool" aria-label="Search with camera" onClick={() => setPanel('camera')}><Icon name="camera" size={18} /></button>
+        {value && <button type="button" className="gsearch__tool" aria-label={tr('s.clear_text')} onClick={() => onChange('')}><Icon name="close" size={18} /></button>}
+        <button type="button" className="gsearch__tool" aria-label={tr('s.search_by_voice')} onClick={() => setPanel('voice')}><Icon name="mic" size={18} /></button>
+        <button type="button" className="gsearch__tool" aria-label={tr('s.search_with_camera')} onClick={() => setPanel('camera')}><Icon name="camera" size={18} /></button>
       </div>
       <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? 'Voice search' : 'Scan with camera'}>
         <div className="stack" style={{ padding: 'var(--s-5)' }}>
           <div className="spread"><h2>{panel === 'voice' ? `Search ${config.title}` : 'Scan with camera'}</h2>
-            <button className="icon-btn" aria-label="Close" onClick={() => setPanel(null)}><Icon name="close" /></button></div>
+            <button className="icon-btn" aria-label={tr('common.close')} onClick={() => setPanel(null)}><Icon name="close" /></button></div>
           {panel === 'voice' && <VoiceInput onText={(t) => { setPanel(null); onChange(t); }} placeholder={config.searchPlaceholder} />}
           {panel === 'camera' && <CameraSearch onDone={() => setPanel(null)} />}
         </div>
@@ -82,12 +83,12 @@ export function FilterBar({ config, filters, onChange, hasLocation }: {
     <div className="svc-filters">
       <label className="svc-sort">
         <Icon name="chart" size={16} />
-        <span className="visually-hidden">Sort by</span>
-        <select value={filters.sort} onChange={(e) => onChange({ sort: e.target.value as ServiceSort })} aria-label="Sort by">
+        <span className="visually-hidden">{tr('s.sort_by')}</span>
+        <select value={filters.sort} onChange={(e) => onChange({ sort: e.target.value as ServiceSort })} aria-label={tr('s.sort_by')}>
           {SORTS.filter((s) => !s.needsLocation || hasLocation).map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
       </label>
-      <div className="chips" role="group" aria-label="Filters">
+      <div className="chips" role="group" aria-label={tr('s.filters')}>
         {chips.filter((c) => c.show).map((c) => (
           <button key={c.key} type="button" className="chip" aria-pressed={!!filters[c.key]} onClick={() => onChange({ [c.key]: !filters[c.key] })}>
             {filters[c.key] && <Icon name="check" size={14} />} {c.label}

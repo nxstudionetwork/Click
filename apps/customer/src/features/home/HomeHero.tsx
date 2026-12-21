@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthProvider';
 import { Icon, type IconName } from '../../components/ui';
@@ -19,12 +20,12 @@ export function HomeHero() {
     <section className="home-hero" aria-labelledby="home-hero-h">
       <div className="home-hero__copy">
         <p className="home-hero__hello">{greetingFor()}{first ? `, ${first}` : ''} <span aria-hidden="true">👋</span></p>
-        <h1 id="home-hero-h">Everything you need.<br /><span>One Click. away.</span></h1>
-        <p className="home-hero__sub">Food, rides, shopping, entertainment and more, all connected.</p>
+        <h1 id="home-hero-h">{tr('s.everything_you_need')}<br /><span>{tr('s.one_click_away')}</span></h1>
+        <p className="home-hero__sub">{tr('s.food_rides_shopping_entertainment_an')}</p>
         {status === 'anonymous' && (
           <div className="row" style={{ flexWrap: 'wrap' }}>
-            <Link to="/login" className="btn btn--light">Sign in</Link>
-            <Link to="/explore" className="btn btn--glass">Explore Click.</Link>
+            <Link to="/login" className="btn btn--light">{tr('common.signIn')}</Link>
+            <Link to="/explore" className="btn btn--glass">{tr('s.explore_click')}</Link>
           </div>
         )}
       </div>

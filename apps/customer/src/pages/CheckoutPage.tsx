@@ -5,7 +5,7 @@ import { ApiError, type PaymentMethod } from '@click/api';
 import { useAuth } from '../auth/AuthProvider';
 import { Button, EmptyState, ErrorState, Skeleton, TextArea } from '../components/ui';
 import { DeliveryTips } from '../features/cart/DeliveryExtras';
-import { useT } from '../i18n';
+import { useT, tr } from '../i18n';
 import { AddressForm } from '../features/addresses/AddressForm';
 import { useAddresses } from '../features/addresses/useAddresses';
 import { OfferPicker } from '../features/cart/OfferPicker';
@@ -118,7 +118,7 @@ export function CheckoutPage() {
               onCancel={list.length ? () => setAdding(false) : undefined}
             />
           ) : (
-            <div className="stack" style={{ gap: 'var(--s-2)' }} role="radiogroup" aria-label="Delivery address">
+            <div className="stack" style={{ gap: 'var(--s-2)' }} role="radiogroup" aria-label={tr('s.delivery_address')}>
               {list.map((a) => (
                 <label key={a.id} className="option">
                   <input type="radio" name="address" checked={addressId === a.id} onChange={() => { setAddressId(a.id); selectLocation(a.id); }} />
@@ -199,7 +199,7 @@ export function CheckoutPage() {
         {!open && <p className="small muted">{t('checkout.closed')}</p>}
         {belowMin.map((g) => <p key={g.store.id} className="small muted">{t('checkout.belowMin', { amount: formatMoney(Number(g.store.minOrderAmount) - Number(g.subtotal), currency), store: g.store.name })}</p>)}
         {c.items.some((i) => i.priceChange) && <p className="small muted">{t('checkout.priceChanged')} <Link to="/cart">{t('checkout.reviewInCart')}</Link>.</p>}
-        {rxMissing && <p className="small muted">Prescription medicines need a verified prescription. <Link to="/cart">Attach it in your cart</Link>.</p>}
+        {rxMissing && <p className="small muted">{tr('s.prescription_medicines_need_a_verifi')} <Link to="/cart">{tr('s.attach_it_in_your_cart')}</Link>.</p>}
       </aside>
     </div>
   );

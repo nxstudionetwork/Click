@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../auth/AuthProvider';
 import { api } from '../lib/api';
@@ -7,9 +7,6 @@ import { hi } from './hi';
 import { te } from './te';
 import { ta } from './ta';
 import { kn } from './kn';
-import { mr } from './mr';
-import { bn } from './bn';
-import { gu } from './gu';
 
 /**
  * Click. internationalisation. Strings live in per-language dictionaries (en is the source of truth and complete;
@@ -18,17 +15,14 @@ import { gu } from './gu';
  * dictionary here and its code to the backend's CustomerProfile.language choices; only languages with a dictionary
  * are offered.
  */
-export const DICTIONARIES = { en, hi, te, ta, kn, mr, bn, gu } as const;
+export const DICTIONARIES = { en, te, ta, kn, hi } as const;
 export type Lang = keyof typeof DICTIONARIES;
 export const LANGUAGES: { code: Lang; label: string; native: string; english: string }[] = [
   { code: 'en', label: 'English', native: 'English', english: 'English' },
-  { code: 'hi', label: 'हिन्दी', native: 'हिन्दी', english: 'Hindi' },
   { code: 'te', label: 'తెలుగు', native: 'తెలుగు', english: 'Telugu' },
   { code: 'ta', label: 'தமிழ்', native: 'தமிழ்', english: 'Tamil' },
   { code: 'kn', label: 'ಕನ್ನಡ', native: 'ಕನ್ನಡ', english: 'Kannada' },
-  { code: 'mr', label: 'मराठी', native: 'मराठी', english: 'Marathi' },
-  { code: 'bn', label: 'বাংলা', native: 'বাংলা', english: 'Bengali' },
-  { code: 'gu', label: 'ગુજરાતી', native: 'ગુજરાતી', english: 'Gujarati' },
+  { code: 'hi', label: 'हिन्दी', native: 'हिन्दी', english: 'Hindi' },
 ];
 const KEY = 'click.lang';
 
@@ -73,7 +67,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return fill((DICTIONARIES[lang] as Partial<Record<Key, string>>)[k] ?? en[k] ?? k, vars);
   }, [lang]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  // Keyed by language: switching remounts the screens below, so text translated with plain tr() (outside React
+  // context) updates at once too. Server data stays cached in React Query, so nothing is fetched twice.
+  return <Ctx.Provider value={value}><Fragment key={lang}>{children}</Fragment></Ctx.Provider>;
 }
 
 export const useI18n = () => useContext(Ctx);

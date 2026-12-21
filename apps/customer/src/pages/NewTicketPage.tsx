@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -100,56 +101,56 @@ export function NewTicketPage() {
       <MoneyHead title={safety ? 'Report a safety problem' : 'Contact support'} back={safety ? '/safety' : '/help'} />
       {!home.data ? <Skeleton height={300} /> : (
         <form className="mn-form mn-card" onSubmit={(e) => { e.preventDefault(); submit(); }}>
-          <fieldset className="mn-field"><legend>What’s it about?</legend>
+          <fieldset className="mn-field"><legend>{tr('s.what_s_it_about')}</legend>
             <div className="mn-chips mn-chips--wrap">{cats.map((c) => (
               <button key={c.code} type="button" className="mn-chip" aria-pressed={category === c.code} onClick={() => setCategory(c.code)}><Icon name={iconFor(c.code)} size={15} />{c.label}</button>
             ))}</div>
           </fieldset>
 
           {category && issues.length > 0 && (
-            <fieldset className="mn-field"><legend>Issue</legend>
+            <fieldset className="mn-field"><legend>{tr('s.issue')}</legend>
               <div className="mn-chips mn-chips--wrap">{issues.map((i) => <button key={i} type="button" className="mn-chip" aria-pressed={issue === i} onClick={() => setIssue(i)}>{i}</button>)}</div>
             </fieldset>
           )}
 
           {category && (
             <label className="mn-field"><span>Related {items.length ? 'order or booking' : 'item'}</span>
-              {rel.isPending ? <Skeleton height={44} /> : items.length === 0 && !related ? <span className="small mn-muted">Nothing recent to attach for this service.</span> : (
+              {rel.isPending ? <Skeleton height={44} /> : items.length === 0 && !related ? <span className="small mn-muted">{tr('s.nothing_recent_to_attach_for_this_se')}</span> : (
                 <select value={related ? `${related.type}:${related.id}` : ''} onChange={(e) => { const [t, id] = e.target.value.split(':'); setRelated(t && id ? { type: t, id } : null); }}>
-                  <option value="">Not about a specific one</option>
-                  {related && !picked && <option value={`${related.type}:${related.id}`}>The item you came from</option>}
+                  <option value="">{tr('s.not_about_a_specific_one')}</option>
+                  {related && !picked && <option value={`${related.type}:${related.id}`}>{tr('s.the_item_you_came_from')}</option>}
                   {items.map((i) => <option key={`${i.type}:${i.id}`} value={`${i.type}:${i.id}`}>{i.label}</option>)}
                 </select>
               )}
             </label>
           )}
 
-          <label className="mn-field"><span>Subject</span>
+          <label className="mn-field"><span>{tr('s.subject')}</span>
             <input value={subject} onChange={(e) => setSubject(e.target.value.slice(0, 120))} placeholder={issue || 'A short summary'} /></label>
-          <label className="mn-field"><span>Details</span>
-            <textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value.slice(0, 4000))} placeholder="What happened, and what would you like us to do?" /></label>
+          <label className="mn-field"><span>{tr('s.details')}</span>
+            <textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value.slice(0, 4000))} placeholder={tr('s.what_happened_and_what_would_you_lik')} /></label>
 
-          <div className="mn-field"><span>Attachment <span className="mn-muted small">(optional · image or PDF, up to 5 MB)</span></span>
+          <div className="mn-field"><span>{tr('s.attachment')} <span className="mn-muted small">(optional · image or PDF, up to 5 MB)</span></span>
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
-            {file ? <div className="mn-file"><Icon name="receipt" size={18} /><span className="truncate">{file.name}</span><button type="button" className="mn-link small" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ''; }}>Remove</button></div>
-              : <button type="button" className="btn btn--outline btn--sm" onClick={() => fileRef.current?.click()}><Icon name="camera" size={16} /> Add a screenshot or PDF</button>}
+            {file ? <div className="mn-file"><Icon name="receipt" size={18} /><span className="truncate">{file.name}</span><button type="button" className="mn-link small" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ''; }}>{tr('s.remove')}</button></div>
+              : <button type="button" className="btn btn--outline btn--sm" onClick={() => fileRef.current?.click()}><Icon name="camera" size={16} /> {tr('s.add_a_screenshot_or_pdf')}</button>}
           </div>
 
           {err && <p className="mn-error small" role="alert">{err}</p>}
           {safety && (
             <>
-              <fieldset className="mn-field"><legend>How urgent is it?</legend>
-                <label className="mn-option"><input type="radio" checked={urgency === 'urgent'} onChange={() => setUrgency('urgent')} /><span>Urgent — I need help now</span></label>
-                <label className="mn-option"><input type="radio" checked={urgency === 'important'} onChange={() => setUrgency('important')} /><span>Important — please look into it soon</span></label>
+              <fieldset className="mn-field"><legend>{tr('s.how_urgent_is_it')}</legend>
+                <label className="mn-option"><input type="radio" checked={urgency === 'urgent'} onChange={() => setUrgency('urgent')} /><span>{tr('s.urgent_i_need_help_now')}</span></label>
+                <label className="mn-option"><input type="radio" checked={urgency === 'important'} onChange={() => setUrgency('important')} /><span>{tr('s.important_please_look_into_it_soon')}</span></label>
               </fieldset>
-              <label className="mn-field"><span>How should we reach you?</span>
+              <label className="mn-field"><span>{tr('s.how_should_we_reach_you')}</span>
                 <select value={contact} onChange={(e) => setContact(e.target.value as 'call' | 'message' | 'email')}>
-                  <option value="message">Message in the app</option><option value="call">Call me</option><option value="email">Email</option></select></label>
-              <p className="small mn-warn">In immediate danger? Call 112 first.</p>
+                  <option value="message">{tr('s.message_in_the_app')}</option><option value="call">{tr('s.call_me')}</option><option value="email">{tr('help.email')}</option></select></label>
+              <p className="small mn-warn">{tr('s.in_immediate_danger_call_112_first')}</p>
             </>
           )}
           <Button type="submit" block loading={create.isPending}>{safety ? 'Send safety report' : 'Send request'}</Button>
-          <p className="small mn-muted">Never share OTPs, UPI PINs, card numbers or passwords. Click. Support will never ask for them.</p>
+          <p className="small mn-muted">{tr('s.never_share_otps_upi_pins_card_numbe')}</p>
         </form>
       )}
     </div>

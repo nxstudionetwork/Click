@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -47,13 +48,13 @@ export function SearchPage() {
     <div className="gs-page">
       <form className="gs-bar" role="search" onSubmit={(e) => { e.preventDefault(); go(draft); }}>
         <Icon name="search" size={20} />
-        <input ref={inputRef} type="search" value={draft} autoFocus={!q} placeholder="Search Click." aria-label="Search Click."
+        <input ref={inputRef} type="search" value={draft} autoFocus={!q} placeholder={tr('s.search_click')} aria-label={tr('s.search_click')}
           onChange={(e) => { setDraft(e.target.value); setFocused(true); }} onFocus={() => setFocused(true)} />
-        {draft && <button type="button" className="gs-clear" aria-label="Clear" onClick={() => { setDraft(''); inputRef.current?.focus(); }}><Icon name="close" size={16} /></button>}
+        {draft && <button type="button" className="gs-clear" aria-label={tr('s.clear')} onClick={() => { setDraft(''); inputRef.current?.focus(); }}><Icon name="close" size={16} /></button>}
       </form>
 
       {showPanel ? (
-        <div className="gs-panel" role="listbox" aria-label="Suggestions">
+        <div className="gs-panel" role="listbox" aria-label={tr('s.suggestions')}>
           {draft.trim().length >= 2 ? (
             <>
               {s?.mine?.map((h) => <SuggestRow key={h.link} h={h} onPick={() => nav(h.link)} />)}
@@ -63,7 +64,7 @@ export function SearchPage() {
           ) : (
             <>
               {!!s?.recent.length && (
-                <div className="gs-sec"><div className="gs-sec__head"><h2>Recent searches</h2><button type="button" className="mn-link small" onClick={() => clear.mutate(undefined)}>Clear all</button></div>
+                <div className="gs-sec"><div className="gs-sec__head"><h2>{tr('s.recent_searches')}</h2><button type="button" className="mn-link small" onClick={() => clear.mutate(undefined)}>{tr('s.clear_all')}</button></div>
                   {s.recent.map((x) => (
                     <div key={x.id} className="gs-recent">
                       <button type="button" className="gs-row" onClick={() => go(x.query)}><span className="gs-row__icon"><Icon name="history" size={16} /></span><span className="truncate">{x.query}</span></button>
@@ -72,7 +73,7 @@ export function SearchPage() {
                   ))}</div>
               )}
               {!!s?.trending?.length && (
-                <div className="gs-sec"><h2>Trending on Click.</h2><div className="mn-chips mn-chips--wrap">{s.trending.map((t) => <button key={t} type="button" className="mn-chip" onClick={() => go(t)}>{t}</button>)}</div></div>
+                <div className="gs-sec"><h2>{tr('s.trending_on_click')}</h2><div className="mn-chips mn-chips--wrap">{s.trending.map((t) => <button key={t} type="button" className="mn-chip" onClick={() => go(t)}>{t}</button>)}</div></div>
               )}
             </>
           )}
@@ -80,23 +81,23 @@ export function SearchPage() {
       ) : null}
 
       {q.trim().length < 2 ? (
-        !showPanel && <EmptyState icon="search" title="What are you looking for?" message="Restaurants, dishes, groceries, products, hotels, places, shows, services, offers — or an order or booking ID." />
+        !showPanel && <EmptyState icon="search" title={tr('s.what_are_you_looking_for')} message={tr('s.restaurants_dishes_groceries_product')} />
       ) : results.isError ? <ErrorState error={results.error} onRetry={() => results.refetch()} /> : !r ? <Skeleton height={300} /> : (
         <>
           {r.groups.length > 1 && (
-            <div className="mn-chips" role="tablist" aria-label="Result type">
+            <div className="mn-chips" role="tablist" aria-label={tr('s.result_type')}>
               <button type="button" role="tab" className="mn-chip" aria-pressed={!group} aria-selected={!group} onClick={() => go(q)}>All · {r.count + r.mine.length}</button>
               {(group ? r.groups : r.groups).map((g) => <button key={g.code} type="button" role="tab" className="mn-chip" aria-pressed={group === g.code} aria-selected={group === g.code}
                 onClick={() => go(q, g.code)}>{g.label} · {g.count}</button>)}
             </div>
           )}
-          {r.mine.length > 0 && <Group title="Your records" rows={r.mine} />}
+          {r.mine.length > 0 && <Group title={tr('s.your_records')} rows={r.mine} />}
           {r.sponsored?.map((ad) => <div key={ad.campaign} className="gs-ad"><DiscoverTile c={ad} /></div>)}
-          {!group && r.top.length > 0 && <Group title="Top results" rows={r.top} />}
+          {!group && r.top.length > 0 && <Group title={tr('s.top_results')} rows={r.top} />}
           {r.groups.map((g) => <Group key={g.code} title={g.label} rows={g.results} more={!group && g.count > g.results.length ? () => go(q, g.code) : undefined} total={g.count} />)}
           {r.count === 0 && r.mine.length === 0 && (
-            <EmptyState icon="search" title={`Nothing found for “${q}”`} message="Try another word, a shorter search, or ask Buddy."
-              action={<Link to={`/buddy?q=${encodeURIComponent(q)}`} className="btn btn--outline">Ask Buddy</Link>} />
+            <EmptyState icon="search" title={`Nothing found for “${q}”`} message={tr('s.try_another_word_a_shorter_search_or')}
+              action={<Link to={`/buddy?q=${encodeURIComponent(q)}`} className="btn btn--outline">{tr('s.ask_buddy')}</Link>} />
           )}
         </>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -46,16 +47,16 @@ export function HotelsPage() {
     <div className="ht-page" data-theme="hotels">
       <header className="ht-hero">
         <div className="ht-hero__glow" aria-hidden="true" />
-        <span className="ht-kicker">Click. Hotels</span>
-        <h1>Hotels</h1>
-        <p className="ht-hero__tag">Stay somewhere you’ll love.</p>
+        <span className="ht-kicker">{tr('s.click_hotels')}</span>
+        <h1>{tr('s.hotels')}</h1>
+        <p className="ht-hero__tag">{tr('s.stay_somewhere_you_ll_love')}</p>
       </header>
 
-      <form className="ht-search" onSubmit={submit} role="search" aria-label="Search hotels">
+      <form className="ht-search" onSubmit={submit} role="search" aria-label={tr('s.search_hotels')}>
         <div className="ht-field ht-field--dest">
-          <label className="ht-field__label" htmlFor="ht-dest">Destination</label>
+          <label className="ht-field__label" htmlFor="ht-dest">{tr('s.destination')}</label>
           <div className="ht-field__input"><Icon name="pin" size={16} />
-            <input id="ht-dest" value={dest} autoComplete="off" placeholder="Where do you want to stay?" onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
+            <input id="ht-dest" value={dest} autoComplete="off" placeholder={tr('s.where_do_you_want_to_stay')} onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)}
               onChange={(e) => { setDest(e.target.value); setPicked(null); }} aria-autocomplete="list" aria-controls="ht-suggest" />
           </div>
           {focus && !picked && debounced.length > 1 && (suggest.data?.results.length ?? 0) > 0 && (
@@ -71,20 +72,20 @@ export function HotelsPage() {
             </ul>
           )}
         </div>
-        <label className="ht-field"><span className="ht-field__label">Check-in</span>
+        <label className="ht-field"><span className="ht-field__label">{tr('s.check_in')}</span>
           <input type="date" min={todayIso()} value={stay.checkIn} onChange={(e) => { const ci = e.target.value; setStay((s) => ({ ...s, checkIn: ci, checkOut: s.checkOut <= ci ? addDays(ci, 1) : s.checkOut })); }} />
         </label>
-        <label className="ht-field"><span className="ht-field__label">Check-out</span>
+        <label className="ht-field"><span className="ht-field__label">{tr('s.check_out')}</span>
           <input type="date" min={addDays(stay.checkIn, 1)} value={stay.checkOut} onChange={(e) => setStay((s) => ({ ...s, checkOut: e.target.value }))} />
         </label>
         <GuestsPicker value={stay} onChange={setStay} />
-        <button type="submit" className="ht-btn ht-btn--big ht-search__go"><Icon name="search" size={18} /> Search hotels</button>
+        <button type="submit" className="ht-btn ht-btn--big ht-search__go"><Icon name="search" size={18} /> {tr('s.search_hotels')}</button>
         {error && <p className="ht-error small" role="alert">{error}</p>}
       </form>
 
       {status === 'authenticated' && (upcoming.data?.results.length ?? 0) > 0 && (
         <section className="ht-sec">
-          <header className="ht-sec__head"><div><span className="ht-kicker">Your next stay</span><h2>Upcoming</h2></div><Link to="/hotels/bookings" className="ht-more">All stays</Link></header>
+          <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.your_next_stay')}</span><h2>{tr('s.upcoming')}</h2></div><Link to="/hotels/bookings" className="ht-more">{tr('s.all_stays')}</Link></header>
           <div className="ht-upcoming">{upcoming.data!.results.slice(0, 2).map((b) => (
             <Link key={b.id} to={`/hotels/bookings/${b.id}`} className="ht-upc" style={{ ['--ht-accent' as string]: b.property.accent }}>
               <HotelImage src={b.property.imageUrl} name={b.property.name} accent={b.property.accent} />
@@ -100,7 +101,7 @@ export function HotelsPage() {
       ) : d && (
         <>
           <section className="ht-sec">
-            <header className="ht-sec__head"><div><span className="ht-kicker">Where Click. has stays</span><h2>Popular destinations</h2></div></header>
+            <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.where_click_has_stays')}</span><h2>{tr('s.popular_destinations')}</h2></div></header>
             <div className="ht-dests">{d.destinations.map((x, i) => (
               <button key={x.slug} type="button" className={`ht-dest${i === 0 ? ' ht-dest--wide' : ''}`} onClick={() => go(x.name)}>
                 <span className="ht-dest__icon" aria-hidden="true"><Icon name={(DEST_ICON[x.tags[0] ?? ''] ?? 'pin') as never} size={18} /></span>
@@ -112,7 +113,7 @@ export function HotelsPage() {
           </section>
 
           <section className="ht-sec">
-            <header className="ht-sec__head"><div><span className="ht-kicker">Find your kind of stay</span><h2>Collections</h2></div></header>
+            <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.find_your_kind_of_stay')}</span><h2>{tr('s.collections')}</h2></div></header>
             <div className="ht-rail">{d.collections.map((c) => (
               <div key={c.code} className="ht-col">
                 <span className="ht-kicker">{c.properties} stay{c.properties > 1 ? 's' : ''}{c.fromPrice ? ` · from ${formatMoney(c.fromPrice)}` : ''}</span>
@@ -125,7 +126,7 @@ export function HotelsPage() {
 
           {d.offers.length > 0 && (
             <section className="ht-sec">
-              <header className="ht-sec__head"><div><span className="ht-kicker">Applied automatically when your stay qualifies</span><h2>Offers</h2></div></header>
+              <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.applied_automatically_when_your_stay')}</span><h2>{tr('quick.offers')}</h2></div></header>
               <div className="ht-offers">{d.offers.map((o) => (
                 <div key={o.id} className="ht-offer"><span className="ht-offer__pct">{o.percent}%</span>
                   <span><strong>{o.title}</strong><span className="small ht-muted">{o.property ?? 'All stays'}{o.conditions ? ` · ${o.conditions}` : ''}</span></span></div>
@@ -134,11 +135,11 @@ export function HotelsPage() {
           )}
 
           <section className="ht-sec ht-trust">
-            <div><Icon name="shield" size={18} /><span><strong>Prices you can trust</strong><span className="small ht-muted">Room price, taxes and any offer are shown before you pay.</span></span></div>
-            <div><Icon name="check" size={18} /><span><strong>Policies up front</strong><span className="small ht-muted">The cancellation deadline and refund are on every room.</span></span></div>
-            <div><Icon name="star" size={18} /><span><strong>Verified reviews</strong><span className="small ht-muted">Only guests who stayed through Click. can review.</span></span></div>
+            <div><Icon name="shield" size={18} /><span><strong>{tr('s.prices_you_can_trust')}</strong><span className="small ht-muted">{tr('s.room_price_taxes_and_any_offer_are_s')}</span></span></div>
+            <div><Icon name="check" size={18} /><span><strong>{tr('s.policies_up_front')}</strong><span className="small ht-muted">{tr('s.the_cancellation_deadline_and_refund')}</span></span></div>
+            <div><Icon name="star" size={18} /><span><strong>{tr('s.verified_reviews')}</strong><span className="small ht-muted">{tr('s.only_guests_who_stayed_through_click_6c96')}</span></span></div>
           </section>
-          {status === 'authenticated' && <Link to="/hotels/bookings" className="ht-more" style={{ alignSelf: 'center' }}>My stays &amp; saved hotels</Link>}
+          {status === 'authenticated' && <Link to="/hotels/bookings" className="ht-more" style={{ alignSelf: 'center' }}>{tr('s.my_stays_amp_saved_hotels')}</Link>}
         </>
       )}
     </div>

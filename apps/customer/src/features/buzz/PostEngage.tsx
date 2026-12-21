@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -101,26 +102,26 @@ export function PostEngage({ item, onSavedChange }: { item: BuzzItem; onSavedCha
       <button type="button" className={`buzz-engage__btn ${saved ? 'is-on is-saved' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove from saved' : 'Save'} onClick={() => void toggle('save')}>
         <Icon name="bookmark" size={26} /><span>{saved ? 'Saved' : 'Save'}</span>
       </button>
-      <button type="button" className="buzz-engage__btn" aria-label="Share" onClick={() => void shareBuzz(item, toast)}>
-        <Icon name="share" size={26} /><span>Share</span>
+      <button type="button" className="buzz-engage__btn" aria-label={tr('s.share')} onClick={() => void shareBuzz(item, toast)}>
+        <Icon name="share" size={26} /><span>{tr('s.share')}</span>
       </button>
       {id && (
-        <button type="button" className="buzz-engage__btn buzz-engage__btn--quiet" aria-label="Report this post" onClick={() => (signedIn ? setReporting(true) : needAuth())}>
-          <Icon name="alert" size={22} /><span>Report</span>
+        <button type="button" className="buzz-engage__btn buzz-engage__btn--quiet" aria-label={tr('s.report_this_post')} onClick={() => (signedIn ? setReporting(true) : needAuth())}>
+          <Icon name="alert" size={22} /><span>{tr('s.report')}</span>
         </button>
       )}
-      {id && createPortal(<Sheet open={reporting} onClose={() => setReporting(false)} label="Report this post">
+      {id && createPortal(<Sheet open={reporting} onClose={() => setReporting(false)} label={tr('s.report_this_post')}>
         <div className="buzz-report">
-          <h2>Report this post</h2>
+          <h2>{tr('s.report_this_post')}</h2>
           <fieldset>
-            <legend className="muted">What’s wrong with it?</legend>
+            <legend className="muted">{tr('s.what_s_wrong_with_it')}</legend>
             {REASONS.map((r) => (
               <label key={r.value} className="buzz-report__opt">
                 <input type="radio" name="buzz-reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} /> {r.label}
               </label>
             ))}
           </fieldset>
-          <Button block loading={busy} onClick={() => void report()}>Send report</Button>
+          <Button block loading={busy} onClick={() => void report()}>{tr('s.send_report')}</Button>
         </div>
       </Sheet>, document.body)}
     </div>

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { RidePlace, RidePlaceResult } from '@click/api';
@@ -50,29 +51,29 @@ export function LocationPicker({ open, title, allowCurrent, initialQuery = '', n
   return (
     <Sheet open={open} onClose={onClose} label={title}>
       <div className="lpick">
-        <div className="spread"><h2>{title}</h2><button className="icon-btn" aria-label="Close" onClick={onClose}><Icon name="close" /></button></div>
+        <div className="spread"><h2>{title}</h2><button className="icon-btn" aria-label={tr('common.close')} onClick={onClose}><Icon name="close" /></button></div>
         <div className="lpick__search">
           <Icon name="search" size={18} />
-          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search an area, landmark or saved place" aria-label="Search location" />
-          {q && <button className="gsearch__tool" aria-label="Clear text" onClick={() => setQ('')}><Icon name="close" size={16} /></button>}
+          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.search_an_area_landmark_or_saved_pla')} aria-label={tr('s.search_location')} />
+          {q && <button className="gsearch__tool" aria-label={tr('s.clear_text')} onClick={() => setQ('')}><Icon name="close" size={16} /></button>}
         </div>
         <div className="lpick__actions">
           {allowCurrent && (
             <button type="button" className="lpick__action" onClick={current} disabled={geo === 'locating'}>
               <span className="lpick__icon lpick__icon--live"><Icon name="locate" size={18} /></span>
-              <span><strong>{geo === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><span>Uses your device’s location</span></span>
+              <span><strong>{geo === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><span>{tr('s.uses_your_device_s_location')}</span></span>
             </button>
           )}
           <button type="button" className="lpick__action" onClick={onPickOnMap}>
             <span className="lpick__icon"><Icon name="pin" size={18} /></span>
-            <span><strong>Pin on map</strong><span>Move the map to the exact spot</span></span>
+            <span><strong>{tr('s.pin_on_map')}</strong><span>{tr('s.move_the_map_to_the_exact_spot')}</span></span>
           </button>
         </div>
-        {geo === 'denied' && <p className="loc-warn" role="alert">Location access is blocked. Search for the place or choose it on the map instead.</p>}
-        {geo === 'unavailable' && <p className="loc-warn" role="alert">We couldn’t get your location. Search for the place or choose it on the map.</p>}
+        {geo === 'denied' && <p className="loc-warn" role="alert">{tr('s.location_access_is_blocked_search_fo')}</p>}
+        {geo === 'unavailable' && <p className="loc-warn" role="alert">{tr('s.we_couldn_t_get_your_location_search')}</p>}
         <ul className="lpick__results" aria-live="polite">
           {places.isPending && Array.from({ length: 3 }, (_, i) => <li key={i}><span className="skeleton" style={{ display: 'block', height: 52, borderRadius: 12 }} /></li>)}
-          {places.isError && <li className="muted small">Couldn’t load places. <button className="btn btn--ghost btn--sm" onClick={() => places.refetch()}>Retry</button></li>}
+          {places.isError && <li className="muted small">{tr('s.couldn_t_load_places')} <button className="btn btn--ghost btn--sm" onClick={() => places.refetch()}>{tr('s.retry')}</button></li>}
           {places.isSuccess && results.length === 0 && (
             <li className="muted small">{debounced ? (debounced.length < 3 ? 'Keep typing to search every address in India.' : 'No matching places. Try another spelling, a nearby landmark, or place a pin on the map.') : 'Your saved addresses and recent ride places appear here. Type to search any address, landmark or area.'}</li>
           )}

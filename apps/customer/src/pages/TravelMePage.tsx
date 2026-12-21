@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -37,49 +38,49 @@ export function TravelMePage() {
 
   return (
     <div className="tv-page" data-theme="travel">
-      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> Travel</Link>
-      <h1 className="tv-title">My travel</h1>
+      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> {tr('s.travel')}</Link>
+      <h1 className="tv-title">{tr('s.my_travel')}</h1>
 
       <section className="tv-sec" aria-labelledby="tv-trav">
-        <h2 className="tv-h2" id="tv-trav">Saved travellers</h2>
-        <p className="small tv-muted">Only what bookings need — no ID numbers are stored.</p>
-        {!tq.data ? <Skeleton height={60} /> : tq.data.results.length === 0 ? <p className="tv-muted small">No saved travellers yet.</p> : (
+        <h2 className="tv-h2" id="tv-trav">{tr('s.saved_travellers')}</h2>
+        <p className="small tv-muted">{tr('s.only_what_bookings_need_no_id_number')}</p>
+        {!tq.data ? <Skeleton height={60} /> : tq.data.results.length === 0 ? <p className="tv-muted small">{tr('s.no_saved_travellers_yet')}</p> : (
           <ul className="tv-mylist">{tq.data.results.map((t) => (
             <li key={t.id} className="tv-myrow"><Icon name="user" size={18} /><span><strong>{t.name}</strong><span className="small tv-muted">{t.age} · {t.gender}{t.berthPreference ? ` · prefers ${BERTH.find(([v]) => v === t.berthPreference)?.[1]}` : ''}</span></span>
-              <span className="tv-myrow__end"><button type="button" className="tv-link small" onClick={() => setForm({ ...t })}>Edit</button>
-                <button type="button" className="tv-link small" onClick={() => delT.mutate(t.id)}>Remove</button></span></li>
+              <span className="tv-myrow__end"><button type="button" className="tv-link small" onClick={() => setForm({ ...t })}>{tr('common.edit')}</button>
+                <button type="button" className="tv-link small" onClick={() => delT.mutate(t.id)}>{tr('s.remove')}</button></span></li>
           ))}</ul>
         )}
         <form className="tv-form tv-form--inline" onSubmit={(e) => { e.preventDefault(); if (!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(form.name.trim())) return setErr('Enter a name (letters only).'); setErr(''); saveT.mutate(); }}>
           <h3 className="tv-h3">{form.id ? 'Edit traveller' : 'Add passenger'}</h3>
-          <label className="tv-field"><span className="tv-field__label">Name</span><input className="tv-field__input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+          <label className="tv-field"><span className="tv-field__label">{tr('s.name')}</span><input className="tv-field__input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <div className="tv-row3">
-            <label className="tv-field"><span className="tv-field__label">Age</span><input className="tv-field__input" inputMode="numeric" value={form.age || ''} onChange={(e) => setForm({ ...form, age: Number(e.target.value.replace(/\D/g, '')) || 0 })} /></label>
-            <label className="tv-field"><span className="tv-field__label">Gender</span><select className="tv-field__input" value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as SavedTraveller['gender'] })}><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></label>
-            <label className="tv-field"><span className="tv-field__label">Berth</span><select className="tv-field__input" value={form.berthPreference} onChange={(e) => setForm({ ...form, berthPreference: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+            <label className="tv-field"><span className="tv-field__label">{tr('s.age')}</span><input className="tv-field__input" inputMode="numeric" value={form.age || ''} onChange={(e) => setForm({ ...form, age: Number(e.target.value.replace(/\D/g, '')) || 0 })} /></label>
+            <label className="tv-field"><span className="tv-field__label">{tr('s.gender')}</span><select className="tv-field__input" value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as SavedTraveller['gender'] })}><option value="female">{tr('s.female')}</option><option value="male">{tr('s.male')}</option><option value="other">{tr('s.other')}</option></select></label>
+            <label className="tv-field"><span className="tv-field__label">{tr('s.berth')}</span><select className="tv-field__input" value={form.berthPreference} onChange={(e) => setForm({ ...form, berthPreference: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           </div>
           {err && <p className="tv-error small">{err}</p>}
-          <div className="tv-row2"><Button type="submit" loading={saveT.isPending}>{form.id ? 'Save changes' : 'Add passenger'}</Button>{form.id && <Button variant="secondary" onClick={() => setForm(blank)}>Cancel</Button>}</div>
+          <div className="tv-row2"><Button type="submit" loading={saveT.isPending}>{form.id ? 'Save changes' : 'Add passenger'}</Button>{form.id && <Button variant="secondary" onClick={() => setForm(blank)}>{tr('common.cancel')}</Button>}</div>
         </form>
       </section>
 
       <section className="tv-sec" aria-labelledby="tv-prefs">
-        <h2 className="tv-h2" id="tv-prefs">Travel preferences</h2>
-        <p className="small tv-muted">Used to pre-select filters. They never guarantee a seat, class or airline.</p>
+        <h2 className="tv-h2" id="tv-prefs">{tr('s.travel_preferences')}</h2>
+        <p className="small tv-muted">{tr('s.used_to_pre_select_filters_they_neve')}</p>
         {!p ? <Skeleton height={120} /> : (
           <div className="tv-prefs">
-            <fieldset className="tv-fgroup"><legend>Bus</legend>{[['sleeper', 'Sleeper'], ['seater', 'Seater'], ['ac', 'AC']].map(([v, l]) => (
+            <fieldset className="tv-fgroup"><legend>{tr('s.bus')}</legend>{[['sleeper', 'Sleeper'], ['seater', 'Seater'], ['ac', 'AC']].map(([v, l]) => (
               <label key={v} className="tv-check"><input type="checkbox" checked={p.busTypes.includes(v!)} onChange={() => toggleBus(v!)} /> {l}</label>))}
-              <label className="tv-mini"><span className="small">Preferred departure</span><select value={p.busDeparture} onChange={(e) => savePrefs.mutate({ busDeparture: e.target.value })}>
+              <label className="tv-mini"><span className="small">{tr('s.preferred_departure')}</span><select value={p.busDeparture} onChange={(e) => savePrefs.mutate({ busDeparture: e.target.value })}>
                 {[['', 'Any time'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['night', 'Night']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
-            <fieldset className="tv-fgroup"><legend>Train</legend>
-              <label className="tv-mini"><span className="small">Class</span><select value={p.trainClass} onChange={(e) => savePrefs.mutate({ trainClass: e.target.value })}>
+            <fieldset className="tv-fgroup"><legend>{tr('s.train')}</legend>
+              <label className="tv-mini"><span className="small">{tr('s.class')}</span><select value={p.trainClass} onChange={(e) => savePrefs.mutate({ trainClass: e.target.value })}>
                 {[['', 'Any'], ['SL', 'Sleeper'], ['3A', 'AC 3 Tier'], ['2A', 'AC 2 Tier'], ['1A', 'First AC'], ['CC', 'Chair Car'], ['EC', 'Executive']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-              <label className="tv-mini"><span className="small">Berth</span><select value={p.berth} onChange={(e) => savePrefs.mutate({ berth: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
-            <fieldset className="tv-fgroup"><legend>Flight</legend>
-              <label className="tv-mini"><span className="small">Cabin</span><select value={p.flightCabin} onChange={(e) => savePrefs.mutate({ flightCabin: e.target.value })}>
+              <label className="tv-mini"><span className="small">{tr('s.berth')}</span><select value={p.berth} onChange={(e) => savePrefs.mutate({ berth: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
+            <fieldset className="tv-fgroup"><legend>{tr('s.flight')}</legend>
+              <label className="tv-mini"><span className="small">{tr('s.cabin')}</span><select value={p.flightCabin} onChange={(e) => savePrefs.mutate({ flightCabin: e.target.value })}>
                 {[['', 'Any'], ['economy', 'Economy'], ['premium_economy', 'Premium Economy'], ['business', 'Business']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-              <label className="tv-check"><input type="checkbox" checked={p.nonstop} onChange={(e) => savePrefs.mutate({ nonstop: e.target.checked })} /> Prefer non-stop</label>
+              <label className="tv-check"><input type="checkbox" checked={p.nonstop} onChange={(e) => savePrefs.mutate({ nonstop: e.target.checked })} /> {tr('s.prefer_non_stop')}</label>
               {p.airlineOptions.map((a) => <label key={a.id} className="tv-check"><input type="checkbox" checked={p.airlines.includes(a.id)}
                 onChange={() => savePrefs.mutate({ airlines: p.airlines.includes(a.id) ? p.airlines.filter((x) => x !== a.id) : [...p.airlines, a.id] })} /> {a.name}</label>)}</fieldset>
           </div>
@@ -87,21 +88,21 @@ export function TravelMePage() {
       </section>
 
       <section className="tv-sec" aria-labelledby="tv-alerts">
-        <h2 className="tv-h2" id="tv-alerts">Fare alerts</h2>
-        <p className="small tv-muted">We re-check the lowest fare with the same search the app uses and notify you when it changes. Follow a journey from its results page.</p>
-        {!aq.data ? <Skeleton height={60} /> : aq.data.results.length === 0 ? <EmptyState icon="bell" title="No fare alerts" message="Open a search and tap “Fare alert”." /> : (
+        <h2 className="tv-h2" id="tv-alerts">{tr('s.fare_alerts')}</h2>
+        <p className="small tv-muted">{tr('s.we_re_check_the_lowest_fare_with_the')}</p>
+        {!aq.data ? <Skeleton height={60} /> : aq.data.results.length === 0 ? <EmptyState icon="bell" title={tr('s.no_fare_alerts')} message={tr('s.open_a_search_and_tap_fare_alert')} /> : (
           <ul className="tv-mylist">{aq.data.results.map((a) => (
             <li key={a.id} className="tv-myrow"><Icon name={modeOf(a.mode).icon} size={18} />
               <Link to={`/travel/search?${searchQs({ mode: a.mode, origin: a.origin.slug, destination: a.destination.slug, date: a.date, adults: 1, children: 0, infants: 0 })}`}>
                 <strong>{a.origin.name} → {a.destination.name}</strong><span className="small tv-muted">{fmtDate(a.date)} · {a.isActive ? (a.lastFare ? `lowest ${formatMoney(a.lastFare)}` : 'no fares yet') : 'date passed'}</span></Link>
-              <span className="tv-myrow__end"><button type="button" className="tv-link small" onClick={() => delA.mutate(a.id)}>Stop</button></span></li>
+              <span className="tv-myrow__end"><button type="button" className="tv-link small" onClick={() => delA.mutate(a.id)}>{tr('s.stop')}</button></span></li>
           ))}</ul>
         )}
       </section>
 
       <section className="tv-sec" aria-labelledby="tv-routes">
-        <h2 className="tv-h2" id="tv-routes">My routes</h2>
-        {!rq.data ? <Skeleton height={40} /> : rq.data.results.length === 0 ? <p className="small tv-muted">Save a route from its results page.</p> : (
+        <h2 className="tv-h2" id="tv-routes">{tr('s.my_routes')}</h2>
+        {!rq.data ? <Skeleton height={40} /> : rq.data.results.length === 0 ? <p className="small tv-muted">{tr('s.save_a_route_from_its_results_page')}</p> : (
           <div className="tv-chips">{rq.data.results.map((r) => (
             <span key={r.favoriteId} className="tv-chip"><Link to={`/travel?to=${r.destination.slug}`}>{r.origin.name} → {r.destination.name}</Link>
               <button type="button" aria-label={`Remove ${r.origin.name} to ${r.destination.name}`} onClick={() => delR.mutate(r.favoriteId)}><Icon name="close" size={12} /></button></span>

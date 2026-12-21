@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -12,7 +13,7 @@ export function CheckoutDonePage() {
   const r = useQuery({ queryKey: ['customer', 'checkouts', id], queryFn: () => api.customer.orders.getCheckout(id) });
   if (r.isError) return <ErrorState error={r.error} onRetry={() => r.refetch()} />;
   if (r.isPending) return <Skeleton height={260} radius={20} />;
-  if (!r.data.checkout) return <EmptyState icon="receipt" title="Checkout not found" action={<Link to="/orders" className="btn btn--outline">Your orders</Link>} />;
+  if (!r.data.checkout) return <EmptyState icon="receipt" title={tr('s.checkout_not_found')} action={<Link to="/orders" className="btn btn--outline">{tr('orders.title')}</Link>} />;
   const { checkout, orders } = r.data;
   const grocery = orders.some((o) => o.store.storeType === 'grocery');
   const waiting = orders.some((o) => o.status === 'awaiting_payment');
@@ -31,12 +32,12 @@ export function CheckoutDonePage() {
         <h2 id="done-h">{orders.length} orders placed</h2>
         <p>{grocery ? 'Each store packs and delivers its part separately. We’ll update you as each store progresses.' : 'Each seller packs and ships their part separately. We’ll update you on every order.'}</p>
         <dl className="placed__facts">
-          <div><dt>Checkout</dt><dd>{checkout.number}</dd></div>
-          <div><dt>Total</dt><dd>{formatMoney(checkout.total, checkout.currency)}</dd></div>
+          <div><dt>{tr('checkout.title')}</dt><dd>{checkout.number}</dd></div>
+          <div><dt>{tr('order.total')}</dt><dd>{formatMoney(checkout.total, checkout.currency)}</dd></div>
         </dl>
         <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link to={grocery ? '/groceries' : '/shopping'} className="btn btn--glass btn--sm">{grocery ? 'Continue Groceries' : 'Continue in Shop'}</Link>
-          <Link to="/activity" className="btn btn--glass btn--sm">Activity</Link>
+          <Link to="/activity" className="btn btn--glass btn--sm">{tr('s.activity')}</Link>
         </div>
       </section>
       <div className="card">{orders.map((o, i) => <div key={o.id} style={i ? { borderTop: '1px solid var(--c-line)' } : undefined}><OrderCard order={o} /></div>)}</div>

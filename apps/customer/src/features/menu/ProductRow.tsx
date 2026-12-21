@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { Product } from '@click/api';
 import { Button, DietMark, QuantityStepper, SmartImage } from '../../components/ui';
 import { formatMoney } from '../../lib/format';
@@ -26,12 +27,12 @@ export function ProductRow({ product, currency, quantity, canOrder, busy, onOpen
       <div className="product__body">
         <div className="row">
           <DietMark dietary={product.dietary} />
-          {product.isFeatured && <span className="badge badge--brand">Popular</span>}
+          {product.isFeatured && <span className="badge badge--brand">{tr('hp.popular')}</span>}
         </div>
         <h3 style={{ fontSize: 'var(--fs-md)' }}>{product.name}</h3>
         <strong>{formatMoney(product.price, currency)}</strong>
         {product.description && <p>{product.description}</p>}
-        {!product.isAvailable && <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>Sold out</span>}
+        {!product.isAvailable && <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>{tr('s.sold_out')}</span>}
         {custom && product.isAvailable && <span className="product__custom">Customisable{quantity > 0 ? ` · ${quantity} in cart` : ''}</span>}
       </div>
       <div className="product__media">

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import type { StoreCategory, StoreQuery } from '@click/api';
@@ -24,7 +25,7 @@ function StoreRail({ query, label, emptyText }: { query: StoreQuery; label: stri
 
 /** Offers for this service (from the API; nothing hard-coded). Hidden when there are none. */
 export function ServiceOffers({ config }: { config: ServicePageConfig }) {
-  return <OfferCarouselFor type={config.storeType} title="Offers for you" subtitle={`Live deals on Click. ${config.title}`} hideWhenEmpty />;
+  return <OfferCarouselFor type={config.storeType} title={tr('s.offers_for_you')} subtitle={`Live deals on Click. ${config.title}`} hideWhenEmpty />;
 }
 
 /** Stores near the selected address. Distance is used only when the address has coordinates. */
@@ -55,8 +56,8 @@ export function ServicePopular({ config }: { config: ServicePageConfig }) {
   const theme = serviceForStoreType(config.storeType).theme;
   const query: StoreQuery = point ? { type: config.storeType, sort: 'popular', lat: point.lat, lng: point.lng, radius: 10 } : { type: config.storeType, sort: 'popular' };
   return (
-    <HomeSection id="svc-popular" title={point ? 'Popular near you' : `Popular on Click. ${config.title}`} subtitle="Most rated by Click. customers" icon="star" theme={theme}>
-      <StoreRail query={query} label="Popular" emptyText="Nothing popular yet" />
+    <HomeSection id="svc-popular" title={point ? 'Popular near you' : `Popular on Click. ${config.title}`} subtitle={tr('s.most_rated_by_click_customers')} icon="star" theme={theme}>
+      <StoreRail query={query} label={tr('hp.popular')} emptyText={tr('s.nothing_popular_yet')} />
     </HomeSection>
   );
 }
@@ -73,11 +74,11 @@ export function ServiceRecommended({ config }: { config: ServicePageConfig }) {
   });
   if (status !== 'authenticated') return null;
   return (
-    <HomeSection id="svc-recs" title="Recommended for you" subtitle="Based on what you’ve ordered before" icon="sparkle" theme={theme}>
+    <HomeSection id="svc-recs" title={tr('s.recommended_for_you')} subtitle={tr('s.based_on_what_you_ve_ordered_before')} icon="sparkle" theme={theme}>
       {recs.isPending ? <RailSkeleton /> : recs.isError ? <SectionError onRetry={() => recs.refetch()} /> : recs.data.results.length === 0 ? (
-        <SectionEmpty icon="sparkle" title="Order once and we’ll learn what you like." />
+        <SectionEmpty icon="sparkle" title={tr('s.order_once_and_we_ll_learn_what_you')} />
       ) : (
-        <Rail label="Recommended">
+        <Rail label={tr('s.recommended')}>
           {recs.data.results.map((r) => (
             <RailItem key={r.store.id}>
               <div className="rec">

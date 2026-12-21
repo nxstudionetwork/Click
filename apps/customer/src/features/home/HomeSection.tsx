@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from '../../components/ui';
@@ -35,8 +36,8 @@ export function SectionError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="hstate" role="alert">
       <span className="hstate__icon hstate__icon--error"><Icon name="alert" size={18} /></span>
-      <div><strong>Something went wrong.</strong><span>We couldn’t load this right now.</span></div>
-      <button className="btn btn--outline btn--sm" onClick={onRetry}>Try again</button>
+      <div><strong>{tr('err.generic')}</strong><span>{tr('s.we_couldn_t_load_this_right_now')}</span></div>
+      <button className="btn btn--outline btn--sm" onClick={onRetry}>{tr('common.retry')}</button>
     </div>
   );
 }
@@ -53,7 +54,7 @@ export function SectionEmpty({ icon = 'compass', title, text, action }: { icon?:
 
 export function RailSkeleton({ count = 4, variant = 'cards' }: { count?: number; variant?: 'cards' | 'wide' | 'tall' }) {
   return (
-    <div className={`rail rail--${variant}`} aria-busy="true" aria-label="Loading">
+    <div className={`rail rail--${variant}`} aria-busy="true" aria-label={tr('s.loading')}>
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="rail__item"><div className={`skeleton skel-card skel-card--${variant}`} /></div>
       ))}

@@ -1,5 +1,6 @@
 /** English — the complete source dictionary. Keys are stable ids; add new UI strings here first. */
 import { FLOWS_EN } from './flows';
+import { SCREENS_EN } from './screens';
 
 const base = {
   'nav.home': 'Home', 'nav.ride': 'Ride', 'nav.food': 'Food', 'nav.shop': 'Shop', 'nav.explore': 'Explore', 'nav.primary': 'Primary',
@@ -43,6 +44,6 @@ const base = {
 } as const;
 
 /** Every UI string: the core dictionary plus the customer-flow strings (sign-in, cart, checkout, payment, help). */
-export const en = { ...base, ...FLOWS_EN } as const;
+export const en = { ...base, ...FLOWS_EN, ...SCREENS_EN } as const;
 
 export type Key = keyof typeof en;

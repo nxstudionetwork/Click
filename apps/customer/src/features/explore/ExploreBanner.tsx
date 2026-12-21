@@ -1,14 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../components/ui';
+import { tr } from '../../i18n';
+import { SCREENS_EN } from '../../i18n/screens';
 import { advanceBanner, currentBannerIndex, EXPLORE_BANNERS, type ExploreBanner as Banner } from '../../config/explore';
+
+type CopyField = 'eyebrow' | 'title' | 'accent' | 'sub' | 'cta';
+/** Banner copy in the reader's language; falls back to the config's English for banners without translations. */
+function copy(id: string, field: CopyField, fallback: string | undefined) {
+  const key = `s.xb_${id}_${field}`;
+  return key in SCREENS_EN ? tr(key as keyof typeof SCREENS_EN) : fallback;
+}
 
 /** The Explore banner: shows the next banner in the rotation each time Explore opens (only its image loads). */
 export function ExploreBanner({ banners = EXPLORE_BANNERS }: { banners?: Banner[] }) {
   const [index] = useState(() => currentBannerIndex(banners.length));
   // Idempotent (writes index + 1), so React's development double-mount doesn't skip a banner.
   useEffect(() => { advanceBanner(index, banners.length); }, [index, banners.length]);
-  const b = banners[index]!;
+  const raw = banners[index]!;
+  const b = {
+    ...raw,
+    eyebrow: copy(raw.id, 'eyebrow', raw.eyebrow)!, title: copy(raw.id, 'title', raw.title)!,
+    titleAccent: copy(raw.id, 'accent', raw.titleAccent), subtitle: copy(raw.id, 'sub', raw.subtitle)!,
+    action: raw.action && { ...raw.action, label: copy(raw.id, 'cta', raw.action.label)! },
+  };
   const photo = b.visual === 'brand' ? null : `/media/onboarding/${b.visual}`;
 
   return (

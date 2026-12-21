@@ -3,8 +3,10 @@ import { useAuth } from '../../auth/AuthProvider';
 import { Icon, type IconName } from '../../components/ui';
 import { CLICK_FEATURES } from '../../config/services';
 import { ExploreBanner } from './ExploreBanner';
-import { useT } from '../../i18n';
+import { YourClickRail } from './YourClickRail';
+import { useT, tr } from '../../i18n';
 import type { Key } from '../../i18n/en';
+import { BuddyMark } from '../../components/shell/BuddyMark';
 
 /** Your own records (not features): where the things you ordered, booked and saved are. */
 const QUICK: { to: string; key: Key; icon: IconName }[] = [
@@ -50,6 +52,11 @@ export function ExploreContent({ titleId = 'explore-h', onNavigate }: { titleId?
 
       <ExploreBanner />
 
+      <section className="explore__sec" aria-labelledby={`${titleId}-yours`}>
+        <h2 id={`${titleId}-yours`} className="explore__h">{t('explore.yours')}</h2>
+        <YourClickRail />
+      </section>
+
       <section className="explore__sec" aria-labelledby={`${titleId}-features`}>
         <h2 id={`${titleId}-features`} className="explore__h">{t('explore.features')}</h2>
         <ul className="xfeatures">
@@ -58,9 +65,9 @@ export function ExploreContent({ titleId = 'explore-h', onNavigate }: { titleId?
               <Link to={f.path} className={`xfeature ${f.status === 'soon' ? 'xfeature--soon' : ''}`} data-theme={f.theme}
                 title={f.status === 'soon' ? `${f.name}: coming soon` : f.tagline}
                 aria-label={`${f.name}: ${f.status === 'soon' ? 'coming soon' : f.tagline}`}>
-                <span className="xfeature__icon"><Icon name={f.icon} size={22} /></span>
+                <span className="xfeature__icon">{f.id === 'buddy' ? <BuddyMark size={40} /> : <Icon name={f.icon} size={22} />}</span>
                 <span className="xfeature__name">{f.name}</span>
-                {f.status === 'soon' && <span className="xfeature__soon">Soon</span>}
+                {f.status === 'soon' && <span className="xfeature__soon">{tr('s.soon')}</span>}
               </Link>
             </li>
           ))}
@@ -70,7 +77,7 @@ export function ExploreContent({ titleId = 'explore-h', onNavigate }: { titleId?
 
       <section className="explore__sec" aria-labelledby={`${titleId}-account`}>
         <h2 id={`${titleId}-account`} className="explore__h">{t('explore.account')}</h2>
-        <nav className="xaccount" aria-label="Account">
+        <nav className="xaccount" aria-label={tr('explore.account')}>
           {ACCOUNT.map((a) => (
             <Link key={a.to} to={a.to} className="xaccount__row">
               <span className="xaccount__icon"><Icon name={a.icon} size={20} /></span>
@@ -87,8 +94,8 @@ export function ExploreContent({ titleId = 'explore-h', onNavigate }: { titleId?
 
       <footer className="explore__brand">
         <img src="/brand/click-icon-96.png" width={36} height={36} alt="" loading="lazy" />
-        <p className="explore__tagline">Everything you need.<br /><span>One Click. away.</span></p>
-        <p className="explore__venture">A venture of IFX Group</p>
+        <p className="explore__tagline">{tr('s.everything_you_need')}<br /><span>{tr('s.one_click_away')}</span></p>
+        <p className="explore__venture">{tr('s.a_venture_of_ifx_group')}</p>
       </footer>
     </div>
   );

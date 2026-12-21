@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -84,7 +85,7 @@ export function TravelSearchPage() {
   const activeCount = Object.keys(filters).filter((k) => k !== 'sort').length;
   const sortOptions = SORTS[s.mode];
 
-  if (!s.origin || !s.destination) return <div className="tv-page"><EmptyState icon="bus" title="Start a journey search" action={<Link to="/travel" className="tv-btn">Search journeys</Link>} /></div>;
+  if (!s.origin || !s.destination) return <div className="tv-page"><EmptyState icon="bus" title={tr('s.start_a_journey_search')} action={<Link to="/travel" className="tv-btn">{tr('s.search_journeys')}</Link>} /></div>;
   const err = q.error instanceof ApiError ? q.error : null;
 
   const filterPanel = first && (
@@ -94,18 +95,18 @@ export function TravelSearchPage() {
   return (
     <div className="tv-page tv-results" data-theme="travel">
       <header className="tv-summary">
-        <Link to="/travel" className="tv-back" aria-label="Back to Travel"><Icon name="back" size={18} /></Link>
+        <Link to="/travel" className="tv-back" aria-label={tr('s.back_to_travel')}><Icon name="back" size={18} /></Link>
         <div className="tv-summary__main">
           <strong>{first?.query.origin.name ?? s.origin} <Icon name="right" size={14} /> {first?.query.destination.name ?? s.destination}</strong>
           <span className="small tv-muted">{fmtDate(s.date)}{s.returnDate ? ` · return ${fmtDate(s.returnDate, { day: 'numeric', month: 'short' })}` : ''} · {paxLabel(s)}{s.travelClass ? ` · ${s.travelClass}` : ''}</span>
         </div>
-        <button type="button" className="tv-ghostbtn" onClick={() => setEditOpen(true)}><Icon name="edit" size={16} /> Edit</button>
+        <button type="button" className="tv-ghostbtn" onClick={() => setEditOpen(true)}><Icon name="edit" size={16} /> {tr('common.edit')}</button>
       </header>
       <ModeTabs compact value={s.mode} onChange={(m) => setSearch({ mode: m, travelClass: '', infants: m === 'flight' ? s.infants : 0 })} />
       {s.returnDate && <p className="tv-note small"><Icon name="swap" size={14} /> Step 1 of 2: choose your outbound journey. After booking it, we’ll open the return ({fmtDate(s.returnDate)}).</p>}
 
       {dates.data && (
-        <div className="tv-dates" role="list" aria-label="Lowest fares on nearby dates">
+        <div className="tv-dates" role="list" aria-label={tr('s.lowest_fares_on_nearby_dates')}>
           {dates.data.results.map((d) => (
             <button key={d.date} role="listitem" type="button" className={d.date === s.date ? 'is-on' : ''} aria-current={d.date === s.date ? 'date' : undefined}
               disabled={d.date < todayIso()} onClick={() => setSearch({ date: d.date })}>
@@ -118,16 +119,16 @@ export function TravelSearchPage() {
 
       {q.isError ? (
         err?.status === 503 ? <ErrorState error={new Error('Travel options are temporarily unavailable.')} onRetry={() => q.refetch()} />
-          : err?.status === 400 ? <EmptyState icon="alert" title="Check your search" message={err.message} action={<Link to="/travel" className="tv-btn">Edit search</Link>} />
+          : err?.status === 400 ? <EmptyState icon="alert" title={tr('s.check_your_search')} message={err.message} action={<Link to="/travel" className="tv-btn">{tr('s.edit_search')}</Link>} />
             : <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : !first ? (
         <div className="tv-list">{[0, 1, 2].map((i) => <Skeleton key={i} height={190} radius={22} />)}</div>
       ) : (
         <div className="tv-layout">
-          <aside className="tv-side" aria-label="Filters">{filterPanel}</aside>
+          <aside className="tv-side" aria-label={tr('s.filters')}>{filterPanel}</aside>
           <div className="tv-main">
             {first.strip.length > 0 && (
-              <div className="tv-strip" role="list" aria-label="Best options">
+              <div className="tv-strip" role="list" aria-label={tr('s.best_options')}>
                 {first.strip.map((x) => (
                   <Link key={x.key} role="listitem" to={detailTo(results.find((r) => r.id === x.id) ?? first.results[0]!)} className={`tv-strip__item tv-strip__item--${x.key}`}
                     onClick={(e) => { if (!results.find((r) => r.id === x.id)) e.preventDefault(); }}>
@@ -140,21 +141,21 @@ export function TravelSearchPage() {
             <div className="tv-tools">
               <span className="small tv-muted" aria-live="polite">{first.count} of {first.total} {modeOf(s.mode).noun}</span>
               <button type="button" className="tv-ghostbtn tv-only-mobile" onClick={() => setFiltersOpen(true)}><Icon name="filter" size={16} /> Filters{activeCount ? ` (${activeCount})` : ''}</button>
-              <label className="tv-sort"><span className="sr-only">Sort</span><Icon name="sort" size={16} />
+              <label className="tv-sort"><span className="sr-only">{tr('s.sort')}</span><Icon name="sort" size={16} />
                 <select value={sp.get('sort') ?? 'recommended'} onChange={(e) => setParam('sort', e.target.value === 'recommended' ? null : e.target.value)}>
                   {sortOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select></label>
               {status === 'authenticated' && <>
                 <button type="button" className="tv-ghostbtn" aria-pressed={!!first.savedRouteId} onClick={() => saveRoute.mutate()} disabled={saveRoute.isPending}>
                   <Icon name="heart" size={16} /> {first.savedRouteId ? 'Saved route' : 'Save route'}</button>
-                <button type="button" className="tv-ghostbtn" onClick={() => follow.mutate()} disabled={follow.isPending}><Icon name="bell" size={16} /> Fare alert</button>
+                <button type="button" className="tv-ghostbtn" onClick={() => follow.mutate()} disabled={follow.isPending}><Icon name="bell" size={16} /> {tr('s.fare_alert')}</button>
               </>}
             </div>
             {results.length === 0 ? (
               <EmptyState icon="search" title={first.total ? 'No journeys match these filters' : 'No journeys found'}
                 message={first.total ? 'Clear a filter to see more.' : 'Try another date, a nearby station or airport, or a different transport type.'}
                 action={<div className="tv-alts">
-                  {first.total > 0 && <Button variant="secondary" onClick={() => setSp(new URLSearchParams(searchQs(s, { prefs: '1' })), { replace: true })}>Clear filters</Button>}
+                  {first.total > 0 && <Button variant="secondary" onClick={() => setSp(new URLSearchParams(searchQs(s, { prefs: '1' })), { replace: true })}>{tr('s.clear_filters')}</Button>}
                   {first.alternatives.map((a) => <Button key={a.mode} variant="secondary" onClick={() => setSearch({ mode: a.mode, travelClass: '' })}>
                     {a.count} {modeOf(a.mode).noun}{a.lowest ? ` from ${formatMoney(a.lowest)}` : ''}</Button>)}
                 </div>} />
@@ -164,7 +165,7 @@ export function TravelSearchPage() {
                   <JourneyCard key={o.id} o={o} to={detailTo(o)} compare={picked.includes(o.id)}
                     onCompare={() => setPicked((p) => (p.includes(o.id) ? p.filter((x) => x !== o.id) : p.length >= 3 ? p : [...p, o.id]))} />
                 ))}
-                {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>Show more</Button>}
+                {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>{tr('s.show_more')}</Button>}
               </div>
             )}
             <p className="small tv-muted">{first.fareNote}</p>
@@ -173,14 +174,14 @@ export function TravelSearchPage() {
       )}
 
       {picked.length > 0 && (
-        <div className="tv-tray" role="region" aria-label="Compare">
+        <div className="tv-tray" role="region" aria-label={tr('s.compare')}>
           <span className="small">{picked.length} selected{picked.length < 2 ? ' · pick at least 2' : ''}</span>
-          <button type="button" className="tv-link small" onClick={() => setPicked([])}>Clear</button>
+          <button type="button" className="tv-link small" onClick={() => setPicked([])}>{tr('s.clear')}</button>
           <Button size="sm" disabled={picked.length < 2} onClick={() => nav(`/travel/compare?ids=${picked.join(',')}&${searchQs(s)}`)}>Compare {picked.length}</Button>
         </div>
       )}
 
-      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label="Filters">
+      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label={tr('s.filters')}>
         <div className="tv-sheet">{filterPanel}<Button block onClick={() => setFiltersOpen(false)}>Show {first?.count ?? ''} results</Button></div>
       </Sheet>
       <EditSheet open={editOpen} onClose={() => setEditOpen(false)} s={s} first={first} onSearch={(patch) => { setEditOpen(false); setSearch(patch); }} />
@@ -202,8 +203,8 @@ function FilterPanel({ s, f, sp, toggle, setParam, onReset }: {
   );
   return (
     <div className="tv-filters">
-      <div className="tv-filters__head"><h2 className="tv-h3">Filters</h2><button type="button" className="tv-link small" onClick={onReset}>Reset</button></div>
-      <Group title="Budget per person">
+      <div className="tv-filters__head"><h2 className="tv-h3">{tr('s.filters')}</h2><button type="button" className="tv-link small" onClick={onReset}>{tr('s.reset')}</button></div>
+      <Group title={tr('s.budget_per_person')}>
         <div className="tv-row2">
           <label className="tv-mini"><span className="small">Min ₹</span><input inputMode="numeric" defaultValue={sp.get('min_price') ?? ''} placeholder={f.price.min ? String(Math.floor(Number(f.price.min))) : ''}
             onBlur={(e) => setParam('min_price', e.target.value.replace(/\D/g, '') || null)} /></label>
@@ -211,26 +212,26 @@ function FilterPanel({ s, f, sp, toggle, setParam, onReset }: {
             onBlur={(e) => setParam('max_price', e.target.value.replace(/\D/g, '') || null)} /></label>
         </div>
       </Group>
-      {s.mode === 'bus' && <Group title="Bus type">{BUS_TYPES.map(([v, l]) => box('bus_type', v, l))}</Group>}
-      {s.mode === 'flight' && <Group title="Stops">{[['0', 'Non-stop'], ['1', '1 stop'], ['2', '2+ stops']].map(([v, l]) => box('stops', v!, l!))}</Group>}
-      {s.mode === 'train' && (f.trainTypes?.length ?? 0) > 0 && <Group title="Train type">{f.trainTypes!.map((t) => box('train_type', t, t))}</Group>}
-      <Group title="Departure">{f.departure.map((d) => box('departure', d.code, d.label))}</Group>
-      <Group title="Arrival">{f.departure.map((d) => box('arrival', d.code, d.label))}</Group>
-      {s.mode === 'bus' && (f.boarding?.length ?? 0) > 0 && <Group title="Boarding point">{f.boarding!.map((p) => box('boarding', p.id, p.name))}</Group>}
-      {s.mode === 'bus' && (f.dropping?.length ?? 0) > 0 && <Group title="Dropping point">{f.dropping!.map((p) => box('dropping', p.id, p.name))}</Group>}
+      {s.mode === 'bus' && <Group title={tr('s.bus_type')}>{BUS_TYPES.map(([v, l]) => box('bus_type', v, l))}</Group>}
+      {s.mode === 'flight' && <Group title={tr('s.stops')}>{[['0', 'Non-stop'], ['1', '1 stop'], ['2', '2+ stops']].map(([v, l]) => box('stops', v!, l!))}</Group>}
+      {s.mode === 'train' && (f.trainTypes?.length ?? 0) > 0 && <Group title={tr('s.train_type')}>{f.trainTypes!.map((t) => box('train_type', t, t))}</Group>}
+      <Group title={tr('s.departure')}>{f.departure.map((d) => box('departure', d.code, d.label))}</Group>
+      <Group title={tr('s.arrival')}>{f.departure.map((d) => box('arrival', d.code, d.label))}</Group>
+      {s.mode === 'bus' && (f.boarding?.length ?? 0) > 0 && <Group title={tr('s.boarding_point')}>{f.boarding!.map((p) => box('boarding', p.id, p.name))}</Group>}
+      {s.mode === 'bus' && (f.dropping?.length ?? 0) > 0 && <Group title={tr('s.dropping_point')}>{f.dropping!.map((p) => box('dropping', p.id, p.name))}</Group>}
       {f.operators.length > 1 && <Group title={s.mode === 'flight' ? 'Airlines' : s.mode === 'train' ? 'Rail operator' : 'Operators'}>{f.operators.map((o) => box('operators', o.id, o.name))}</Group>}
-      {f.amenities.length > 0 && <Group title="Amenities">{f.amenities.map((a) => box('amenities', a, a))}</Group>}
-      <Group title="Cancellation">{CANCEL.filter(([v]) => f.cancellation.includes(v!)).map(([v, l]) => box('cancellation', v!, l))}</Group>
+      {f.amenities.length > 0 && <Group title={tr('s.amenities')}>{f.amenities.map((a) => box('amenities', a, a))}</Group>}
+      <Group title={tr('s.cancellation')}>{CANCEL.filter(([v]) => f.cancellation.includes(v!)).map(([v, l]) => box('cancellation', v!, l))}</Group>
       {s.mode !== 'train' && (
-        <Group title="Rating">{[['4', '4.0+'], ['3.5', '3.5+']].map(([v, l]) => (
+        <Group title={tr('s.rating')}>{[['4', '4.0+'], ['3.5', '3.5+']].map(([v, l]) => (
           <label key={v} className="tv-check"><input type="radio" name="rating" checked={sp.get('min_rating') === v} onChange={() => setParam('min_rating', v!)} /> {l} (verified trips)</label>
-        ))}{sp.get('min_rating') && <button type="button" className="tv-link small" onClick={() => setParam('min_rating', null)}>Any rating</button>}</Group>
+        ))}{sp.get('min_rating') && <button type="button" className="tv-link small" onClick={() => setParam('min_rating', null)}>{tr('s.any_rating')}</button>}</Group>
       )}
-      <Group title="More">
+      <Group title={tr('s.more')}>
         <label className="tv-check"><input type="checkbox" checked={sp.get('available_only') === '1'} onChange={(e) => setParam('available_only', e.target.checked ? '1' : null)} /> {s.mode === 'train' ? 'Bookable now (incl. RAC / waitlist)' : 'Seats available'}</label>
-        {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('refundable') === '1'} onChange={(e) => setParam('refundable', e.target.checked ? '1' : null)} /> Refundable fares</label>}
-        {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('checked_bag') === '1'} onChange={(e) => setParam('checked_bag', e.target.checked ? '1' : null)} /> Checked baggage included</label>}
-        <label className="tv-mini"><span className="small">Max duration (hours)</span><input inputMode="numeric" defaultValue={sp.get('max_duration') ?? ''} onBlur={(e) => setParam('max_duration', e.target.value.replace(/\D/g, '') || null)} /></label>
+        {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('refundable') === '1'} onChange={(e) => setParam('refundable', e.target.checked ? '1' : null)} /> {tr('s.refundable_fares')}</label>}
+        {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('checked_bag') === '1'} onChange={(e) => setParam('checked_bag', e.target.checked ? '1' : null)} /> {tr('s.checked_baggage_included')}</label>}
+        <label className="tv-mini"><span className="small">{tr('s.max_duration_hours')}</span><input inputMode="numeric" defaultValue={sp.get('max_duration') ?? ''} onBlur={(e) => setParam('max_duration', e.target.value.replace(/\D/g, '') || null)} /></label>
       </Group>
     </div>
   );
@@ -246,13 +247,13 @@ function EditSheet({ open, onClose, s, first, onSearch }: {
   const [pax, setPax] = useState({ adults: s.adults, children: s.children, infants: s.infants });
   const [error, setError] = useState('');
   return (
-    <Sheet open={open} onClose={onClose} label="Edit search">
+    <Sheet open={open} onClose={onClose} label={tr('s.edit_search')}>
       <div className="tv-sheet">
-        <h2>Edit search</h2>
-        <PlaceField label="From" mode={s.mode} value={from ?? first?.query.origin ?? null} onPick={setFrom} />
-        <button type="button" className="tv-link small" onClick={() => { const f = from ?? first?.query.origin ?? null; setFrom(to ?? first?.query.destination ?? null); setTo(f); }}><Icon name="swap" size={14} /> Swap</button>
-        <PlaceField label="To" mode={s.mode} value={to ?? first?.query.destination ?? null} onPick={setTo} />
-        <label className="tv-field"><span className="tv-field__label">Date</span><input className="tv-field__input" type="date" min={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+        <h2>{tr('s.edit_search')}</h2>
+        <PlaceField label={tr('s.from')} mode={s.mode} value={from ?? first?.query.origin ?? null} onPick={setFrom} />
+        <button type="button" className="tv-link small" onClick={() => { const f = from ?? first?.query.origin ?? null; setFrom(to ?? first?.query.destination ?? null); setTo(f); }}><Icon name="swap" size={14} /> {tr('s.swap')}</button>
+        <PlaceField label={tr('s.to')} mode={s.mode} value={to ?? first?.query.destination ?? null} onPick={setTo} />
+        <label className="tv-field"><span className="tv-field__label">{tr('s.date')}</span><input className="tv-field__input" type="date" min={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
         <PaxPicker mode={s.mode} value={pax} max={s.mode === 'flight' ? 9 : 6} onChange={setPax} />
         {error && <p className="tv-error small" role="alert">{error}</p>}
         <Button block onClick={() => {
@@ -260,7 +261,7 @@ function EditSheet({ open, onClose, s, first, onSearch }: {
           if (!o || !d) return setError('Choose From and To.');
           if (o.citySlug === d.citySlug) return setError('From and To can’t be the same city.');
           onSearch({ origin: o.slug, destination: d.slug, date, ...pax });
-        }}>Search</Button>
+        }}>{tr('s.search')}</Button>
       </div>
     </Sheet>
   );

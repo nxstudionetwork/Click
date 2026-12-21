@@ -12,7 +12,7 @@ import { GlobalSearch } from '../shell/GlobalSearch';
 import { ProfileButton } from '../shell/ProfileButton';
 import { Icon, type IconName } from '../ui';
 import { Logo } from './Logo';
-import { useT } from '../../i18n';
+import { useT, tr } from '../../i18n';
 import type { Key } from '../../i18n/en';
 
 /**
@@ -70,10 +70,10 @@ export function AppShell() {
   return (
     <ThemeOverride.Provider value={setOverride}>
       <div className="shell" data-theme={theme}>
-        <a href="#main" className="skip-link">Skip to content</a>
+        <a href="#main" className="skip-link">{tr('s.skip_to_content')}</a>
         <header className="header" ref={headerRef}>
           <div className="header__bar">
-            <Link to="/" aria-label="Click. home" className="header__logo"><Logo /></Link>
+            <Link to="/" aria-label={tr('s.click_home')} className="header__logo"><Logo /></Link>
             {showLocation && <div className="header__location"><LocationSelector /></div>}
             {showSearch ? <div className="header__search"><GlobalSearch /></div> : <div className="header__spacer" />}
             <div className="header__actions">
@@ -91,7 +91,7 @@ export function AppShell() {
           </div>
           {showLocation && <div className="header__mobile-location"><LocationSelector compact /></div>}
           {showSearch && <div className="header__mobile-search"><GlobalSearch compact /></div>}
-          <nav className="header__nav" aria-label="Primary">
+          <nav className="header__nav" aria-label={tr('nav.primary')}>
             {PRIMARY.map((n) => n.sheet ? (
               <button key={n.to} type="button" data-theme={n.theme} className={exploreOpen || pathname === n.to ? 'active' : ''}
                 aria-haspopup="dialog" aria-expanded={exploreOpen} onClick={openExplore}><Icon name={n.icon} size={18} />{t(n.label)}</button>
@@ -109,7 +109,7 @@ export function AppShell() {
         </main>
 
         <BuzzEntry />
-        <nav className="bottom-nav" aria-label="Primary">
+        <nav className="bottom-nav" aria-label={tr('nav.primary')}>
           {PRIMARY.map((n) => n.sheet ? (
             <button key={n.to} type="button" data-theme={n.theme} className={`bottom-nav__item ${exploreOpen || pathname === n.to ? 'active' : ''}`}
               aria-haspopup="dialog" aria-expanded={exploreOpen} onClick={openExplore}>
@@ -145,7 +145,7 @@ function useOnline() {
 /** Shown inside the shell while a page's code loads (header and navigation stay put). */
 function PageLoading() {
   return (
-    <div className="page-loading" role="status" aria-label="Loading">
+    <div className="page-loading" role="status" aria-label={tr('s.loading')}>
       <div className="skeleton" style={{ height: 180, borderRadius: 24 }} />
       <div className="skeleton" style={{ height: 96, borderRadius: 20 }} />
       <div className="skeleton" style={{ height: 96, borderRadius: 20 }} />

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -94,25 +95,25 @@ export function ParcelPage() {
       <header className="pc-hero">
         <div className="pc-hero__text">
           <span className="pc-kicker">Click. Parcel</span>
-          <h1>Parcel<span>.</span></h1>
-          <p>Send it. Track it. Delivered.</p>
+          <h1>{tr('s.parcel')}<span>.</span></h1>
+          <p>{tr('s.send_it_track_it_delivered')}</p>
           <div className="pc-hero__cta">
-            <Button onClick={() => { d.setMode('send'); goMission(); }}>Send a parcel</Button>
+            <Button onClick={() => { d.setMode('send'); goMission(); }}>{tr('s.send_a_parcel')}</Button>
             {now && <Link to={`/parcels/${now.id}`} className="btn btn--outline">Track {now.number}</Link>}
           </div>
         </div>
         <div className="pc-hero__route">
           <RouteGlyph />
-          <div className="pc-hero__labels"><span>Pickup</span><span>Transit</span><span>Drop</span></div>
+          <div className="pc-hero__labels"><span>{tr('s.pickup')}</span><span>{tr('s.transit')}</span><span>{tr('s.drop')}</span></div>
           <p className="small muted">PIN-verified pickup and delivery · status from your partner’s confirmed steps</p>
         </div>
       </header>
 
       <div className="pc-where">
         <LocationNote verb="Your location:" />
-        {cov?.checked && !cov.available && <p className="pc-note pc-note--warn" role="status"><Icon name="alert" size={14} /> Click. Parcel doesn’t deliver around this location yet.</p>}
+        {cov?.checked && !cov.available && <p className="pc-note pc-note--warn" role="status"><Icon name="alert" size={14} /> {tr('s.click_parcel_doesn_t_deliver_around')}</p>}
         {cov?.checked && cov.available && <p className="pc-note"><Icon name="check" size={14} /> Click. Parcel operates in {cov.area}.</p>}
-        {authed && !point && addresses.length > 0 && <p className="pc-note"><Icon name="pin" size={14} /> Your selected address has no map pin; choose pickup and drop below.</p>}
+        {authed && !point && addresses.length > 0 && <p className="pc-note"><Icon name="pin" size={14} /> {tr('s.your_selected_address_has_no_map_pin_2fff')}</p>}
       </div>
 
       {now && (
@@ -122,7 +123,7 @@ export function ParcelPage() {
           <div className="pc-active__foot small">
             <span><Icon name={vehicleIcon(now.vehicle.code)} size={14} /> {now.service.name} · {now.vehicle.name}</span>
             {now.deliverBy && <span>By {when(now.deliverBy)} (estimated)</span>}
-            <span className="pc-active__go">Track <Icon name="right" size={14} /></span>
+            <span className="pc-active__go">{tr('s.track')} <Icon name="right" size={14} /></span>
           </div>
         </Link>
       )}
@@ -133,43 +134,43 @@ export function ParcelPage() {
         )}
       </div>
 
-      <nav className="pc-quick" aria-label="Quick actions">
+      <nav className="pc-quick" aria-label={tr('explore.quick')}>
         {quick.map((a) => <button key={a.label} type="button" className="pc-quick__btn" onClick={a.run}><span><Icon name={a.icon} size={20} /></span>{a.label}</button>)}
       </nav>
 
       <div className="pc-grid">
-        <Panel title="Track a parcel" kicker="Tracking" id="pc-track">
+        <Panel title={tr('s.track_a_parcel')} kicker="Tracking" id="pc-track">
           <form className="pc-trackform" onSubmit={(e) => { e.preventDefault(); if (trackRef.trim()) track.mutate(); }}>
-            <label className="sr-only" htmlFor="pc-track-input">Parcel ID</label>
+            <label className="sr-only" htmlFor="pc-track-input">{tr('s.parcel_id')}</label>
             <input id="pc-track-input" value={trackRef} onChange={(e) => setTrackRef(e.target.value.toUpperCase())} placeholder="PCL-XXXXXXXX" maxLength={16} autoCapitalize="characters" />
-            <Button type="submit" size="sm" loading={track.isPending} disabled={!authed || !trackRef.trim()}>Track</Button>
+            <Button type="submit" size="sm" loading={track.isPending} disabled={!authed || !trackRef.trim()}>{tr('s.track')}</Button>
           </form>
           <p className="small muted">{authed ? 'Parcels in your account. Someone shared a link with you? Open the link directly.' : 'Sign in to track your parcels.'}</p>
         </Panel>
 
-        <Panel title="Recent parcels" kicker="History" id="pc-recent" aside={past.data?.results.length ? <Link to="/parcels/history" className="pc-more">All</Link> : undefined}>
-          {!authed ? <p className="small muted">Sign in to see your parcels.</p> : past.isPending ? <Skeleton height={120} /> : past.isError ? <ErrorState error={past.error} onRetry={() => past.refetch()} />
-            : past.data.results.length === 0 ? <p className="small muted">No recent deliveries.</p> : (
+        <Panel title={tr('s.recent_parcels')} kicker="History" id="pc-recent" aside={past.data?.results.length ? <Link to="/parcels/history" className="pc-more">{tr('notif.all')}</Link> : undefined}>
+          {!authed ? <p className="small muted">{tr('s.sign_in_to_see_your_parcels')}</p> : past.isPending ? <Skeleton height={120} /> : past.isError ? <ErrorState error={past.error} onRetry={() => past.refetch()} />
+            : past.data.results.length === 0 ? <p className="small muted">{tr('s.no_recent_deliveries')}</p> : (
               <div className="pc-rows">
                 {past.data.results.slice(0, 4).map((p) => (
                   <ParcelRow key={p.id} p={p} actions={<>
-                    <Link to={`/parcels/${p.id}`} className="btn btn--ghost btn--sm">View</Link>
-                    <button type="button" className="btn btn--outline btn--sm" onClick={() => void startRepeat(p.id)}>Repeat</button>
+                    <Link to={`/parcels/${p.id}`} className="btn btn--ghost btn--sm">{tr('s.view')}</Link>
+                    <button type="button" className="btn btn--outline btn--sm" onClick={() => void startRepeat(p.id)}>{tr('s.repeat')}</button>
                   </>} />
                 ))}
               </div>
             )}
         </Panel>
 
-        <Panel title="Saved recipients" kicker="People" id="pc-recips">
-          {!authed ? <p className="small muted">Sign in to use saved recipients.</p> : recipients.isPending ? <Skeleton height={80} />
+        <Panel title={tr('s.saved_recipients')} kicker="People" id="pc-recips">
+          {!authed ? <p className="small muted">{tr('s.sign_in_to_use_saved_recipients')}</p> : recipients.isPending ? <Skeleton height={80} />
             : (recipients.data ?? []).length === 0 ? <p className="small muted">No saved recipients. Tick “Save this recipient” when you book.</p> : (
               <ul className="pc-people">
                 {recipients.data!.map((r) => (
                   <li key={r.id}>
                     <span className="pc-people__av" aria-hidden="true">{r.name.slice(0, 1)}</span>
                     <span className="pc-people__txt"><strong>{r.label || r.name}</strong><span className="small muted">{r.name} · ••••• {r.phone.replace(/\D/g, '').slice(-4)}</span></span>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setMode('send'); d.applyRecipient(r); goMission(); }}>Use</button>
+                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setMode('send'); d.applyRecipient(r); goMission(); }}>{tr('s.use')}</button>
                     <button type="button" className="icon-btn" aria-label={`Edit ${r.name}`} onClick={() => setEditing(r)}><Icon name="edit" size={16} /></button>
                     <button type="button" className="icon-btn" aria-label={`Remove ${r.name}`}
                       onClick={async () => { if (await confirm({ title: `Remove ${r.name}?`, confirmLabel: 'Remove', danger: true })) removeRecipient.mutate(r.id); }}><Icon name="close" size={16} /></button>
@@ -179,8 +180,8 @@ export function ParcelPage() {
             )}
         </Panel>
 
-        <Panel title="Saved places" kicker="Addresses" id="pc-places" aside={<Link to="/account/addresses" className="pc-more">Manage</Link>}>
-          {!authed ? <p className="small muted">Sign in to use your saved addresses.</p> : addresses.length === 0 ? <p className="small muted">No saved addresses yet.</p> : (
+        <Panel title={tr('s.saved_places')} kicker="Addresses" id="pc-places" aside={<Link to="/account/addresses" className="pc-more">{tr('s.manage')}</Link>}>
+          {!authed ? <p className="small muted">{tr('s.sign_in_to_use_your_saved_addresses')}</p> : addresses.length === 0 ? <p className="small muted">{tr('s.no_saved_addresses_yet')}</p> : (
             <ul className="pc-places">
               {addresses.map((a) => {
                 const spot = a.latitude && a.longitude ? { label: a.label.charAt(0).toUpperCase() + a.label.slice(1), address: [a.line1, a.line2, a.city].filter(Boolean).join(', '), lat: Number(a.latitude), lng: Number(a.longitude) } : null;
@@ -189,9 +190,9 @@ export function ParcelPage() {
                     <Icon name={a.label === 'work' ? 'briefcase' : a.label === 'home' ? 'home' : 'pin'} size={16} />
                     <span className="pc-people__txt"><strong style={{ textTransform: 'capitalize' }}>{a.label}</strong><span className="small muted">{a.line2 || a.city}</span></span>
                     {spot ? <>
-                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setPickup(spot); goMission(); }}>Pickup</button>
-                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setDrop(spot); goMission(); }}>Drop</button>
-                    </> : <span className="small muted">No map pin</span>}
+                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setPickup(spot); goMission(); }}>{tr('s.pickup')}</button>
+                      <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setDrop(spot); goMission(); }}>{tr('s.drop')}</button>
+                    </> : <span className="small muted">{tr('s.no_map_pin')}</span>}
                   </li>
                 );
               })}
@@ -201,7 +202,7 @@ export function ParcelPage() {
       </div>
 
       {options.data && options.data.services.length > 0 && (
-        <Panel title="Delivery options" kicker="Services" id="pc-svcs">
+        <Panel title={tr('s.delivery_options')} kicker="Services" id="pc-svcs">
           <div className="pc-svcgrid">
             {options.data.services.map((s) => (
               <div key={s.code} className={`pc-svccard pc-svc--${s.code}`}>
@@ -210,42 +211,42 @@ export function ParcelPage() {
               </div>
             ))}
             {options.data.vehicles.some((v) => Number(v.capacity.maxKg) >= 100) && (
-              <div className="pc-svccard pc-svc--large"><strong>Large goods</strong>
+              <div className="pc-svccard pc-svc--large"><strong>{tr('s.large_goods')}</strong>
                 <span className="small">{options.data.vehicles.filter((v) => Number(v.capacity.maxKg) >= 100).map((v) => `${v.name} up to ${v.capacity.maxKg} kg`).join(' · ')}</span></div>
             )}
           </div>
         </Panel>
       )}
 
-      <Panel title="Sending often?" kicker="Frequent senders" id="pc-often">
+      <Panel title={tr('s.sending_often')} kicker="Frequent senders" id="pc-often">
         <div className="pc-often">
           <button type="button" className="pc-oftencard" onClick={() => (lastDone ? void startRepeat(lastDone.id) : toast('Repeat appears after your first delivered parcel.'))}>
-            <Icon name="history" size={20} /><strong>Repeat a delivery</strong><span className="small muted">Same route and package, re-quoted</span></button>
+            <Icon name="history" size={20} /><strong>{tr('s.repeat_a_delivery')}</strong><span className="small muted">{tr('s.same_route_and_package_re_quoted')}</span></button>
           <button type="button" className="pc-oftencard" onClick={() => { d.setMode('send'); goMission(); }}>
-            <Icon name="parcel" size={20} /><strong>Multiple drops</strong><span className="small muted">Add up to 3 stops on one trip (where the service allows)</span></button>
+            <Icon name="parcel" size={20} /><strong>{tr('s.multiple_drops')}</strong><span className="small muted">{tr('s.add_up_to_3_stops_on_one_trip_where')}</span></button>
           <Link to="/help/new?category=delivery&subject=Business%20%2F%20bulk%20parcel%20deliveries" className="pc-oftencard">
-            <Icon name="briefcase" size={20} /><strong>Business &amp; bulk</strong><span className="small muted">Business accounts aren’t available yet. Tell us your volumes and we’ll get in touch.</span></Link>
+            <Icon name="briefcase" size={20} /><strong>{tr('s.business_amp_bulk')}</strong><span className="small muted">{tr('s.business_accounts_aren_t_available_y')}</span></Link>
         </div>
       </Panel>
 
-      <Panel title="Need help with a parcel?" kicker="Support" id="pc-help">
-        <p className="small muted">Open the parcel and choose Get help: delayed parcel, pickup issue, recipient unavailable, wrong address, damaged or missing parcel, payment or cancellation.</p>
-        <Link to="/help" className="btn btn--outline btn--sm">Help &amp; Support</Link>
+      <Panel title={tr('s.need_help_with_a_parcel')} kicker="Support" id="pc-help">
+        <p className="small muted">{tr('s.open_the_parcel_and_choose_get_help')}</p>
+        <Link to="/help" className="btn btn--outline btn--sm">{tr('s.help_amp_support')}</Link>
       </Panel>
 
-      <Sheet open={!!editing} onClose={() => setEditing(null)} label="Edit recipient">
+      <Sheet open={!!editing} onClose={() => setEditing(null)} label={tr('s.edit_recipient')}>
         {editing && (
           <form className="pc-review" onSubmit={(e) => { e.preventDefault(); if (PHONE.test(editing.phone.trim())) saveRecipient.mutate(editing); }}>
-            <h2>Edit recipient</h2>
+            <h2>{tr('s.edit_recipient')}</h2>
             {(['label', 'name', 'phone', 'altPhone', 'instructions'] as const).map((k) => (
               <label key={k} className="pc-field pc-field--wide"><span>{{ label: 'Place name', name: 'Name', phone: 'Phone', altPhone: 'Alternate phone', instructions: 'Instructions' }[k]}</span>
                 <input value={editing[k] ?? ''} onChange={(e) => setEditing({ ...editing, [k]: e.target.value })} aria-invalid={k === 'phone' && !PHONE.test(editing.phone.trim())} /></label>
             ))}
-            <Button type="submit" block loading={saveRecipient.isPending}>Save</Button>
+            <Button type="submit" block loading={saveRecipient.isPending}>{tr('common.save')}</Button>
           </form>
         )}
       </Sheet>
-      {!authed && status !== 'loading' && <EmptyState icon="parcel" title="Sign in to book" message="You can plan a delivery and see estimates after signing in." action={<Link to="/login?next=/parcels" className="btn btn--primary">Sign in</Link>} />}
+      {!authed && status !== 'loading' && <EmptyState icon="parcel" title={tr('s.sign_in_to_book')} message={tr('s.you_can_plan_a_delivery_and_see_esti')} action={<Link to="/login?next=/parcels" className="btn btn--primary">{tr('common.signIn')}</Link>} />}
     </div>
   );
 }

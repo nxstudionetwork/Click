@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type Cart } from '@click/api';
 import { Button, Icon, useToast } from '../../components/ui';
@@ -36,9 +37,9 @@ export function OfferPicker({ cart }: { cart: Cart }) {
               <span>{on ? `Applied · you save ${formatMoney(cart.totals.discount, currency)}` : o.problem ?? (o.saving ? `Save ${formatMoney(o.saving, currency)} on this order` : o.description)}</span>
             </span>
             {on ? (
-              <Button size="sm" variant="ghost" loading={remove.isPending} onClick={() => remove.mutate()}>Remove</Button>
+              <Button size="sm" variant="ghost" loading={remove.isPending} onClick={() => remove.mutate()}>{tr('s.remove')}</Button>
             ) : (
-              <Button size="sm" variant="secondary" disabled={!!o.problem} loading={apply.isPending && apply.variables === o.id} onClick={() => apply.mutate(o.id)}>Apply</Button>
+              <Button size="sm" variant="secondary" disabled={!!o.problem} loading={apply.isPending && apply.variables === o.id} onClick={() => apply.mutate(o.id)}>{tr('s.apply')}</Button>
             )}
           </div>
         );

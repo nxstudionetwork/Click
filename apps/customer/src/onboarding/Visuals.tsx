@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/ui';
 import { SLIDES, slideSrc, slideSrcSet } from './slides';
@@ -16,7 +17,7 @@ export function VisualCarousel({ compact = false }: { compact?: boolean }) {
   }, [paused]);
   const s = SLIDES[i]!;
   return (
-    <section className={`visual ${compact ? 'visual--compact' : ''}`} aria-roledescription="carousel" aria-label="What you can do on Click"
+    <section className={`visual ${compact ? 'visual--compact' : ''}`} aria-roledescription="carousel" aria-label={tr('s.what_you_can_do_on_click')}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {SLIDES.map((sl, idx) => (
         <div key={sl.key} className={`visual__slide ${idx === i ? 'is-active' : ''}`} style={{ background: sl.tint }} aria-hidden={idx !== i}>
@@ -31,7 +32,7 @@ export function VisualCarousel({ compact = false }: { compact?: boolean }) {
         <span className="icon3d" data-tile={s.tile}><Icon name={s.icon} size={compact ? 20 : 24} /></span>
         <span><strong>{s.title}</strong><span>{s.caption}</span></span>
       </div>
-      <div className="visual__dots" role="tablist" aria-label="Choose slide">
+      <div className="visual__dots" role="tablist" aria-label={tr('s.choose_slide')}>
         {SLIDES.map((sl, idx) => (
           <button key={sl.key} role="tab" aria-selected={idx === i} aria-label={sl.title} onClick={() => { setI(idx); setPaused(true); }} />
         ))}

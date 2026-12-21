@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { GroceryBadge, GroceryCategoryChip, GroceryListing, GroceryStoreCard, GroceryStoreStatus } from '@click/api';
@@ -44,13 +45,13 @@ export function AddControl({ l, compact = false }: { l: GroceryListing; compact?
   const { lines } = useBasketLines();
   const { addListing, setQuantity, busy } = useBasketActions();
   const line = lines.get(l.id);
-  if (!l.inStock) return <span className="gr-oos">Out of stock</span>;
-  if (!l.orderable) return <span className="gr-oos">Store not taking orders</span>;
+  if (!l.inStock) return <span className="gr-oos">{tr('s.out_of_stock')}</span>;
+  if (!l.orderable) return <span className="gr-oos">{tr('s.store_not_taking_orders')}</span>;
   if (!line) {
     return (
       <button type="button" className={`gr-add${compact ? ' gr-add--compact' : ''}`} disabled={busy}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); void addListing(l); }} aria-label={`Add ${l.name} ${l.size}`}>
-        <Icon name="plus" size={16} /> Add
+        <Icon name="plus" size={16} /> {tr('s.add')}
       </button>
     );
   }
@@ -81,7 +82,7 @@ export function ProductCard({ l, showStore = true }: { l: GroceryListing; showSt
     <Link to={`/groceries/p/${l.id}`} className={`gr-card${l.inStock ? '' : ' gr-card--oos'}`}>
       <div className="gr-card__media">
         <GroceryImage l={l} />
-        {l.freshToday && <span className="gr-flag">Fresh today</span>}
+        {l.freshToday && <span className="gr-flag">{tr('s.fresh_today')}</span>}
         {!l.freshToday && l.discountPercent ? <span className="gr-flag gr-flag--deal">{l.discountPercent}% off</span> : null}
       </div>
       <div className="gr-card__body">
@@ -128,7 +129,7 @@ export function StoreCard({ s, wide = false }: { s: GroceryStoreCard; wide?: boo
 export function CategoryRail({ cats, active, to }: { cats: GroceryCategoryChip[]; active?: string; to: (slug: string) => string }) {
   if (!cats.length) return null;
   return (
-    <nav className="gr-cats" aria-label="Categories">
+    <nav className="gr-cats" aria-label={tr('s.categories')}>
       {cats.map((c) => (
         <Link key={c.slug} to={to(c.slug)} className="gr-cat" aria-current={active === c.slug ? 'page' : undefined}>
           <span className="gr-cat__icon"><Icon name={categoryIcon(c.slug, c.icon)} size={22} /></span>
@@ -167,7 +168,7 @@ export function BasketBar() {
         <Link to="/groceries/basket">
           <span className="gr-bar__count">{cart.itemCount} item{cart.itemCount > 1 ? 's' : ''}{stores > 1 ? ` · ${stores} stores` : ''}</span>
           <strong>{formatMoney(cart.totals.subtotal)}</strong>
-          <span className="gr-bar__cta">View basket <Icon name="right" size={16} /></span>
+          <span className="gr-bar__cta">{tr('s.view_basket')} <Icon name="right" size={16} /></span>
         </Link>
       </div>
     </>

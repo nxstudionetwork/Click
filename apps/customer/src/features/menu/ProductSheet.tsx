@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import type { Product } from '@click/api';
 import { Button, DietMark, Icon, QuantityStepper, Sheet, SmartImage, TextArea } from '../../components/ui';
@@ -32,19 +33,19 @@ function Body({ product, currency, canOrder, busy, onClose, onAdd }: {
     <>
       <div style={{ position: 'relative' }}>
         <SmartImage src={product.imageUrl} alt={product.name} className="thumb" />
-        <button className="icon-btn icon-btn--glass" onClick={onClose} aria-label="Close" style={{ position: 'absolute', top: 8, right: 8 }}>
+        <button className="icon-btn icon-btn--glass" onClick={onClose} aria-label={tr('common.close')} style={{ position: 'absolute', top: 8, right: 8 }}>
           <Icon name="close" />
         </button>
       </div>
       <div className="stack" style={{ padding: 'var(--s-5)' }}>
         <div className="stack" style={{ gap: 6 }}>
-          <div className="row"><DietMark dietary={product.dietary} />{product.isFeatured && <span className="badge badge--brand">Popular</span>}</div>
+          <div className="row"><DietMark dietary={product.dietary} />{product.isFeatured && <span className="badge badge--brand">{tr('hp.popular')}</span>}</div>
           <h2>{product.name}</h2>
           <strong>{formatMoney(product.price, currency)}{product.optionGroups.length > 0 && <span className="muted small"> base price</span>}</strong>
           {product.description && <p className="muted">{product.description}</p>}
         </div>
         <OptionPicker product={product} currency={currency} selection={selection} />
-        <TextArea label="Note for the kitchen (optional)" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. less spicy" />
+        <TextArea label={tr('s.note_for_the_kitchen_optional')} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. less spicy" />
         {selection.missing.length > 0 && <p className="small" role="status" style={{ color: 'var(--c-theme-strong)' }}>Choose {selection.missing.join(' and ').toLowerCase()} to continue.</p>}
         <div className="spread">
           <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, n))} label={product.name} />

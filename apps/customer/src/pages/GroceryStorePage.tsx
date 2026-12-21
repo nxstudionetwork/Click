@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -38,7 +39,7 @@ export function GroceryStorePage() {
 
   if (store.isError) {
     return store.error instanceof ApiError && store.error.status === 404
-      ? <EmptyState icon="store" title="Store not found" message="It may have moved or is no longer on Click." action={<Link className="btn btn--outline" to="/groceries">Browse Groceries</Link>} />
+      ? <EmptyState icon="store" title={tr('s.store_not_found')} message={tr('s.it_may_have_moved_or_is_no_longer_on')} action={<Link className="btn btn--outline" to="/groceries">{tr('s.browse_groceries')}</Link>} />
       : <ErrorState error={store.error} onRetry={() => store.refetch()} />;
   }
   if (store.isPending) return <div className="gr-page" data-theme="grocery"><Skeleton height={220} radius={24} /><Skeleton height={60} /><Skeleton height={300} /></div>;
@@ -47,7 +48,7 @@ export function GroceryStorePage() {
 
   return (
     <div className="gr-page" data-theme="grocery">
-      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> Groceries</Link>
+      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> {tr('cart.svc.grocery')}</Link>
       <section className="gr-storehero">
         {s.coverUrl && <img className="gr-storehero__cover" src={s.coverUrl} alt="" />}
         <div className="gr-storehero__body">
@@ -64,7 +65,7 @@ export function GroceryStorePage() {
           <Badges badges={s.badges} />
           <div className="gr-storehero__facts">
             <StatusPill status={s.status} />
-            {s.rating ? <span><Icon name="star" size={14} /> {s.rating.average} ({s.rating.count} ratings)</span> : <span className="muted">No ratings yet</span>}
+            {s.rating ? <span><Icon name="star" size={14} /> {s.rating.average} ({s.rating.count} ratings)</span> : <span className="muted">{tr('s.no_ratings_yet')}</span>}
             {s.etaLabel && <span><Icon name="clock" size={14} /> {s.etaLabel}</span>}
             {s.distanceKm != null && <span><Icon name="pin" size={14} /> {s.distanceKm.toFixed(1)} km</span>}
             {s.minOrder && <span>Minimum order {formatMoney(s.minOrder, s.currency)}</span>}
@@ -73,10 +74,10 @@ export function GroceryStorePage() {
           {!s.deliverable && s.reason && <p className="small gr-note">{s.reason}</p>}
           {unavailable && (
             <div className="gr-callout" role="status">
-              <span>This store is currently unavailable.</span>
+              <span>{tr('s.this_store_is_currently_unavailable')}</span>
               <div className="row">
-                {status === 'authenticated' && (s.alertSet ? <span className="small muted">We’ll notify you.</span> : <button type="button" className="btn btn--sm btn--primary" onClick={() => notify.mutate()} disabled={notify.isPending}>Notify me</button>)}
-                <Link to="/groceries" className="btn btn--sm btn--outline">View other stores</Link>
+                {status === 'authenticated' && (s.alertSet ? <span className="small muted">{tr('s.we_ll_notify_you')}</span> : <button type="button" className="btn btn--sm btn--primary" onClick={() => notify.mutate()} disabled={notify.isPending}>{tr('s.notify_me')}</button>)}
+                <Link to="/groceries" className="btn btn--sm btn--outline">{tr('s.view_other_stores')}</Link>
               </div>
             </div>
           )}
@@ -84,7 +85,7 @@ export function GroceryStorePage() {
         </div>
       </section>
 
-      <div className="gr-modes" aria-label="Delivery options">
+      <div className="gr-modes" aria-label={tr('s.delivery_options')}>
         {s.deliveryOptions.map((o) => (
           <div key={o.mode} className={`gr-mode${o.available ? '' : ' gr-mode--off'}`}>
             <strong>{o.label}</strong>
@@ -108,15 +109,15 @@ export function GroceryStorePage() {
         <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat('')}>All ({s.productCount})</button>
         {s.categories.map((c) => <button key={c.slug} type="button" className="chip" aria-pressed={cat === c.slug} onClick={() => setCat(cat === c.slug ? '' : c.slug)}>{c.name} ({c.count})</button>)}
         <label className="gr-select">
-          <span className="sr-only">Sort</span>
+          <span className="sr-only">{tr('s.sort')}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="popular">Popular</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="new">New</option>
+            <option value="popular">{tr('hp.popular')}</option><option value="price_low">{tr('s.price_low_to_high')}</option><option value="price_high">{tr('s.price_high_to_low')}</option><option value="new">{tr('s.new')}</option>
           </select>
         </label>
       </div>
 
       {!cat && !debounced && s.popular.length > 0 && (
-        <Section title="Popular here" subtitle="Most ordered from this store."><Rail items={s.popular} showStore={false} /></Section>
+        <Section title={tr('s.popular_here')} subtitle={tr('s.most_ordered_from_this_store')}><Rail items={s.popular} showStore={false} /></Section>
       )}
 
       {products.isError ? <ErrorState error={products.error} onRetry={() => products.refetch()} /> : !products.data ? (
@@ -142,11 +143,11 @@ export function GroceryStorePage() {
         {s.policies && <p className="small muted">{s.policies}</p>}
         {s.reviews.length > 0 && (
           <div className="stack" style={{ gap: 6 }}>
-            <h3 className="gr-h3">What customers say</h3>
+            <h3 className="gr-h3">{tr('s.what_customers_say')}</h3>
             {s.reviews.map((r, i) => <p key={i} className="small"><Icon name="star" size={12} /> {r.rating} · “{r.comment}” — {r.author}</p>)}
           </div>
         )}
-        <Link to="/help" className="small">Help with an order from this store</Link>
+        <Link to="/help" className="small">{tr('s.help_with_an_order_from_this_store')}</Link>
       </section>
       <BasketBar />
     </div>

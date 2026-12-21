@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import type { StoreType } from '@click/api';
 import { Icon, type IconName } from '../../components/ui';
@@ -16,7 +17,7 @@ export const CART_SERVICES: { type: StoreType; label: string; icon: IconName; th
  */
 export function CartTabs({ active, current, count, onPick }: { active: StoreType; current: StoreType | null; count: number; onPick: (t: StoreType) => void }) {
   return (
-    <nav className="cart-tabs" aria-label="Carts by service">
+    <nav className="cart-tabs" aria-label={tr('s.carts_by_service')}>
       {CART_SERVICES.map((s) => {
         const mine = current === s.type;
         const body = <>

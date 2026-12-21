@@ -6,7 +6,7 @@ import { BackBar } from '../components/layout/BackBar';
 import { Button, ErrorState, Icon, Skeleton, useToast } from '../components/ui';
 import { notificationKeys } from '../features/notifications/hooks';
 import { groupByDay, iconFor, timeOf } from '../features/money/parts';
-import { useI18n } from '../i18n';
+import { useI18n, tr } from '../i18n';
 import type { Key } from '../i18n/en';
 import { api } from '../lib/api';
 
@@ -121,7 +121,7 @@ export function NotificationsPage() {
                       {n.body && <span className="nt-item__body">{n.body}</span>}
                       <span className="nt-item__time">{timeOf(n.createdAt)}</span>
                     </span>
-                    {!n.isRead && <span className="nt-item__dot" aria-label="Unread" />}
+                    {!n.isRead && <span className="nt-item__dot" aria-label={tr('s.unread')} />}
                     {n.linkPath && <Icon name="right" size={16} className="nt-item__chev" />}
                   </button>
                   <button type="button" className="nt-item__toggle" onClick={() => (n.isRead ? unread.mutate(n.id) : read.mutate(n.id))}

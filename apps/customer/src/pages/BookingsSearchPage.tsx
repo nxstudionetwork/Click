@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -37,61 +38,61 @@ export function BookingsSearchPage() {
 
   const panel = (
     <div className="bk-filters">
-      <fieldset className="bk-fgroup"><legend>Visit date</legend>
-        <input type="date" min={todayIso()} value={sp.get('date') ?? ''} onChange={(e) => set('date', e.target.value || null)} aria-label="Visit date" />
-        <span className="small bk-muted">Shows only places with places left that day.</span></fieldset>
-      <fieldset className="bk-fgroup"><legend>Show</legend>{FLAGS.map(([k, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.visit_date')}</legend>
+        <input type="date" min={todayIso()} value={sp.get('date') ?? ''} onChange={(e) => set('date', e.target.value || null)} aria-label={tr('s.visit_date')} />
+        <span className="small bk-muted">{tr('s.shows_only_places_with_places_left_t')}</span></fieldset>
+      <fieldset className="bk-fgroup"><legend>{tr('wal.showL')}</legend>{FLAGS.map(([k, l]) => (
         <label key={k} className="bk-check"><input type="checkbox" checked={sp.get(k!) === '1'} onChange={(e) => set(k!, e.target.checked ? '1' : null)} /> {l}</label>))}</fieldset>
-      <fieldset className="bk-fgroup"><legend>Setting</legend>{[['', 'Any'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']].map(([v, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.setting')}</legend>{[['', 'Any'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="setting" checked={(sp.get('setting') ?? '') === v} onChange={() => set('setting', v || null)} /> {l}</label>))}</fieldset>
-      <fieldset className="bk-fgroup"><legend>Rating</legend>{[['', 'Any'], ['4', '4.0+'], ['4.5', '4.5+']].map(([v, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.rating')}</legend>{[['', 'Any'], ['4', '4.0+'], ['4.5', '4.5+']].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="rating" checked={(sp.get('min_rating') ?? '') === v} onChange={() => set('min_rating', v || null)} /> {l}{v ? ' (3+ verified visits)' : ''}</label>))}</fieldset>
-      <fieldset className="bk-fgroup"><legend>Price (from)</legend>
-        <div className="bk-row2"><input inputMode="numeric" placeholder="Min ₹" defaultValue={sp.get('min_price') ?? ''} onBlur={(e) => set('min_price', e.target.value.replace(/\D/g, '') || null)} aria-label="Minimum price" />
-          <input inputMode="numeric" placeholder="Max ₹" defaultValue={sp.get('max_price') ?? ''} onBlur={(e) => set('max_price', e.target.value.replace(/\D/g, '') || null)} aria-label="Maximum price" /></div></fieldset>
-      {point && <fieldset className="bk-fgroup"><legend>Distance</legend>{[['', 'Any'], ['10', 'Within 10 km'], ['30', 'Within 30 km']].map(([v, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.price_from')}</legend>
+        <div className="bk-row2"><input inputMode="numeric" placeholder="Min ₹" defaultValue={sp.get('min_price') ?? ''} onBlur={(e) => set('min_price', e.target.value.replace(/\D/g, '') || null)} aria-label={tr('s.minimum_price')} />
+          <input inputMode="numeric" placeholder="Max ₹" defaultValue={sp.get('max_price') ?? ''} onBlur={(e) => set('max_price', e.target.value.replace(/\D/g, '') || null)} aria-label={tr('s.maximum_price')} /></div></fieldset>
+      {point && <fieldset className="bk-fgroup"><legend>{tr('s.distance')}</legend>{[['', 'Any'], ['10', 'Within 10 km'], ['30', 'Within 30 km']].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="km" checked={(sp.get('max_km') ?? '') === v} onChange={() => set('max_km', v || null)} /> {l}</label>))}</fieldset>}
-      <button type="button" className="bk-link small" onClick={() => setSp(new URLSearchParams(sp.get('q') ? { q: sp.get('q')! } : {}), { replace: true })}>Reset filters</button>
+      <button type="button" className="bk-link small" onClick={() => setSp(new URLSearchParams(sp.get('q') ? { q: sp.get('q')! } : {}), { replace: true })}>{tr('s.reset_filters')}</button>
     </div>
   );
 
   return (
     <div className="bk-page" data-theme="bookings">
-      <Link to="/bookings" className="bk-back"><Icon name="back" size={18} /> Bookings</Link>
+      <Link to="/bookings" className="bk-back"><Icon name="back" size={18} /> {tr('quick.bookings')}</Link>
       <form className="bk-search bk-search--bar" role="search" onSubmit={(e) => { e.preventDefault(); set('q', text.trim() || null); }}>
-        <label className="bk-search__q"><span className="sr-only">Search</span><Icon name="search" size={18} />
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Temple, city, attraction, activity…" /></label>
-        <Button type="submit">Search</Button>
+        <label className="bk-search__q"><span className="sr-only">{tr('s.search')}</span><Icon name="search" size={18} />
+          <input value={text} onChange={(e) => setText(e.target.value)} placeholder={tr('s.temple_city_attraction_activity')} /></label>
+        <Button type="submit">{tr('s.search')}</Button>
       </form>
       <h1 className="bk-title">{title}</h1>
-      <div className="bk-chips" role="tablist" aria-label="Category">{GROUPS.map(([g, l]) => (
+      <div className="bk-chips" role="tablist" aria-label={tr('s.category')}>{GROUPS.map(([g, l]) => (
         <button key={g} type="button" role="tab" aria-selected={(sp.get('group') ?? '') === g} className={(sp.get('group') ?? '') === g ? 'is-on' : ''} onClick={() => { set('group', g || null); set('kind', null); }}>{l}</button>))}</div>
       <div className="bk-tools">
         <span className="small bk-muted" aria-live="polite">{first ? `${first.count} result${first.count === 1 ? '' : 's'}` : ''}</span>
-        <button type="button" className="bk-ghostbtn bk-only-mobile" onClick={() => setOpen(true)}><Icon name="filter" size={16} /> Filters</button>
-        <label className="bk-sort"><span className="sr-only">Sort</span><Icon name="sort" size={16} />
+        <button type="button" className="bk-ghostbtn bk-only-mobile" onClick={() => setOpen(true)}><Icon name="filter" size={16} /> {tr('s.filters')}</button>
+        <label className="bk-sort"><span className="sr-only">{tr('s.sort')}</span><Icon name="sort" size={16} />
           <select value={sp.get('sort') ?? 'recommended'} onChange={(e) => set('sort', e.target.value === 'recommended' ? null : e.target.value)}>
             {(first?.filters.sorts ?? Object.keys(SORT_LABEL)).sort((a, b) => Object.keys(SORT_LABEL).indexOf(a) - Object.keys(SORT_LABEL).indexOf(b)).map((s) => <option key={s} value={s}>{SORT_LABEL[s] ?? s}</option>)}
           </select></label>
       </div>
       <div className="bk-layout">
-        <aside className="bk-side" aria-label="Filters">{panel}</aside>
+        <aside className="bk-side" aria-label={tr('s.filters')}>{panel}</aside>
         <div className="bk-main">
           {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !first ? <div className="bk-grid">{[0, 1, 2, 3].map((i) => <Skeleton key={i} height={260} radius={20} />)}</div> : (
             <>
               {(first.elsewhere.length ?? 0) > 0 && (
                 <div className="bk-elsewhere"><span className="small bk-muted">Also on Click.:</span>{first.elsewhere.map((e) => <Link key={e.link} to={e.link} className="bk-chip">{e.title}</Link>)}</div>
               )}
-              {rows.length === 0 ? <EmptyState icon="search" title="Nothing available for these choices yet" message={sp.get('date') ? 'Try another date or remove a filter.' : 'Try another place or category.'}
-                action={<Link to="/bookings" className="bk-btn">Explore Bookings</Link>} /> : (
+              {rows.length === 0 ? <EmptyState icon="search" title={tr('s.nothing_available_for_these_choices')} message={sp.get('date') ? 'Try another date or remove a filter.' : 'Try another place or category.'}
+                action={<Link to="/bookings" className="bk-btn">{tr('s.explore_bookings')}</Link>} /> : (
                 <div className="bk-grid">{rows.map((a) => <PlaceCard key={a.id} a={a} />)}</div>
               )}
-              {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>Show more</Button>}
+              {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>{tr('s.show_more')}</Button>}
             </>
           )}
         </div>
       </div>
-      <Sheet open={open} onClose={() => setOpen(false)} label="Filters"><div className="bk-sheet">{panel}<Button block onClick={() => setOpen(false)}>Show results</Button></div></Sheet>
+      <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.filters')}><div className="bk-sheet">{panel}<Button block onClick={() => setOpen(false)}>{tr('s.show_results')}</Button></div></Sheet>
     </div>
   );
 }

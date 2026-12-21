@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { BuddyAction, BuddyActionRun, BuddyCard, BuddyFeedback, BuddyFeedbackReason, BuddyMessage } from '@click/api';
@@ -14,6 +15,7 @@ import { api } from '../../lib/api';
 import { formatMoney } from '../../lib/format';
 import type { PendingAction } from './useBuddyChat';
 import { PlanCard } from './PlanCard';
+import { BuddyMark } from '../../components/shell/BuddyMark';
 
 type Act = (action: string, args: Record<string, unknown>, label: string) => Promise<BuddyActionRun | null>;
 const readOnly: Act = async () => null;
@@ -132,7 +134,7 @@ export function MessageView({ m, onPrompt, onAction, acting, act }: {
   }
   return (
     <div className="bd-msg bd-msg--buddy">
-      <span className="bd-avatar" aria-hidden="true"><Icon name="sparkle" size={14} /></span>
+      <span className="bd-avatar bd-avatar--mark" aria-hidden="true"><BuddyMark size={26} /></span>
       <div className="bd-msg__body">
         {m.readAs && <p className="small bd-muted bd-readas">I read this as “{m.readAs}”. Not right? Tap 👎.</p>}
         {m.content && <p>{m.content}</p>}
@@ -177,21 +179,21 @@ export function Feedback({ messageId, initial }: { messageId: string; initial: B
   return (
     <div className="bd-feedback">
       <button type="button" className={`bd-thumb${fb?.helpful === true ? ' is-on' : ''}`} aria-pressed={fb?.helpful === true}
-        aria-label="Helpful" title="Helpful" onClick={() => void send(true)}>👍</button>
+        aria-label={tr('s.helpful')} title={tr('s.helpful')} onClick={() => void send(true)}>👍</button>
       <button type="button" className={`bd-thumb${fb?.helpful === false ? ' is-on' : ''}`} aria-pressed={fb?.helpful === false}
-        aria-label="Not helpful" title="Not helpful" onClick={() => setAsking((a) => !a)}>👎</button>
-      {fb?.helpful === true && <span className="small bd-muted">Thanks!</span>}
+        aria-label={tr('s.not_helpful')} title={tr('s.not_helpful')} onClick={() => setAsking((a) => !a)}>👎</button>
+      {fb?.helpful === true && <span className="small bd-muted">{tr('s.thanks')}</span>}
       {fb?.helpful === false && !asking && (
         <span className="small bd-muted">{fb.reason === 'misunderstood' ? 'Got it — say it another way and I’ll learn it.' : 'Thanks — noted.'}</span>
       )}
       {asking && (
-        <div className="bd-feedback__why" role="group" aria-label="What went wrong?">
+        <div className="bd-feedback__why" role="group" aria-label={tr('s.what_went_wrong')}>
           {REASONS.map((r) => (
             <button key={r.key} type="button" className={`bd-chip${fb?.reason === r.key ? ' bd-chip--primary' : ''}`} onClick={() => void send(false, r.key)}>{r.label}</button>
           ))}
         </div>
       )}
-      {error && <span className="small bd-error" role="alert">Couldn’t save that. Try again.</span>}
+      {error && <span className="small bd-error" role="alert">{tr('s.couldn_t_save_that_try_again')}</span>}
     </div>
   );
 }
@@ -200,13 +202,13 @@ export function Feedback({ messageId, initial }: { messageId: string; initial: B
 export function ConfirmCard({ p, onDecide, busy }: { p: PendingAction; onDecide: (d: 'confirm' | 'cancel') => void; busy: boolean }) {
   return (
     <div className="bd-confirm" role="alertdialog" aria-labelledby="bd-confirm-h" aria-describedby="bd-confirm-d">
-      <span className="bd-kicker"><Icon name="shield" size={12} /> Needs your OK</span>
+      <span className="bd-kicker"><Icon name="shield" size={12} /> {tr('s.needs_your_ok')}</span>
       <h3 id="bd-confirm-h">{p.label}</h3>
       <p id="bd-confirm-d">{p.run.summary}</p>
       {p.run.expiresAt && <span className="small bd-muted">Valid until {new Date(p.run.expiresAt).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}.</span>}
       <div className="bd-confirm__row">
-        <Button variant="secondary" disabled={busy} onClick={() => onDecide('cancel')}>Not now</Button>
-        <Button loading={busy} onClick={() => onDecide('confirm')}>Confirm</Button>
+        <Button variant="secondary" disabled={busy} onClick={() => onDecide('cancel')}>{tr('s.not_now')}</Button>
+        <Button loading={busy} onClick={() => onDecide('confirm')}>{tr('common.confirm')}</Button>
       </div>
     </div>
   );

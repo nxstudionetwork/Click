@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -43,7 +44,7 @@ export function ShowPage() {
 
   if (map.isError) {
     return map.error instanceof ApiError && map.error.status === 404
-      ? <div className="st-page"><EmptyState icon="ticket" title="This showtime isn’t available" message="It may have started or been cancelled." action={<Link className="btn btn--primary" to="/showtime">See what’s playing</Link>} /></div>
+      ? <div className="st-page"><EmptyState icon="ticket" title={tr('s.this_showtime_isn_t_available')} message={tr('s.it_may_have_started_or_been_cancelle')} action={<Link className="btn btn--primary" to="/showtime">{tr('s.see_what_s_playing')}</Link>} /></div>
       : <div className="st-page"><ErrorState error={map.error} onRetry={() => map.refetch()} /></div>;
   }
   if (map.isPending || !m) return <div className="st-page"><Skeleton height={60} radius={14} /><Skeleton height={360} radius={18} /></div>;
@@ -62,14 +63,14 @@ export function ShowPage() {
       </header>
       {m.myHold && (
         <div className="st-box" role="status"><strong>You already have seats held: {m.myHold.seats.join(', ')}</strong>
-          <div className="row"><Link to={`/showtime/checkout/${m.myHold.id}`} className="btn btn--primary btn--sm">Continue to checkout</Link>
-            <span className="small muted">Choosing new seats replaces that hold.</span></div></div>
+          <div className="row"><Link to={`/showtime/checkout/${m.myHold.id}`} className="btn btn--primary btn--sm">{tr('s.continue_to_checkout')}</Link>
+            <span className="small muted">{tr('s.choosing_new_seats_replaces_that_hol')}</span></div></div>
       )}
-      <div className="st-legend" aria-label="Seat legend">
-        <span><i /> Available</span><span><i className="sel" /> Selected</span><span><i className="taken" /> Taken</span><span><i className="acc" /> Accessible</span>
+      <div className="st-legend" aria-label={tr('s.seat_legend')}>
+        <span><i /> {tr('s.available')}</span><span><i className="sel" /> {tr('s.selected')}</span><span><i className="taken" /> {tr('s.taken')}</span><span><i className="acc" /> {tr('s.accessible')}</span>
       </div>
       <div className="st-hall">
-        <div className="st-hall__inner" role="group" aria-label="Seats (front row nearest the screen)">
+        <div className="st-hall__inner" role="group" aria-label={tr('s.seats_front_row_nearest_the_screen')}>
           <div className="st-screen" aria-hidden="true">SCREEN</div>
           {m.rows.map((r) => {
             const tier = m.tiers.find((t) => t.code === r.tier);
@@ -97,7 +98,7 @@ export function ShowPage() {
       </div>
       <p className="small muted" style={{ textAlign: 'center' }}>Up to {m.maxPerBooking} seats. Seats are held for {m.holdMinutes} minutes while you check out.</p>
 
-      <div className="st-bar" role="region" aria-label="Selection">
+      <div className="st-bar" role="region" aria-label={tr('s.selection')}>
         <div className="st-bar__info">
           <strong>{picked.length ? formatMoney(total, m.currency) : 'Choose seats'}</strong>
           <span>{picked.length ? `${picked.length} seat${picked.length > 1 ? 's' : ''}: ${picked.join(', ')}` : 'Tap seats on the map'}</span>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -34,20 +35,20 @@ export function GiftCardsPage() {
   if (pre && !buying && all.length) { const d = all.find((x) => x.id === pre); if (d) setTimeout(() => setBuying(d)); }
   return (
     <div className="mn-page gc-page">
-      <MoneyHead title="Gift Cards" back="/" />
+      <MoneyHead title={tr('s.gift_cards')} back="/" />
       <section className="gc-hero">
-        <h2>Give something they’ll love.</h2><p>The Click. way — delivered to their Click. account or as a code you share.</p>
+        <h2>{tr('s.give_something_they_ll_love')}</h2><p>{tr('s.the_click_way_delivered_to_their_cli')}</p>
         <div className="mn-row2">
-          {status === 'authenticated' && <Link to="/gift-cards/mine" className="btn btn--outline btn--sm"><Icon name="wallet" size={16} /> My gift cards</Link>}
-          {status === 'authenticated' && <Link to="/gift-cards/mine?redeem=1" className="btn btn--outline btn--sm"><Icon name="key" size={16} /> Redeem a code</Link>}
+          {status === 'authenticated' && <Link to="/gift-cards/mine" className="btn btn--outline btn--sm"><Icon name="wallet" size={16} /> {tr('s.my_gift_cards')}</Link>}
+          {status === 'authenticated' && <Link to="/gift-cards/mine?redeem=1" className="btn btn--outline btn--sm"><Icon name="key" size={16} /> {tr('s.redeem_a_code')}</Link>}
         </div>
       </section>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={300} /> : q.data.categories.length === 0 ? (
-        <EmptyState icon="gift" title="Gift cards are coming back soon" message="There are no gift cards on sale right now." />
+        <EmptyState icon="gift" title={tr('s.gift_cards_are_coming_back_soon')} message={tr('s.there_are_no_gift_cards_on_sale_righ')} />
       ) : (
         <>
-          <div className="mn-chips" role="tablist" aria-label="Category">
-            <button type="button" className="mn-chip" aria-pressed={!cat} onClick={() => setCat('')}>All</button>
+          <div className="mn-chips" role="tablist" aria-label={tr('s.category')}>
+            <button type="button" className="mn-chip" aria-pressed={!cat} onClick={() => setCat('')}>{tr('notif.all')}</button>
             {q.data.categories.map((c) => <button key={c.code} type="button" className="mn-chip" aria-pressed={cat === c.code} onClick={() => setCat(c.code)}>{c.label}</button>)}
           </div>
           {q.data.categories.filter((c) => !cat || c.code === cat).map((c) => (
@@ -61,12 +62,12 @@ export function GiftCardsPage() {
               ))}</div>
             </Section>
           ))}
-          <Section title="How gift cards work" id="gc-how">
+          <Section title={tr('s.how_gift_cards_work')} id="gc-how">
             <ul className="mn-bullets small">
-              <li>Pay with Click. Wallet or online. The card is issued only after the payment is confirmed.</li>
-              <li>Send it to their Click. account by phone number, or get a code to share yourself. You can schedule delivery up to 90 days ahead.</li>
-              <li>They redeem it in Gift Cards and pay for Food, Groceries or Shop orders with it (the card must cover the whole order).</li>
-              <li>Valid for 12 months. It isn’t cash, can’t be added to Click. Wallet, and refunds of orders paid with it go back to the card.</li>
+              <li>{tr('s.pay_with_click_wallet_or_online_the')}</li>
+              <li>{tr('s.send_it_to_their_click_account_by_ph')}</li>
+              <li>{tr('s.they_redeem_it_in_gift_cards_and_pay')}</li>
+              <li>{tr('s.valid_for_12_months_it_isn_t_cash_ca')}</li>
             </ul>
           </Section>
         </>
@@ -105,7 +106,7 @@ function BuySheet({ d, onClose }: { d: GiftDesign; onClose: () => void }) {
   const today = new Date().toISOString().slice(0, 10);
   const maxDate = new Date(Date.now() + 90 * 86_400_000).toISOString().slice(0, 10);
   if (status !== 'authenticated') {
-    return <Sheet open onClose={onClose} label="Sign in"><div className="mn-sheet mn-form"><h2>Sign in to buy a gift card</h2><Link to="/login?next=/gift-cards" className="btn btn--primary">Sign in</Link></div></Sheet>;
+    return <Sheet open onClose={onClose} label={tr('common.signIn')}><div className="mn-sheet mn-form"><h2>{tr('s.sign_in_to_buy_a_gift_card')}</h2><Link to="/login?next=/gift-cards" className="btn btn--primary">{tr('common.signIn')}</Link></div></Sheet>;
   }
   return (
     <Sheet open onClose={onClose} label={`Buy ${d.title}`}>
@@ -113,44 +114,44 @@ function BuySheet({ d, onClose }: { d: GiftDesign; onClose: () => void }) {
         <GiftArt d={d} amount={String(v || 0)} small />
         {step === 'amount' && (
           <>
-            <h2>Choose an amount</h2>
+            <h2>{tr('s.choose_an_amount')}</h2>
             <div className="mn-chips mn-chips--wrap">{d.presets.map((p) => <button key={p} type="button" className="mn-chip" aria-pressed={Number(p) === v} onClick={() => setAmount(p)}>{money(p)}</button>)}</div>
-            <label className="mn-amount"><span>₹</span><input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, '').slice(0, 5))} aria-label="Custom amount" /></label>
+            <label className="mn-amount"><span>₹</span><input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, '').slice(0, 5))} aria-label={tr('s.custom_amount')} /></label>
             {amountErr && <p className="small mn-muted">{amountErr}</p>}
-            <Button block disabled={!!amountErr} onClick={() => setStep('recipient')}>Continue</Button>
+            <Button block disabled={!!amountErr} onClick={() => setStep('recipient')}>{tr('common.continue')}</Button>
           </>
         )}
         {step === 'recipient' && (
           <form className="mn-form" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return setErr('Add the recipient’s name.'); if (delivery === 'click' && !/^\+[1-9]\d{7,14}$/.test(phone.replace(/\s/g, ''))) return setErr('Add their mobile number with the country code, e.g. +91 98765 43210.'); setErr(''); setStep('review'); }}>
-            <h2>Who is it for?</h2>
-            <label className="mn-field"><span>Their name</span><input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
-            <fieldset className="mn-field"><legend>Delivery</legend>
-              <label className="mn-option"><input type="radio" checked={delivery === 'click'} onChange={() => setDelivery('click')} /><span>To their Click. account (by mobile number)</span></label>
-              <label className="mn-option"><input type="radio" checked={delivery === 'share'} onChange={() => setDelivery('share')} /><span>I’ll share the code myself</span></label>
+            <h2>{tr('s.who_is_it_for')}</h2>
+            <label className="mn-field"><span>{tr('s.their_name')}</span><input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
+            <fieldset className="mn-field"><legend>{tr('s.delivery')}</legend>
+              <label className="mn-option"><input type="radio" checked={delivery === 'click'} onChange={() => setDelivery('click')} /><span>{tr('s.to_their_click_account_by_mobile_num')}</span></label>
+              <label className="mn-option"><input type="radio" checked={delivery === 'share'} onChange={() => setDelivery('share')} /><span>{tr('s.i_ll_share_the_code_myself')}</span></label>
             </fieldset>
-            {delivery === 'click' && <label className="mn-field"><span>Their mobile number</span><input inputMode="tel" placeholder="+91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>}
-            <label className="mn-field"><span>Message <span className="mn-muted small">(optional)</span></span><textarea rows={2} maxLength={300} value={message} onChange={(e) => setMessage(e.target.value)} /></label>
-            <label className="mn-field"><span>Deliver later <span className="mn-muted small">(optional)</span></span><input type="date" min={today} max={maxDate} value={later} onChange={(e) => setLater(e.target.value)} /></label>
+            {delivery === 'click' && <label className="mn-field"><span>{tr('s.their_mobile_number')}</span><input inputMode="tel" placeholder="+91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>}
+            <label className="mn-field"><span>{tr('s.message')} <span className="mn-muted small">(optional)</span></span><textarea rows={2} maxLength={300} value={message} onChange={(e) => setMessage(e.target.value)} /></label>
+            <label className="mn-field"><span>{tr('s.deliver_later')} <span className="mn-muted small">(optional)</span></span><input type="date" min={today} max={maxDate} value={later} onChange={(e) => setLater(e.target.value)} /></label>
             {err && <p className="mn-error small" role="alert">{err}</p>}
-            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('amount')}>Back</Button><Button type="submit">Review</Button></div>
+            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('amount')}>{tr('common.back')}</Button><Button type="submit">{tr('s.review')}</Button></div>
           </form>
         )}
         {step === 'review' && (
           <>
-            <h2>Review</h2>
+            <h2>{tr('s.review')}</h2>
             <dl className="mn-dl">
-              <div><dt>Gift card</dt><dd>{d.title}</dd></div><div><dt>Value</dt><dd>{money(v)}</dd></div>
-              <div><dt>For</dt><dd>{name}{delivery === 'click' ? ` · ${phone}` : ''}</dd></div>
-              <div><dt>Delivery</dt><dd>{delivery === 'click' ? 'Their Click. account' : 'Code for you to share'}{later ? ` on ${dateOf(later)}` : ', right away'}</dd></div>
-              <div><dt>Usable on</dt><dd>{d.services.map((s) => s.label).join(', ')}</dd></div><div><dt>Valid for</dt><dd>{Math.round(d.validityDays / 30)} months</dd></div>
+              <div><dt>{tr('s.gift_card')}</dt><dd>{d.title}</dd></div><div><dt>{tr('s.value')}</dt><dd>{money(v)}</dd></div>
+              <div><dt>{tr('s.for')}</dt><dd>{name}{delivery === 'click' ? ` · ${phone}` : ''}</dd></div>
+              <div><dt>{tr('s.delivery')}</dt><dd>{delivery === 'click' ? 'Their Click. account' : 'Code for you to share'}{later ? ` on ${dateOf(later)}` : ', right away'}</dd></div>
+              <div><dt>{tr('s.usable_on')}</dt><dd>{d.services.map((s) => s.label).join(', ')}</dd></div><div><dt>{tr('s.valid_for')}</dt><dd>{Math.round(d.validityDays / 30)} months</dd></div>
             </dl>
-            <fieldset className="mn-field"><legend>Pay with</legend>
+            <fieldset className="mn-field"><legend>{tr('s.pay_with')}</legend>
               <label className="mn-option"><input type="radio" checked={method === 'wallet'} onChange={() => setMethod('wallet')} /><Icon name="wallet" size={18} /><span>Click. Wallet{wallet.data ? ` · ${money(wallet.data.balance)}` : ''}</span></label>
               {online?.available && online.methods.map((m) => <label key={m.code} className="mn-option"><input type="radio" checked={method === m.code} onChange={() => setMethod(m.code)} /><Icon name="card" size={18} /><span>{m.label}</span></label>)}
             </fieldset>
             <p className="small mn-muted">{d.terms}</p>
             {err && <p className="mn-error small" role="alert">{err}</p>}
-            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('recipient')}>Back</Button><Button loading={buy.isPending} onClick={() => { setErr(''); buy.mutate(); }}>Pay {money(v)}</Button></div>
+            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('recipient')}>{tr('common.back')}</Button><Button loading={buy.isPending} onClick={() => { setErr(''); buy.mutate(); }}>Pay {money(v)}</Button></div>
           </>
         )}
         {step === 'pay' && buy.data?.paymentIntent && (
@@ -175,17 +176,17 @@ export function MyGiftCardsPage() {
   });
   return (
     <div className="mn-page gc-page">
-      <MoneyHead title="My gift cards" back="/gift-cards" />
+      <MoneyHead title={tr('s.my_gift_cards')} back="/gift-cards" />
       <form className="mn-card gc-redeem" onSubmit={(e) => { e.preventDefault(); if (code.trim()) redeem.mutate(); }}>
-        <label className="mn-field"><span>Redeem a gift card</span><input value={code} autoFocus={params.get('redeem') === '1'} placeholder="XXXX-XXXX-XXXX-XXXX" maxLength={19} autoCapitalize="characters"
-          onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label="Gift card code" /></label>
+        <label className="mn-field"><span>{tr('s.redeem_a_gift_card')}</span><input value={code} autoFocus={params.get('redeem') === '1'} placeholder="XXXX-XXXX-XXXX-XXXX" maxLength={19} autoCapitalize="characters"
+          onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label={tr('s.gift_card_code')} /></label>
         {redeem.isError && <p className="mn-error small" role="alert">{redeem.error instanceof ApiError ? redeem.error.message : 'Couldn’t redeem.'}</p>}
-        <Button type="submit" loading={redeem.isPending} disabled={code.replace(/[^A-Z0-9]/g, '').length < 16}>Redeem</Button>
+        <Button type="submit" loading={redeem.isPending} disabled={code.replace(/[^A-Z0-9]/g, '').length < 16}>{tr('s.redeem')}</Button>
       </form>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={240} /> : (
         <>
-          <Section title="Yours to spend" id="gc-held">
-            {q.data.held.length === 0 ? <p className="small mn-muted">Gift cards sent to you or redeemed by you appear here.</p> : (
+          <Section title={tr('s.yours_to_spend')} id="gc-held">
+            {q.data.held.length === 0 ? <p className="small mn-muted">{tr('s.gift_cards_sent_to_you_or_redeemed_b')}</p> : (
               <div className="gc-grid">{q.data.held.map((c) => (
                 <Link key={c.id} to={`/gift-cards/mine/${c.id}`} className="gc-tile"><GiftArt d={c.design} amount={c.balance} />
                   <span className="small">{c.fromName ? `From ${c.fromName}` : c.design.title} · <Pill tone={c.status === 'active' ? 'ok' : 'info'}>{c.statusLabel}</Pill></span>
@@ -193,8 +194,8 @@ export function MyGiftCardsPage() {
               ))}</div>
             )}
           </Section>
-          <Section title="Sent by you" id="gc-sent">
-            {q.data.sent.length === 0 ? <p className="small mn-muted">Gift cards you buy for others appear here. <Link to="/gift-cards" className="mn-link">Buy one</Link></p> : (
+          <Section title={tr('s.sent_by_you')} id="gc-sent">
+            {q.data.sent.length === 0 ? <p className="small mn-muted">{tr('s.gift_cards_you_buy_for_others_appear')} <Link to="/gift-cards" className="mn-link">{tr('s.buy_one')}</Link></p> : (
               <ul className="mn-list">{q.data.sent.map((c) => (
                 <li key={c.id}><Link to={`/gift-cards/mine/${c.id}`} className="mn-row"><span className="mn-row__icon"><Icon name="gift" size={18} /></span>
                   <span className="mn-row__text"><strong className="truncate">{c.design.title} for {c.recipientName}</strong>
@@ -213,8 +214,8 @@ export function GiftCardDetailPage() {
   const { id = '' } = useParams();
   const toast = useToast();
   const q = useQuery({ queryKey: ['giftcards', 'card', id], queryFn: () => api.money.giftCards.get(id) });
-  if (q.isError) return <div className="mn-page"><MoneyHead title="Gift card" back="/gift-cards/mine" /><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
-  if (!q.data) return <div className="mn-page"><MoneyHead title="Gift card" back="/gift-cards/mine" /><Skeleton height={300} /></div>;
+  if (q.isError) return <div className="mn-page"><MoneyHead title={tr('s.gift_card')} back="/gift-cards/mine" /><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
+  if (!q.data) return <div className="mn-page"><MoneyHead title={tr('s.gift_card')} back="/gift-cards/mine" /><Skeleton height={300} /></div>;
   const c = q.data;
   const share = async () => {
     const text = `${c.fromName ? '' : ''}A Click. gift card for you: ${money(c.amount)}. Redeem code ${c.code} in Click. → Gift Cards.${c.message ? ` “${c.message}”` : ''}`;
@@ -228,13 +229,13 @@ export function GiftCardDetailPage() {
       <GiftArt d={c.design} amount={c.role === 'holder' ? c.balance : c.amount} />
       <section className="mn-card">
         <dl className="mn-dl">
-          <div><dt>Status</dt><dd><Pill tone={c.status === 'active' ? 'ok' : c.status === 'awaiting_payment' ? 'pending' : 'info'}>{c.statusLabel}</Pill></dd></div>
-          {c.role === 'holder' && <div><dt>Balance</dt><dd><strong>{money(c.balance)}</strong> of {money(c.amount)}</dd></div>}
+          <div><dt>{tr('s.status')}</dt><dd><Pill tone={c.status === 'active' ? 'ok' : c.status === 'awaiting_payment' ? 'pending' : 'info'}>{c.statusLabel}</Pill></dd></div>
+          {c.role === 'holder' && <div><dt>{tr('s.balance')}</dt><dd><strong>{money(c.balance)}</strong> of {money(c.amount)}</dd></div>}
           <div><dt>{c.role === 'holder' ? 'From' : 'For'}</dt><dd>{c.role === 'holder' ? c.fromName || 'A friend' : c.recipientName}</dd></div>
-          <div><dt>Code</dt><dd className="mn-mono">{c.code}</dd></div>
-          <div><dt>Delivery</dt><dd>{c.deliveryLabel}{c.deliverOn ? ` · ${dateOf(c.deliverOn)}` : ''}</dd></div>
-          {c.expiresAt && <div><dt>Valid till</dt><dd>{dateOf(c.expiresAt)}</dd></div>}
-          <div><dt>Use on</dt><dd>{c.design.services.map((s) => s.label).join(', ')}</dd></div>
+          <div><dt>{tr('s.code')}</dt><dd className="mn-mono">{c.code}</dd></div>
+          <div><dt>{tr('s.delivery')}</dt><dd>{c.deliveryLabel}{c.deliverOn ? ` · ${dateOf(c.deliverOn)}` : ''}</dd></div>
+          {c.expiresAt && <div><dt>{tr('s.valid_till')}</dt><dd>{dateOf(c.expiresAt)}</dd></div>}
+          <div><dt>{tr('s.use_on')}</dt><dd>{c.design.services.map((s) => s.label).join(', ')}</dd></div>
         </dl>
         {c.message && <p className="gc-msg">“{c.message}”</p>}
       </section>
@@ -243,7 +244,7 @@ export function GiftCardDetailPage() {
         <div className="mn-chips mn-chips--wrap">{c.design.services.map((s) => <Link key={s.code} to={s.code === 'shop' ? '/shopping' : `/${s.code}`} className="mn-chip">Use on {s.label}</Link>)}</div>
       )}
       {c.entries && c.entries.length > 0 && (
-        <Section title="Transactions" id="gc-tx">
+        <Section title={tr('s.transactions')} id="gc-tx">
           <ul className="mn-list">{c.entries.map((e) => (
             <li key={e.id} className="mn-row mn-row--static"><span className="mn-row__icon"><Icon name={e.kind === 'spend' ? 'bag' : e.kind === 'refund' ? 'history' : e.kind === 'expire' ? 'clock' : 'gift'} size={18} /></span>
               <span className="mn-row__text"><strong>{e.kindLabel}</strong><span className="small mn-muted">{e.description} · {dateOf(e.at)}</span></span>
@@ -251,9 +252,9 @@ export function GiftCardDetailPage() {
           ))}</ul>
         </Section>
       )}
-      <details className="mn-card small"><summary>Terms</summary><p>{c.design.terms}</p></details>
+      <details className="mn-card small"><summary>{tr('s.terms')}</summary><p>{c.design.terms}</p></details>
       <Link to={`/help/new?category=payment&subject=${encodeURIComponent(`Gift card ${c.code.slice(-4)}`)}`} className="mn-row mn-row--card"><span className="mn-row__icon"><Icon name="help" size={18} /></span>
-        <span className="mn-row__text"><strong>Get help with this gift card</strong></span><Icon name="right" size={16} /></Link>
+        <span className="mn-row__text"><strong>{tr('s.get_help_with_this_gift_card')}</strong></span><Icon name="right" size={16} /></Link>
     </div>
   );
 }

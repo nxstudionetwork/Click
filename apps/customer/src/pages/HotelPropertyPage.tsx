@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -46,10 +47,10 @@ export function HotelPropertyPage() {
     <div className="ht-page" data-theme="hotels" style={{ ['--ht-accent' as string]: h.accent }}>
       <Link to={`/hotels/search?destination=${encodeURIComponent(h.destination.name)}&${stayQs(stay)}`} className="ht-back"><Icon name="back" size={18} /> Stays in {h.destination.name}</Link>
 
-      <section className="ht-gallery" aria-label="Photos">
+      <section className="ht-gallery" aria-label={tr('s.photos')}>
         {h.images.length === 0 ? <HotelImage src="" name={h.name} accent={h.accent} className="ht-gallery__hero" /> : (
           <>
-            <button type="button" className="ht-gallery__hero" onClick={() => setPhoto(0)} aria-label="Open photos"><img src={h.images[0]!.src} alt={h.images[0]!.caption || h.name} /></button>
+            <button type="button" className="ht-gallery__hero" onClick={() => setPhoto(0)} aria-label={tr('s.open_photos')}><img src={h.images[0]!.src} alt={h.images[0]!.caption || h.name} /></button>
             <div className="ht-gallery__thumbs">{h.images.slice(1, 5).map((im, i) => (
               <button key={im.id} type="button" onClick={() => setPhoto(i + 1)} aria-label={im.caption || 'Open photo'}><img src={im.thumb} alt="" loading="lazy" /></button>
             ))}</div>
@@ -68,16 +69,16 @@ export function HotelPropertyPage() {
           <RatingBadge r={h.rating} big />
           <div className="ht-head__acts">
             <SaveHotel id={h.id} favoriteId={h.favoriteId} name={h.name} />
-            <button type="button" className="ht-icon" onClick={share} aria-label="Share"><Icon name="share" size={18} /></button>
-            <a className="ht-icon" href={osm(h.latitude, h.longitude)} target="_blank" rel="noreferrer" aria-label="View map (OpenStreetMap)"><Icon name="compass" size={18} /></a>
+            <button type="button" className="ht-icon" onClick={share} aria-label={tr('s.share')}><Icon name="share" size={18} /></button>
+            <a className="ht-icon" href={osm(h.latitude, h.longitude)} target="_blank" rel="noreferrer" aria-label={tr('s.view_map_openstreetmap')}><Icon name="compass" size={18} /></a>
           </div>
         </div>
       </header>
 
       <div className="ht-staybar">
-        <label className="ht-field"><span className="ht-field__label">Check-in</span>
+        <label className="ht-field"><span className="ht-field__label">{tr('s.check_in')}</span>
           <input type="date" min={todayIso()} value={stay.checkIn} onChange={(e) => setStay({ ...stay, checkIn: e.target.value, checkOut: stay.checkOut <= e.target.value ? addDays(e.target.value, 1) : stay.checkOut })} /></label>
-        <label className="ht-field"><span className="ht-field__label">Check-out</span>
+        <label className="ht-field"><span className="ht-field__label">{tr('s.check_out')}</span>
           <input type="date" min={addDays(stay.checkIn, 1)} value={stay.checkOut} onChange={(e) => setStay({ ...stay, checkOut: e.target.value })} /></label>
         <GuestsPicker value={stay} onChange={setStay} />
       </div>
@@ -86,28 +87,28 @@ export function HotelPropertyPage() {
 
       <section className="ht-sec" id="rooms" aria-labelledby="rooms-h">
         <header className="ht-sec__head">
-          <div><span className="ht-kicker">{fmtDay(stay.checkIn)} – {fmtDay(stay.checkOut)} · {nightsOf(stay)} night{nightsOf(stay) > 1 ? 's' : ''} · {partyLabel(stay)}</span><h2 id="rooms-h">Choose your room</h2></div>
-          {rooms.length > 1 && <button type="button" className="ht-chipbtn" aria-pressed={compare} onClick={() => setCompare(!compare)}><Icon name="compare" size={14} /> Compare rooms</button>}
+          <div><span className="ht-kicker">{fmtDay(stay.checkIn)} – {fmtDay(stay.checkOut)} · {nightsOf(stay)} night{nightsOf(stay) > 1 ? 's' : ''} · {partyLabel(stay)}</span><h2 id="rooms-h">{tr('s.choose_your_room')}</h2></div>
+          {rooms.length > 1 && <button type="button" className="ht-chipbtn" aria-pressed={compare} onClick={() => setCompare(!compare)}><Icon name="compare" size={14} /> {tr('s.compare_rooms')}</button>}
         </header>
         {q.isFetching && <p className="small ht-muted" aria-live="polite">Updating prices…</p>}
         {compare && rooms.length > 1 && (
-          <div className="ht-cmpwrap" role="region" aria-label="Room comparison" tabIndex={0}>
+          <div className="ht-cmpwrap" role="region" aria-label={tr('s.room_comparison')} tabIndex={0}>
             <table className="ht-cmptable">
-              <thead><tr><th scope="col"><span className="sr-only">Detail</span></th>{rooms.map((r) => <th key={r.id} scope="col">{r.name}</th>)}</tr></thead>
+              <thead><tr><th scope="col"><span className="sr-only">{tr('s.detail')}</span></th>{rooms.map((r) => <th key={r.id} scope="col">{r.name}</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">From</th>{rooms.map((r) => { const c = r.rates.find((x) => !x.problem); return <td key={r.id}>{c ? formatMoney(c.total) : 'Not available'}</td>; })}</tr>
-                <tr><th scope="row">Size</th>{rooms.map((r) => <td key={r.id}>{r.sizeSqm ? `${r.sizeSqm} m²` : '—'}</td>)}</tr>
-                <tr><th scope="row">Beds</th>{rooms.map((r) => <td key={r.id}>{r.beds}</td>)}</tr>
-                <tr><th scope="row">Sleeps</th>{rooms.map((r) => <td key={r.id}>{r.maxAdults} adults{r.maxChildren ? ` + ${r.maxChildren} child` : ''}</td>)}</tr>
-                <tr><th scope="row">Breakfast</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.mealPlan !== 'room_only') ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">Free cancellation</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.freeCancelUntil) ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">Pay at property</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.payment !== 'pay_now') ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">Fits your party</th>{rooms.map((r) => <td key={r.id}>{r.fits ? 'Yes' : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.from')}</th>{rooms.map((r) => { const c = r.rates.find((x) => !x.problem); return <td key={r.id}>{c ? formatMoney(c.total) : 'Not available'}</td>; })}</tr>
+                <tr><th scope="row">{tr('s.size')}</th>{rooms.map((r) => <td key={r.id}>{r.sizeSqm ? `${r.sizeSqm} m²` : '—'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.beds')}</th>{rooms.map((r) => <td key={r.id}>{r.beds}</td>)}</tr>
+                <tr><th scope="row">{tr('s.sleeps')}</th>{rooms.map((r) => <td key={r.id}>{r.maxAdults} adults{r.maxChildren ? ` + ${r.maxChildren} child` : ''}</td>)}</tr>
+                <tr><th scope="row">{tr('s.breakfast')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.mealPlan !== 'room_only') ? 'Option' : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.free_cancellation')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.freeCancelUntil) ? 'Option' : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.pay_at_property')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.payment !== 'pay_now') ? 'Option' : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.fits_your_party')}</th>{rooms.map((r) => <td key={r.id}>{r.fits ? 'Yes' : 'No'}</td>)}</tr>
               </tbody>
             </table>
           </div>
         )}
-        {rooms.length === 0 ? <EmptyState icon="hotel" title="No rooms listed" /> : (
+        {rooms.length === 0 ? <EmptyState icon="hotel" title={tr('s.no_rooms_listed')} /> : (
           <div className="ht-rooms">{rooms.map((r) => (
             <article key={r.id} className={`ht-room${r.fits ? '' : ' is-dim'}`}>
               <div className="ht-room__id">
@@ -135,7 +136,7 @@ export function HotelPropertyPage() {
                     {x.problem ? <span className="small ht-warn">{x.problem}</span> : (
                       <>
                         {x.roomsLeft <= 3 && <span className="small ht-warn">{x.roomsLeft} left</span>}
-                        <button type="button" className="ht-btn ht-btn--sm" onClick={() => pick(r, x.rateId)}>Select room</button>
+                        <button type="button" className="ht-btn ht-btn--sm" onClick={() => pick(r, x.rateId)}>{tr('s.select_room')}</button>
                       </>
                     )}
                   </div>
@@ -146,38 +147,38 @@ export function HotelPropertyPage() {
         )}
       </section>
 
-      <section className="ht-sec"><h2 className="ht-h2">About this stay</h2>
+      <section className="ht-sec"><h2 className="ht-h2">{tr('s.about_this_stay')}</h2>
         {h.description && <p className="ht-about">{h.description}</p>}
         {h.highlights.length > 0 && <ul className="ht-hl">{h.highlights.map((x) => <li key={x}><Icon name="sparkle" size={13} /> {x}</li>)}</ul>}
         <div className="ht-amengrid">{h.amenities.map((a) => <span key={a.slug}><Icon name={(a.icon || 'check') as IconName} size={15} /> {a.name}</span>)}</div>
       </section>
 
-      <section className="ht-sec"><h2 className="ht-h2">Location</h2>
+      <section className="ht-sec"><h2 className="ht-h2">{tr('s.location')}</h2>
         <p className="small">{h.address}</p>
         <ul className="ht-dist">{h.distances.map((d) => <li key={d.name}><span>{d.name}<span className="small ht-muted"> · {d.kindLabel}</span></span><span>{d.km != null ? `${d.km.toFixed(1)} km` : '—'}</span></li>)}</ul>
-        <p className="small ht-muted">Straight-line distances. Travel times depend on traffic.</p>
-        <a className="ht-link small" href={osm(h.latitude, h.longitude)} target="_blank" rel="noreferrer">Open the map <Icon name="right" size={12} /></a>
+        <p className="small ht-muted">{tr('s.straight_line_distances_travel_times')}</p>
+        <a className="ht-link small" href={osm(h.latitude, h.longitude)} target="_blank" rel="noreferrer">{tr('s.open_the_map')} <Icon name="right" size={12} /></a>
       </section>
 
-      <section className="ht-sec"><h2 className="ht-h2">Policies</h2>
+      <section className="ht-sec"><h2 className="ht-h2">{tr('s.policies')}</h2>
         <dl className="ht-dl">
-          <dt>Check-in</dt><dd>From {h.checkInTime}</dd><dt>Check-out</dt><dd>Until {h.checkOutTime}</dd>
-          <dt>Payment</dt><dd>{h.paymentOptions.join(' · ')}</dd><dt>Meals</dt><dd>{h.mealOptions.join(' · ')}</dd>
-          {h.parking && <><dt>Parking</dt><dd>{h.parking}</dd></>}
-          {h.accessibility && <><dt>Accessibility</dt><dd>{h.accessibility}</dd></>}
-          {h.languages.length > 0 && <><dt>Languages</dt><dd>{h.languages.join(', ')}</dd></>}
+          <dt>{tr('s.check_in')}</dt><dd>From {h.checkInTime}</dd><dt>{tr('s.check_out')}</dt><dd>Until {h.checkOutTime}</dd>
+          <dt>{tr('order.payment')}</dt><dd>{h.paymentOptions.join(' · ')}</dd><dt>{tr('s.meals')}</dt><dd>{h.mealOptions.join(' · ')}</dd>
+          {h.parking && <><dt>{tr('s.parking')}</dt><dd>{h.parking}</dd></>}
+          {h.accessibility && <><dt>{tr('s.accessibility')}</dt><dd>{h.accessibility}</dd></>}
+          {h.languages.length > 0 && <><dt>{tr('s.languages')}</dt><dd>{h.languages.join(', ')}</dd></>}
         </dl>
         {h.policies.length > 0 && <ul className="ht-rules">{h.policies.map((p) => <li key={p} className="small">{p}</li>)}</ul>}
-        <p className="small ht-muted">Cancellation terms differ by rate and are shown on each room above.</p>
+        <p className="small ht-muted">{tr('s.cancellation_terms_differ_by_rate_an')}</p>
       </section>
 
       <section className="ht-sec" aria-labelledby="rev-h">
-        <header className="ht-sec__head"><div><span className="ht-kicker">Only guests who stayed through Click.</span><h2 id="rev-h">Reviews</h2></div>
-          {h.rating && <label className="ht-select"><span className="sr-only">Sort reviews</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="relevant">Most relevant</option><option value="recent">Most recent</option>
-              <option value="highest">Highest rated</option><option value="lowest">Lowest rated</option></select></label>}
+        <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.only_guests_who_stayed_through_click')}</span><h2 id="rev-h">{tr('quick.reviews')}</h2></div>
+          {h.rating && <label className="ht-select"><span className="sr-only">{tr('s.sort_reviews')}</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}><option value="relevant">{tr('s.most_relevant')}</option><option value="recent">{tr('s.most_recent')}</option>
+              <option value="highest">{tr('s.highest_rated')}</option><option value="lowest">{tr('s.lowest_rated')}</option></select></label>}
         </header>
-        {!h.rating ? <EmptyState icon="star" title="No reviews yet" message="Reviews appear after guests complete a stay booked on Click." /> : (
+        {!h.rating ? <EmptyState icon="star" title={tr('s.no_reviews_yet')} message={tr('s.reviews_appear_after_guests_complete')} /> : (
           <>
             <div className="ht-aspects">{ASPECTS.map(([k, l]) => h.aspects[k] != null && (
               <div key={k}><span className="small">{l}</span><span className="ht-bar"><span style={{ width: `${(h.aspects[k]! / 10) * 100}%` }} /></span><strong className="small">{h.aspects[k]!.toFixed(1)}</strong></div>
@@ -186,24 +187,24 @@ export function HotelPropertyPage() {
               <ul className="ht-reviews">{reviews.data?.pages.flatMap((p) => p.results).map((r) => (
                 <li key={r.id}>
                   <div className="ht-reviews__top"><span className="ht-score__n ht-score__n--sm">{r.overall}</span><span><strong>{r.title || r.author}</strong>
-                    <span className="small ht-muted">{r.author}{r.traveller ? ` · ${r.traveller}` : ''} · {r.room} · stayed {r.stayed} · <Icon name="check" size={11} /> Verified stay</span></span></div>
+                    <span className="small ht-muted">{r.author}{r.traveller ? ` · ${r.traveller}` : ''} · {r.room} · stayed {r.stayed} · <Icon name="check" size={11} /> {tr('s.verified_stay')}</span></span></div>
                   {r.comment && <p>{r.comment}</p>}
                 </li>
               ))}</ul>
             )}
-            {reviews.hasNextPage && <Button variant="secondary" loading={reviews.isFetchingNextPage} onClick={() => reviews.fetchNextPage()}>More reviews</Button>}
+            {reviews.hasNextPage && <Button variant="secondary" loading={reviews.isFetchingNextPage} onClick={() => reviews.fetchNextPage()}>{tr('s.more_reviews')}</Button>}
           </>
         )}
       </section>
 
-      <Sheet open={photo != null} onClose={() => setPhoto(null)} label="Photos" variant="full">
+      <Sheet open={photo != null} onClose={() => setPhoto(null)} label={tr('s.photos')} variant="full">
         {photo != null && h.images[photo] && (
           <figure className="ht-photo">
             <img src={h.images[photo]!.src} alt={h.images[photo]!.caption || h.name} />
             <figcaption className="small">{h.images[photo]!.caption} · {photo + 1} / {h.images.length}</figcaption>
             <div className="ht-row2">
-              <Button variant="secondary" disabled={photo === 0} onClick={() => setPhoto(photo - 1)}>Previous</Button>
-              <Button variant="secondary" disabled={photo >= h.images.length - 1} onClick={() => setPhoto(photo + 1)}>Next</Button>
+              <Button variant="secondary" disabled={photo === 0} onClick={() => setPhoto(photo - 1)}>{tr('orders.prev')}</Button>
+              <Button variant="secondary" disabled={photo >= h.images.length - 1} onClick={() => setPhoto(photo + 1)}>{tr('orders.next')}</Button>
             </div>
           </figure>
         )}

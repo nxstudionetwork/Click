@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -37,7 +38,7 @@ function Item({ it, act, busy }: { it: BuddyPlanItem; act: Act; busy: boolean })
     return (
       <li className="bd-plan__item is-skipped">
         <Icon name={ICON[it.icon] ?? 'sparkle'} size={16} /><span>{it.title} · not included</span>
-        <button type="button" className="bd-link small" disabled={busy} onClick={() => act('plan_include', { itemId: it.id, include: true }, `Add ${it.title}`)}>Add back</button>
+        <button type="button" className="bd-link small" disabled={busy} onClick={() => act('plan_include', { itemId: it.id, include: true }, `Add ${it.title}`)}>{tr('s.add_back')}</button>
       </li>
     );
   }
@@ -63,12 +64,12 @@ function Item({ it, act, busy }: { it: BuddyPlanItem; act: Act; busy: boolean })
       {it.state === 'later' && it.result.message && <p className="small bd-muted">{it.result.message}</p>}
       <div className="bd-plan__acts">
         {locked && it.live && <Link to={it.live.path} className="bd-chip">Open {it.live.number} <Icon name="right" size={12} /></Link>}
-        {it.state === 'checkout' && it.result.path && <button type="button" className="bd-chip bd-chip--primary" onClick={() => nav(it.result.path!)}>Finish in checkout <Icon name="right" size={12} /></button>}
+        {it.state === 'checkout' && it.result.path && <button type="button" className="bd-chip bd-chip--primary" onClick={() => nav(it.result.path!)}>{tr('s.finish_in_checkout')} <Icon name="right" size={12} /></button>}
         {!locked && it.options.length > 1 && (
           <button type="button" className="bd-chip" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Hide options' : `${it.options.length} options`}</button>
         )}
-        {!locked && o && <button type="button" className="bd-chip" disabled={busy} onClick={() => act('plan_include', { itemId: it.id, include: false }, `Leave out ${it.title}`)}>Leave out</button>}
-        {o && !locked && <Link to={o.path} className="bd-link small">Details</Link>}
+        {!locked && o && <button type="button" className="bd-chip" disabled={busy} onClick={() => act('plan_include', { itemId: it.id, include: false }, `Leave out ${it.title}`)}>{tr('s.leave_out')}</button>}
+        {o && !locked && <Link to={o.path} className="bd-link small">{tr('s.details')}</Link>}
       </div>
       {open && !locked && (
         <ul className="bd-plan__options" aria-label={`${it.title} options`}>
@@ -109,18 +110,18 @@ export function PlanCard({ plan: snapshot, act, busy }: { plan: BuddyPlan; act: 
         <h3>{p.title}</h3>
         <span className="small">{p.summary.dates} · {p.summary.people} {p.summary.people === 1 ? 'person' : 'people'}{p.summary.from ? ` · from ${p.summary.from}` : ''} · {p.summary.style}</span>
         {Object.keys(p.summary.mixed).length > 0 && <span className="small bd-muted">{Object.entries(p.summary.mixed).map(([k, v]) => `${k === 'stay' ? 'hotel' : k === 'local' ? 'rides' : k}: ${v}`).join(' · ')}</span>}
-        {q.isError && <span className="small bd-muted">Showing the last known state — couldn’t refresh.</span>}
+        {q.isError && <span className="small bd-muted">{tr('s.showing_the_last_known_state_couldn')}</span>}
       </header>
       <ul className="bd-plan__items">{p.items.map((it) => <Item key={it.id} it={it} act={act} busy={busy} />)}</ul>
       <dl className="bd-plan__totals">
-        {Number(t.booked) > 0 && <><dt>Confirmed</dt><dd>{formatMoney(t.booked)}</dd></>}
-        {Number(t.exact) > 0 && <><dt>Exact prices</dt><dd>{formatMoney(t.exact)}</dd></>}
+        {Number(t.booked) > 0 && <><dt>{tr('s.confirmed')}</dt><dd>{formatMoney(t.booked)}</dd></>}
+        {Number(t.exact) > 0 && <><dt>{tr('s.exact_prices')}</dt><dd>{formatMoney(t.exact)}</dd></>}
         {Number(t.estimate) > 0 && <><dt>Estimates &amp; “from” fares</dt><dd>≈ {formatMoney(t.estimate)}</dd></>}
-        <dt><strong>Estimated total</strong></dt><dd><strong>{formatMoney(t.total)}</strong></dd>
-        {t.budget && <><dt>Budget</dt><dd>{formatMoney(t.budget)} · <span className={remaining != null && remaining < 0 ? 'bd-over' : ''}>{remaining != null && remaining < 0 ? `${formatMoney(String(-remaining))} over` : `${formatMoney(t.remaining!)} left`}</span></dd></>}
+        <dt><strong>{tr('s.estimated_total')}</strong></dt><dd><strong>{formatMoney(t.total)}</strong></dd>
+        {t.budget && <><dt>{tr('s.budget')}</dt><dd>{formatMoney(t.budget)} · <span className={remaining != null && remaining < 0 ? 'bd-over' : ''}>{remaining != null && remaining < 0 ? `${formatMoney(String(-remaining))} over` : `${formatMoney(t.remaining!)} left`}</span></dd></>}
       </dl>
       {p.days.length > 0 && (
-        <details className="bd-plan__days"><summary>Day by day</summary>
+        <details className="bd-plan__days"><summary>{tr('s.day_by_day')}</summary>
           {p.days.map((d) => (
             <div key={d.label} className="bd-plan__day"><strong className="small">{d.label}</strong>
               <ul>{d.slots.map((s, i) => <li key={i} className="small"><span className="bd-muted">{s.part}:</span> {s.text}</li>)}</ul></div>
@@ -132,7 +133,7 @@ export function PlanCard({ plan: snapshot, act, busy }: { plan: BuddyPlan; act: 
           <button type="button" className="bd-chip bd-chip--primary" disabled={busy} onClick={() => act('plan_execute', { planId: p.id }, `Confirm ${p.pending.length} item${p.pending.length > 1 ? 's' : ''}`)}>
             <Icon name="check" size={12} /> Confirm all ({p.pending.length})
           </button>
-          <span className="small bd-muted">You’ll see exactly what happens first. Nothing is paid by Buddy.</span>
+          <span className="small bd-muted">{tr('s.you_ll_see_exactly_what_happens_firs')}</span>
         </div>
       )}
     </section>

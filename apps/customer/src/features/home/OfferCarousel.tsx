@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -30,7 +31,7 @@ export function interleaveOffers(offers: OfferWithStore[]): OfferWithStore[] {
 }
 
 export function OfferCarousel() {
-  return <OfferCarouselFor title="Offers for you" subtitle="More ways to save on Click." />;
+  return <OfferCarouselFor title={tr('s.offers_for_you')} subtitle={tr('s.more_ways_to_save_on_click')} />;
 }
 
 /** Offers carousel, optionally for one service (`type`). Every offer comes from the API. */
@@ -41,8 +42,8 @@ export function OfferCarouselFor({ type, title, subtitle, hideWhenEmpty = false 
   return (
     <HomeSection id={`offers-${type ?? 'all'}`} title={title} subtitle={subtitle} to="/offers" icon="tag" theme="rewards">
       {offers.isPending ? <RailSkeleton variant="wide" count={3} /> : offers.isError ? <SectionError onRetry={() => offers.refetch()} /> :
-        offers.data.results.length === 0 ? <SectionEmpty icon="tag" title="No offers right now" text="New deals from stores near you will show up here." /> : (
-          <Rail label="Offers" variant="wide">
+        offers.data.results.length === 0 ? <SectionEmpty icon="tag" title={tr('s.no_offers_right_now')} text="New deals from stores near you will show up here." /> : (
+          <Rail label={tr('quick.offers')} variant="wide">
             {interleaveOffers(offers.data.results).slice(0, 10).map((o) => <RailItem key={o.id}><OfferTile offer={o} onOpen={() => setOpen(o)} /></RailItem>)}
           </Rail>
         )}
@@ -64,7 +65,7 @@ function OfferTile({ offer, onOpen }: { offer: OfferWithStore; onOpen: () => voi
         {big && <span className="offer__big">{big}</span>}
         <span className="offer__title">{rest || offer.title}</span>
         <span className="offer__store">{offer.store.name}</span>
-        <span className="offer__cta">View offer <Icon name="right" size={14} /></span>
+        <span className="offer__cta">{tr('s.view_offer')} <Icon name="right" size={14} /></span>
       </span>
     </button>
   );
@@ -80,16 +81,16 @@ function OfferSheet({ offer, onClose }: { offer: OfferWithStore | null; onClose:
           <span className="offer__svc"><Icon name={svc.icon} size={14} />{svc.name}</span>
           <h2>{offer.title}</h2>
           <p>{offer.store.name}</p>
-          <button className="icon-btn offer-sheet__close" aria-label="Close" onClick={onClose}><Icon name="close" /></button>
+          <button className="icon-btn offer-sheet__close" aria-label={tr('common.close')} onClick={onClose}><Icon name="close" /></button>
         </div>
         <div className="stack" style={{ padding: 'var(--s-5)' }}>
           {offer.description && <p>{offer.description}</p>}
           <dl className="offer-sheet__terms">
-            <div><dt>Where</dt><dd>{offer.store.name} on Click. {svc.name}</dd></div>
-            <div><dt>Valid</dt><dd>{offer.endsAt ? `Until ${formatDateTime(offer.endsAt)}` : 'While the store runs it'}</dd></div>
-            <div><dt>Status</dt><dd>{offer.store.isOpen ? 'Store is open now' : 'Store is closed right now'}</dd></div>
+            <div><dt>{tr('s.where')}</dt><dd>{offer.store.name} on Click. {svc.name}</dd></div>
+            <div><dt>{tr('s.valid')}</dt><dd>{offer.endsAt ? `Until ${formatDateTime(offer.endsAt)}` : 'While the store runs it'}</dd></div>
+            <div><dt>{tr('s.status')}</dt><dd>{offer.store.isOpen ? 'Store is open now' : 'Store is closed right now'}</dd></div>
           </dl>
-          <p className="small muted">Offers are set by the store. Your bill at checkout shows exactly what is applied before you pay.</p>
+          <p className="small muted">{tr('s.offers_are_set_by_the_store_your_bil')}</p>
           <Link to={`/stores/${offer.store.slug}`} className="btn btn--primary btn--block" onClick={onClose}>
             {offer.store.isOpen ? (svc.id === 'food' ? 'Order from this store' : 'Shop this store') : 'View store'}
           </Link>

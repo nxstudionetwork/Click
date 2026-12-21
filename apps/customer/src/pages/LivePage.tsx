@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -25,7 +26,7 @@ export function LivePage() {
     <div className="lv-page" data-theme="live">
       <header className="svc-intro">
         <h1>Live</h1>
-        <p>Series, films and live streams. One Click. away.</p>
+        <p>{tr('s.series_films_and_live_streams_one_cl')}</p>
       </header>
 
       {home.isError ? <ErrorState error={home.error} onRetry={() => home.refetch()} /> : !h ? <Skeleton height={300} radius={26} /> : (
@@ -33,21 +34,21 @@ export function LivePage() {
           {h.featured && <Featured card={h.featured} />}
           <div className="svc-search" role="search">
             <Icon name="search" size={20} className="svc-search__lead" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search series, films and episodes" aria-label="Search Live" enterKeyHint="search" />
-            {q && <button type="button" className="gsearch__tool" aria-label="Clear text" onClick={() => setQ('')}><Icon name="close" size={18} /></button>}
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.search_series_films_and_episodes')} aria-label={tr('s.search_live')} enterKeyHint="search" />
+            {q && <button type="button" className="gsearch__tool" aria-label={tr('s.clear_text')} onClick={() => setQ('')}><Icon name="close" size={18} /></button>}
           </div>
           {term.length >= 2 ? (
             <section className="lv-sec" aria-live="polite">
               <h2>Results for “{term}”</h2>
               {search.isPending ? <Skeleton height={180} /> : (search.data?.results.length ?? 0) === 0
-                ? <p className="small muted">Nothing matches. Try a title, a genre or an episode name.</p>
+                ? <p className="small muted">{tr('s.nothing_matches_try_a_title_a_genre')}</p>
                 : <div className="lv-rail">{search.data!.results.map((c) => <PosterCard key={c.slug} c={c} />)}</div>}
             </section>
           ) : (
             <>
               {h.live.length > 0 && (
                 <section className="lv-sec" aria-labelledby="lv-live-h">
-                  <h2 id="lv-live-h"><span className="lv-dot" aria-hidden="true" /> Live now</h2>
+                  <h2 id="lv-live-h"><span className="lv-dot" aria-hidden="true" /> {tr('s.live_now')}</h2>
                   <div className="lv-rail">{h.live.map((ch) => (
                     <Link key={ch.slug} to={`/live/channel/${ch.slug}`} className="lv-channel" style={{ ['--acc' as string]: ch.accent }}>
                       <span className="lv-badge">LIVE</span>
@@ -59,7 +60,7 @@ export function LivePage() {
               )}
               {h.continueWatching.length > 0 && (
                 <section className="lv-sec" aria-labelledby="lv-cw-h">
-                  <h2 id="lv-cw-h">Continue watching</h2>
+                  <h2 id="lv-cw-h">{tr('s.continue_watching')}</h2>
                   <div className="lv-rail">{h.continueWatching.map((c) => (
                     <Link key={c.slug} to={`/live/watch/${c.episode.id}`} className="lv-cw" style={{ ['--acc' as string]: c.accent }}>
                       <span className="lv-cw__art"><Icon name="play" size={26} /></span>
@@ -71,12 +72,12 @@ export function LivePage() {
                 </section>
               )}
               {h.watchlist.length > 0 && (
-                <section className="lv-sec"><h2>Your watchlist</h2><div className="lv-rail">{h.watchlist.map((c) => <PosterCard key={c.slug} c={c} />)}</div></section>
+                <section className="lv-sec"><h2>{tr('s.your_watchlist')}</h2><div className="lv-rail">{h.watchlist.map((c) => <PosterCard key={c.slug} c={c} />)}</div></section>
               )}
               {h.rails.map((r) => (
                 <section key={r.id} className="lv-sec"><h2>{r.title}</h2><div className="lv-rail">{r.items.map((c) => <PosterCard key={c.slug} c={c} />)}</div></section>
               ))}
-              {h.rails.length === 0 && h.live.length === 0 && <EmptyState icon="tv" title="Nothing to watch yet" message="Series, films and live channels from Click. partners will appear here." />}
+              {h.rails.length === 0 && h.live.length === 0 && <EmptyState icon="tv" title={tr('s.nothing_to_watch_yet')} message={tr('s.series_films_and_live_channels_from')} />}
             </>
           )}
         </>
@@ -92,7 +93,7 @@ function Featured({ card }: { card: LiveCard }) {
       <h2>{card.title}</h2>
       <p>{card.synopsis}</p>
       <span className="lv-meta">{[card.year, card.genres.slice(0, 2).join(' · '), card.language].filter(Boolean).join(' · ')}</span>
-      <Link to={`/live/t/${card.slug}`} className="btn lv-play"><Icon name="play" size={18} /> Watch now</Link>
+      <Link to={`/live/t/${card.slug}`} className="btn lv-play"><Icon name="play" size={18} /> {tr('s.watch_now')}</Link>
     </section>
   );
 }
@@ -147,8 +148,8 @@ export function LiveTitlePage() {
       </section>
       {d.kind !== 'film' && (
         <section className="lv-sec" aria-labelledby="lv-eps-h">
-          <div className="spread"><h2 id="lv-eps-h">Episodes</h2>
-            {d.seasons.length > 1 && <select value={season} onChange={(e) => setSeason(Number(e.target.value))} aria-label="Season">
+          <div className="spread"><h2 id="lv-eps-h">{tr('s.episodes')}</h2>
+            {d.seasons.length > 1 && <select value={season} onChange={(e) => setSeason(Number(e.target.value))} aria-label={tr('s.season')}>
               {d.seasons.map((s) => <option key={s.number} value={s.number}>{s.name}</option>)}</select>}</div>
           <ol className="lv-eps">{eps.map((e) => <EpisodeRow key={e.id} e={e} accent={d.accent} />)}</ol>
         </section>
@@ -239,7 +240,7 @@ export function LiveWatchPage() {
       <BackBar fallback={`/live/t/${p.title.slug}`}><span>{p.title.title}</span></BackBar>
       <div className="lv-player">
         <video ref={video} controls autoPlay playsInline preload="metadata" aria-label={`${p.title.title}: ${p.episode.name}`} />
-        {failed && <div className="lv-player__err" role="alert"><Icon name="alert" size={22} /><span>This video can’t play right now. Check your connection and try again.</span></div>}
+        {failed && <div className="lv-player__err" role="alert"><Icon name="alert" size={22} /><span>{tr('s.this_video_can_t_play_right_now_chec')}</span></div>}
       </div>
       <section className="lv-now">
         <span className="lv-kicker">{p.title.kind === 'film' ? 'Film' : `Season ${p.episode.season} · Episode ${p.episode.number}`}</span>
@@ -252,7 +253,7 @@ export function LiveWatchPage() {
           </button>
         )}
         {p.credits && <p className="lv-credits small muted">{p.credits}</p>}
-        {status !== 'authenticated' && <p className="small muted"><Link to={`/login?next=/live/watch/${id}`}>Sign in</Link> to continue where you left off on any device.</p>}
+        {status !== 'authenticated' && <p className="small muted"><Link to={`/login?next=/live/watch/${id}`}>{tr('common.signIn')}</Link> to continue where you left off on any device.</p>}
       </section>
     </div>
   );
@@ -274,7 +275,7 @@ export function LiveChannelPage() {
       <div className="lv-player">
         {c.streamUrl ? <video ref={video} controls autoPlay muted playsInline aria-label={`${c.name}, live`} />
           : <div className="lv-player__err"><Icon name="tv" size={22} /><span>{c.name} isn’t broadcasting right now.</span></div>}
-        {failed && <div className="lv-player__err" role="alert"><Icon name="alert" size={22} /><span>The stream can’t play right now. Try again shortly.</span></div>}
+        {failed && <div className="lv-player__err" role="alert"><Icon name="alert" size={22} /><span>{tr('s.the_stream_can_t_play_right_now_try')}</span></div>}
         {c.isLive && <span className="lv-badge lv-badge--on">LIVE</span>}
       </div>
       <section className="lv-now">

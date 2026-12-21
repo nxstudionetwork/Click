@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import type { Product, ProductWithStore } from '@click/api';
 import { Button, PriceTag, QuantityStepper, SmartImage } from '../../components/ui';
@@ -34,16 +35,16 @@ export function ProductCard({ product, currency, quantity = 0, canOrder, busy, o
         <div className="spread" style={{ marginTop: 'auto', paddingTop: 6 }}>
           <PriceTag price={product.price} compareAt={product.compareAtPrice} currency={currency} />
           {!product.isAvailable ? (
-            <span className="badge badge--warning">Out of stock</span>
+            <span className="badge badge--warning">{tr('s.out_of_stock')}</span>
           ) : orderable ? (
             quantity > 0 && onChangeQuantity ? (
               <QuantityStepper value={quantity} onChange={onChangeQuantity} busy={busy} label={product.name} />
             ) : (
-              <Button size="sm" variant="secondary" onClick={onAdd} disabled={busy} aria-label={`Add ${product.name}`}>Add</Button>
+              <Button size="sm" variant="secondary" onClick={onAdd} disabled={busy} aria-label={`Add ${product.name}`}>{tr('s.add')}</Button>
             )
           ) : null}
         </div>
-        {product.lowStock && product.isAvailable && <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>Only a few left</span>}
+        {product.lowStock && product.isAvailable && <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>{tr('s.only_a_few_left')}</span>}
       </div>
     </article>
   );

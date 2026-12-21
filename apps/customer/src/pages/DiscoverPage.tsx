@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,13 +41,13 @@ export function DiscoverTile({ c, onHidden }: { c: DiscoverCard; onHidden?: () =
       <button type="button" className="dc-card__main" onClick={open}>
         {c.image ? <SmartImage src={c.image} alt="" className="dc-card__img" /> : <span className="dc-card__img dc-card__img--icon"><Icon name={iconFor(c.service)} size={28} /></span>}
         <span className="dc-card__body">
-          {c.sponsored && <span className="dc-ad">Sponsored</span>}
+          {c.sponsored && <span className="dc-ad">{tr('s.sponsored')}</span>}
           <strong className="dc-card__title">{c.title}</strong>
           <span className="small mn-muted dc-card__sub">{c.subtitle}</span>
           <span className="dc-card__facts small">
             {c.rating && <span><Icon name="star" size={12} /> {c.rating}{c.ratingCount ? ` (${c.ratingCount})` : ''}</span>}
             {c.eta && <span>{c.eta}</span>}
-            {!c.open && <span className="mn-bad">Closed now</span>}
+            {!c.open && <span className="mn-bad">{tr('s.closed_now')}</span>}
           </span>
           {c.offer && <span className="dc-card__offer small"><Icon name="tag" size={12} /> {c.offer}</span>}
           {!c.sponsored && c.why && <span className="dc-card__why small">{c.why}</span>}
@@ -56,8 +57,8 @@ export function DiscoverTile({ c, onHidden }: { c: DiscoverCard; onHidden?: () =
         <button type="button" className="dc-card__cta" onClick={open}>{c.cta}</button>
         {c.sponsored && (
           <span className="dc-card__adctl">
-            <button type="button" className="mn-link small" onClick={() => setWhy((v) => !v)} aria-expanded={why}>Why this ad?</button>
-            {status === 'authenticated' && <button type="button" className="mn-link small" onClick={() => hide.mutate()}>Hide</button>}
+            <button type="button" className="mn-link small" onClick={() => setWhy((v) => !v)} aria-expanded={why}>{tr('s.why_this_ad')}</button>
+            {status === 'authenticated' && <button type="button" className="mn-link small" onClick={() => hide.mutate()}>{tr('wal.hideL')}</button>}
           </span>
         )}
       </div>
@@ -83,31 +84,31 @@ export function DiscoverPage() {
   const set = (k: string, v: string) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); setParams(n, { replace: true }); };
   return (
     <div className="mn-page dc-page">
-      <MoneyHead title="Discover" back="/" />
+      <MoneyHead title={tr('s.discover')} back="/" />
       <form className="mn-search" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim().length >= 2) nav(`/search?q=${encodeURIComponent(q.trim())}`); }}>
-        <Icon name="search" size={18} /><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Late night food, salons, things to do this weekend…" aria-label="Search Click." />
+        <Icon name="search" size={18} /><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.late_night_food_salons_things_to_do')} aria-label={tr('s.search_click')} />
       </form>
       <div className="dc-where">
         <Icon name="pin" size={16} />
-        <span className="small">Discovering around <strong>{feed.data?.city || city || 'you'}</strong></span>
+        <span className="small">{tr('s.discovering_around')} <strong>{feed.data?.city || city || 'you'}</strong></span>
         {cities.length > 1 && (
-          <select className="dc-where__pick" value={city} onChange={(e) => set('city', e.target.value)} aria-label="Change discovery location">
-            <option value="">My default address</option>{cities.map((c) => <option key={c} value={c}>{c}</option>)}
+          <select className="dc-where__pick" value={city} onChange={(e) => set('city', e.target.value)} aria-label={tr('s.change_discovery_location')}>
+            <option value="">{tr('s.my_default_address')}</option>{cities.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         )}
       </div>
-      <div className="mn-chips" role="tablist" aria-label="What to discover">
+      <div className="mn-chips" role="tablist" aria-label={tr('s.what_to_discover')}>
         {SERVICES.map(([v, l]) => <button key={v || 'all'} type="button" role="tab" className="mn-chip" aria-pressed={service === v} aria-selected={service === v} onClick={() => set('service', v!)}>{l}</button>)}
       </div>
       {feed.isError ? <ErrorState error={feed.error} onRetry={() => feed.refetch()} /> : !feed.data ? <Skeleton height={420} /> : feed.data.sections.length === 0 ? (
-        <EmptyState icon="compass" title="Nothing to discover here yet" message="Try another category or location." action={<Link to="/explore" className="btn btn--outline">Open Explore</Link>} />
+        <EmptyState icon="compass" title={tr('s.nothing_to_discover_here_yet')} message={tr('s.try_another_category_or_location')} action={<Link to="/explore" className="btn btn--outline">{tr('s.open_explore')}</Link>} />
       ) : feed.data.sections.map((s) => (
         <section key={s.code} className="mn-sec" aria-labelledby={`dc-${s.code}`}>
           <div className="mn-sec__head"><div><h2 id={`dc-${s.code}`}>{s.title}</h2><p className="small mn-muted">{s.subtitle}</p></div></div>
           <div className="dc-rail">{s.cards.map((c) => <DiscoverTile key={`${c.type}:${c.id}:${c.sponsored ? 'ad' : ''}`} c={c} onHidden={() => qc.invalidateQueries({ queryKey: ['discover'] })} />)}</div>
         </section>
       ))}
-      <p className="small mn-muted">Sponsored cards are ads from Click. partners, chosen by relevance and quality as well as bid, and never use your orders or searches.</p>
+      <p className="small mn-muted">{tr('s.sponsored_cards_are_ads_from_click_p')}</p>
     </div>
   );
 }

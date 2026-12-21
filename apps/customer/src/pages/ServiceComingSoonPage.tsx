@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
 import { PageHeader } from '../components/shell/PageHeader';
@@ -13,10 +14,10 @@ export function ServiceComingSoonPage({ serviceId }: { serviceId: string }) {
   return (
     <div className="stack">
       <PageHeader band title={service.name} subtitle={`${service.tagline}. Coming to Click soon.`} back={{ to: '/', label: 'Home' }}
-        actions={<span className="badge" style={{ background: 'rgb(255 255 255 / 20%)', color: '#fff' }}>Not live yet</span>} />
+        actions={<span className="badge" style={{ background: 'rgb(255 255 255 / 20%)', color: '#fff' }}>{tr('s.not_live_yet')}</span>} />
       {service.upcoming && (
         <section className="card card--pad stack" style={{ gap: 'var(--s-3)' }}>
-          <h3>What’s coming</h3>
+          <h3>{tr('s.what_s_coming')}</h3>
           <ul className="stack" style={{ gap: 'var(--s-2)', margin: 0, paddingLeft: 0, listStyle: 'none' }}>
             {service.upcoming.map((u) => (
               <li key={u} className="row"><span className="list-row__icon" style={{ width: 28, height: 28, color: 'var(--c-theme)' }}><Icon name="check" size={16} /></span>{u}</li>
@@ -26,7 +27,7 @@ export function ServiceComingSoonPage({ serviceId }: { serviceId: string }) {
         </section>
       )}
       <section className="section">
-        <div className="section__head"><h2>Available on Click now</h2><Link to="/explore">Explore all</Link></div>
+        <div className="section__head"><h2>{tr('s.available_on_click_now')}</h2><Link to="/explore">{tr('s.explore_all')}</Link></div>
         <div className="services">{SERVICES.filter((s) => s.status === 'live').map((s) => <ServiceCard key={s.id} service={s} detailed />)}</div>
       </section>
     </div>

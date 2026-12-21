@@ -6,7 +6,7 @@ import { onboarding } from '../auth/onboarding';
 import { formatIndianMobile, INDIA, nationalDigits, phoneAuth, PhoneAuthError, toE164 } from '@click/phone-auth';
 import { Button, Icon } from '../components/ui';
 import { AuthLayout } from './AuthLayout';
-import { useT } from '../i18n';
+import { useT, tr } from '../i18n';
 import { withParts } from '../i18n/parts';
 
 export function safeNext(next: string | null) {
@@ -64,7 +64,7 @@ export function LoginPage() {
         <div className="field">
           <label className="field__label" htmlFor="phone">{t('login.mobile')}</label>
           <div className={`phone-input ${error ? 'phone-input--error' : ''}`}>
-            <span className="phone-input__dial" aria-label="India, plus 91"><span className="flag-in" aria-hidden="true" /> +91</span>
+            <span className="phone-input__dial" aria-label={tr('s.india_plus_91')}><span className="flag-in" aria-hidden="true" /> +91</span>
             <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={INDIA.example} maxLength={11}
               value={formatIndianMobile(number)} onChange={(e) => { setNumber(nationalDigits(e.target.value)); setError(''); }}
               aria-invalid={!!error} aria-describedby={error ? 'phone-error' : 'phone-help'} disabled={sending} autoFocus />
@@ -73,7 +73,7 @@ export function LoginPage() {
             : <span id="phone-help" className="small muted">{onWhatsApp ? t('login.helpWa') : t('login.helpSms')}</span>}
         </div>
         <Button type="submit" block loading={sending} className="btn--lg">{sending ? t('login.sending') : t('common.continue')}</Button>
-        <ul className="auth-trust" aria-label="Why sign in with your number">
+        <ul className="auth-trust" aria-label={tr('s.why_sign_in_with_your_number')}>
           <li><Icon name="lock" size={16} /> {t('login.trustNoPassword')}</li>
           <li><Icon name="shield" size={16} /> {t('login.trustPrivate')}</li>
           <li><Icon name="check" size={16} /> {t('login.trustSame')}</li>

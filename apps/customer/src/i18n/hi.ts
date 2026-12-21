@@ -1,5 +1,6 @@
 import type { Key } from './en';
 import { FLOWS_TR } from './flows';
+import { SCREENS_TR } from './screens';
 
 /** हिन्दी — keys missing here fall back to English. Brand, shop and product names are never translated. */
 export const hi: Partial<Record<Key, string>> = {
@@ -39,4 +40,5 @@ export const hi: Partial<Record<Key, string>> = {
   'day.today': 'आज', 'day.yesterday': 'कल', 'day.thisWeek': 'इस हफ़्ते',
   'settings.waUpdates': 'WhatsApp पर अपडेट', 'settings.waUpdatesHint': 'ऑर्डर, राइड, बुकिंग और पेमेंट, आपके वेरिफ़ाइड नंबर पर', 'settings.waOffers': 'WhatsApp पर ऑफ़र', 'settings.waOffersHint': 'डील्स और हफ़्ते में ज़्यादा से ज़्यादा एक सुझाव। कभी भी बंद करें।',
   ...FLOWS_TR.hi,
+  ...SCREENS_TR.hi,
 };

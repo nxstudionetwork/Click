@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -73,7 +74,7 @@ export function ServiceBookingPage() {
 
   return (
     <div className="sv-page" data-theme="services" style={{ ['--sv-accent' as string]: b.category.accent }}>
-      <Link to="/services/bookings" className="sv-back"><Icon name="back" size={18} /> Service bookings</Link>
+      <Link to="/services/bookings" className="sv-back"><Icon name="back" size={18} /> {tr('s.service_bookings')}</Link>
       {(location.state as { justBooked?: boolean } | null)?.justBooked && b.status === 'requested' && (
         <div className="sv-banner" role="status"><Icon name="check" size={18} /> Request sent. {b.requestedProvider ? `Waiting for ${b.requestedProvider.name.split(' ')[0]} to accept.` : 'Nearby professionals are being asked — the first to accept gets the job.'}</div>
       )}
@@ -90,34 +91,34 @@ export function ServiceBookingPage() {
         <div className="sv-bookpro">
           <ProAvatar p={{ ...b.provider, accent: b.category.accent }} size={56} />
           <div><strong>{b.provider.name}</strong><span className="small sv-muted">{b.provider.profession}{b.provider.verified ? ' · Verified' : ''}</span><Rating r={b.provider.rating} compact /></div>
-          <Link to={`/services/pro/${b.provider.id}`} className="sv-link small">Profile</Link>
+          <Link to={`/services/pro/${b.provider.id}`} className="sv-link small">{tr('account.profile')}</Link>
         </div>
-      ) : !ended && <p className="sv-note"><Icon name="clock" size={14} /> {b.requestedProvider ? <>Waiting for <Link to={`/services/pro/${b.requestedProvider.id}`}>{b.requestedProvider.name}</Link> to accept.</> : 'Finding a professional.'} If nobody accepts in time, the request closes and nothing is charged.</p>}
+      ) : !ended && <p className="sv-note"><Icon name="clock" size={14} /> {b.requestedProvider ? <>{tr('s.waiting_for')} <Link to={`/services/pro/${b.requestedProvider.id}`}>{b.requestedProvider.name}</Link> to accept.</> : 'Finding a professional.'} If nobody accepts in time, the request closes and nothing is charged.</p>}
 
       {pending && (
         <section className="sv-quote" aria-labelledby="sv-q">
-          <h2 id="sv-q">Approve the quote?</h2>
+          <h2 id="sv-q">{tr('s.approve_the_quote')}</h2>
           <p className="sv-quote__amt">{formatMoney(pending.amount)}<span className="small sv-muted"> + 18% tax</span></p>
           {pending.note && <p className="small">“{pending.note}”</p>}
           <p className="small sv-muted">{b.agreedAmount ? `Your booking was ${formatMoney(b.agreedAmount)}. Decline to keep that price.` : b.inspectionFee ? `If you decline, only the visit fee of ${formatMoney(b.inspectionFee)} is charged.` : 'If you decline, the job ends without work.'}</p>
           <div className="sv-row">
-            <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: false }, done: 'Quote declined' })}>Decline</Button>
-            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: true }, done: 'Quote approved — work can start' })}>Approve</Button>
+            <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: false }, done: 'Quote declined' })}>{tr('payon.decline')}</Button>
+            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: true }, done: 'Quote approved — work can start' })}>{tr('s.approve')}</Button>
           </div>
         </section>
       )}
 
       {b.canPay && (
         <section className="sv-pay" aria-labelledby="sv-p">
-          <h2 id="sv-p">Work completed</h2>
-          <p>Pay <strong>{formatMoney(b.total!)}</strong> to finish.</p>
+          <h2 id="sv-p">{tr('s.work_completed')}</h2>
+          <p>{tr('s.pay')} <strong>{formatMoney(b.total!)}</strong> to finish.</p>
           {b.awaitingCash ? <p className="small"><Icon name="clock" size={13} /> You chose cash. The booking closes when {b.provider?.name.split(' ')[0] ?? 'the professional'} confirms they received it.</p>
-            : <Button block onClick={() => setPayOpen(true)}>Pay now</Button>}
+            : <Button block onClick={() => setPayOpen(true)}>{tr('s.pay_now')}</Button>}
         </section>
       )}
 
       <section className="sv-sec">
-        <h2 className="sv-h2">Status</h2>
+        <h2 className="sv-h2">{tr('s.status')}</h2>
         {ended ? (
           <p className="sv-note">{b.status === 'cancelled' ? 'This booking was cancelled.' : 'No professional accepted in time. Nothing was charged.'}</p>
         ) : (
@@ -126,69 +127,69 @@ export function ServiceBookingPage() {
             return <li key={s.status} className={i < idx ? 'is-done' : i === idx ? 'is-now' : ''}><span className="sv-timeline__dot" /><span><strong>{s.label}</strong>{t && <span className="small sv-muted">{when(t.at)}{t.note ? ` · ${t.note}` : ''}</span>}</span></li>;
           })}</ol>
         )}
-        <details className="sv-log"><summary className="small">Full history</summary>
+        <details className="sv-log"><summary className="small">{tr('s.full_history')}</summary>
           <ul>{b.timeline.map((t, i) => <li key={i} className="small"><strong>{t.label}</strong> · {when(t.at)}{t.note && <span className="sv-muted"> · {t.note}</span>}</li>)}</ul>
         </details>
       </section>
 
       <section className="sv-sec">
-        <h2 className="sv-h2">Bill</h2>
+        <h2 className="sv-h2">{tr('order.bill')}</h2>
         <dl className="sv-summary">
-          <dt>Pricing</dt><dd>{b.priceLabel}<span className="small sv-muted">{b.pricingLabel}</span></dd>
-          {b.hours != null && <><dt>Hours booked</dt><dd>{b.hours}{b.billedHours && ` · billed ${Number(b.billedHours)}`}</dd></>}
-          {b.agreedAmount && <><dt>Agreed</dt><dd>{formatMoney(b.agreedAmount)}</dd></>}
+          <dt>{tr('s.pricing')}</dt><dd>{b.priceLabel}<span className="small sv-muted">{b.pricingLabel}</span></dd>
+          {b.hours != null && <><dt>{tr('s.hours_booked')}</dt><dd>{b.hours}{b.billedHours && ` · billed ${Number(b.billedHours)}`}</dd></>}
+          {b.agreedAmount && <><dt>{tr('s.agreed')}</dt><dd>{formatMoney(b.agreedAmount)}</dd></>}
           {Number(b.discount) > 0 && <><dt>{b.offerTitle || 'Offer'}</dt><dd>−{formatMoney(b.discount)}</dd></>}
-          {b.total && <><dt>Tax</dt><dd>{formatMoney(b.tax)}</dd><dt><strong>Total</strong></dt><dd><strong>{formatMoney(b.total)}</strong></dd></>}
-          {b.payment && <><dt>Payment</dt><dd>{b.payment.method === 'wallet' ? 'Click. Wallet' : 'Cash'} · {b.payment.status === 'captured' ? 'paid' : b.payment.status}</dd></>}
+          {b.total && <><dt>{tr('s.tax')}</dt><dd>{formatMoney(b.tax)}</dd><dt><strong>{tr('order.total')}</strong></dt><dd><strong>{formatMoney(b.total)}</strong></dd></>}
+          {b.payment && <><dt>{tr('order.payment')}</dt><dd>{b.payment.method === 'wallet' ? 'Click. Wallet' : 'Cash'} · {b.payment.status === 'captured' ? 'paid' : b.payment.status}</dd></>}
         </dl>
-        {!b.total && !ended && <p className="small sv-muted">The final bill appears when the work is completed. Any change from the agreed price needs your approval.</p>}
+        {!b.total && !ended && <p className="small sv-muted">{tr('s.the_final_bill_appears_when_the_work')}</p>}
         {b.quotes.filter((x) => x.status !== 'pending').map((x) => <p key={x.id} className="small sv-muted">Quote {formatMoney(x.amount)} · {x.status}</p>)}
       </section>
 
       {(b.description || b.photos.length > 0) && (
         <section className="sv-sec">
-          <h2 className="sv-h2">Your request</h2>
+          <h2 className="sv-h2">{tr('s.your_request')}</h2>
           {b.description && <p>{b.description}</p>}
-          {b.photos.length > 0 && <div className="sv-photos">{b.photos.map((p) => <a key={p.id} className="sv-thumb" href={p.src} target="_blank" rel="noreferrer"><img src={p.thumb} alt="Attached photo" /></a>)}</div>}
+          {b.photos.length > 0 && <div className="sv-photos">{b.photos.map((p) => <a key={p.id} className="sv-thumb" href={p.src} target="_blank" rel="noreferrer"><img src={p.thumb} alt={tr('s.attached_photo')} /></a>)}</div>}
         </section>
       )}
 
       {b.canReview && (
         <section className="sv-review" aria-labelledby="sv-r">
           <h2 id="sv-r">Rate {b.provider?.name.split(' ')[0] ?? 'the professional'}</h2>
-          <Stars label="Overall" value={review.overall} onChange={(n) => setReview((r) => ({ ...r, overall: n, quality: r.quality || n, behaviour: r.behaviour || n, timeliness: r.timeliness || n }))} />
+          <Stars label={tr('s.overall')} value={review.overall} onChange={(n) => setReview((r) => ({ ...r, overall: n, quality: r.quality || n, behaviour: r.behaviour || n, timeliness: r.timeliness || n }))} />
           {review.overall > 0 && (
             <>
               {ASPECTS.map(([k, l]) => <div key={k} className="sv-aspectrow"><span className="small">{l}</span><Stars label={l} value={review[k]} onChange={(n) => setReview((r) => ({ ...r, [k]: n }))} /></div>)}
-              <textarea className="sv-textarea" rows={3} maxLength={1000} placeholder="Anything others should know? (optional)" value={review.comment}
-                onChange={(e) => setReview((r) => ({ ...r, comment: e.target.value }))} aria-label="Comment" />
-              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: 'Thanks for your review' })}>Submit review</Button>
+              <textarea className="sv-textarea" rows={3} maxLength={1000} placeholder={tr('s.anything_others_should_know_optional')} value={review.comment}
+                onChange={(e) => setReview((r) => ({ ...r, comment: e.target.value }))} aria-label={tr('s.comment')} />
+              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: 'Thanks for your review' })}>{tr('s.submit_review')}</Button>
             </>
           )}
         </section>
       )}
-      {b.review && <section className="sv-sec"><h2 className="sv-h2">Your review</h2><p className="sv-rating"><Icon name="star" size={14} /> {b.review.overall} / 5</p>{b.review.comment && <p>{b.review.comment}</p>}</section>}
+      {b.review && <section className="sv-sec"><h2 className="sv-h2">{tr('s.your_review')}</h2><p className="sv-rating"><Icon name="star" size={14} /> {b.review.overall} / 5</p>{b.review.comment && <p>{b.review.comment}</p>}</section>}
 
       <div className="sv-actions">
-        {b.cancellation.allowed && <Button variant="secondary" onClick={() => setCancelOpen(true)}>Cancel booking</Button>}
-        {!b.isActive && <Button variant="secondary" onClick={() => navigate(`/services/book?rebook=${b.id}`)}><Icon name="history" size={16} /> Book again</Button>}
-        <Link to={`/help/new?serviceBookingId=${b.id}&category=service&subject=${encodeURIComponent(`${b.job.name} · ${b.number}`)}`} className="btn btn--ghost"><Icon name="help" size={16} /> Get help</Link>
+        {b.cancellation.allowed && <Button variant="secondary" onClick={() => setCancelOpen(true)}>{tr('s.cancel_booking')}</Button>}
+        {!b.isActive && <Button variant="secondary" onClick={() => navigate(`/services/book?rebook=${b.id}`)}><Icon name="history" size={16} /> {tr('s.book_again')}</Button>}
+        <Link to={`/help/new?serviceBookingId=${b.id}&category=service&subject=${encodeURIComponent(`${b.job.name} · ${b.number}`)}`} className="btn btn--ghost"><Icon name="help" size={16} /> {tr('order.help')}</Link>
       </div>
       {!b.cancellation.allowed && b.isActive && <p className="small sv-muted">{b.cancellation.note}</p>}
       {b.tickets.length > 0 && <p className="small">Support: {b.tickets.map((t) => <Link key={t.id} to={`/help/tickets/${t.id}`}>{t.reference} ({t.status}) </Link>)}</p>}
 
-      <Sheet open={cancelOpen} onClose={() => setCancelOpen(false)} label="Cancel booking">
+      <Sheet open={cancelOpen} onClose={() => setCancelOpen(false)} label={tr('s.cancel_booking')}>
         <div className="sv-sheet">
-          <h2>Cancel this booking?</h2>
+          <h2>{tr('s.cancel_this_booking')}</h2>
           <p className="small">{b.cancellation.note || 'Free while the professional isn’t on the way yet.'}</p>
-          <div className="sv-reasons" role="radiogroup" aria-label="Reason">
+          <div className="sv-reasons" role="radiogroup" aria-label={tr('s.reason')}>
             {REASONS.map((r) => <label key={r} className="sv-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}
           </div>
-          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>Cancel booking</Button>
+          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>{tr('s.cancel_booking')}</Button>
         </div>
       </Sheet>
 
-      <Sheet open={payOpen} onClose={() => setPayOpen(false)} label="Pay">
+      <Sheet open={payOpen} onClose={() => setPayOpen(false)} label={tr('s.pay')}>
         <div className="sv-sheet">
           <h2>Pay {b.total ? formatMoney(b.total) : ''}</h2>
           {intent && <PayOnline intent={intent} what="service" onSettled={(st) => { if (st === 'succeeded') { setPayOpen(false); setIntent(null); } q.refetch(); }} />}
@@ -198,8 +199,8 @@ export function ServiceBookingPage() {
               onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: payWith === 'wallet' ? 'Paid from Click. Wallet' : 'Payment started' })}>
               Pay {formatMoney(b.total)}
             </Button>
-            {payWith === 'wallet' && shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">Add money</Link>, pay another way or in cash.</> : ' Pay another way or in cash.'}</p>}
-            <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>Pay in cash</Button>
+            {payWith === 'wallet' && shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">{tr('wal.add')}</Link>, pay another way or in cash.</> : ' Pay another way or in cash.'}</p>}
+            <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>{tr('s.pay_in_cash')}</Button>
           </>}
         </div>
       </Sheet>

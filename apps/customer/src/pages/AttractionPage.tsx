@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -39,7 +40,7 @@ export function AttractionPage() {
   const ready = !!o && !!date && !!chosenSlot && chosenSlot.status === 'available' && units > 0 && units <= left && (!o.pickupPoints.length || !!pickup);
 
   if (q.isError) return <div className="bk-page">{q.error instanceof ApiError && q.error.status === 404
-    ? <EmptyState icon="alert" title="This place isn’t listed" action={<Link className="bk-btn" to="/bookings">Explore Bookings</Link>} /> : <ErrorState error={q.error} onRetry={() => q.refetch()} />}</div>;
+    ? <EmptyState icon="alert" title={tr('s.this_place_isn_t_listed')} action={<Link className="bk-btn" to="/bookings">{tr('s.explore_bookings')}</Link>} /> : <ErrorState error={q.error} onRetry={() => q.refetch()} />}</div>;
   if (!a) return <div className="bk-page"><Skeleton height={260} radius={24} /><Skeleton height={300} radius={22} /></div>;
 
   const go = () => {
@@ -51,7 +52,7 @@ export function AttractionPage() {
 
   return (
     <div className="bk-page" data-theme="bookings" style={{ ['--bk-accent' as string]: a.accent }}>
-      <Link to="/bookings/search" className="bk-back"><Icon name="back" size={18} /> Places</Link>
+      <Link to="/bookings/search" className="bk-back"><Icon name="back" size={18} /> {tr('s.places')}</Link>
       <header className="bk-dhead">
         <div className="bk-gallery">{a.images.length ? a.images.slice(0, 3).map((im) => <figure key={im.url}><img src={im.url} alt={im.caption || a.name} loading="lazy" />{im.credit && <figcaption className="small">{im.credit}</figcaption>}</figure>)
           : <PlaceImage src={null} name={a.name} accent={a.accent} kind={a.kind} className="bk-gallery__ph" />}</div>
@@ -63,12 +64,12 @@ export function AttractionPage() {
             <span className={a.bookable ? 'bk-pill bk-pill--book' : 'bk-pill bk-pill--info'}>{a.bookable ? 'Bookable through Click.' : 'Information available'}</span>
             {a.rating && <span>★ {a.rating.average} · {a.rating.count} verified visits</span>}
             {a.verified && <span className="bk-ok"><Icon name="shield" size={12} /> Verified provider{a.provider ? ` · ${a.provider}` : ''}</span>}
-            {a.instant && <span>Instant confirmation</span>}
+            {a.instant && <span>{tr('s.instant_confirmation')}</span>}
           </div>
           <div className="bk-dhead__acts">
             <SavePlace id={a.id} favoriteId={a.favoriteId} name={a.name} />
-            <button type="button" className="bk-ghostbtn" onClick={async () => { try { if (navigator.share) await navigator.share({ title: a.name, url: location.href }); else { await navigator.clipboard.writeText(location.href); toast('Link copied'); } } catch { /* dismissed */ } }}><Icon name="share" size={16} /> Share</button>
-            {a.latitude != null && <a className="bk-ghostbtn" href={osm(a.latitude, a.longitude!)} target="_blank" rel="noreferrer"><Icon name="compass" size={16} /> Map</a>}
+            <button type="button" className="bk-ghostbtn" onClick={async () => { try { if (navigator.share) await navigator.share({ title: a.name, url: location.href }); else { await navigator.clipboard.writeText(location.href); toast('Link copied'); } } catch { /* dismissed */ } }}><Icon name="share" size={16} /> {tr('s.share')}</button>
+            {a.latitude != null && <a className="bk-ghostbtn" href={osm(a.latitude, a.longitude!)} target="_blank" rel="noreferrer"><Icon name="compass" size={16} /> {tr('s.map')}</a>}
           </div>
         </div>
       </header>
@@ -79,7 +80,7 @@ export function AttractionPage() {
         <section className="bk-sec bk-book" aria-labelledby="bk-book">
           <h2 className="bk-h2" id="bk-book">{a.group === 'spiritual' ? 'Book darshan & sevas' : 'Book tickets'}</h2>
           {a.offerings.length > 1 && (
-            <div className="bk-chips" role="tablist" aria-label="What to book">{a.offerings.map((x) => (
+            <div className="bk-chips" role="tablist" aria-label={tr('s.what_to_book')}>{a.offerings.map((x) => (
               <button key={x.id} type="button" role="tab" aria-selected={x.id === o.id} className={x.id === o.id ? 'is-on' : ''} onClick={() => setOid(x.id)}>{x.name}</button>))}</div>
           )}
           <p className="small bk-muted">{o.kindLabel} · {o.description}{o.durationMinutes ? ` · about ${o.durationMinutes} min` : ''}{o.includes.length ? ` · includes ${o.includes.join(', ')}` : ''}</p>
@@ -89,7 +90,7 @@ export function AttractionPage() {
               <ol>{o.itinerary.map((s, i) => <li key={i}><strong>{s.title}</strong>{s.detail && <p className="small bk-muted">{s.detail}</p>}</li>)}</ol></details>
           )}
           <h3 className="bk-h3">1. Date</h3>
-          <div className="bk-cal" role="radiogroup" aria-label="Visit date">{o.calendar.map((d) => (
+          <div className="bk-cal" role="radiogroup" aria-label={tr('s.visit_date')}>{o.calendar.map((d) => (
             <button key={d.date} type="button" role="radio" aria-checked={date === d.date} disabled={d.status !== 'available'} className={date === d.date ? 'is-on' : ''}
               aria-label={`${fmtDay(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${DAY_STATE[d.status]}`} onClick={() => { setDate(d.date); setSlot(null); }}>
               <span className="small">{fmtDay(d.date, { weekday: 'short' })}</span><strong>{fmtDay(d.date, { day: 'numeric' })}</strong>
@@ -100,7 +101,7 @@ export function AttractionPage() {
             <>
               <h3 className="bk-h3">2. Time</h3>
               {av.isError ? <ErrorState error={av.error} onRetry={() => av.refetch()} /> : !av.data ? <Skeleton height={44} /> : av.data.state !== 'open' ? <p className="bk-alert small">{av.data.reason}</p> : (
-                <div className="bk-slots" role="radiogroup" aria-label="Time slot">{av.data.slots.map((s) => (
+                <div className="bk-slots" role="radiogroup" aria-label={tr('s.time_slot')}>{av.data.slots.map((s) => (
                   <button key={s.time} type="button" role="radio" aria-checked={slot === s.time} disabled={s.status !== 'available'} className={slot === s.time ? 'is-on' : ''} onClick={() => setSlot(s.time)}>
                     <strong>{fmtSlot(s.time)}</strong><span className="small">{s.label}</span></button>))}</div>
               )}
@@ -115,33 +116,33 @@ export function AttractionPage() {
           ))}
           {o.minAge && <p className="small bk-muted">Minimum age {o.minAge}.</p>}
           {o.pickupPoints.length > 0 && (
-            <label className="bk-field"><span className="small">Pickup point</span><select value={pickup} onChange={(e) => setPickup(e.target.value)}>
+            <label className="bk-field"><span className="small">{tr('s.pickup_point')}</span><select value={pickup} onChange={(e) => setPickup(e.target.value)}>
               <option value="">Choose…</option>{o.pickupPoints.map((x) => <option key={x}>{x}</option>)}</select></label>
           )}
           {o.requirements && <p className="small bk-note"><Icon name="alert" size={12} /> {o.requirements}</p>}
           {units > left && left > 0 && <p className="small bk-warn">Only {left} places left for this time.</p>}
           <div className="bk-cta">
-            <div>{subtotal > 0 ? <><strong>{formatMoney(String(subtotal))}</strong><span className="small bk-muted"> + taxes if any</span></> : units > 0 ? <strong>Free</strong> : <span className="small bk-muted">Choose tickets</span>}</div>
-            <button type="button" className="bk-btn" disabled={!ready} onClick={go}>Continue</button>
+            <div>{subtotal > 0 ? <><strong>{formatMoney(String(subtotal))}</strong><span className="small bk-muted"> + taxes if any</span></> : units > 0 ? <strong>{tr('common.free')}</strong> : <span className="small bk-muted">{tr('s.choose_tickets')}</span>}</div>
+            <button type="button" className="bk-btn" disabled={!ready} onClick={go}>{tr('common.continue')}</button>
           </div>
           <p className="small bk-muted">{a.policy}</p>
         </section>
       ) : !a.bookable ? (
-        <section className="bk-sec bk-official"><Icon name="ticket" size={20} /><div><strong>Not bookable through Click.</strong><p className="small">{a.officialSource}</p>
-          {a.officialUrl && <a className="bk-link" href={a.officialUrl} target="_blank" rel="noreferrer">Official website</a>}</div></section>
+        <section className="bk-sec bk-official"><Icon name="ticket" size={20} /><div><strong>{tr('s.not_bookable_through_click')}</strong><p className="small">{a.officialSource}</p>
+          {a.officialUrl && <a className="bk-link" href={a.officialUrl} target="_blank" rel="noreferrer">{tr('s.official_website')}</a>}</div></section>
       ) : null}
 
       <section className="bk-sec bk-info">
-        {a.opening && (a.opening.open || a.opening.note) && <div><h3 className="bk-h3">Opening hours</h3><p className="small">{a.opening.days ? a.opening.days.map((d) => DAYS[d]).join(', ') : ''}{a.opening.open ? ` · ${a.opening.open}–${a.opening.close}` : ''}{a.opening.note ? ` · ${a.opening.note}` : ''}</p></div>}
-        {a.durationMinutes && <div><h3 className="bk-h3">Typical visit</h3><p className="small">About {a.durationMinutes >= 60 ? `${Math.round(a.durationMinutes / 60 * 10) / 10} hours` : `${a.durationMinutes} min`}</p></div>}
-        {a.facilities.length > 0 && <div><h3 className="bk-h3">Facilities</h3><ul className="small">{a.facilities.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-        {a.accessibility.length > 0 && <div><h3 className="bk-h3">Accessibility</h3><ul className="small">{a.accessibility.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-        {(a.rules.length > 0 || a.dressCode || a.ageNote) && <div><h3 className="bk-h3">Visitor information</h3><ul className="small">{a.dressCode && <li>Dress: {a.dressCode}</li>}{a.ageNote && <li>{a.ageNote}</li>}{a.rules.map((x) => <li key={x}>{x}</li>)}</ul></div>}
-        {a.prohibited.length > 0 && <div><h3 className="bk-h3">Not allowed</h3><ul className="small">{a.prohibited.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {a.opening && (a.opening.open || a.opening.note) && <div><h3 className="bk-h3">{tr('s.opening_hours')}</h3><p className="small">{a.opening.days ? a.opening.days.map((d) => DAYS[d]).join(', ') : ''}{a.opening.open ? ` · ${a.opening.open}–${a.opening.close}` : ''}{a.opening.note ? ` · ${a.opening.note}` : ''}</p></div>}
+        {a.durationMinutes && <div><h3 className="bk-h3">{tr('s.typical_visit')}</h3><p className="small">About {a.durationMinutes >= 60 ? `${Math.round(a.durationMinutes / 60 * 10) / 10} hours` : `${a.durationMinutes} min`}</p></div>}
+        {a.facilities.length > 0 && <div><h3 className="bk-h3">{tr('s.facilities')}</h3><ul className="small">{a.facilities.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {a.accessibility.length > 0 && <div><h3 className="bk-h3">{tr('s.accessibility')}</h3><ul className="small">{a.accessibility.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {(a.rules.length > 0 || a.dressCode || a.ageNote) && <div><h3 className="bk-h3">{tr('s.visitor_information')}</h3><ul className="small">{a.dressCode && <li>Dress: {a.dressCode}</li>}{a.ageNote && <li>{a.ageNote}</li>}{a.rules.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {a.prohibited.length > 0 && <div><h3 className="bk-h3">{tr('s.not_allowed')}</h3><ul className="small">{a.prohibited.map((x) => <li key={x}>{x}</li>)}</ul></div>}
       </section>
-      {a.faqs.length > 0 && <section className="bk-sec"><h2 className="bk-h2">FAQs</h2>{a.faqs.map((f) => <details key={f.q} className="bk-faq"><summary>{f.q}</summary><p className="small">{f.a}</p></details>)}</section>}
+      {a.faqs.length > 0 && <section className="bk-sec"><h2 className="bk-h2">{tr('s.faqs')}</h2>{a.faqs.map((f) => <details key={f.q} className="bk-faq"><summary>{f.q}</summary><p className="small">{f.a}</p></details>)}</section>}
       {a.reviews.length > 0 && (
-        <section className="bk-sec"><h2 className="bk-h2">Verified visits</h2>
+        <section className="bk-sec"><h2 className="bk-h2">{tr('s.verified_visits')}</h2>
           <ul className="bk-reviews">{a.reviews.map((r, i) => <li key={i}><strong>{'★'.repeat(r.rating)}<span className="bk-muted">{'★'.repeat(5 - r.rating)}</span></strong>
             <p className="small">{r.comment || '—'}</p><span className="small bk-muted">{r.author} · {r.offering} · {r.visited}</span></li>)}</ul></section>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -64,7 +65,7 @@ export function PlaceField({ label, mode, value, onPick, autoFocus }: {
   return (
     <div className="tv-field tv-place" ref={box} onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <label htmlFor={id} className="tv-field__label">{label}</label>
-      <input id={id} className="tv-field__input" value={text} autoComplete="off" autoFocus={autoFocus} placeholder="City, station or airport"
+      <input id={id} className="tv-field__input" value={text} autoComplete="off" autoFocus={autoFocus} placeholder={tr('s.city_station_or_airport')}
         role="combobox" aria-expanded={open && rows.length > 0} aria-controls={`${id}-list`} aria-autocomplete="list"
         aria-activedescendant={open && rows[active] ? `${id}-${active}` : undefined}
         onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0); }} onFocus={() => setOpen(true)}
@@ -78,7 +79,7 @@ export function PlaceField({ label, mode, value, onPick, autoFocus }: {
       {open && debounced.length >= 2 && (
         <ul id={`${id}-list`} role="listbox" className="tv-suggest" aria-label={`${label} suggestions`}>
           {q.isFetching && rows.length === 0 && <li className="tv-suggest__note">Searching…</li>}
-          {!q.isFetching && rows.length === 0 && <li className="tv-suggest__note">No matching city, station or airport on Click. Travel.</li>}
+          {!q.isFetching && rows.length === 0 && <li className="tv-suggest__note">{tr('s.no_matching_city_station_or_airport')}</li>}
           {rows.map((p, i) => (
             <li key={p.id} id={`${id}-${i}`} role="option" aria-selected={i === active} className={i === active ? 'is-active' : ''}
               onMouseDown={(e) => e.preventDefault()} onClick={() => pick(p)}>
@@ -95,7 +96,7 @@ export function PlaceField({ label, mode, value, onPick, autoFocus }: {
 
 export function ModeTabs({ value, onChange, compact }: { value: TravelMode; onChange: (m: TravelMode) => void; compact?: boolean }) {
   return (
-    <div className={`tv-modes${compact ? ' tv-modes--compact' : ''}`} role="tablist" aria-label="Transport">
+    <div className={`tv-modes${compact ? ' tv-modes--compact' : ''}`} role="tablist" aria-label={tr('s.transport')}>
       {MODES.map((m) => (
         <button key={m.id} type="button" role="tab" aria-selected={value === m.id} className={value === m.id ? 'is-on' : ''} onClick={() => onChange(m.id)}>
           <Icon name={m.icon} size={18} /> {m.label}
@@ -124,16 +125,16 @@ export function PaxPicker({ mode, value, max, onChange }: {
   return (
     <>
       <button type="button" className="tv-field tv-field--btn" onClick={() => { setD(value); setOpen(true); }}>
-        <span className="tv-field__label">Passengers</span><span className="tv-field__value">{paxLabel(value)}</span>
+        <span className="tv-field__label">{tr('s.passengers')}</span><span className="tv-field__value">{paxLabel(value)}</span>
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} label="Passengers">
+      <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.passengers')}>
         <div className="tv-sheet">
-          <h2>Passengers</h2>
+          <h2>{tr('s.passengers')}</h2>
           {row('adults', 'Adults', '12 and over', 1, max - d.children)}
           {row('children', 'Children', mode === 'flight' ? '2–11, own seat' : mode === 'train' ? '5–11, own berth' : '3–11, own seat', 0, max - d.adults)}
           {mode === 'flight' && row('infants', 'Infants', 'Under 2, on a lap', 0, d.adults)}
           <p className="small tv-muted">Up to {max} passengers per booking{mode !== 'flight' ? '; younger children travel on an adult’s seat' : ''}.</p>
-          <Button block disabled={seats < 1} onClick={() => { onChange(mode === 'flight' ? d : { ...d, infants: 0 }); setOpen(false); }}>Done</Button>
+          <Button block disabled={seats < 1} onClick={() => { onChange(mode === 'flight' ? d : { ...d, infants: 0 }); setOpen(false); }}>{tr('s.done')}</Button>
         </div>
       </Sheet>
     </>
@@ -171,7 +172,7 @@ export function JourneyCard({ o, to, compare, onCompare }: { o: TravelOption; to
       </div>
       {o.status !== 'scheduled' && <p className={`tv-alert${o.status === 'cancelled' ? ' tv-alert--bad' : ''}`}><Icon name="alert" size={14} /> {o.statusLabel}{o.delayMinutes ? ` · about ${o.delayMinutes} min late` : ''}{o.notice ? ` · ${o.notice}` : ''}</p>}
       {o.mode === 'train' && (
-        <div className="tv-classes" role="list" aria-label="Classes">
+        <div className="tv-classes" role="list" aria-label={tr('s.classes')}>
           {o.classes.map((c) => (
             <span key={c.code} role="listitem" className={`tv-cls tv-cls--${c.availability.status}`}>
               <strong>{c.code}</strong><span>{c.availability.label}</span><span>{formatMoney(c.perPerson)}</span>
@@ -193,7 +194,7 @@ export function JourneyCard({ o, to, compare, onCompare }: { o: TravelOption; to
           {o.mode === 'flight' && avail[0]?.availability.label.includes('left') && <span className="small tv-warn">{avail[0].availability.label}</span>}
         </div>
         <div className="tv-card__cta">
-          {onCompare && <label className="tv-cmp small"><input type="checkbox" checked={!!compare} onChange={onCompare} /> Compare</label>}
+          {onCompare && <label className="tv-cmp small"><input type="checkbox" checked={!!compare} onChange={onCompare} /> {tr('s.compare')}</label>}
           <Link to={to} className={`tv-btn${o.available ? '' : ' tv-btn--ghost'}`}>{o.mode === 'bus' ? 'View seats' : o.mode === 'train' ? 'Choose class' : 'Select'}</Link>
         </div>
       </footer>
@@ -204,7 +205,7 @@ export function JourneyCard({ o, to, compare, onCompare }: { o: TravelOption; to
 export function RouteTimeline({ route }: { route: TravelOptionDetail['route'] }) {
   const visible = route.filter((s) => s.inSegment);
   return (
-    <ol className="tv-route" aria-label="Route">
+    <ol className="tv-route" aria-label={tr('s.route')}>
       {visible.map((s, i) => (
         <li key={`${s.name}-${i}`} className={i === 0 || i === visible.length - 1 ? 'is-end' : ''}>
           <span className="tv-route__dot" aria-hidden="true" />
@@ -226,9 +227,9 @@ export function SeatMap({ map, picked, max, onToggle }: {
     `${s.kind === 'sleeper' ? 'Berth' : 'Seat'} ${k}, ${formatMoney(s.fare)}, ${s.status === 'sold' ? 'booked' : s.status === 'blocked' ? 'not for sale' : picked.includes(k) ? 'selected' : 'available'}${s.ladies ? ', reserved for women' : ''}${s.gents ? ', reserved for men' : ''}`;
   return (
     <div className="tv-seatmap">
-      <ul className="tv-legend small" aria-label="Legend">
-        <li><i className="tv-seat tv-seat--free" /> Available</li><li><i className="tv-seat tv-seat--on" /> Selected</li>
-        <li><i className="tv-seat tv-seat--sold" /> Booked</li><li><i className="tv-seat tv-seat--ladies" /> Women only (♀)</li>
+      <ul className="tv-legend small" aria-label={tr('s.legend')}>
+        <li><i className="tv-seat tv-seat--free" /> {tr('s.available')}</li><li><i className="tv-seat tv-seat--on" /> {tr('s.selected')}</li>
+        <li><i className="tv-seat tv-seat--sold" /> {tr('s.booked')}</li><li><i className="tv-seat tv-seat--ladies" /> Women only (♀)</li>
       </ul>
       <div className="tv-decks">
         {map.decks.map((deck) => (

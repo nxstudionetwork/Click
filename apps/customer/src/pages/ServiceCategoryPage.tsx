@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -43,18 +44,18 @@ export function ServiceCategoryPage() {
   const openFilters = () => { setDraft(Object.fromEntries(FILTER_KEYS.map((k) => [k, sp.get(k) ?? '']))); setFiltersOpen(true); };
   return (
     <div className="sv-page" data-theme="services" style={{ ['--sv-accent' as string]: c.accent }}>
-      <Link to="/services" className="sv-back"><Icon name="back" size={18} /> Services</Link>
+      <Link to="/services" className="sv-back"><Icon name="back" size={18} /> {tr('s.services')}</Link>
       <header className="sv-cathead">
         <span className="sv-cat__icon sv-cat__icon--lg"><Icon name={catIcon(c.icon)} size={30} /></span>
         <div><span className="sv-kicker">{c.groupLabel}</span><h1>{c.name}</h1><p className="sv-muted">{c.summary}</p></div>
       </header>
 
-      <Section title="What do you need?" kicker="Common jobs">
-        <div className="sv-jobs" role="radiogroup" aria-label="Choose a job">
+      <Section title={tr('s.what_do_you_need')} kicker="Common jobs">
+        <div className="sv-jobs" role="radiogroup" aria-label={tr('s.choose_a_job')}>
           {c.jobs.map((j) => (
             <button key={j.id} type="button" role="radio" aria-checked={j.id === job} className={`sv-job${j.id === job ? ' is-on' : ''}`}
               onClick={() => set({ job: j.id === job ? null : j.id })}>
-              <span className="sv-job__name"><strong>{j.name}</strong>{j.instant && <span className="sv-chip">Same day</span>}</span>
+              <span className="sv-job__name"><strong>{j.name}</strong>{j.instant && <span className="sv-chip">{tr('s.same_day')}</span>}</span>
               <span className="small sv-muted">{j.description}</span>
               <span className="sv-job__price">{j.priceLabel}<span className="small sv-muted"> · {j.pricingLabel}</span></span>
             </button>
@@ -77,53 +78,53 @@ export function ServiceCategoryPage() {
           <div><span className="sv-kicker">{c.hasLocation ? 'Serving your address' : 'Choose an address to see who serves it'}</span><h2>{c.profession}s</h2></div>
         </header>
         <div className="sv-toolbar">
-          <label className="sv-select"><Icon name="sort" size={16} /><span className="sr-only">Sort</span>
+          <label className="sv-select"><Icon name="sort" size={16} /><span className="sr-only">{tr('s.sort')}</span>
             <select value={sort} onChange={(e) => set({ sort: e.target.value === 'recommended' ? null : e.target.value })}>
               {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </label>
           <button type="button" className={`sv-chipbtn${sp.get('available_now') ? ' is-on' : ''}`} aria-pressed={!!sp.get('available_now')}
-            onClick={() => set({ available_now: sp.get('available_now') ? null : 'true' })}>Available now</button>
+            onClick={() => set({ available_now: sp.get('available_now') ? null : 'true' })}>{tr('s.available_now')}</button>
           <button type="button" className={`sv-chipbtn${sp.get('verified') ? ' is-on' : ''}`} aria-pressed={!!sp.get('verified')}
-            onClick={() => set({ verified: sp.get('verified') ? null : 'true' })}>Verified</button>
+            onClick={() => set({ verified: sp.get('verified') ? null : 'true' })}>{tr('settings.verified')}</button>
           <button type="button" className="sv-chipbtn" onClick={openFilters}><Icon name="filter" size={14} /> Filters{activeFilters ? ` (${activeFilters})` : ''}</button>
         </div>
         {c.professionals.length === 0 ? (
           <EmptyState icon="user" title={activeFilters ? 'No professional matches these filters' : `No ${c.profession.toLowerCase()} serves this address yet`}
             message={activeFilters ? 'Clear a filter to see more.' : 'Tell Click what you need and we’ll look for someone.'}
-            action={activeFilters ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>Clear filters</Button>
-              : <Link to="/services/request" className="btn btn--primary">Tell Click what you need</Link>} />
+            action={activeFilters ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{tr('s.clear_filters')}</Button>
+              : <Link to="/services/request" className="btn btn--primary">{tr('s.tell_click_what_you_need')}</Link>} />
         ) : (
           <div className="sv-prolist" aria-busy={q.isFetching}>{c.professionals.map((p) => <ProCardView key={p.id} p={p} job={job} wide />)}</div>
         )}
       </section>
 
-      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label="Filters">
+      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label={tr('s.filters')}>
         <div className="sv-sheet">
-          <h2>Filters</h2>
-          <label className="sv-field">Minimum rating
+          <h2>{tr('s.filters')}</h2>
+          <label className="sv-field">{tr('s.minimum_rating')}
             <select value={draft.min_rating ?? ''} onChange={(e) => setDraft({ ...draft, min_rating: e.target.value })}>
-              <option value="">Any</option><option value="4">4.0+</option><option value="4.5">4.5+</option>
+              <option value="">{tr('s.any')}</option><option value="4">4.0+</option><option value="4.5">4.5+</option>
             </select>
           </label>
-          <label className="sv-field">Experience
+          <label className="sv-field">{tr('s.experience')}
             <select value={draft.min_experience ?? ''} onChange={(e) => setDraft({ ...draft, min_experience: e.target.value })}>
-              <option value="">Any</option><option value="3">3+ years</option><option value="5">5+ years</option><option value="10">10+ years</option>
+              <option value="">{tr('s.any')}</option><option value="3">3+ years</option><option value="5">5+ years</option><option value="10">10+ years</option>
             </select>
           </label>
-          <label className="sv-field">Maximum price (₹)
-            <input inputMode="numeric" value={draft.max_price ?? ''} onChange={(e) => setDraft({ ...draft, max_price: e.target.value.replace(/\D/g, '') })} placeholder="Any" />
+          <label className="sv-field">{tr('s.maximum_price_ead0')}
+            <input inputMode="numeric" value={draft.max_price ?? ''} onChange={(e) => setDraft({ ...draft, max_price: e.target.value.replace(/\D/g, '') })} placeholder={tr('s.any')} />
           </label>
-          <label className="sv-field">Distance
+          <label className="sv-field">{tr('s.distance')}
             <select value={draft.max_km ?? ''} onChange={(e) => setDraft({ ...draft, max_km: e.target.value })} disabled={!c.hasLocation}>
-              <option value="">Any</option><option value="3">Within 3 km</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option>
+              <option value="">{tr('s.any')}</option><option value="3">{tr('s.within_3_km')}</option><option value="5">{tr('s.within_5_km')}</option><option value="10">{tr('s.within_10_km')}</option>
             </select>
           </label>
-          <label className="sv-check"><input type="checkbox" checked={draft.available_now === 'true'} onChange={(e) => setDraft({ ...draft, available_now: e.target.checked ? 'true' : '' })} /> Available now</label>
-          <label className="sv-check"><input type="checkbox" checked={draft.verified === 'true'} onChange={(e) => setDraft({ ...draft, verified: e.target.checked ? 'true' : '' })} /> Verified only</label>
+          <label className="sv-check"><input type="checkbox" checked={draft.available_now === 'true'} onChange={(e) => setDraft({ ...draft, available_now: e.target.checked ? 'true' : '' })} /> {tr('s.available_now')}</label>
+          <label className="sv-check"><input type="checkbox" checked={draft.verified === 'true'} onChange={(e) => setDraft({ ...draft, verified: e.target.checked ? 'true' : '' })} /> {tr('s.verified_only')}</label>
           <div className="sv-sheet__actions">
-            <Button variant="secondary" onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))); setFiltersOpen(false); }}>Clear</Button>
-            <Button onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, draft[k] || null]))); setFiltersOpen(false); }}>Show results</Button>
+            <Button variant="secondary" onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))); setFiltersOpen(false); }}>{tr('s.clear')}</Button>
+            <Button onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, draft[k] || null]))); setFiltersOpen(false); }}>{tr('s.show_results')}</Button>
           </div>
         </div>
       </Sheet>

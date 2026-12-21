@@ -7,7 +7,7 @@ import { Button, EmptyState, ErrorState, Icon, Sheet, Skeleton, useToast } from 
 import { walletKey } from '../features/wallet/useWallet';
 import { MoneyHead, Section, dateOf, groupByDay, iconFor, money, newKey, signed, timeOf } from '../features/money/parts';
 import { api } from '../lib/api';
-import { useT } from '../i18n';
+import { useT, tr } from '../i18n';
 import type { Key } from '../i18n/en';
 
 const FILTERS: { id: WalletFilter; label: Key }[] = [
@@ -32,15 +32,15 @@ export function WalletPage() {
   const [showLimits, setShowLimits] = useState(false);
   const toggleHidden = () => { const v = !hidden; setHidden(v); try { localStorage.setItem(HIDE_KEY, v ? '1' : '0'); } catch { /* private mode */ } };
 
-  if (wq.isError) return <div className="mn-page"><MoneyHead title="Click. Wallet" /><ErrorState error={wq.error} onRetry={() => wq.refetch()} /></div>;
-  if (!wq.data) return <div className="mn-page"><MoneyHead title="Click. Wallet" /><Skeleton height={190} radius={24} /><Skeleton height={120} /><Skeleton height={260} /></div>;
+  if (wq.isError) return <div className="mn-page"><MoneyHead title={tr('pay.wallet')} /><ErrorState error={wq.error} onRetry={() => wq.refetch()} /></div>;
+  if (!wq.data) return <div className="mn-page"><MoneyHead title={tr('pay.wallet')} /><Skeleton height={190} radius={24} /><Skeleton height={120} /><Skeleton height={260} /></div>;
   const w = wq.data;
   const mask = (v: string) => (hidden ? '₹ ••••' : money(v));
   const restricted = w.status !== 'active';
 
   return (
     <div className="mn-page">
-      <MoneyHead title="Click. Wallet" />
+      <MoneyHead title={tr('pay.wallet')} />
 
       <section className="mn-wallet" aria-label={t('wal.balanceAria')}>
         <div className="mn-wallet__top">
@@ -250,27 +250,27 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
   };
 
   return (
-    <Sheet open onClose={() => { if (current?.status === 'succeeded') toast('Money added'); onClose(); }} label="Add money to Click. Wallet">
+    <Sheet open onClose={() => { if (current?.status === 'succeeded') toast('Money added'); onClose(); }} label={tr('s.add_money_to_click_wallet')}>
       <div className="mn-sheet">
-        <div className="mn-steps" aria-label="Progress">{(['amount', 'method', 'review', 'provider', 'result'] as Step[]).map((s, i) => <span key={s} className={`mn-steps__dot ${s === step ? 'is-on' : ''}`} aria-current={s === step ? 'step' : undefined}>{i + 1}</span>)}</div>
+        <div className="mn-steps" aria-label={tr('s.progress')}>{(['amount', 'method', 'review', 'provider', 'result'] as Step[]).map((s, i) => <span key={s} className={`mn-steps__dot ${s === step ? 'is-on' : ''}`} aria-current={s === step ? 'step' : undefined}>{i + 1}</span>)}</div>
 
         {step === 'amount' && (
           <form className="mn-form" onSubmit={(e) => { e.preventDefault(); const m = validAmount(); setErr(m); if (!m) setStep('method'); }}>
-            <h2>Add money</h2>
+            <h2>{tr('wal.add')}</h2>
             <label className="mn-amount"><span>₹</span>
-              <input inputMode="decimal" autoFocus value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, '').replace(/(\..{2}).*/, '$1'))} placeholder="0" aria-label="Amount in rupees" />
+              <input inputMode="decimal" autoFocus value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, '').replace(/(\..{2}).*/, '$1'))} placeholder="0" aria-label={tr('s.amount_in_rupees')} />
             </label>
             <div className="mn-chips">{(w.topUp?.presets ?? []).map((p) => <button key={p} type="button" className="mn-chip" aria-pressed={Number(p) === value} onClick={() => setAmount(String(Number(p)))}>{money(p)}</button>)}</div>
             <p className="small mn-muted">Current balance {money(w.balance)}{value ? ` · after adding ${money(after)}` : ''}. Between {money(min)} and {money(max)} per top-up.</p>
             {err && <p className="mn-error small" role="alert">{err}</p>}
-            <Button type="submit" block>Continue</Button>
+            <Button type="submit" block>{tr('common.continue')}</Button>
           </form>
         )}
 
         {step === 'method' && (
           <div className="mn-form">
-            <h2>Pay with</h2>
-            <div className="mn-options" role="radiogroup" aria-label="Payment method">
+            <h2>{tr('s.pay_with')}</h2>
+            <div className="mn-options" role="radiogroup" aria-label={tr('s.payment_method')}>
               {(w.topUp?.methods ?? []).map((m) => (
                 <label key={m} className={`mn-option ${method === m ? 'is-on' : ''}`}>
                   <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} />
@@ -278,44 +278,44 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
                 </label>
               ))}
             </div>
-            <p className="small mn-muted">You’ll complete the payment with the payment provider. Click. never sees or stores your UPI PIN, card number or bank password.</p>
-            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('amount')}>Back</Button><Button onClick={() => setStep('review')}>Review</Button></div>
+            <p className="small mn-muted">{tr('s.you_ll_complete_the_payment_with_the')}</p>
+            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('amount')}>{tr('common.back')}</Button><Button onClick={() => setStep('review')}>{tr('s.review')}</Button></div>
           </div>
         )}
 
         {step === 'review' && (
           <div className="mn-form">
-            <h2>Review</h2>
+            <h2>{tr('s.review')}</h2>
             <dl className="mn-dl">
-              <div><dt>Amount</dt><dd>{money(value)}</dd></div>
-              <div><dt>Method</dt><dd>{METHOD_LABEL[method]}</dd></div>
-              <div><dt>Fee</dt><dd>None</dd></div>
-              <div><dt>Balance after</dt><dd>{money(after)}</dd></div>
+              <div><dt>{tr('s.amount')}</dt><dd>{money(value)}</dd></div>
+              <div><dt>{tr('s.method')}</dt><dd>{METHOD_LABEL[method]}</dd></div>
+              <div><dt>{tr('s.fee')}</dt><dd>{tr('s.none')}</dd></div>
+              <div><dt>{tr('s.balance_after')}</dt><dd>{money(after)}</dd></div>
             </dl>
-            <p className="small mn-muted">Money added to Click. Wallet can be spent on Click. services. It can’t be withdrawn to a bank account or sent to someone else.</p>
+            <p className="small mn-muted">{tr('s.money_added_to_click_wallet_can_be_s')}</p>
             {err && <p className="mn-error small" role="alert">{err}</p>}
-            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('method')}>Back</Button>
+            <div className="mn-row2"><Button variant="secondary" onClick={() => setStep('method')}>{tr('common.back')}</Button>
               <Button loading={start.isPending} onClick={() => { setErr(''); start.mutate(); }}>Pay {money(value)}</Button></div>
           </div>
         )}
 
         {step === 'provider' && topup && (
           <div className="mn-form">
-            <h2>Payment provider</h2>
+            <h2>{tr('s.payment_provider')}</h2>
             {topup.client?.provider === 'sandbox' ? (
               <>
-                <div className="mn-banner mn-banner--warn"><Icon name="alert" size={20} /><div><strong>Test mode</strong><p className="small">{topup.client.instructions}</p></div></div>
-                <dl className="mn-dl"><div><dt>Amount</dt><dd>{money(topup.amount)}</dd></div><div><dt>Reference</dt><dd className="mn-mono">{topup.providerReference}</dd></div></dl>
+                <div className="mn-banner mn-banner--warn"><Icon name="alert" size={20} /><div><strong>{tr('s.test_mode')}</strong><p className="small">{topup.client.instructions}</p></div></div>
+                <dl className="mn-dl"><div><dt>{tr('s.amount')}</dt><dd>{money(topup.amount)}</dd></div><div><dt>{tr('s.reference')}</dt><dd className="mn-mono">{topup.providerReference}</dd></div></dl>
                 {err && <p className="mn-error small" role="alert">{err}</p>}
                 <div className="mn-row2">
-                  <Button variant="secondary" loading={decide.isPending && decide.variables === 'failed'} onClick={() => decide.mutate('failed')}>Decline</Button>
-                  <Button loading={decide.isPending && decide.variables === 'succeeded'} onClick={() => decide.mutate('succeeded')}>Approve test payment</Button>
+                  <Button variant="secondary" loading={decide.isPending && decide.variables === 'failed'} onClick={() => decide.mutate('failed')}>{tr('payon.decline')}</Button>
+                  <Button loading={decide.isPending && decide.variables === 'succeeded'} onClick={() => decide.mutate('succeeded')}>{tr('payon.approve')}</Button>
                 </div>
               </>
             ) : topup.client ? (
               <ProviderCheckout client={topup.client} description={`Add ${money(topup.amount)} to Click. Wallet`} />
             ) : (
-              <p>Complete the payment in the provider’s window. This screen updates once the provider confirms it.</p>
+              <p>{tr('s.complete_the_payment_in_the_provider')}</p>
             )}
           </div>
         )}
@@ -324,17 +324,17 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
           <div className="mn-form mn-result">
             {current.status === 'succeeded' ? (
               <><span className="mn-result__icon mn-result__icon--ok"><Icon name="check" size={28} /></span><h2>{money(current.amount)} added</h2>
-                <p className="mn-muted">Verified with the payment provider and credited to your wallet.</p>
-                {current.transactionId && <Link to={`/wallet/activity/${current.transactionId}`} className="mn-link" onClick={onClose}>View transaction</Link>}</>
+                <p className="mn-muted">{tr('s.verified_with_the_payment_provider_a')}</p>
+                {current.transactionId && <Link to={`/wallet/activity/${current.transactionId}`} className="mn-link" onClick={onClose}>{tr('s.view_transaction')}</Link>}</>
             ) : current.status === 'failed' || current.status === 'expired' ? (
-              <><span className="mn-result__icon mn-result__icon--bad"><Icon name="close" size={28} /></span><h2>Money wasn’t added</h2>
+              <><span className="mn-result__icon mn-result__icon--bad"><Icon name="close" size={28} /></span><h2>{tr('s.money_wasn_t_added')}</h2>
                 <p className="mn-muted">{current.failureReason || 'The payment didn’t go through.'} If money left your account, it’s returned by your bank or payment app as per their timelines.</p>
-                <Link to="/help/new?category=wallet" className="mn-link" onClick={onClose}>Get help</Link></>
+                <Link to="/help/new?category=wallet" className="mn-link" onClick={onClose}>{tr('order.help')}</Link></>
             ) : (
-              <><span className="mn-result__icon"><Icon name="clock" size={28} /></span><h2>Waiting for confirmation</h2>
-                <p className="mn-muted">We’ll credit your wallet only after the payment provider confirms. You can close this; we’ll notify you.</p></>
+              <><span className="mn-result__icon"><Icon name="clock" size={28} /></span><h2>{tr('s.waiting_for_confirmation')}</h2>
+                <p className="mn-muted">{tr('s.we_ll_credit_your_wallet_only_after')}</p></>
             )}
-            <Button block onClick={() => { if (current.status === 'succeeded') toast('Money added'); onClose(); }}>Done</Button>
+            <Button block onClick={() => { if (current.status === 'succeeded') toast('Money added'); onClose(); }}>{tr('s.done')}</Button>
           </div>
         )}
       </div>

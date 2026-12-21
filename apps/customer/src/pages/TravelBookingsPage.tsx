@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQueries, useQuery } from '@tanstack/react-query';
@@ -16,11 +17,11 @@ export function TravelBookingsPage() {
   const q = useQuery({ queryKey: ['travel', 'bookings', tab], queryFn: () => api.travel.bookings(tab) });
   return (
     <div className="tv-page" data-theme="travel">
-      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> Travel</Link>
-      <h1 className="tv-title">My journeys</h1>
+      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> {tr('s.travel')}</Link>
+      <h1 className="tv-title">{tr('s.my_journeys')}</h1>
       <div className="tv-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={120} radius={18} /> : q.data.results.length === 0
-        ? <EmptyState icon="bus" title={tab === 'upcoming' ? 'No upcoming journeys' : tab === 'past' ? 'No completed journeys yet' : 'Nothing cancelled'} action={<Link className="tv-btn" to="/travel">Plan a journey</Link>} />
+        ? <EmptyState icon="bus" title={tab === 'upcoming' ? 'No upcoming journeys' : tab === 'past' ? 'No completed journeys yet' : 'Nothing cancelled'} action={<Link className="tv-btn" to="/travel">{tr('s.plan_a_journey')}</Link>} />
         : <ul className="tv-mylist">{q.data.results.map((b) => (
           <li key={b.id}><Link to={`/travel/bookings/${b.id}`} className="tv-myrow">
             <Icon name={modeOf(b.mode).icon} size={20} />
@@ -42,7 +43,7 @@ export function TravelComparePage() {
   const qs = useQueries({ queries: ids.map((id) => { const [j, a, b] = id.split('.'); return { queryKey: ['travel', 'option', j, a, b, seats], queryFn: () => api.travel.option(j!, a!, b!, seats) }; }) });
   const rows = qs.map((x) => x.data).filter(Boolean) as NonNullable<(typeof qs)[number]['data']>[];
   const back = `/travel/search?${new URLSearchParams([...sp].filter(([k]) => k !== 'ids'))}`;
-  if (ids.length < 2) return <div className="tv-page"><EmptyState icon="compare" title="Pick 2 or 3 options to compare" action={<Link className="tv-btn" to={back}>Back to results</Link>} /></div>;
+  if (ids.length < 2) return <div className="tv-page"><EmptyState icon="compare" title={tr('s.pick_2_or_3_options_to_compare')} action={<Link className="tv-btn" to={back}>{tr('s.back_to_results')}</Link>} /></div>;
   if (qs.some((x) => x.isError)) return <div className="tv-page"><ErrorState error={qs.find((x) => x.isError)!.error} /></div>;
   if (rows.length < ids.length) return <div className="tv-page"><Skeleton height={300} radius={22} /></div>;
   const low = (o: (typeof rows)[number]) => (o.lowest ? formatMoney(o.lowest) : 'Sold out');
@@ -57,12 +58,12 @@ export function TravelComparePage() {
   ];
   return (
     <div className="tv-page" data-theme="travel">
-      <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> Results</Link>
+      <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> {tr('s.results')}</Link>
       <h1 className="tv-title">Compare {modeOf(s.mode).noun}</h1>
       <div className="tv-cmpwrap"><table className="tv-cmp-table">
-        <thead><tr><th scope="col"><span className="sr-only">Detail</span></th>{rows.map((o) => <th key={o.id} scope="col">{o.operator.name}<span className="small tv-muted">{fmtTime(o.departsAt)}</span></th>)}</tr></thead>
+        <thead><tr><th scope="col"><span className="sr-only">{tr('s.detail')}</span></th>{rows.map((o) => <th key={o.id} scope="col">{o.operator.name}<span className="small tv-muted">{fmtTime(o.departsAt)}</span></th>)}</tr></thead>
         <tbody>{fields.map(([label, f]) => <tr key={label}><th scope="row">{label}</th>{rows.map((o) => <td key={o.id}>{f(o)}</td>)}</tr>)}
-          <tr><th scope="row"><span className="sr-only">Choose</span></th>{rows.map((o) => <td key={o.id}><Link className="tv-btn tv-btn--sm" to={`/travel/journey/${o.journeyId}/${o.fromStopId}/${o.toStopId}?${new URLSearchParams([...sp].filter(([k]) => k !== 'ids'))}`}>Choose</Link></td>)}</tr>
+          <tr><th scope="row"><span className="sr-only">{tr('s.choose')}</span></th>{rows.map((o) => <td key={o.id}><Link className="tv-btn tv-btn--sm" to={`/travel/journey/${o.journeyId}/${o.fromStopId}/${o.toStopId}?${new URLSearchParams([...sp].filter(([k]) => k !== 'ids'))}`}>{tr('s.choose')}</Link></td>)}</tr>
         </tbody></table></div>
     </div>
   );

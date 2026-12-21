@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -59,24 +60,24 @@ export function TravelBookingPage() {
 
   return (
     <div className="tv-page" data-theme="travel">
-      <Link to="/travel/bookings" className="tv-backlink"><Icon name="back" size={18} /> My journeys</Link>
+      <Link to="/travel/bookings" className="tv-backlink"><Icon name="back" size={18} /> {tr('s.my_journeys')}</Link>
       {st?.justBooked && b.status === 'confirmed' && (
         <section className="tv-confirm" role="status">
           <span className="tv-confirm__mark" aria-hidden="true"><Icon name="check" size={26} /></span>
-          <h1>You’re booked</h1>
+          <h1>{tr('s.you_re_booked')}</h1>
           <p className="tv-muted">PNR <strong>{b.pnr}</strong> · Booking ID {b.number}. Your ticket is ready and a confirmation is in your notifications.</p>
         </section>
       )}
       {st?.returnSearch && b.status === 'confirmed' && (
-        <section className="tv-note"><Icon name="swap" size={16} /><span>Now choose your return journey.</span>
-          <Link className="tv-btn tv-btn--sm" to={`/travel/search?${st.returnSearch}`}>Find return</Link></section>
+        <section className="tv-note"><Icon name="swap" size={16} /><span>{tr('s.now_choose_your_return_journey')}</span>
+          <Link className="tv-btn tv-btn--sm" to={`/travel/search?${st.returnSearch}`}>{tr('s.find_return')}</Link></section>
       )}
       {b.canPay && b.holdExpiresAt && (
         <HeldBookingPayment what="trip" total={b.total} holdExpiresAt={b.holdExpiresAt} intent={intent} paying={act.isPending} onSettled={() => q.refetch()}
           message={intent ? 'No ticket is issued until it’s paid.' : `${st?.paymentError || 'Your payment didn’t go through.'} No ticket is issued until it’s paid.`}
           onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — your ticket is ready' })} />
       )}
-      {b.status === 'failed' && <p className="tv-alert tv-alert--bad"><Icon name="alert" size={14} /> Payment wasn’t completed in time, so the seats were released. Nothing was charged.</p>}
+      {b.status === 'failed' && <p className="tv-alert tv-alert--bad"><Icon name="alert" size={14} /> {tr('s.payment_wasn_t_completed_in_time_so')}</p>}
 
       <header className="tv-dhead">
         <span className="tv-kicker"><Icon name={m.icon} size={14} /> {b.modeLabel} · {b.number}</span>
@@ -92,67 +93,67 @@ export function TravelBookingPage() {
       </section>
 
       <section className="tv-sec">
-        <h2 className="tv-h2">Booking details</h2>
+        <h2 className="tv-h2">{tr('s.booking_details')}</h2>
         <dl className="tv-dl">
-          <dt>Operator</dt><dd>{b.operator} · {b.service}{b.vehicle ? ` · ${b.vehicle}` : ''}</dd>
-          {b.pnr && <><dt>PNR / reference</dt><dd><strong>{b.pnr}</strong></dd></>}
+          <dt>{tr('s.operator')}</dt><dd>{b.operator} · {b.service}{b.vehicle ? ` · ${b.vehicle}` : ''}</dd>
+          {b.pnr && <><dt>{tr('s.pnr_reference')}</dt><dd><strong>{b.pnr}</strong></dd></>}
           <dt>{b.mode === 'bus' ? 'Boarding' : 'From'}</dt><dd>{b.fromFull.label}{b.fromFull.address ? ` · ${b.fromFull.address}` : ''}{b.fromFull.note ? ` · ${b.fromFull.note}` : ''}</dd>
           <dt>{b.mode === 'bus' ? 'Dropping' : 'To'}</dt><dd>{b.toFull.label}{b.toFull.address ? ` · ${b.toFull.address}` : ''}</dd>
-          {b.baggage && <><dt>Baggage</dt><dd>{b.baggage.cabin} cabin{b.baggage.checkIn ? ` · ${b.baggage.checkIn} check-in` : ''}</dd></>}
-          <dt>Contact</dt><dd>{b.contact.phone}{b.contact.email ? ` · ${b.contact.email}` : ''}</dd>
-          <dt>Cancellation</dt><dd>{b.policy}</dd>
-          <dt>Payment</dt><dd>{b.paymentStatusLabel}{b.payment ? ` · ${b.payment.method === 'wallet' ? 'Click. Wallet' : b.payment.method} · ref ${b.payment.reference}` : ''}</dd>
-          {b.refund && <><dt>Refund</dt><dd className="tv-ok">{formatMoney(b.refund.amount)} · {b.refund.label}</dd></>}
+          {b.baggage && <><dt>{tr('s.baggage')}</dt><dd>{b.baggage.cabin} cabin{b.baggage.checkIn ? ` · ${b.baggage.checkIn} check-in` : ''}</dd></>}
+          <dt>{tr('s.contact')}</dt><dd>{b.contact.phone}{b.contact.email ? ` · ${b.contact.email}` : ''}</dd>
+          <dt>{tr('s.cancellation')}</dt><dd>{b.policy}</dd>
+          <dt>{tr('order.payment')}</dt><dd>{b.paymentStatusLabel}{b.payment ? ` · ${b.payment.method === 'wallet' ? 'Click. Wallet' : b.payment.method} · ref ${b.payment.reference}` : ''}</dd>
+          {b.refund && <><dt>{tr('s.refund')}</dt><dd className="tv-ok">{formatMoney(b.refund.amount)} · {b.refund.label}</dd></>}
         </dl>
         <ul className="tv-paxlist">{b.passengers.map((p) => (
           <li key={p.position}><span><strong>{p.name}</strong><span className="small tv-muted">{p.age} · {p.genderLabel}</span></span>
             <span className={`tv-pstat tv-pstat--${p.status}`}>{p.statusLabel}{p.seat ? ` · ${p.seat}` : p.queue && p.status !== 'CNF' && p.status !== 'CAN' ? ` ${p.queue}` : ''}{b.mode === 'flight' && p.status === 'CNF' ? ' · seat at check-in' : ''}</span></li>
         ))}{b.infants > 0 && <li><span>{b.infants} infant{b.infants > 1 ? 's' : ''} on a lap</span></li>}</ul>
         <ul className="tv-lines">
-          <li><span>Fare</span><span>{formatMoney(b.baseFare)}</span></li>
-          {Number(b.fees) > 0 && <li><span>Reservation &amp; superfast charges</span><span>{formatMoney(b.fees)}</span></li>}
+          <li><span>{tr('s.fare')}</span><span>{formatMoney(b.baseFare)}</span></li>
+          {Number(b.fees) > 0 && <li><span>{tr('s.reservation_amp_superfast_charges')}</span><span>{formatMoney(b.fees)}</span></li>}
           {Number(b.discount) > 0 && <li className="tv-ok"><span>{b.offerTitle}</span><span>−{formatMoney(b.discount)}</span></li>}
-          <li><span>Taxes (GST)</span><span>{formatMoney(b.tax)}</span></li>
+          <li><span>{tr('s.taxes_gst')}</span><span>{formatMoney(b.tax)}</span></li>
           <li className="tv-lines__total"><span>{b.paymentStatus === 'paid' ? 'Total paid' : 'Total'}</span><span>{formatMoney(b.total)}</span></li>
-          {Number(b.refunded) > 0 && <li className="tv-ok"><span>Refunded to Click. Wallet</span><span>{formatMoney(b.refunded)}</span></li>}
+          {Number(b.refunded) > 0 && <li className="tv-ok"><span>{tr('s.refunded_to_click_wallet')}</span><span>{formatMoney(b.refunded)}</span></li>}
         </ul>
         {b.points > 0 && <p className="small"><Icon name="star" size={12} /> {b.points} Click. Rewards points after you travel.</p>}
       </section>
 
       <div className="tv-actions">
-        <Button variant="secondary" disabled={!b.hasTicket} onClick={() => setTicketOpen(true)}><Icon name="ticket" size={16} /> View ticket</Button>
-        <Button variant="secondary" disabled={!b.hasTicket} onClick={() => { setTicketOpen(true); setTimeout(() => window.print(), 400); }}><Icon name="download" size={16} /> Download ticket</Button>
+        <Button variant="secondary" disabled={!b.hasTicket} onClick={() => setTicketOpen(true)}><Icon name="ticket" size={16} /> {tr('s.view_ticket')}</Button>
+        <Button variant="secondary" disabled={!b.hasTicket} onClick={() => { setTicketOpen(true); setTimeout(() => window.print(), 400); }}><Icon name="download" size={16} /> {tr('s.download_ticket')}</Button>
         <Button variant="secondary" disabled={!b.hasTicket} onClick={async () => {
           const text = `${b.modeLabel} ${b.from.city} → ${b.to.city}, ${fmtDate(b.departsAt)} ${fmtTime(b.departsAt)} · ${b.operator} · PNR ${b.pnr}`;
           try { if (navigator.share) await navigator.share({ title: 'My journey', text }); else { await navigator.clipboard.writeText(text); toast('Copied'); } } catch { /* dismissed */ }
-        }}><Icon name="share" size={16} /> Share</Button>
-        <Button variant="secondary" disabled={!b.isActive} onClick={() => ics(b)}><Icon name="clock" size={16} /> Add to calendar</Button>
+        }}><Icon name="share" size={16} /> {tr('s.share')}</Button>
+        <Button variant="secondary" disabled={!b.isActive} onClick={() => ics(b)}><Icon name="clock" size={16} /> {tr('s.add_to_calendar')}</Button>
         <Link className="btn btn--ghost" to={`/help/new?travelBookingId=${b.id}&category=other&subject=${encodeURIComponent(`${b.modeLabel} ${b.from.city} → ${b.to.city} · ${b.pnr || b.number}`)}`}>
-          <Icon name="help" size={16} /> Need help with this journey?</Link>
+          <Icon name="help" size={16} /> {tr('s.need_help_with_this_journey')}</Link>
       </div>
-      {b.cancellation.allowed && <Button variant="danger" onClick={() => setCancelOpen(true)}>Cancel journey</Button>}
+      {b.cancellation.allowed && <Button variant="danger" onClick={() => setCancelOpen(true)}>{tr('s.cancel_journey')}</Button>}
       {b.isActive && <p className="small tv-muted">{b.modification}</p>}
       {b.cancelReason && <p className="small tv-muted">Cancelled: {b.cancelReason}</p>}
 
       {b.canRate && (
         <section className="tv-sec" aria-labelledby="tv-rate">
           <h2 className="tv-h2" id="tv-rate">How was the journey with {b.operator}?</h2>
-          <div className="tv-stars" role="radiogroup" aria-label="Rating">{[1, 2, 3, 4, 5].map((n) => (
+          <div className="tv-stars" role="radiogroup" aria-label={tr('s.rating')}>{[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= stars ? 'is-on' : ''} onClick={() => setStars(n)}><Icon name="star" size={22} /></button>
           ))}</div>
           {stars > 0 && <>
-            <textarea className="tv-textarea" rows={3} maxLength={1000} placeholder="Punctuality, comfort, staff (optional)" value={comment} onChange={(e) => setComment(e.target.value)} aria-label="Comment" />
-            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'rate', body: { rating: stars, comment }, done: 'Thanks — your rating helps other travellers' })}>Submit rating</Button>
+            <textarea className="tv-textarea" rows={3} maxLength={1000} placeholder={tr('s.punctuality_comfort_staff_optional')} value={comment} onChange={(e) => setComment(e.target.value)} aria-label={tr('s.comment')} />
+            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'rate', body: { rating: stars, comment }, done: 'Thanks — your rating helps other travellers' })}>{tr('s.submit_rating')}</Button>
           </>}
         </section>
       )}
       {b.rating && <p className="tv-note small"><Icon name="star" size={14} /> You rated this journey {b.rating.rating}/5.</p>}
 
-      <section className="tv-sec"><h2 className="tv-h2">Timeline</h2>
+      <section className="tv-sec"><h2 className="tv-h2">{tr('s.timeline')}</h2>
         <ol className="tv-timeline">{b.timeline.map((t, i) => <li key={i}><strong>{t.note || t.label}</strong><span className="small tv-muted">{new Date(t.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span></li>)}</ol>
       </section>
 
-      <Sheet open={ticketOpen} onClose={() => setTicketOpen(false)} label="Ticket">
+      <Sheet open={ticketOpen} onClose={() => setTicketOpen(false)} label={tr('s.ticket')}>
         <div className="tv-sheet tv-ticket" id="tv-ticket">
           {ticket.isError ? <ErrorState error={ticket.error} /> : !ticket.data ? <Skeleton height={300} /> : (() => {
             const t = ticket.data;
@@ -160,34 +161,34 @@ export function TravelBookingPage() {
               <>
                 <header><span className="tv-kicker">{t.modeLabel} ticket</span><h2>{t.from.city} → {t.to.city}</h2><p className="small">{t.issuer}</p></header>
                 <dl className="tv-dl">
-                  <dt>PNR</dt><dd><strong className="tv-pnr">{t.pnr}</strong></dd><dt>Booking</dt><dd>{t.number}</dd>
+                  <dt>PNR</dt><dd><strong className="tv-pnr">{t.pnr}</strong></dd><dt>{tr('s.booking')}</dt><dd>{t.number}</dd>
                   <dt>{t.mode === 'flight' ? 'Flight' : t.mode === 'train' ? 'Train' : 'Bus'}</dt><dd>{t.operator} · {t.service} · {t.className}</dd>
-                  <dt>Departs</dt><dd>{fmtDate(t.departsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, {fmtTime(t.departsAt)} · {t.fromFull.label}</dd>
-                  <dt>Arrives</dt><dd>{fmtDate(t.arrivesAt)}, {fmtTime(t.arrivesAt)} · {t.toFull.label}</dd>
-                  {t.baggage && <><dt>Baggage</dt><dd>{t.baggage.cabin} cabin{t.baggage.checkIn ? ` · ${t.baggage.checkIn} check-in` : ''}</dd></>}
+                  <dt>{tr('s.departs')}</dt><dd>{fmtDate(t.departsAt, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, {fmtTime(t.departsAt)} · {t.fromFull.label}</dd>
+                  <dt>{tr('s.arrives')}</dt><dd>{fmtDate(t.arrivesAt)}, {fmtTime(t.arrivesAt)} · {t.toFull.label}</dd>
+                  {t.baggage && <><dt>{tr('s.baggage')}</dt><dd>{t.baggage.cabin} cabin{t.baggage.checkIn ? ` · ${t.baggage.checkIn} check-in` : ''}</dd></>}
                 </dl>
-                <table className="tv-table small"><thead><tr><th scope="col">Passenger</th><th scope="col">Age</th><th scope="col">{t.mode === 'train' ? 'Coach-berth / status' : 'Seat'}</th></tr></thead>
+                <table className="tv-table small"><thead><tr><th scope="col">{tr('s.passenger')}</th><th scope="col">{tr('s.age')}</th><th scope="col">{t.mode === 'train' ? 'Coach-berth / status' : 'Seat'}</th></tr></thead>
                   <tbody>{t.passengers.map((p) => <tr key={p.position}><td>{p.name}</td><td>{p.age}</td><td>{p.seat || (t.mode === 'flight' ? 'At check-in' : '')} {p.status !== 'CNF' ? p.statusLabel + (p.queue ? ` ${p.queue}` : '') : ''}</td></tr>)}</tbody></table>
                 <ul className="small">{t.instructions.map((x) => <li key={x}>{x}</li>)}</ul>
                 <p className="small tv-muted">{t.codeNote}</p>
-                <Button block variant="secondary" onClick={() => window.print()}><Icon name="download" size={16} /> Print / save as PDF</Button>
+                <Button block variant="secondary" onClick={() => window.print()}><Icon name="download" size={16} /> {tr('s.print_save_as_pdf')}</Button>
               </>
             );
           })()}
         </div>
       </Sheet>
 
-      <Sheet open={cancelOpen} onClose={() => setCancelOpen(false)} label="Cancel journey">
+      <Sheet open={cancelOpen} onClose={() => setCancelOpen(false)} label={tr('s.cancel_journey')}>
         <div className="tv-sheet">
-          <h2>Cancel journey</h2>
+          <h2>{tr('s.cancel_journey')}</h2>
           <p className="small">{b.policy}</p>
           <dl className="tv-dl">
-            <dt>Cancellation fee</dt><dd>{b.cancellation.fee != null ? `${formatMoney(b.cancellation.fee)}${b.cancellation.feePercent != null ? ` (${b.cancellation.feePercent}%)` : ''}` : '—'}</dd>
-            <dt>Refund</dt><dd>{b.cancellation.refund != null && Number(b.cancellation.refund) > 0 ? `${formatMoney(b.cancellation.refund)} to your ${b.cancellation.refundTo ?? 'Click. Wallet'}, immediately` : 'No refund'}</dd>
+            <dt>{tr('s.cancellation_fee')}</dt><dd>{b.cancellation.fee != null ? `${formatMoney(b.cancellation.fee)}${b.cancellation.feePercent != null ? ` (${b.cancellation.feePercent}%)` : ''}` : '—'}</dd>
+            <dt>{tr('s.refund')}</dt><dd>{b.cancellation.refund != null && Number(b.cancellation.refund) > 0 ? `${formatMoney(b.cancellation.refund)} to your ${b.cancellation.refundTo ?? 'Click. Wallet'}, immediately` : 'No refund'}</dd>
           </dl>
           <p className="small tv-muted">{b.cancellation.note}</p>
-          <div role="radiogroup" aria-label="Reason">{REASONS.map((r) => <label key={r} className="tv-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}</div>
-          <Button block variant="danger" loading={act.isPending} disabled={!b.cancellation.allowed} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Journey cancelled' })}>Confirm cancellation</Button>
+          <div role="radiogroup" aria-label={tr('s.reason')}>{REASONS.map((r) => <label key={r} className="tv-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}</div>
+          <Button block variant="danger" loading={act.isPending} disabled={!b.cancellation.allowed} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Journey cancelled' })}>{tr('s.confirm_cancellation')}</Button>
         </div>
       </Sheet>
     </div>

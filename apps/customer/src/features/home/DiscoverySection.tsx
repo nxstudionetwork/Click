@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Icon, type IconName } from '../../components/ui';
@@ -16,7 +17,7 @@ export function DiscoverySection() {
   const fresh = useStores({ sort: 'new', open: true });
 
   if (movies.isPending || live.isPending || fresh.isPending) {
-    return <HomeSection id="discover" title="Discover something new" icon="compass" theme="explore"><RailSkeleton variant="tall" count={4} /></HomeSection>;
+    return <HomeSection id="discover" title={tr('s.discover_something_new')} icon="compass" theme="explore"><RailSkeleton variant="tall" count={4} /></HomeSection>;
   }
 
   const tiles: Tile[] = [];
@@ -31,8 +32,8 @@ export function DiscoverySection() {
   tiles.push({ key: 'explore', to: '/explore', theme: 'explore', tag: 'All of Click.', title: 'Explore every service', text: 'Rides, parcels, services and what’s launching next', icon: 'compass', cta: 'Explore' });
 
   return (
-    <HomeSection id="discover" title="Discover something new" subtitle="Shows, events and new places on Click." icon="compass" theme="explore">
-      <Rail label="Discover" variant="tall">
+    <HomeSection id="discover" title={tr('s.discover_something_new')} subtitle={tr('s.shows_events_and_new_places_on_click')} icon="compass" theme="explore">
+      <Rail label={tr('s.discover')} variant="tall">
         {tiles.map((t) => {
           const photo = servicePhoto(t.theme);
           return (

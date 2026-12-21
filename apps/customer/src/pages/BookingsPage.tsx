@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Skeleton } from '../components/ui';
@@ -16,8 +17,8 @@ export function BookingsPage() {
   const list = useQuery({ queryKey: ['customer', 'bookings', when], queryFn: () => api.customer.bookings.list(when) });
   return (
     <div className="st-page" data-theme="movies">
-      <header className="st-intro"><h1>My Tickets<span>.</span></h1><p>Your Showtime bookings.</p></header>
-      <div className="st-tabs" role="tablist" aria-label="Tickets">
+      <header className="st-intro"><h1>{tr('s.my_tickets')}<span>.</span></h1><p>{tr('s.your_showtime_bookings')}</p></header>
+      <div className="st-tabs" role="tablist" aria-label={tr('s.tickets')}>
         {TABS.map((t) => <button key={t.id} role="tab" className="chip" aria-selected={when === t.id} aria-pressed={when === t.id}
           onClick={() => setParams(t.id === 'upcoming' ? {} : { when: t.id }, { replace: true })}>{t.label}</button>)}
       </div>
@@ -25,7 +26,7 @@ export function BookingsPage() {
         : list.isPending ? <Skeleton height={120} radius={18} />
         : list.data.results.length === 0 ? (
           <EmptyState icon="ticket" title={when === 'upcoming' ? 'No upcoming shows' : when === 'completed' ? 'No completed shows yet' : 'No cancelled bookings'}
-            action={<Link to="/showtime" className="btn btn--primary">Find a show</Link>} />
+            action={<Link to="/showtime" className="btn btn--primary">{tr('s.find_a_show')}</Link>} />
         ) : (
           <div className="stack" style={{ gap: 'var(--s-3)' }}>
             {list.data.results.map((b) => (

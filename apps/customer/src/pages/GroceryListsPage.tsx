@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,22 +41,22 @@ export function GroceryListsPage() {
 
   return (
     <div className="gr-page" data-theme="grocery">
-      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> Groceries</Link>
-      <header className="gr-intro"><h1>Shopping list<span>.</span></h1><p>Write what you need. Click. checks which nearby stores have it.</p></header>
+      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> {tr('cart.svc.grocery')}</Link>
+      <header className="gr-intro"><h1>{tr('s.shopping_list')}<span>.</span></h1><p>{tr('s.write_what_you_need_click_checks_whi')}</p></header>
 
       {preset && (
         <div className="gr-callout">
           <span>Start a list with: <strong>{preset.split(',').map((s) => s.trim()).filter(Boolean).join(', ')}</strong>?</span>
           <div className="row">
-            <Button size="sm" onClick={() => { create.mutate({ name: 'From Buddy', items: preset.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30) }); setParams({}, { replace: true }); }}>Create list</Button>
-            <Button size="sm" variant="ghost" onClick={() => setParams({}, { replace: true })}>Not now</Button>
+            <Button size="sm" onClick={() => { create.mutate({ name: 'From Buddy', items: preset.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30) }); setParams({}, { replace: true }); }}>{tr('s.create_list')}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setParams({}, { replace: true })}>{tr('s.not_now')}</Button>
           </div>
         </div>
       )}
 
       {lists.isError ? <ErrorState error={lists.error} onRetry={() => lists.refetch()} /> : lists.isPending ? <Skeleton height={200} /> : !active ? (
-        <EmptyState icon="receipt" title="No lists yet" message="Make a list like “milk, rice, tomatoes, bread, eggs”."
-          action={<Button onClick={() => create.mutate({ name: 'My list' })} loading={create.isPending}>New list</Button>} />
+        <EmptyState icon="receipt" title={tr('s.no_lists_yet')} message={tr('s.make_a_list_like_milk_rice_tomatoes')}
+          action={<Button onClick={() => create.mutate({ name: 'My list' })} loading={create.isPending}>{tr('s.new_list')}</Button>} />
       ) : (
         <>
           {lists.data!.results.length > 1 && (
@@ -65,32 +66,32 @@ export function GroceryListsPage() {
           <section className="card card--pad stack">
             <div className="spread"><h2 className="gr-h3">{active.name}</h2>{lists.data!.results.length === 1 && <button type="button" className="link-btn small" onClick={() => create.mutate({ name: 'List 2' })}>+ New list</button>}</div>
             <form className="gr-listadd" onSubmit={(e) => { e.preventDefault(); if (text.trim()) addItem.mutate(text.trim()); }}>
-              <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Add an item, e.g. tomatoes" aria-label="Add an item to the list" maxLength={80} />
-              <Button size="sm" type="submit" loading={addItem.isPending} disabled={!text.trim()}>Add</Button>
+              <input value={text} onChange={(e) => setText(e.target.value)} placeholder={tr('s.add_an_item_e_g_tomatoes')} aria-label={tr('s.add_an_item_to_the_list')} maxLength={80} />
+              <Button size="sm" type="submit" loading={addItem.isPending} disabled={!text.trim()}>{tr('s.add')}</Button>
             </form>
-            {active.items.length === 0 ? <p className="small muted">Your list is empty.</p> : (
+            {active.items.length === 0 ? <p className="small muted">{tr('s.your_list_is_empty')}</p> : (
               <ul className="gr-list">
                 {active.items.map((i) => (
                   <li key={i.id} className={i.isDone ? 'is-done' : ''}>
                     <label><input type="checkbox" checked={i.isDone} onChange={() => update.mutate({ id: i.id, isDone: !i.isDone })} /> <span>{i.text}</span></label>
                     <div className="gr-qty gr-qty--sm" role="group" aria-label={`Quantity of ${i.text}`}>
-                      <button type="button" aria-label="Fewer" disabled={i.quantity <= 1} onClick={() => update.mutate({ id: i.id, quantity: i.quantity - 1 })}>−</button>
+                      <button type="button" aria-label={tr('s.fewer')} disabled={i.quantity <= 1} onClick={() => update.mutate({ id: i.id, quantity: i.quantity - 1 })}>−</button>
                       <span>{i.quantity}</span>
-                      <button type="button" aria-label="More" onClick={() => update.mutate({ id: i.id, quantity: i.quantity + 1 })}>+</button>
+                      <button type="button" aria-label={tr('s.more')} onClick={() => update.mutate({ id: i.id, quantity: i.quantity + 1 })}>+</button>
                     </div>
                     <button type="button" className="icon-btn" aria-label={`Remove ${i.text}`} onClick={() => removeItem.mutate(i.id)}><Icon name="close" size={16} /></button>
                   </li>
                 ))}
               </ul>
             )}
-            <Button onClick={() => find.mutate()} loading={find.isPending} disabled={!active.items.some((i) => !i.isDone)}>Find everything</Button>
-            {!selected && <p className="small gr-warn">Choose a delivery location first so we can check stores near you.</p>}
+            <Button onClick={() => find.mutate()} loading={find.isPending} disabled={!active.items.some((i) => !i.isDone)}>{tr('s.find_everything')}</Button>
+            {!selected && <p className="small gr-warn">{tr('s.choose_a_delivery_location_first_so')}</p>}
           </section>
 
           {find.data && (
             <section className="gr-find stack" aria-live="polite">
-              {!find.data.hasLocation ? <p className="small gr-warn">Your selected address has no map pin, so we can’t tell which stores deliver there.</p> : !find.data.best ? (
-                <EmptyState icon="search" title="No nearby store has these items" message="Try simpler words like “milk” or “rice”." />
+              {!find.data.hasLocation ? <p className="small gr-warn">{tr('s.your_selected_address_has_no_map_pin')}</p> : !find.data.best ? (
+                <EmptyState icon="search" title={tr('s.no_nearby_store_has_these_items')} message={tr('s.try_simpler_words_like_milk_or_rice')} />
               ) : (
                 <>
                   <h2 className="gr-h3">{find.data.complete ? `Best match: ${find.data.best.store.name}` : `Most of your list: ${find.data.best.store.name}`}</h2>
@@ -98,7 +99,7 @@ export function GroceryListsPage() {
                   {find.data.split.length > 0 && (
                     <>
                       <h3 className="gr-h3">Or split across {find.data.split.length} stores to get more of the list</h3>
-                      <p className="small muted">Each store delivers separately, with its own fee and timing.</p>
+                      <p className="small muted">{tr('s.each_store_delivers_separately_with')}</p>
                       {find.data.split.map((p) => <Plan key={p.store.id} plan={p} lines={find.data!.lines} />)}
                     </>
                   )}
@@ -134,8 +135,8 @@ function Plan({ plan, lines }: { plan: FindStorePlan; lines: number }) {
       <p className="small muted">{plan.found} of {lines} items · items {formatMoney(plan.subtotal)} · about {formatMoney(plan.estimatedTotal)} with delivery{plan.store.etaLabel ? ` · ${plan.store.etaLabel}` : ''}{plan.store.distanceKm != null ? ` · ${plan.store.distanceKm.toFixed(1)} km` : ''}</p>
       <ul className="gr-plan__items">{plan.items.map((i) => <li key={i.lineId} className="small"><span className="muted">{i.text} →</span> {i.quantity} × {i.listing.brand ? `${i.listing.brand} ` : ''}{i.listing.name} {i.listing.size} · {formatMoney(i.listing.price)}</li>)}</ul>
       {plan.store.minOrder && Number(plan.subtotal) < Number(plan.store.minOrder) && <p className="small gr-warn">Below this store’s {formatMoney(plan.store.minOrder)} minimum.</p>}
-      {done ? <Link to="/groceries/basket" className="btn btn--outline btn--sm">View basket</Link>
-        : <Button size="sm" onClick={addAll} loading={busy}>Add these to basket</Button>}
+      {done ? <Link to="/groceries/basket" className="btn btn--outline btn--sm">{tr('s.view_basket')}</Link>
+        : <Button size="sm" onClick={addAll} loading={busy}>{tr('s.add_these_to_basket')}</Button>}
     </div>
   );
 }

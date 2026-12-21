@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type OrderDetail } from '@click/api';
@@ -18,8 +19,8 @@ export function OrderReview({ order }: { order: OrderDetail }) {
 
   if (order.review) {
     return (
-      <section className="card card--pad stack" aria-label="Your rating">
-        <h3>Your rating</h3>
+      <section className="card card--pad stack" aria-label={tr('s.your_rating')}>
+        <h3>{tr('s.your_rating')}</h3>
         <div className="stars" aria-label={`${order.review.rating} out of 5`}>{[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={20} className={n <= order.review!.rating ? 'on' : ''} />)}</div>
         {order.review.comment && <p className="muted">“{order.review.comment}”</p>}
       </section>
@@ -29,15 +30,15 @@ export function OrderReview({ order }: { order: OrderDetail }) {
   return (
     <section className="card card--pad stack" aria-labelledby="rate-h">
       <h3 id="rate-h">How was {order.store.name}?</h3>
-      <div className="stars stars--input" role="radiogroup" aria-label="Rating">
+      <div className="stars stars--input" role="radiogroup" aria-label={tr('s.rating')}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => setRating(n)}>
             <Icon name="star" size={28} className={n <= rating ? 'on' : ''} />
           </button>
         ))}
       </div>
-      <TextArea label="Tell us more (optional)" maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
-      <Button disabled={!rating} loading={send.isPending} onClick={() => send.mutate()} style={{ alignSelf: 'flex-start' }}>Submit rating</Button>
+      <TextArea label={tr('s.tell_us_more_optional')} maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
+      <Button disabled={!rating} loading={send.isPending} onClick={() => send.mutate()} style={{ alignSelf: 'flex-start' }}>{tr('s.submit_rating')}</Button>
     </section>
   );
 }

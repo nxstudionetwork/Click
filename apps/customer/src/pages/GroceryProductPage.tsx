@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
@@ -27,7 +28,7 @@ export function GroceryProductPage() {
 
   if (q.isError) {
     return q.error instanceof ApiError && q.error.status === 404
-      ? <EmptyState icon="grocery" title="Product not found" message="The store may have removed it." action={<Link to="/groceries" className="btn btn--outline">Browse Groceries</Link>} />
+      ? <EmptyState icon="grocery" title={tr('s.product_not_found')} message={tr('s.the_store_may_have_removed_it')} action={<Link to="/groceries" className="btn btn--outline">{tr('s.browse_groceries')}</Link>} />
       : <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   }
   if (q.isPending) return <div className="gr-page" data-theme="grocery"><Skeleton height={320} radius={24} /><Skeleton height={120} /></div>;
@@ -52,36 +53,36 @@ export function GroceryProductPage() {
           <Price l={p} />
           {p.dealEndsAt && <p className="small">Deal ends {new Date(p.dealEndsAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</p>}
           <div className="gr-pdp__tags">
-            {p.freshToday && <span className="gr-badge gr-badge--fresh">Received today</span>}
+            {p.freshToday && <span className="gr-badge gr-badge--fresh">{tr('s.received_today')}</span>}
             {!p.freshToday && p.receivedOn && <span className="gr-badge">Received {new Date(p.receivedOn).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
             {p.attributes.map((a) => <span key={a} className="gr-badge">{a}</span>)}
-            {p.dietary === 'veg' && <span className="gr-badge">Vegetarian</span>}
-            {p.dietary === 'vegan' && <span className="gr-badge">Vegan</span>}
+            {p.dietary === 'veg' && <span className="gr-badge">{tr('s.vegetarian')}</span>}
+            {p.dietary === 'vegan' && <span className="gr-badge">{tr('s.vegan')}</span>}
             {p.stockLeft != null && <span className="gr-badge gr-badge--warn">Only {p.stockLeft} left</span>}
           </div>
           {p.pricingNote && <p className="small gr-note"><Icon name="alert" size={14} /> {p.pricingNote}</p>}
           <div className="gr-pdp__buy">
             {p.inStock ? <AddControl l={p} /> : (
               <div className="row">
-                <span className="gr-oos">Out of stock</span>
-                {status === 'authenticated' && (p.alertSet ? <span className="small muted">We’ll notify you.</span>
-                  : <button type="button" className="btn btn--sm btn--primary" onClick={() => notify.mutate()} disabled={notify.isPending}>Notify me</button>)}
+                <span className="gr-oos">{tr('s.out_of_stock')}</span>
+                {status === 'authenticated' && (p.alertSet ? <span className="small muted">{tr('s.we_ll_notify_you')}</span>
+                  : <button type="button" className="btn btn--sm btn--primary" onClick={() => notify.mutate()} disabled={notify.isPending}>{tr('s.notify_me')}</button>)}
               </div>
             )}
           </div>
           <div className="gr-pdp__store">
             <Icon name="store" size={16} />
-            <span>Sold by <Link to={`/groceries/store/${p.store.slug}`}><strong>{p.store.name}</strong></Link></span>
+            <span>{tr('cart.soldBy')} <Link to={`/groceries/store/${p.store.slug}`}><strong>{p.store.name}</strong></Link></span>
             <StatusPill status={p.delivery.status} />
             {p.delivery.etaLabel && <span className="small muted">{p.delivery.etaLabel}</span>}
           </div>
           {!p.delivery.deliverable && p.delivery.reason && <p className="small gr-note">{p.delivery.reason}</p>}
-          {!p.delivery.etaLabel && p.delivery.deliverable && <p className="small muted">Estimated delivery shown at checkout.</p>}
+          {!p.delivery.etaLabel && p.delivery.deliverable && <p className="small muted">{tr('s.estimated_delivery_shown_at_checkout')}</p>}
         </div>
       </article>
 
       {others.length > 0 && (
-        <Section title="Compare nearby" subtitle={`The same ${p.brand ? `${p.brand} ` : ''}${p.name}, ${p.size}, at other stores near you.`}>
+        <Section title={tr('s.compare_nearby')} subtitle={`The same ${p.brand ? `${p.brand} ` : ''}${p.name}, ${p.size}, at other stores near you.`}>
           <div className="gr-compare">
             {p.compare.map((c) => (
               <Link key={c.id} to={`/groceries/p/${c.id}`} className={`gr-compare__row${c.id === p.id ? ' is-current' : ''}`}>
@@ -96,21 +97,21 @@ export function GroceryProductPage() {
 
       {(p.description || p.ingredients || nutrition.length > 0) && (
         <section className="card card--pad stack gr-details">
-          <h2 className="gr-h3">Product details</h2>
+          <h2 className="gr-h3">{tr('s.product_details')}</h2>
           {p.description && <p className="small">{p.description}</p>}
           {p.ingredients && <p className="small"><strong>Ingredients:</strong> {p.ingredients}</p>}
           {nutrition.length > 0 && (
-            <table className="gr-nutrition"><caption className="small muted">Nutrition per 100 g/ml</caption>
+            <table className="gr-nutrition"><caption className="small muted">{tr('s.nutrition_per_100_g_ml')}</caption>
               <tbody>{nutrition.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
           )}
           {p.imageCredit && p.imageSource && <p className="small muted">Photo: <a href={p.imageSource} target="_blank" rel="noreferrer">{p.imageCredit}</a> (illustrative of the product type)</p>}
         </section>
       )}
 
-      {p.together.length > 0 && <Section title="Frequently bought together" subtitle="From orders placed on Click."><Rail items={p.together} /></Section>}
-      {p.similar.length > 0 && <Section title="Similar products"><Rail items={p.similar} /></Section>}
+      {p.together.length > 0 && <Section title={tr('s.frequently_bought_together')} subtitle={tr('s.from_orders_placed_on_click')}><Rail items={p.together} /></Section>}
+      {p.similar.length > 0 && <Section title={tr('s.similar_products')}><Rail items={p.similar} /></Section>}
       {p.reviews.length > 0 && (
-        <Section title="Reviews">
+        <Section title={tr('quick.reviews')}>
           <div className="stack">{p.reviews.map((r) => <p key={r.id} className="small"><Icon name="star" size={12} /> {r.rating} · {r.title || r.body} — {r.author}</p>)}</div>
         </Section>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -53,36 +54,36 @@ export function HotelSearchPage() {
 
   return (
     <div className="ht-page" data-theme="hotels">
-      <Link to="/hotels" className="ht-back"><Icon name="back" size={18} /> Hotels</Link>
-      <button type="button" className="ht-summary" onClick={() => { setEdit({ destination, stay }); setEditOpen(true); }} aria-label="Edit search">
+      <Link to="/hotels" className="ht-back"><Icon name="back" size={18} /> {tr('s.hotels')}</Link>
+      <button type="button" className="ht-summary" onClick={() => { setEdit({ destination, stay }); setEditOpen(true); }} aria-label={tr('s.edit_search')}>
         <span><strong>{first?.destination?.name ?? destination}</strong>
           <span className="small ht-muted">{fmtDay(stay.checkIn)} – {fmtDay(stay.checkOut)} · {nightsOf(stay)} night{nightsOf(stay) > 1 ? 's' : ''} · {partyLabel(stay)}</span></span>
         <Icon name="edit" size={16} />
       </button>
 
       <div className="ht-toolbar">
-        <label className="ht-select"><Icon name="sort" size={16} /><span className="sr-only">Sort</span>
+        <label className="ht-select"><Icon name="sort" size={16} /><span className="sr-only">{tr('s.sort')}</span>
           <select value={sp.get('sort') ?? 'recommended'} onChange={(e) => set({ sort: e.target.value === 'recommended' ? null : e.target.value })}>
             {(f?.sorts ?? [{ value: 'recommended', label: 'Recommended' }]).map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
         </label>
         <button type="button" className={`ht-chipbtn${sp.get('free_cancellation') ? ' is-on' : ''}`} aria-pressed={!!sp.get('free_cancellation')}
-          onClick={() => set({ free_cancellation: sp.get('free_cancellation') ? null : 'true' })}>Free cancellation</button>
+          onClick={() => set({ free_cancellation: sp.get('free_cancellation') ? null : 'true' })}>{tr('s.free_cancellation')}</button>
         <button type="button" className={`ht-chipbtn${sp.get('breakfast') ? ' is-on' : ''}`} aria-pressed={!!sp.get('breakfast')}
-          onClick={() => set({ breakfast: sp.get('breakfast') ? null : 'true' })}>Breakfast</button>
+          onClick={() => set({ breakfast: sp.get('breakfast') ? null : 'true' })}>{tr('s.breakfast')}</button>
         <button type="button" className="ht-chipbtn" onClick={() => { setDraft(Object.fromEntries(FILTER_KEYS.map((k) => [k, sp.get(k) ?? '']))); setFiltersOpen(true); }}>
           <Icon name="filter" size={14} /> Filters{active ? ` (${active})` : ''}</button>
       </div>
 
-      {!destination ? <EmptyState icon="pin" title="Where do you want to stay?" action={<Link to="/hotels" className="btn btn--primary">Search hotels</Link>} />
+      {!destination ? <EmptyState icon="pin" title={tr('s.where_do_you_want_to_stay')} action={<Link to="/hotels" className="btn btn--primary">{tr('s.search_hotels')}</Link>} />
         : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.isPending ? (
           <div className="ht-results">{Array.from({ length: 3 }, (_, i) => <Skeleton key={i} height={260} radius={24} />)}</div>
         ) : !first?.destination ? (
-          <EmptyState icon="pin" title={`Click. doesn’t have stays in “${destination}” yet`} message="Try one of the destinations on the Hotels page."
-            action={<Link to="/hotels" className="btn btn--primary">See destinations</Link>} />
+          <EmptyState icon="pin" title={`Click. doesn’t have stays in “${destination}” yet`} message={tr('s.try_one_of_the_destinations_on_the_h')}
+            action={<Link to="/hotels" className="btn btn--primary">{tr('s.see_destinations')}</Link>} />
         ) : rows.length === 0 ? (
-          <EmptyState icon="hotel" title="No stays match" message={active ? 'Loosen a filter or try other dates.' : 'Everything is booked for these dates. Try other dates.'}
-            action={active ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>Clear filters</Button> : undefined} />
+          <EmptyState icon="hotel" title={tr('s.no_stays_match')} message={active ? 'Loosen a filter or try other dates.' : 'Everything is booked for these dates. Try other dates.'}
+            action={active ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{tr('s.clear_filters')}</Button> : undefined} />
         ) : (
           <>
             <h1 className="ht-title">Hotels in {first.destination.name} <span className="ht-muted small">{first.count} available · distances from {first.measuredFrom}</span></h1>
@@ -90,27 +91,27 @@ export function HotelSearchPage() {
               <HotelCardView key={h.id} h={h} stay={stay} compare={cmp.includes(h.id)}
                 onCompare={() => setCmp((c) => (c.includes(h.id) ? c.filter((x) => x !== h.id) : c.length >= 4 ? c : [...c, h.id]))} />
             ))}</div>
-            {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>Show more stays</Button>}
+            {q.hasNextPage && <Button variant="secondary" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>{tr('s.show_more_stays')}</Button>}
           </>
         )}
 
       {cmp.length > 0 && (
-        <div className="ht-cmpbar" role="region" aria-label="Compare stays">
+        <div className="ht-cmpbar" role="region" aria-label={tr('s.compare_stays')}>
           <span className="small">{cmp.length} selected{cmp.length < 2 ? ' · pick at least 2' : ''}</span>
-          <button type="button" className="ht-link small" onClick={() => setCmp([])}>Clear</button>
-          <Button disabled={cmp.length < 2} onClick={() => navigate(`/hotels/compare?ids=${cmp.join(',')}&${stayQs(stay)}`)}>Compare</Button>
+          <button type="button" className="ht-link small" onClick={() => setCmp([])}>{tr('s.clear')}</button>
+          <Button disabled={cmp.length < 2} onClick={() => navigate(`/hotels/compare?ids=${cmp.join(',')}&${stayQs(stay)}`)}>{tr('s.compare')}</Button>
         </div>
       )}
 
-      <Sheet open={editOpen} onClose={() => setEditOpen(false)} label="Edit search">
+      <Sheet open={editOpen} onClose={() => setEditOpen(false)} label={tr('s.edit_search')}>
         <div className="ht-sheet">
-          <h2>Edit search</h2>
-          <label className="ht-field"><span className="ht-field__label">Destination</span><input value={edit.destination} onChange={(e) => setEdit({ ...edit, destination: e.target.value })} /></label>
+          <h2>{tr('s.edit_search')}</h2>
+          <label className="ht-field"><span className="ht-field__label">{tr('s.destination')}</span><input value={edit.destination} onChange={(e) => setEdit({ ...edit, destination: e.target.value })} /></label>
           <div className="ht-row2">
-            <label className="ht-field"><span className="ht-field__label">Check-in</span>
+            <label className="ht-field"><span className="ht-field__label">{tr('s.check_in')}</span>
               <input type="date" min={todayIso()} value={edit.stay.checkIn} onChange={(e) => { const ci = e.target.value; setEdit((x) => ({ ...x, stay: { ...x.stay, checkIn: ci, checkOut: x.stay.checkOut <= ci ? addDays(ci, 1) : x.stay.checkOut } })); }} />
             </label>
-            <label className="ht-field"><span className="ht-field__label">Check-out</span>
+            <label className="ht-field"><span className="ht-field__label">{tr('s.check_out')}</span>
               <input type="date" min={addDays(edit.stay.checkIn, 1)} value={edit.stay.checkOut} onChange={(e) => setEdit((x) => ({ ...x, stay: { ...x.stay, checkOut: e.target.value } }))} />
             </label>
           </div>
@@ -122,53 +123,53 @@ export function HotelSearchPage() {
             next.delete('near');
             setSp(next, { replace: true });
             setEditOpen(false);
-          }}>Search</Button>
+          }}>{tr('s.search')}</Button>
         </div>
       </Sheet>
 
-      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label="Filters">
+      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label={tr('s.filters')}>
         <div className="ht-sheet">
-          <h2>Filters</h2>
-          <fieldset className="ht-fs"><legend>Price per night (₹)</legend>
+          <h2>{tr('s.filters')}</h2>
+          <fieldset className="ht-fs"><legend>{tr('s.price_per_night')}</legend>
             <div className="ht-row2">
-              <input className="ht-input" inputMode="numeric" placeholder="Min" aria-label="Minimum price per night" value={draft.min_price ?? ''} onChange={(e) => setDraft({ ...draft, min_price: e.target.value.replace(/\D/g, '') })} />
-              <input className="ht-input" inputMode="numeric" placeholder="Max" aria-label="Maximum price per night" value={draft.max_price ?? ''} onChange={(e) => setDraft({ ...draft, max_price: e.target.value.replace(/\D/g, '') })} />
+              <input className="ht-input" inputMode="numeric" placeholder={tr('s.min')} aria-label={tr('s.minimum_price_per_night')} value={draft.min_price ?? ''} onChange={(e) => setDraft({ ...draft, min_price: e.target.value.replace(/\D/g, '') })} />
+              <input className="ht-input" inputMode="numeric" placeholder={tr('s.max')} aria-label={tr('s.maximum_price_per_night')} value={draft.max_price ?? ''} onChange={(e) => setDraft({ ...draft, max_price: e.target.value.replace(/\D/g, '') })} />
             </div>
           </fieldset>
-          <fieldset className="ht-fs"><legend>Property type</legend><div className="ht-chips">
+          <fieldset className="ht-fs"><legend>{tr('s.property_type')}</legend><div className="ht-chips">
             {f?.types.map((t) => <button key={t.value} type="button" aria-pressed={(draft.type || '').split(',').includes(t.value)} className={`ht-chipbtn${(draft.type || '').split(',').includes(t.value) ? ' is-on' : ''}`} onClick={() => toggleList('type', t.value)}>{t.label}</button>)}
           </div></fieldset>
-          <fieldset className="ht-fs"><legend>Star rating</legend><div className="ht-chips">
+          <fieldset className="ht-fs"><legend>{tr('s.star_rating')}</legend><div className="ht-chips">
             {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" aria-pressed={(draft.stars || '').split(',').includes(String(n))} className={`ht-chipbtn${(draft.stars || '').split(',').includes(String(n)) ? ' is-on' : ''}`} onClick={() => toggleList('stars', String(n))}>{n} ★</button>)}
           </div></fieldset>
-          <fieldset className="ht-fs"><legend>Guest rating</legend><div className="ht-chips">
+          <fieldset className="ht-fs"><legend>{tr('s.guest_rating')}</legend><div className="ht-chips">
             {f?.guestRatings.map((g) => <button key={g.value} type="button" aria-pressed={draft.min_rating === String(g.value)} className={`ht-chipbtn${draft.min_rating === String(g.value) ? ' is-on' : ''}`} onClick={() => setDraft({ ...draft, min_rating: draft.min_rating === String(g.value) ? '' : String(g.value) })}>{g.label}</button>)}
           </div></fieldset>
-          <fieldset className="ht-fs"><legend>Amenities (all of)</legend><div className="ht-chips">
+          <fieldset className="ht-fs"><legend>{tr('s.amenities_all_of')}</legend><div className="ht-chips">
             {f?.amenities.map((a) => <button key={a.slug} type="button" aria-pressed={(draft.amenities || '').split(',').includes(a.slug)} className={`ht-chipbtn${(draft.amenities || '').split(',').includes(a.slug) ? ' is-on' : ''}`} onClick={() => toggleList('amenities', a.slug)}>{a.name}</button>)}
           </div></fieldset>
-          <fieldset className="ht-fs"><legend>Room</legend><div className="ht-chips">
+          <fieldset className="ht-fs"><legend>{tr('s.room')}</legend><div className="ht-chips">
             {f?.roomClasses.map((r) => <button key={r.value} type="button" aria-pressed={(draft.room_class || '').split(',').includes(r.value)} className={`ht-chipbtn${(draft.room_class || '').split(',').includes(r.value) ? ' is-on' : ''}`} onClick={() => toggleList('room_class', r.value)}>{r.label}</button>)}
           </div></fieldset>
-          <fieldset className="ht-fs"><legend>Booking flexibility</legend>
+          <fieldset className="ht-fs"><legend>{tr('s.booking_flexibility')}</legend>
             {([['free_cancellation', 'Free cancellation'], ['pay_at_property', 'Pay at the property'], ['breakfast', 'Breakfast included']] as const).map(([k, l]) => (
               <label key={k} className="ht-check"><input type="checkbox" checked={draft[k] === 'true'} onChange={(e) => setDraft({ ...draft, [k]: e.target.checked ? 'true' : '' })} /> {l}</label>
             ))}
           </fieldset>
           {(first?.landmarks?.length ?? 0) > 0 && (
-            <fieldset className="ht-fs"><legend>Location</legend>
-              <select className="ht-input" aria-label="Near" value={draft.near ?? ''} onChange={(e) => setDraft({ ...draft, near: e.target.value })}>
-                <option value="">Distances from the city centre</option>
+            <fieldset className="ht-fs"><legend>{tr('s.location')}</legend>
+              <select className="ht-input" aria-label={tr('s.near')} value={draft.near ?? ''} onChange={(e) => setDraft({ ...draft, near: e.target.value })}>
+                <option value="">{tr('s.distances_from_the_city_centre')}</option>
                 {first!.landmarks!.map((l) => <option key={l.id} value={l.id}>Near {l.name} ({l.kindLabel})</option>)}
               </select>
-              <select className="ht-input" aria-label="Within" value={draft.max_km ?? ''} onChange={(e) => setDraft({ ...draft, max_km: e.target.value })}>
-                <option value="">Any distance</option><option value="2">Within 2 km</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option>
+              <select className="ht-input" aria-label={tr('s.within')} value={draft.max_km ?? ''} onChange={(e) => setDraft({ ...draft, max_km: e.target.value })}>
+                <option value="">{tr('s.any_distance')}</option><option value="2">{tr('s.within_2_km')}</option><option value="5">{tr('s.within_5_km')}</option><option value="10">{tr('s.within_10_km')}</option>
               </select>
             </fieldset>
           )}
           <div className="ht-sheet__actions">
-            <Button variant="secondary" onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))); setFiltersOpen(false); }}>Clear all</Button>
-            <Button onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, draft[k] || null]))); setFiltersOpen(false); }}>Show stays</Button>
+            <Button variant="secondary" onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))); setFiltersOpen(false); }}>{tr('s.clear_all')}</Button>
+            <Button onClick={() => { set(Object.fromEntries(FILTER_KEYS.map((k) => [k, draft[k] || null]))); setFiltersOpen(false); }}>{tr('s.show_stays')}</Button>
           </div>
         </div>
       </Sheet>

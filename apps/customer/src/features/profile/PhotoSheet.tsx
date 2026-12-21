@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
@@ -56,18 +57,18 @@ export function PhotoSheet({ open, onClose, onBusy }: { open: boolean; onClose: 
     <>
       <input ref={camera} type="file" accept="image/*" capture="user" className="visually-hidden" tabIndex={-1} aria-hidden="true" onChange={pick} />
       <input ref={gallery} type="file" accept="image/jpeg,image/png,image/webp" className="visually-hidden" tabIndex={-1} aria-hidden="true" onChange={pick} />
-      <Sheet open={open} onClose={onClose} label="Change profile photo">
+      <Sheet open={open} onClose={onClose} label={tr('s.change_profile_photo')}>
         <div className="psheet">
-          <h2>Profile photo</h2>
+          <h2>{tr('s.profile_photo')}</h2>
           <div className="psheet__opts">
-            {hasCamera() && <button type="button" className="psheet__opt" onClick={() => camera.current?.click()}><Icon name="camera" />Take photo</button>}
-            <button type="button" className="psheet__opt" onClick={() => gallery.current?.click()}><Icon name="download" />Choose from gallery</button>
+            {hasCamera() && <button type="button" className="psheet__opt" onClick={() => camera.current?.click()}><Icon name="camera" />{tr('s.take_photo')}</button>}
+            <button type="button" className="psheet__opt" onClick={() => gallery.current?.click()}><Icon name="download" />{tr('s.choose_from_gallery')}</button>
             {user?.avatarUrl && (
-              <button type="button" className="psheet__opt psheet__opt--danger" onClick={() => { onClose(); remove.mutate(); }}><Icon name="close" />Remove photo</button>
+              <button type="button" className="psheet__opt psheet__opt--danger" onClick={() => { onClose(); remove.mutate(); }}><Icon name="close" />{tr('s.remove_photo')}</button>
             )}
           </div>
-          <p className="small muted">JPG, PNG or WebP up to 5 MB. Location data is removed from photos.</p>
-          <button type="button" className="btn btn--ghost btn--block" onClick={onClose}>Cancel</button>
+          <p className="small muted">{tr('s.jpg_png_or_webp_up_to_5_mb_location')}</p>
+          <button type="button" className="btn btn--ghost btn--block" onClick={onClose}>{tr('common.cancel')}</button>
         </div>
       </Sheet>
     </>

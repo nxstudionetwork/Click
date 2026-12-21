@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -36,20 +37,20 @@ export function ShowtimeSearchPage() {
       <header className="stack" style={{ gap: 6 }}>
         <h1 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)' }}>{heading}</h1>
         {d && d.understood.length > 0 && (
-          <div className="st-understood" aria-label="What search understood">Understood: {d.understood.map((u) => <span key={u.label}>{u.label}</span>)}</div>
+          <div className="st-understood" aria-label={tr('s.what_search_understood')}>Understood: {d.understood.map((u) => <span key={u.label}>{u.label}</span>)}</div>
         )}
       </header>
-      <nav className="st-filters" aria-label="When">
-        <span className="st-filter-label">When</span>
+      <nav className="st-filters" aria-label={tr('s.when_4e97')}>
+        <span className="st-filter-label">{tr('s.when_4e97')}</span>
         {WHEN.map((w) => <button key={w.id} type="button" className="chip" aria-pressed={params.get('when') === w.id} onClick={() => toggle('when', w.id)}>{w.label}</button>)}
       </nav>
       {filters && (
         <>
-          {filters.formats.length > 1 && <nav className="st-filters" aria-label="Format"><span className="st-filter-label">Format</span>
+          {filters.formats.length > 1 && <nav className="st-filters" aria-label={tr('s.format')}><span className="st-filter-label">{tr('s.format')}</span>
             {filters.formats.map((f) => <button key={f} type="button" className="chip" aria-pressed={params.get('format') === f} onClick={() => toggle('format', f)}>{f}</button>)}</nav>}
-          <nav className="st-filters" aria-label="Language"><span className="st-filter-label">Language</span>
+          <nav className="st-filters" aria-label={tr('settings.language')}><span className="st-filter-label">{tr('settings.language')}</span>
             {filters.languages.map((l) => <button key={l} type="button" className="chip" aria-pressed={params.get('language') === l} onClick={() => toggle('language', l)}>{l}</button>)}</nav>
-          <nav className="st-filters" aria-label="Genre"><span className="st-filter-label">Genre</span>
+          <nav className="st-filters" aria-label={tr('s.genre')}><span className="st-filter-label">{tr('s.genre')}</span>
             {filters.genres.slice(0, 16).map((g) => <button key={g} type="button" className="chip" aria-pressed={params.get('genre') === g} onClick={() => toggle('genre', g)}>{g}</button>)}</nav>
         </>
       )}
@@ -59,14 +60,14 @@ export function ShowtimeSearchPage() {
       ) : (
         <>
           {d!.people.length > 0 && (
-            <section className="st-sec" aria-label="Cast and crew">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>Cast & crew</h2>
+            <section className="st-sec" aria-label={tr('s.cast_and_crew')}>
+              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{tr('s.cast_crew')}</h2>
               <div className="chips">{d!.people.map((p) => <Link key={p.name} to={`/showtime/search?q=${encodeURIComponent(p.name)}`} className="chip">{p.name} · {p.titleCount}</Link>)}</div>
             </section>
           )}
           {d!.cinemas.length > 0 && (
-            <section className="st-sec" aria-label="Cinemas">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>Cinemas</h2>
+            <section className="st-sec" aria-label={tr('s.cinemas')}>
+              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{tr('s.cinemas')}</h2>
               <div className="st-cinemas">{d!.cinemas.map((c) => (
                 <div key={c.id} className="st-cinema"><div className="st-cinema__top"><strong>{c.name}</strong>{c.distanceKm != null && <span className="st-cinema__dist">{c.distanceKm} km</span>}</div>
                   <span className="small muted">{c.address}, {c.locality}</span>
@@ -74,12 +75,12 @@ export function ShowtimeSearchPage() {
             </section>
           )}
           {d!.count === 0 ? (
-            <EmptyState icon="film" title="We couldn’t find that show." message="Try another word, fewer filters, or see what’s playing."
+            <EmptyState icon="film" title={tr('s.we_couldn_t_find_that_show')} message={tr('s.try_another_word_fewer_filters_or_se')}
               action={<div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-                {[...params.keys()].length > 1 && <Link to={q ? `/showtime/search?q=${encodeURIComponent(q)}` : '/showtime/search'} className="btn btn--outline">Clear filters</Link>}
-                <Link to="/showtime" className="btn btn--primary">See what’s playing</Link></div>} />
+                {[...params.keys()].length > 1 && <Link to={q ? `/showtime/search?q=${encodeURIComponent(q)}` : '/showtime/search'} className="btn btn--outline">{tr('s.clear_filters')}</Link>}
+                <Link to="/showtime" className="btn btn--primary">{tr('s.see_what_s_playing')}</Link></div>} />
           ) : (
-            <section className="st-sec" aria-label="Shows">
+            <section className="st-sec" aria-label={tr('s.shows')}>
               <p className="small muted" role="status">{d!.count} show{d!.count === 1 ? '' : 's'}</p>
               <div className="st-grid">{d!.titles.map((t) => <TitleCard key={t.id} t={t} mode={t.status === 'coming_soon' ? 'coming' : 'default'} />)}</div>
             </section>

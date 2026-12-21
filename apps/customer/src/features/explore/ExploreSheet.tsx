@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Icon } from '../../components/ui';
@@ -44,8 +45,8 @@ export function ExploreSheet({ open, onClose }: { open: boolean; onClose: () => 
     <div className={`xsheet-backdrop ${leaving ? 'is-leaving' : ''}`} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={panel} className="xsheet" role="dialog" aria-modal="true" aria-labelledby="explore-sheet-h" tabIndex={-1} data-theme="explore">
         <div className="xsheet__bar">
-          <button type="button" className="xsheet__handle" aria-label="Close Explore" onClick={onClose}><span /></button>
-          <button type="button" className="icon-btn xsheet__close" aria-label="Close Explore" onClick={onClose}><Icon name="close" /></button>
+          <button type="button" className="xsheet__handle" aria-label={tr('s.close_explore')} onClick={onClose}><span /></button>
+          <button type="button" className="icon-btn xsheet__close" aria-label={tr('s.close_explore')} onClick={onClose}><Icon name="close" /></button>
         </div>
         <div className="xsheet__body">
           <ExploreContent titleId="explore-sheet-h" onNavigate={onClose} />

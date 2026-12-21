@@ -1,5 +1,6 @@
 import type { Key } from './en';
 import { FLOWS_TR } from './flows';
+import { SCREENS_TR } from './screens';
 
 /** తెలుగు — keys missing here fall back to English. Brand, shop and product names are never translated. */
 export const te: Partial<Record<Key, string>> = {
@@ -39,4 +40,5 @@ export const te: Partial<Record<Key, string>> = {
   'day.today': 'ఈరోజు', 'day.yesterday': 'నిన్న', 'day.thisWeek': 'ఈ వారం',
   'settings.waUpdates': 'WhatsAppలో అప్‌డేట్‌లు', 'settings.waUpdatesHint': 'ఆర్డర్లు, రైడ్‌లు, బుకింగ్‌లు, పేమెంట్‌లు మీ వెరిఫైడ్ నంబర్‌కు', 'settings.waOffers': 'WhatsAppలో ఆఫర్లు', 'settings.waOffersHint': 'డీల్స్, వారానికి గరిష్ఠంగా ఒక సూచన. ఎప్పుడైనా ఆపేయవచ్చు.',
   ...FLOWS_TR.te,
+  ...SCREENS_TR.te,
 };

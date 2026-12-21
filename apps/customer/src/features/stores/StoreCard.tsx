@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { Store } from '@click/api';
 import { Link } from 'react-router-dom';
 import { etaLabel, formatMoney, priceLevelLabel } from '../../lib/format';
@@ -13,7 +14,7 @@ export function StoreCard({ store }: { store: Store }) {
         {offer && store.isOpen && (
           <div className="store-card__offer"><span className="badge">{offer.title}</span></div>
         )}
-        {!store.isOpen && <div className="store-card__closed"><span className="badge badge--danger">Currently closed</span></div>}
+        {!store.isOpen && <div className="store-card__closed"><span className="badge badge--danger">{tr('s.currently_closed')}</span></div>}
       </SmartImage>
       <div className="store-card__body">
         <div className="store-card__title">

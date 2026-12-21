@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type ShopProductDetail, type ShopReview } from '@click/api';
@@ -21,7 +22,7 @@ export function Reviews({ product }: { product: ShopProductDetail }) {
 
   return (
     <section className="spdp__panel" aria-labelledby="reviews-h" id="reviews">
-      <h3 id="reviews-h">Ratings & reviews</h3>
+      <h3 id="reviews-h">{tr('s.ratings_reviews')}</h3>
       {s.count > 0 ? (
         <div className="rsum">
           <div className="rsum__big"><strong>{s.average?.toFixed(1)}</strong><span className="small muted">{s.count} verified rating{s.count === 1 ? '' : 's'}</span></div>
@@ -34,17 +35,17 @@ export function Reviews({ product }: { product: ShopProductDetail }) {
             ))}
           </div>
         </div>
-      ) : <p className="small muted">No ratings yet. Reviews come only from customers who bought and received this product on Click.</p>}
+      ) : <p className="small muted">{tr('s.no_ratings_yet_reviews_come_only_fro')}</p>}
 
       {product.myReview && !editing && (
-        <div className="ret"><strong>Your review</strong><ReviewBody r={product.myReview} />
+        <div className="ret"><strong>{tr('s.your_review')}</strong><ReviewBody r={product.myReview} />
           <MyReviewActions product={product} onEdit={() => setEditing(true)} /></div>
       )}
       {(product.canReview || editing) && <ReviewForm product={product} existing={editing ? product.myReview : null} onDone={() => setEditing(false)} />}
 
-      {filter && <p className="small">Showing {filter}★ reviews · <button type="button" className="btn btn--ghost btn--sm" onClick={() => setFilter(null)}>Show all</button></p>}
+      {filter && <p className="small">Showing {filter}★ reviews · <button type="button" className="btn btn--ghost btn--sm" onClick={() => setFilter(null)}>{tr('s.show_all')}</button></p>}
       <div>{reviews.map((r) => <div key={r.id} className="review"><ReviewBody r={r} /></div>)}</div>
-      {list.hasNextPage && <Button variant="outline" size="sm" onClick={() => list.fetchNextPage()} loading={list.isFetchingNextPage}>More reviews</Button>}
+      {list.hasNextPage && <Button variant="outline" size="sm" onClick={() => list.fetchNextPage()} loading={list.isFetchingNextPage}>{tr('s.more_reviews')}</Button>}
     </section>
   );
 }
@@ -72,9 +73,9 @@ function MyReviewActions({ product, onEdit }: { product: ShopProductDetail; onEd
     onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t delete the review.', 'error') });
   return (
     <div className="row">
-      <Button variant="ghost" size="sm" onClick={onEdit}>Edit</Button>
+      <Button variant="ghost" size="sm" onClick={onEdit}>{tr('common.edit')}</Button>
       <Button variant="ghost" size="sm" loading={remove.isPending}
-        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating will be removed from this product.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>Delete</Button>
+        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating will be removed from this product.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
     </div>
   );
 }
@@ -93,18 +94,18 @@ function ReviewForm({ product, existing, onDone }: { product: ShopProductDetail;
   return (
     <form className="stack" style={{ gap: 'var(--s-2)' }} onSubmit={(e) => { e.preventDefault(); if (rating) save.mutate(); }}>
       <strong className="small">{existing ? 'Edit your review' : 'You bought this. How is it?'}</strong>
-      <div className="stars-input" role="radiogroup" aria-label="Your rating">
+      <div className="stars-input" role="radiogroup" aria-label={tr('s.your_rating')}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= rating ? 'is-lit' : ''} onClick={() => setRating(n)}>
             <Icon name="star" size={26} />
           </button>
         ))}
       </div>
-      <TextField label="Title (optional)" maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)} />
-      <TextArea label="Review (optional)" maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} />
+      <TextField label={tr('s.title_optional')} maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)} />
+      <TextArea label={tr('s.review_optional')} maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} />
       <div className="row">
         <Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? 'Save changes' : 'Submit review'}</Button>
-        {existing && <Button type="button" variant="ghost" size="sm" onClick={onDone}>Cancel</Button>}
+        {existing && <Button type="button" variant="ghost" size="sm" onClick={onDone}>{tr('common.cancel')}</Button>}
       </div>
     </form>
   );

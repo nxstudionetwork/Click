@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -24,33 +25,33 @@ export function BuddySelector() {
   };
   return (
     <>
-      <button className="icon-btn buddy-btn" aria-label="Buddy, your Click. assistant" aria-haspopup="dialog"
+      <button className="icon-btn buddy-btn" aria-label={tr('s.buddy_your_click_assistant')} aria-haspopup="dialog"
         onClick={() => { setOpen(true); if (authed) api.buddy.track('opened'); }}>
         <BuddyMark size={34} />
       </button>
       {/* Portalled: the header's backdrop blur would otherwise trap a fixed-position sheet inside the header. */}
-      {createPortal(<Sheet open={open} onClose={() => setOpen(false)} label="Choose Buddy" variant="full">
+      {createPortal(<Sheet open={open} onClose={() => setOpen(false)} label={tr('s.choose_buddy')} variant="full">
         <div className="bd-choose" data-theme="buddy">
           <div className="bd-choose__head">
             <BuddyMark size={44} />
-            <div><h2>Buddy</h2><span className="small bd-muted">Your Click. intelligence — choose how to talk.</span></div>
-            <button type="button" className="bd-icon" aria-label="Close" onClick={() => setOpen(false)}><Icon name="close" size={18} /></button>
+            <div><h2>Buddy</h2><span className="small bd-muted">{tr('s.your_click_intelligence_choose_how_t')}</span></div>
+            <button type="button" className="bd-icon" aria-label={tr('common.close')} onClick={() => setOpen(false)}><Icon name="close" size={18} /></button>
           </div>
           <div className="bd-modes">
             <button type="button" className="bd-mode bd-mode--man" onClick={() => go('man')}>
               <span className="bd-mode__icon"><BuddyMark size={34} /></span>
               <span className="bd-mode__name">Man</span>
-              <span className="bd-mode__desc">Talk, ask, search, plan and control Click.</span>
-              <span className="bd-mode__go small">Open workspace <Icon name="right" size={12} /></span>
+              <span className="bd-mode__desc">{tr('s.talk_ask_search_plan_and_control_cli')}</span>
+              <span className="bd-mode__go small">{tr('s.open_workspace')} <Icon name="right" size={12} /></span>
             </button>
             <button type="button" className="bd-mode bd-mode--go" onClick={() => go('go')}>
               <span className="bd-mode__icon"><Icon name="mic" size={26} /></span>
-              <span className="bd-mode__name">Go</span>
-              <span className="bd-mode__desc">Just speak. Tell Click what you need.</span>
-              <span className="bd-mode__go small">Start talking <Icon name="right" size={12} /></span>
+              <span className="bd-mode__name">{tr('s.go')}</span>
+              <span className="bd-mode__desc">{tr('s.just_speak_tell_click_what_you_need')}</span>
+              <span className="bd-mode__go small">{tr('s.start_talking')} <Icon name="right" size={12} /></span>
             </button>
           </div>
-          <p className="small bd-muted bd-choose__note"><Icon name="shield" size={12} /> Buddy asks before anything important and never pays for you.</p>
+          <p className="small bd-muted bd-choose__note"><Icon name="shield" size={12} /> {tr('s.buddy_asks_before_anything_important')}</p>
         </div>
       </Sheet>, document.body)}
     </>

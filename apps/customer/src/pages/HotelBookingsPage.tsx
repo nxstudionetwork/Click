@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -20,13 +21,13 @@ export function HotelBookingsPage() {
 
   return (
     <div className="ht-page" data-theme="hotels">
-      <Link to="/hotels" className="ht-back"><Icon name="back" size={18} /> Hotels</Link>
-      <h1 className="ht-title">My stays</h1>
-      <div className="ht-seg" role="tablist" aria-label="My stays">
+      <Link to="/hotels" className="ht-back"><Icon name="back" size={18} /> {tr('s.hotels')}</Link>
+      <h1 className="ht-title">{tr('s.my_stays')}</h1>
+      <div className="ht-seg" role="tablist" aria-label={tr('s.my_stays')}>
         {TABS.map(([t, l]) => <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setSp({ tab: t }, { replace: true })}>{l}</button>)}
       </div>
       {cur.isError ? <ErrorState error={cur.error} onRetry={() => cur.refetch()} /> : cur.isPending ? <Skeleton height={240} radius={20} /> : tab === 'saved' ? (
-        saved.data!.results.length === 0 ? <EmptyState icon="heart" title="No saved hotels" message="Tap the heart on a hotel to keep it here." action={<Link to="/hotels" className="btn btn--primary">Find a stay</Link>} /> : (
+        saved.data!.results.length === 0 ? <EmptyState icon="heart" title={tr('s.no_saved_hotels')} message={tr('s.tap_the_heart_on_a_hotel_to_keep_it')} action={<Link to="/hotels" className="btn btn--primary">{tr('s.find_a_stay')}</Link>} /> : (
           <div className="ht-savedgrid">{saved.data!.results.map((h) => (
             <Link key={h.id} to={`/hotels/${h.id}?${nextStay}`} className="ht-saved" style={{ ['--ht-accent' as string]: h.accent }}>
               <HotelImage src={h.imageUrl} name={h.name} accent={h.accent} />
@@ -37,7 +38,7 @@ export function HotelBookingsPage() {
           ))}</div>
         )
       ) : list.data!.results.length === 0 ? (
-        <EmptyState icon="hotel" title={tab === 'upcoming' ? 'No upcoming stays' : 'No past stays'} action={<Link to="/hotels" className="btn btn--primary">Find a stay</Link>} />
+        <EmptyState icon="hotel" title={tab === 'upcoming' ? 'No upcoming stays' : 'No past stays'} action={<Link to="/hotels" className="btn btn--primary">{tr('s.find_a_stay')}</Link>} />
       ) : (
         <ul className="ht-blist">{list.data!.results.map((b) => (
           <li key={b.id}>
@@ -48,7 +49,7 @@ export function HotelBookingsPage() {
                 <span className={`ht-status ht-status--${STATUS_TONE[b.status] ?? 'warn'} small`}>{b.statusLabel}</span></span>
               <span className="ht-brow__end">{formatMoney(b.total)}</span>
             </Link>
-            {b.status === 'completed' && !b.reviewed && <Link to={`/hotels/bookings/${b.id}`} className="ht-link small ht-brow__act">Review your stay</Link>}
+            {b.status === 'completed' && !b.reviewed && <Link to={`/hotels/bookings/${b.id}`} className="ht-link small ht-brow__act">{tr('s.review_your_stay')}</Link>}
           </li>
         ))}</ul>
       )}

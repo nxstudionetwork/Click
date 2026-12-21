@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueries, useQuery } from '@tanstack/react-query';
@@ -42,24 +43,24 @@ export function TravelPlanPage() {
 
   return (
     <div className="tv-page" data-theme="travel">
-      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> Travel</Link>
-      <span className="tv-kicker">Plan your journey</span>
+      <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> {tr('s.travel')}</Link>
+      <span className="tv-kicker">{tr('s.plan_your_journey')}</span>
       <h1 className="tv-title">{to ? `Plan your ${to.city} trip` : 'Plan a trip'}</h1>
-      <p className="small tv-muted">Travel + Hotels + Shows + Events, from what’s really on Click. Each item opens its own booking — nothing is booked until you confirm it there.</p>
+      <p className="small tv-muted">{tr('s.travel_hotels_shows_events_from_what')}</p>
       <section className="tv-search tv-search--flat">
         <div className="tv-search__ends">
-          <PlaceField label="From" mode="bus" value={from} onPick={setFrom} />
-          <PlaceField label="Going to" mode="bus" value={to} onPick={setTo} />
+          <PlaceField label={tr('s.from')} mode="bus" value={from} onPick={setFrom} />
+          <PlaceField label={tr('s.going_to')} mode="bus" value={to} onPick={setTo} />
         </div>
         <div className="tv-search__row">
-          <label className="tv-field"><span className="tv-field__label">Leave</span><input className="tv-field__input" type="date" min={todayIso()} value={start} onChange={(e) => { setStart(e.target.value); if (end <= e.target.value) setEnd(addDays(e.target.value, 1)); }} /></label>
-          <label className="tv-field"><span className="tv-field__label">Return</span><input className="tv-field__input" type="date" min={addDays(start, 1)} value={end} onChange={(e) => setEnd(e.target.value)} /></label>
+          <label className="tv-field"><span className="tv-field__label">{tr('s.leave')}</span><input className="tv-field__input" type="date" min={todayIso()} value={start} onChange={(e) => { setStart(e.target.value); if (end <= e.target.value) setEnd(addDays(e.target.value, 1)); }} /></label>
+          <label className="tv-field"><span className="tv-field__label">{tr('s.return')}</span><input className="tv-field__input" type="date" min={addDays(start, 1)} value={end} onChange={(e) => setEnd(e.target.value)} /></label>
         </div>
-        {from && to && from.citySlug === to.citySlug && <p className="tv-error small">Choose a destination different from where you start.</p>}
+        {from && to && from.citySlug === to.citySlug && <p className="tv-error small">{tr('s.choose_a_destination_different_from')}</p>}
       </section>
 
       {ready && (
-        <ol className="tv-itin" aria-label="Trip plan">
+        <ol className="tv-itin" aria-label={tr('s.trip_plan')}>
           <li className="tv-itin__step">
             <h2 className="tv-h3"><Icon name="bus" size={16} /> Travel there · {fmtDate(start)}</h2>
             <PlanTravel results={travel.map((t) => t.data)} picks={picks} toggle={toggle} prefix="out" qs={(m) => searchQs({ ...base, mode: m })} />
@@ -71,16 +72,16 @@ export function TravelPlanPage() {
               : <p className="small tv-muted">{hotels.isFetching ? 'Checking stays…' : `No Click. Hotels in ${to!.city} yet.`}</p>}
           </li>
           <li className="tv-itin__step">
-            <h2 className="tv-h3"><Icon name="temple" size={16} /> Places &amp; experiences</h2>
+            <h2 className="tv-h3"><Icon name="temple" size={16} /> {tr('s.places_amp_experiences')}</h2>
             {places.data?.results.length ? places.data.results.slice(0, 5).map((a) => (
               <label key={a.id} className="tv-plan-item"><input type="checkbox" checked={picks.includes(`place:${a.slug}`)} onChange={() => toggle(`place:${a.slug}`)} />
                 <Link to={`/bookings/places/${a.slug}`}>{a.name}<span className="small tv-muted"> · {a.kindLabel}{a.fromPrice ? ` · from ${formatMoney(a.fromPrice)}` : ''}</span></Link></label>
-            )) : <p className="small tv-muted">{places.isFetching ? 'Looking…' : `Nothing bookable in ${to!.city} on Click. yet.`} <Link to={`/bookings/search?city=${encodeURIComponent(to!.city)}`}>See places to visit</Link></p>}
+            )) : <p className="small tv-muted">{places.isFetching ? 'Looking…' : `Nothing bookable in ${to!.city} on Click. yet.`} <Link to={`/bookings/search?city=${encodeURIComponent(to!.city)}`}>{tr('s.see_places_to_visit')}</Link></p>}
           </li>
           <li className="tv-itin__step">
-            <h2 className="tv-h3"><Icon name="film" size={16} /> Shows &amp; events</h2>
-            <label className="tv-plan-item"><input type="checkbox" checked={picks.includes('shows')} onChange={() => toggle('shows')} /> <Link to="/showtime">See what’s on in Showtime</Link></label>
-            <label className="tv-plan-item"><input type="checkbox" checked={picks.includes('events')} onChange={() => toggle('events')} /> <Link to="/events">Plan an event with a Click. team</Link></label>
+            <h2 className="tv-h3"><Icon name="film" size={16} /> {tr('s.shows_amp_events')}</h2>
+            <label className="tv-plan-item"><input type="checkbox" checked={picks.includes('shows')} onChange={() => toggle('shows')} /> <Link to="/showtime">{tr('s.see_what_s_on_in_showtime')}</Link></label>
+            <label className="tv-plan-item"><input type="checkbox" checked={picks.includes('events')} onChange={() => toggle('events')} /> <Link to="/events">{tr('s.plan_an_event_with_a_click_team')}</Link></label>
           </li>
           <li className="tv-itin__step">
             <h2 className="tv-h3"><Icon name="swap" size={16} /> Travel back · {fmtDate(end)}</h2>
@@ -89,7 +90,7 @@ export function TravelPlanPage() {
           </li>
         </ol>
       )}
-      {ready && <p className="small tv-muted">{picks.length} item{picks.length === 1 ? '' : 's'} on your checklist · saved on this device. <Button variant="ghost" size="sm" onClick={() => setPicks([])}>Clear</Button></p>}
+      {ready && <p className="small tv-muted">{picks.length} item{picks.length === 1 ? '' : 's'} on your checklist · saved on this device. <Button variant="ghost" size="sm" onClick={() => setPicks([])}>{tr('s.clear')}</Button></p>}
     </div>
   );
 }

@@ -67,7 +67,7 @@ export function MoneyHead({ title, back = '/account', backLabel = 'Back', action
         <Icon name="back" size={20} />
       </button>
       <div className="mn-head__title"><h1>{title}</h1>{sub && <p className="small mn-muted">{sub}</p>}</div>
-      {action ?? <Link to="/" className="mn-head__home" aria-label="Home"><Icon name="home" size={20} /></Link>}
+      {action ?? <Link to="/" className="mn-head__home" aria-label={tr('nav.home')}><Icon name="home" size={20} /></Link>}
     </header>
   );
 }

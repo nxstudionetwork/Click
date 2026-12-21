@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import type { ShopBadge, ShopCard as Card } from '@click/api';
 import { Icon } from '../../components/ui';
@@ -23,7 +24,7 @@ export function Price({ p, size = 'card' }: { p: Pick<Card, 'price' | 'reference
 }
 
 export function Stars({ rating, count }: { rating: number | null; count: number }) {
-  if (!rating || !count) return <span className="pcard__meta">No ratings yet</span>;
+  if (!rating || !count) return <span className="pcard__meta">{tr('s.no_ratings_yet')}</span>;
   return (
     <span className="pcard__rating" aria-label={`Rated ${rating} out of 5 by ${count} customer${count === 1 ? '' : 's'}`}>
       <span className="pcard__stars">{rating.toFixed(1)} <Icon name="star" size={10} /></span>
@@ -47,7 +48,7 @@ export function ShopCard({ p, onCompare }: { p: Card; onCompare?: (p: Card) => v
         <div className="pcard__media">
           <ShopImage image={p.image} alt={p.name} icon={p.categoryIcon} brand={p.brand} />
           {p.badges.length > 0 && <div className="pcard__badges">{p.badges.map((b) => <span key={b} className={`sbadge sbadge--${b}`}>{BADGE_LABEL[b]}</span>)}</div>}
-          {!p.inStock && <span className="pcard__out">Out of stock</span>}
+          {!p.inStock && <span className="pcard__out">{tr('s.out_of_stock')}</span>}
         </div>
         <div className="pcard__body">
           {p.brand && <span className="pcard__brand">{p.brand}</span>}
@@ -62,7 +63,7 @@ export function ShopCard({ p, onCompare }: { p: Card; onCompare?: (p: Card) => v
       <WishlistButton target={{ productId: p.id }} name={p.name} />
       {onCompare && (
         <label className="pcard__compare">
-          <input type="checkbox" checked={comparing} onChange={() => onCompare(p)} /> Compare
+          <input type="checkbox" checked={comparing} onChange={() => onCompare(p)} /> {tr('s.compare')}
         </label>
       )}
     </article>

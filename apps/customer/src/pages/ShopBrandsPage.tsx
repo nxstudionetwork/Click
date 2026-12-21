@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -11,12 +12,12 @@ export function ShopBrandsPage() {
   const brands = useQuery({ queryKey: ['shop', 'brands'], queryFn: api.shop.brands });
   return (
     <div className="stack" data-theme="shopping">
-      <Link to="/shopping" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start', paddingLeft: 4 }}><Icon name="back" size={18} /> Shop</Link>
-      <h1>Brands</h1>
-      <p className="small muted">Brands sold by Click. sellers, most products first.</p>
+      <Link to="/shopping" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start', paddingLeft: 4 }}><Icon name="back" size={18} /> {tr('nav.shop')}</Link>
+      <h1>{tr('s.brands')}</h1>
+      <p className="small muted">{tr('s.brands_sold_by_click_sellers_most_pr')}</p>
       {brands.isError ? <ErrorState error={brands.error} onRetry={() => brands.refetch()} />
         : brands.isPending ? <div className="brand-grid">{Array.from({ length: 12 }, (_, i) => <Skeleton key={i} height={120} radius={18} />)}</div>
-        : brands.data.results.length === 0 ? <EmptyState icon="tag" title="No brands yet" />
+        : brands.data.results.length === 0 ? <EmptyState icon="tag" title={tr('s.no_brands_yet')} />
         : <div className="brand-grid">{brands.data.results.map((b) => <BrandCard key={b.slug} b={b} />)}</div>}
     </div>
   );

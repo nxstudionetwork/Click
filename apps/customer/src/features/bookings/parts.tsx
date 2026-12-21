@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError, type AttractionCard, type Reservation } from '@click/api';
@@ -68,16 +69,16 @@ export function PlaceCard({ a, wide }: { a: AttractionCard; wide?: boolean }) {
         </div>
         {a.bookable ? (
           <>
-            <div className="bk-tags">{a.bookingTypes.slice(0, 3).map((t) => <span key={t}>{t} available</span>)}{a.verified && <span className="bk-ok"><Icon name="shield" size={11} /> Verified provider</span>}</div>
+            <div className="bk-tags">{a.bookingTypes.slice(0, 3).map((t) => <span key={t}>{t} available</span>)}{a.verified && <span className="bk-ok"><Icon name="shield" size={11} /> {tr('s.verified_provider')}</span>}</div>
             <div className="bk-card__foot">
-              <span>{a.fromPrice != null ? (Number(a.fromPrice) === 0 ? <strong>Free</strong> : <><span className="small bk-muted">from </span><strong>{formatMoney(a.fromPrice)}</strong></>) : null}
+              <span>{a.fromPrice != null ? (Number(a.fromPrice) === 0 ? <strong>{tr('common.free')}</strong> : <><span className="small bk-muted">from </span><strong>{formatMoney(a.fromPrice)}</strong></>) : null}
                 {a.rating && <span className="small bk-muted"> · ★ {a.rating.average} ({a.rating.count})</span>}
                 {a.nextAvailable && <span className="small bk-muted"> · next {fmtDay(a.nextAvailable, { day: 'numeric', month: 'short' })}</span>}</span>
-              <Link to={`/bookings/places/${a.slug}`} className="bk-btn bk-btn--sm">Book now</Link>
+              <Link to={`/bookings/places/${a.slug}`} className="bk-btn bk-btn--sm">{tr('s.book_now')}</Link>
             </div>
           </>
         ) : (
-          <div className="bk-card__foot"><span className="small bk-muted">{a.officialSource}</span><Link to={`/bookings/places/${a.slug}`} className="bk-btn bk-btn--ghost bk-btn--sm">View details</Link></div>
+          <div className="bk-card__foot"><span className="small bk-muted">{a.officialSource}</span><Link to={`/bookings/places/${a.slug}`} className="bk-btn bk-btn--ghost bk-btn--sm">{tr('s.view_details')}</Link></div>
         )}
       </div>
     </article>

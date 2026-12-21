@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -109,20 +110,20 @@ export function ServiceBookPage() {
 
   return (
     <div className="sv-page sv-book" data-theme="services">
-      <Link to={effectivePro ? `/services/pro/${effectivePro}` : category ? `/services/${category}` : '/services'} className="sv-back"><Icon name="back" size={18} /> Back</Link>
+      <Link to={effectivePro ? `/services/pro/${effectivePro}` : category ? `/services/${category}` : '/services'} className="sv-back"><Icon name="back" size={18} /> {tr('common.back')}</Link>
       <h1 className="sv-title">{rebookOf ? 'Book again' : mode === 'now' && !jobId ? 'Get help now' : 'Book a professional'}</h1>
 
       {pro.data && (
         <div className="sv-bookpro">
           <ProAvatar p={pro.data} size={52} />
           <div><strong>{pro.data.name}</strong><span className="small sv-muted">{pro.data.profession}</span><Rating r={pro.data.rating} compact /></div>
-          {!proId && rebookOf && <span className="sv-chip">Same professional</span>}
+          {!proId && rebookOf && <span className="sv-chip">{tr('s.same_professional')}</span>}
         </div>
       )}
 
       {/* 1 · Service */}
       <section className="sv-step" aria-labelledby="st-1">
-        <h2 id="st-1"><span>1</span> What do you need?</h2>
+        <h2 id="st-1"><span>1</span> {tr('s.what_do_you_need')}</h2>
         {pickCategory ? (
           home.isPending ? <Skeleton height={120} /> : home.isError ? <ErrorState error={home.error} onRetry={() => home.refetch()} /> : (
             <div className="sv-catgrid">
@@ -131,13 +132,13 @@ export function ServiceBookPage() {
                   <span className="sv-cat__icon"><Icon name={catIcon(c.icon)} size={22} /></span><span className="sv-cat__name">{c.name}</span>
                 </button>
               ))}
-              {home.data!.categories.length === 0 && <EmptyState icon="wrench" title="No professionals serve this address yet" action={<Link to="/services/request" className="btn btn--primary">Tell Click what you need</Link>} />}
+              {home.data!.categories.length === 0 && <EmptyState icon="wrench" title={tr('s.no_professionals_serve_this_address')} action={<Link to="/services/request" className="btn btn--primary">{tr('s.tell_click_what_you_need')}</Link>} />}
             </div>
           )
         ) : (pro.isPending && effectivePro) || (cat.isPending && category) ? <Skeleton height={120} /> : (
           <>
             {!effectivePro && cat.data && <button type="button" className="sv-link small" onClick={() => { setCategory(null); setJobId(null); }}>{cat.data.name} · change</button>}
-            <div className="sv-jobs" role="radiogroup" aria-label="Choose a job">
+            <div className="sv-jobs" role="radiogroup" aria-label={tr('s.choose_a_job')}>
               {jobs.map((j) => (
                 <button key={j.id} type="button" role="radio" aria-checked={j.id === jobId} className={`sv-job${j.id === jobId ? ' is-on' : ''}`} onClick={() => { setJobId(j.id); setStart(null); }}>
                   <span className="sv-job__name"><strong>{j.name}</strong></span>
@@ -154,12 +155,12 @@ export function ServiceBookPage() {
         <>
           {/* 2 · Describe */}
           <section className="sv-step" aria-labelledby="st-2">
-            <h2 id="st-2"><span>2</span> Describe the problem</h2>
+            <h2 id="st-2"><span>2</span> {tr('s.describe_the_problem')}</h2>
             <textarea className="sv-textarea" rows={3} maxLength={1000} value={description} onChange={(ev) => setDescription(ev.target.value)}
-              placeholder="e.g. The kitchen tap leaks from the base when it's turned on." aria-label="Describe the problem" />
+              placeholder="e.g. The kitchen tap leaks from the base when it's turned on." aria-label={tr('s.describe_the_problem')} />
             <div className="sv-photos">
               {photos.map((p) => (
-                <span key={p.id} className="sv-thumb"><img src={p.thumb} alt="Your photo" /><button type="button" aria-label="Remove photo" onClick={() => removePhoto(p.id)}><Icon name="close" size={12} /></button></span>
+                <span key={p.id} className="sv-thumb"><img src={p.thumb} alt={tr('s.your_photo')} /><button type="button" aria-label={tr('s.remove_photo')} onClick={() => removePhoto(p.id)}><Icon name="close" size={12} /></button></span>
               ))}
               {photos.length < MAX_PHOTOS && (
                 <button type="button" className="sv-thumb sv-thumb--add" onClick={() => fileRef.current?.click()} disabled={upload.isPending}>
@@ -173,9 +174,9 @@ export function ServiceBookPage() {
 
           {/* 3 · Where */}
           <section className="sv-step" aria-labelledby="st-3">
-            <h2 id="st-3"><span>3</span> Where?</h2>
-            {addresses.length === 0 ? <p className="small">No saved addresses. <Link to="/account/addresses">Add one</Link> to book.</p> : (
-              <div className="sv-addrs" role="radiogroup" aria-label="Service address">
+            <h2 id="st-3"><span>3</span> {tr('s.where_2a79')}</h2>
+            {addresses.length === 0 ? <p className="small">{tr('s.no_saved_addresses')} <Link to="/account/addresses">{tr('s.add_one')}</Link> to book.</p> : (
+              <div className="sv-addrs" role="radiogroup" aria-label={tr('s.service_address')}>
                 {addresses.map((a) => (
                   <button key={a.id} type="button" role="radio" aria-checked={a.id === addressId} className={`sv-addr${a.id === addressId ? ' is-on' : ''}`} onClick={() => { setAddressId(a.id); setStart(null); }}>
                     <Icon name="pin" size={16} /><span><strong>{a.label}</strong><span className="small sv-muted">{[a.line1, a.city].filter(Boolean).join(', ')}</span></span>
@@ -187,17 +188,17 @@ export function ServiceBookPage() {
 
           {/* 4 · When */}
           <section className="sv-step" aria-labelledby="st-4">
-            <h2 id="st-4"><span>4</span> When?</h2>
-            <div className="sv-seg" role="tablist" aria-label="When">
-              <button type="button" role="tab" aria-selected={mode === 'now'} disabled={!job.instant} onClick={() => setMode('now')}>Now</button>
-              <button type="button" role="tab" aria-selected={mode === 'scheduled'} disabled={!job.schedulable} onClick={() => setMode('scheduled')}>Schedule</button>
+            <h2 id="st-4"><span>4</span> {tr('s.when')}</h2>
+            <div className="sv-seg" role="tablist" aria-label={tr('s.when_4e97')}>
+              <button type="button" role="tab" aria-selected={mode === 'now'} disabled={!job.instant} onClick={() => setMode('now')}>{tr('s.now')}</button>
+              <button type="button" role="tab" aria-selected={mode === 'scheduled'} disabled={!job.schedulable} onClick={() => setMode('scheduled')}>{tr('s.schedule')}</button>
             </div>
             {mode === 'now' ? (
               e && <p className="small">{e.professionals > 0 ? `${e.professionals} professional${e.professionals > 1 ? 's' : ''} free now${e.etaMinutes ? ` · first arrival in about ${e.etaMinutes} min` : ''}.` : e.problem}</p>
             ) : !e ? <Skeleton height={80} /> : e.slots.length === 0 ? <p className="small">No free slots in the next 7 days{effectivePro ? ' for this professional' : ''}.</p> : (
               <>
                 <div className="sv-days">{days.map((d) => <button key={d} type="button" className={`sv-chipbtn${d === activeDay ? ' is-on' : ''}`} onClick={() => setDay(d)}>{d}</button>)}</div>
-                <div className="sv-slots" role="radiogroup" aria-label="Start time">
+                <div className="sv-slots" role="radiogroup" aria-label={tr('s.start_time')}>
                   {e.slots.filter((s) => s.day === activeDay).map((s) => (
                     <button key={s.start} type="button" role="radio" aria-checked={s.start === start} className={`sv-slot${s.start === start ? ' is-on' : ''}`} onClick={() => setStart(s.start)}>{s.label}</button>
                   ))}
@@ -206,10 +207,10 @@ export function ServiceBookPage() {
             )}
             {job.pricing === 'hourly' && (
               <div className="sv-hoursel">
-                <span>Hours</span>
-                <button type="button" aria-label="Fewer hours" disabled={hoursValue <= job.minHours} onClick={() => setHours(hoursValue - 1)}>−</button>
+                <span>{tr('help.hours')}</span>
+                <button type="button" aria-label={tr('s.fewer_hours')} disabled={hoursValue <= job.minHours} onClick={() => setHours(hoursValue - 1)}>−</button>
                 <strong aria-live="polite">{hoursValue}</strong>
-                <button type="button" aria-label="More hours" disabled={hoursValue >= 12} onClick={() => setHours(hoursValue + 1)}>+</button>
+                <button type="button" aria-label={tr('s.more_hours')} disabled={hoursValue >= 12} onClick={() => setHours(hoursValue + 1)}>+</button>
                 <span className="small sv-muted">min {job.minHours} · never billed beyond this unless you approve more</span>
               </div>
             )}
@@ -226,30 +227,30 @@ export function ServiceBookPage() {
           <Button disabled={!e.bookable || est.isFetching} onClick={() => setSummaryOpen(true)}>{e.bookable ? 'Review booking' : mode === 'scheduled' && !start && !e.problem ? 'Pick a time' : 'Unavailable'}</Button>
         </div>
       )}
-      {job && e && !e.bookable && e.problem && <p className="sv-note" role="status"><Icon name="alert" size={14} /> {e.problem}{e.problem.startsWith('No professional') && <> <Link to="/services/request">Tell Click what you need</Link>.</>}</p>}
+      {job && e && !e.bookable && e.problem && <p className="sv-note" role="status"><Icon name="alert" size={14} /> {e.problem}{e.problem.startsWith('No professional') && <> <Link to="/services/request">{tr('s.tell_click_what_you_need')}</Link>.</>}</p>}
       {est.isError && <ErrorState error={est.error} onRetry={() => est.refetch()} />}
 
-      <Sheet open={summaryOpen && !!e} onClose={() => setSummaryOpen(false)} label="Booking summary">
+      <Sheet open={summaryOpen && !!e} onClose={() => setSummaryOpen(false)} label={tr('s.booking_summary')}>
         {e && job && (
           <div className="sv-sheet">
-            <h2>Booking summary</h2>
+            <h2>{tr('s.booking_summary')}</h2>
             <dl className="sv-summary">
-              <dt>Service</dt><dd>{e.job.name}<span className="small sv-muted">{e.job.category}</span></dd>
-              <dt>Professional</dt><dd>{pro.data ? pro.data.name : `First available of ${e.professionals}`}</dd>
-              <dt>When</dt><dd>{mode === 'now' ? `Now${e.etaMinutes ? ` · about ${e.etaMinutes} min` : ''}` : e.slots.find((s) => s.start === start) ? `${e.slots.find((s) => s.start === start)!.day}, ${e.slots.find((s) => s.start === start)!.label}` : ''}</dd>
-              <dt>Where</dt><dd>{addresses.find((a) => a.id === addressId)?.line1}</dd>
-              {photos.length > 0 && <><dt>Photos</dt><dd>{photos.length} attached</dd></>}
-              <dt>Pricing</dt><dd>{e.priceLabel}{e.hours ? ` × ${e.hours} h` : ''}<span className="small sv-muted">{e.job.pricingLabel}</span></dd>
-              {e.agreed && <><dt>Service charge</dt><dd>{formatMoney(e.agreed)}</dd></>}
+              <dt>{tr('s.service')}</dt><dd>{e.job.name}<span className="small sv-muted">{e.job.category}</span></dd>
+              <dt>{tr('s.professional')}</dt><dd>{pro.data ? pro.data.name : `First available of ${e.professionals}`}</dd>
+              <dt>{tr('s.when_4e97')}</dt><dd>{mode === 'now' ? `Now${e.etaMinutes ? ` · about ${e.etaMinutes} min` : ''}` : e.slots.find((s) => s.start === start) ? `${e.slots.find((s) => s.start === start)!.day}, ${e.slots.find((s) => s.start === start)!.label}` : ''}</dd>
+              <dt>{tr('s.where')}</dt><dd>{addresses.find((a) => a.id === addressId)?.line1}</dd>
+              {photos.length > 0 && <><dt>{tr('s.photos')}</dt><dd>{photos.length} attached</dd></>}
+              <dt>{tr('s.pricing')}</dt><dd>{e.priceLabel}{e.hours ? ` × ${e.hours} h` : ''}<span className="small sv-muted">{e.job.pricingLabel}</span></dd>
+              {e.agreed && <><dt>{tr('s.service_charge')}</dt><dd>{formatMoney(e.agreed)}</dd></>}
               {e.offer && <><dt>{e.offer.title}</dt><dd>−{formatMoney(e.offer.discount)}</dd></>}
-              {e.tax && <><dt>Tax (18%)</dt><dd>{formatMoney(e.tax)}</dd></>}
-              {e.estimatedTotal && <><dt><strong>Estimated total</strong></dt><dd><strong>{formatMoney(e.estimatedTotal)}</strong></dd></>}
-              {e.inspectionFee && <><dt>Visit fee</dt><dd>{formatMoney(e.inspectionFee)}<span className="small sv-muted">only if you decline the quote</span></dd></>}
+              {e.tax && <><dt>{tr('s.tax_18')}</dt><dd>{formatMoney(e.tax)}</dd></>}
+              {e.estimatedTotal && <><dt><strong>{tr('s.estimated_total')}</strong></dt><dd><strong>{formatMoney(e.estimatedTotal)}</strong></dd></>}
+              {e.inspectionFee && <><dt>{tr('s.visit_fee')}</dt><dd>{formatMoney(e.inspectionFee)}<span className="small sv-muted">only if you decline the quote</span></dd></>}
             </dl>
             {e.additionalCharges.length > 0 && <p className="small sv-muted">Not included: {e.additionalCharges.join(' · ')}. Any extra needs your approval first.</p>}
             <p className="small"><Icon name="clock" size={13} /> {e.cancellation}</p>
-            <p className="small"><Icon name="wallet" size={13} /> You pay after the work is completed — Click. Wallet or cash. Nothing is charged now.</p>
-            <Button block loading={book.isPending} onClick={() => book.mutate()}>Confirm booking</Button>
+            <p className="small"><Icon name="wallet" size={13} /> {tr('s.you_pay_after_the_work_is_completed')}</p>
+            <Button block loading={book.isPending} onClick={() => book.mutate()}>{tr('s.confirm_booking')}</Button>
           </div>
         )}
       </Sheet>

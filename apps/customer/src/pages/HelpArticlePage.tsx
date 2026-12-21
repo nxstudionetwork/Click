@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -13,8 +14,8 @@ export function HelpArticlePage() {
   const q = useQuery({ queryKey: ['help', 'article', slug], queryFn: () => api.money.support.article(slug) });
   const [voted, setVoted] = useState<boolean | null>(null);
   const vote = useMutation({ mutationFn: (helpful: boolean) => api.money.support.feedback(slug, helpful), onSuccess: (r) => setVoted(r.helpful) });
-  if (q.isError) return <div className="mn-page"><MoneyHead title="Help" back="/help" /><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
-  if (!q.data) return <div className="mn-page"><MoneyHead title="Help" back="/help" /><Skeleton height={300} /></div>;
+  if (q.isError) return <div className="mn-page"><MoneyHead title={tr('s.help')} back="/help" /><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
+  if (!q.data) return <div className="mn-page"><MoneyHead title={tr('s.help')} back="/help" /><Skeleton height={300} /></div>;
   const a = q.data;
   return (
     <div className="mn-page">
@@ -30,21 +31,21 @@ export function HelpArticlePage() {
       <div className="mn-card mn-feedback">
         {voted === null ? (
           <>
-            <strong>Was this helpful?</strong>
+            <strong>{tr('s.was_this_helpful')}</strong>
             {status === 'authenticated' ? (
               <div className="mn-row2">
-                <button type="button" className="btn btn--outline btn--sm" disabled={vote.isPending} onClick={() => vote.mutate(true)}>Yes</button>
-                <button type="button" className="btn btn--outline btn--sm" disabled={vote.isPending} onClick={() => vote.mutate(false)}>No</button>
+                <button type="button" className="btn btn--outline btn--sm" disabled={vote.isPending} onClick={() => vote.mutate(true)}>{tr('s.yes')}</button>
+                <button type="button" className="btn btn--outline btn--sm" disabled={vote.isPending} onClick={() => vote.mutate(false)}>{tr('s.no')}</button>
               </div>
-            ) : <span className="small mn-muted">Sign in to rate this article.</span>}
+            ) : <span className="small mn-muted">{tr('s.sign_in_to_rate_this_article')}</span>}
           </>
-        ) : voted ? <span>Thanks for letting us know.</span> : (
-          <span>Sorry it didn’t help. <Link to={`/help/new?category=${a.category}&subject=${encodeURIComponent(a.title)}`} className="mn-link">Raise a request</Link> and we’ll sort it out.</span>
+        ) : voted ? <span>{tr('s.thanks_for_letting_us_know')}</span> : (
+          <span>{tr('s.sorry_it_didn_t_help')} <Link to={`/help/new?category=${a.category}&subject=${encodeURIComponent(a.title)}`} className="mn-link">{tr('s.raise_a_request')}</Link> and we’ll sort it out.</span>
         )}
       </div>
 
       {a.related.length > 0 && (
-        <Section title="Related" id="mn-related">
+        <Section title={tr('s.related')} id="mn-related">
           <ul className="mn-list">{a.related.map((r) => (
             <li key={r.slug}><Link to={`/help/articles/${r.slug}`} className="mn-row"><span className="mn-row__icon"><Icon name={iconFor(r.category)} size={18} /></span>
               <span className="mn-row__text"><strong>{r.title}</strong><span className="small mn-muted">{r.summary}</span></span><Icon name="right" size={16} /></Link></li>
@@ -52,7 +53,7 @@ export function HelpArticlePage() {
         </Section>
       )}
       <Link to={`/help/new?category=${a.category}`} className="mn-row mn-row--card"><span className="mn-row__icon"><Icon name="send" size={18} /></span>
-        <span className="mn-row__text"><strong>Contact support</strong><span className="small mn-muted">Your recent order or booking can be attached</span></span><Icon name="right" size={16} /></Link>
+        <span className="mn-row__text"><strong>{tr('wal.contact')}</strong><span className="small mn-muted">{tr('s.your_recent_order_or_booking_can_be')}</span></span><Icon name="right" size={16} /></Link>
     </div>
   );
 }

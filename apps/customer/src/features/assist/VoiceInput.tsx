@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { Button, Icon } from '../../components/ui';
@@ -70,7 +71,7 @@ export function VoiceInput({ onText, placeholder, listeningLabel = 'Listening…
       {note && <p className="voice__note">{note}</p>}
       <form className="voice__type" onSubmit={submit}>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={placeholder} aria-label={placeholder} maxLength={500} />
-        <Button type="submit" size="sm" disabled={!draft.trim() || busy} loading={busy} aria-label="Send"><Icon name="send" size={16} /></Button>
+        <Button type="submit" size="sm" disabled={!draft.trim() || busy} loading={busy} aria-label={tr('s.send')}><Icon name="send" size={16} /></Button>
       </form>
     </div>
   );

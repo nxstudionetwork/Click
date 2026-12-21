@@ -10,7 +10,7 @@ import { cartKey } from '../features/cart/useCart';
 import { isTerminal, PAYMENT_LABEL, progressFor, statusLabel, statusTone } from '../features/orders/status';
 import { ReturnSheet } from '../features/orders/ReturnSheet';
 import { api } from '../lib/api';
-import { useT } from '../i18n';
+import { useT, tr } from '../i18n';
 import { formatDateTime, formatMoney, formatTime } from '../lib/format';
 import { useState } from 'react';
 
@@ -118,7 +118,7 @@ export function OrderPage() {
           ) : (
             <>
               {eta && o.status !== 'delivered' && <p className="small"><strong>{eta}</strong>{retail && <span className="muted"> · {t('order.estimateNote')}</span>}</p>}
-              {o.checkout && o.checkout.orderCount > 1 && <p className="small muted">One of {o.checkout.orderCount} orders from checkout {o.checkout.number}. <Link to={`/checkout/done/${o.checkout.id}`} style={{ color: 'var(--c-theme-strong)' }}>See all</Link></p>}
+              {o.checkout && o.checkout.orderCount > 1 && <p className="small muted">One of {o.checkout.orderCount} orders from checkout {o.checkout.number}. <Link to={`/checkout/done/${o.checkout.id}`} style={{ color: 'var(--c-theme-strong)' }}>{tr('common.seeAll')}</Link></p>}
               <ol className="timeline">
                 {progress.map((s, i) => (
                   <li key={s} className={`${i <= currentIdx ? 'done' : ''} ${i === currentIdx ? 'current' : ''}`}>
@@ -145,20 +145,20 @@ export function OrderPage() {
         </section>
 
         {grocery && (
-          <section className="card card--pad stack" aria-label="Delivery details">
-            <h3>Delivery</h3>
-            <div className="spread small"><span>Method</span><strong>{grocery.deliveryModeLabel}</strong></div>
-            {grocery.slotStart && grocery.slotEnd && <div className="spread small"><span>Slot</span><strong>{day(grocery.slotStart)}, {formatTime(grocery.slotStart)} – {formatTime(grocery.slotEnd)}</strong></div>}
-            {grocery.distanceKm && <div className="spread small"><span>Distance from store</span><span>{grocery.distanceKm} km</span></div>}
-            <div className="spread small"><span>If an item is unavailable</span><span>{grocery.substitutionLabel}</span></div>
+          <section className="card card--pad stack" aria-label={tr('s.delivery_details')}>
+            <h3>{tr('s.delivery')}</h3>
+            <div className="spread small"><span>{tr('s.method')}</span><strong>{grocery.deliveryModeLabel}</strong></div>
+            {grocery.slotStart && grocery.slotEnd && <div className="spread small"><span>{tr('s.slot')}</span><strong>{day(grocery.slotStart)}, {formatTime(grocery.slotStart)} – {formatTime(grocery.slotEnd)}</strong></div>}
+            {grocery.distanceKm && <div className="spread small"><span>{tr('s.distance_from_store')}</span><span>{grocery.distanceKm} km</span></div>}
+            <div className="spread small"><span>{tr('s.if_an_item_is_unavailable')}</span><span>{grocery.substitutionLabel}</span></div>
             {grocery.substitutionNote && <p className="small muted">Your preference: “{grocery.substitutionNote}”</p>}
             {grocery.refund && <p className="small"><strong>Refund:</strong> {formatMoney(grocery.refund.amount, o.currency)} returned to your {grocery.refund.to}.</p>}
-            {o.status === 'cancelled' && !grocery.refund && o.payments[0]?.method === 'cash_on_delivery' && <p className="small muted">Nothing was charged for this order (cash on delivery).</p>}
-            <p className="small muted"><Icon name="clock" size={14} /> You’ll see each step as the store records it. Live rider tracking isn’t available yet.</p>
+            {o.status === 'cancelled' && !grocery.refund && o.payments[0]?.method === 'cash_on_delivery' && <p className="small muted">{tr('s.nothing_was_charged_for_this_order_c')}</p>}
+            <p className="small muted"><Icon name="clock" size={14} /> {tr('s.you_ll_see_each_step_as_the_store_re')}</p>
             {o.status !== 'cancelled' && (
               <div className="row small" style={{ flexWrap: 'wrap', gap: 12 }}>
-                <Link to="/food">Need dinner instead? Food</Link>
-                <Link to="/groceries/lists">Something else? Shopping list</Link>
+                <Link to="/food">{tr('s.need_dinner_instead_food')}</Link>
+                <Link to="/groceries/lists">{tr('s.something_else_shopping_list')}</Link>
               </div>
             )}
           </section>

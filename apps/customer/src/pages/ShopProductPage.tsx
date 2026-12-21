@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -26,7 +27,7 @@ export function ShopProductPage({ id }: { id: string }) {
 
   if (product.isError) {
     return product.error instanceof ApiError && product.error.status === 404
-      ? <EmptyState icon="alert" title="This product isn’t available" message="It may no longer be sold on Click." action={<Link to="/shopping" className="btn btn--outline">Back to Shop</Link>} />
+      ? <EmptyState icon="alert" title={tr('s.this_product_isn_t_available')} message={tr('s.it_may_no_longer_be_sold_on_click')} action={<Link to="/shopping" className="btn btn--outline">{tr('s.back_to_shop')}</Link>} />
       : <ErrorState error={product.error} onRetry={() => product.refetch()} />;
   }
   if (product.isPending) return <div className="spdp"><Skeleton height={360} radius={22} /><div className="stack"><Skeleton height={20} width="30%" /><Skeleton height={34} width="80%" /><Skeleton height={40} width="50%" /><Skeleton height={140} /></div></div>;
@@ -70,8 +71,8 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
   return (
     <div className="stack" data-theme="shopping">
       <BackBar fallback={p.categorySlug ? `/shopping/c/${p.categorySlug}` : '/shopping'}>
-        <nav className="row" aria-label="Breadcrumb" style={{ flexWrap: 'wrap', gap: 4 }}>
-          <Link to="/shopping">Shop</Link><span aria-hidden="true">›</span>
+        <nav className="row" aria-label={tr('s.breadcrumb')} style={{ flexWrap: 'wrap', gap: 4 }}>
+          <Link to="/shopping">{tr('nav.shop')}</Link><span aria-hidden="true">›</span>
           {p.categorySlug && <Link to={`/shopping/c/${p.categorySlug}`}>{p.category}</Link>}
         </nav>
       </BackBar>
@@ -83,7 +84,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
             {p.badges.length > 0 && <div className="pcard__badges">{p.badges.map((b) => <span key={b} className={`sbadge sbadge--${b}`}>{BADGE_LABEL[b]}</span>)}</div>}
           </div>
           {gallery.length > 1 && (
-            <div className="spdp__thumbs" role="tablist" aria-label="Product photos">
+            <div className="spdp__thumbs" role="tablist" aria-label={tr('s.product_photos')}>
               {gallery.map((g, i) => (
                 <button key={i} type="button" className="spdp__thumb" aria-current={i === img} aria-label={`Photo ${i + 1}`} onClick={() => setImg(i)}>
                   <ShopImage image={g} alt="" icon={p.categoryIcon} sizes="64px" />
@@ -91,7 +92,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
               ))}
             </div>
           )}
-          {!p.gallery.length && <p className="small muted">The seller hasn’t added photos yet.</p>}
+          {!p.gallery.length && <p className="small muted">{tr('s.the_seller_hasn_t_added_photos_yet')}</p>}
         </div>
 
         <div className="spdp__info">
@@ -102,7 +103,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
           </div>
           <div className="stack" style={{ gap: 4 }}>
             <Price p={{ ...shown, fromPrice: p.hasVariants && !variant && p.fromPrice }} size="page" />
-            <span className="small muted">Inclusive of item price. Tax and delivery are calculated at checkout.</span>
+            <span className="small muted">{tr('s.inclusive_of_item_price_tax_and_deli')}</span>
           </div>
           {p.deal && (
             <div className="spdp__deal" role="note">
@@ -123,22 +124,22 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
             </div>
           ))}
           {variant && !variant.inStock && <p className="badge badge--warning">{variant.label} is out of stock</p>}
-          {variant?.lowStock && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>Only a few left</p>}
-          {!p.hasVariants && p.lowStock && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>Only a few left</p>}
-          {!purchasable && !needsChoice && !p.hasVariants && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>Out of stock</p>}
+          {variant?.lowStock && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>{tr('s.only_a_few_left')}</p>}
+          {!p.hasVariants && p.lowStock && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>{tr('s.only_a_few_left')}</p>}
+          {!purchasable && !needsChoice && !p.hasVariants && <p className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>{tr('s.out_of_stock')}</p>}
 
           <div className="spdp__actions">
             {purchasable && <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(10, n)))} label={p.name} max={10} />}
-            <Button disabled={!purchasable} loading={isAdding} onClick={() => addToCart(p, action)}>Add to cart</Button>
-            <Button className="spdp__buy" disabled={!purchasable || isAdding} onClick={() => buyNow(p, action)}>Buy now</Button>
+            <Button disabled={!purchasable} loading={isAdding} onClick={() => addToCart(p, action)}>{tr('s.add_to_cart')}</Button>
+            <Button className="spdp__buy" disabled={!purchasable || isAdding} onClick={() => buyNow(p, action)}>{tr('s.buy_now')}</Button>
           </div>
           <label className="row small" style={{ gap: 8 }}>
             <input type="checkbox" checked={comparing} onChange={() => toggleCompare({ id: p.id, name: p.name, categorySlug: p.categorySlug })} style={{ accentColor: 'var(--c-theme-solid)' }} />
-            Add to compare
+            {tr('s.add_to_compare')}
           </label>
 
-          <section className="spdp__panel" aria-label="Delivery">
-            <h3>Delivery</h3>
+          <section className="spdp__panel" aria-label={tr('s.delivery')}>
+            <h3>{tr('s.delivery')}</h3>
             {p.delivery ? (
               <div className="stack" style={{ gap: 4 }}>
                 <span><strong>Estimated {deliveryWindow(p.delivery)}</strong>{addressLabel && <span className="muted small"> · to {addressLabel}</span>}</span>
@@ -147,16 +148,16 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
                   {p.delivery.freeAbove && Number(p.delivery.fee) > 0 && ` · free on orders from ${p.seller.name} above ${formatMoney(p.delivery.freeAbove)}`}</span>
               </div>
             ) : (
-              <p className="small">Choose your delivery address on <Link to="/" style={{ color: 'var(--c-theme-strong)', fontWeight: 600 }}>Home</Link> to see delivery dates and fees.</p>
+              <p className="small">{tr('s.choose_your_delivery_address_on')} <Link to="/" style={{ color: 'var(--c-theme-strong)', fontWeight: 600 }}>{tr('nav.home')}</Link> to see delivery dates and fees.</p>
             )}
           </section>
 
-          <section className="spdp__panel" aria-label="Sold by">
+          <section className="spdp__panel" aria-label={tr('cart.soldBy')}>
             <div className="seller">
               <span className="seller__mono" aria-hidden="true">{p.seller.name.slice(0, 2).toUpperCase()}</span>
               <div className="stack" style={{ gap: 2 }}>
-                <span className="small muted">Sold and shipped by</span>
-                <strong>{p.seller.name} {p.seller.isVerified && <span className="verified"><Icon name="shield" size={12} /> Verified seller</span>}</strong>
+                <span className="small muted">{tr('s.sold_and_shipped_by')}</span>
+                <strong>{p.seller.name} {p.seller.isVerified && <span className="verified"><Icon name="shield" size={12} /> {tr('s.verified_seller')}</span>}</strong>
                 <span className="small muted">{p.seller.city}{p.seller.rating ? ` · ${p.seller.rating.toFixed(1)}★ (${p.seller.ratingCount.toLocaleString('en-IN')})` : ''} · ships in {p.seller.dispatchDays} day{p.seller.dispatchDays === 1 ? '' : 's'}</span>
               </div>
             </div>
@@ -165,12 +166,12 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
                 note={p.seller.returnPolicy || undefined} />
               {p.policies.warranty && <Trust icon="shield" title={p.policies.warranty} />}
               <Trust icon="wallet" title={p.policies.codAvailable ? 'Cash on delivery available' : 'Prepaid only'} note={p.policies.codAvailable ? undefined : 'Pay with Click. Wallet'} />
-              <Trust icon="key" title="Secure payment" note="Click. Wallet or cash; prices are checked by Click. at checkout" />
+              <Trust icon="key" title={tr('s.secure_payment')} note="Click. Wallet or cash; prices are checked by Click. at checkout" />
             </div>
           </section>
 
           {p.offers.length > 0 && (
-            <section className="spdp__panel" aria-label="Offers">
+            <section className="spdp__panel" aria-label={tr('quick.offers')}>
               <h3>Offers from {p.seller.name}</h3>
               {p.offers.map((o) => (
                 <div key={o.id} className="row small" style={{ alignItems: 'flex-start' }}><Icon name="tag" size={16} />
@@ -180,15 +181,15 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
           )}
 
           {(p.highlights.length > 0 || p.description) && (
-            <section className="spdp__panel" aria-label="About this item">
-              <h3>About this item</h3>
+            <section className="spdp__panel" aria-label={tr('s.about_this_item')}>
+              <h3>{tr('s.about_this_item')}</h3>
               {p.highlights.length > 0 && <ul className="highlights">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
               {p.description && <p className="small">{p.description}</p>}
             </section>
           )}
           {p.specs.length > 0 && (
-            <section className="spdp__panel" aria-label="Specifications">
-              <h3>Specifications</h3>
+            <section className="spdp__panel" aria-label={tr('s.specifications')}>
+              <h3>{tr('s.specifications')}</h3>
               <table className="specs"><tbody>{p.specs.map((s) => <tr key={s.code}><th scope="row">{s.name}</th><td>{s.value}</td></tr>)}</tbody></table>
             </section>
           )}
@@ -197,16 +198,16 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
       </div>
 
       {p.boughtTogether.length > 0 && (
-        <section className="shop-sec"><SectionHead title="Frequently bought together" subtitle="Based on what customers ordered with this item." /><ProductRail products={p.boughtTogether} /></section>
+        <section className="shop-sec"><SectionHead title={tr('s.frequently_bought_together')} subtitle={tr('s.based_on_what_customers_ordered_with')} /><ProductRail products={p.boughtTogether} /></section>
       )}
       {p.similar.length > 0 && (
-        <section className="shop-sec"><SectionHead title="Similar products" link={p.categorySlug ? `/shopping/c/${p.categorySlug}` : null} /><ProductRail products={p.similar} /></section>
+        <section className="shop-sec"><SectionHead title={tr('s.similar_products')} link={p.categorySlug ? `/shopping/c/${p.categorySlug}` : null} /><ProductRail products={p.similar} /></section>
       )}
 
-      <div className="spdp__bar" role="region" aria-label="Buy">
+      <div className="spdp__bar" role="region" aria-label={tr('s.buy')}>
         <div className="spdp__bar-price"><strong>{formatMoney(shown.price)}</strong>{shown.referencePrice && <span className="small muted" style={{ textDecoration: 'line-through' }}>{formatMoney(shown.referencePrice)}</span>}</div>
         <Button disabled={!purchasable} loading={isAdding} onClick={() => addToCart(p, action)}>{needsChoice ? 'Choose options' : 'Add to cart'}</Button>
-        <Button className="spdp__buy" disabled={!purchasable || isAdding} onClick={() => buyNow(p, action)}>Buy now</Button>
+        <Button className="spdp__buy" disabled={!purchasable || isAdding} onClick={() => buyNow(p, action)}>{tr('s.buy_now')}</Button>
       </div>
       <CompareBar />
       {addedSheet}

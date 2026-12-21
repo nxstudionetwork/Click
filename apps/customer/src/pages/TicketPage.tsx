@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -36,11 +37,11 @@ export function TicketPage() {
   });
 
   if (t.isError) {
-    return <div className="mn-page"><MoneyHead title="Support request" back="/help" />{t.error instanceof ApiError && t.error.status === 404
-      ? <EmptyState icon="help" title="Request not found" action={<Link to="/help" className="btn btn--outline">Help & Support</Link>} />
+    return <div className="mn-page"><MoneyHead title={tr('s.support_request')} back="/help" />{t.error instanceof ApiError && t.error.status === 404
+      ? <EmptyState icon="help" title={tr('s.request_not_found')} action={<Link to="/help" className="btn btn--outline">{tr('quick.help')}</Link>} />
       : <ErrorState error={t.error} onRetry={() => t.refetch()} />}</div>;
   }
-  if (!t.data) return <div className="mn-page"><MoneyHead title="Support request" back="/help" /><Skeleton height={300} /></div>;
+  if (!t.data) return <div className="mn-page"><MoneyHead title={tr('s.support_request')} back="/help" /><Skeleton height={300} /></div>;
   const x = t.data;
   const closed = x.status === 'closed';
   const done = x.status === 'resolved' || closed;
@@ -56,41 +57,41 @@ export function TicketPage() {
     <div className="mn-page">
       <MoneyHead title={x.reference} back="/help/tickets" />
       {(location.state as { created?: boolean } | null)?.created && (
-        <div className="mn-banner mn-banner--ok" role="status"><Icon name="check" size={20} /><div><strong>Request sent</strong>
-          <p className="small">Replies from Click. Support appear here, and you’ll get a notification.</p></div></div>
+        <div className="mn-banner mn-banner--ok" role="status"><Icon name="check" size={20} /><div><strong>{tr('s.request_sent')}</strong>
+          <p className="small">{tr('s.replies_from_click_support_appear_he')}</p></div></div>
       )}
       <section className="mn-card mn-ticket">
         <div className="mn-ticket__top"><Pill tone={statusTone(x.status)}>{x.statusLabel}</Pill>{x.priority !== 'normal' && <Pill tone="pending">{x.priorityLabel}</Pill>}</div>
         <h2>{x.subject}</h2>
         <span className="small mn-muted"><Icon name={iconFor(x.category)} size={14} /> {x.categoryLabel}{x.issueType ? ` · ${x.issueType}` : ''} · opened {dateTimeOf(x.createdAt)}</span>
         {x.related && <Link to={x.related.link} className="mn-row mn-row--card"><span className="mn-row__icon"><Icon name="receipt" size={18} /></span>
-          <span className="mn-row__text"><strong>{x.related.label}</strong><span className="small mn-muted">Attached to this request</span></span><Icon name="right" size={16} /></Link>}
+          <span className="mn-row__text"><strong>{x.related.label}</strong><span className="small mn-muted">{tr('s.attached_to_this_request')}</span></span><Icon name="right" size={16} /></Link>}
       </section>
 
-      <ol className="mn-chat" aria-label="Conversation">
+      <ol className="mn-chat" aria-label={tr('s.conversation')}>
         <li className="mn-msg mn-msg--me"><p>{x.message}</p><span className="small mn-muted">You · {timeOf(x.createdAt)}</span></li>
         {msgs.data?.results.map((m) => <Message key={m.id} m={m} />)}
       </ol>
 
       {closed ? (
-        <div className="mn-card mn-center"><p className="mn-muted">This request is closed.</p>
-          <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate('reopen')}>Reopen request</Button></div>
+        <div className="mn-card mn-center"><p className="mn-muted">{tr('s.this_request_is_closed')}</p>
+          <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate('reopen')}>{tr('s.reopen_request')}</Button></div>
       ) : (
         <form className="mn-compose" onSubmit={(e) => { e.preventDefault(); if (!body.trim() && !file) return setErr('Write a message or attach a file.'); send.mutate(); }}>
-          {x.status === 'awaiting_customer' && <p className="small mn-warn">Click. Support is waiting for your reply.</p>}
-          <textarea rows={2} value={body} onChange={(e) => setBody(e.target.value.slice(0, 4000))} placeholder="Write a reply" aria-label="Reply" />
+          {x.status === 'awaiting_customer' && <p className="small mn-warn">{tr('s.click_support_is_waiting_for_your_re')}</p>}
+          <textarea rows={2} value={body} onChange={(e) => setBody(e.target.value.slice(0, 4000))} placeholder={tr('s.write_a_reply')} aria-label={tr('s.reply')} />
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
-          {file && <div className="mn-file"><Icon name="receipt" size={18} /><span className="truncate">{file.name}</span><button type="button" className="mn-link small" onClick={() => setFile(null)}>Remove</button></div>}
+          {file && <div className="mn-file"><Icon name="receipt" size={18} /><span className="truncate">{file.name}</span><button type="button" className="mn-link small" onClick={() => setFile(null)}>{tr('s.remove')}</button></div>}
           {err && <p className="mn-error small" role="alert">{err}</p>}
           <div className="mn-row2">
-            <button type="button" className="btn btn--outline btn--sm" onClick={() => fileRef.current?.click()} aria-label="Attach a file"><Icon name="camera" size={16} /> Attach</button>
-            <Button type="submit" size="sm" loading={send.isPending}><Icon name="send" size={16} /> Send</Button>
+            <button type="button" className="btn btn--outline btn--sm" onClick={() => fileRef.current?.click()} aria-label={tr('s.attach_a_file')}><Icon name="camera" size={16} /> {tr('s.attach')}</button>
+            <Button type="submit" size="sm" loading={send.isPending}><Icon name="send" size={16} /> {tr('s.send')}</Button>
           </div>
         </form>
       )}
       <div className="mn-row2">
-        {done && !closed && <Button variant="secondary" loading={act.isPending && act.variables === 'reopen'} onClick={() => act.mutate('reopen')}>Still a problem? Reopen</Button>}
-        {!closed && <button type="button" className="mn-link small" onClick={async () => { if (await confirm({ title: 'Close this request?', message: 'You can reopen it later if you need to.', confirmLabel: 'Close request' })) act.mutate('close'); }}>Close request</button>}
+        {done && !closed && <Button variant="secondary" loading={act.isPending && act.variables === 'reopen'} onClick={() => act.mutate('reopen')}>{tr('s.still_a_problem_reopen')}</Button>}
+        {!closed && <button type="button" className="mn-link small" onClick={async () => { if (await confirm({ title: 'Close this request?', message: 'You can reopen it later if you need to.', confirmLabel: 'Close request' })) act.mutate('close'); }}>{tr('s.close_request')}</button>}
       </div>
     </div>
   );
@@ -131,9 +132,9 @@ export function TicketsPage() {
   const rows = list.data?.pages.flatMap((p) => p.results) ?? [];
   return (
     <div className="mn-page">
-      <MoneyHead title="My support requests" back="/help" action={<Link to="/help/new" className="mn-head__home" aria-label="New request"><Icon name="plus" size={20} /></Link>} />
+      <MoneyHead title={tr('hp.mine')} back="/help" action={<Link to="/help/new" className="mn-head__home" aria-label={tr('s.new_request')}><Icon name="plus" size={20} /></Link>} />
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={260} /> : rows.length === 0 ? (
-        <EmptyState icon="help" title="No requests yet" message="When you contact Click. Support, your requests and replies appear here." action={<Link to="/help/new" className="btn btn--primary">Contact support</Link>} />
+        <EmptyState icon="help" title={tr('s.no_requests_yet')} message={tr('s.when_you_contact_click_support_your')} action={<Link to="/help/new" className="btn btn--primary">{tr('wal.contact')}</Link>} />
       ) : (
         <>
           <ul className="mn-list">{rows.map((t) => (
@@ -142,7 +143,7 @@ export function TicketsPage() {
                 <span className="small mn-muted truncate">{t.reference}{t.related ? ` · ${t.related.label}` : ''} · {dateOf(t.lastUpdate)}</span></span>
               <Pill tone={statusTone(t.status)}>{t.statusLabel}</Pill></Link></li>
           ))}</ul>
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{tr('notif.loadMore')}</Button>}
         </>
       )}
     </div>

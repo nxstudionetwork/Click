@@ -93,6 +93,7 @@
 .bd-attach { display: inline-flex; align-items: center; gap: 4px; color: var(--bd-cyan-text); }
 .bd-avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; background: var(--bd-grad); margin-top: 2px; }
 .bd-avatar--live { animation: bd-pulse 1.4s ease-in-out infinite; }
+.bd-avatar--mark { background: none; width: 30px; height: 30px; }
 @keyframes bd-pulse { 50% { box-shadow: 0 0 0 8px rgb(34 211 238 / 0%), 0 0 24px rgb(34 211 238 / 60%); } }
 .bd-msg__body { display: flex; flex-direction: column; gap: 12px; min-width: 0; flex: 1; }
 .bd-msg__body > p { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -208,19 +209,28 @@
 
 /* ---- Buddy mark (header, chooser, Buddy, GO) ---- */
 .buddy-mark { display: block; flex: none; overflow: visible; }
-.buddy-mark__ring { stroke: rgb(255 255 255 / 55%); }
+.buddy-mark__ring { stroke: rgb(255 255 255 / 24%); }
 :root[data-appearance='dark'] .buddy-mark__ring { stroke: rgb(255 255 255 / 30%); }
-.buddy-mark__glow { transform-origin: 24px 24px; animation: bm-breathe 3.2s ease-in-out infinite; }
-.buddy-mark__eyes { transform-origin: 24px 22.7px; animation: bm-blink 5.5s infinite; }
-.buddy-mark__spark { transform-origin: 38.5px 11.4px; animation: bm-twinkle 2.6s ease-in-out infinite; }
-.buddy-mark--listening .buddy-mark__glow { animation-duration: 1.1s; opacity: .45; }
-.buddy-mark--listening .buddy-mark__smile { d: path('M19 29.6c2.9 3.6 7.1 3.6 10 0'); }
+.buddy-mark__glow { transform-origin: 24px 25px; animation: bm-breathe 3.2s ease-in-out infinite; }
+.buddy-mark__body { transform-origin: 24px 44px; animation: bm-float 4.2s ease-in-out infinite; }
+.buddy-mark__shadow { transform-origin: 24px 45.2px; animation: bm-shadow 4.2s ease-in-out infinite; }
+.buddy-mark__eyes { transform-origin: 24px 24.8px; animation: bm-blink 5.5s infinite; }
+.buddy-mark__spark { transform-origin: 24px 4.4px; animation: bm-twinkle 2.6s ease-in-out infinite; }
+.buddy-mark--listening .buddy-mark__glow { animation-duration: 1.1s; }
+.buddy-mark--listening .buddy-mark__spark { animation-duration: 0.9s; }
+.buddy-mark--listening .buddy-mark__smile { d: path('M20.6 34.2c2 2.4 4.8 2.4 6.8 0'); }
 .buddy-mark--thinking .buddy-mark__eyes { animation: bm-look 1.4s ease-in-out infinite; }
-@keyframes bm-breathe { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
+.buddy-mark--thinking .buddy-mark__body { animation-duration: 1.8s; }
+/* Hover lift where the mark sits inside a button or link */
+:is(a, button):hover > .buddy-mark .buddy-mark__body, :is(a, button):hover .buddy-mark .buddy-mark__body { animation: bm-hop 0.6s var(--ease, ease) both; }
+@keyframes bm-breathe { 0%, 100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.05); opacity: 1; } }
+@keyframes bm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.3px); } }
+@keyframes bm-shadow { 0%, 100% { transform: scaleX(1); opacity: .22; } 50% { transform: scaleX(.86); opacity: .14; } }
+@keyframes bm-hop { 0% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-2.6px) rotate(-5deg); } 100% { transform: translateY(0) rotate(0); } }
 @keyframes bm-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
-@keyframes bm-twinkle { 0%, 100% { transform: scale(.7) rotate(0deg); opacity: .7; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+@keyframes bm-twinkle { 0%, 100% { transform: scale(.8); opacity: .8; } 50% { transform: scale(1.15); opacity: 1; } }
 @keyframes bm-look { 0%, 100% { transform: translateX(-1.4px); } 50% { transform: translateX(1.4px); } }
-@media (prefers-reduced-motion: reduce) { .buddy-mark__glow, .buddy-mark__eyes, .buddy-mark__spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .buddy-mark__glow, .buddy-mark__eyes, .buddy-mark__spark, .buddy-mark__body, .buddy-mark__shadow { animation: none !important; } }
 
 /* ---- Buddy chooser: slides up from the bottom and covers the screen ---- */
 .sheet-backdrop:has(.bd-choose) { align-items: flex-end; }

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { ReactNode } from 'react';
 import type { ParcelDetail, ParcelStatus, ParcelSummary } from '@click/api';
 import { Icon, type IconName } from '../../components/ui';
@@ -34,10 +35,10 @@ export function RouteLine({ from, to, stops = 0 }: { from: string; to: string; s
   return (
     <div className="pc-routeline">
       <span className="pc-routeline__pt pc-routeline__pt--a" aria-hidden="true" />
-      <span className="pc-routeline__txt"><span className="small muted">From</span><strong>{from}</strong></span>
+      <span className="pc-routeline__txt"><span className="small muted">{tr('s.from')}</span><strong>{from}</strong></span>
       {stops > 0 && <span className="pc-routeline__stops small">+{stops} stop{stops > 1 ? 's' : ''}</span>}
       <span className="pc-routeline__pt pc-routeline__pt--b" aria-hidden="true" />
-      <span className="pc-routeline__txt"><span className="small muted">To</span><strong>{to}</strong></span>
+      <span className="pc-routeline__txt"><span className="small muted">{tr('s.to')}</span><strong>{to}</strong></span>
     </div>
   );
 }

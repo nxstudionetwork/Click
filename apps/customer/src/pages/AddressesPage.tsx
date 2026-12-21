@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../auth/AuthProvider';
@@ -20,24 +21,24 @@ export function AddressesPage() {
 
   return (
     <div className="stack">
-      <h1>Addresses</h1>
+      <h1>{tr('s.addresses')}</h1>
 
       <section className="card card--pad stack">
-        <div className="spread"><h3>Saved addresses</h3>{!adding && <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>+ Add</Button>}</div>
+        <div className="spread"><h3>{tr('s.saved_addresses')}</h3>{!adding && <Button variant="ghost" size="sm" onClick={() => setAdding(true)}>+ Add</Button>}</div>
         {adding && <AddressForm defaultName={user?.fullName} onSaved={() => setAdding(false)} onCancel={() => setAdding(false)} />}
         {addresses.isError ? <ErrorState error={addresses.error} onRetry={() => addresses.refetch()} />
           : addresses.isPending ? <Skeleton height={64} />
-          : addresses.data.length === 0 && !adding ? <p className="muted small">No saved addresses yet.</p>
+          : addresses.data.length === 0 && !adding ? <p className="muted small">{tr('s.no_saved_addresses_yet')}</p>
           : addresses.data.map((a) => (
             <div key={a.id} className="spread" style={{ borderTop: '1px solid var(--c-line)', paddingTop: 12 }}>
               <div>
-                <strong style={{ textTransform: 'capitalize' }}>{a.label}</strong> {a.isDefault && <span className="badge badge--accent">Default</span>}
+                <strong style={{ textTransform: 'capitalize' }}>{a.label}</strong> {a.isDefault && <span className="badge badge--accent">{tr('s.default')}</span>}
                 <div className="small">{a.recipientName} · {a.phone}</div>
                 <div className="muted small">{[a.line1, a.line2, a.landmark, a.city, a.postalCode].filter(Boolean).join(', ')}</div>
               </div>
               <div className="row">
-                {!a.isDefault && <Button variant="ghost" size="sm" onClick={() => makeDefault.mutate(a.id)}>Make default</Button>}
-                <Button variant="ghost" size="sm" onClick={() => window.confirm('Delete this address?') && remove.mutate(a.id)}>Delete</Button>
+                {!a.isDefault && <Button variant="ghost" size="sm" onClick={() => makeDefault.mutate(a.id)}>{tr('s.make_default')}</Button>}
+                <Button variant="ghost" size="sm" onClick={() => window.confirm('Delete this address?') && remove.mutate(a.id)}>{tr('s.delete')}</Button>
               </div>
             </div>
           ))}

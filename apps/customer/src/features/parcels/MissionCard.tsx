@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -34,11 +35,11 @@ function ContactFields({ who, value, onChange, alt = false, prefix }: {
       <label className="pc-field"><span>{who} phone</span>
         <input id={`${prefix}-phone`} value={value.phone} inputMode="tel" autoComplete="tel" maxLength={20} aria-invalid={bad}
           onChange={(e) => onChange({ ...value, phone: e.target.value })} placeholder="+91 98765 43210" />
-        {bad && <em className="pc-err">Enter a valid phone number</em>}</label>
-      {alt && <label className="pc-field"><span>Alternate contact (optional)</span>
+        {bad && <em className="pc-err">{tr('s.enter_a_valid_phone_number')}</em>}</label>
+      {alt && <label className="pc-field"><span>{tr('s.alternate_contact_optional')}</span>
         <input value={value.altPhone} inputMode="tel" maxLength={20} onChange={(e) => onChange({ ...value, altPhone: e.target.value })} /></label>}
-      <label className="pc-field pc-field--wide"><span>Instructions (optional)</span>
-        <input value={value.instructions} maxLength={200} placeholder="Gate, floor, when they're available…" onChange={(e) => onChange({ ...value, instructions: e.target.value })} /></label>
+      <label className="pc-field pc-field--wide"><span>{tr('s.instructions_optional')}</span>
+        <input value={value.instructions} maxLength={200} placeholder={tr('s.gate_floor_when_they_re_available')} onChange={(e) => onChange({ ...value, instructions: e.target.value })} /></label>
     </div>
   );
 }
@@ -110,8 +111,8 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
   return (
     <section className="pc-mission" aria-labelledby="pc-mission-h">
       <header className="pc-mission__head">
-        <h2 id="pc-mission-h">Plan a delivery</h2>
-        <div className="pc-modes" role="tablist" aria-label="Delivery type">
+        <h2 id="pc-mission-h">{tr('s.plan_a_delivery')}</h2>
+        <div className="pc-modes" role="tablist" aria-label={tr('s.delivery_type')}>
           {MODES.map((m) => (
             <button key={m.id} role="tab" type="button" aria-selected={d.mode === m.id} className="pc-mode" onClick={() => d.setMode(m.id)}>
               <Icon name={m.icon} size={18} /><strong>{m.label}</strong><span>{m.hint}</span>
@@ -124,24 +125,24 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
       <div className="pc-step">
         <span className="pc-step__n" aria-hidden="true">1</span>
         <div className="pc-step__body">
-          <h3>Pickup &amp; drop</h3>
+          <h3>{tr('s.pickup_amp_drop')}</h3>
           <div className="pc-route">
             {d.mode === 'store_pickup' ? (
               d.store ? (
                 <button type="button" className="pc-stop pc-stop--pickup" onClick={() => d.setStore(null)} aria-label={`Store: ${d.store.name}. Change`}>
                   <span className="pc-stop__dot" aria-hidden="true" />
-                  <span className="pc-stop__text"><span className="pc-kicker">Pickup · store</span><strong>{d.store.name}</strong><span className="small muted">Location from the store’s Click. listing</span></span>
+                  <span className="pc-stop__text"><span className="pc-kicker">Pickup · store</span><strong>{d.store.name}</strong><span className="small muted">{tr('s.location_from_the_store_s_click_list')}</span></span>
                   <Icon name="edit" size={16} />
                 </button>
               ) : (
                 <div className="pc-storepick">
                   <span className="pc-kicker">Pickup · choose the store</span>
-                  <input value={storeQ} onChange={(e) => setStoreQ(e.target.value)} placeholder="Search stores on Click." aria-label="Search stores" />
+                  <input value={storeQ} onChange={(e) => setStoreQ(e.target.value)} placeholder={tr('s.search_stores_on_click')} aria-label={tr('s.search_stores')} />
                   <div className="pc-storepick__list">
                     {(stores.data?.results ?? []).slice(0, 6).map((s) => (
                       <button key={s.id} type="button" className="chip" onClick={() => d.setStore({ id: s.id, name: s.name })}>{s.name}</button>
                     ))}
-                    {stores.data && stores.data.results.length === 0 && <span className="small muted">No store matches.</span>}
+                    {stores.data && stores.data.results.length === 0 && <span className="small muted">{tr('s.no_store_matches')}</span>}
                   </div>
                 </div>
               )
@@ -170,7 +171,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
           {q && <p className="small muted">About {q.distanceKm} km{q.stops ? ` with ${q.stops} stop${q.stops > 1 ? 's' : ''}` : ''} · estimated from straight-line distance (no road routing yet)</p>}
 
           {d.mode === 'send' && recipients.length > 0 && (
-            <div className="pc-recips" aria-label="Saved recipients">
+            <div className="pc-recips" aria-label={tr('s.saved_recipients')}>
               {recipients.slice(0, 6).map((r) => <button key={r.id} type="button" className="chip" onClick={() => d.applyRecipient(r)}><Icon name="user" size={14} /> {r.label || r.name}</button>)}
             </div>
           )}
@@ -182,15 +183,15 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
             </details>
           )}
           {d.mode === 'store_pickup' && (
-            <label className="pc-field pc-field--wide"><span>Order / bill reference at the store</span>
+            <label className="pc-field pc-field--wide"><span>{tr('s.order_bill_reference_at_the_store')}</span>
               <input value={d.storeReference} maxLength={80} onChange={(e) => d.setStoreReference(e.target.value)} placeholder="e.g. Bill #4521 · paid at the counter" />
-              <em className="small muted">Click. collects an item you’ve already arranged with the store. Paying the store for the item isn’t part of this booking.</em>
+              <em className="small muted">{tr('s.click_collects_an_item_you_ve_alread')}</em>
             </label>
           )}
           {d.mode === 'send' ? (
             <>
               <ContactFields who="Recipient" prefix="pc-recipient" value={d.recipient} onChange={d.setRecipient} alt />
-              <label className="pc-check"><input type="checkbox" checked={saveRecipient} onChange={(e) => setSaveRecipient(e.target.checked)} /> Save this recipient</label>
+              <label className="pc-check"><input type="checkbox" checked={saveRecipient} onChange={(e) => setSaveRecipient(e.target.checked)} /> {tr('s.save_this_recipient')}</label>
             </>
           ) : (
             <details className="pc-me"><summary>Delivered to: {d.recipient.name || 'you'}{d.recipient.phone ? ` · ${d.recipient.phone}` : ''}</summary>
@@ -203,16 +204,16 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
       <div className="pc-step">
         <span className="pc-step__n" aria-hidden="true">2</span>
         <div className="pc-step__body">
-          <h3>What’s inside?</h3>
-          <div className="pc-cats" role="radiogroup" aria-label="Contents">
+          <h3>{tr('s.what_s_inside')}</h3>
+          <div className="pc-cats" role="radiogroup" aria-label={tr('s.contents')}>
             {options?.categories.map((c) => (
               <button key={c.code} type="button" role="radio" aria-checked={d.pkg.category === c.code} disabled={!c.allowed}
                 className={`pc-cat${c.allowed ? '' : ' is-off'}`} onClick={() => d.setPkg((p) => ({ ...p, category: c.code }))} title={c.note || undefined}>
-                <Icon name={(c.icon as never) || 'parcel'} size={18} /><span>{c.label}</span>{!c.allowed && <em>Not accepted</em>}
+                <Icon name={(c.icon as never) || 'parcel'} size={18} /><span>{c.label}</span>{!c.allowed && <em>{tr('s.not_accepted')}</em>}
               </button>
             ))}
           </div>
-          <div className="pc-sizes" role="radiogroup" aria-label="Package size">
+          <div className="pc-sizes" role="radiogroup" aria-label={tr('s.package_size')}>
             {options?.sizes.map((s) => (
               <button key={s.code} type="button" role="radio" aria-checked={d.pkg.size === s.code} className="pc-size" onClick={() => d.setPkg((p) => ({ ...p, size: s.code }))}>
                 <span className={`pc-size__box pc-size__box--${s.code}`} aria-hidden="true" />
@@ -221,10 +222,10 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
             ))}
           </div>
           <div className="pc-weight">
-            <span className="small">Approximate weight</span>
+            <span className="small">{tr('s.approximate_weight')}</span>
             <div className="pc-chips">
               {WEIGHTS.map((w) => <button key={w} type="button" className="chip" aria-pressed={d.pkg.weightKg === w} onClick={() => d.setPkg((p) => ({ ...p, weightKg: w }))}>{Number(w) < 1 ? '< 1' : `≤ ${w}`} kg</button>)}
-              <label className="pc-inline"><span className="sr-only">Weight in kg</span>
+              <label className="pc-inline"><span className="sr-only">{tr('s.weight_in_kg')}</span>
                 <input type="number" min={0.1} step={0.1} max={5000} inputMode="decimal" value={d.pkg.weightKg ?? ''} placeholder="kg"
                   onChange={(e) => d.setPkg((p) => ({ ...p, weightKg: e.target.value }))} /> kg</label>
             </div>
@@ -240,20 +241,20 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
             </div>
           </details>
           {options?.categories.find((c) => c.code === d.pkg.category)?.requiresValue && (
-            <label className="pc-field"><span>Item value (₹), needed for this kind of item</span>
+            <label className="pc-field"><span>{tr('s.item_value_needed_for_this_kind_of_i')}</span>
               <input type="number" min={1} inputMode="decimal" value={d.pkg.declaredValue ?? ''} onChange={(e) => d.setPkg((p) => ({ ...p, declaredValue: e.target.value || null }))} /></label>
           )}
-          <label className="pc-field pc-field--wide"><span>Notes for the partner (optional)</span>
-            <input value={d.pkg.notes ?? ''} maxLength={300} onChange={(e) => d.setPkg((p) => ({ ...p, notes: e.target.value }))} placeholder="Fragile, keep upright…" /></label>
+          <label className="pc-field pc-field--wide"><span>{tr('s.notes_for_the_partner_optional')}</span>
+            <input value={d.pkg.notes ?? ''} maxLength={300} onChange={(e) => d.setPkg((p) => ({ ...p, notes: e.target.value }))} placeholder={tr('s.fragile_keep_upright')} /></label>
           {q?.packageProblem && d.pkgReady && <p className="pc-err" role="alert">{q.packageProblem}</p>}
           {options && options.rules.length > 0 && (
             <div className="pc-rules">
-              <strong className="small">Package rules</strong>
+              <strong className="small">{tr('s.package_rules')}</strong>
               <ul>{options.rules.filter((r) => r.kind === 'rule').map((r) => <li key={r.text} className="small">{r.text}</li>)}</ul>
-              <strong className="small">Not accepted</strong>
+              <strong className="small">{tr('s.not_accepted')}</strong>
               <ul className="pc-rules__no">{options.rules.filter((r) => r.kind === 'prohibited').map((r) => <li key={r.text} className="small">{r.text}</li>)}</ul>
               <label className="pc-check"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
-                I’ve declared the contents correctly and the package follows these rules.</label>
+                {tr('s.i_ve_declared_the_contents_correctly')}</label>
             </div>
           )}
         </div>
@@ -263,12 +264,12 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
       <div className="pc-step">
         <span className="pc-step__n" aria-hidden="true">3</span>
         <div className="pc-step__body">
-          <h3>Delivery type &amp; vehicle</h3>
-          {!d.placeReady ? <p className="small muted">Choose the pickup and drop to see what’s available.</p>
+          <h3>{tr('s.delivery_type_amp_vehicle')}</h3>
+          {!d.placeReady ? <p className="small muted">{tr('s.choose_the_pickup_and_drop_to_see_wh')}</p>
             : d.quote.isError ? <p className="pc-err" role="alert">{d.quote.error instanceof ApiError ? d.quote.error.message : 'Couldn’t get prices. Check your connection.'}</p>
             : !q ? <p className="small muted">Checking what’s available…</p> : (
               <>
-                <div className="pc-services" role="radiogroup" aria-label="Delivery type">
+                <div className="pc-services" role="radiogroup" aria-label={tr('s.delivery_type')}>
                   {q.services.map((s) => (
                     <button key={s.code} type="button" role="radio" aria-checked={(d.service || q.service) === s.code} disabled={!s.available}
                       className={`pc-svc pc-svc--${s.code}${s.available ? '' : ' is-off'}`} onClick={() => { d.setService(s.code); if (s.code !== 'scheduled') d.setScheduledFor(null); }}>
@@ -278,13 +279,13 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
                   ))}
                 </div>
                 {svc?.code === 'scheduled' && (svc.slots?.length ?? 0) > 0 && (
-                  <label className="pc-field"><span>Pickup time</span>
+                  <label className="pc-field"><span>{tr('s.pickup_time')}</span>
                     <select value={d.scheduledFor ?? ''} onChange={(e) => d.setScheduledFor(e.target.value || null)}>
-                      <option value="">Choose a time</option>
+                      <option value="">{tr('s.choose_a_time')}</option>
                       {svc.slots!.map((s) => <option key={s.start} value={s.start}>{s.label}</option>)}
                     </select></label>
                 )}
-                <div className="pc-vehicles" role="radiogroup" aria-label="Vehicle">
+                <div className="pc-vehicles" role="radiogroup" aria-label={tr('s.vehicle')}>
                   {q.vehicles.map((v) => (
                     <button key={v.code} type="button" role="radio" aria-checked={d.vehicle === v.code} disabled={!v.available || !v.fare}
                       className={`pc-veh${v.available && v.fare ? '' : ' is-off'}`} onClick={() => d.setVehicle(v.code)}>
@@ -306,15 +307,15 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
         <div className="pc-estimate" aria-live="polite">
           <div className="pc-estimate__head"><span className="pc-kicker">Estimated · confirmed when you book</span><strong>{formatMoney(veh.fare.total)}</strong></div>
           <dl className="pc-bill">
-            <div><dt>Base fare</dt><dd>{formatMoney(veh.fare.base)}</dd></div>
+            <div><dt>{tr('s.base_fare')}</dt><dd>{formatMoney(veh.fare.base)}</dd></div>
             <div><dt>Distance ({q?.distanceKm} km)</dt><dd>{formatMoney(veh.fare.distance)}</dd></div>
             {Number(veh.fare.service) !== 0 && <div><dt>{svc?.name} service</dt><dd>{Number(veh.fare.service) < 0 ? '−' : ''}{formatMoney(Math.abs(Number(veh.fare.service)))}</dd></div>}
-            {Number(veh.fare.stops) > 0 && <div><dt>Extra stops</dt><dd>{formatMoney(veh.fare.stops)}</dd></div>}
-            <div><dt>Taxes</dt><dd>{formatMoney(veh.fare.tax)}</dd></div>
-            {Number(veh.fare.discount) > 0 && <div><dt>Offer</dt><dd>−{formatMoney(veh.fare.discount)}</dd></div>}
+            {Number(veh.fare.stops) > 0 && <div><dt>{tr('s.extra_stops')}</dt><dd>{formatMoney(veh.fare.stops)}</dd></div>}
+            <div><dt>{tr('cart.taxes')}</dt><dd>{formatMoney(veh.fare.tax)}</dd></div>
+            {Number(veh.fare.discount) > 0 && <div><dt>{tr('s.offer')}</dt><dd>−{formatMoney(veh.fare.discount)}</dd></div>}
           </dl>
           {veh.window && <p className="small">{veh.window}</p>}
-          <Button block disabled={!ready} onClick={() => (status === 'authenticated' ? setReview(true) : navigate('/login?next=/parcels'))}>Review &amp; continue to payment</Button>
+          <Button block disabled={!ready} onClick={() => (status === 'authenticated' ? setReview(true) : navigate('/login?next=/parcels'))}>{tr('s.review_amp_continue_to_payment')}</Button>
           {!ready && <p className="small muted">{q?.packageProblem ? q.packageProblem : !contactsOk ? 'Add names and valid phone numbers.' : !confirmed ? 'Confirm the package rules.' : needsTime ? 'Choose a pickup time.' : ''}</p>}
         </div>
       )}
@@ -324,7 +325,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
         onSelect={(p) => picker !== null && setTarget(picker, p)}
         onPickOnMap={() => { if (picker !== null) setMapPick({ target: picker, point: null }); }} />
 
-      <Sheet open={!!mapPick} onClose={() => { setMapPick(null); setPicker(null); }} label="Pick on map">
+      <Sheet open={!!mapPick} onClose={() => { setMapPick(null); setPicker(null); }} label={tr('s.pick_on_map')}>
         {mapPick && (
           <div className="pc-mapsheet">
             <h2>Tap the map to set the {mapPick.target === 'pickup' ? 'pickup' : mapPick.target === 'drop' ? 'drop' : 'stop'}</h2>
@@ -334,33 +335,33 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
                 center={d.mine} onPick={(p) => setMapPick({ ...mapPick, point: p })} />
             </Suspense>
             <Button block disabled={!mapPick.point} onClick={() => mapPick.point && setTarget(mapPick.target, {
-              label: 'Pinned location', address: `${mapPick.point.lat.toFixed(5)}, ${mapPick.point.lng.toFixed(5)}`, ...mapPick.point })}>Use this spot</Button>
+              label: 'Pinned location', address: `${mapPick.point.lat.toFixed(5)}, ${mapPick.point.lng.toFixed(5)}`, ...mapPick.point })}>{tr('s.use_this_spot')}</Button>
           </div>
         )}
       </Sheet>
 
-      <Sheet open={review && !!veh} onClose={() => setReview(false)} label="Parcel summary">
+      <Sheet open={review && !!veh} onClose={() => setReview(false)} label={tr('s.parcel_summary')}>
         {veh?.fare && q && (
           <div className="pc-review">
-            <h2>Parcel summary</h2>
+            <h2>{tr('s.parcel_summary')}</h2>
             <dl className="pc-sum">
-              <div><dt>From</dt><dd>{d.mode === 'store_pickup' ? d.store?.name : d.pickup?.label}<span className="small muted">{d.mode === 'store_pickup' ? d.storeReference : d.sender.name}</span></dd></div>
+              <div><dt>{tr('s.from')}</dt><dd>{d.mode === 'store_pickup' ? d.store?.name : d.pickup?.label}<span className="small muted">{d.mode === 'store_pickup' ? d.storeReference : d.sender.name}</span></dd></div>
               {d.stops.map((s, i) => <div key={i}><dt>Stop {i + 1}</dt><dd>{s.label}</dd></div>)}
-              <div><dt>To</dt><dd>{d.drop?.label}<span className="small muted">{d.recipient.name} · ••••• {d.recipient.phone.replace(/\D/g, '').slice(-4)}</span></dd></div>
-              <div><dt>Package</dt><dd>{options?.categories.find((c) => c.code === d.pkg.category)?.label} · {d.pkg.size} · {d.pkg.weightKg} kg</dd></div>
-              <div><dt>Service</dt><dd>{svc?.name}<span className="small muted">{veh.window}</span></dd></div>
-              <div><dt>Vehicle</dt><dd>{veh.name}</dd></div>
-              <div><dt>Price</dt><dd><strong>{formatMoney(veh.fare.total)}</strong><span className="small muted">Estimated; the server confirms it when you book</span></dd></div>
+              <div><dt>{tr('s.to')}</dt><dd>{d.drop?.label}<span className="small muted">{d.recipient.name} · ••••• {d.recipient.phone.replace(/\D/g, '').slice(-4)}</span></dd></div>
+              <div><dt>{tr('s.package')}</dt><dd>{options?.categories.find((c) => c.code === d.pkg.category)?.label} · {d.pkg.size} · {d.pkg.weightKg} kg</dd></div>
+              <div><dt>{tr('s.service')}</dt><dd>{svc?.name}<span className="small muted">{veh.window}</span></dd></div>
+              <div><dt>{tr('s.vehicle')}</dt><dd>{veh.name}</dd></div>
+              <div><dt>{tr('s.price')}</dt><dd><strong>{formatMoney(veh.fare.total)}</strong><span className="small muted">{tr('s.estimated_the_server_confirms_it_whe')}</span></dd></div>
             </dl>
-            <fieldset className="pc-pay"><legend className="small">Payment</legend>
+            <fieldset className="pc-pay"><legend className="small">{tr('order.payment')}</legend>
               {q.paymentMethods.includes('wallet') && <WalletOption total={veh.fare.total} currency="INR" checked={payment === 'wallet'} onSelect={() => setPayment('wallet')} />}
               {q.paymentMethods.includes('cash') && (
                 <label className="option"><input type="radio" name="pc-pay" checked={payment === 'cash'} onChange={() => setPayment('cash')} />
-                  <div><strong>Cash to the partner at pickup</strong><div className="small muted">Hand {formatMoney(veh.fare.total)} to the partner when they collect the parcel.</div></div></label>
+                  <div><strong>{tr('s.cash_to_the_partner_at_pickup')}</strong><div className="small muted">Hand {formatMoney(veh.fare.total)} to the partner when they collect the parcel.</div></div></label>
               )}
               {(['upi', 'card', 'netbanking'] as const).filter((m) => q.paymentMethods.includes(m)).map((m) => (
                 <label key={m} className="option"><input type="radio" name="pc-pay" checked={payment === m} onChange={() => setPayment(m)} />
-                  <div><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong><div className="small muted">Pay now. A partner is found once the payment is confirmed.</div></div></label>
+                  <div><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong><div className="small muted">{tr('s.pay_now_a_partner_is_found_once_the')}</div></div></label>
               ))}
               <p className="small muted"><Icon name="shield" size={14} /> Click. never sees card numbers, CVVs or UPI PINs.{q.cancellationFee && Number(q.cancellationFee) > 0 ? ` Free cancellation until a partner is assigned; ₹${Number(q.cancellationFee).toFixed(0)} after that (prepaid parcels).` : ''}</p>
             </fieldset>

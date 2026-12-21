@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/ui';
@@ -32,7 +33,7 @@ export function BuzzPage() {
   return (
     <div className="buzz-page" data-theme="buzz">
       <header className="buzz-page__head">
-        <button className="icon-btn icon-btn--glass" aria-label="Back" onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}><Icon name="back" /></button>
+        <button className="icon-btn icon-btn--glass" aria-label={tr('common.back')} onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}><Icon name="back" /></button>
         <h1><span>Click.</span> BUZZ</h1>
         <button type="button" className={`buzz-page__saved ${onlySaved ? 'is-on' : ''}`} aria-pressed={onlySaved} onClick={() => setOnlySaved((v) => !v)}>
           <Icon name="bookmark" size={16} />{onlySaved ? 'All' : 'Saved'}{!onlySaved && savedIds.size > 0 && <b>{savedIds.size}</b>}
@@ -43,25 +44,25 @@ export function BuzzPage() {
         <div className="buzz-feed"><div className="buzz-slide"><div className="skeleton buzz-slide__card" /></div></div>
       ) : buzz.isError ? (
         <div className="buzz-page__state" role="alert">
-          <h2>Something went wrong.</h2><p>We couldn’t load Buzz right now.</p>
-          <button className="btn btn--buzz" onClick={() => buzz.refetch()}>Try again</button>
+          <h2>{tr('err.generic')}</h2><p>{tr('s.we_couldn_t_load_buzz_right_now')}</p>
+          <button className="btn btn--buzz" onClick={() => buzz.refetch()}>{tr('common.retry')}</button>
         </div>
       ) : onlySaved && items.length === 0 ? (
         <div className="buzz-page__state">
-          <h2>Nothing saved yet</h2><p>Tap Save on any instant to keep it here.</p>
-          <button className="btn btn--buzz" onClick={() => setOnlySaved(false)}>See all instants</button>
+          <h2>{tr('s.nothing_saved_yet')}</h2><p>{tr('s.tap_save_on_any_instant_to_keep_it_h')}</p>
+          <button className="btn btn--buzz" onClick={() => setOnlySaved(false)}>{tr('s.see_all_instants')}</button>
         </div>
       ) : buzz.data.results.length === 0 ? (
         <div className="buzz-page__state">
-          <h2>Nothing buzzing yet</h2><p>Offers, shows and new places will appear here.</p>
-          <Link to="/explore" className="btn btn--buzz">Explore Click.</Link>
+          <h2>{tr('s.nothing_buzzing_yet')}</h2><p>{tr('s.offers_shows_and_new_places_will_app')}</p>
+          <Link to="/explore" className="btn btn--buzz">{tr('s.explore_click')}</Link>
         </div>
       ) : (
-        <div className="buzz-feed" ref={feed} aria-label="Buzz instants">
+        <div className="buzz-feed" ref={feed} aria-label={tr('s.buzz_instants')}>
           {items.map((item, i) => <Slide key={item.id} item={item} index={i} total={items.length} onSavedChange={(on) => markSaved(item.id, on)} />)}
           <div className="buzz-slide buzz-slide--end">
-            <p>You’re all caught up.</p>
-            <Link to="/" className="btn btn--buzz">Back to Home</Link>
+            <p>{tr('s.you_re_all_caught_up')}</p>
+            <Link to="/" className="btn btn--buzz">{tr('s.back_to_home')}</Link>
           </div>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -24,21 +25,21 @@ export function ShopComparePage() {
   };
   useEffect(() => { if (cmp.data) cmp.data.products.forEach((p) => compareStore.add({ id: p.id, name: p.name, categorySlug: p.categorySlug })); }, [cmp.data]);
 
-  if (ids.length < 2) return <EmptyState icon="compare" title="Choose products to compare" message="Tick “Compare” on two to four products in the same category." action={<Link to="/shopping" className="btn btn--primary">Go to Shop</Link>} />;
+  if (ids.length < 2) return <EmptyState icon="compare" title={tr('s.choose_products_to_compare')} message={tr('s.tick_compare_on_two_to_four_products')} action={<Link to="/shopping" className="btn btn--primary">{tr('s.go_to_shop')}</Link>} />;
   if (cmp.isError) return <ErrorState error={cmp.error} onRetry={() => cmp.refetch()} />;
   if (cmp.isPending) return <Skeleton height={320} radius={18} />;
   const { products, rows } = cmp.data;
 
   return (
     <div className="stack" data-theme="shopping">
-      <Link to="/shopping" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start', paddingLeft: 4 }}><Icon name="back" size={18} /> Shop</Link>
-      <h1>Compare products</h1>
+      <Link to="/shopping" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start', paddingLeft: 4 }}><Icon name="back" size={18} /> {tr('nav.shop')}</Link>
+      <h1>{tr('s.compare_products')}</h1>
       <p className="small muted">Rows that differ are highlighted. Missing details are shown as “—”; nothing is filled in for a seller.</p>
       <div className="ctable-wrap">
         <table className="ctable">
           <thead>
             <tr>
-              <th scope="col"><span className="visually-hidden">Detail</span></th>
+              <th scope="col"><span className="visually-hidden">{tr('s.detail')}</span></th>
               {products.map((p) => (
                 <td key={p.id}>
                   <div className="stack" style={{ gap: 6 }}>
@@ -48,15 +49,15 @@ export function ShopComparePage() {
                     <span className="pcard__brand">{p.brand}</span>
                     <Link to={`/products/${p.id}`} className="pcard__name">{p.name}</Link>
                     <Button size="sm" onClick={() => addToCart(p)} disabled={!p.inStock}>{p.hasVariants ? 'Choose options' : p.inStock ? 'Add to cart' : 'Out of stock'}</Button>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => remove(p.id)}>Remove</button>
+                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => remove(p.id)}>{tr('s.remove')}</button>
                   </div>
                 </td>
               ))}
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Price</th>{products.map((p) => <td key={p.id}><Price p={p} /></td>)}</tr>
-            <tr><th scope="row">Rating</th>{products.map((p) => <td key={p.id}><Stars rating={p.rating} count={p.ratingCount} /></td>)}</tr>
+            <tr><th scope="row">{tr('s.price')}</th>{products.map((p) => <td key={p.id}><Price p={p} /></td>)}</tr>
+            <tr><th scope="row">{tr('s.rating')}</th>{products.map((p) => <td key={p.id}><Stars rating={p.rating} count={p.ratingCount} /></td>)}</tr>
             {rows.map((r) => (
               <tr key={r.label} className={r.differs ? 'is-diff' : ''}>
                 <th scope="row">{r.label}</th>

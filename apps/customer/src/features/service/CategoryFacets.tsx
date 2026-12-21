@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useQuery } from '@tanstack/react-query';
 import type { StoreType } from '@click/api';
 import { Icon, Skeleton } from '../../components/ui';
@@ -55,10 +56,10 @@ export function FacetResults({ type, category, section, under, veg, label, onCle
     <section className="stack svc-dishes" aria-labelledby="svc-dishes-h" aria-live="polite">
       <div className="spread">
         <h2 id="svc-dishes-h">{title[0]!.toUpperCase() + title.slice(1)}</h2>
-        <button className="btn btn--ghost btn--sm" onClick={onClear}><Icon name="close" size={16} /> Clear</button>
+        <button className="btn btn--ghost btn--sm" onClick={onClear}><Icon name="close" size={16} /> {tr('s.clear')}</button>
       </div>
       {dishes.isPending ? <Skeleton height={180} /> : (dishes.data?.results.length ?? 0) === 0 ? (
-        <p className="small muted">Nothing matches these filters right now. Try another one.</p>
+        <p className="small muted">{tr('s.nothing_matches_these_filters_right')}</p>
       ) : (
         <div className="rail" role="list" aria-label={title}>
           {dishes.data!.results.map((p) => (

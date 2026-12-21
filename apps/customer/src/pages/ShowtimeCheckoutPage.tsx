@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -58,8 +59,8 @@ export function ShowtimeCheckoutPage() {
     const gone = quote.error instanceof ApiError && ['hold_not_found', 'hold_expired'].includes(quote.error.code);
     return (
       <div className="st-page">
-        {gone ? <EmptyState icon="clock" title="Your seat hold has ended" message="Seats are held for a few minutes. Choose them again to continue."
-          action={<Link to="/showtime" className="btn btn--primary">Back to Showtime</Link>} />
+        {gone ? <EmptyState icon="clock" title={tr('s.your_seat_hold_has_ended')} message={tr('s.seats_are_held_for_a_few_minutes_cho')}
+          action={<Link to="/showtime" className="btn btn--primary">{tr('s.back_to_showtime')}</Link>} />
           : <ErrorState error={quote.error} onRetry={() => quote.refetch()} />}
       </div>
     );
@@ -78,7 +79,7 @@ export function ShowtimeCheckoutPage() {
       <div className="stack" style={{ gap: 'var(--s-4)' }}>
         <header className="spread" style={{ alignItems: 'flex-start' }}>
           <div className="stack" style={{ gap: 4 }}>
-            <h1 style={{ fontSize: 'clamp(1.3rem, 4vw, 1.8rem)' }}>Checkout</h1>
+            <h1 style={{ fontSize: 'clamp(1.3rem, 4vw, 1.8rem)' }}>{tr('checkout.title')}</h1>
             {m && <span className="small muted">{m.event.title} · {m.venue.name} · {dayOf(m.startsAt)}, {timeOf(m.startsAt)}</span>}
             {m && <span className="small" style={{ color: 'var(--c-ink-2)' }}>{[m.language, m.format, m.screen].filter(Boolean).join(' • ')}</span>}
           </div>
@@ -87,18 +88,18 @@ export function ShowtimeCheckoutPage() {
           </span>
         </header>
         {expired && (
-          <div className="st-box" role="alert"><strong>Your seat hold has expired.</strong><span className="small muted">The seats have gone back on sale. Choose them again to continue.</span>
-            <Link to={showId ? `/shows/${showId}` : '/showtime'} className="btn btn--primary btn--sm">Choose seats again</Link></div>
+          <div className="st-box" role="alert"><strong>{tr('s.your_seat_hold_has_expired')}</strong><span className="small muted">{tr('s.the_seats_have_gone_back_on_sale_cho')}</span>
+            <Link to={showId ? `/shows/${showId}` : '/showtime'} className="btn btn--primary btn--sm">{tr('s.choose_seats_again')}</Link></div>
         )}
 
-        <section className="st-box" aria-label="Seats">
-          <div className="spread"><h3>Seats</h3><Button size="sm" variant="ghost" loading={release.isPending} onClick={() => release.mutate()}>Change seats</Button></div>
+        <section className="st-box" aria-label={tr('s.seats')}>
+          <div className="spread"><h3>{tr('s.seats')}</h3><Button size="sm" variant="ghost" loading={release.isPending} onClick={() => release.mutate()}>{tr('s.change_seats')}</Button></div>
           <div className="chips">{q.hold.seats.map((s) => <span key={s.label} className="chip">{s.label} · {formatMoney(s.price, q.currency)}</span>)}</div>
         </section>
 
         {q.menu.length > 0 && (
-          <section className="st-box" aria-label="Food and drinks">
-            <h3>Add Food & Drinks</h3>
+          <section className="st-box" aria-label={tr('s.food_and_drinks')}>
+            <h3>{tr('s.add_food_drinks')}</h3>
             <span className="small muted">From {m?.venue.name ?? 'this cinema'}, collected at the counter with your ticket.</span>
             {Object.entries(groups).map(([label, list]) => (
               <div key={label} className="st-menu">
@@ -108,7 +109,7 @@ export function ShowtimeCheckoutPage() {
                     <div><strong className="small">{i.name}</strong>{i.description && <div className="small muted">{i.description}</div>}
                       <div className="small">{formatMoney(i.price, q.currency)}{i.isVeg ? '' : ' · Non-veg'}</div></div>
                     {items[i.id] ? <QuantityStepper value={items[i.id]!} max={10} label={i.name} onChange={(n) => setItems((s) => ({ ...s, [i.id]: Math.max(0, n) }))} />
-                      : <Button size="sm" variant="secondary" onClick={() => setItems((s) => ({ ...s, [i.id]: 1 }))}>Add</Button>}
+                      : <Button size="sm" variant="secondary" onClick={() => setItems((s) => ({ ...s, [i.id]: 1 }))}>{tr('s.add')}</Button>}
                   </div>
                 ))}
               </div>
@@ -117,15 +118,15 @@ export function ShowtimeCheckoutPage() {
         )}
 
         {q.offers.length > 0 && (
-          <section className="st-box" aria-label="Offers">
-            <h3>Offers</h3>
+          <section className="st-box" aria-label={tr('quick.offers')}>
+            <h3>{tr('quick.offers')}</h3>
             {q.offers.map((o) => {
               const on = q.offer?.id === o.id;
               return (
                 <div key={o.id} className="spread small" style={{ alignItems: 'center', gap: 10 }}>
                   <span><strong>{o.title}</strong><br /><span className="muted">{on ? `Applied · you save ${formatMoney(q.lines.discount, q.currency)}` : o.problem ?? (o.saving ? `Save ${formatMoney(o.saving, q.currency)}` : o.description)}</span></span>
-                  {on ? <Button size="sm" variant="ghost" onClick={() => setOfferId(null)}>Remove</Button>
-                    : <Button size="sm" variant="secondary" disabled={!!o.problem} onClick={() => setOfferId(o.id)}>Apply</Button>}
+                  {on ? <Button size="sm" variant="ghost" onClick={() => setOfferId(null)}>{tr('s.remove')}</Button>
+                    : <Button size="sm" variant="secondary" disabled={!!o.problem} onClick={() => setOfferId(o.id)}>{tr('s.apply')}</Button>}
                 </div>
               );
             })}
@@ -133,34 +134,34 @@ export function ShowtimeCheckoutPage() {
           </section>
         )}
 
-        <section className="st-box st-pay" aria-label="Payment">
-          <h3>Payment</h3>
+        <section className="st-box st-pay" aria-label={tr('order.payment')}>
+          <h3>{tr('order.payment')}</h3>
           <label><input type="radio" name="pay" checked={payment === 'pay_at_venue'} onChange={() => setPayment('pay_at_venue')} />
-            <span><strong>Pay at the cinema</strong><br /><span className="small muted">Pay at the box office before the show. Nothing is charged now.</span></span></label>
+            <span><strong>{tr('s.pay_at_the_cinema')}</strong><br /><span className="small muted">{tr('s.pay_at_the_box_office_before_the_sho')}</span></span></label>
           <label style={walletShort ? { opacity: 0.6 } : undefined}><input type="radio" name="pay" checked={payment === 'wallet'} disabled={walletShort} onChange={() => setPayment('wallet')} />
-            <span><strong>Click. Wallet</strong><br /><span className="small muted">{wallet.isPending ? 'Checking balance…' : `Balance ${formatMoney(balance, q.currency)}${walletShort ? ' · not enough for this booking' : ' · paid now, refunded if you cancel in time'}`}</span></span></label>
+            <span><strong>{tr('pay.wallet')}</strong><br /><span className="small muted">{wallet.isPending ? 'Checking balance…' : `Balance ${formatMoney(balance, q.currency)}${walletShort ? ' · not enough for this booking' : ' · paid now, refunded if you cancel in time'}`}</span></span></label>
           {online?.available && online.methods.map((m) => (
             <label key={m.code}><input type="radio" name="pay" checked={payment === m.code} onChange={() => setPayment(m.code as typeof payment)} />
-              <span><strong>{m.label}</strong><br /><span className="small muted">Paid now; your ticket is issued as soon as the payment is confirmed.</span></span></label>
+              <span><strong>{m.label}</strong><br /><span className="small muted">{tr('s.paid_now_your_ticket_is_issued_as_so')}</span></span></label>
           ))}
           <span className="small muted"><Icon name="shield" size={13} /> {online?.available ? 'Click. never sees card numbers, CVVs or UPI PINs.' : online?.note ?? ''}</span>
         </section>
       </div>
 
-      <aside className="st-checkout__aside st-box" aria-label="Bill">
-        <h3>Bill</h3>
+      <aside className="st-checkout__aside st-box" aria-label={tr('order.bill')}>
+        <h3>{tr('order.bill')}</h3>
         <div className="st-bill">
           <div><span>Tickets ({q.hold.seats.length})</span><span>{formatMoney(q.lines.tickets, q.currency)}</span></div>
-          {Number(q.lines.concessions) > 0 && <div><span>Food & drinks</span><span>{formatMoney(q.lines.concessions, q.currency)}</span></div>}
-          <div><span>Convenience fee</span><span>{formatMoney(q.lines.convenienceFee, q.currency)}</span></div>
-          <div><span>Taxes</span><span>{formatMoney(q.lines.tax, q.currency)}</span></div>
+          {Number(q.lines.concessions) > 0 && <div><span>{tr('s.food_drinks')}</span><span>{formatMoney(q.lines.concessions, q.currency)}</span></div>}
+          <div><span>{tr('s.convenience_fee')}</span><span>{formatMoney(q.lines.convenienceFee, q.currency)}</span></div>
+          <div><span>{tr('cart.taxes')}</span><span>{formatMoney(q.lines.tax, q.currency)}</span></div>
           {Number(q.lines.discount) > 0 && <div className="st-bill__save"><span>{q.offer?.title}</span><span>−{formatMoney(q.lines.discount, q.currency)}</span></div>}
-          <div className="st-bill__total"><span>Total</span><span>{formatMoney(q.lines.total, q.currency)}</span></div>
+          <div className="st-bill__total"><span>{tr('order.total')}</span><span>{formatMoney(q.lines.total, q.currency)}</span></div>
         </div>
         {err && (
           <p className="small" role="alert" style={{ color: '#ffb4c0' }}>
             {err.message}{err.code === 'insufficient_wallet_balance' ? (wallet.data?.topUpAvailable ? ' Choose “Pay at the cinema” or add money to your wallet.' : ' Choose “Pay at the cinema” instead.') : ''}
-            {err.code === 'hold_expired' || err.code === 'hold_not_found' ? <> <Link to={showId ? `/shows/${showId}` : '/showtime'} style={{ textDecoration: 'underline' }}>Choose seats again</Link></> : null}
+            {err.code === 'hold_expired' || err.code === 'hold_not_found' ? <> <Link to={showId ? `/shows/${showId}` : '/showtime'} style={{ textDecoration: 'underline' }}>{tr('s.choose_seats_again')}</Link></> : null}
           </p>
         )}
         {intent && (

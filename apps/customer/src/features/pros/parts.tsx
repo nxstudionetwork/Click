@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -23,7 +24,7 @@ export function ProAvatar({ p, size = 64 }: { p: Pick<Pro, 'name' | 'photoUrl' |
 }
 
 export function Rating({ r, compact = false }: { r: Pro['rating']; compact?: boolean }) {
-  if (!r) return <span className="sv-muted small">New on Click.</span>;
+  if (!r) return <span className="sv-muted small">{tr('s.new_on_click')}</span>;
   return <span className="sv-rating"><Icon name="star" size={13} /> {r.average}{!compact && <span className="sv-muted"> ({r.count})</span>}</span>;
 }
 
@@ -64,7 +65,7 @@ export function ProCardView({ p, job, wide = false, extra }: { p: Pro; job?: str
           <ProAvatar p={p} size={wide ? 72 : 64} />
           <div className="sv-pro__id">
             <strong>{p.name}</strong>
-            <span className="small">{p.profession}{p.verified && <span className="sv-verified"><Icon name="shield" size={12} /> Verified</span>}</span>
+            <span className="small">{p.profession}{p.verified && <span className="sv-verified"><Icon name="shield" size={12} /> {tr('settings.verified')}</span>}</span>
             <Rating r={p.rating} />
           </div>
         </div>
@@ -81,7 +82,7 @@ export function ProCardView({ p, job, wide = false, extra }: { p: Pro; job?: str
       <div className="sv-pro__actions">
         <FavoriteButton id={p.id} favoriteId={p.favoriteId} name={p.name} />
         {extra}
-        <Link to={`/services/book?pro=${p.id}${job ? `&job=${job}` : ''}`} className="sv-btn sv-btn--sm">Book</Link>
+        <Link to={`/services/book?pro=${p.id}${job ? `&job=${job}` : ''}`} className="sv-btn sv-btn--sm">{tr('s.book')}</Link>
       </div>
     </article>
   );

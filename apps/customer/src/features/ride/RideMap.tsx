@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { Map as MLMap, Marker, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import type { RidePlace } from '@click/api';
@@ -194,18 +195,18 @@ export function RideMap({ pickup, drop, stops = [], driver, route, center, onPic
 
   if (failed) {
     return (
-      <div className={`rmap rmap--off ${className}`} role="img" aria-label="Map unavailable">
-        <Icon name="pin" size={22} /><span>The map can’t be shown on this device. Search or choose places from the list.</span>
+      <div className={`rmap rmap--off ${className}`} role="img" aria-label={tr('s.map_unavailable')}>
+        <Icon name="pin" size={22} /><span>{tr('s.the_map_can_t_be_shown_on_this_devic')}</span>
       </div>
     );
   }
   return (
     <div className={`rmap ${onPick ? 'rmap--picking' : ''} ${className}`}>
-      <div ref={el} className="rmap__canvas" role="application" aria-label="Map. Drag to move, pinch or use the buttons to zoom." />
+      <div ref={el} className="rmap__canvas" role="application" aria-label={tr('s.map_drag_to_move_pinch_or_use_the_bu')} />
       {!ready && <span className="rmap__loading skeleton" aria-hidden="true" />}
       {onPick && <span className="rmap__center-pin" aria-hidden="true"><span /></span>}
       <div className="rmap__tools">
-        <button type="button" className="rmap__tool" onClick={locateMe} aria-label="Show my location" disabled={locating}><Icon name="locate" size={18} /></button>
+        <button type="button" className="rmap__tool" onClick={locateMe} aria-label={tr('s.show_my_location')} disabled={locating}><Icon name="locate" size={18} /></button>
         <button type="button" className={`rmap__tool ${tilted ? 'is-on' : ''}`} onClick={toggleTilt} aria-pressed={tilted} aria-label="3D view">3D</button>
       </div>
     </div>

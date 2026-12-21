@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -31,7 +32,7 @@ export function TravelJourneyPage() {
   if (q.isError) {
     const gone = q.error instanceof ApiError && q.error.status === 404;
     return <div className="tv-page">{gone
-      ? <EmptyState icon="alert" title="This journey is no longer available" message="It may have been withdrawn by the operator." action={<Link className="tv-btn" to={`/travel/search?${searchQs(s)}`}>Refresh results</Link>} />
+      ? <EmptyState icon="alert" title={tr('s.this_journey_is_no_longer_available')} message={tr('s.it_may_have_been_withdrawn_by_the_op')} action={<Link className="tv-btn" to={`/travel/search?${searchQs(s)}`}>{tr('s.refresh_results')}</Link>} />
       : <ErrorState error={q.error} onRetry={() => q.refetch()} />}</div>;
   }
   if (!o) return <div className="tv-page"><Skeleton height={220} radius={22} /><Skeleton height={320} radius={22} /></div>;
@@ -51,7 +52,7 @@ export function TravelJourneyPage() {
 
   return (
     <div className="tv-page" data-theme="travel" style={{ ['--tv-accent' as string]: o.operator.accent }}>
-      <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> Results</Link>
+      <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> {tr('s.results')}</Link>
       <header className="tv-dhead">
         <span className="tv-kicker"><Icon name={m.icon} size={14} /> {m.label} · {fmtDate(o.departsAt, { weekday: 'long', day: 'numeric', month: 'long' })}</span>
         <h1 className="tv-title">{o.from.city} → {o.to.city}</h1>
@@ -60,7 +61,7 @@ export function TravelJourneyPage() {
         {o.status !== 'scheduled' && <p className={`tv-alert${o.status === 'cancelled' ? ' tv-alert--bad' : ''}`}><Icon name="alert" size={14} /> {o.statusLabel}{o.delayMinutes ? ` · about ${o.delayMinutes} min late` : ''}{o.notice ? ` · ${o.notice}` : ''}</p>}
       </header>
 
-      <section className="tv-legbig" aria-label="Journey">
+      <section className="tv-legbig" aria-label={tr('s.journey')}>
         <div><strong className="tv-time">{fmtTime(o.departsAt)}</strong><span>{o.from.name}{o.from.code ? ` (${o.from.code})` : ''}</span><span className="small tv-muted">{fmtDate(o.departsAt)}{o.from.note ? ` · ${o.from.note}` : ''}</span></div>
         <div className="tv-legbig__mid"><span>{fmtDur(o.durationMinutes)}</span><span className="tv-leg__line" aria-hidden="true"><i /></span>
           <span className="small tv-muted">{o.mode === 'flight' ? (o.stops ? `${o.stops} stop via ${o.via.join(', ')}` : 'Non-stop') : `${o.distanceKm} km`}</span></div>
@@ -70,19 +71,19 @@ export function TravelJourneyPage() {
       {o.mode === 'bus' && o.seatMap && (
         <section className="tv-sec" aria-labelledby="tv-seats">
           <h2 className="tv-h2" id="tv-seats">Choose your seat{seats > 1 ? `s (${seats})` : ''}</h2>
-          <p className="small tv-muted">Seats and fares come from the operator’s live layout; a seat is held only when you continue to pay.</p>
+          <p className="small tv-muted">{tr('s.seats_and_fares_come_from_the_operat')}</p>
           <SeatMap map={o.seatMap} picked={picked} max={seats} onToggle={(k) => setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : p.length < seats ? [...p, k] : p))} />
           <p className="small" aria-live="polite">{picked.length ? `Selected: ${picked.join(', ')} · ${formatMoney(String(seatTotal))} incl. GST` : `Select ${seats} seat${seats > 1 ? 's' : ''}.`}</p>
         </section>
       )}
       {o.mode === 'bus' && (
         <section className="tv-sec tv-points">
-          <fieldset><legend className="tv-h3">Boarding point</legend>
+          <fieldset><legend className="tv-h3">{tr('s.boarding_point')}</legend>
             {o.boardingPoints!.map((b) => (
               <label key={b.stopId} className="tv-radio"><input type="radio" name="bp" checked={b.stopId === o.fromStopId} onChange={() => point('from', b.stopId)} />
                 <span><strong>{fmtTime(b.at)} · {b.name}</strong><span className="small tv-muted">{b.address || b.landmark}{b.note ? ` · ${b.note}` : ''}</span></span></label>
             ))}</fieldset>
-          <fieldset><legend className="tv-h3">Dropping point</legend>
+          <fieldset><legend className="tv-h3">{tr('s.dropping_point')}</legend>
             {o.droppingPoints!.map((b) => (
               <label key={b.stopId} className="tv-radio"><input type="radio" name="dp" checked={b.stopId === o.toStopId} onChange={() => point('to', b.stopId)} />
                 <span><strong>{fmtTime(b.at)} · {b.name}</strong><span className="small tv-muted">{b.address || b.landmark}</span></span></label>
@@ -106,8 +107,8 @@ export function TravelJourneyPage() {
                   {c.meal && <li>{c.meal}</li>}
                   {o.mode === 'flight' && o.service.baggage && <li>Baggage: {o.service.baggage.cabin} cabin{o.service.baggage.checkIn ? ` · ${o.service.baggage.checkIn} check-in` : ''}</li>}
                   {c.infantFare && <li>Infant on lap {formatMoney(c.infantFare)}</li>}
-                  {c.availability.status === 'rac' && <li>RAC: you can board and share a side-lower berth; it may be confirmed before the chart.</li>}
-                  {c.availability.status === 'waitlist' && <li>Waitlist: you can’t board unless it’s confirmed; fully waitlisted tickets are refunded in full.</li>}
+                  {c.availability.status === 'rac' && <li>{tr('s.rac_you_can_board_and_share_a_side_l')}</li>}
+                  {c.availability.status === 'waitlist' && <li>{tr('s.waitlist_you_can_t_board_unless_it_s')}</li>}
                 </ul>
               </label>
             ))}
@@ -115,21 +116,21 @@ export function TravelJourneyPage() {
         </section>
       )}
 
-      <section className="tv-sec"><h2 className="tv-h2">Route</h2><RouteTimeline route={o.route} /></section>
+      <section className="tv-sec"><h2 className="tv-h2">{tr('s.route')}</h2><RouteTimeline route={o.route} /></section>
       <section className="tv-sec tv-facts">
-        <div><h3 className="tv-h3">Cancellation</h3><p className="small">{o.policy}</p>
-          {o.policyRules.length > 0 && <table className="tv-table small"><thead><tr><th scope="col">Cancel</th><th scope="col">Fee</th></tr></thead>
+        <div><h3 className="tv-h3">{tr('s.cancellation')}</h3><p className="small">{o.policy}</p>
+          {o.policyRules.length > 0 && <table className="tv-table small"><thead><tr><th scope="col">{tr('common.cancel')}</th><th scope="col">{tr('s.fee')}</th></tr></thead>
             <tbody>{[...o.policyRules].sort((a, b) => b.hours - a.hours).map((r) => <tr key={r.hours}><td>{r.hours}+ hours before</td><td>{r.feePercent}%</td></tr>)}
-              <tr><td>Later</td><td>100%</td></tr></tbody></table>}</div>
-        {o.service.amenities.length > 0 && <div><h3 className="tv-h3">On board</h3><ul className="tv-amen small">{o.service.amenities.map((a) => <li key={a}><Icon name="check" size={12} /> {a}</li>)}</ul></div>}
-        <div><h3 className="tv-h3">Booked with</h3><p className="small">{o.operator.name} · {o.source}</p></div>
+              <tr><td>{tr('s.later')}</td><td>100%</td></tr></tbody></table>}</div>
+        {o.service.amenities.length > 0 && <div><h3 className="tv-h3">{tr('s.on_board')}</h3><ul className="tv-amen small">{o.service.amenities.map((a) => <li key={a}><Icon name="check" size={12} /> {a}</li>)}</ul></div>}
+        <div><h3 className="tv-h3">{tr('s.booked_with')}</h3><p className="small">{o.operator.name} · {o.source}</p></div>
       </section>
 
       <div className="tv-cta">
         <div>{o.mode === 'bus' ? (picked.length ? <strong>{formatMoney(String(seatTotal))}</strong> : <span className="small tv-muted">Choose {seats} seat{seats > 1 ? 's' : ''}</span>)
           : chosen ? <><strong>{formatMoney(String(Number(chosen.perPerson) * seats))}</strong><span className="small tv-muted"> for {seats}</span></> : null}
-          {!o.bookableNow && <span className="small tv-error">Booking for this departure has closed.</span>}</div>
-        <button type="button" className="tv-btn" disabled={!canGo} onClick={goBook}>Continue</button>
+          {!o.bookableNow && <span className="small tv-error">{tr('s.booking_for_this_departure_has_close')}</span>}</div>
+        <button type="button" className="tv-btn" disabled={!canGo} onClick={goBook}>{tr('common.continue')}</button>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { tr } from './i18n';
 import { lazy, Suspense, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from './auth/AuthProvider';
@@ -153,7 +154,7 @@ export function App() {
 
 function AppRoutes() {
   return (
-    <Suspense fallback={<div className="state" role="status" aria-label="Loading"><div className="skeleton" style={{ width: "min(92vw, 420px)", height: 260, borderRadius: 24 }} /></div>}>
+    <Suspense fallback={<div className="state" role="status" aria-label={tr('s.loading')}><div className="skeleton" style={{ width: "min(92vw, 420px)", height: 260, borderRadius: 24 }} /></div>}>
     <Routes>
       {/* Onboarding & sign-in: full-screen, outside the app shell */}
       <Route path="login" element={<LoginPage />} />
@@ -300,7 +301,7 @@ function AppRoutes() {
         <Route path="help/tickets" element={guard(<TicketsPage />)} />
         <Route path="help/tickets/:id" element={guard(<TicketPage />)} />
         <Route path="help/articles/:slug" element={<HelpArticlePage />} />
-        <Route path="*" element={<EmptyState icon="alert" title="Page not found" action={<Link to="/" className="btn btn--outline">Go home</Link>} />} />
+        <Route path="*" element={<EmptyState icon="alert" title={tr('s.page_not_found')} action={<Link to="/" className="btn btn--outline">{tr('order.goHome')}</Link>} />} />
       </Route>
     </Routes>
     </Suspense>

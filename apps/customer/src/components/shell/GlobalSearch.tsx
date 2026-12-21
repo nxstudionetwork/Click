@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { CameraSearch } from '../../features/assist/CameraSearch';
@@ -42,20 +43,20 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
         <input
           value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocused(true)}
           onKeyDown={(e) => { if (e.key === 'Escape') setFocused(false); }}
-          placeholder="Search Click." aria-label="Search Click." enterKeyHint="search" autoComplete="off"
+          placeholder={tr('s.search_click')} aria-label={tr('s.search_click')} enterKeyHint="search" autoComplete="off"
         />
         <div className="gsearch__tools">
-          <button type="button" className="gsearch__tool" aria-label="Search by voice" onClick={() => setPanel('voice')}><Icon name="mic" size={18} /></button>
-          <button type="button" className="gsearch__tool" aria-label="Search with camera" onClick={() => setPanel('camera')}><Icon name="camera" size={18} /></button>
+          <button type="button" className="gsearch__tool" aria-label={tr('s.search_by_voice')} onClick={() => setPanel('voice')}><Icon name="mic" size={18} /></button>
+          <button type="button" className="gsearch__tool" aria-label={tr('s.search_with_camera')} onClick={() => setPanel('camera')}><Icon name="camera" size={18} /></button>
         </div>
       </form>
 
       {focused && !q.trim() && (
-        <div className="gsearch__panel" role="dialog" aria-label="Search suggestions">
+        <div className="gsearch__panel" role="dialog" aria-label={tr('s.search_suggestions')}>
           {recent.length > 0 && (
             <section>
-              <div className="spread"><span className="gsearch__heading">Recent</span>
-                <button className="gsearch__clear" onClick={() => { clearRecentSearches(); setRecent([]); }}>Clear</button></div>
+              <div className="spread"><span className="gsearch__heading">{tr('s.recent')}</span>
+                <button className="gsearch__clear" onClick={() => { clearRecentSearches(); setRecent([]); }}>{tr('s.clear')}</button></div>
               <ul className="gsearch__recent">
                 {recent.map((r) => (
                   <li key={r}><button onClick={() => search(r)}><Icon name="history" size={16} />{r}</button></li>
@@ -64,7 +65,7 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
             </section>
           )}
           <section>
-            <span className="gsearch__heading">Try</span>
+            <span className="gsearch__heading">{tr('s.try')}</span>
             <div className="gsearch__hints">
               {SEARCH_HINTS.map((h) => <Link key={h.label} to={h.to} data-theme={h.theme} className="hint-chip" onClick={() => setFocused(false)}>{h.label}</Link>)}
             </div>
@@ -75,8 +76,8 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
       <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? 'Voice search' : 'Camera search'}>
         <div className="stack" style={{ padding: 'var(--s-5)' }}>
           <div className="spread"><h2>{panel === 'voice' ? 'Voice search' : 'Scan with camera'}</h2>
-            <button className="icon-btn" aria-label="Close" onClick={() => setPanel(null)}><Icon name="close" /></button></div>
-          {panel === 'voice' && <VoiceInput onText={(t) => { setPanel(null); search(t); }} placeholder="Type your search" />}
+            <button className="icon-btn" aria-label={tr('common.close')} onClick={() => setPanel(null)}><Icon name="close" /></button></div>
+          {panel === 'voice' && <VoiceInput onText={(t) => { setPanel(null); search(t); }} placeholder={tr('s.type_your_search')} />}
           {panel === 'camera' && <CameraSearch onDone={() => setPanel(null)} />}
         </div>
       </Sheet>

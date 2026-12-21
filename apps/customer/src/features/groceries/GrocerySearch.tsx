@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,25 +41,25 @@ export function GrocerySearchField({ initial = '', autoFocus = false }: { initia
       <form role="search" className="gr-search__field" onSubmit={(e) => { e.preventDefault(); go(q); }}>
         <Icon name="search" />
         <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} autoFocus={autoFocus}
-          placeholder="Search groceries, stores & brands" aria-label="Search groceries, stores and brands" enterKeyHint="search"
+          placeholder={tr('s.search_groceries_stores_brands')} aria-label={tr('s.search_groceries_stores_and_brands')} enterKeyHint="search"
           onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }} />
-        {q && <button type="button" className="gr-search__clear" aria-label="Clear search" onClick={() => { setQ(''); setDebounced(''); }}><Icon name="close" size={16} /></button>}
+        {q && <button type="button" className="gr-search__clear" aria-label={tr('s.clear_search')} onClick={() => { setQ(''); setDebounced(''); }}><Icon name="close" size={16} /></button>}
       </form>
       {open && (
-        <div className="gr-search__panel" role="listbox" aria-label="Search suggestions">
+        <div className="gr-search__panel" role="listbox" aria-label={tr('s.search_suggestions')}>
           {!debounced ? (
             <>
               {recent.length > 0 && (
                 <div className="gr-search__group">
-                  <div className="spread"><span className="gr-search__label">Recent searches</span>
-                    {status === 'authenticated' && <button type="button" className="link-btn small" onClick={async () => { await api.groceries.clearRecent(); qc.invalidateQueries({ queryKey: ['groceries', 'suggest'] }); }}>Clear</button>}
+                  <div className="spread"><span className="gr-search__label">{tr('s.recent_searches')}</span>
+                    {status === 'authenticated' && <button type="button" className="link-btn small" onClick={async () => { await api.groceries.clearRecent(); qc.invalidateQueries({ queryKey: ['groceries', 'suggest'] }); }}>{tr('s.clear')}</button>}
                   </div>
                   <div className="gr-chips">{recent.map((r) => <button key={r} type="button" className="chip" onClick={() => go(r)}><Icon name="history" size={14} /> {r}</button>)}</div>
                 </div>
               )}
               {(d?.popular?.length ?? 0) > 0 && (
                 <div className="gr-search__group">
-                  <span className="gr-search__label">Popular near you</span>
+                  <span className="gr-search__label">{tr('s.popular_near_you')}</span>
                   <div className="gr-chips">{d!.popular!.map((r) => <button key={r} type="button" className="chip" onClick={() => go(r)}>{r}</button>)}</div>
                 </div>
               )}
@@ -68,7 +69,7 @@ export function GrocerySearchField({ initial = '', autoFocus = false }: { initia
             <>
               {(d?.products?.length ?? 0) > 0 && (
                 <div className="gr-search__group">
-                  <span className="gr-search__label">Products</span>
+                  <span className="gr-search__label">{tr('s.products')}</span>
                   {d!.products!.map((p) => (
                     <Link key={p.id} to={`/groceries/p/${p.id}`} className="gr-search__row" onClick={() => setOpen(false)}>
                       <span className="gr-search__thumb"><GroceryImage l={p} /></span>
@@ -80,7 +81,7 @@ export function GrocerySearchField({ initial = '', autoFocus = false }: { initia
               )}
               {(d?.stores?.length ?? 0) > 0 && (
                 <div className="gr-search__group">
-                  <span className="gr-search__label">Stores</span>
+                  <span className="gr-search__label">{tr('s.stores')}</span>
                   {d!.stores!.map((s) => (
                     <Link key={s.id} to={`/groceries/store/${s.slug}`} className="gr-search__row" onClick={() => setOpen(false)}>
                       <span className="gr-search__thumb gr-search__thumb--store"><Icon name="store" size={18} /></span>
@@ -91,7 +92,7 @@ export function GrocerySearchField({ initial = '', autoFocus = false }: { initia
               )}
               {((d?.brands?.length ?? 0) > 0 || (d?.categories?.length ?? 0) > 0) && (
                 <div className="gr-search__group">
-                  <span className="gr-search__label">Brands & categories</span>
+                  <span className="gr-search__label">{tr('s.brands_categories')}</span>
                   <div className="gr-chips">
                     {d!.categories?.map((c) => <Link key={c.slug} className="chip" to={`/groceries/search?category=${c.slug}`} onClick={() => setOpen(false)}>{c.name}</Link>)}
                     {d!.brands?.map((b) => <Link key={b} className="chip" to={`/groceries/search?brand=${encodeURIComponent(b)}`} onClick={() => setOpen(false)}>{b}</Link>)}

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthProvider';
 
@@ -5,10 +6,10 @@ import { useAuth } from '../../auth/AuthProvider';
 export function ProfileButton() {
   const { user, status } = useAuth();
   if (status === 'loading') return <span className="avatar avatar--ghost" aria-hidden="true" />;
-  if (status !== 'authenticated') return <Link to="/login" className="btn btn--primary btn--sm header__signin">Sign in</Link>;
+  if (status !== 'authenticated') return <Link to="/login" className="btn btn--primary btn--sm header__signin">{tr('common.signIn')}</Link>;
   const initial = (user?.fullName || user?.email || '?').trim()[0]!.toUpperCase();
   return (
-    <Link to="/account" className="avatar" aria-label="Your profile">
+    <Link to="/account" className="avatar" aria-label={tr('s.your_profile')}>
       {user?.avatarUrl ? <img src={user.avatarUrl} alt="" /> : initial}
     </Link>
   );

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -40,15 +41,15 @@ export function ActivityPage() {
 
   return (
     <div className="mn-page mn-page--full">
-      <MoneyHead title="Activity" back="/account" />
+      <MoneyHead title={tr('s.activity')} back="/account" />
       <div className="mn-search"><Icon name="search" size={18} />
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search orders, bookings, amounts, references" aria-label="Search activity" /></div>
-      <div className="mn-chips" role="tablist" aria-label="Activity type">
-        <button type="button" role="tab" className="mn-chip" aria-selected={!category} aria-pressed={!category} onClick={() => set('category', '')}>All</button>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.search_orders_bookings_amounts_refer')} aria-label={tr('s.search_activity')} /></div>
+      <div className="mn-chips" role="tablist" aria-label={tr('s.activity_type')}>
+        <button type="button" role="tab" className="mn-chip" aria-selected={!category} aria-pressed={!category} onClick={() => set('category', '')}>{tr('notif.all')}</button>
         {cats.map((c) => <button key={c} type="button" role="tab" className="mn-chip" aria-selected={category === c} aria-pressed={category === c} onClick={() => set('category', c)}>
           <Icon name={iconFor(c)} size={15} />{LABEL[c] ?? c}</button>)}
       </div>
-      <div className="mn-chips" role="group" aria-label="Status">
+      <div className="mn-chips" role="group" aria-label={tr('s.status')}>
         {STATUSES.map(([v, l]) => <button key={v || 'any'} type="button" className="mn-chip mn-chip--sm" aria-pressed={status === v} onClick={() => set('status', v!)}>{l}</button>)}
       </div>
 
@@ -70,7 +71,7 @@ export function ActivityPage() {
               ))}</ul>
             </div>
           ))}
-          {rows.length === 0 && <p className="small mn-muted">No matches in recent activity.</p>}
+          {rows.length === 0 && <p className="small mn-muted">{tr('s.no_matches_in_recent_activity')}</p>}
           {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{filtered && rows.length < 5 ? 'Search older activity' : 'Load more'}</Button>}
         </>
       )}

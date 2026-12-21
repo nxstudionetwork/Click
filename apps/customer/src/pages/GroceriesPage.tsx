@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../auth/AuthProvider';
@@ -26,7 +27,7 @@ export function GroceriesPage() {
     const s = section(code);
     if (!s) return null;
     return (
-      <Section title={s.title} subtitle={subtitle} action={<Link className="gr-more" to={`/groceries/search?section=${code}&q=`}>See all</Link>}>
+      <Section title={s.title} subtitle={subtitle} action={<Link className="gr-more" to={`/groceries/search?section=${code}&q=`}>{tr('common.seeAll')}</Link>}>
         <Rail items={s.items} />
       </Section>
     );
@@ -35,8 +36,8 @@ export function GroceriesPage() {
   return (
     <div className="gr-page" data-theme="grocery">
       <header className="gr-intro">
-        <h1>Groceries<span>.</span></h1>
-        <p>Fresh essentials. From stores near you.</p>
+        <h1>{tr('cart.svc.grocery')}<span>.</span></h1>
+        <p>{tr('s.fresh_essentials_from_stores_near_yo')}</p>
       </header>
 
       <div className="gr-where">
@@ -55,22 +56,22 @@ export function GroceriesPage() {
           <div className="gr-rail">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} height={260} radius={18} />)}</div>
         </>
       ) : d!.stores.length === 0 ? (
-        <EmptyState icon="store" title="No grocery stores deliver here yet"
+        <EmptyState icon="store" title={tr('s.no_grocery_stores_deliver_here_yet')}
           message={d!.hasLocation ? 'No grocery stores are available for this location yet. Try another saved address.' : 'Choose a delivery location to see stores near you.'}
-          action={<Link to="/account/addresses" className="btn btn--outline">Manage addresses</Link>} />
+          action={<Link to="/account/addresses" className="btn btn--outline">{tr('s.manage_addresses')}</Link>} />
       ) : (
         <>
           <CategoryRail cats={d!.categories} to={(slug) => `/groceries/search?category=${slug}`} />
 
-          <Section title="Stores Near You" subtitle={d!.hasLocation ? 'Local stores that deliver to your address, nearest first.' : 'Set a delivery location to see delivery times and fees.'}>
+          <Section title={tr('s.stores_near_you')} subtitle={d!.hasLocation ? 'Local stores that deliver to your address, nearest first.' : 'Set a delivery location to see delivery times and fees.'}>
             <div className="gr-stores">{d!.stores.slice(0, 6).map((s) => <StoreCard key={s.id} s={s} />)}</div>
           </Section>
 
           {(d!.runningLow.length > 0 || d!.buyAgain.length > 0) && (
-            <Section title="Buy Again" subtitle="From your delivered grocery orders, at today’s price and stock."
-              action={<Link className="gr-more" to="/groceries/buy-again">See all</Link>}>
+            <Section title={tr('s.buy_again')} subtitle={tr('s.from_your_delivered_grocery_orders_a')}
+              action={<Link className="gr-more" to="/groceries/buy-again">{tr('common.seeAll')}</Link>}>
               {d!.runningLow.length > 0 && (
-                <div className="gr-lowlist" aria-label="Running low">
+                <div className="gr-lowlist" aria-label={tr('s.running_low')}>
                   {d!.runningLow.map((r) => (
                     <div key={r.listing.id} className="gr-low">
                       <Icon name="history" size={16} />
@@ -86,7 +87,7 @@ export function GroceriesPage() {
           {sec('fresh', d!.freshToday ? `${d!.freshToday} store${d!.freshToday > 1 ? 's' : ''} restocked produce today.` : 'Vegetables, fruit and greens from stores nearby.')}
 
           {(d!.offers.length > 0 || d!.deals.length > 0) && (
-            <Section title="Deals From Local Stores" subtitle="Offers set by each store. Applied at checkout by the server.">
+            <Section title={tr('s.deals_from_local_stores')} subtitle={tr('s.offers_set_by_each_store_applied_at')}>
               {d!.offers.length > 0 && (
                 <div className="gr-offers">
                   {d!.offers.map((o) => (
@@ -105,7 +106,7 @@ export function GroceriesPage() {
           {sec('dairy', 'Milk, curd, eggs, bread and breakfast.')}
 
           {d!.fast.length > 0 && (
-            <Section title="Need It Fast?" subtitle="Estimated from each store’s packing time, distance and current orders.">
+            <Section title={tr('s.need_it_fast')} subtitle={tr('s.estimated_from_each_store_s_packing')}>
               <div className="gr-fast">
                 {d!.fast.map((s) => (
                   <Link key={s.id} to={`/groceries/store/${s.slug}`} className="gr-fastcard">
@@ -119,7 +120,7 @@ export function GroceriesPage() {
           )}
 
           {d!.local.length > 0 && (
-            <Section title="Support Local" subtitle="Independent neighbourhood businesses on Click.">
+            <Section title={tr('s.support_local')} subtitle={tr('s.independent_neighbourhood_businesses')}>
               <div className="gr-stores">{d!.local.map((s) => <StoreCard key={s.id} s={s} />)}</div>
             </Section>
           )}
@@ -132,11 +133,11 @@ export function GroceriesPage() {
           <div className="gr-tools">
             <Link to="/groceries/lists" className="gr-tool">
               <Icon name="receipt" size={22} />
-              <span><strong>Shopping list</strong><span className="small muted">Write what you need. Click. finds which nearby stores have it.</span></span>
+              <span><strong>{tr('s.shopping_list')}</strong><span className="small muted">{tr('s.write_what_you_need_click_finds_whic')}</span></span>
             </Link>
             <Link to="/food" className="gr-tool">
               <Icon name="food" size={22} />
-              <span><strong>Need dinner instead?</strong><span className="small muted">Prepared meals are in Food.</span></span>
+              <span><strong>{tr('s.need_dinner_instead')}</strong><span className="small muted">{tr('s.prepared_meals_are_in_food')}</span></span>
             </Link>
           </div>
         </>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -17,15 +18,15 @@ export function RewardsPage() {
   const rq = useQuery({ queryKey: ['customer', 'rewards'], queryFn: api.money.rewards.get });
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') ?? '';
-  if (rq.isError) return <div className="mn-page"><MoneyHead title="Click. Rewards" /><ErrorState error={rq.error} onRetry={() => rq.refetch()} /></div>;
-  if (!rq.data) return <div className="mn-page"><MoneyHead title="Click. Rewards" /><Skeleton height={200} radius={24} /><Skeleton height={240} /></div>;
+  if (rq.isError) return <div className="mn-page"><MoneyHead title={tr('s.click_rewards')} /><ErrorState error={rq.error} onRetry={() => rq.refetch()} /></div>;
+  if (!rq.data) return <div className="mn-page"><MoneyHead title={tr('s.click_rewards')} /><Skeleton height={200} radius={24} /><Skeleton height={240} /></div>;
   const r = rq.data;
   const t = r.tier;
   const pct = t.next ? Math.min(100, Math.round((t.qualifyingPoints / t.next.minPoints) * 100)) : 100;
   return (
     <div className="mn-page">
-      <MoneyHead title="Click. Rewards" />
-      <section className="mn-rewards" aria-label="Your points">
+      <MoneyHead title={tr('s.click_rewards')} />
+      <section className="mn-rewards" aria-label={tr('s.your_points')}>
         <span className="mn-rewards__tier"><Icon name="star" size={16} /> {t.name} · {t.multiplier}× points</span>
         <strong className="mn-rewards__value">{pts(r.balance)} <span>points</span></strong>
         <div className="mn-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t.next ? `Progress to ${t.next.name}` : 'Top tier'}><span style={{ width: `${pct}%` }} /></div>
@@ -39,7 +40,7 @@ export function RewardsPage() {
         <div className="mn-banner mn-banner--warn"><Icon name="clock" size={20} /><div>
           <strong>{pts(r.expiring.reduce((s, e) => s + e.points, 0))} points expire soon</strong>
           <p className="small">{r.expiring.map((e) => `${pts(e.points)} on ${dateOf(e.expiresAt)}`).join(' · ')}</p>
-          <button type="button" className="mn-link small" onClick={() => setParams({ tab: 'redeem' })}>Redeem now</button></div></div>
+          <button type="button" className="mn-link small" onClick={() => setParams({ tab: 'redeem' })}>{tr('s.redeem_now')}</button></div></div>
       )}
 
       <div className="mn-tabs" role="tablist">
@@ -67,7 +68,7 @@ function Overview({ r, go }: { r: Rewards; go: (t: string) => void }) {
         </div>
       )}
       {r.campaigns.length > 0 && (
-        <Section title="Boosts" id="mn-boosts">
+        <Section title={tr('s.boosts')} id="mn-boosts">
           <ul className="mn-list">{r.campaigns.map((c) => (
             <li key={c.id} className="mn-row mn-row--static"><span className="mn-row__icon mn-row__icon--promo"><Icon name={iconFor(c.service)} size={18} /></span>
               <span className="mn-row__text"><strong>{c.title}</strong><span className="small mn-muted">{c.description} · until {dateOf(c.endsAt)}</span></span>
@@ -75,8 +76,8 @@ function Overview({ r, go }: { r: Rewards; go: (t: string) => void }) {
           ))}</ul>
         </Section>
       )}
-      {active.length > 0 && <Section title="Missions" id="mn-missions" action={<button type="button" className="mn-link small" onClick={() => go('earn')}>All</button>}><Missions r={{ ...r, missions: active }} /></Section>}
-      <Section title="Achievements" id="mn-ach">
+      {active.length > 0 && <Section title={tr('s.missions')} id="mn-missions" action={<button type="button" className="mn-link small" onClick={() => go('earn')}>{tr('notif.all')}</button>}><Missions r={{ ...r, missions: active }} /></Section>}
+      <Section title={tr('s.achievements')} id="mn-ach">
         <div className="mn-badges">{r.achievements.map((a) => (
           <div key={a.code} className={`mn-badge ${a.unlocked ? 'is-on' : ''}`} title={a.description}>
             <span className="mn-badge__icon"><Icon name={a.unlocked ? 'star' : 'clock'} size={20} /></span>
@@ -84,7 +85,7 @@ function Overview({ r, go }: { r: Rewards; go: (t: string) => void }) {
           </div>
         ))}</div>
       </Section>
-      <Section title="Tiers" id="mn-tiers">
+      <Section title={tr('s.tiers')} id="mn-tiers">
         <ul className="mn-tiers">{r.tiers.map((t) => (
           <li key={t.code} className={t.code === r.tier.code ? 'is-on' : ''}><strong>{t.name}</strong><span className="small mn-muted">{pts(t.minPoints)}+ points in 12 months · {t.multiplier}×</span>
             <ul className="mn-bullets small">{t.benefits.map((b) => <li key={b}>{b}</li>)}</ul></li>
@@ -111,13 +112,13 @@ function Missions({ r }: { r: Rewards }) {
 function Earn({ r }: { r: Rewards }) {
   return (
     <>
-      <Section title="How you earn" id="mn-how">
+      <Section title={tr('s.how_you_earn')} id="mn-how">
         <div className="mn-card">
           <p><strong>{r.rules.pointsPer100} points for every ₹100</strong> on {r.rules.earnOn.join(', ').toLowerCase()}, multiplied by your tier.</p>
           <p className="small mn-muted">Points are added once an order is delivered or a booking is completed, and expire {r.rules.expiryDays} days after they’re earned. Points on refunded purchases are reversed.</p>
         </div>
       </Section>
-      <Section title="Missions" id="mn-all-m"><Missions r={r} /></Section>
+      <Section title={tr('s.missions')} id="mn-all-m"><Missions r={r} /></Section>
     </>
   );
 }
@@ -127,14 +128,14 @@ function Redeem({ r }: { r: Rewards }) {
   return (
     <>
       <p className="small mn-muted">{r.rules.conversionNote}</p>
-      {r.catalog.length === 0 ? <EmptyState icon="gift" title="Nothing to redeem right now" message="New rewards appear here." /> : (
+      {r.catalog.length === 0 ? <EmptyState icon="gift" title={tr('s.nothing_to_redeem_right_now')} message={tr('s.new_rewards_appear_here')} /> : (
         <ul className="mn-catalog">{r.catalog.map((c) => (
           <li key={c.id} className={`mn-reward ${c.available ? '' : 'is-off'}`}>
             <span className="mn-reward__icon"><Icon name="wallet" size={22} /></span>
             <strong>{c.title}</strong>
             <span className="small mn-muted">{pts(c.pointsCost)} points · valid {c.creditValidDays} days</span>
             {!c.available && <span className="small mn-warn">{c.reason}</span>}
-            <Button size="sm" variant={c.available ? 'primary' : 'secondary'} disabled={!c.available} onClick={() => setItem(c)}>Redeem</Button>
+            <Button size="sm" variant={c.available ? 'primary' : 'secondary'} disabled={!c.available} onClick={() => setItem(c)}>{tr('s.redeem')}</Button>
           </li>
         ))}</ul>
       )}
@@ -158,20 +159,20 @@ function RedeemSheet({ item, balance, onClose }: { item: RewardItem; balance: nu
         {done ? (
           <div className="mn-result"><span className="mn-result__icon mn-result__icon--ok"><Icon name="check" size={28} /></span>
             <h2>{money(done.value)} added to your wallet</h2><p className="mn-muted">{pts(done.points)} points used · {pts(done.balance)} points left.</p>
-            {done.walletTransactionId && <Link to={`/wallet/activity/${done.walletTransactionId}`} className="mn-link" onClick={() => toast('Reward redeemed')}>View in Click. Wallet</Link>}
-            <Button block onClick={onClose}>Done</Button></div>
+            {done.walletTransactionId && <Link to={`/wallet/activity/${done.walletTransactionId}`} className="mn-link" onClick={() => toast('Reward redeemed')}>{tr('s.view_in_click_wallet')}</Link>}
+            <Button block onClick={onClose}>{tr('s.done')}</Button></div>
         ) : (
           <>
             <h2>Redeem {item.title}?</h2>
             <dl className="mn-dl">
-              <div><dt>Points used</dt><dd>{pts(item.pointsCost)}</dd></div>
-              <div><dt>Points left</dt><dd>{pts(balance - item.pointsCost)}</dd></div>
-              <div><dt>You get</dt><dd>{money(item.value)} Click. Wallet promo credit</dd></div>
-              <div><dt>Valid for</dt><dd>{item.creditValidDays} days</dd></div>
+              <div><dt>{tr('s.points_used')}</dt><dd>{pts(item.pointsCost)}</dd></div>
+              <div><dt>{tr('s.points_left')}</dt><dd>{pts(balance - item.pointsCost)}</dd></div>
+              <div><dt>{tr('s.you_get')}</dt><dd>{money(item.value)} Click. Wallet promo credit</dd></div>
+              <div><dt>{tr('s.valid_for')}</dt><dd>{item.creditValidDays} days</dd></div>
             </dl>
             <p className="small mn-muted">{item.terms}</p>
             {redeem.isError && <p className="mn-error small" role="alert">{redeem.error instanceof ApiError ? redeem.error.message : 'Couldn’t redeem. No points were used.'}</p>}
-            <div className="mn-row2"><Button variant="secondary" onClick={onClose}>Cancel</Button><Button loading={redeem.isPending} onClick={() => redeem.mutate()}>Redeem</Button></div>
+            <div className="mn-row2"><Button variant="secondary" onClick={onClose}>{tr('common.cancel')}</Button><Button loading={redeem.isPending} onClick={() => redeem.mutate()}>{tr('s.redeem')}</Button></div>
           </>
         )}
       </div>
@@ -188,8 +189,8 @@ function History() {
   const rows = useMemo(() => list.data?.pages.flatMap((p) => p.results) ?? [], [list.data]);
   return (
     <>
-      <div className="mn-chips" role="group" aria-label="Filter history">{HISTORY.map(([v, l]) => <button key={v || 'all'} type="button" className="mn-chip" aria-pressed={kind === v} onClick={() => setKind(v!)}>{l}</button>)}</div>
-      {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={200} /> : rows.length === 0 ? <EmptyState icon="star" title="No points activity yet" message="Points from delivered orders and completed bookings appear here." /> : (
+      <div className="mn-chips" role="group" aria-label={tr('s.filter_history')}>{HISTORY.map(([v, l]) => <button key={v || 'all'} type="button" className="mn-chip" aria-pressed={kind === v} onClick={() => setKind(v!)}>{l}</button>)}</div>
+      {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={200} /> : rows.length === 0 ? <EmptyState icon="star" title={tr('s.no_points_activity_yet')} message={tr('s.points_from_delivered_orders_and_com')} /> : (
         <>
           {groupByDay(rows, (x) => x.createdAt).map((g) => (
             <div key={g.label} className="mn-group"><h3 className="mn-group__label">{g.label}</h3>
@@ -203,7 +204,7 @@ function History() {
               })}</ul>
             </div>
           ))}
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{tr('notif.loadMore')}</Button>}
         </>
       )}
     </>

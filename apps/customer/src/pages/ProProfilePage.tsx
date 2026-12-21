@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -29,12 +30,12 @@ export function ProProfilePage() {
 
   return (
     <div className="sv-page" data-theme="services" style={{ ['--sv-accent' as string]: p.accent }}>
-      <Link to={p.categories[0] ? `/services/${p.categories[0]}` : '/services'} className="sv-back"><Icon name="back" size={18} /> Back</Link>
+      <Link to={p.categories[0] ? `/services/${p.categories[0]}` : '/services'} className="sv-back"><Icon name="back" size={18} /> {tr('common.back')}</Link>
       <header className="sv-profile">
         <ProAvatar p={p} size={104} />
         <div className="sv-profile__id">
           <h1>{p.name}</h1>
-          <p>{p.profession}{p.verified && <span className="sv-verified"><Icon name="shield" size={13} /> ID verified by Click.</span>}</p>
+          <p>{p.profession}{p.verified && <span className="sv-verified"><Icon name="shield" size={13} /> {tr('s.id_verified_by_click')}</span>}</p>
           <Rating r={p.rating} />
           <AvailabilityPill a={p.availability} label={p.availability === 'now' && p.etaMinutes ? `Available now · ~${p.etaMinutes} min` : p.availabilityLabel} />
         </div>
@@ -57,11 +58,11 @@ export function ProProfilePage() {
         </Link>
       </div>
 
-      {p.about && <Section title="About"><p className="sv-about">{p.about}</p>
+      {p.about && <Section title={tr('s.about')}><p className="sv-about">{p.about}</p>
         <p className="small sv-muted">{[p.languages.length ? `Speaks ${p.languages.join(', ')}` : '', `Serves ${p.serviceArea} · ${p.serviceRadiusKm} km`, `On Click. since ${since}`].filter(Boolean).join(' · ')}</p></Section>}
       {p.skills.length > 0 && <div className="sv-tags">{p.skills.map((s) => <span key={s} className="sv-chip">{s}</span>)}</div>}
       {p.certificates.length > 0 && (
-        <Section title="Certificates" kicker="Checked by Click.">
+        <Section title={tr('s.certificates')} kicker="Checked by Click.">
           <ul className="sv-certs">{p.certificates.map((c) => <li key={c.name}><Icon name="check" size={14} /> {c.name}{c.issuer && <span className="sv-muted"> · {c.issuer}</span>}</li>)}</ul>
         </Section>
       )}
@@ -71,22 +72,22 @@ export function ProProfilePage() {
           <div className="sv-pricelist">{cat.jobs.map((j) => (
             <div key={j.id} className={`sv-pricerow${j.id === job ? ' is-on' : ''}`}>
               <span><strong>{j.name}</strong><span className="small sv-muted">{PRICING_HINT[j.pricing]}</span></span>
-              <span className="sv-pricerow__end"><strong>{j.priceLabel}</strong><Link to={book(j.id)} className="sv-btn sv-btn--sm">Book</Link></span>
+              <span className="sv-pricerow__end"><strong>{j.priceLabel}</strong><Link to={book(j.id)} className="sv-btn sv-btn--sm">{tr('s.book')}</Link></span>
             </div>
           ))}</div>
         </Section>
       ))}
 
-      <Section title="Past work" kicker="Photos from the professional">
-        {p.portfolio.length === 0 ? <p className="small sv-muted">No work photos uploaded yet.</p> : (
+      <Section title={tr('s.past_work')} kicker="Photos from the professional">
+        {p.portfolio.length === 0 ? <p className="small sv-muted">{tr('s.no_work_photos_uploaded_yet')}</p> : (
           <div className="sv-portfolio">{p.portfolio.map((x, i) => (
             <button key={x.id} type="button" onClick={() => setPhoto(i)} aria-label={x.caption || 'Open photo'}><img src={x.thumb} alt={x.caption} loading="lazy" /></button>
           ))}</div>
         )}
       </Section>
 
-      <Section title="Working hours">
-        {p.hours.length === 0 ? <p className="small sv-muted">No hours set.</p> : (
+      <Section title={tr('s.working_hours')}>
+        {p.hours.length === 0 ? <p className="small sv-muted">{tr('s.no_hours_set')}</p> : (
           <ul className="sv-hours">{DAYS.map((d, i) => {
             const w = p.hours.filter((h) => h.weekday === i);
             return <li key={d}><span>{d}</span><span className={w.length ? '' : 'sv-muted'}>{w.length ? w.map((h) => `${t12(h.starts)} – ${t12(h.ends)}`).join(', ') : 'Off'}</span></li>;
@@ -94,7 +95,7 @@ export function ProProfilePage() {
         )}
       </Section>
 
-      <Section title="Reviews" kicker={p.rating ? `${p.rating.average} from ${p.rating.count} customers` : 'Verified customers only'}>
+      <Section title={tr('quick.reviews')} kicker={p.rating ? `${p.rating.average} from ${p.rating.count} customers` : 'Verified customers only'}>
         {(p.aspects.quality || p.aspects.behaviour || p.aspects.timeliness) && (
           <div className="sv-aspects">
             {([['quality', 'Work quality'], ['behaviour', 'Behaviour'], ['timeliness', 'On time']] as const).map(([k, l]) => p.aspects[k] != null && (
@@ -102,7 +103,7 @@ export function ProProfilePage() {
             ))}
           </div>
         )}
-        {p.reviews.length === 0 ? <EmptyState icon="star" title="No reviews yet" message="Reviews come only from customers who booked through Click." /> : (
+        {p.reviews.length === 0 ? <EmptyState icon="star" title={tr('s.no_reviews_yet')} message={tr('s.reviews_come_only_from_customers_who')} /> : (
           <ul className="sv-reviews">{p.reviews.map((r) => (
             <li key={r.id}>
               <div className="sv-reviews__top"><strong>{r.author}</strong><span className="sv-rating"><Icon name="star" size={12} /> {r.overall}</span></div>
@@ -113,7 +114,7 @@ export function ProProfilePage() {
         )}
       </Section>
 
-      <Sheet open={photo != null} onClose={() => setPhoto(null)} label="Work photo">
+      <Sheet open={photo != null} onClose={() => setPhoto(null)} label={tr('s.work_photo')}>
         {photo != null && p.portfolio[photo] && <figure className="sv-photo"><img src={p.portfolio[photo]!.src} alt={p.portfolio[photo]!.caption} /><figcaption>{p.portfolio[photo]!.caption}</figcaption></figure>}
       </Sheet>
     </div>

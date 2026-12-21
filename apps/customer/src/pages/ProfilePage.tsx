@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -57,8 +58,8 @@ export function ProfilePage() {
   return (
     <div className="profile" data-theme="profile">
       <header className="profile__head">
-        <button type="button" className="icon-btn" aria-label="Back" onClick={back}><Icon name="back" /></button>
-        <h1>Profile</h1>
+        <button type="button" className="icon-btn" aria-label={tr('common.back')} onClick={back}><Icon name="back" /></button>
+        <h1>{tr('account.profile')}</h1>
         <span className="profile__head-spacer" aria-hidden="true" />
       </header>
 
@@ -69,26 +70,26 @@ export function ProfilePage() {
           <div className="pcomplete">
             <span className="pcomplete__text"><strong>Profile {complete}% complete</strong>
               <span>{!user?.avatarUrl ? 'Tap your photo above to add one, so partners recognise you.' : 'Add an address for faster checkout.'}</span></span>
-            <span className="pcomplete__bar" role="progressbar" aria-valuenow={complete} aria-valuemin={0} aria-valuemax={100} aria-label="Profile completeness"><span style={{ width: `${complete}%` }} /></span>
-            {needsAddress && <Link to="/account/addresses" className="btn btn--secondary btn--sm">Add address</Link>}
+            <span className="pcomplete__bar" role="progressbar" aria-valuenow={complete} aria-valuemin={0} aria-valuemax={100} aria-label={tr('s.profile_completeness')}><span style={{ width: `${complete}%` }} /></span>
+            {needsAddress && <Link to="/account/addresses" className="btn btn--secondary btn--sm">{tr('s.add_address')}</Link>}
           </div>
         )}
 
         {summary.isError ? (
           <div className="hstate" role="alert">
             <span className="hstate__icon hstate__icon--error"><Icon name="alert" size={18} /></span>
-            <div><strong>We couldn’t load your profile.</strong><span>Your details are safe. Please try again.</span></div>
-            <button className="btn btn--outline btn--sm" onClick={() => summary.refetch()}>Try again</button>
+            <div><strong>{tr('s.we_couldn_t_load_your_profile')}</strong><span>{tr('s.your_details_are_safe_please_try_aga')}</span></div>
+            <button className="btn btn--outline btn--sm" onClick={() => summary.refetch()}>{tr('common.retry')}</button>
           </div>
         ) : (
           <section aria-labelledby="yours-h" className="profile__sec">
-            <h2 id="yours-h" className="profile__h">Your Click.</h2>
+            <h2 id="yours-h" className="profile__h">{tr('explore.yours')}</h2>
             <ProfileBadges summary={summary} />
           </section>
         )}
 
         <section aria-labelledby="activity-h" className="profile__sec">
-          <h2 id="activity-h" className="profile__h">Orders &amp; bookings</h2>
+          <h2 id="activity-h" className="profile__h">{tr('s.orders_amp_bookings')}</h2>
           <nav className="prows prows--grid" aria-labelledby="activity-h">
             {activity.map((r) => (
               <Link key={r.to} to={r.to} className="prow" data-theme={r.theme}>
@@ -101,7 +102,7 @@ export function ProfilePage() {
         </section>
 
         <section aria-labelledby="account-h" className="profile__sec">
-          <h2 id="account-h" className="profile__h">Account</h2>
+          <h2 id="account-h" className="profile__h">{tr('explore.account')}</h2>
           <nav className="prows" aria-labelledby="account-h">
             {account.map((r) => (
               <Link key={r.to} to={r.to} className="prow" data-theme={r.theme}>
@@ -115,23 +116,23 @@ export function ProfilePage() {
         </section>
 
         <section aria-labelledby="security-h" className="profile__sec">
-          <h2 id="security-h" className="profile__h">Security</h2>
+          <h2 id="security-h" className="profile__h">{tr('s.security')}</h2>
           <div className="prows">
             <button type="button" className="prow" data-theme="profile" onClick={() => setSecurityOpen(true)}>
               <span className="prow__icon"><Icon name="shield" size={19} /></span>
-              <span className="prow__text"><strong>Security</strong><span>How you sign in and this device’s session</span></span>
+              <span className="prow__text"><strong>{tr('s.security')}</strong><span>{tr('s.how_you_sign_in_and_this_device_s_se')}</span></span>
               <Icon name="right" size={18} className="prow__chev" />
             </button>
             <button type="button" className="prow prow--logout" onClick={() => setLogoutOpen(true)}>
               <span className="prow__icon"><Icon name="logout" size={19} /></span>
-              <span className="prow__text"><strong>Log out</strong><span>Sign out of Click. on this device</span></span>
+              <span className="prow__text"><strong>{tr('account.logout')}</strong><span>{tr('s.sign_out_of_click_on_this_device')}</span></span>
             </button>
           </div>
         </section>
 
         <footer className="profile__brand">
           <span className="brand__word">Click<span className="brand__dot">.</span></span>
-          <span>A venture of IFX Group</span>
+          <span>{tr('s.a_venture_of_ifx_group')}</span>
         </footer>
       </main>
 
@@ -144,18 +145,18 @@ export function ProfilePage() {
 function SecuritySheet({ open, onClose, onLogout }: { open: boolean; onClose: () => void; onLogout: () => void }) {
   const { user } = useAuth();
   return (
-    <Sheet open={open} onClose={onClose} label="Security">
+    <Sheet open={open} onClose={onClose} label={tr('s.security')}>
       <div className="psheet">
-        <h2>Security</h2>
+        <h2>{tr('s.security')}</h2>
         <dl className="psec">
-          <div><dt>Sign-in method</dt><dd>One-time code sent to your phone</dd></div>
-          {user?.phone && <div><dt>Verified phone</dt><dd>{maskPhone(user.phone.replace(/[^\d+]/g, ''))}{user.phoneVerified ? ' · verified' : ''}</dd></div>}
-          <div><dt>This device</dt><dd>Signed in until you log out. Your session renews securely in the background.</dd></div>
+          <div><dt>{tr('s.sign_in_method')}</dt><dd>{tr('s.one_time_code_sent_to_your_phone')}</dd></div>
+          {user?.phone && <div><dt>{tr('s.verified_phone')}</dt><dd>{maskPhone(user.phone.replace(/[^\d+]/g, ''))}{user.phoneVerified ? ' · verified' : ''}</dd></div>}
+          <div><dt>{tr('s.this_device')}</dt><dd>{tr('s.signed_in_until_you_log_out_your_ses')}</dd></div>
         </dl>
-        <p className="small muted">Changing your phone number needs a fresh verification and isn’t available in the app yet. Contact Help & Support if you’ve lost access to your number. To end other sign-ins, use <Link to="/safety" onClick={onClose}>Safety Center</Link>.</p>
+        <p className="small muted">{tr('s.changing_your_phone_number_needs_a_f')} <Link to="/safety" onClick={onClose}>{tr('s.safety_center')}</Link>.</p>
         <div className="row" style={{ flexWrap: 'wrap' }}>
-          <Link to="/help/new?category=account" className="btn btn--outline" onClick={onClose}>Contact support</Link>
-          <Button variant="ghost" onClick={onLogout}>Log out</Button>
+          <Link to="/help/new?category=account" className="btn btn--outline" onClick={onClose}>{tr('wal.contact')}</Link>
+          <Button variant="ghost" onClick={onLogout}>{tr('account.logout')}</Button>
         </div>
         <div className="row" style={{ justifyContent: 'flex-end', marginTop: 12 }}><DeleteAccount onDone={onClose} /></div>
       </div>
@@ -174,11 +175,11 @@ function LogoutDialog({ open, onClose }: { open: boolean; onClose: () => void })
     navigate('/login', { replace: true });
   }
   return (
-    <Sheet open={open} onClose={onClose} label="Log out of Click.?">
+    <Sheet open={open} onClose={onClose} label={tr('s.log_out_of_click')}>
       <div className="psheet" role="alertdialog" aria-labelledby="logout-h" aria-describedby="logout-d">
-        <h2 id="logout-h">Log out of Click.?</h2>
-        <p id="logout-d" className="muted">You’ll need to sign in again to access your account.</p>
-        <div className="row"><Button variant="outline" onClick={onClose} disabled={busy}>Cancel</Button><Button variant="danger" onClick={confirm} loading={busy}>Log out</Button></div>
+        <h2 id="logout-h">{tr('s.log_out_of_click')}</h2>
+        <p id="logout-d" className="muted">{tr('s.you_ll_need_to_sign_in_again_to_acce')}</p>
+        <div className="row"><Button variant="outline" onClick={onClose} disabled={busy}>{tr('common.cancel')}</Button><Button variant="danger" onClick={confirm} loading={busy}>{tr('account.logout')}</Button></div>
       </div>
     </Sheet>
   );

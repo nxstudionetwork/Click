@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -62,8 +63,8 @@ export function ExperienceBookPage() {
 
   return (
     <div className="bk-page bk-bookflow" data-theme="bookings">
-      <Link to={back} className="bk-back"><Icon name="back" size={18} /> Change date or tickets</Link>
-      <ol className="bk-steps" aria-label="Booking steps">{['Date & tickets', 'Details', 'Payment'].map((s, i) => <li key={s} className={i === 0 ? 'is-done' : i === 1 ? 'is-now' : ''}>{s}</li>)}</ol>
+      <Link to={back} className="bk-back"><Icon name="back" size={18} /> {tr('s.change_date_or_tickets')}</Link>
+      <ol className="bk-steps" aria-label={tr('s.booking_steps')}>{['Date & tickets', 'Details', 'Payment'].map((s, i) => <li key={s} className={i === 0 ? 'is-done' : i === 1 ? 'is-now' : ''}>{s}</li>)}</ol>
       {review.isError ? <ErrorState error={review.error} onRetry={() => review.refetch()} /> : !r ? <Skeleton height={300} radius={22} /> : (
         <form onSubmit={submit} noValidate className="bk-form">
           <section className="bk-sec bk-summary" style={{ ['--bk-accent' as string]: r.attraction.accent }}>
@@ -71,43 +72,43 @@ export function ExperienceBookPage() {
             <h1 className="bk-title">{r.offering.name}</h1>
             <p className="bk-muted">{r.attraction.name}, {r.attraction.city}</p>
             <dl className="bk-dl">
-              <dt>Date</dt><dd>{fmtDay(r.visitDate, { weekday: 'long', day: 'numeric', month: 'long' })}</dd>
-              <dt>Time</dt><dd>{fmtSlot(r.slotTime)}</dd>
-              {r.pickupPoint && <><dt>Pickup</dt><dd>{r.pickupPoint}</dd></>}
+              <dt>{tr('s.date')}</dt><dd>{fmtDay(r.visitDate, { weekday: 'long', day: 'numeric', month: 'long' })}</dd>
+              <dt>{tr('s.time')}</dt><dd>{fmtSlot(r.slotTime)}</dd>
+              {r.pickupPoint && <><dt>{tr('s.pickup')}</dt><dd>{r.pickupPoint}</dd></>}
               <dt>{r.attraction.kind === 'temple' ? 'Devotees' : 'Visitors'}</dt><dd>{r.visitors}</dd>
             </dl>
             <ul className="bk-lines">
               {r.lines.map((l) => <li key={l.visitor}><span>{l.label} × {l.qty}</span><span>{Number(l.amount) ? formatMoney(l.amount) : 'Free'}</span></li>)}
               {Number(r.discount) > 0 && <li className="bk-ok"><span>{r.offer}</span><span>−{formatMoney(r.discount)}</span></li>}
-              {Number(r.tax) > 0 && <li><span>Taxes (GST)</span><span>{formatMoney(r.tax)}</span></li>}
-              <li className="bk-lines__total"><span>Total</span><span>{Number(r.total) ? formatMoney(r.total) : 'Free'}</span></li>
+              {Number(r.tax) > 0 && <li><span>{tr('s.taxes_gst')}</span><span>{formatMoney(r.tax)}</span></li>}
+              <li className="bk-lines__total"><span>{tr('order.total')}</span><span>{Number(r.total) ? formatMoney(r.total) : 'Free'}</span></li>
             </ul>
             <p className="small bk-muted">{r.policy}</p>
             {r.points > 0 && <p className="small"><Icon name="star" size={12} /> You’ll earn {r.points} Click. Rewards points after your visit.</p>}
             {r.offering.requirements && <p className="small bk-note"><Icon name="alert" size={12} /> {r.offering.requirements}</p>}
             {r.dressCode && <p className="small bk-muted">Dress: {r.dressCode}</p>}
           </section>
-          {!r.bookable && <p className="bk-alert" role="alert"><Icon name="alert" size={14} /> {r.problem} <Link to={back} className="bk-link">Choose again</Link></p>}
+          {!r.bookable && <p className="bk-alert" role="alert"><Icon name="alert" size={14} /> {r.problem} <Link to={back} className="bk-link">{tr('s.choose_again')}</Link></p>}
 
-          <fieldset className="bk-fs"><legend className="bk-h3">Lead visitor</legend>
-            <label className="bk-field"><span className="small">Full name</span><input value={lead.name} autoComplete="name" onChange={(e) => setLead({ ...lead, name: e.target.value })} aria-invalid={!!errors.name} /></label>
+          <fieldset className="bk-fs"><legend className="bk-h3">{tr('s.lead_visitor')}</legend>
+            <label className="bk-field"><span className="small">{tr('settings.fullName')}</span><input value={lead.name} autoComplete="name" onChange={(e) => setLead({ ...lead, name: e.target.value })} aria-invalid={!!errors.name} /></label>
             {errors.name && <p className="bk-error small">{errors.name}</p>}
-            <label className="bk-field"><span className="small">Phone</span><input type="tel" autoComplete="tel" value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} aria-invalid={!!errors.phone} /></label>
+            <label className="bk-field"><span className="small">{tr('help.phone')}</span><input type="tel" autoComplete="tel" value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} aria-invalid={!!errors.phone} /></label>
             {errors.phone && <p className="bk-error small">{errors.phone}</p>}
-            <label className="bk-field"><span className="small">Email (optional)</span><input type="email" autoComplete="email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} /></label>
+            <label className="bk-field"><span className="small">{tr('s.email_optional')}</span><input type="email" autoComplete="email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} /></label>
             {errors.email && <p className="bk-error small">{errors.email}</p>}
-            {r.visitors > 1 && <label className="bk-field"><span className="small">Other visitors’ names (optional, comma separated)</span><input value={names} onChange={(e) => setNames(e.target.value)} /></label>}
+            {r.visitors > 1 && <label className="bk-field"><span className="small">{tr('s.other_visitors_names_optional_comma')}</span><input value={names} onChange={(e) => setNames(e.target.value)} /></label>}
           </fieldset>
 
           {Number(r.subtotal) > 0 && (
-            <div className="bk-coupon"><input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Offer code" aria-label="Offer code" />
-              <Button variant="secondary" size="sm" onClick={() => setApplied(coupon.trim())}>Apply</Button></div>
+            <div className="bk-coupon"><input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder={tr('s.offer_code')} aria-label={tr('s.offer_code')} />
+              <Button variant="secondary" size="sm" onClick={() => setApplied(coupon.trim())}>{tr('s.apply')}</Button></div>
           )}
           {Number(r.subtotal) > 0 && <ClaimedCodes service="bookings" current={applied} onPick={(c) => { setCoupon(c); setApplied(c); }} />}
           {r.couponError && <p className="small bk-warn">{r.couponError}</p>}
 
           {Number(r.total) > 0 && (
-            <section className="bk-sec"><h2 className="bk-h3">Payment</h2>
+            <section className="bk-sec"><h2 className="bk-h3">{tr('order.payment')}</h2>
               <PayMethodPicker total={r.total} value={method} onChange={setMethod} />
               {method === 'wallet' && short && <p className="small bk-warn">Your balance is lower than the total. If you continue, your places are held for {r.holdMinutes} minutes so you can pay another way.</p>}
             </section>

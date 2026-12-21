@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef, type ClipboardEvent } from 'react';
 
 type OtpCredential = Credential & { code?: string };
@@ -42,7 +43,7 @@ export function OtpInput({ value, onChange, length = 6, disabled, invalid, onCom
   };
 
   return (
-    <div className={`otp ${invalid ? 'otp--invalid' : ''}`} role="group" aria-label="Verification code" onPaste={onPaste}>
+    <div className={`otp ${invalid ? 'otp--invalid' : ''}`} role="group" aria-label={tr('s.verification_code')} onPaste={onPaste}>
       {Array.from({ length }, (_, i) => (
         <input
           key={i}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -21,16 +22,16 @@ export function MyBookingsPage() {
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); setSp(n, { replace: true }); };
   return (
     <div className="bk-page" data-theme="bookings">
-      <Link to="/bookings" className="bk-back"><Icon name="back" size={18} /> Bookings</Link>
-      <h1 className="bk-title">My bookings</h1>
+      <Link to="/bookings" className="bk-back"><Icon name="back" size={18} /> {tr('quick.bookings')}</Link>
+      <h1 className="bk-title">{tr('s.my_bookings')}</h1>
       <div className="bk-tabs" role="tablist">{TABS.map(([k, l]) => (
         <button key={k} type="button" role="tab" aria-selected={group === k} className={group === k ? 'is-on' : ''} onClick={() => set('group', k === 'upcoming' ? '' : k)}>
           {l}{q.data ? ` (${q.data.counts[k]})` : ''}</button>))}</div>
-      <div className="bk-chips" aria-label="Type">{KINDS.map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'is-on' : ''} onClick={() => set('kind', k)}>{l}</button>)}</div>
-      {q.data && q.data.unavailable.length > 0 && <p className="bk-alert small">Some bookings ({q.data.unavailable.join(', ')}) couldn’t load right now. <button type="button" className="bk-link" onClick={() => q.refetch()}>Retry</button></p>}
+      <div className="bk-chips" aria-label={tr('s.type')}>{KINDS.map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'is-on' : ''} onClick={() => set('kind', k)}>{l}</button>)}</div>
+      {q.data && q.data.unavailable.length > 0 && <p className="bk-alert small">Some bookings ({q.data.unavailable.join(', ')}) couldn’t load right now. <button type="button" className="bk-link" onClick={() => q.refetch()}>{tr('s.retry')}</button></p>}
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={200} radius={18} /> : q.data.results.length === 0 ? (
-        <EmptyState icon="ticket" title={group === 'upcoming' ? 'Nothing coming up' : 'No bookings here yet'} message="Temples, attractions, journeys, stays, shows, events and services you book appear here."
-          action={<Link to="/bookings" className="bk-btn">Find something to book</Link>} />
+        <EmptyState icon="ticket" title={group === 'upcoming' ? 'Nothing coming up' : 'No bookings here yet'} message={tr('s.temples_attractions_journeys_stays_s')}
+          action={<Link to="/bookings" className="bk-btn">{tr('s.find_something_to_book')}</Link>} />
       ) : (
         <ul className="bk-resv">{q.data.results.map((r) => (
           <li key={r.id}><Link to={r.link} className="bk-resv__row" data-theme={r.theme}>

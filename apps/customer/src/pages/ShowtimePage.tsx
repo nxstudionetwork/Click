@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -25,7 +26,7 @@ export function ShowtimePage() {
     <div className="st-page" data-theme="movies">
       <header className="st-intro">
         <h1>Showtime<span>.</span></h1>
-        <p>Your next story starts here.</p>
+        <p>{tr('s.your_next_story_starts_here')}</p>
       </header>
 
       {home.isError ? <ErrorState error={home.error} onRetry={() => home.refetch()} /> : home.isPending ? (
@@ -35,8 +36,8 @@ export function ShowtimePage() {
           {d!.featured && <Featured f={d!.featured} onTrailer={() => setTrailer(d!.featured)} />}
 
           {d!.highlights.length > 0 && (
-            <section className="st-sec" aria-label="Show Highlights">
-              <SectionHead title="Show Highlights" subtitle="What everyone’s booking and talking about." />
+            <section className="st-sec" aria-label={tr('s.show_highlights')}>
+              <SectionHead title={tr('s.show_highlights')} subtitle={tr('s.what_everyone_s_booking_and_talking')} />
               <div className="st-rail st-rail--highlights">{d!.highlights.map((t) => <TitleCard key={t.id} t={t} />)}</div>
             </section>
           )}
@@ -44,7 +45,7 @@ export function ShowtimePage() {
           <ShowtimeSearchField />
 
           {(d!.filters.languages.length > 0 || d!.filters.formats.length > 0) && (
-            <nav className="st-filters" aria-label="Quick filters">
+            <nav className="st-filters" aria-label={tr('s.quick_filters')}>
               {d!.filters.formats.filter((f) => f !== '2D').map((f) => <Link key={f} to={`/showtime/search?format=${f}`} className="chip">{f}</Link>)}
               {d!.filters.languages.slice(0, 8).map((l) => <Link key={l} to={`/showtime/search?language=${encodeURIComponent(l)}`} className="chip">{l}</Link>)}
               {d!.filters.genres.slice(0, 8).map((g) => <Link key={g} to={`/showtime/search?genre=${encodeURIComponent(g)}`} className="chip">{g}</Link>)}
@@ -54,7 +55,7 @@ export function ShowtimePage() {
           {d!.sections.map((s) => <Section key={s.id} s={s} onTrailer={setTrailer} />)}
 
           {d!.cinemas.length > 0 && (
-            <section className="st-sec" aria-label="Cinemas near you">
+            <section className="st-sec" aria-label={tr('s.cinemas_near_you')}>
               <SectionHead title={d!.locationUsed ? 'Cinemas Near You' : 'Cinemas'}
                 subtitle={d!.locationUsed ? 'Nearest first, from your selected location.' : 'Choose a location on Home to see distances.'} />
               <div className="st-cinemas">
@@ -72,8 +73,8 @@ export function ShowtimePage() {
           )}
 
           {d!.formats.length > 0 && (
-            <section className="st-sec" aria-label="Watch it bigger">
-              <SectionHead title="Watch It Bigger" subtitle="Premium formats playing near you." />
+            <section className="st-sec" aria-label={tr('s.watch_it_bigger')}>
+              <SectionHead title={tr('s.watch_it_bigger_6003')} subtitle={tr('s.premium_formats_playing_near_you')} />
               <div className="st-formats">
                 {d!.formats.map((f) => (
                   <Link key={f.code} to={f.code === 'atmos' ? '/showtime/search?q=dolby atmos' : `/showtime/search?format=${f.code}`} className="st-format">
@@ -85,8 +86,8 @@ export function ShowtimePage() {
           )}
 
           {d!.offers.length > 0 && (
-            <section className="st-sec" aria-label="Offers">
-              <SectionHead title="Offers" subtitle="Applied and checked by Click. at checkout." />
+            <section className="st-sec" aria-label={tr('quick.offers')}>
+              <SectionHead title={tr('quick.offers')} subtitle={tr('s.applied_and_checked_by_click_at_chec')} />
               <div className="st-offers">
                 {d!.offers.map((o) => (
                   <div key={o.id} className="st-offer"><strong>{o.title}</strong>{o.description && <span>{o.description}</span>}
@@ -122,8 +123,8 @@ function Featured({ f, onTrailer }: { f: NonNullable<import('@click/api').Showti
           </div>
           <div className="st-meta" style={{ marginTop: 4 }}>{f.languages.join(' • ')}</div>
           <div className="st-hero__ctas">
-            {f.trailerUrl && <button type="button" className="st-btn st-btn--ghost" onClick={onTrailer}><Icon name="play" size={16} /> Watch trailer</button>}
-            {f.bookable ? <Link to={`/showtime/${f.slug}#times`} className="st-btn st-btn--book"><Icon name="ticket" size={16} /> Book now</Link>
+            {f.trailerUrl && <button type="button" className="st-btn st-btn--ghost" onClick={onTrailer}><Icon name="play" size={16} /> {tr('s.watch_trailer')}</button>}
+            {f.bookable ? <Link to={`/showtime/${f.slug}#times`} className="st-btn st-btn--book"><Icon name="ticket" size={16} /> {tr('s.book_now')}</Link>
               : <InterestButton t={f} />}
           </div>
           {f.mediaCredit && <p className="st-credit" style={{ marginTop: 8 }}>{f.mediaCredit}</p>}
@@ -148,13 +149,13 @@ function Section({ s, onTrailer }: { s: ShowtimeSection; onTrailer: (t: Showtime
 /** Click.'s evening: each step is the customer's own choice (nothing is booked or paid automatically). */
 function PlanYourNight() {
   return (
-    <section className="st-plan" aria-label="Plan your night">
-      <h2 style={{ color: '#fff' }}>Plan Your Night</h2>
-      <p>Book a show, then get a ride to the cinema and something to eat, all on Click. You confirm every step.</p>
+    <section className="st-plan" aria-label={tr('s.plan_your_night_3957')}>
+      <h2 style={{ color: '#fff' }}>{tr('s.plan_your_night')}</h2>
+      <p>{tr('s.book_a_show_then_get_a_ride_to_the_c')}</p>
       <div className="st-plan__steps">
-        <a href="#top" className="st-plan__step" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span><Icon name="ticket" size={18} /></span>Book a show</a>
-        <Link to="/food" className="st-plan__step"><span><Icon name="food" size={18} /></span>Grab a bite</Link>
-        <Link to="/rides" className="st-plan__step"><span><Icon name="ride" size={18} /></span>Ride there</Link>
+        <a href="#top" className="st-plan__step" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><span><Icon name="ticket" size={18} /></span>{tr('s.book_a_show')}</a>
+        <Link to="/food" className="st-plan__step"><span><Icon name="food" size={18} /></span>{tr('s.grab_a_bite')}</Link>
+        <Link to="/rides" className="st-plan__step"><span><Icon name="ride" size={18} /></span>{tr('s.ride_there')}</Link>
       </div>
     </section>
   );

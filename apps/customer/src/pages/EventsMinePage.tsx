@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -20,13 +21,13 @@ export function EventsMinePage() {
 
   return (
     <div className="ev-page" data-theme="events">
-      <Link to="/events" className="ev-back"><Icon name="back" size={18} /> Events</Link>
-      <h1 className="ev-title">My events</h1>
-      <div className="ev-seg ev-seg--wide" role="tablist" aria-label="My events">
+      <Link to="/events" className="ev-back"><Icon name="back" size={18} /> {tr('s.events')}</Link>
+      <h1 className="ev-title">{tr('s.my_events')}</h1>
+      <div className="ev-seg ev-seg--wide" role="tablist" aria-label={tr('s.my_events')}>
         {TABS.map(([t, l]) => <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setSp({ tab: t }, { replace: true })}>{l}</button>)}
       </div>
       {cur.isError ? <ErrorState error={cur.error} onRetry={() => cur.refetch()} /> : cur.isPending ? <Skeleton height={240} radius={20} /> : tab === 'plans' ? (
-        plans.data!.results.length === 0 ? <EmptyState icon="gift" title="No event plans yet" action={<Link to="/events/plan" className="btn btn--primary">Plan an event</Link>} /> : (
+        plans.data!.results.length === 0 ? <EmptyState icon="gift" title={tr('s.no_event_plans_yet')} action={<Link to="/events/plan" className="btn btn--primary">{tr('s.plan_an_event')}</Link>} /> : (
           <ul className="ev-list">{plans.data!.results.map((p) => (
             <li key={p.id} style={{ ['--ev-accent' as string]: p.eventType.accent }}>
               <Link to={`/events/plans/${p.id}`} className="ev-row-link">
@@ -40,14 +41,14 @@ export function EventsMinePage() {
           ))}</ul>
         )
       ) : tab === 'saved' ? (
-        saved.data!.providers.length + saved.data!.packages.length === 0 ? <EmptyState icon="heart" title="Nothing saved yet" message="Tap the heart on a team, venue or package to save it." /> : (
+        saved.data!.providers.length + saved.data!.packages.length === 0 ? <EmptyState icon="heart" title={tr('s.nothing_saved_yet')} message={tr('s.tap_the_heart_on_a_team_venue_or_pac')} /> : (
           <>
             {saved.data!.providers.length > 0 && <div className="ev-grid">{saved.data!.providers.map((p) => <ProviderCardView key={p.id} p={p} />)}</div>}
-            {saved.data!.packages.length > 0 && <div className="ev-grid">{saved.data!.packages.map((x) => <PackageCardView key={x.id} pkg={x} showProvider action={<Link to={`/events/book?package=${x.id}`} className="ev-btn ev-btn--sm">Book</Link>} />)}</div>}
+            {saved.data!.packages.length > 0 && <div className="ev-grid">{saved.data!.packages.map((x) => <PackageCardView key={x.id} pkg={x} showProvider action={<Link to={`/events/book?package=${x.id}`} className="ev-btn ev-btn--sm">{tr('s.book')}</Link>} />)}</div>}
           </>
         )
       ) : bookings.data!.results.length === 0 ? (
-        <EmptyState icon="ticket" title={tab === 'upcoming' ? 'No upcoming bookings' : 'No past bookings'} action={<Link to="/events/plan" className="btn btn--primary">Plan an event</Link>} />
+        <EmptyState icon="ticket" title={tab === 'upcoming' ? 'No upcoming bookings' : 'No past bookings'} action={<Link to="/events/plan" className="btn btn--primary">{tr('s.plan_an_event')}</Link>} />
       ) : (
         <ul className="ev-list">{bookings.data!.results.map((b) => (
           <li key={b.id} style={{ ['--ev-accent' as string]: b.provider.accent }}>
@@ -58,7 +59,7 @@ export function EventsMinePage() {
                 <span className={`ev-status ev-status--${b.status} small`}>{b.statusLabel}</span></span>
               <span className="ev-price">{formatMoney(b.total)}</span>
             </Link>
-            {b.status === 'completed' && !b.reviewed && <Link to={`/events/bookings/${b.id}`} className="ev-link small ev-list__act">Leave a review</Link>}
+            {b.status === 'completed' && !b.reviewed && <Link to={`/events/bookings/${b.id}`} className="ev-link small ev-list__act">{tr('s.leave_a_review')}</Link>}
           </li>
         ))}</ul>
       )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
@@ -48,12 +49,12 @@ export function CardPage({ onboardingStep = true }: { onboardingStep?: boolean }
       </div>
       <CustomerCard user={user} />
       <div className="row card-actions">
-        <Button variant="outline" onClick={save} loading={busy === 'save'}><Icon name="plus" size={18} /> Save</Button>
-        <Button variant="outline" onClick={share} loading={busy === 'share'}><Icon name="send" size={18} /> Share</Button>
+        <Button variant="outline" onClick={save} loading={busy === 'save'}><Icon name="plus" size={18} /> {tr('common.save')}</Button>
+        <Button variant="outline" onClick={share} loading={busy === 'share'}><Icon name="send" size={18} /> {tr('s.share')}</Button>
       </div>
-      <p className="small muted">Saving or sharing includes only your name, Click ID and QR code. Never your phone or email.</p>
-      {onboardingStep ? <Button block className="btn--lg" onClick={() => navigate('/', { replace: true })}>Start exploring Click</Button>
-        : <Link to="/account" className="btn btn--ghost">Back to account</Link>}
+      <p className="small muted">{tr('s.saving_or_sharing_includes_only_your')}</p>
+      {onboardingStep ? <Button block className="btn--lg" onClick={() => navigate('/', { replace: true })}>{tr('s.start_exploring_click')}</Button>
+        : <Link to="/account" className="btn btn--ghost">{tr('s.back_to_account')}</Link>}
     </div>
   );
   return onboardingStep ? <AuthLayout visual={false}>{body}</AuthLayout> : <div style={{ maxWidth: 560, margin: '0 auto' }}>{body}</div>;

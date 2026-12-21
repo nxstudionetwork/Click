@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -23,7 +24,7 @@ export function ProviderMark({ p, size = 56 }: { p: { name: string; logoUrl: str
 }
 
 export function RatingLine({ r }: { r: { average: string; count: number } | null }) {
-  if (!r) return <span className="ev-muted small">New on Click.</span>;
+  if (!r) return <span className="ev-muted small">{tr('s.new_on_click')}</span>;
   return <span className="ev-rating"><Icon name="star" size={13} /> {r.average} <span className="ev-muted">({r.count})</span></span>;
 }
 
@@ -67,14 +68,14 @@ export function ProviderCardView({ p, query = '', extra, compact = false }: { p:
     <article className={`ev-card${compact ? ' ev-card--compact' : ''}`} style={{ ['--ev-accent' as string]: p.accent }}>
       <Link to={to} className="ev-card__link" aria-label={`${p.name}, ${p.kindLabel}`}>
         <div className="ev-card__band">{p.coverUrl ? <img src={p.coverUrl} alt="" loading="lazy" /> : <span className="ev-card__pattern" aria-hidden="true" />}
-          {p.featured && <span className="ev-badge ev-badge--gold">Featured</span>}
+          {p.featured && <span className="ev-badge ev-badge--gold">{tr('s.featured')}</span>}
         </div>
         <div className="ev-card__body">
           <div className="ev-card__id">
             <ProviderMark p={p} size={52} />
             <div>
               <strong>{p.name}</strong>
-              <span className="small ev-muted">{p.kindLabel}{p.venue ? ` · ${p.venue.spaceType}` : ''}{p.verified && <span className="ev-verified"><Icon name="shield" size={12} /> Verified</span>}</span>
+              <span className="small ev-muted">{p.kindLabel}{p.venue ? ` · ${p.venue.spaceType}` : ''}{p.verified && <span className="ev-verified"><Icon name="shield" size={12} /> {tr('settings.verified')}</span>}</span>
               <RatingLine r={p.rating} />
             </div>
           </div>
@@ -128,7 +129,7 @@ export function LiveEventCard({ e }: { e: LiveEvent }) {
         <strong>{e.title}</strong>
         <span className="small ev-muted">{new Date(e.startsAt).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}{e.shows > 1 ? ` · ${e.shows} shows` : ''}</span>
         <span className="small ev-muted"><Icon name="pin" size={12} /> {e.venue}, {e.area}{e.distanceKm != null ? ` · ${e.distanceKm.toFixed(1)} km` : ''}</span>
-        <span className="ev-live__foot"><span className="ev-price">{e.priceFrom ? `From ${formatMoney(e.priceFrom)}` : ''}</span><span className="ev-link small">View details</span></span>
+        <span className="ev-live__foot"><span className="ev-price">{e.priceFrom ? `From ${formatMoney(e.priceFrom)}` : ''}</span><span className="ev-link small">{tr('s.view_details')}</span></span>
       </span>
     </Link>
   );

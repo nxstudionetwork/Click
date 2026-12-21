@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -74,43 +75,43 @@ export function TravelPage() {
       <section className="tv-hero">
         <div className="tv-hero__lines" aria-hidden="true" />
         <span className="tv-kicker">Click. Travel</span>
-        <h1>Travel</h1>
-        <p className="tv-hero__tag">Go farther. Book smarter.</p>
-        <p className="tv-muted">Buses, trains and flights — all in one journey.</p>
+        <h1>{tr('s.travel')}</h1>
+        <p className="tv-hero__tag">{tr('s.go_farther_book_smarter')}</p>
+        <p className="tv-muted">{tr('s.buses_trains_and_flights_all_in_one')}</p>
       </section>
 
       <form className="tv-search" onSubmit={submit} noValidate aria-labelledby="tv-q">
-        <h2 id="tv-q" className="tv-search__q">Where are you going?</h2>
+        <h2 id="tv-q" className="tv-search__q">{tr('s.where_are_you_going')}</h2>
         <ModeTabs value={mode} onChange={(m) => { setMode(m); setCls(''); if (m !== 'flight') setPax((p) => ({ ...p, infants: 0 })); }} />
         <div className="tv-search__ends">
-          <PlaceField label="From" mode={mode} value={from} onPick={(p) => { setFrom(p); setError(''); }} />
-          <button type="button" className="tv-swap" aria-label="Swap From and To" onClick={() => { setFrom(to); setTo(from); }}><Icon name="swap" size={18} /></button>
-          <PlaceField label="To" mode={mode} value={to} onPick={(p) => { setTo(p); setError(''); }} />
+          <PlaceField label={tr('s.from')} mode={mode} value={from} onPick={(p) => { setFrom(p); setError(''); }} />
+          <button type="button" className="tv-swap" aria-label={tr('s.swap_from_and_to')} onClick={() => { setFrom(to); setTo(from); }}><Icon name="swap" size={18} /></button>
+          <PlaceField label={tr('s.to')} mode={mode} value={to} onPick={(p) => { setTo(p); setError(''); }} />
         </div>
         {!from && selected?.city && <button type="button" className="tv-link small" onClick={useMyCity}><Icon name="locate" size={14} /> Leave from my city ({selected.city})</button>}
         <div className="tv-search__row">
           <label className="tv-field"><span className="tv-field__label">{mode === 'train' ? 'Journey date' : 'Departure'}</span>
             <input className="tv-field__input" type="date" min={todayIso()} value={date} onChange={(e) => { setDate(e.target.value); if (ret < e.target.value) setRet(e.target.value); }} required /></label>
           {mode !== 'train' && (roundTrip
-            ? <label className="tv-field"><span className="tv-field__label">Return</span>
+            ? <label className="tv-field"><span className="tv-field__label">{tr('s.return')}</span>
                 <input className="tv-field__input" type="date" min={date} value={ret} onChange={(e) => setRet(e.target.value)} /></label>
-            : <button type="button" className="tv-field tv-field--btn" onClick={() => setRoundTrip(true)}><span className="tv-field__label">Return</span><span className="tv-field__value tv-muted">+ Add return</span></button>)}
+            : <button type="button" className="tv-field tv-field--btn" onClick={() => setRoundTrip(true)}><span className="tv-field__label">{tr('s.return')}</span><span className="tv-field__value tv-muted">+ Add return</span></button>)}
           <PaxPicker mode={mode} value={pax} max={max} onChange={setPax} />
           {mode === 'train' && (
-            <label className="tv-field"><span className="tv-field__label">Class</span>
+            <label className="tv-field"><span className="tv-field__label">{tr('s.class')}</span>
               <select className="tv-field__input" value={cls} onChange={(e) => setCls(e.target.value)}>
-                <option value="">All classes</option>{(home.data?.trainClasses ?? []).map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
+                <option value="">{tr('s.all_classes')}</option>{(home.data?.trainClasses ?? []).map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
               </select></label>
           )}
           {mode === 'flight' && (
-            <label className="tv-field"><span className="tv-field__label">Cabin</span>
+            <label className="tv-field"><span className="tv-field__label">{tr('s.cabin')}</span>
               <select className="tv-field__input" value={cls} onChange={(e) => setCls(e.target.value)}>
-                <option value="">Any cabin</option>{(home.data?.cabins ?? []).map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+                <option value="">{tr('s.any_cabin')}</option>{(home.data?.cabins ?? []).map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
               </select></label>
           )}
         </div>
-        {mode !== 'train' && roundTrip && <p className="small tv-muted">Return trips are booked as two tickets: choose your outbound first, then we’ll take you to the return.
-          <button type="button" className="tv-link small" onClick={() => setRoundTrip(false)}>One way instead</button></p>}
+        {mode !== 'train' && roundTrip && <p className="small tv-muted">{tr('s.return_trips_are_booked_as_two_ticke')}
+          <button type="button" className="tv-link small" onClick={() => setRoundTrip(false)}>{tr('s.one_way_instead')}</button></p>}
         {error && <p className="tv-error small" role="alert">{error}</p>}
         <Button type="submit" block className="tv-go">Search {modeOf(mode).noun}</Button>
       </form>
@@ -119,7 +120,7 @@ export function TravelPage() {
         const b = next.data.booking!;
         return (
           <section className="tv-next" aria-labelledby="tv-next">
-            <span className="tv-kicker" id="tv-next">Your next journey</span>
+            <span className="tv-kicker" id="tv-next">{tr('s.your_next_journey')}</span>
             <div className="tv-next__row">
               <Icon name={modeOf(b.mode).icon} size={22} />
               <div><strong>{b.from.city} → {b.to.city}</strong>
@@ -127,14 +128,14 @@ export function TravelPage() {
               <span className={`tv-status tv-status--${STATUS_TONE[b.status] ?? 'warn'}`}>{b.statusLabel}</span>
             </div>
             {b.journeyStatus !== 'scheduled' && <p className="tv-alert small"><Icon name="alert" size={14} /> {b.journeyStatusLabel}{b.notice ? ` · ${b.notice}` : ''}</p>}
-            <Link className="tv-btn tv-btn--sm" to={`/travel/bookings/${b.id}`}>View journey</Link>
+            <Link className="tv-btn tv-btn--sm" to={`/travel/bookings/${b.id}`}>{tr('s.view_journey')}</Link>
           </section>
         );
       })()}
 
       {authed && (recent.data?.results.length ?? 0) > 0 && (
         <section className="tv-sec">
-          <div className="tv-sec__head"><h2 className="tv-h2">Recent searches</h2><button type="button" className="tv-link small" onClick={() => clear.mutate()}>Clear search history</button></div>
+          <div className="tv-sec__head"><h2 className="tv-h2">{tr('s.recent_searches')}</h2><button type="button" className="tv-link small" onClick={() => clear.mutate()}>{tr('s.clear_search_history')}</button></div>
           <div className="tv-chips">
             {recent.data!.results.map((r) => (
               <button key={r.id} type="button" className="tv-chip" onClick={() => go({ mode: r.mode, origin: r.origin.slug, destination: r.destination.slug, date: r.date,
@@ -148,7 +149,7 @@ export function TravelPage() {
 
       {authed && (routes.data?.results.length ?? 0) > 0 && (
         <section className="tv-sec">
-          <h2 className="tv-h2">My routes</h2>
+          <h2 className="tv-h2">{tr('s.my_routes')}</h2>
           <div className="tv-chips">{routes.data!.results.map((r) => (
             <button key={r.favoriteId} type="button" className="tv-chip" onClick={() => { setFrom(r.origin); setTo(r.destination); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
               <Icon name="heart" size={14} /> {r.origin.name} → {r.destination.name}</button>
@@ -169,7 +170,7 @@ export function TravelPage() {
             <p className="small tv-muted">{home.data.priceNote}</p>
           </section>
           {home.data.offers.length > 0 && (
-            <section className="tv-sec"><h2 className="tv-h2">Travel offers</h2>
+            <section className="tv-sec"><h2 className="tv-h2">{tr('s.travel_offers')}</h2>
               <div className="tv-offers">{home.data.offers.map((o) => (
                 <article key={o.id} className="tv-offer"><Icon name="tag" size={18} /><div><strong>{o.title}</strong>
                   <span className="small tv-muted">{o.mode ? `${modeOf(o.mode).label} only` : 'All modes'}{o.minFare ? ` · fares from ₹${o.minFare}` : ''}{o.code ? ` · code ${o.code}` : ' · applied automatically'}
@@ -177,7 +178,7 @@ export function TravelPage() {
               ))}</div></section>
           )}
           <section className="tv-sec" aria-labelledby="tv-disc">
-            <h2 className="tv-h2" id="tv-disc">Travel discovery</h2>
+            <h2 className="tv-h2" id="tv-disc">{tr('s.travel_discovery')}</h2>
             <div className="tv-collections">{collections.map((c) => (
               <article key={c.code} className={`tv-col tv-col--${c.code}`}>
                 <h3>{c.title}</h3><p className="small tv-muted">{c.subtitle}</p>
@@ -193,19 +194,19 @@ export function TravelPage() {
       )}
 
       <section className="tv-plan">
-        <div><span className="tv-kicker">Plan your journey</span><h2>Travel + Hotels + Shows + Events</h2>
-          <p className="small tv-muted">Pick a destination and dates: we line up real journeys, stays, shows, events and places to visit there. Nothing is booked until you confirm each one.</p></div>
-        <Link className="tv-btn" to="/travel/plan">Plan a trip</Link>
+        <div><span className="tv-kicker">{tr('s.plan_your_journey')}</span><h2>{tr('s.travel_hotels_shows_events')}</h2>
+          <p className="small tv-muted">{tr('s.pick_a_destination_and_dates_we_line')}</p></div>
+        <Link className="tv-btn" to="/travel/plan">{tr('s.plan_a_trip')}</Link>
       </section>
 
       {authed && (
-        <nav className="tv-mine" aria-label="My travel">
-          <Link to="/travel/bookings"><Icon name="ticket" size={18} /> My journeys</Link>
-          <Link to="/travel/me"><Icon name="user" size={18} /> Travellers, preferences &amp; fare alerts</Link>
-          <Link to="/bookings/mine"><Icon name="history" size={18} /> All bookings</Link>
+        <nav className="tv-mine" aria-label={tr('s.my_travel')}>
+          <Link to="/travel/bookings"><Icon name="ticket" size={18} /> {tr('s.my_journeys')}</Link>
+          <Link to="/travel/me"><Icon name="user" size={18} /> {tr('s.travellers_preferences_amp_fare_aler')}</Link>
+          <Link to="/bookings/mine"><Icon name="history" size={18} /> {tr('s.all_bookings')}</Link>
         </nav>
       )}
-      <p className="small tv-muted tv-sep">{MODES.map((m) => m.label).join(', ')} only. Local rides are in <Link to="/rides">Ride</Link>; stays are in <Link to="/hotels">Hotels</Link>.</p>
+      <p className="small tv-muted tv-sep">{MODES.map((m) => m.label).join(', ')} only. Local rides are in <Link to="/rides">{tr('nav.ride')}</Link>; stays are in <Link to="/hotels">{tr('s.hotels')}</Link>.</p>
     </div>
   );
 }

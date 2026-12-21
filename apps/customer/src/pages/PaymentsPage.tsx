@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -20,12 +21,12 @@ export function PaymentsPage() {
   const ov = useQuery({ queryKey: ['payments', 'overview'], queryFn: api.money.payments.overview });
   return (
     <div className="mn-page">
-      <MoneyHead title="Payments" />
+      <MoneyHead title={tr('account.payments')} />
       {ov.data && (ov.data.counts.failed > 0 || ov.data.counts.pending > 0) && (
         <div className="mn-stats mn-stats--3">
-          <button type="button" onClick={() => setParams({ status: 'failed' })}><span className="small mn-muted">Failed</span><strong className={ov.data.counts.failed ? 'mn-bad' : ''}>{ov.data.counts.failed}</strong></button>
-          <button type="button" onClick={() => setParams({ status: 'pending' })}><span className="small mn-muted">Pending</span><strong>{ov.data.counts.pending}</strong></button>
-          <button type="button" onClick={() => setParams({ tab: 'refunds' })}><span className="small mn-muted">Refunds</span><strong>{ov.data.counts.refunds}</strong></button>
+          <button type="button" onClick={() => setParams({ status: 'failed' })}><span className="small mn-muted">{tr('s.failed')}</span><strong className={ov.data.counts.failed ? 'mn-bad' : ''}>{ov.data.counts.failed}</strong></button>
+          <button type="button" onClick={() => setParams({ status: 'pending' })}><span className="small mn-muted">{tr('s.pending')}</span><strong>{ov.data.counts.pending}</strong></button>
+          <button type="button" onClick={() => setParams({ tab: 'refunds' })}><span className="small mn-muted">{tr('wal.refunds')}</span><strong>{ov.data.counts.refunds}</strong></button>
         </div>
       )}
       <div className="mn-tabs" role="tablist">
@@ -52,15 +53,15 @@ function PaymentList() {
   return (
     <>
       <div className="mn-search"><Icon name="search" size={18} />
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Order number, PNR, payment reference or amount" aria-label="Search payments" /></div>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.order_number_pnr_payment_reference_o')} aria-label={tr('s.search_payments')} /></div>
       <div className="mn-selects">
-        <select value={service} onChange={(e) => set('service', e.target.value)} aria-label="Service">{SERVICES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        <select value={status} onChange={(e) => set('status', e.target.value)} aria-label="Status">{STATUSES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        <select value={period} onChange={(e) => set('period', e.target.value)} aria-label="Period">{PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <select value={service} onChange={(e) => set('service', e.target.value)} aria-label={tr('s.service')}>{SERVICES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <select value={status} onChange={(e) => set('status', e.target.value)} aria-label={tr('s.status')}>{STATUSES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <select value={period} onChange={(e) => set('period', e.target.value)} aria-label={tr('s.period')}>{PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
       </div>
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={240} /> : rows.length === 0 ? (
         <EmptyState icon="card" title={filtered ? 'No payments match' : 'No payments yet'} message={filtered ? 'Try clearing a filter.' : 'Payments for your orders, rides and bookings appear here.'}
-          action={filtered ? <button type="button" className="btn btn--outline" onClick={() => setParams({}, { replace: true })}>Clear filters</button> : undefined} />
+          action={filtered ? <button type="button" className="btn btn--outline" onClick={() => setParams({}, { replace: true })}>{tr('s.clear_filters')}</button> : undefined} />
       ) : (
         <>
           {groupByDay(rows, (r) => r.createdAt).map((g) => (
@@ -75,7 +76,7 @@ function PaymentList() {
               ))}</ul>
             </div>
           ))}
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{tr('notif.loadMore')}</Button>}
         </>
       )}
     </>
@@ -90,7 +91,7 @@ function Refunds() {
   const rows = list.data?.pages.flatMap((p) => p.results) ?? [];
   if (list.isError) return <ErrorState error={list.error} onRetry={() => list.refetch()} />;
   if (!list.data) return <Skeleton height={200} />;
-  if (!rows.length) return <EmptyState icon="history" title="No refunds" message="Refunds for cancelled or returned items appear here, with where the money went." />;
+  if (!rows.length) return <EmptyState icon="history" title={tr('s.no_refunds')} message={tr('s.refunds_for_cancelled_or_returned_it')} />;
   return (
     <>
       <ul className="mn-list">{rows.map((r) => (
@@ -101,7 +102,7 @@ function Refunds() {
           <span className="mn-row__end"><strong className="mn-ok">+{money(r.amount)}</strong><Pill tone="ok">{r.statusLabel}</Pill></span>
         </Link></li>
       ))}</ul>
-      {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
+      {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{tr('notif.loadMore')}</Button>}
     </>
   );
 }
@@ -119,19 +120,19 @@ function Methods() {
   if (!ov.data) return <Skeleton height={240} />;
   return (
     <>
-      <Section title="Ways to pay on Click." id="mn-methods">
+      <Section title={tr('s.ways_to_pay_on_click')} id="mn-methods">
         <ul className="mn-list">{ov.data.methods.map((m) => (
           <li key={m.code} className="mn-row mn-row--static">
             <span className="mn-row__icon"><Icon name={m.code === 'wallet' ? 'wallet' : m.code === 'pay_at_venue' ? 'ticket' : 'receipt'} size={18} /></span>
-            <span className="mn-row__text"><strong>{m.label}{m.default && <Pill tone="ok">Default</Pill>}</strong>
+            <span className="mn-row__text"><strong>{m.label}{m.default && <Pill tone="ok">{tr('s.default')}</Pill>}</strong>
               <span className="small mn-muted">{m.description}</span>{m.where && <span className="small mn-muted">Where: {m.where}</span>}{m.detail && <span className="small">{m.detail}</span>}</span>
-            {m.canDefault && !m.default && <Button size="sm" variant="secondary" loading={setDefault.isPending && setDefault.variables === m.code} onClick={() => setDefault.mutate(m.code)}>Make default</Button>}
+            {m.canDefault && !m.default && <Button size="sm" variant="secondary" loading={setDefault.isPending && setDefault.variables === m.code} onClick={() => setDefault.mutate(m.code)}>{tr('s.make_default')}</Button>}
           </li>
         ))}</ul>
       </Section>
-      <div className="mn-banner"><Icon name="shield" size={20} /><div><strong>Cards and UPI at checkout</strong><p className="small">{ov.data.onlineMethods.note}</p></div></div>
+      <div className="mn-banner"><Icon name="shield" size={20} /><div><strong>{tr('s.cards_and_upi_at_checkout')}</strong><p className="small">{ov.data.onlineMethods.note}</p></div></div>
       <Link to="/wallet" className="mn-row mn-row--card"><span className="mn-row__icon"><Icon name="wallet" size={18} /></span>
-        <span className="mn-row__text"><strong>Click. Wallet</strong><span className="small mn-muted">Balance, adding money, promo credit</span></span><Icon name="right" size={16} /></Link>
+        <span className="mn-row__text"><strong>{tr('pay.wallet')}</strong><span className="small mn-muted">{tr('s.balance_adding_money_promo_credit')}</span></span><Icon name="right" size={16} /></Link>
     </>
   );
 }

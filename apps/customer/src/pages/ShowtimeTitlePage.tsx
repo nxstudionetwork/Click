@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -27,7 +28,7 @@ export function ShowtimeTitlePage() {
 
   if (title.isError) {
     return title.error instanceof ApiError && title.error.status === 404
-      ? <div className="st-page"><EmptyState icon="film" title="This show isn’t available" message="It may have finished its run." action={<Link className="btn btn--primary" to="/showtime">See what’s playing</Link>} /></div>
+      ? <div className="st-page"><EmptyState icon="film" title={tr('s.this_show_isn_t_available')} message={tr('s.it_may_have_finished_its_run')} action={<Link className="btn btn--primary" to="/showtime">{tr('s.see_what_s_playing')}</Link>} /></div>
       : <div className="st-page"><ErrorState error={title.error} onRetry={() => title.refetch()} /></div>;
   }
   if (title.isPending) return <div className="st-page"><Skeleton height={320} radius={24} /><Skeleton height={60} radius={14} /><Skeleton height={200} radius={18} /></div>;
@@ -56,10 +57,10 @@ export function ShowtimeTitlePage() {
             <div className="st-meta">{[t.languages.join(', '), t.genres.join(' • ')].filter(Boolean).join(' · ')}</div>
             {t.releaseDate && <div className="st-meta">{t.status === 'coming_soon' ? 'Releases' : 'Released'} {releaseLabel(t.releaseDate)}</div>}
             <div className="st-hero__ctas">
-              {t.trailerUrl && <button type="button" className="st-btn st-btn--ghost" onClick={() => setTrailer(true)}><Icon name="play" size={16} /> Watch trailer</button>}
-              {t.bookable && <a href="#times" className="st-btn st-btn--book"><Icon name="ticket" size={16} /> Book tickets</a>}
+              {t.trailerUrl && <button type="button" className="st-btn st-btn--ghost" onClick={() => setTrailer(true)}><Icon name="play" size={16} /> {tr('s.watch_trailer')}</button>}
+              {t.bookable && <a href="#times" className="st-btn st-btn--book"><Icon name="ticket" size={16} /> {tr('s.book_tickets')}</a>}
               {t.status === 'coming_soon' && <InterestButton t={t} />}
-              <button type="button" className="st-btn st-btn--ghost" onClick={share} aria-label="Share"><Icon name="share" size={16} /></button>
+              <button type="button" className="st-btn st-btn--ghost" onClick={share} aria-label={tr('s.share')}><Icon name="share" size={16} /></button>
             </div>
             {t.interestCount ? <span className="small muted">{t.interestCount} people are interested</span> : null}
             {t.mediaCredit && <span className="st-credit">{t.mediaCredit}</span>}
@@ -70,15 +71,15 @@ export function ShowtimeTitlePage() {
       <div className="st-title-layout">
         <div className="stack" style={{ gap: 'var(--s-6)' }}>
           {(t.tagline || t.description) && (
-            <section className="st-sec" aria-label="About">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>About</h2>
+            <section className="st-sec" aria-label={tr('s.about')}>
+              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{tr('s.about')}</h2>
               {t.tagline && <p style={{ fontStyle: 'italic', color: 'var(--c-ink-2)' }}>{t.tagline}</p>}
               {t.description && <p className="small" style={{ color: 'var(--c-ink-2)' }}>{t.description}</p>}
             </section>
           )}
           {t.credits.length > 0 && (
-            <section className="st-sec" aria-label="Cast and crew">
-              <h2 style={{ fontSize: 'var(--fs-lg)' }}>Cast & crew</h2>
+            <section className="st-sec" aria-label={tr('s.cast_and_crew')}>
+              <h2 style={{ fontSize: 'var(--fs-lg)' }}>{tr('s.cast_crew')}</h2>
               <div className="st-cast">{t.credits.map((c) => (
                 <Link key={`${c.role}-${c.name}`} to={`/showtime/search?q=${encodeURIComponent(c.name)}`} className="st-person">
                   <span className="st-person__avatar" aria-hidden="true">{c.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
@@ -89,13 +90,13 @@ export function ShowtimeTitlePage() {
           <Reviews t={t} />
         </div>
 
-        <section className="st-sec" id="times" aria-label="Showtimes" style={{ scrollMarginTop: 'calc(var(--header-total, 64px) + 12px)' }}>
+        <section className="st-sec" id="times" aria-label={tr('s.showtimes')} style={{ scrollMarginTop: 'calc(var(--header-total, 64px) + 12px)' }}>
           <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t.bookable ? 'Book tickets' : 'Showtimes'}</h2>
           {t.dates.length === 0 ? (
             <p className="small muted">{t.status === 'coming_soon' ? 'Booking hasn’t opened yet. Tap “I’m interested” and we’ll tell you when it does.' : 'No upcoming showtimes right now.'}</p>
           ) : (
             <>
-              <div className="st-dates" role="group" aria-label="Choose a date">
+              <div className="st-dates" role="group" aria-label={tr('s.choose_a_date')}>
                 {t.dates.map((d) => { const p = dateParts(d); return (
                   <button key={d} type="button" className="st-date" aria-pressed={d === t.date} onClick={() => set('date', d)}>
                     <small>{p.top}</small><strong>{p.day}</strong><span>{p.month}</span>
@@ -107,13 +108,13 @@ export function ShowtimeTitlePage() {
                   {t.allLanguages.length > 1 && t.allLanguages.map((l) => <button key={l} type="button" className="chip" aria-pressed={t.filters.language === l} onClick={() => set('language', t.filters.language === l ? null : l)}>{l}</button>)}
                 </div>
               )}
-              {!t.locationUsed && <p className="small muted">Choose your location on Home to see the nearest cinemas first.</p>}
+              {!t.locationUsed && <p className="small muted">{tr('s.choose_your_location_on_home_to_see')}</p>}
               {t.schedule.length === 0 ? (
-                <div className="st-box"><strong>No showtimes available for this date.</strong>
+                <div className="st-box"><strong>{tr('s.no_showtimes_available_for_this_date')}</strong>
                   <span className="small muted">Try another date{t.filters.format || t.filters.language ? ' or clear the format/language filter' : ''}.</span>
                   {(t.filters.format || t.filters.language) && <Button size="sm" variant="secondary" onClick={() => {
                     const next = new URLSearchParams(params); next.delete('format'); next.delete('language'); setParams(next, { replace: true });
-                  }}>Clear filters</Button>}</div>
+                  }}>{tr('s.clear_filters')}</Button>}</div>
               ) : t.schedule.map((v) => (
                 <article key={v.venue.id} className="st-venue">
                   <div className="st-venue__head">
@@ -145,7 +146,7 @@ export function ShowtimeTitlePage() {
       </div>
 
       {t.related.length > 0 && (
-        <section className="st-sec" aria-label="More like this"><SectionHead title="More like this" /><div className="st-rail">{t.related.map((r) => <TitleCard key={r.id} t={r} />)}</div></section>
+        <section className="st-sec" aria-label={tr('s.more_like_this')}><SectionHead title={tr('s.more_like_this')} /><div className="st-rail">{t.related.map((r) => <TitleCard key={r.id} t={r} />)}</div></section>
       )}
       <TrailerSheet t={trailer ? t : null} onClose={() => setTrailer(false)} />
     </div>
@@ -157,8 +158,8 @@ function Reviews({ t }: { t: ShowtimeTitleDetail }) {
   const max = Math.max(1, ...Object.values(s.distribution));
   const [editing, setEditing] = useState(false);
   return (
-    <section className="st-sec" aria-label="Reviews" id="reviews">
-      <h2 style={{ fontSize: 'var(--fs-lg)' }}>Audience reviews</h2>
+    <section className="st-sec" aria-label={tr('quick.reviews')} id="reviews">
+      <h2 style={{ fontSize: 'var(--fs-lg)' }}>{tr('s.audience_reviews')}</h2>
       {s.count > 0 && (
         <div className="rsum">
           <div className="rsum__big"><strong>{s.average !== null ? s.average.toFixed(1) : '—'}</strong>
@@ -167,7 +168,7 @@ function Reviews({ t }: { t: ShowtimeTitleDetail }) {
             <div key={k} className="rsum__bar"><span>{k}★</span><span className="rsum__track"><span className="rsum__fill" style={{ width: `${(s.distribution[k]! / max) * 100}%`, background: 'var(--c-theme)' }} /></span><span>{s.distribution[k]}</span></div>))}</div>
         </div>
       )}
-      <p className="small muted">Reviews come only from people who watched with a Click. booking.</p>
+      <p className="small muted">{tr('s.reviews_come_only_from_people_who_wa')}</p>
       {t.myReview && !editing && (
         <div className="st-box"><strong>Your review · {t.myReview.rating}★</strong>{t.myReview.body && <p className="small">{t.myReview.body}</p>}
           <MyReviewActions slug={t.slug} onEdit={() => setEditing(true)} /></div>
@@ -175,12 +176,12 @@ function Reviews({ t }: { t: ShowtimeTitleDetail }) {
       {(t.canReview || editing) && <ReviewForm slug={t.slug} existing={editing ? t.myReview : null} onDone={() => setEditing(false)} />}
       {t.reviews.map((r) => (
         <div key={r.id} className="review" style={{ borderColor: 'var(--c-line)' }}>
-          <div className="review__head"><span className="st-rating"><Icon name="star" size={12} /> {r.rating}</span><strong>{r.author}</strong>{r.verified && <span className="small muted">Watched with Click.</span>}</div>
+          <div className="review__head"><span className="st-rating"><Icon name="star" size={12} /> {r.rating}</span><strong>{r.author}</strong>{r.verified && <span className="small muted">{tr('s.watched_with_click')}</span>}</div>
           {r.body && <p className="small" style={{ color: 'var(--c-ink-2)' }}>{r.body}</p>}
           <span className="review__meta">{formatDateTime(r.createdAt)}{r.edited ? ' · edited' : ''}</span>
         </div>
       ))}
-      {s.count === 0 && !t.canReview && <p className="small muted">No reviews yet.</p>}
+      {s.count === 0 && !t.canReview && <p className="small muted">{tr('s.no_reviews_yet_845f')}</p>}
     </section>
   );
 }
@@ -197,9 +198,9 @@ function MyReviewActions({ slug, onEdit }: { slug: string; onEdit: () => void })
   const remove = useMutation({ mutationFn: () => api.showtime.review.remove(slug), onSuccess: () => { toast('Review deleted'); refresh(); } });
   return (
     <div className="row">
-      <Button size="sm" variant="ghost" onClick={onEdit}>Edit</Button>
+      <Button size="sm" variant="ghost" onClick={onEdit}>{tr('common.edit')}</Button>
       <Button size="sm" variant="ghost" loading={remove.isPending}
-        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating is removed from this show.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>Delete</Button>
+        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating is removed from this show.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
     </div>
   );
 }
@@ -217,12 +218,12 @@ function ReviewForm({ slug, existing, onDone }: { slug: string; existing: { rati
   return (
     <form className="st-box" onSubmit={(e) => { e.preventDefault(); if (rating) save.mutate(); }}>
       <strong>{existing ? 'Edit your review' : 'You watched this. How was it?'}</strong>
-      <div className="stars-input" role="radiogroup" aria-label="Your rating">
+      <div className="stars-input" role="radiogroup" aria-label={tr('s.your_rating')}>
         {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= rating ? 'is-lit' : ''} onClick={() => setRating(n)}><Icon name="star" size={26} /></button>)}
       </div>
-      <TextArea label="Review (optional)" maxLength={1500} value={body} onChange={(e) => setBody(e.target.value)} />
+      <TextArea label={tr('s.review_optional')} maxLength={1500} value={body} onChange={(e) => setBody(e.target.value)} />
       <div className="row"><Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? 'Save' : 'Submit review'}</Button>
-        {existing && <Button type="button" size="sm" variant="ghost" onClick={onDone}>Cancel</Button>}</div>
+        {existing && <Button type="button" size="sm" variant="ghost" onClick={onDone}>{tr('common.cancel')}</Button>}</div>
     </form>
   );
 }

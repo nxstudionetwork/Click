@@ -1,9 +1,10 @@
+import { tr } from '../../i18n';
 import type { Dietary } from '@click/api';
 import { Icon } from '@click/ui';
 
 export function Rating({ value, count }: { value: string; count?: number }) {
   const n = Number(value);
-  if (!n) return <span className="badge">New</span>;
+  if (!n) return <span className="badge">{tr('s.new')}</span>;
   return (
     <span className="rating" aria-label={`Rated ${value} out of 5${count ? ` by ${count} people` : ''}`}>
       <Icon name="star" size={15} className="rating__star" />
@@ -25,9 +26,9 @@ export function QuantityStepper({ value, onChange, busy, max = 50, label }: {
 }) {
   return (
     <div className="stepper" role="group" aria-label={`Quantity of ${label}`}>
-      <button type="button" aria-label="Decrease" disabled={busy} onClick={(e) => { e.stopPropagation(); onChange(value - 1); }}>−</button>
+      <button type="button" aria-label={tr('s.decrease')} disabled={busy} onClick={(e) => { e.stopPropagation(); onChange(value - 1); }}>−</button>
       <span aria-live="polite">{value}</span>
-      <button type="button" aria-label="Increase" disabled={busy || value >= max} onClick={(e) => { e.stopPropagation(); onChange(value + 1); }}>+</button>
+      <button type="button" aria-label={tr('s.increase')} disabled={busy || value >= max} onClick={(e) => { e.stopPropagation(); onChange(value + 1); }}>+</button>
     </div>
   );
 }

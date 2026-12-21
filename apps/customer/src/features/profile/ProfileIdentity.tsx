@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError } from '@click/api';
 import { maskPhone } from '@click/phone-auth';
@@ -39,7 +40,7 @@ export function ProfileIdentity() {
   }
 
   return (
-    <section className="pid" aria-label="Your Click. identity">
+    <section className="pid" aria-label={tr('s.your_click_identity')}>
       <div className="pid__avatar-wrap">
         <button type="button" className={`pid__avatar ${uploading ? 'is-busy' : ''}`} onClick={() => setPhotoOpen(true)}
           aria-label={user.avatarUrl ? 'Change profile photo' : 'Add a profile photo'} disabled={uploading}>
@@ -51,7 +52,7 @@ export function ProfileIdentity() {
 
       <div className="pid__name">
         <h2>{user.fullName || 'Your name'}</h2>
-        <button type="button" className="icon-btn pid__name-edit" aria-label="Edit your name" onClick={() => setNameOpen(true)}><Icon name="edit" size={16} /></button>
+        <button type="button" className="icon-btn pid__name-edit" aria-label={tr('s.edit_your_name')} onClick={() => setNameOpen(true)}><Icon name="edit" size={16} /></button>
       </div>
 
       {user.customerCode && (
@@ -66,9 +67,9 @@ export function ProfileIdentity() {
 
       <dl className="pid__facts">
         {user.phone && (
-          <div><dt>Phone</dt><dd>{displayPhone(user.phone)} {user.phoneVerified && <span className="pid__verified"><Icon name="check" size={12} />Verified</span>}</dd></div>
+          <div><dt>{tr('help.phone')}</dt><dd>{displayPhone(user.phone)} {user.phoneVerified && <span className="pid__verified"><Icon name="check" size={12} />{tr('settings.verified')}</span>}</dd></div>
         )}
-        <div><dt>Email</dt><dd>{user.email || <span className="muted">Not added</span>}</dd></div>
+        <div><dt>{tr('help.email')}</dt><dd>{user.email || <span className="muted">{tr('s.not_added')}</span>}</dd></div>
       </dl>
 
       <PhotoSheet open={photoOpen} onClose={() => setPhotoOpen(false)} onBusy={setUploading} />
@@ -102,12 +103,12 @@ function NameSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   }
 
   return (
-    <Sheet open={open} onClose={onClose} label="Edit your name">
+    <Sheet open={open} onClose={onClose} label={tr('s.edit_your_name')}>
       <form className="psheet" onSubmit={save} noValidate>
-        <h2>Your name</h2>
-        <TextField label="Full name" value={name} onChange={(e) => { setName(e.target.value); setError(''); }} error={error} autoComplete="name" maxLength={150} autoFocus />
-        <p className="small muted">Shown on your Click. card and to partners serving your orders.</p>
-        <div className="row"><Button type="submit" loading={saving}>Save</Button><Button variant="ghost" onClick={onClose}>Cancel</Button></div>
+        <h2>{tr('s.your_name')}</h2>
+        <TextField label={tr('settings.fullName')} value={name} onChange={(e) => { setName(e.target.value); setError(''); }} error={error} autoComplete="name" maxLength={150} autoFocus />
+        <p className="small muted">{tr('s.shown_on_your_click_card_and_to_part')}</p>
+        <div className="row"><Button type="submit" loading={saving}>{tr('common.save')}</Button><Button variant="ghost" onClick={onClose}>{tr('common.cancel')}</Button></div>
       </form>
     </Sheet>
   );

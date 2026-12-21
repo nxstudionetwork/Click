@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -45,7 +46,7 @@ export function RideTripPage() {
 
   if (ride.isError) {
     return ride.error instanceof ApiError && ride.error.status === 404
-      ? <EmptyState icon="ride" title="Ride not found" action={<Link className="btn btn--outline" to="/rides">Book a ride</Link>} />
+      ? <EmptyState icon="ride" title={tr('s.ride_not_found')} action={<Link className="btn btn--outline" to="/rides">{tr('s.book_a_ride')}</Link>} />
       : <ErrorState error={ride.error} onRetry={() => ride.refetch()} />;
   }
   if (ride.isPending) return <div className="stack"><Skeleton height={260} radius={22} /><Skeleton height={160} radius={18} /></div>;
@@ -69,34 +70,34 @@ export function RideTripPage() {
           <StatusHeader ride={r} />
 
           {r.status !== 'cancelled' && r.status !== 'no_driver' && r.status !== 'scheduled' && (
-            <ol className="ride-steps" aria-label="Ride progress">
+            <ol className="ride-steps" aria-label={tr('s.ride_progress')}>
               {STEPS.map((s, i) => <li key={s.status} className={`${i < stepIdx ? 'done' : ''} ${i === stepIdx ? 'current' : ''}`}>{s.label}</li>)}
             </ol>
           )}
 
           {r.driver && r.status !== 'cancelled' && <DriverCard ride={r} />}
 
-          <section className="ride-trip__route" aria-label="Trip">
-            <div className="route-row route-row--pickup"><span className="route-row__marker" /><div><span className="route-row__title">Pick-up</span><span className="route-row__value">{r.pickup.label}</span>{r.pickup.address && <span className="route-row__addr">{r.pickup.address}</span>}</div></div>
+          <section className="ride-trip__route" aria-label={tr('s.trip')}>
+            <div className="route-row route-row--pickup"><span className="route-row__marker" /><div><span className="route-row__title">{tr('s.pick_up')}</span><span className="route-row__value">{r.pickup.label}</span>{r.pickup.address && <span className="route-row__addr">{r.pickup.address}</span>}</div></div>
             {r.stops.map((s, i) => <div key={i} className="route-row route-row--stop"><span className="route-row__marker">{i + 1}</span><div><span className="route-row__title">Stop {i + 1}</span><span className="route-row__value">{s.label}</span></div></div>)}
-            <div className="route-row route-row--drop"><span className="route-row__marker" /><div><span className="route-row__title">Drop</span><span className="route-row__value">{r.drop.label}</span>{r.drop.address && <span className="route-row__addr">{r.drop.address}</span>}</div></div>
+            <div className="route-row route-row--drop"><span className="route-row__marker" /><div><span className="route-row__title">{tr('s.drop')}</span><span className="route-row__value">{r.drop.label}</span>{r.drop.address && <span className="route-row__addr">{r.drop.address}</span>}</div></div>
           </section>
 
-          <section className="ride-receipt" aria-label="Fare">
+          <section className="ride-receipt" aria-label={tr('s.fare')}>
             <div className="spread"><span>{r.rideType.name} · {r.distanceKm} km · ~{r.durationMinutes} min</span><strong>{formatMoney(r.fare.total, r.currency)}</strong></div>
             {Number(r.fare.discount) > 0 && <div className="spread small"><span>{r.offerTitle || 'Offer'}</span><span className="totals__saving">−{formatMoney(r.fare.discount, r.currency)}</span></div>}
             <div className="spread small muted"><span>{r.paymentMethod === 'cash' ? 'Cash' : 'Click. Wallet'}</span><span>{paymentLabel(r)}</span></div>
-            <div className="spread small muted"><span>Ride ID</span><span>{r.number}</span></div>
-            {r.passengerName && <div className="spread small muted"><span>Passenger</span><span>{r.passengerName}</span></div>}
+            <div className="spread small muted"><span>{tr('s.ride_id')}</span><span>{r.number}</span></div>
+            {r.passengerName && <div className="spread small muted"><span>{tr('s.passenger')}</span><span>{r.passengerName}</span></div>}
           </section>
 
           <div className="row" style={{ flexWrap: 'wrap' }}>
-            {ACTIVE.includes(r.status) && r.status !== 'searching' && <Button variant="secondary" size="sm" onClick={() => setSafety(true)}><Icon name="shield" size={16} /> Safety</Button>}
-            {r.canCancel && <Button variant="danger" size="sm" loading={cancel.isPending} onClick={askCancel}>Cancel ride</Button>}
+            {ACTIVE.includes(r.status) && r.status !== 'searching' && <Button variant="secondary" size="sm" onClick={() => setSafety(true)}><Icon name="shield" size={16} /> {tr('s.safety')}</Button>}
+            {r.canCancel && <Button variant="danger" size="sm" loading={cancel.isPending} onClick={askCancel}>{tr('s.cancel_ride')}</Button>}
             {(r.status === 'no_driver' || r.status === 'cancelled' || r.status === 'completed') && (
               <Button size="sm" onClick={() => navigate(`/rides?again=${r.id}`)}>{r.status === 'completed' ? 'Ride again' : 'Try again'}</Button>
             )}
-            <Link to={`/help/new?category=ride`} className="btn btn--outline btn--sm">Get help</Link>
+            <Link to={`/help/new?category=ride`} className="btn btn--outline btn--sm">{tr('order.help')}</Link>
           </div>
 
           {r.status === 'completed' && r.paymentMethod === 'online' && r.payment?.status !== 'captured' && <PayRide ride={r} onDone={() => ride.refetch()} />}
@@ -119,7 +120,7 @@ function StatusHeader({ ride: r }: { ride: Ride }) {
     return (
       <section className="ride-status ride-status--search" role="status">
         <span className="ride-radar" aria-hidden="true"><span /><span /><Icon name="ride" size={22} /></span>
-        <div><h1>Finding your ride</h1><p>Offering your trip to drivers near your pickup. We’ll show them as soon as one accepts.</p></div>
+        <div><h1>{tr('s.finding_your_ride')}</h1><p>{tr('s.offering_your_trip_to_drivers_near_y')}</p></div>
       </section>
     );
   }
@@ -144,7 +145,7 @@ function StatusHeader({ ride: r }: { ride: Ride }) {
 function DriverCard({ ride: r }: { ride: Ride }) {
   const d = r.driver!;
   return (
-    <section className="driver-card" aria-label="Your driver and vehicle">
+    <section className="driver-card" aria-label={tr('s.your_driver_and_vehicle')}>
       <span className="driver-card__avatar" aria-hidden="true">{d.name[0]}</span>
       <div className="driver-card__who">
         <strong>{d.name}</strong>
@@ -171,18 +172,18 @@ function SafetySheet({ open, ride: r, onClose }: { open: boolean; ride: Ride; on
     } catch (e) { if ((e as Error).name !== 'AbortError') toast('Sharing isn’t available here.', 'error'); }
   }
   return (
-    <Sheet open={open} onClose={onClose} label="Ride safety">
+    <Sheet open={open} onClose={onClose} label={tr('s.ride_safety')}>
       <div className="psheet" data-theme="ride">
-        <h2>Safety</h2>
+        <h2>{tr('s.safety')}</h2>
         <a href="tel:112" className="safety-sos" onClick={() => log('sos', 'Customer opened emergency call')}>
-          <Icon name="phone" size={20} /><span><strong>Call emergency services (112)</strong><small>Click. records this so our safety team can follow up.</small></span>
+          <Icon name="phone" size={20} /><span><strong>{tr('s.call_emergency_services_112')}</strong><small>{tr('s.click_records_this_so_our_safety_tea')}</small></span>
         </a>
-        <button type="button" className="psheet__opt" onClick={share}><Icon name="share" />Share trip details</button>
+        <button type="button" className="psheet__opt" onClick={share}><Icon name="share" />{tr('s.share_trip_details')}</button>
         {r.driver && <p className="small muted">Driver {r.driver.name} · {[r.driver.vehicleColor, r.driver.vehicleModel].filter(Boolean).join(' ')} · {r.driver.plate}</p>}
-        <TextArea label="Report a safety issue" maxLength={500} value={report} onChange={(e) => setReport(e.target.value)} />
+        <TextArea label={tr('s.report_a_safety_issue')} maxLength={500} value={report} onChange={(e) => setReport(e.target.value)} />
         <div className="row">
-          <Button variant="outline" disabled={!report.trim()} onClick={async () => { await log('report', report); setReport(''); toast('Reported. Our safety team will review it.'); }}>Send report</Button>
-          <Link to="/help/new?category=ride" className="btn btn--ghost" onClick={onClose}>Contact support</Link>
+          <Button variant="outline" disabled={!report.trim()} onClick={async () => { await log('report', report); setReport(''); toast('Reported. Our safety team will review it.'); }}>{tr('s.send_report')}</Button>
+          <Link to="/help/new?category=ride" className="btn btn--ghost" onClick={onClose}>{tr('wal.contact')}</Link>
         </div>
       </div>
     </Sheet>
@@ -201,17 +202,17 @@ function RateRide({ ride: r }: { ride: Ride }) {
     onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t send your rating.', 'error'),
   });
   if (r.rating) {
-    return <section className="card card--pad stack"><h3>Your rating</h3><div className="stars">{[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={20} className={n <= r.rating!.stars ? 'on' : ''} />)}</div>{r.rating.comment && <p className="muted">“{r.rating.comment}”</p>}</section>;
+    return <section className="card card--pad stack"><h3>{tr('s.your_rating')}</h3><div className="stars">{[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={20} className={n <= r.rating!.stars ? 'on' : ''} />)}</div>{r.rating.comment && <p className="muted">“{r.rating.comment}”</p>}</section>;
   }
   return (
     <section className="card card--pad stack" aria-labelledby="rate-ride-h">
-      <h3 id="rate-ride-h">Rate your ride</h3>
-      <div className="stars stars--input" role="radiogroup" aria-label="Rating">
+      <h3 id="rate-ride-h">{tr('s.rate_your_ride')}</h3>
+      <div className="stars stars--input" role="radiogroup" aria-label={tr('s.rating')}>
         {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} onClick={() => setStars(n)}><Icon name="star" size={28} className={n <= stars ? 'on' : ''} /></button>)}
       </div>
-      {stars >= 4 && <div className="chips" role="group" aria-label="Compliment">{COMPLIMENTS.map((c) => <button key={c.id} type="button" className="chip" aria-pressed={compliment === c.id} onClick={() => setCompliment(compliment === c.id ? '' : c.id)}>{c.label}</button>)}</div>}
-      <TextArea label="Feedback (optional)" maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
-      <Button disabled={!stars} loading={send.isPending} onClick={() => send.mutate()} style={{ alignSelf: 'flex-start' }}>Submit rating</Button>
+      {stars >= 4 && <div className="chips" role="group" aria-label={tr('s.compliment')}>{COMPLIMENTS.map((c) => <button key={c.id} type="button" className="chip" aria-pressed={compliment === c.id} onClick={() => setCompliment(compliment === c.id ? '' : c.id)}>{c.label}</button>)}</div>}
+      <TextArea label={tr('s.feedback_optional')} maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} />
+      <Button disabled={!stars} loading={send.isPending} onClick={() => send.mutate()} style={{ alignSelf: 'flex-start' }}>{tr('s.submit_rating')}</Button>
     </section>
   );
 }
@@ -230,11 +231,11 @@ function PayRide({ ride, onDone }: { ride: Ride; onDone: () => void }) {
     <section className="heldpay" aria-labelledby="ride-pay-now-h">
       <div className="heldpay__head">
         <span className="heldpay__icon"><Icon name="card" size={20} /></span>
-        <div><h2 id="ride-pay-now-h">Pay for your ride</h2><p className="small">{formatMoney(ride.fare.total, ride.currency)} · pay now to keep booking rides online.</p></div>
+        <div><h2 id="ride-pay-now-h">{tr('s.pay_for_your_ride')}</h2><p className="small">{formatMoney(ride.fare.total, ride.currency)} · pay now to keep booking rides online.</p></div>
       </div>
       {intent && <PayOnline intent={intent} what="ride" onSettled={onDone} />}
       {(!intent || intent.status !== 'pending') && <>
-        <div className="paypick" role="radiogroup" aria-label="How to pay">
+        <div className="paypick" role="radiogroup" aria-label={tr('pay.how')}>
           {(['upi', 'card', 'netbanking'] as const).map((m) => (
             <label key={m} className={`paypick__opt${method === m ? ' is-on' : ''}`}>
               <input type="radio" name="ride-pay-method" checked={method === m} onChange={() => setMethod(m)} />

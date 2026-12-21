@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -102,7 +103,7 @@ export function RidePage() {
     return (
       <div className="ride">
         <RideIntro />
-        <div className="ride-signin"><Icon name="ride" size={28} /><p>Sign in to book a ride with Click.</p><Link to="/login?next=/rides" className="btn btn--primary">Sign in</Link></div>
+        <div className="ride-signin"><Icon name="ride" size={28} /><p>{tr('s.sign_in_to_book_a_ride_with_click')}</p><Link to="/login?next=/rides" className="btn btn--primary">{tr('common.signIn')}</Link></div>
       </div>
     );
   }
@@ -122,8 +123,8 @@ export function RidePage() {
                 {pinned && pinAddress.data?.place?.address && <span>{pinAddress.data.place.address}</span>}
               </span>
               <div className="row">
-                <button className="btn btn--ghost btn--sm" onClick={() => setMapPick(null)}>Cancel</button>
-                <button className="btn btn--primary btn--sm" disabled={!pinned} onClick={() => { const pl = pinPlace(); if (pl && mapPick) setTarget(mapPick.target, pl); }}>Confirm</button>
+                <button className="btn btn--ghost btn--sm" onClick={() => setMapPick(null)}>{tr('common.cancel')}</button>
+                <button className="btn btn--primary btn--sm" disabled={!pinned} onClick={() => { const pl = pinPlace(); if (pl && mapPick) setTarget(mapPick.target, pl); }}>{tr('common.confirm')}</button>
               </div>
             </div>
           ) : quote.data && (
@@ -135,69 +136,69 @@ export function RidePage() {
         </div>
 
         <div className="ride__console">
-          <section className="route-box" aria-label="Your trip">
-            <h2>Where are you going?</h2>
-            <RouteRow kind="pickup" title="Pick-up" place={pickup} placeholder="Choose pickup location" onClick={() => setPicker('pickup')} />
+          <section className="route-box" aria-label={tr('s.your_trip')}>
+            <h2>{tr('s.where_are_you_going')}</h2>
+            <RouteRow kind="pickup" title={tr('s.pick_up')} place={pickup} placeholder={tr('s.choose_pickup_location')} onClick={() => setPicker('pickup')} />
             {stops.map((s, i) => (
-              <RouteRow key={i} kind="stop" index={i + 1} title={`Stop ${i + 1}`} place={s} placeholder="Choose stop" onClick={() => setPicker(i)}
+              <RouteRow key={i} kind="stop" index={i + 1} title={`Stop ${i + 1}`} place={s} placeholder={tr('s.choose_stop')} onClick={() => setPicker(i)}
                 onRemove={() => setStops((x) => x.filter((_, j) => j !== i))} />
             ))}
-            <RouteRow kind="drop" title="Drop" place={drop} placeholder="Enter destination" onClick={() => setPicker('drop')} />
+            <RouteRow kind="drop" title={tr('s.drop')} place={drop} placeholder={tr('s.enter_destination')} onClick={() => setPicker('drop')} />
             {pickup && drop && (
-              <button type="button" className="route-box__swap" aria-label="Swap pickup and drop" title="Swap pickup and drop"
+              <button type="button" className="route-box__swap" aria-label={tr('s.swap_pickup_and_drop')} title={tr('s.swap_pickup_and_drop')}
                 onClick={() => { setPickup(drop); setDrop(pickup); setStops((s) => [...s].reverse()); book.reset(); }}>
                 <Icon name="swap" size={18} />
               </button>
             )}
             {stops.length < MAX_STOPS && drop && (
               <button type="button" className="route-box__add" onClick={() => { setStops((s) => [...s, { label: '', address: '', lat: 0, lng: 0 }]); setPicker(stops.length); }}>
-                <Icon name="plus" size={16} /> Add stop
+                <Icon name="plus" size={16} /> {tr('s.add_stop')}
               </button>
             )}
           </section>
 
-          <div className="ride-quick" role="group" aria-label="Quick actions">
-            {home && <button className="ride-chip" onClick={() => setDrop(toPlace(home))}><Icon name="home" size={16} />Home</button>}
-            {work && <button className="ride-chip" onClick={() => setDrop(toPlace(work))}><Icon name="briefcase" size={16} />Work</button>}
+          <div className="ride-quick" role="group" aria-label={tr('explore.quick')}>
+            {home && <button className="ride-chip" onClick={() => setDrop(toPlace(home))}><Icon name="home" size={16} />{tr('nav.home')}</button>}
+            {work && <button className="ride-chip" onClick={() => setDrop(toPlace(work))}><Icon name="briefcase" size={16} />{tr('s.work')}</button>}
 
-            <button className={`ride-chip ${schedule !== null ? 'is-on' : ''}`} aria-pressed={schedule !== null} onClick={() => setSchedule((s) => (s === null ? defaultSchedule() : null))}><Icon name="clock" size={16} />Schedule</button>
-            <button className={`ride-chip ${passenger ? 'is-on' : ''}`} aria-pressed={!!passenger} onClick={() => setPassenger((p) => (p ? null : { name: '', phone: '' }))}><Icon name="user" size={16} />For someone</button>
+            <button className={`ride-chip ${schedule !== null ? 'is-on' : ''}`} aria-pressed={schedule !== null} onClick={() => setSchedule((s) => (s === null ? defaultSchedule() : null))}><Icon name="clock" size={16} />{tr('s.schedule')}</button>
+            <button className={`ride-chip ${passenger ? 'is-on' : ''}`} aria-pressed={!!passenger} onClick={() => setPassenger((p) => (p ? null : { name: '', phone: '' }))}><Icon name="user" size={16} />{tr('s.for_someone')}</button>
           </div>
 
           {schedule !== null && (
             <label className="ride-field">
-              <span>Pickup time</span>
+              <span>{tr('s.pickup_time')}</span>
               <input type="datetime-local" value={schedule} min={toLocalInput(new Date(Date.now() + 30 * 60_000))} max={toLocalInput(new Date(Date.now() + 7 * 86_400_000))} onChange={(e) => setSchedule(e.target.value)} />
-              <small>Between 30 minutes and 7 days from now. We start finding a driver shortly before.</small>
+              <small>{tr('s.between_30_minutes_and_7_days_from_n')}</small>
             </label>
           )}
           {passenger && (
             <div className="ride-field ride-field--pair">
-              <span>Passenger</span>
-              <input placeholder="Name" value={passenger.name} onChange={(e) => setPassenger({ ...passenger, name: e.target.value })} maxLength={120} aria-label="Passenger name" />
+              <span>{tr('s.passenger')}</span>
+              <input placeholder={tr('s.name')} value={passenger.name} onChange={(e) => setPassenger({ ...passenger, name: e.target.value })} maxLength={120} aria-label={tr('s.passenger_name')} />
               <div className="ride-field__phone"><span>+91</span><input placeholder={INDIA.example} type="tel" inputMode="numeric" value={formatIndianMobile(passenger.phone)}
-                onChange={(e) => setPassenger({ ...passenger, phone: nationalDigits(e.target.value) })} maxLength={11} aria-label="Passenger mobile number" /></div>
-              {passenger.phone.length === 10 && !INDIA.pattern.test(passenger.phone) && <small className="ride-field__err">Indian mobile numbers start with 6, 7, 8 or 9.</small>}
-              <small>We’ll text the driver details and live trip link to this number.</small>
+                onChange={(e) => setPassenger({ ...passenger, phone: nationalDigits(e.target.value) })} maxLength={11} aria-label={tr('s.passenger_mobile_number')} /></div>
+              {passenger.phone.length === 10 && !INDIA.pattern.test(passenger.phone) && <small className="ride-field__err">{tr('s.indian_mobile_numbers_start_with_6_7')}</small>}
+              <small>{tr('s.we_ll_text_the_driver_details_and_li')}</small>
             </div>
           )}
 
           {!trip ? (
-            <p className="ride-hint"><Icon name="pin" size={16} /> Choose a pickup and a drop to see rides and fares.</p>
+            <p className="ride-hint"><Icon name="pin" size={16} /> {tr('s.choose_a_pickup_and_a_drop_to_see_ri')}</p>
           ) : quote.isPending ? (
             <div className="ride-options" aria-busy="true">{Array.from({ length: 3 }, (_, i) => <span key={i} className="skeleton ride-option ride-option--skel" />)}</div>
           ) : quote.isError ? (
             <div className="hstate" role="alert">
               <span className="hstate__icon hstate__icon--error"><Icon name="alert" size={18} /></span>
-              <div><strong>{quote.error instanceof ApiError && quote.error.status === 400 ? quote.error.message : 'We couldn’t get fares right now.'}</strong><span>Change a location or try again.</span></div>
-              <button className="btn btn--outline btn--sm" onClick={() => quote.refetch()}>Retry</button>
+              <div><strong>{quote.error instanceof ApiError && quote.error.status === 400 ? quote.error.message : 'We couldn’t get fares right now.'}</strong><span>{tr('s.change_a_location_or_try_again')}</span></div>
+              <button className="btn btn--outline btn--sm" onClick={() => quote.refetch()}>{tr('s.retry')}</button>
             </div>
           ) : (
             <>
               <section aria-labelledby="ride-opts-h" className="ride-section">
-                <h3 id="ride-opts-h">Choose a ride</h3>
-                {options.every((o) => !o.available) && <p className="loc-warn" role="status">No rides available right now. Try another ride type or pickup point.</p>}
-                <div className="ride-options" role="radiogroup" aria-label="Ride options">
+                <h3 id="ride-opts-h">{tr('s.choose_a_ride')}</h3>
+                {options.every((o) => !o.available) && <p className="loc-warn" role="status">{tr('s.no_rides_available_right_now_try_ano')}</p>}
+                <div className="ride-options" role="radiogroup" aria-label={tr('s.ride_options')}>
                   {options.map((o) => (
                     <button key={o.rideType.code} type="button" role="radio" aria-checked={chosen?.rideType.code === o.rideType.code} disabled={!o.available}
                       className={`ride-option ${chosen?.rideType.code === o.rideType.code ? 'is-on' : ''}`} onClick={() => setRideType(o.rideType.code)}>
@@ -230,17 +231,17 @@ export function RidePage() {
                       })}
                     </div>
                   )}
-                  <h3 id="ride-pay-h">Pay with</h3>
-                  <div className="ride-pay" role="radiogroup" aria-label="Payment method">
+                  <h3 id="ride-pay-h">{tr('s.pay_with')}</h3>
+                  <div className="ride-pay" role="radiogroup" aria-label={tr('s.payment_method')}>
                     <button type="button" role="radio" aria-checked={payment === 'cash'} className={`ride-pay__opt ${payment === 'cash' ? 'is-on' : ''}`} onClick={() => setPayment('cash')}>
-                      <Icon name="wallet" size={18} /><span><strong>Cash</strong><small>Pay the driver at the end</small></span>
+                      <Icon name="wallet" size={18} /><span><strong>{tr('s.cash')}</strong><small>{tr('s.pay_the_driver_at_the_end')}</small></span>
                     </button>
                     <button type="button" role="radio" aria-checked={payment === 'wallet'} className={`ride-pay__opt ${payment === 'wallet' ? 'is-on' : ''}`} onClick={() => setPayment('wallet')}>
-                      <Icon name="card" size={18} /><span><strong>Click. Wallet</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : 'Charged when you book; refunded if cancelled'}</small></span>
+                      <Icon name="card" size={18} /><span><strong>{tr('pay.wallet')}</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : 'Charged when you book; refunded if cancelled'}</small></span>
                     </button>
                     {online?.available && (
                       <button type="button" role="radio" aria-checked={payment === 'online'} className={`ride-pay__opt ${payment === 'online' ? 'is-on' : ''}`} onClick={() => setPayment('online')}>
-                        <Icon name="phone" size={18} /><span><strong>UPI or card</strong><small>Pay in the app when the ride ends</small></span>
+                        <Icon name="phone" size={18} /><span><strong>{tr('s.upi_or_card')}</strong><small>{tr('s.pay_in_the_app_when_the_ride_ends')}</small></span>
                       </button>
                     )}
                   </div>
@@ -255,7 +256,7 @@ export function RidePage() {
               {err && (
                 <p className="ride-confirm__err" role="alert">
                   {err.message}
-                  {err instanceof ApiError && err.code === 'insufficient_wallet_balance' && <> <button className="btn btn--ghost btn--sm" onClick={() => { setPayment('cash'); book.reset(); }}>Pay with cash</button></>}
+                  {err instanceof ApiError && err.code === 'insufficient_wallet_balance' && <> <button className="btn btn--ghost btn--sm" onClick={() => { setPayment('cash'); book.reset(); }}>{tr('s.pay_with_cash')}</button></>}
                 </p>
               )}
               <div className="ride-confirm__sum">
@@ -265,7 +266,7 @@ export function RidePage() {
               <Button block loading={book.isPending} disabled={!!walletShort || (passenger !== null && (!passenger.name.trim() || !INDIA.pattern.test(passenger.phone)))} onClick={() => book.mutate()}>
                 {schedule ? 'Confirm schedule' : 'Confirm Ride'}
               </Button>
-              <small className="ride-confirm__note">Upfront fare, calculated by Click. before you confirm.</small>
+              <small className="ride-confirm__note">{tr('s.upfront_fare_calculated_by_click_bef')}</small>
             </div>
           )}
         </div>
@@ -288,8 +289,8 @@ export function RidePage() {
 function RideIntro() {
   return (
     <header className="ride-intro">
-      <h1>Ride</h1>
-      <p>Wherever you’re going, get there with Click.</p>
+      <h1>{tr('nav.ride')}</h1>
+      <p>{tr('s.wherever_you_re_going_get_there_with')}</p>
     </header>
   );
 }

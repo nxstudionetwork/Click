@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -31,26 +32,26 @@ export function DeleteAccount({ onDone }: { onDone?: () => void }) {
   const blocked = (info.data?.blockers.length ?? 0) > 0;
   return (
     <>
-      <button type="button" className="link-btn small" style={{ color: 'var(--c-danger)' }} onClick={() => setOpen(true)}>Delete account</button>
-      <Sheet open={open} onClose={() => setOpen(false)} label="Delete your Click. account">
+      <button type="button" className="link-btn small" style={{ color: 'var(--c-danger)' }} onClick={() => setOpen(true)}>{tr('settings.deleteAccount')}</button>
+      <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.delete_your_click_account_c980')}>
         <div className="psheet stack">
-          <h2>Delete your Click. account?</h2>
+          <h2>{tr('s.delete_your_click_account')}</h2>
           {!info.data ? <p className="muted">Checking your account…</p> : blocked ? (
             <>
               <p>Finish these first:</p>
               <ul className="stack" style={{ gap: 6 }}>{info.data.blockers.map((b) => <li key={b.code}><Link to={b.link} onClick={() => setOpen(false)}>{b.message}</Link></li>)}</ul>
             </>
-          ) : !info.data.phone ? <p>Your account has no verified phone, so it can’t be re-verified here. <Link to="/help/new?category=account">Contact support</Link>.</p> : (
+          ) : !info.data.phone ? <p>{tr('s.your_account_has_no_verified_phone_s')} <Link to="/help/new?category=account">{tr('wal.contact')}</Link>.</p> : (
             <>
               <p className="small muted">Your name, email, phone, photo, addresses and saved items are removed and you’re signed out everywhere. {info.data.keeps} This can’t be undone.</p>
-              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} /> I understand my account will be permanently deleted.</label>
-              <label className="field"><span className="field__label">Why are you leaving? (optional)</span>
+              <label className="row small" style={{ gap: 8 }}><input type="checkbox" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} /> {tr('s.i_understand_my_account_will_be_perm')}</label>
+              <label className="field"><span className="field__label">{tr('s.why_are_you_leaving_optional')}</span>
                 <input className="input" value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} /></label>
-              {!pending ? <Button variant="outline" disabled={!understood} onClick={send}>Send a code to my phone</Button> : (
+              {!pending ? <Button variant="outline" disabled={!understood} onClick={send}>{tr('s.send_a_code_to_my_phone')}</Button> : (
                 <>
                   <label className="field"><span className="field__label">6-digit code</span>
                     <input className="input" inputMode="numeric" autoComplete="one-time-code" value={code} maxLength={6} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} /></label>
-                  <Button variant="danger" disabled={code.length !== 6} loading={del.isPending} onClick={() => del.mutate()}>Delete my account</Button>
+                  <Button variant="danger" disabled={code.length !== 6} loading={del.isPending} onClick={() => del.mutate()}>{tr('s.delete_my_account')}</Button>
                 </>
               )}
             </>

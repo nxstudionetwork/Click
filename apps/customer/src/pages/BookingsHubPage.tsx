@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -33,13 +34,13 @@ export function BookingsHubPage() {
     <div className="bk-page" data-theme="bookings">
       <section className="bk-hero">
         <span className="bk-kicker">Click. Bookings</span>
-        <h1>Bookings</h1>
-        <p className="bk-hero__tag">Discover places. Book experiences. Make memories.</p>
+        <h1>{tr('quick.bookings')}</h1>
+        <p className="bk-hero__tag">{tr('s.discover_places_book_experiences_mak')}</p>
         <form className="bk-search" onSubmit={submit} role="search">
-          <label className="bk-search__q"><span className="sr-only">Search places and experiences</span><Icon name="search" size={18} />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where do you want to go or what do you want to book?" /></label>
-          <label className="bk-search__date"><span className="small">Visit date</span><input type="date" min={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
-          <Button type="submit">Search</Button>
+          <label className="bk-search__q"><span className="sr-only">{tr('s.search_places_and_experiences')}</span><Icon name="search" size={18} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.where_do_you_want_to_go_or_what_do_y')} /></label>
+          <label className="bk-search__date"><span className="small">{tr('s.visit_date')}</span><input type="date" min={todayIso()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <Button type="submit">{tr('s.search')}</Button>
         </form>
         <div className="bk-quick">{['Tirupati', 'Hyderabad', 'temple darshan', 'water park', 'museum', 'boat ride'].map((x) => (
           <Link key={x} to={`/bookings/search?q=${encodeURIComponent(x)}`}>{x}</Link>))}</div>
@@ -47,7 +48,7 @@ export function BookingsHubPage() {
 
       {authed && (mine.data?.results.length ?? 0) > 0 && (
         <section className="bk-sec" aria-labelledby="bk-mine">
-          <div className="bk-sec__head"><h2 className="bk-h2" id="bk-mine">Coming up</h2><Link to="/bookings/mine" className="bk-more">My bookings ({mine.data!.counts.upcoming})</Link></div>
+          <div className="bk-sec__head"><h2 className="bk-h2" id="bk-mine">{tr('s.coming_up')}</h2><Link to="/bookings/mine" className="bk-more">My bookings ({mine.data!.counts.upcoming})</Link></div>
           <ul className="bk-resv">{mine.data!.results.slice(0, 3).map((r) => (
             <li key={r.id}><Link to={r.link} className="bk-resv__row" data-theme={r.theme}>
               <span className="bk-resv__icon"><Icon name={KIND_ICON[r.kind]} size={18} /></span>
@@ -59,7 +60,7 @@ export function BookingsHubPage() {
 
       {home.isError ? <ErrorState error={home.error} onRetry={() => home.refetch()} /> : !home.data ? <><Skeleton height={90} radius={18} /><Skeleton height={260} radius={22} /></> : (
         <>
-          <nav className="bk-rail" aria-label="Categories">
+          <nav className="bk-rail" aria-label={tr('s.categories')}>
             {home.data.groups.map((g) => (
               <Link key={g.code} to={`/bookings/search?group=${g.code}`} className={`bk-cat bk-cat--${g.code}`}>
                 <Icon name={GROUP_ICON[g.code] ?? 'ticket'} size={22} /><strong>{g.label}</strong>
@@ -77,13 +78,13 @@ export function BookingsHubPage() {
               <div className="bk-sec__head"><div><h2 className="bk-h2" id={`bk-${s.code}`}>{s.title}</h2><p className="small bk-muted">{s.subtitle}</p></div>
                 <Link className="bk-more" to={`/bookings/search?${s.code === 'temples' ? 'group=spiritual' : s.code === 'tourist' ? 'group=tourist' : s.code === 'parks' ? 'group=parks'
                   : s.code === 'experiences' ? 'group=experiences' : s.code === 'family' ? 'kids=1&bookable=1' : s.code === 'popular' ? 'sort=popular' : s.code === 'top_rated' ? 'sort=rating'
-                    : s.code === 'near' && selected?.city ? `city=${encodeURIComponent(selected.city)}` : ''}`}>See all</Link></div>
+                    : s.code === 'near' && selected?.city ? `city=${encodeURIComponent(selected.city)}` : ''}`}>{tr('common.seeAll')}</Link></div>
               <div className="bk-row">{s.items.map((a) => <PlaceCard key={a.id} a={a} />)}</div>
             </section>
           ))}
 
           <section className="bk-sec" aria-labelledby="bk-cities">
-            <h2 className="bk-h2" id="bk-cities">Explore by city</h2>
+            <h2 className="bk-h2" id="bk-cities">{tr('s.explore_by_city')}</h2>
             <div className="bk-cities">{home.data.cities.map((c) => (
               <Link key={c.name} to={`/bookings/search?city=${encodeURIComponent(c.name)}`} className="bk-city">
                 <strong>{c.name}</strong><span className="small bk-muted">{c.region} · {c.count} place{c.count === 1 ? '' : 's'}{c.bookable ? ` · ${c.bookable} bookable` : ''}</span></Link>
@@ -93,7 +94,7 @@ export function BookingsHubPage() {
             through their official channels — Click. never pretends to sell them.</p>
         </>
       )}
-      {authed && <Link to="/bookings/mine" className="bk-btn bk-btn--ghost"><Icon name="history" size={16} /> All my bookings across Click.</Link>}
+      {authed && <Link to="/bookings/mine" className="bk-btn bk-btn--ghost"><Icon name="history" size={16} /> {tr('s.all_my_bookings_across_click')}</Link>}
     </div>
   );
 }

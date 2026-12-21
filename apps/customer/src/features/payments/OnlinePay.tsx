@@ -6,7 +6,7 @@ import { useAuth } from '../../auth/AuthProvider';
 import { api } from '../../lib/api';
 import { ProviderCheckout } from './ProviderCheckout';
 import { formatMoney } from '../../lib/format';
-import { useT } from '../../i18n';
+import { useT, tr } from '../../i18n';
 
 /** Online methods a checkout may offer: only those the backend says a connected provider supports right now. */
 export function useOnlineMethods() {
@@ -25,7 +25,7 @@ export function OnlineMethodOptions({ value, onChange }: { value: string; onChan
       {online.methods.map((m) => (
         <label key={m.code} className="option">
           <input type="radio" name="payment" checked={value === m.code} onChange={() => onChange(m.code)} />
-          <div><strong>{m.label}</strong><div className="muted small">Pay on the payment provider’s page. Your order is placed once the payment is confirmed.</div></div>
+          <div><strong>{m.label}</strong><div className="muted small">{tr('s.pay_on_the_payment_provider_s_page_y')}</div></div>
         </label>
       ))}
       <p className="small muted"><Icon name="shield" size={14} /> {t('pay.safe')}</p>

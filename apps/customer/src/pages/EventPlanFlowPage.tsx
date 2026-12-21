@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -106,7 +107,7 @@ export function EventPlanFlowPage() {
         <span className="ev-kicker">Plan your event · step {step + 1} of {STEPS.length}</span>
         <h1>{['What are you planning?', 'When is it?', 'Where is it?', 'How many guests?', 'What’s your budget?', 'What do you need?', 'Anything else?', 'Review your request'][step]}</h1>
         {provider.data && <p className="small ev-muted">For {provider.data.name}</p>}
-        <div className="ev-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label="Progress">
+        <div className="ev-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label={tr('s.progress')}>
           {STEPS.map((s, i) => <span key={s} className={i <= step ? 'is-on' : ''} />)}
         </div>
       </header>
@@ -114,7 +115,7 @@ export function EventPlanFlowPage() {
       <section className="ev-step">
         {step === 0 && (
           <>
-            <div className="ev-typegrid" role="radiogroup" aria-label="Event type">
+            <div className="ev-typegrid" role="radiogroup" aria-label={tr('s.event_type')}>
               {typeOptions.map((t) => (
                 <button key={t.slug} type="button" role="radio" aria-checked={type === t.slug} className={`ev-typebtn${type === t.slug ? ' is-on' : ''}`}
                   style={{ ['--ev-accent' as string]: t.accent }} onClick={() => { setType(t.slug); if (!providerId) setServices(t.suggestedServices); }}>
@@ -122,66 +123,66 @@ export function EventPlanFlowPage() {
                 </button>
               ))}
             </div>
-            <label className="ev-field">Give it a name (optional)
+            <label className="ev-field">{tr('s.give_it_a_name_optional')}
               <input value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder={etype ? `e.g. Aarav’s 6th ${etype.name.toLowerCase()}` : 'e.g. Aarav’s 6th birthday'} />
             </label>
           </>
         )}
         {step === 1 && (
           <>
-            <div className="ev-seg" role="tablist" aria-label="Date">
-              <button type="button" role="tab" aria-selected={!flexible} onClick={() => setFlexible(false)}>Specific date</button>
-              <button type="button" role="tab" aria-selected={flexible} onClick={() => setFlexible(true)}>I’m flexible</button>
+            <div className="ev-seg" role="tablist" aria-label={tr('s.date')}>
+              <button type="button" role="tab" aria-selected={!flexible} onClick={() => setFlexible(false)}>{tr('s.specific_date')}</button>
+              <button type="button" role="tab" aria-selected={flexible} onClick={() => setFlexible(true)}>{tr('s.i_m_flexible')}</button>
             </div>
             {flexible ? (
-              <label className="ev-field">When roughly?<input value={dateNote} maxLength={120} onChange={(e) => setDateNote(e.target.value)} placeholder="e.g. Any Saturday in March" />
-                <span className="small ev-muted">You can get quotes now; set a fixed date before booking.</span></label>
+              <label className="ev-field">{tr('s.when_roughly')}<input value={dateNote} maxLength={120} onChange={(e) => setDateNote(e.target.value)} placeholder="e.g. Any Saturday in March" />
+                <span className="small ev-muted">{tr('s.you_can_get_quotes_now_set_a_fixed_d')}</span></label>
             ) : (
               <>
-                <label className="ev-field">Date<input type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} /></label>
-                <label className="ev-field">Start time (optional)<input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></label>
+                <label className="ev-field">{tr('s.date')}<input type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+                <label className="ev-field">{tr('s.start_time_optional')}<input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></label>
               </>
             )}
           </>
         )}
         {step === 2 && (addresses.length === 0 ? (
-          <div className="ev-note"><Icon name="pin" size={14} /> You have no saved addresses. <Link to="/account/addresses" className="ev-link">Add one in Profile → Addresses</Link>, then come back.</div>
+          <div className="ev-note"><Icon name="pin" size={14} /> {tr('s.you_have_no_saved_addresses')} <Link to="/account/addresses" className="ev-link">Add one in Profile → Addresses</Link>, then come back.</div>
         ) : (
           <>
-            <p className="small ev-muted">Where the event happens — or where you’d like a venue nearby. Uses your saved addresses.</p>
-            <div className="ev-addrs" role="radiogroup" aria-label="Location">
+            <p className="small ev-muted">{tr('s.where_the_event_happens_or_where_you')}</p>
+            <div className="ev-addrs" role="radiogroup" aria-label={tr('s.location')}>
               {addresses.map((a) => (
                 <button key={a.id} type="button" role="radio" aria-checked={a.id === addressId} className={`ev-addr${a.id === addressId ? ' is-on' : ''}`} onClick={() => setAddressId(a.id)}>
                   <Icon name="pin" size={16} /><span><strong>{a.label}</strong><span className="small ev-muted">{[a.line1, a.line2, a.city].filter(Boolean).join(', ')}</span></span>
                 </button>
               ))}
             </div>
-            <Link to="/account/addresses" className="ev-link small">Add another address</Link>
+            <Link to="/account/addresses" className="ev-link small">{tr('s.add_another_address')}</Link>
           </>
         ))}
         {step === 3 && (
           <>
-            <div className="ev-bands" role="radiogroup" aria-label="Guest count">
+            <div className="ev-bands" role="radiogroup" aria-label={tr('s.guest_count')}>
               {reg.guestBands.map((g) => {
                 const pick = g.max >= 100000 ? 600 : Math.round((g.min + g.max) / 2);
                 const on = guestN >= g.min && guestN <= g.max;
                 return <button key={g.code} type="button" role="radio" aria-checked={on} className={`ev-chipbtn${on ? ' is-on' : ''}`} onClick={() => setGuests(String(pick))}>{g.label}</button>;
               })}
             </div>
-            <label className="ev-field">Exact number<input inputMode="numeric" value={guests} onChange={(e) => setGuests(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="e.g. 40" /></label>
+            <label className="ev-field">{tr('s.exact_number')}<input inputMode="numeric" value={guests} onChange={(e) => setGuests(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="e.g. 40" /></label>
           </>
         )}
         {step === 4 && (
           <>
-            <div className="ev-bands" role="radiogroup" aria-label="Budget">
+            <div className="ev-bands" role="radiogroup" aria-label={tr('s.budget')}>
               {BUDGETS.map((x, i) => <button key={x.label} type="button" role="radio" aria-checked={budget === i} className={`ev-chipbtn${budget === i ? ' is-on' : ''}`} onClick={() => setBudget(i)}>{x.label}</button>)}
-              <button type="button" role="radio" aria-checked={budget === 'flexible'} className={`ev-chipbtn${budget === 'flexible' ? ' is-on' : ''}`} onClick={() => setBudget('flexible')}>Flexible</button>
+              <button type="button" role="radio" aria-checked={budget === 'flexible'} className={`ev-chipbtn${budget === 'flexible' ? ' is-on' : ''}`} onClick={() => setBudget('flexible')}>{tr('s.flexible')}</button>
             </div>
-            <p className="small ev-muted">Optional. Teams see it so their quotes fit; it’s never charged.</p>
+            <p className="small ev-muted">{tr('s.optional_teams_see_it_so_their_quote')}</p>
           </>
         )}
         {step === 5 && (
-          <div className="ev-svcgrid" role="group" aria-label="Services needed">
+          <div className="ev-svcgrid" role="group" aria-label={tr('s.services_needed')}>
             {reg.services.map((s) => {
               const on = services.includes(s.slug);
               return (
@@ -194,14 +195,14 @@ export function EventPlanFlowPage() {
         )}
         {step === 6 && (
           <>
-            <label className="ev-field">Your requirements
+            <label className="ev-field">{tr('s.your_requirements')}
               <textarea className="ev-textarea" rows={5} maxLength={2000} value={requirements} onChange={(e) => setRequirements(e.target.value)}
                 placeholder="e.g. I need a birthday setup for 40 people with a superhero theme." />
             </label>
             <div className="ev-photos">
               {photos.map((p) => (
-                <span key={p.id} className="ev-thumb"><img src={p.thumb} alt="Reference" />
-                  <button type="button" aria-label="Remove photo" onClick={() => { setPhotos((ps) => ps.filter((x) => x.id !== p.id)); api.eventHub.removeUpload(p.id).catch(() => undefined); }}><Icon name="close" size={12} /></button></span>
+                <span key={p.id} className="ev-thumb"><img src={p.thumb} alt={tr('s.reference')} />
+                  <button type="button" aria-label={tr('s.remove_photo')} onClick={() => { setPhotos((ps) => ps.filter((x) => x.id !== p.id)); api.eventHub.removeUpload(p.id).catch(() => undefined); }}><Icon name="close" size={12} /></button></span>
               ))}
               {photos.length < MAX_PHOTOS && (
                 <button type="button" className="ev-thumb ev-thumb--add" onClick={() => fileRef.current?.click()} disabled={upload.isPending}>
@@ -215,20 +216,20 @@ export function EventPlanFlowPage() {
         )}
         {step === 7 && (
           <dl className="ev-dl ev-review">
-            <dt>Event</dt><dd>{etype?.name}{title ? ` · ${title}` : ''}</dd>
-            <dt>Date</dt><dd>{flexible ? `Flexible${dateNote ? ` · ${dateNote}` : ''}` : `${fmtDate(date)}${time ? `, ${time}` : ''}`}</dd>
-            <dt>Location</dt><dd>{addresses.find((a) => a.id === addressId)?.line1}</dd>
-            <dt>Guests</dt><dd>{guestN}</dd>
-            <dt>Budget</dt><dd>{b ? b.label : 'Flexible'}</dd>
-            <dt>Services</dt><dd>{services.map((s) => reg.services.find((x) => x.slug === s)?.name).join(', ')}</dd>
-            <dt>Requirements</dt><dd>{requirements.trim() || '—'}</dd>
-            <dt>Attachments</dt><dd>{photos.length ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : 'None'}</dd>
+            <dt>{tr('s.event')}</dt><dd>{etype?.name}{title ? ` · ${title}` : ''}</dd>
+            <dt>{tr('s.date')}</dt><dd>{flexible ? `Flexible${dateNote ? ` · ${dateNote}` : ''}` : `${fmtDate(date)}${time ? `, ${time}` : ''}`}</dd>
+            <dt>{tr('s.location')}</dt><dd>{addresses.find((a) => a.id === addressId)?.line1}</dd>
+            <dt>{tr('s.guests')}</dt><dd>{guestN}</dd>
+            <dt>{tr('s.budget')}</dt><dd>{b ? b.label : 'Flexible'}</dd>
+            <dt>{tr('s.services')}</dt><dd>{services.map((s) => reg.services.find((x) => x.slug === s)?.name).join(', ')}</dd>
+            <dt>{tr('s.requirements')}</dt><dd>{requirements.trim() || '—'}</dd>
+            <dt>{tr('s.attachments')}</dt><dd>{photos.length ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : 'None'}</dd>
           </dl>
         )}
       </section>
 
       <div className="ev-flow__nav">
-        {step > 0 && <Button variant="secondary" onClick={() => setStep(step - 1)}>Back</Button>}
+        {step > 0 && <Button variant="secondary" onClick={() => setStep(step - 1)}>{tr('common.back')}</Button>}
         {step < STEPS.length - 1
           ? <Button disabled={!valid[step]} onClick={() => setStep(step + 1)}>{step === 4 && budget === null ? 'Skip' : 'Next'}</Button>
           : <Button loading={submit.isPending} onClick={() => submit.mutate()}>{cta}</Button>}

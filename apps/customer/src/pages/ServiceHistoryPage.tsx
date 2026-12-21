@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -18,13 +19,13 @@ export function ServiceHistoryPage() {
 
   return (
     <div className="sv-page" data-theme="services">
-      <Link to="/services" className="sv-back"><Icon name="back" size={18} /> Services</Link>
-      <h1 className="sv-title">Service bookings</h1>
-      <div className="sv-seg sv-seg--wide" role="tablist" aria-label="Bookings">
+      <Link to="/services" className="sv-back"><Icon name="back" size={18} /> {tr('s.services')}</Link>
+      <h1 className="sv-title">{tr('s.service_bookings')}</h1>
+      <div className="sv-seg sv-seg--wide" role="tablist" aria-label={tr('quick.bookings')}>
         {TABS.map(([t, l]) => <button key={t} type="button" role="tab" aria-selected={t === tab} onClick={() => setSp({ tab: t }, { replace: true })}>{l}</button>)}
       </div>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.isPending ? <Skeleton height={240} radius={20} /> : q.data.results.length === 0 ? (
-        <EmptyState icon="wrench" title={`No ${TABS.find(([t]) => t === tab)![1].toLowerCase()} bookings`} action={<Link to="/services" className="btn btn--primary">Find a professional</Link>} />
+        <EmptyState icon="wrench" title={`No ${TABS.find(([t]) => t === tab)![1].toLowerCase()} bookings`} action={<Link to="/services" className="btn btn--primary">{tr('s.find_a_professional')}</Link>} />
       ) : (
         <ul className="sv-history">{q.data.results.map((b) => (
           <li key={b.id} style={{ ['--sv-accent' as string]: b.category.accent }}>
@@ -39,8 +40,8 @@ export function ServiceHistoryPage() {
             </Link>
             {!b.isActive && b.status !== 'unassigned' && (
               <div className="sv-hrow__acts">
-                <Link to={`/services/book?rebook=${b.id}`} className="sv-link small">Book again</Link>
-                {b.status === 'paid' && !b.reviewed && <Link to={`/services/bookings/${b.id}`} className="sv-link small">Rate</Link>}
+                <Link to={`/services/book?rebook=${b.id}`} className="sv-link small">{tr('s.book_again')}</Link>
+                {b.status === 'paid' && !b.reviewed && <Link to={`/services/bookings/${b.id}`} className="sv-link small">{tr('s.rate')}</Link>}
               </div>
             )}
           </li>

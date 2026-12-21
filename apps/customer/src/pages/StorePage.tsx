@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import type { Product } from '@click/api';
@@ -40,7 +41,7 @@ export function StorePage() {
 
   if (store.isError) {
     return store.error instanceof ApiError && store.error.status === 404 ? (
-      <EmptyState icon="alert" title="Store not found" message="It may have moved or is no longer on Click." action={<Link className="btn btn--outline" to="/food">Browse food</Link>} />
+      <EmptyState icon="alert" title={tr('s.store_not_found')} message={tr('s.it_may_have_moved_or_is_no_longer_on')} action={<Link className="btn btn--outline" to="/food">{tr('s.browse_food')}</Link>} />
     ) : (
       <ErrorState error={store.error} onRetry={() => store.refetch()} />
     );
@@ -76,10 +77,10 @@ export function StorePage() {
             <div className="spread" style={{ alignItems: 'flex-start' }}><h1>{s.name}</h1><WishlistButton target={{ storeId: s.id }} name={s.name} /></div>
             <span className="muted">{s.categories.map((c) => c.name).join(' · ')} {s.locality && <span className="dot-sep">{s.locality}</span>}</span>
           </div>
-          {!s.isOpen && <div className="badge badge--danger" style={{ alignSelf: 'flex-start', padding: '6px 12px' }}>Closed — not accepting orders right now</div>}
+          {!s.isOpen && <div className="badge badge--danger" style={{ alignSelf: 'flex-start', padding: '6px 12px' }}>{tr('s.closed_not_accepting_orders_right_no')}</div>}
           <div className="store-facts">
             <div><strong><Rating value={s.ratingAverage} /></strong><span>{s.ratingCount.toLocaleString('en-IN')} ratings</span></div>
-            <div><strong>{etaLabel(s.deliveryTimeMin, s.deliveryTimeMax)}</strong><span>Delivery</span></div>
+            <div><strong>{etaLabel(s.deliveryTimeMin, s.deliveryTimeMax)}</strong><span>{tr('s.delivery')}</span></div>
             <div><strong>{priceLevelLabel(s.priceLevel)}</strong><span>{Number(s.minOrderAmount) ? `Min ${formatMoney(s.minOrderAmount, s.currency)}` : "No minimum"}</span></div>
           </div>
           {s.offers.length > 0 && (
@@ -95,19 +96,19 @@ export function StorePage() {
       ) : menu.isPending ? (
         <div className="stack" style={{ marginTop: 24 }}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={96} />)}</div>
       ) : menu.data.categories.length === 0 ? (
-        <EmptyState title={isRestaurant ? 'Menu coming soon' : 'No products yet'} message="This store hasn’t published its catalogue yet." />
+        <EmptyState title={isRestaurant ? 'Menu coming soon' : 'No products yet'} message={tr('s.this_store_hasn_t_published_its_cata')} />
       ) : (
         <>
           <div className="search" role="search" style={{ marginTop: 'var(--s-5)' }}>
             <Icon name="search" />
             <input value={menuQuery} onChange={(e) => setMenuQuery(e.target.value)} placeholder={`Search in ${s.name}`} aria-label={`Search in ${s.name}`} />
           </div>
-          <nav className="menu-nav chips" aria-label="Menu sections">
+          <nav className="menu-nav chips" aria-label={tr('s.menu_sections')}>
             {categories.map((c) => (
               <a key={c.id} className="chip" href={`#menu-${c.id}`} style={{ display: 'inline-flex', alignItems: 'center' }}>{c.name}</a>
             ))}
           </nav>
-          {categories.length === 0 && <EmptyState title="No matching items" message="Try another search term." />}
+          {categories.length === 0 && <EmptyState title={tr('s.no_matching_items')} message={tr('s.try_another_search_term')} />}
           {categories.map((c) => (
             <section key={c.id} id={`menu-${c.id}`} className="menu-section section" style={{ marginTop: 'var(--s-4)' }}>
               <h2>{c.name} <span className="muted small">({c.products.length})</span></h2>

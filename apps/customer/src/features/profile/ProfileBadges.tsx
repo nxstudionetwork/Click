@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { UseQueryResult } from '@tanstack/react-query';
@@ -29,19 +30,19 @@ export function ProfileBadges({ summary }: { summary: UseQueryResult<ProfileSumm
 
   return (
     <div className="pbadges">
-      <Badge to="/activity" theme="activity" icon="history" title="Activity"
+      <Badge to="/activity" theme="activity" icon="history" title={tr('s.activity')}
         value={summary.isPending ? <Skel /> : s ? plural(s.activity.total, 'item', 'items') : '—'}
         hint={s && s.activity.total === 0 ? 'Nothing yet' : 'View all'} />
-      <Badge to="/wishlist" theme="offers" icon="heart" title="Wishlist"
+      <Badge to="/wishlist" theme="offers" icon="heart" title={tr('quick.wishlist')}
         value={summary.isPending ? <Skel /> : s ? plural(s.wishlist, 'saved', 'saved') : '—'}
         hint={s && s.wishlist === 0 ? 'Save things you love' : 'Open'} />
-      <Badge to="/rewards" theme="rewards" icon="star" title="Rewards"
+      <Badge to="/rewards" theme="rewards" icon="star" title={tr('quick.rewards')}
         value={summary.isPending ? <Skel /> : s ? `${s.rewardsBalance.toLocaleString('en-IN')} pts` : '—'}
         hint={s && s.rewardsBalance === 0 ? 'Start earning' : 'View rewards'} />
       <div className="pbadge-wrap">
-        <Badge to="/wallet" theme="wallet" icon="wallet" title="Wallet"
+        <Badge to="/wallet" theme="wallet" icon="wallet" title={tr('notif.g.wallet')}
           value={reveal ? (wallet.isPending ? <Skel /> : wallet.data ? formatMoney(wallet.data.balance, wallet.data.currency) : '—') : '₹ ••••'}
-          hint="Open wallet" />
+          hint={tr('s.open_wallet')} />
         <button type="button" className="pbadge__reveal" aria-pressed={reveal} aria-label={reveal ? 'Hide wallet balance' : 'Show wallet balance'} onClick={() => setReveal((v) => !v)}>
           <Icon name={reveal ? 'eyeOff' : 'eye'} size={14} />
         </button>

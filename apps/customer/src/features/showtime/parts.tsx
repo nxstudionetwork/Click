@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -78,10 +79,10 @@ export function TrailerSheet({ t, onClose }: { t: Pick<ShowtimeTitle, 'title' | 
     <Sheet open={!!t} onClose={onClose} label={t ? `Trailer: ${t.title}` : 'Trailer'}>
       {t && (
         <div className="stack st-trailer" data-theme="movies">
-          <div className="spread"><h2>{t.title}</h2><button className="icon-btn" aria-label="Close trailer" onClick={onClose}><Icon name="close" /></button></div>
+          <div className="spread"><h2>{t.title}</h2><button className="icon-btn" aria-label={tr('s.close_trailer')} onClick={onClose}><Icon name="close" /></button></div>
           <video src={t.trailerUrl} controls autoPlay playsInline preload="metadata" />
           {t.mediaCredit && <p className="small muted">{t.mediaCredit}</p>}
-          <Link to={`/showtime/${t.slug}`} className="btn btn--primary" onClick={onClose}>See showtimes</Link>
+          <Link to={`/showtime/${t.slug}`} className="btn btn--primary" onClick={onClose}>{tr('s.see_showtimes')}</Link>
         </div>
       )}
     </Sheet>

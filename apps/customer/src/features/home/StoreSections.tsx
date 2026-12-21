@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { StoreQuery, StoreType } from '@click/api';
@@ -35,18 +36,18 @@ export function NearbySection() {
 
   if (status === 'anonymous') {
     return (
-      <HomeSection id="near" title="Near you" subtitle="Places and services around your location" icon="pin">
-        <SectionEmpty icon="pin" title="Set your location" text="Sign in and choose a location to see places near you." action={<Link to="/login" className="btn btn--primary btn--sm">Sign in</Link>} />
+      <HomeSection id="near" title={tr('s.near_you')} subtitle={tr('s.places_and_services_around_your_loca')} icon="pin">
+        <SectionEmpty icon="pin" title={tr('s.set_your_location')} text="Sign in and choose a location to see places near you." action={<Link to="/login" className="btn btn--primary btn--sm">{tr('common.signIn')}</Link>} />
       </HomeSection>
     );
   }
   if (isLoading || status === 'loading') {
-    return <HomeSection id="near" title="Near you" icon="pin"><RailSkeleton /></HomeSection>;
+    return <HomeSection id="near" title={tr('s.near_you')} icon="pin"><RailSkeleton /></HomeSection>;
   }
   if (!selected) {
     return (
-      <HomeSection id="near" title="Near you" subtitle="Places and services around your location" icon="pin">
-        <SectionEmpty icon="pin" title="Where are you?" text="Choose a location from the top of the page to see what’s near you." action={<Link to="/account/addresses" className="btn btn--outline btn--sm">Add a location</Link>} />
+      <HomeSection id="near" title={tr('s.near_you')} subtitle={tr('s.places_and_services_around_your_loca')} icon="pin">
+        <SectionEmpty icon="pin" title={tr('s.where_are_you')} text="Choose a location from the top of the page to see what’s near you." action={<Link to="/account/addresses" className="btn btn--outline btn--sm">{tr('s.add_a_location')}</Link>} />
       </HomeSection>
     );
   }
@@ -60,11 +61,11 @@ export function NearbySection() {
       subtitle={located ? `Within ${NEAR_RADIUS_KM} km of ${selected.label}` : `Pin ${selected.label} on the map to sort by distance`}
       to={type === 'grocery' ? '/groceries' : type === 'retail' ? '/shopping' : '/food'}
     >
-      <div className="chips" role="group" aria-label="Filter nearby places">
+      <div className="chips" role="group" aria-label={tr('s.filter_nearby_places')}>
         {NEAR_FILTERS.map((f) => <button key={f.id} className="chip" aria-pressed={type === f.id} onClick={() => setType(f.id)}>{f.label}</button>)}
       </div>
       <StoreRail
-        query={query} label="Places near you"
+        query={query} label={tr('s.places_near_you')}
         empty={<SectionEmpty icon="pin" title={located ? 'Nothing nearby yet' : `No places in ${selected.city} yet`} text="Try another category or change your location." />}
       />
     </HomeSection>
@@ -73,8 +74,8 @@ export function NearbySection() {
 
 export function PopularSection() {
   return (
-    <HomeSection id="popular" title="Popular on Click." subtitle="Most rated by Click. customers" to="/food" icon="star" theme="food">
-      <StoreRail query={{ type: 'restaurant', sort: 'popular' }} label="Popular restaurants" empty={<SectionEmpty title="Nothing popular yet" text="Ratings from customers will shape this list." />} />
+    <HomeSection id="popular" title={tr('s.popular_on_click')} subtitle={tr('s.most_rated_by_click_customers')} to="/food" icon="star" theme="food">
+      <StoreRail query={{ type: 'restaurant', sort: 'popular' }} label={tr('s.popular_restaurants')} empty={<SectionEmpty title={tr('s.nothing_popular_yet')} text="Ratings from customers will shape this list." />} />
     </HomeSection>
   );
 }

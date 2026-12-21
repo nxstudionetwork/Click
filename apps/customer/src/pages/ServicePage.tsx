@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -85,12 +86,12 @@ export function ServicePage({ storeType }: { storeType: StoreType }) {
         <section className="stack" aria-labelledby="results-h">
           <div className="spread">
             <h2 id="results-h">{selectedName ?? `All ${config.plural}`}</h2>
-            <button className="btn btn--ghost btn--sm" onClick={clearAll}><Icon name="close" size={16} /> Clear</button>
+            <button className="btn btn--ghost btn--sm" onClick={clearAll}><Icon name="close" size={16} /> {tr('s.clear')}</button>
           </div>
           <FacetResults type={storeType} category={category} section={section} under={under} veg={filters.veg} label={selectedName ?? config.dishesLabel}
             onClear={() => patch({ section: '', under: '' })} />
           <StoreFeed query={query} plural={config.plural}
-            empty={{ title: `No ${config.plural} match`, message: 'Try removing a filter or choosing another category.', action: <button className="btn btn--outline" onClick={clearAll}>Clear filters</button> }} />
+            empty={{ title: `No ${config.plural} match`, message: 'Try removing a filter or choosing another category.', action: <button className="btn btn--outline" onClick={clearAll}>{tr('s.clear_filters')}</button> }} />
         </section>
       ) : (
         <div className="svc-feed">
@@ -115,8 +116,8 @@ function SearchResults({ config, q, query, onClear }: { config: (typeof SERVICE_
   return (
     <section className="stack" aria-labelledby="search-h" aria-live="polite">
       <div className="spread">
-        <h2 id="search-h">Results for “{q}”</h2>
-        <button className="btn btn--ghost btn--sm" onClick={onClear}><Icon name="close" size={16} /> Clear search</button>
+        <h2 id="search-h">{tr('s.results_for_q', { q })}</h2>
+        <button className="btn btn--ghost btn--sm" onClick={onClear}><Icon name="close" size={16} /> {tr('s.clear_search')}</button>
       </div>
       {products.length > 0 && (
         <div className="stack" style={{ gap: 'var(--s-2)' }}>
@@ -134,7 +135,7 @@ function SearchResults({ config, q, query, onClear }: { config: (typeof SERVICE_
         message: `Try another ${config.storeType === 'restaurant' ? 'restaurant, dish or cuisine' : 'product, brand or store'}.`,
         action: <button className="btn btn--outline" onClick={onClear}>Browse {config.title}</button>,
       }} />
-      <Link to={`/buddy?q=${encodeURIComponent(q)}`} className="small muted" style={{ alignSelf: 'center' }}>Can’t find it? Ask Buddy</Link>
+      <Link to={`/buddy?q=${encodeURIComponent(q)}`} className="small muted" style={{ alignSelf: 'center' }}>{tr('s.can_t_find_it_ask_buddy')}</Link>
     </section>
   );
 }

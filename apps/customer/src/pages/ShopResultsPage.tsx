@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -75,7 +76,7 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
             <div><h1>{category.data.category.name}</h1>{category.data.category.productCount != null && <p>{category.data.category.productCount} products from Click. sellers</p>}</div>
           </header>
           {(category.data.children.length > 0 || category.data.siblings.length > 0) && (
-            <nav className="shop-subcats" aria-label="Subcategories">
+            <nav className="shop-subcats" aria-label={tr('s.subcategories')}>
               {(category.data.children.length ? category.data.children : category.data.siblings).map((c) => (
                 <Link key={c.slug} to={`/shopping/c/${c.slug}`} className="chip" aria-current={c.slug === slug ? 'page' : undefined} aria-pressed={c.slug === slug}>{c.name}</Link>
               ))}
@@ -93,28 +94,28 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
           <ShopSearchField initial={q} />
           {first && q && (
             <>
-              <h1>{first.count > 0 ? <>Showing results for <span style={{ color: 'var(--c-theme-strong)' }}>“{q}”</span></> : <>No results for “{q}”</>}</h1>
+              <h1>{first.count > 0 ? <>{tr('s.showing_results_for')} <span style={{ color: 'var(--c-theme-strong)' }}>“{q}”</span></> : <>No results for “{q}”</>}</h1>
               {first.interpretation && first.interpretation.understood.length > 0 && (
-                <div className="shop-results__understood" aria-label="What search understood">
+                <div className="shop-results__understood" aria-label={tr('s.what_search_understood')}>
                   Understood: {first.interpretation.understood.map((u) => <span key={u.label} className="shop-chip-info">{u.label}</span>)}
                 </div>
               )}
             </>
           )}
-          {!q && <h1>All products</h1>}
+          {!q && <h1>{tr('s.all_products')}</h1>}
         </div>
       )}
-      {mode === 'brand' && <div className="shop-results__head"><h1>{brandName ?? 'Brand'}</h1><p className="muted small">Products from this brand, sold by Click. sellers.</p></div>}
+      {mode === 'brand' && <div className="shop-results__head"><h1>{brandName ?? 'Brand'}</h1><p className="muted small">{tr('s.products_from_this_brand_sold_by_cli')}</p></div>}
 
       {results.isError ? <ErrorState error={results.error} onRetry={() => results.refetch()} /> : (
         <div className="shop-results__body">
-          {first && <aside className="shop-filters__aside" aria-label="Filters"><FilterPanel facets={first.facets} params={params} update={update} hideCategories={mode === 'category'} /></aside>}
+          {first && <aside className="shop-filters__aside" aria-label={tr('s.filters')}><FilterPanel facets={first.facets} params={params} update={update} hideCategories={mode === 'category'} /></aside>}
           <div className="stack" style={{ minWidth: 0 }}>
             <div className="shop-toolbar">
               <Button variant="secondary" size="sm" className="shop-filters__toggle" onClick={() => setFiltersOpen(true)} disabled={!first}>
                 <Icon name="filter" size={16} /> Filters{activeFilters ? ` (${activeFilters})` : ''}
               </Button>
-              <label className="visually-hidden" htmlFor="shop-sort">Sort by</label>
+              <label className="visually-hidden" htmlFor="shop-sort">{tr('s.sort_by')}</label>
               <select id="shop-sort" className="shop-select" value={params.get('sort') ?? first?.sort ?? 'popular'} onChange={(e) => update((p) => p.set('sort', e.target.value))}>
                 {SORTS.filter((s) => s.id !== 'relevance' || q).map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
               </select>
@@ -122,13 +123,13 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
             </div>
             {results.isPending ? <div className="shop-grid"><CardSkeletons n={8} /></div>
               : items.length === 0 ? (
-                <EmptyState icon="search" title="We couldn’t find what you’re looking for."
+                <EmptyState icon="search" title={tr('s.we_couldn_t_find_what_you_re_looking')}
                   message={first?.correction ? undefined : 'Try fewer filters, another word, or browse the categories.'}
                   action={
                     <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
                       {first?.correction && <Link className="btn btn--primary" to={`/shopping/search?q=${encodeURIComponent(first.correction)}`}>Search “{first.correction}” instead</Link>}
-                      {activeFilters > 0 && <Button variant="secondary" onClick={() => update((p) => { [...p.keys()].filter((k) => !['q', 'sort'].includes(k)).forEach((k) => p.delete(k)); })}>Clear filters</Button>}
-                      <Link className="btn btn--outline" to="/shopping">Browse categories</Link>
+                      {activeFilters > 0 && <Button variant="secondary" onClick={() => update((p) => { [...p.keys()].filter((k) => !['q', 'sort'].includes(k)).forEach((k) => p.delete(k)); })}>{tr('s.clear_filters')}</Button>}
+                      <Link className="btn btn--outline" to="/shopping">{tr('s.browse_categories')}</Link>
                     </div>
                   } />
               ) : (
@@ -138,14 +139,14 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
                 </div>
               )}
             <div ref={sentinel} className="shop-feed__more">
-              {results.hasNextPage && <button type="button" className="btn btn--outline btn--sm" onClick={() => results.fetchNextPage()} disabled={results.isFetchingNextPage}>Load more</button>}
+              {results.hasNextPage && <button type="button" className="btn btn--outline btn--sm" onClick={() => results.fetchNextPage()} disabled={results.isFetchingNextPage}>{tr('notif.loadMore')}</button>}
             </div>
           </div>
         </div>
       )}
-      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label="Filters">
+      <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label={tr('s.filters')}>
         <div className="stack">
-          <div className="spread"><h2>Filters</h2><button className="icon-btn" aria-label="Close" onClick={() => setFiltersOpen(false)}><Icon name="close" /></button></div>
+          <div className="spread"><h2>{tr('s.filters')}</h2><button className="icon-btn" aria-label={tr('common.close')} onClick={() => setFiltersOpen(false)}><Icon name="close" /></button></div>
           {first && <FilterPanel facets={first.facets} params={params} update={update} hideCategories={mode === 'category'} />}
           <Button block onClick={() => setFiltersOpen(false)} data-theme="shopping">
             {results.isFetching ? 'Updating…' : `Show ${(first?.count ?? 0).toLocaleString('en-IN')} result${first?.count === 1 ? '' : 's'}`}

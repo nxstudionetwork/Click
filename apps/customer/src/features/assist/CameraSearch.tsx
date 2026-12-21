@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Icon } from '../../components/ui';
@@ -77,7 +78,7 @@ export function CameraSearch({ onDone }: { onDone: () => void }) {
     <div className="camera">
       {(state === 'starting' || state === 'scanning') && (
         <div className="camera__view">
-          <video ref={video} playsInline muted aria-label="Camera preview" />
+          <video ref={video} playsInline muted aria-label={tr('s.camera_preview')} />
           <span className="camera__frame" aria-hidden="true" />
           <p className="camera__hint" role="status">{state === 'starting' ? 'Starting camera…' : 'Point at a QR code or a product barcode'}</p>
         </div>
@@ -90,10 +91,10 @@ export function CameraSearch({ onDone }: { onDone: () => void }) {
           <Button onClick={() => open(resolveScan(found))}>{/^\d{8,14}$/.test(found.trim()) ? 'Find this product' : 'Open in Click.'}</Button>
         </div>
       )}
-      {state === 'unsupported' && <Note icon="camera" title="Camera not available" text="This browser can’t open the camera. Search by typing instead." />}
-      {state === 'denied' && <Note icon="camera" title="Camera access is blocked" text="Allow camera access in your browser settings to scan Click. QR codes." />}
-      {state === 'error' && <Note icon="alert" title="Camera unavailable" text="We couldn’t start the camera. Check that no other app is using it." />}
-      <p className="small muted camera__foot">Scans QR codes and the barcode on packs. Everything is read on your device.</p>
+      {state === 'unsupported' && <Note icon="camera" title={tr('s.camera_not_available')} text="This browser can’t open the camera. Search by typing instead." />}
+      {state === 'denied' && <Note icon="camera" title={tr('s.camera_access_is_blocked')} text="Allow camera access in your browser settings to scan Click. QR codes." />}
+      {state === 'error' && <Note icon="alert" title={tr('s.camera_unavailable')} text="We couldn’t start the camera. Check that no other app is using it." />}
+      <p className="small muted camera__foot">{tr('s.scans_qr_codes_and_the_barcode_on_pa')}</p>
     </div>
   );
 }

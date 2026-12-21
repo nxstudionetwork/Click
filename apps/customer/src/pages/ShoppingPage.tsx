@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
@@ -25,8 +26,8 @@ export function ShoppingPage() {
     <div className="shop" data-theme="shopping">
       <div className="shop-top">
         <div className="shop-intro">
-          <h1>Shop</h1>
-          <p>Everything you want. One Click. away.</p>
+          <h1>{tr('nav.shop')}</h1>
+          <p>{tr('s.everything_you_want_one_click_away')}</p>
         </div>
         {home.isPending ? <Skeleton height={190} radius={18} /> : <CampaignHero campaigns={home.data?.campaigns ?? []} />}
         <ShopSearchField />
@@ -34,8 +35,8 @@ export function ShoppingPage() {
 
       {home.isError ? <ErrorState error={home.error} onRetry={() => home.refetch()} /> : (
         <>
-          <section className="shop-sec" aria-label="Shop by Category">
-            <SectionHead title="Shop by Category" />
+          <section className="shop-sec" aria-label={tr('s.shop_by_category_fe5d')}>
+            <SectionHead title={tr('s.shop_by_category_fe5d')} />
             {home.isPending ? <div className="shop-cats">{Array.from({ length: 10 }, (_, i) => <Skeleton key={i} height={104} radius={18} />)}</div>
               : <CategoryTiles categories={home.data.categories} />}
           </section>
@@ -54,8 +55,8 @@ function ShoppableBuzz() {
   const items = (buzz.data?.results ?? []).filter((b) => b.kind === 'product');
   if (items.length < 2) return null;
   return (
-    <section className="shop-sec" aria-label="From Click. Buzz">
-      <SectionHead title="From Click. Buzz" subtitle="Deals and finds from sellers. Tap to view the product." link="/buzz" linkLabel="Open Buzz" />
+    <section className="shop-sec" aria-label={tr('s.from_click_buzz')}>
+      <SectionHead title={tr('s.from_click_buzz')} subtitle={tr('s.deals_and_finds_from_sellers_tap_to')} link="/buzz" linkLabel="Open Buzz" />
       <div className="shop-buzz">
         {items.slice(0, 8).map((b) => (
           <Link key={b.id} to={b.action.path} className="shop-buzz__item">
@@ -88,7 +89,7 @@ function DiscoveryFeed({ onCompare, personalHint }: { onCompare: (p: { id: strin
   }, [feed]);
   const items = feed.data?.pages.flatMap((p) => p.results) ?? [];
   return (
-    <section className="shop-sec" aria-label="Product feed">
+    <section className="shop-sec" aria-label={tr('s.product_feed')}>
       <SectionHead title={personalHint ? 'More for You' : 'Discover More'}
         subtitle={personalHint ? 'Ordered by what you browse, save and buy.' : 'Popular picks across Click. Shop.'} />
       {feed.isError ? <ErrorState error={feed.error} onRetry={() => feed.refetch()} /> : (
@@ -98,8 +99,8 @@ function DiscoveryFeed({ onCompare, personalHint }: { onCompare: (p: { id: strin
         </div>
       )}
       <div ref={sentinel} className="shop-feed__more">
-        {feed.hasNextPage ? <button type="button" className="btn btn--outline btn--sm" onClick={() => feed.fetchNextPage()} disabled={feed.isFetchingNextPage}>Load more</button>
-          : items.length > 0 && <span>You’ve seen everything for now.</span>}
+        {feed.hasNextPage ? <button type="button" className="btn btn--outline btn--sm" onClick={() => feed.fetchNextPage()} disabled={feed.isFetchingNextPage}>{tr('notif.loadMore')}</button>
+          : items.length > 0 && <span>{tr('s.you_ve_seen_everything_for_now')}</span>}
       </div>
     </section>
   );

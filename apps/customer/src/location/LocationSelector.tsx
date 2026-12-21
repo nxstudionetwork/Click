@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -70,27 +71,27 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
       >
         <span className="location__pin"><Icon name="pin" size={18} /></span>
         <span className="location__text">
-          <span className="location__eyebrow">Delivering to</span>
+          <span className="location__eyebrow">{tr('order.deliveringTo')}</span>
           <span className="location__label"><span className="location__name">{label}</span><span className="location__detail"> · {detail}</span></span>
         </span>
         <Icon name="chevron" size={16} className="location__chev" />
       </button>
 
-      <Sheet open={open} onClose={close} label="Choose your location">
+      <Sheet open={open} onClose={close} label={tr('s.choose_your_location')}>
         <div className="stack loc-sheet">
           <div className="spread">
-            <div><h2>Your location</h2><p className="small muted">Used across Click. You can still change it at checkout.</p></div>
-            <button className="icon-btn" aria-label="Close" onClick={close}><Icon name="close" /></button>
+            <div><h2>{tr('s.your_location')}</h2><p className="small muted">{tr('s.used_across_click_you_can_still_chan')}</p></div>
+            <button className="icon-btn" aria-label={tr('common.close')} onClick={close}><Icon name="close" /></button>
           </div>
 
           <div className="loc-actions">
             <button type="button" className="loc-action loc-action--live" onClick={useCurrent} disabled={locate.state === 'locating' || save.isPending}>
               <span className="loc-action__icon"><Icon name="locate" size={18} /></span>
-              <span><strong>{locate.state === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><small>Find the street you’re on</small></span>
+              <span><strong>{locate.state === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><small>{tr('s.find_the_street_you_re_on')}</small></span>
             </button>
             <Link to="/account/addresses?new=1" className="loc-action" onClick={close}>
               <span className="loc-action__icon"><Icon name="plus" size={18} /></span>
-              <span><strong>Add a new address</strong><small>Home, work or anywhere</small></span>
+              <span><strong>{tr('s.add_a_new_address')}</strong><small>{tr('s.home_work_or_anywhere')}</small></span>
             </Link>
           </div>
 
@@ -103,24 +104,24 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
               ) : (
                 <button type="button" className="btn btn--primary btn--sm" disabled={save.isPending} onClick={() => save.mutate(locate.place)}>{save.isPending ? 'Saving…' : 'Deliver here'}</button>
               )}
-              {full && <p className="small muted loc-found__note">You have 5 saved addresses, the most allowed. Remove one in Addresses to add this place.</p>}
-              {incomplete && !full && <p className="small muted loc-found__note">We need the PIN code and city to deliver here. Complete the address in a few seconds.</p>}
+              {full && <p className="small muted loc-found__note">{tr('s.you_have_5_saved_addresses_the_most')}</p>}
+              {incomplete && !full && <p className="small muted loc-found__note">{tr('s.we_need_the_pin_code_and_city_to_del')}</p>}
               {save.error && <p className="small loc-found__note" role="alert" style={{ color: 'var(--c-danger)' }}>{save.error instanceof ApiError ? save.error.message : 'Couldn’t save this place. Try again.'}</p>}
             </div>
           )}
           {locate.state === 'error' && <p className="loc-warn" role="alert">{locate.message}</p>}
 
-          <h3 className="loc-sheet__h">Saved addresses</h3>
+          <h3 className="loc-sheet__h">{tr('s.saved_addresses')}</h3>
           {addresses.length === 0 ? (
-            <p className="small muted">No saved addresses yet. Use your current location or add one.</p>
+            <p className="small muted">{tr('s.no_saved_addresses_yet_use_your_curr')}</p>
           ) : (
-            <div className="stack" style={{ gap: 'var(--s-2)' }} role="radiogroup" aria-label="Saved addresses">
+            <div className="stack" style={{ gap: 'var(--s-2)' }} role="radiogroup" aria-label={tr('s.saved_addresses')}>
               {addresses.map((a) => (
                 <label key={a.id} className={`loc-option ${selected?.id === a.id ? 'loc-option--on' : ''}`}>
                   <input type="radio" name="loc" className="visually-hidden" checked={selected?.id === a.id} onChange={() => { select(a.id); close(); }} />
                   <span className="loc-option__icon"><Icon name={a.label === 'work' ? 'briefcase' : a.label === 'home' ? 'home' : 'pin'} size={18} /></span>
                   <span className="loc-option__text">
-                    <strong>{a.label}{a.isDefault && <span className="badge" style={{ marginLeft: 6 }}>Default</span>}</strong>
+                    <strong>{a.label}{a.isDefault && <span className="badge" style={{ marginLeft: 6 }}>{tr('s.default')}</span>}</strong>
                     <span className="small muted">{formatAddressLine(a)}</span>
                   </span>
                   {selected?.id === a.id && <Icon name="check" size={18} className="loc-option__check" />}
@@ -128,7 +129,7 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
               ))}
             </div>
           )}
-          <Link to="/account/addresses" className="small loc-sheet__manage" onClick={close}>Manage addresses</Link>
+          <Link to="/account/addresses" className="small loc-sheet__manage" onClick={close}>{tr('s.manage_addresses')}</Link>
         </div>
       </Sheet>
     </>

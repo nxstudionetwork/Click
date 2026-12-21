@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
@@ -35,7 +36,7 @@ export function GroceryBasketPage() {
   if (cart.mode !== 'basket' || cart.items.length === 0 || !g) {
     return (
       <div className="gr-page" data-theme="grocery">
-        <EmptyState icon="grocery" title="Your basket is waiting" message={cart.items.length ? 'Your cart has Food or Shop items. They check out separately.' : 'Add groceries from stores near you.'}
+        <EmptyState icon="grocery" title={tr('s.your_basket_is_waiting')} message={cart.items.length ? 'Your cart has Food or Shop items. They check out separately.' : 'Add groceries from stores near you.'}
           action={<Link to={cart.items.length ? '/cart' : '/groceries'} className="btn btn--primary">{cart.items.length ? 'Open cart' : 'Browse Groceries'}</Link>} />
       </div>
     );
@@ -46,8 +47,8 @@ export function GroceryBasketPage() {
 
   return (
     <div className="gr-page" data-theme="grocery">
-      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> Keep shopping</Link>
-      <h1 className="gr-title">Your basket</h1>
+      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> {tr('s.keep_shopping')}</Link>
+      <h1 className="gr-title">{tr('s.your_basket')}</h1>
       {cart.groups.length > 1 && (
         <p className="small gr-note"><Icon name="store" size={14} /> Items from {cart.groups.length} stores. Each store packs and delivers its part separately, so you’ll get {cart.groups.length} orders with their own delivery fee and timing.</p>
       )}
@@ -55,10 +56,10 @@ export function GroceryBasketPage() {
       {g.priceChanges.length > 0 && (
         <div className="gr-callout" role="alert">
           <div>
-            <strong>Some prices changed</strong>
+            <strong>{tr('s.some_prices_changed')}</strong>
             {g.priceChanges.map((c) => <p key={c.itemId} className="small">The price of {c.name} changed from {formatMoney(c.from)} to {formatMoney(c.to)}.</p>)}
           </div>
-          <Button size="sm" onClick={() => ack.mutate()} loading={ack.isPending}>Accept new prices</Button>
+          <Button size="sm" onClick={() => ack.mutate()} loading={ack.isPending}>{tr('s.accept_new_prices')}</Button>
         </div>
       )}
 
@@ -85,7 +86,7 @@ export function GroceryBasketPage() {
                       <div className="gr-line__alt">
                         <span className="small gr-warn">{i.product.name} is no longer available from this store ({u.reason.toLowerCase()}).</span>
                         <div className="row">
-                          <button type="button" className="link-btn small" onClick={() => setQuantity(i.product.id, 0)}>Remove</button>
+                          <button type="button" className="link-btn small" onClick={() => setQuantity(i.product.id, 0)}>{tr('s.remove')}</button>
                           {u.alternatives.length > 0 && <span className="small muted">or choose:</span>}
                         </div>
                         {u.alternatives.length > 0 && <div className="gr-rail gr-rail--tight">{u.alternatives.map((a) => <ProductCard key={a.id} l={a} />)}</div>}
@@ -105,7 +106,7 @@ export function GroceryBasketPage() {
               <footer className="gr-basket__foot">
                 {s.minimumRemaining && <p className="small gr-warn">Add {formatMoney(s.minimumRemaining)} more to place this order (minimum order at {grp.store.name}).</p>}
                 {!s.minimumRemaining && <FreeDeliveryBar subtotal={s.subtotal} remaining={s.freeDeliveryRemaining} store={grp.store.name} />}
-                <div className="spread small"><span>Items</span><span>{formatMoney(s.subtotal)}</span></div>
+                <div className="spread small"><span>{tr('order.items')}</span><span>{formatMoney(s.subtotal)}</span></div>
                 <div className="spread small"><span>Delivery {s.choice ? `(${s.choice.mode})` : ''}</span><span>{s.problem ? s.problem : Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : 'Free'}</span></div>
               </footer>
             )}
@@ -114,11 +115,11 @@ export function GroceryBasketPage() {
       })}
 
       <aside className="gr-sum card card--pad">
-        <div className="spread"><span>Estimated total</span><strong>{formatMoney(g.total)}</strong></div>
-        <p className="small muted">Delivery mode, slot, offers and taxes are confirmed on the next step.</p>
-        <Button block disabled={blocked} onClick={() => navigate('/groceries/checkout')}>Continue to checkout</Button>
-        {blocked && <p className="small muted">Resolve the items marked above to continue.</p>}
-        <Link to="/groceries/lists" className="small">Add from your shopping list</Link>
+        <div className="spread"><span>{tr('s.estimated_total')}</span><strong>{formatMoney(g.total)}</strong></div>
+        <p className="small muted">{tr('s.delivery_mode_slot_offers_and_taxes')}</p>
+        <Button block disabled={blocked} onClick={() => navigate('/groceries/checkout')}>{tr('s.continue_to_checkout')}</Button>
+        {blocked && <p className="small muted">{tr('s.resolve_the_items_marked_above_to_co')}</p>}
+        <Link to="/groceries/lists" className="small">{tr('s.add_from_your_shopping_list')}</Link>
       </aside>
     </div>
   );

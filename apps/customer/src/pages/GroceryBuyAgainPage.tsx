@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState, ErrorState, Icon, Skeleton } from '../components/ui';
@@ -14,10 +15,10 @@ export function GroceryBuyAgainPage() {
   const q = useQuery({ queryKey: ['customer', 'groceries', 'buy-again', selected?.id], queryFn: () => api.groceries.buyAgain(selected?.id) });
   return (
     <div className="gr-page" data-theme="grocery">
-      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> Groceries</Link>
-      <header className="gr-intro"><h1>Buy again<span>.</span></h1><p>Your repeat essentials, checked against today’s prices and stock.</p></header>
+      <Link to="/groceries" className="gr-back"><Icon name="back" size={18} /> {tr('cart.svc.grocery')}</Link>
+      <header className="gr-intro"><h1>{tr('order.buyAgain')}<span>.</span></h1><p>{tr('s.your_repeat_essentials_checked_again')}</p></header>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.isPending ? <Skeleton height={260} /> : q.data.results.length === 0 ? (
-        <EmptyState icon="history" title="Nothing yet" message="Your repeat essentials will appear here after your first orders." action={<Link to="/groceries" className="btn btn--primary">Shop groceries</Link>} />
+        <EmptyState icon="history" title={tr('s.nothing_yet')} message={tr('s.your_repeat_essentials_will_appear_h')} action={<Link to="/groceries" className="btn btn--primary">{tr('cart.cta.grocery')}</Link>} />
       ) : (
         <>
           {q.data.runningLow.length > 0 && (
