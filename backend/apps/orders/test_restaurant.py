@@ -36,6 +36,10 @@ def test_menu_changes_reach_the_customer_menu(restaurant, store, products, api):
 
     bad = client.post(f"{R}/menu/items", {"name": "Kulfi", "categoryId": cat["id"], "price": "-5"}, format="json")
     assert bad.status_code == 400 and "price" in bad.json()["error"]["details"]
+    # An image link longer than the column holds is a clear 400, never a server error.
+    long_link = client.post(f"{R}/menu/items", {"name": "Kulfi", "categoryId": cat["id"], "price": "90",
+                                                "imageUrl": "https://img.example/" + "a" * 300 + ".jpg"}, format="json")
+    assert long_link.status_code == 400 and "imageUrl" in long_link.json()["error"]["details"]
     item = client.post(f"{R}/menu/items", {
         "name": "Kulfi", "categoryId": cat["id"], "price": "90", "dietary": "veg", "description": "Malai kulfi",
         "optionGroups": [{"name": "Size", "minSelect": 1, "maxSelect": 1,

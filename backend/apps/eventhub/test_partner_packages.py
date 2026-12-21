@@ -69,6 +69,25 @@ def test_package_with_bookings_is_switched_off_not_deleted(auth_api, registry, c
     assert not pkg.is_active
 
 
+def test_past_event_requests_cannot_be_quoted_and_leave_the_queue(auth_api, registry, customer, home):  # noqa: F811
+    """A quote request whose fixed date has passed is no longer work: it leaves Requests and a quote is refused."""
+    from datetime import timedelta
+
+    from apps.eventhub import engine
+    from apps.eventhub.models import EventPlan
+
+    p, c = provider(registry, "Late Team")
+    plan = make_plan(auth_api, home)
+    auth_api.post(f"{CUST}/plans/{plan['id']}/enquiries", {"providerIds": [str(p.id)]}, format="json")
+    enquiry_id = auth_api.get(f"{CUST}/plans/{plan['id']}").json()["enquiries"][0]["id"]
+    assert any(i["id"] == enquiry_id for i in c.get("/api/v1/partner/home").json()["actionRequired"]["data"])
+
+    EventPlan.objects.filter(pk=plan["id"]).update(date=engine.today() - timedelta(days=1))
+    assert not any(i["id"] == enquiry_id for i in c.get("/api/v1/partner/home").json()["actionRequired"]["data"])
+    r = c.post(f"{URL}/enquiries/{enquiry_id}/quote", {"items": [{"label": "Decoration", "amount": "20000"}]}, format="json")
+    assert r.status_code == 409 and r.json()["error"]["code"] == "event_date_passed"
+
+
 def test_team_members_cannot_change_packages(registry):
     """Prices are the owner's call: Events routes are owner-only for team members."""
     from rest_framework.test import APIClient

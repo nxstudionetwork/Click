@@ -387,8 +387,10 @@ def _clean_item(store: Store, data: dict, *, partial: bool, current: Product | N
         out["description"] = desc
     if "image_url" in data:
         url = str(data.get("image_url") or "").strip()
-        if url and not (url.startswith("https://") and len(url) <= 500):
+        if url and not url.startswith("https://"):
             raise _invalid("image_url", "Use an https:// image link.")
+        if len(url) > Product._meta.get_field("image_url").max_length:  # the column's own limit (200), not a guess
+            raise _invalid("image_url", "That image link is too long. Upload the photo instead.")
         out["image_url"] = url
     if "dietary" in data:
         if data["dietary"] not in Product.Dietary.values:

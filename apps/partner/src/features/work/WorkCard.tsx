@@ -106,7 +106,7 @@ export function WorkCard({ item, emphasis = false, body, className = '' }: {
               <span className="visually-hidden"> (opens maps in a new tab)</span>
             </a>
           )}
-          {item.link && !item.actions.length && <Link className="text-btn" to={item.link}>View</Link>}
+          {item.link && (!item.actions.length || !item.link.startsWith('/work')) && <Link className="text-btn" to={item.link}>{item.actions.length ? 'Open details' : 'View'}</Link>}
         </div>
       )}
       {item.at && (

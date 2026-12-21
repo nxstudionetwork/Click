@@ -103,7 +103,7 @@ class ExperiencesProvider(Provider):
         if self.connection()[0] != "live":
             return {}
         return {"today": QuickAction("today", "Today", "ticket", "/work?view=today", len(self.action_required())),
-                "check_in": QuickAction("check_in", "Verify entry", "check", "/check-in"),
+                "check_in": QuickAction("check_in", "Verify entry", "check", "/trips/check-in"),
                 "earnings": QuickAction("earnings", "Earnings", "wallet", "/earnings")}
 
     def context_line(self, action_items, active, is_available):

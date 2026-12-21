@@ -299,3 +299,13 @@ article.quote + article.quote { margin-top: 10px; }
 .evcal__day:disabled { opacity: 0.35; cursor: default; }
 .evcal__day.is-blocked { background: var(--c-surface-2); color: var(--c-ink-3); text-decoration: line-through; border-style: dashed; }
 .evcal__day:focus-visible { outline: 3px solid var(--c-brand); outline-offset: 2px; }
+/* Events quote requests: itemised quote lines and the conversation */
+.qlines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.qline { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto auto; gap: 8px; align-items: center; }
+@media (max-width: 480px) { .qline { grid-template-columns: minmax(0, 1fr) 96px auto; } .qline__opt { grid-column: 1 / 2; } }
+.qline__opt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.qtotal { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 18px; }
+.enq__req { margin: 10px 0 0; white-space: pre-wrap; line-height: 1.5; }
+.enq__msgs { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.enq__msg { max-width: 85%; padding: 10px 12px; border-radius: 14px; background: var(--c-surface-2); display: grid; gap: 4px; }
+.enq__msg--me { justify-self: end; background: color-mix(in srgb, var(--c-brand) 12%, var(--c-surface)); }

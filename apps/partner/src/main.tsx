@@ -6,6 +6,7 @@ import { ApiError } from '@click/api';
 import { ToastProvider } from '@click/ui';
 import { App } from './App';
 import { PartnerSessionProvider } from './session/PartnerSession';
+import '@fontsource-variable/inter'; // the Click typeface, served from the app itself (same as the customer app)
 import './styles/tokens.css';
 import './styles/base.css';
 import '@click/ui/ui.css';

@@ -39,6 +39,28 @@ PARTNERS = [
      Partner.Status.ACTIVE),
     ("electrician", "electrician", "Sanjay Patil", {"service_types": ["electrical"], "availability": "all_days", "experience_years": 8},
      "Malleshwaram", None, None, Partner.Status.VERIFICATION_PENDING),
+    # One login for each food, retail and venue category, linked to the store or venue customers already see.
+    ("cafe", "cafe", "Ishaan Kapoor", {"cuisines": ["cafe", "desserts"], "food_type": "veg", "opens_at": "08:00", "closes_at": "22:00"},
+     "Indiranagar", "store", "brew-ritual-cafe", Partner.Status.ACTIVE),
+    ("bakery", "bakery", "Lata Menon", {"cuisines": ["bakery"], "food_type": "both", "opens_at": "07:30", "closes_at": "21:30"},
+     "Jayanagar", "store", "butter-crumb-bakehouse", Partner.Status.ACTIVE),
+    ("cloudkitchen", "cloud-kitchen", "Arjun Rao", {"cuisines": ["burgers"], "food_type": "non_veg", "opens_at": "11:00", "closes_at": "02:00"},
+     "Koramangala", "store", "stack-burger-lab", Partner.Status.ACTIVE),
+    ("foodstall", "food-vendor", "Imran Sheikh", {"cuisines": ["middle_eastern"], "food_type": "non_veg", "opens_at": "17:00", "closes_at": "02:00"},
+     "Koramangala", "store", "night-owl-shawarma", Partner.Status.ACTIVE),
+    ("electronics", "electronics-store", "Nikhil Jain", {"opens_at": "10:00", "closes_at": "21:00", "fulfilment": ["delivery", "pickup"]},
+     "Indiranagar", "store", "volt-electronics", Partner.Status.ACTIVE),
+    ("fashion", "fashion-store", "Zoya Mirza", {"opens_at": "10:30", "closes_at": "21:30", "fulfilment": ["delivery"]},
+     "Koramangala", "store", "thread-loom", Partner.Status.ACTIVE),
+    ("homestore", "other-retail", "Kavya Iyer", {"opens_at": "10:00", "closes_at": "20:30", "fulfilment": ["delivery"]},
+     "HSR Layout", "store", "hearth-home-store", Partner.Status.ACTIVE),
+    ("theatre", "theatre", "Rohan Kulkarni", {"screens": 1, "seating_capacity": 350, "opens_at": "10:00", "closes_at": "23:00"},
+     "Basavanagudi", "venue", "rangmanch-theatre-house", Partner.Status.ACTIVE),
+    ("arena", "ticketing-venue", "Tara Fernandes", {"screens": 1, "seating_capacity": 3000, "opens_at": "16:00", "closes_at": "23:59"},
+     "Whitefield", "venue", "skydeck-arena", Partner.Status.ACTIVE),
+    # Linked to a seeded bus operator after the travel seed (below), so its departures and passengers are real.
+    ("busoperator", "bus-operator", "Suresh Reddy", {"fleet_size": 12, "routes": ["Hyderabad – Vijayawada"]}, "Yelahanka", None, None,
+     Partner.Status.ACTIVE),
 ]
 
 
@@ -112,6 +134,24 @@ def seed_partners(log) -> None:
     from .travel import seed_travel
 
     seed_travel(log)  # Click. Travel places, operators, timetables, fares and seat layouts
+    _link_bus_operator(log)
     from .experiences import seed_experiences
 
     seed_experiences(log)  # Click. Bookings temples, attractions and experiences
+
+
+def _link_bus_operator(log) -> None:
+    """The bus-operator test login runs the operator of the test customer's upcoming bus, so Today / Boarding /
+    Upcoming show a real departure with a real passenger."""
+    from apps.travel.models import Operator, Service
+
+    m = PartnerMembership.objects.filter(user__email=f"partner.busoperator{TEST_PARTNER_EMAIL_DOMAIN}", role="owner").select_related("partner").first()
+    bus = (Service.objects.filter(mode="bus", stops__place__slug="hyderabad-bus-miyapur").filter(stops__place__slug="vijayawada-bus-benz-circle")
+           .order_by("number").first())
+    if not m or not bus:
+        return
+    op = bus.operator
+    if op.partner_id in (None, m.partner_id):
+        Operator.objects.filter(pk=op.pk).update(partner=m.partner)
+        Partner.objects.filter(pk=m.partner_id).update(business_name=op.name, is_available=True)
+        log(f"partner {m.partner.partner_code} · Bus Operator · {op.name} -> operator {op.name}")

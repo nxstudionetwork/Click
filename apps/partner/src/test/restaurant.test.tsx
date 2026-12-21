@@ -44,7 +44,7 @@ beforeEach(() => {
 test('restaurant navigation is Home | Orders | Kitchen | Menu | More on the phone, and only for restaurants', () => {
   expect(navItems(liveHome, 'restaurant').filter((i) => i.tab).map((i) => i.label)).toEqual(['Home', 'Orders', 'Kitchen', 'Menu', 'More']);
   expect(navItems(liveHome, 'events').map((i) => i.label)).toEqual(['Home', 'Requests', 'Packages', 'Dates', 'Profile', 'Portfolio', 'Earnings', 'Buzz', 'Menu']);
-  expect(navItems(liveHome, 'travel').map((i) => i.label)).toEqual(['Home', 'Orders', 'Buzz', 'Earnings', 'Menu']);
+  expect(navItems(liveHome, 'travel').map((i) => i.label)).toEqual(['Home', 'Today', 'Boarding', 'Upcoming', 'History', 'Earnings', 'Buzz', 'Menu']);
   const notConnected = { ...liveHome, workspace: { ...liveHome.workspace, state: 'not_connected' } } as PartnerHome;
   expect(navItems(notConnected, 'restaurant').map((i) => i.label)).toEqual(['Home', 'Menu']);
 });

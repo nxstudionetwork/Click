@@ -76,7 +76,7 @@ class TravelProvider(Provider):
             tone="muted" if j.status == Journey.Status.CANCELLED else "urgent" if j.delay_minutes else "active",
             at=departs, fields=[("Seats sold", f"{seats} of {capacity}"), ("Boarded", f"{boarded} of {seats}" if seats else "—"),
                                 ("Bookings", str(bookings.count())), ("Notice", j.notice)],
-            actions=actions, link=f"/work?view=passengers&journey={j.id}",
+            actions=actions, link="/work?view=boarding" if j.date == engine.today() else "/work?view=upcoming",
         )
 
     def _booking(self, b: TravelBooking) -> WorkItem:

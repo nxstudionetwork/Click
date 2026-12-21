@@ -31,12 +31,15 @@ Customer app service  ──books──▶  Click API (Django + PostgreSQL)  ◀
 | **Show / Cinema**: Cinema, Theatre, Live show, Ticketing venue | Movies, Shows, Tickets | Shows and screens, bookings, entry check, revenue | Complete |
 | **Services**: Electrician, Plumber, Carpenter, Cleaning, Technician, Mechanic, Beauty, Professional, Home | Services | Job requests, jobs (quote, start, complete), services and prices, schedule and days off, portfolio, earnings and reviews | Complete |
 | **Manpower**: Manpower, Housekeeping, Security staff | Services | Same as Services | Complete |
-| **Events**: Planner, Decorator, Photographer, DJ/Host, Makeup, Caterer, Staff, Venue | Events | Quote requests, bookings, **NEW: packages and prices, profile and services, available dates, portfolio** | **Fixed this round.** Before, partners could not manage what customers book |
-| **Experiences**: Temple, Attraction, Activity, Sports venue | Experiences | Today, verify entry (ticket scan or code), slots, earnings | Complete |
-| **Travel**: Bus operator, Tour operator, Travel agency | Travel | Generic Home, Orders, Earnings only | **Gap.** No route, seat or departure management yet (see suggestions) |
+| **Events**: Planner, Decorator, Photographer, DJ/Host, Makeup, Caterer, Staff, Venue | Events | Quote requests with an **itemised quote page** (plan, photos, messages, add-ons, decline), bookings and milestones, packages and prices, profile and services, available dates, portfolio | Complete (fixed 2026-12-18/19) |
+| **Experiences**: Temple, Attraction, Activity, Sports venue | Experiences | Today, verify entry (ticket scan or code), slots, earnings | Complete (the Home "Verify entry" button was a dead link; fixed 2026-12-19) |
+| **Travel**: Bus operator, Tour operator, Travel agency | Travel | Bus operators: **Today's departures, Boarding (mark passengers boarded), Upcoming runs, History**, run late / back on time / cancel run with automatic refunds. Routes, timetables and fares are set up by Click after permits are verified. Tour operators and agencies: tour packages via Experiences | Bus: complete (own menu added 2026-12-19). Operators can't edit routes or fares themselves yet |
 
-All 70 live categories map to a working workspace. 18 categories have no seeded test partner yet (for example Cafe,
-Bakery, Lodge, Bus Operator, Mechanic). They use the same screens as their siblings above.
+All 70 live categories map to a working workspace. Test logins now also exist for Cafe (CLK-PT-000119), Bakery (120),
+Cloud Kitchen (121), Food stall (122), Electronics (123), Fashion (124), Home store (125), Theatre (126), Arena (127) and
+Bus Operator (132), each linked to the store, venue or operator customers already see. Still without a test login: Lodge,
+Mechanic, Beauty, Professional service, Sports venue, courier/fleet companies, Supermarket and a few retail kinds. They use
+the same screens as their siblings above.
 
 ## 3. What was added this round
 
@@ -54,20 +57,44 @@ Bakery, Lodge, Bus Operator, Mechanic). They use the same screens as their sibli
 3. **Tests**: 6 new backend tests (packages, validation, ownership, booked package protection, team members blocked,
    trip map data) and an updated Partner app menu test.
 
+## 3b. Round of 2026-12-19: every login type checked on a phone screen
+
+Signed in as 14 partner types (restaurant, cafe, bakery, driver, hotel, homestay, cinema, theatre, grocery, electronics,
+pharmacy, parcel, cleaning, decorator, temple, bus operator) and opened every menu page at 375 px phone width,
+about 120 pages. Checked for sideways overflow, text under 11 px, buttons too small to tap, error screens and fonts.
+
+Found and fixed:
+* **Font**: the app named Inter but never loaded it, so every phone showed its own system font. Inter is now bundled with
+  the app (same as the customer app and website), so it looks the same on every device and needs no outside font service.
+* **Hotel calendar** overflowed a phone screen by 32 px. Toolbars now wrap on narrow screens.
+* **Temple / attraction "Verify entry"** on Home pointed to a page that doesn't exist.
+* **Event quote requests**: "View" led nowhere, and there was no way to send an itemised quote. Added a quote request page.
+  Requests for a date that has already passed leave the queue and can't be quoted.
+* **Bus operators** had a generic "Orders" menu and a departure link to a view that doesn't exist. Added a bus menu
+  (Today | Boarding | Upcoming | History) and fixed the link.
+* **Restaurant menu items**: an image link of 201 to 500 characters crashed the server (500) instead of showing a message.
+* Nine missing test logins added (see above).
+
+Everything else passed: no overflow, no tiny text, no undersized buttons, no error screens.
+
+Note: this computer has 8 GB of memory and was down to about 1 GB free with several sessions, browsers and servers running.
+PostgreSQL ran out of memory and restarted twice during testing. That's the machine, not the app, but a production or
+staging server should have its own database with enough memory.
+
 ## 4. Suggestions (my recommendations, in order)
 
-1. **Bus / tour / travel-agency tools**: routes, departures, seat layout, seat inventory and boarding list. This is
-   needed before travel partners can sell on Click. It is the next real gap.
+1. **Let bus operators edit their own fares and timetables** (today Click sets them up). Departures, boarding, delays
+   and cancellations already work.
 2. **Fleet dashboard** for delivery agencies and cab fleets: one owner, many drivers, assign and track.
 3. **In-app turn-by-turn and road route** on the trip map (the server already has a road-route service for the
    customer app; reuse it for drivers).
 4. **Push notifications** (Firebase/APNs) for new orders and ride requests when the app is in the background.
    Today the partner must keep the app open.
-5. **Seed one test partner for each empty category** (Cafe, Lodge, Bus Operator, …) so every type can be tried.
+5. **Test logins for the remaining empty categories** (Lodge, Mechanic, Beauty, Sports venue, courier companies).
 6. **OTP sign-in and payouts**: already planned for the next phase.
 
 ## 5. What I need from you
 
-* Decide whether **Travel (bus/tour)** should launch in the first city. If yes, it's the next build.
+* Decide whether bus operators should edit their own fares and timetables, or whether Click's team keeps doing it.
 * For production: a map style URL if you want your own map host (`VITE_MAP_STYLE_URL`, otherwise OpenFreeMap is used),
   and the website URL for terms links (`VITE_WEBSITE_URL`). Both are environment settings, not code.

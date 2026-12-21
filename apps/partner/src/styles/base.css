@@ -21,7 +21,7 @@ img, video { display: block; max-width: 100%; }
 .small { font-size: var(--fs-sm); }
 .stack { display: flex; flex-direction: column; gap: var(--s-4); }
 .row { display: flex; align-items: center; gap: var(--s-2); }
-.spread { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; } /* wraps on narrow phones instead of pushing controls off screen */
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--c-surface); color: var(--c-ink);
   padding: 10px 14px; border-radius: var(--r-md); box-shadow: var(--shadow-2);

@@ -288,6 +288,8 @@ def test_operator_partner_workspace_delays_cancels_and_closes_bookings(net):
     work = op_api.get("/api/v1/partner/work", {"view": "upcoming"}).json()
     run = next(i for i in work["items"] if i["kind"] == "journey" and i["id"] == o["journeyId"])
     assert {"label": "Seats sold", "value": "1 of 4"} in run["fields"]
+    # A departure opens a view the Partner app has (not a dead "passengers" link).
+    assert run["link"] in ("/work?view=boarding", "/work?view=upcoming")
 
     # Delay: every traveller is notified through the travel domain.
     r = op_api.post(f"/api/v1/partner/work/journey/{run['id']}/delay_15", {}, format="json")

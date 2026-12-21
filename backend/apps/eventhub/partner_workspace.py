@@ -34,7 +34,9 @@ class EventsProvider(Provider):
         return "live", ""
 
     def _enquiries(self):
+        # A request whose fixed date has passed can't be quoted any more, so it no longer needs action.
         return (Enquiry.objects.filter(provider=self._p(), status__in=[Enquiry.Status.REQUESTED, Enquiry.Status.REVISION])
+                .exclude(plan__date__lt=engine.today())
                 .select_related("plan__event_type", "plan__customer__user", "package").order_by("created_at"))
 
     def _bookings(self):
@@ -60,7 +62,7 @@ class EventsProvider(Provider):
                     ("Change request", last.customer_note if last and e.status == Enquiry.Status.REVISION else "")],
             actions=[Action("quote", "Send quote" if e.status == Enquiry.Status.REQUESTED else "Send revised quote", "primary", needs_reason=True,
                             confirm="Type the total before tax and what it covers, e.g. “45000 decoration, stage and lights”. "
-                                    "Use Quotes in the app for an itemised quote."),
+                                    "Use Open details for an itemised quote with optional add-ons."),
                      Action("decline", "Not available", "secondary", needs_reason=True, confirm="Tell the customer why (optional).")],
             link=f"/events/enquiries/{e.id}",
         )

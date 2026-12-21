@@ -184,6 +184,8 @@ def provider_quote(enquiry: Enquiry, provider: EventProvider, data: dict) -> Quo
         raise DomainError("Not found.", code="not_found", status_code=404)
     if e.status not in (Enquiry.Status.REQUESTED, Enquiry.Status.REVISION, Enquiry.Status.QUOTED):
         raise ConflictError("This request is closed.", code="enquiry_closed")
+    if e.plan.date and e.plan.date < engine.today():
+        raise ConflictError("This event date has passed, so it can’t be quoted.", code="event_date_passed")
     items = [i for i in (data.get("items") or []) if i.get("label")]
     if not items:
         raise DomainError("Add at least one item to the quote.", code="validation_error", details={"items": ["Required."]})
