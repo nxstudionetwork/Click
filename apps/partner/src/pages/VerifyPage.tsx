@@ -9,6 +9,8 @@ import { usePartnerSession } from '../session/PartnerSession';
 import { STEP_ROUTE } from '../session/steps';
 
 const RESEND_AFTER_SECONDS = 30;
+/** Answers from Click about the code itself (not about reaching Click). */
+const CODE_ERRORS = ['invalid_code', 'code_expired', 'too_many_attempts', 'invalid_credential'];
 
 export function VerifyPage() {
   const navigate = useNavigate();
@@ -43,6 +45,18 @@ export function VerifyPage() {
       const state = await completeSignIn(cred);
       navigate(STEP_ROUTE[state.onboardingStep], { replace: true });
     } catch (err) {
+      // Click checks the code during this step: a wrong, expired or exhausted code is the user's to fix (new code /
+      // new attempt), never a "Click is unreachable" retry that would resend the same wrong code.
+      const code = (err as { code?: string } | null)?.code ?? '';
+      if (CODE_ERRORS.includes(code)) {
+        setCredential(null);
+        setCodeExpired(code !== 'invalid_code');
+        setError(apiMessage(err, 'That code isn’t correct. Please try again.'));
+        setCode('');
+        setStatus('idle');
+        window.setTimeout(() => inputRef.current?.focus(), 0);
+        return;
+      }
       setCredential(cred);
       setError(apiMessage(err, 'We couldn’t verify your number right now.'));
       setStatus('idle');

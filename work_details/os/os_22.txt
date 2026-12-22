@@ -1,0 +1,2915 @@
+# MODULE — COMMUNICATIONS
+
+Build the **Communications** module as the centralized enterprise communication, messaging, collaboration, announcement, correspondence, and communication-governance layer of Click Business OS.
+
+This must be a **full enterprise communications platform**, not a simple email page, chat application, or notification center.
+
+The module must allow Click Business OS users and authorized external participants to communicate through appropriate channels while maintaining:
+
+- identity
+- organization context
+- permissions
+- privacy
+- communication preferences
+- delivery tracking
+- message history
+- retention
+- auditability
+- security
+- templates
+- approvals
+- business context
+- channel governance
+
+The architecture must distinguish between:
+
+**Communication**
+
+**Notification**
+
+**Marketing**
+
+**Customer Support**
+
+**Transactional Messaging**
+
+**Internal Collaboration**
+
+**External Business Communication**
+
+These systems can integrate with each other, but they must not be incorrectly merged into one uncontrolled messaging system.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything, inspect the entire Business OS.
+
+Review:
+
+- frontend
+- backend
+- routing
+- authentication
+- identity
+- organization hierarchy
+- users
+- roles
+- permissions
+- approval engine
+- notification system
+- email system
+- SMS integration
+- push notifications
+- chat/messaging functionality
+- customer communication
+- partner communication
+- CRM
+- Marketing
+- Customer Support
+- Documents & Knowledge
+- AI & Automation
+- Analytics & BI
+- audit
+- search
+- file uploads
+- templates
+- integrations
+- reusable components
+- design system
+- API architecture
+- database
+- background jobs
+- queues
+- webhooks
+- event system
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- authentication
+- users
+- organizations
+- permissions
+- notifications
+- audit
+- search
+- document storage
+- customer profiles
+- partner profiles
+- marketing campaigns
+- support cases
+- workflow engines
+
+If an existing notification or messaging service exists, extend it rather than creating another competing system.
+
+---
+
+# 2. PURPOSE OF COMMUNICATIONS
+
+Communications should answer:
+
+> "How do authorized people, teams, organizations, customers, partners and systems communicate with each other through the appropriate channel, with the right context, controls and history?"
+
+The module should support:
+
+- internal communication
+- team communication
+- direct messaging
+- group conversations
+- business conversations
+- announcements
+- email
+- SMS
+- push
+- in-app messaging
+- external communication
+- partner communication
+- customer communication
+- correspondence
+- meetings
+- communication templates
+- communication preferences
+- delivery tracking
+- communication governance
+
+---
+
+# 3. CRITICAL BOUNDARY RULES
+
+Do not confuse:
+
+### Communications
+
+Communication and collaboration.
+
+### Notifications
+
+System-generated alerts.
+
+### Marketing
+
+Promotional and campaign communication.
+
+### Customer Support
+
+Case-based service communication.
+
+### CRM
+
+Customer relationship history.
+
+### Documents & Knowledge
+
+Authoritative documents and knowledge.
+
+### AI & Automation
+
+Intelligence and workflow orchestration.
+
+### Sales & Commerce
+
+Commercial transactions.
+
+Communications can connect to all of these but should not take ownership of their records.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create:
+
+## Communications Home
+
+- Communication Command Center
+- My Inbox
+- My Conversations
+- Mentions
+- Unread
+- Priority
+- Recent
+
+## Messaging
+
+- Direct Messages
+- Group Conversations
+- Team Channels
+- Organization Channels
+- Business Conversations
+- External Conversations
+
+## Email
+
+- Inbox
+- Sent
+- Drafts
+- Scheduled
+- Templates
+- Shared Mailboxes
+- Correspondence
+
+## Announcements
+
+- Organization Announcements
+- Department Announcements
+- Location Announcements
+- Team Announcements
+- Emergency Communications
+
+## Meetings
+
+- Meetings
+- Calendar
+- Invitations
+- Meeting Rooms
+- Meeting Notes
+- Follow-Ups
+
+## External Communication
+
+- Customers
+- Partners
+- Suppliers
+- Contractors
+- Business Contacts
+
+## Templates
+
+- Email Templates
+- Message Templates
+- Announcement Templates
+- SMS Templates
+- Communication Scripts
+
+## Communication Management
+
+- Communication Preferences
+- Channels
+- Delivery
+- Rules
+- Retention
+- Archives
+
+## Analytics
+
+- Communication Analytics
+- Delivery Analytics
+- Engagement
+- Channel Performance
+- Response Times
+
+## Administration
+
+- Providers
+- Integrations
+- Domains
+- Sender Identities
+- Templates
+- Permissions
+- Policies
+- Retention
+- Settings
+- Audit
+
+---
+
+# 5. COMMUNICATIONS HOME
+
+Create a central communication command center.
+
+Show:
+
+- unread messages
+- priority conversations
+- pending replies
+- mentions
+- assigned communication tasks
+- upcoming meetings
+- recent announcements
+- failed deliveries
+- scheduled communications
+- shared inbox workload
+- communication alerts
+
+### My Communication Work
+
+Show:
+
+- messages requiring response
+- pending external replies
+- meeting follow-ups
+- assigned correspondence
+- unresolved communication tasks
+
+---
+
+# 6. UNIVERSAL COMMUNICATION INBOX
+
+Create a unified inbox where appropriate.
+
+It may aggregate:
+
+- internal messages
+- external business messages
+- email
+- customer communications
+- partner communications
+- supplier communications
+- support-related communications
+
+However, clearly identify the originating system.
+
+For example:
+
+**CRM Conversation**
+
+**Support Case**
+
+**Partner Conversation**
+
+**Internal Message**
+
+Do not duplicate the underlying record.
+
+---
+
+# 7. DIRECT MESSAGING
+
+Support one-to-one messaging.
+
+Each conversation should contain:
+
+- conversation ID
+- participants
+- organization
+- message
+- timestamp
+- attachments
+- links
+- replies
+- reactions
+- status
+- read status
+- priority
+- related business record
+
+Support:
+
+- text
+- attachments
+- links
+- mentions
+- reactions
+- replies
+- message editing where policy permits
+- message deletion where policy permits
+- search
+
+---
+
+# 8. GROUP CONVERSATIONS
+
+Support group conversations.
+
+Examples:
+
+- project team
+- department
+- branch
+- management
+- procurement team
+- operations team
+- event team
+
+Support:
+
+- owner
+- participants
+- admins
+- permissions
+- description
+- purpose
+- related project
+- related department
+- related location
+
+---
+
+# 9. TEAM CHANNELS
+
+Create persistent channels for organizational collaboration.
+
+Examples:
+
+- #general
+- #operations
+- #finance
+- #procurement
+- #marketing
+- #support
+- #technology
+
+Channels can be:
+
+- organization-wide
+- department
+- team
+- project
+- location
+- temporary
+
+Use the organization's existing hierarchy.
+
+---
+
+# 10. CHANNEL ACCESS
+
+Channels must support:
+
+- public within organization
+- restricted
+- private
+- invited members
+- external collaboration
+
+Do not assume all employees can access all channels.
+
+Permissions must apply to:
+
+- channel
+- message
+- attachment
+- history
+- search
+- export
+
+---
+
+# 11. THREADS
+
+Support threaded conversations.
+
+Users should be able to reply to a specific message without creating unnecessary noise in the main channel.
+
+Show:
+
+- original message
+- replies
+- participants
+- unread replies
+
+---
+
+# 12. MENTIONS
+
+Support:
+
+- @user
+- @team
+- @department
+- @channel
+
+Respect permissions.
+
+Mentioning someone must not reveal restricted information.
+
+---
+
+# 13. MESSAGE REACTIONS
+
+Support appropriate reactions:
+
+- acknowledgement
+- approval indication where it is explicitly non-binding
+- thanks
+- question
+- attention
+
+Do not treat a reaction such as 👍 as a formal business approval unless the business process explicitly defines it that way.
+
+Formal approvals must use the centralized approval system.
+
+---
+
+# 14. MESSAGE STATUS
+
+Support:
+
+- Sent
+- Delivered
+- Read
+- Failed
+- Retrying
+- Scheduled
+- Cancelled
+
+For external channels, status depends on provider capability.
+
+Do not invent delivery confirmation when the provider cannot verify it.
+
+---
+
+# 15. MESSAGE EDITING AND DELETION
+
+Define clear policies.
+
+Support where appropriate:
+
+- edit
+- delete
+- retract
+- restore where applicable
+
+For regulated or audited communications, preserve required history.
+
+Do not allow users to silently alter an audited business communication.
+
+---
+
+# 16. BUSINESS CONTEXT
+
+Messages should be linkable to business records.
+
+Examples:
+
+Conversation
+
+→ Customer
+
+Conversation
+
+→ Partner
+
+Conversation
+
+→ Supplier
+
+Conversation
+
+→ Project
+
+Conversation
+
+→ Contract
+
+Conversation
+
+→ Purchase Order
+
+Conversation
+
+→ Sales Opportunity
+
+Conversation
+
+→ Support Case
+
+Conversation
+
+→ Shipment
+
+This allows communication to remain contextual.
+
+---
+
+# 17. COMMUNICATION TIMELINE
+
+For supported business records, display relevant communications in the record timeline.
+
+Example:
+
+Customer
+
+→ message
+
+→ email
+
+→ support interaction
+
+→ meeting
+
+→ follow-up
+
+But do not duplicate entire message records into every module.
+
+Use references to the centralized communication record.
+
+---
+
+# 18. EMAIL
+
+Support enterprise email integration.
+
+Features:
+
+- inbox
+- sent
+- drafts
+- scheduled
+- archived
+- search
+- folders/labels
+- attachments
+- signatures
+- templates
+- reply
+- forward
+- CC
+- BCC
+- thread management
+
+Use secure provider integrations.
+
+Do not store email credentials insecurely.
+
+---
+
+# 19. SHARED MAILBOXES
+
+Support controlled shared mailboxes.
+
+Examples:
+
+- support@
+- sales@
+- procurement@
+- legal@
+- finance@
+- hr@
+- operations@
+
+Support:
+
+- authorized users
+- assignment
+- ownership
+- response tracking
+- internal notes
+- escalation
+- audit
+
+A shared mailbox must not become a replacement for the Customer Support case system when a formal case is required.
+
+---
+
+# 20. CORRESPONDENCE MANAGEMENT
+
+Create formal business correspondence.
+
+Examples:
+
+- customer letters
+- supplier communications
+- partner notices
+- legal correspondence
+- business letters
+- official responses
+- internal notices
+
+Support:
+
+- correspondence ID
+- sender
+- recipient
+- subject
+- type
+- date
+- owner
+- related record
+- status
+- attachments
+- response required
+- due date
+- approval
+
+---
+
+# 21. FORMAL CORRESPONDENCE FLOW
+
+Example:
+
+Draft
+
+→ Review
+
+→ Approval
+
+→ Send
+
+→ Delivery
+
+→ Response Tracking
+
+→ Close
+
+This should use the centralized approval/workflow engine where required.
+
+---
+
+# 22. EXTERNAL COMMUNICATION
+
+Support authorized communication with:
+
+- customers
+- partners
+- suppliers
+- contractors
+- consultants
+- service providers
+- business contacts
+
+External users must be clearly identified.
+
+Show:
+
+**External Participant**
+
+where appropriate.
+
+Never expose internal-only messages to external participants.
+
+---
+
+# 23. EXTERNAL COLLABORATION
+
+Support external collaboration for approved contexts.
+
+Examples:
+
+### Partner + Click
+
+Partner operations conversation.
+
+### Supplier + Procurement
+
+Sourcing communication.
+
+### Customer + Support
+
+Customer support conversation.
+
+### Contractor + Project
+
+Project collaboration.
+
+External participants should only see the relevant workspace/conversation.
+
+---
+
+# 24. CUSTOMER COMMUNICATION
+
+Integrate with CRM and Customer Support.
+
+Customer communications may include:
+
+- service messages
+- support conversations
+- transactional messages
+- account communication
+- appointment communication
+- order-related communication
+
+CRM should maintain the relationship history.
+
+Support should own formal cases.
+
+Communications owns the communication channel and message record.
+
+---
+
+# 25. PARTNER COMMUNICATION
+
+Support:
+
+- partner conversations
+- onboarding communication
+- operational communication
+- service communication
+- compliance reminders
+- document requests
+- settlement-related communication references
+
+Do not expose internal financial/security information unless explicitly authorized.
+
+---
+
+# 26. SUPPLIER COMMUNICATION
+
+Support:
+
+- sourcing communication
+- quotation discussions
+- PO-related correspondence
+- delivery communication
+- quality communication
+- document requests
+- contract communication
+
+Procurement remains the source of truth for procurement transactions.
+
+---
+
+# 27. PROJECT COMMUNICATION
+
+Integrate with Projects & Work Management.
+
+Project communication should support:
+
+- project channel
+- project discussions
+- meeting conversations
+- task-related messages
+- milestone discussions
+- decision references
+- project announcements
+
+Important decisions should be capable of being linked to the project's decision/decision-log system rather than being lost inside chat.
+
+---
+
+# 28. MEETINGS
+
+Create a meeting management layer.
+
+Support:
+
+- meeting creation
+- invitations
+- participants
+- agenda
+- location
+- virtual meeting link
+- recurring meetings
+- reminders
+- meeting status
+- notes
+- decisions
+- action items
+- follow-ups
+
+---
+
+# 29. MEETING WORKFLOW
+
+Meeting:
+
+→ Agenda
+
+→ Invitation
+
+→ Meeting
+
+→ Notes
+
+→ Decisions
+
+→ Action Items
+
+→ Owners
+
+→ Due Dates
+
+→ Follow-up
+
+Meeting notes can be stored in Documents & Knowledge when they become formal organizational records.
+
+---
+
+# 30. MEETING NOTES
+
+Support:
+
+- attendees
+- agenda
+- discussion
+- decisions
+- action items
+- risks
+- follow-up date
+- attachments
+
+AI may assist with meeting summaries where authorized.
+
+AI-generated meeting summaries must be clearly marked until reviewed where required.
+
+---
+
+# 31. ANNOUNCEMENTS
+
+Create an enterprise announcement system.
+
+Announcement levels:
+
+- Organization
+- Business Unit
+- Department
+- Team
+- Location
+- Project
+- Emergency
+
+Support:
+
+- title
+- message
+- audience
+- priority
+- effective date
+- expiry
+- attachments
+- acknowledgement
+- publisher
+- approval
+
+---
+
+# 32. IMPORTANT ANNOUNCEMENTS
+
+Support acknowledgement for important communications.
+
+Track:
+
+- delivered
+- viewed
+- acknowledged
+- overdue acknowledgement
+
+Example:
+
+**Information Security Policy Update**
+
+Employee receives announcement
+
+→ opens
+
+→ acknowledges
+
+The policy itself remains in Documents & Knowledge.
+
+---
+
+# 33. EMERGENCY COMMUNICATION
+
+Create controlled emergency communications.
+
+Examples:
+
+- major service outage
+- security incident
+- operational emergency
+- branch closure
+- safety event
+- critical system disruption
+
+Emergency communications must support:
+
+- predefined audience
+- priority
+- escalation
+- multiple channels
+- delivery monitoring
+- acknowledgement
+- incident linkage
+
+Emergency communication must be restricted to authorized users.
+
+---
+
+# 34. COMMUNICATION CHANNELS
+
+Support configurable channels:
+
+### Internal
+
+- in-app
+- email
+- chat
+- push
+- SMS where appropriate
+
+### External
+
+- email
+- SMS
+- approved messaging providers
+- customer portal
+- partner portal
+
+### System
+
+- webhooks
+- API
+- event-based messages
+
+Do not hard-code providers.
+
+---
+
+# 35. CHANNEL ROUTING
+
+Create a communication routing engine.
+
+Example:
+
+Critical security event
+
+→ in-app
+
+→ push
+
+→ email
+
+→ SMS where policy permits
+
+Normal update
+
+→ in-app
+
+→ email
+
+Marketing communication
+
+→ Marketing system
+
+Support case
+
+→ Support communication flow
+
+The system should select channels based on:
+
+- communication type
+- urgency
+- recipient preference
+- consent
+- policy
+- availability
+- provider status
+
+---
+
+# 36. COMMUNICATION PREFERENCES
+
+Users should control appropriate preferences.
+
+Examples:
+
+- email
+- push
+- SMS
+- in-app
+- digest
+- quiet hours
+- language
+- frequency
+
+But critical system/security/emergency communications may override ordinary preferences where policy and law permit.
+
+Clearly distinguish:
+
+**Preference**
+
+from
+
+**Consent**
+
+from
+
+**Mandatory communication**
+
+---
+
+# 37. CONSENT
+
+Do not treat communication preference as universal consent.
+
+For customer marketing communication:
+
+Marketing owns marketing consent.
+
+For service/transactional communication:
+
+Relevant business process determines required communication.
+
+For privacy-sensitive communication:
+
+Apply appropriate consent and legal requirements.
+
+Communications should consume the authoritative consent status from the appropriate system.
+
+---
+
+# 38. NOTIFICATION INTEGRATION
+
+Communications should integrate with the central notification system.
+
+Notifications are generally:
+
+**system-generated alerts**
+
+Communications are generally:
+
+**human/business/system messages**
+
+Do not duplicate notification records unnecessarily.
+
+---
+
+# 39. MARKETING INTEGRATION
+
+Marketing owns:
+
+- campaigns
+- audiences
+- promotional communication
+- campaign budgets
+- attribution
+
+Communications provides approved delivery capabilities where appropriate.
+
+Do not create a second campaign engine.
+
+---
+
+# 40. CUSTOMER SUPPORT INTEGRATION
+
+Support owns:
+
+- cases
+- SLA
+- resolution
+- escalation
+- support workflow
+
+Communications owns:
+
+- messages
+- conversations
+- delivery
+- channel
+
+A support case can reference its communication history.
+
+---
+
+# 41. CRM INTEGRATION
+
+CRM owns:
+
+- customer relationship
+- customer profile
+- lifecycle
+- customer health
+- relationship history
+
+Communications provides communication activity.
+
+Do not duplicate customer master data.
+
+---
+
+# 42. DOCUMENTS & KNOWLEDGE INTEGRATION
+
+Formal communication can create or reference:
+
+- documents
+- policies
+- SOPs
+- correspondence
+- meeting notes
+
+Documents & Knowledge owns the authoritative document.
+
+Communications owns the conversation.
+
+---
+
+# 43. AI INTEGRATION
+
+AI can assist with:
+
+- message drafting
+- summarization
+- translation
+- classification
+- priority detection
+- response suggestions
+- meeting summaries
+- conversation summaries
+- communication routing
+- duplicate detection
+- sentiment/context analysis where appropriate
+- action-item extraction
+
+AI must not:
+
+- send sensitive messages without authorization
+- expose restricted conversations
+- alter formal records
+- bypass approval
+- override consent
+- impersonate users
+- make legally sensitive decisions automatically
+
+---
+
+# 44. AI MESSAGE DRAFTING
+
+Example:
+
+User selects customer conversation.
+
+AI:
+
+→ reads authorized context
+
+→ drafts response
+
+→ user reviews
+
+→ user sends
+
+The default should be:
+
+**Draft → Human Review → Send**
+
+not:
+
+**AI → Automatically Send**
+
+unless a specifically approved automation allows it.
+
+---
+
+# 45. AI CONVERSATION SUMMARY
+
+Support:
+
+- summary
+- key points
+- decisions
+- unresolved questions
+- action items
+- owners
+- deadlines
+
+Sensitive conversations must remain access-controlled.
+
+---
+
+# 46. AI ACTION EXTRACTION
+
+From a meeting or conversation:
+
+> "Finance team will provide the report by Friday."
+
+AI may suggest:
+
+**Create Task**
+
+Owner: Finance Team
+
+Due: Friday
+
+But task creation should follow the user's permission and workflow policy.
+
+---
+
+# 47. AUTOMATION INTEGRATION
+
+Integrate with AI & Automation.
+
+Examples:
+
+### Unanswered message
+
+Trigger:
+
+No response for 24 hours.
+
+→ reminder
+
+→ escalation
+
+→ task
+
+### Important external response
+
+Trigger:
+
+Customer replies.
+
+→ assign CRM owner
+
+→ notify user
+
+### Meeting
+
+Trigger:
+
+Meeting ends.
+
+→ generate task suggestions
+
+→ create follow-up workflow
+
+### Announcement
+
+Trigger:
+
+Critical announcement published.
+
+→ notification
+
+→ acknowledgement tracking
+
+---
+
+# 48. COMMUNICATION TEMPLATES
+
+Create templates for:
+
+- welcome
+- onboarding
+- appointment
+- order update
+- payment confirmation
+- support response
+- partner onboarding
+- supplier communication
+- meeting invitation
+- project update
+- policy announcement
+- emergency notification
+
+Templates should support:
+
+- variables
+- versioning
+- owner
+- approval
+- language
+- channel
+- status
+
+---
+
+# 49. TEMPLATE VARIABLES
+
+Support safe variables such as:
+
+- customer name
+- employee name
+- organization
+- order ID
+- appointment
+- project
+- location
+- due date
+
+Validate variables before sending.
+
+Never expose unauthorized fields through templates.
+
+---
+
+# 50. MULTI-LANGUAGE COMMUNICATION
+
+Support multilingual communication.
+
+Store:
+
+- language
+- translated template
+- translation version
+- approval status
+
+AI translation may assist but important official communication should follow review requirements.
+
+---
+
+# 51. DELIVERY MANAGEMENT
+
+Track:
+
+- queued
+- sent
+- delivered
+- read
+- failed
+- bounced
+- rejected
+- expired
+- cancelled
+
+Provider-specific statuses should be normalized.
+
+Do not claim delivery when the provider only confirms submission.
+
+---
+
+# 52. DELIVERY FAILURE
+
+Create a failure management system.
+
+Reasons:
+
+- invalid address
+- blocked recipient
+- provider failure
+- rate limit
+- network error
+- invalid template
+- missing variable
+- policy restriction
+
+Support:
+
+- retry where safe
+- alternate channel where permitted
+- escalation
+- manual intervention
+
+Do not repeatedly retry invalid recipients.
+
+---
+
+# 53. COMMUNICATION QUEUE
+
+Use background processing for:
+
+- email
+- SMS
+- push
+- bulk internal communication
+- scheduled messages
+
+Support:
+
+- queue
+- priority
+- retry
+- dead-letter handling
+- monitoring
+
+Do not block the UI while sending large volumes.
+
+---
+
+# 54. RATE LIMITING
+
+Apply:
+
+- per-user limits
+- per-organization limits
+- provider limits
+- channel limits
+- bulk communication limits
+
+Prevent accidental communication floods.
+
+---
+
+# 55. DUPLICATE PREVENTION
+
+Prevent accidental duplicate sending.
+
+Use:
+
+- idempotency keys
+- communication IDs
+- campaign IDs
+- event IDs
+- template version
+- recipient
+- time window
+
+---
+
+# 56. SCHEDULED COMMUNICATION
+
+Support:
+
+- send now
+- schedule
+- recurring
+- timezone
+- business hours
+- quiet hours
+- cancellation
+
+Critical communications should have appropriate override controls.
+
+---
+
+# 57. BULK COMMUNICATION
+
+Support controlled bulk communication.
+
+Examples:
+
+- organization announcement
+- employee update
+- supplier notice
+- customer service update
+
+Bulk communication must require:
+
+- authorized sender
+- audience
+- purpose
+- channel
+- template
+- approval where required
+- rate limits
+- audit
+
+Do not turn Communications into an unrestricted marketing sender.
+
+---
+
+# 58. SHARED COMMUNICATION OWNERSHIP
+
+For shared mailboxes/channels, support:
+
+- assignment
+- ownership
+- handoff
+- internal notes
+- response SLA
+- escalation
+
+Example:
+
+Support inbox
+
+→ message
+
+→ assigned agent
+
+→ response
+
+→ resolved
+
+Formal case tracking remains in Customer Support.
+
+---
+
+# 59. INTERNAL NOTES
+
+Support internal notes where appropriate.
+
+Internal notes must never be visible to external participants.
+
+Clearly distinguish:
+
+**Internal Note**
+
+from
+
+**External Message**
+
+---
+
+# 60. COMMUNICATION THREAD SECURITY
+
+Every conversation should enforce participant-level access.
+
+Test:
+
+- removed participant
+- new participant
+- external participant
+- archived participant
+- organization change
+- role change
+- employee termination
+
+When access changes, future access must follow the new permissions.
+
+Historical access must follow applicable retention/audit policies.
+
+---
+
+# 61. EMPLOYEE OFFBOARDING
+
+Integrate with HR and Identity & Access.
+
+When employee leaves:
+
+HR
+
+→ offboarding
+
+Identity
+
+→ access revocation
+
+Communications
+
+→ mailbox/channel access changes
+
+→ delegation/handover where authorized
+
+→ retention handling
+
+Do not delete communications blindly.
+
+---
+
+# 62. PARTNER OFFBOARDING
+
+When a partner relationship is suspended or terminated:
+
+- revoke external communication access
+- preserve required records
+- notify responsible teams
+- maintain historical records according to policy
+- prevent new unauthorized conversations
+
+Suspension is not deletion.
+
+---
+
+# 63. COMMUNICATION ARCHIVE
+
+Support:
+
+- active
+- archived
+- retained
+- restricted
+- legal hold
+- disposed
+
+Retention rules must be configurable.
+
+---
+
+# 64. LEGAL HOLD
+
+Integrate with Legal/Records Management.
+
+When communication is under legal hold:
+
+- prevent unauthorized deletion
+- preserve relevant messages
+- preserve metadata
+- preserve required attachments
+- record hold
+- record release
+
+Do not allow ordinary users to bypass legal hold.
+
+---
+
+# 65. COMMUNICATION RETENTION
+
+Retention should be configurable by:
+
+- channel
+- communication type
+- organization
+- jurisdiction
+- business purpose
+- record classification
+
+Do not hard-code legal retention periods.
+
+---
+
+# 66. AUDIT
+
+Use the central Audit module.
+
+Audit important actions:
+
+- message sent
+- message edited
+- message deleted/retracted
+- attachment uploaded
+- attachment accessed
+- conversation created
+- participant added
+- participant removed
+- channel created
+- permission changed
+- announcement published
+- template changed
+- communication scheduled
+- communication cancelled
+- external access granted
+- mailbox assignment changed
+
+Do not create a second audit system.
+
+---
+
+# 67. PRIVACY
+
+Protect:
+
+- personal messages
+- employee communications
+- customer communications
+- partner communications
+- confidential business discussions
+- legal communications
+- security communications
+
+Do not expose private conversations through:
+
+- search
+- AI
+- analytics
+- notifications
+- exports
+- admin interfaces
+
+unless explicitly authorized.
+
+---
+
+# 68. COMMUNICATION MONITORING
+
+Administrators should have controlled visibility into:
+
+- delivery health
+- provider health
+- queue health
+- failure rates
+- usage
+- volume
+- suspicious activity
+
+Do not provide unrestricted access to message content merely because someone is an administrator.
+
+Separate:
+
+**system administration**
+
+from
+
+**content access**
+
+---
+
+# 69. SECURITY
+
+Implement:
+
+- authentication
+- authorization
+- encryption in transit
+- encryption at rest where supported
+- secure attachments
+- malware scanning
+- rate limiting
+- abuse detection
+- spam controls
+- phishing protection where applicable
+- session security
+- access logging
+
+---
+
+# 70. COMMUNICATION ABUSE PREVENTION
+
+Support controls against:
+
+- spam
+- mass messaging
+- harassment
+- excessive messaging
+- automated flooding
+- malicious links
+- suspicious attachments
+- account compromise
+
+Provide reporting and moderation mechanisms appropriate to the platform.
+
+---
+
+# 71. MODERATION
+
+For internal channels, support:
+
+- report message
+- flag content
+- channel moderation
+- authorized removal/restriction
+- escalation
+
+Do not silently modify messages without appropriate audit.
+
+---
+
+# 72. EXTERNAL MESSAGE SAFETY
+
+For external communication:
+
+- identify external recipients
+- warn when sending sensitive information where appropriate
+- prevent accidental disclosure
+- validate recipient
+- show attachments
+- show classification
+- require confirmation for high-risk messages
+
+---
+
+# 73. COMMUNICATION ANALYTICS
+
+Integrate with Analytics & BI.
+
+Metrics:
+
+### Volume
+
+- messages
+- emails
+- SMS
+- push
+- meetings
+- announcements
+
+### Delivery
+
+- sent
+- delivered
+- failed
+- bounced
+- rejected
+
+### Response
+
+- response time
+- unresolved communications
+- response SLA
+
+### Collaboration
+
+- active channels
+- active users
+- participation
+- unread volume
+
+### External
+
+- customer response
+- partner response
+- supplier response
+
+Analytics must respect privacy and access policies.
+
+---
+
+# 74. COMMUNICATION HEALTH
+
+Create a communication health dashboard:
+
+- provider status
+- queue size
+- failed messages
+- delivery latency
+- email bounce rate
+- SMS failure
+- push delivery
+- API failures
+- rate-limit events
+- suspicious activity
+
+---
+
+# 75. BUSINESS COMMUNICATION ANALYTICS
+
+Where appropriate, analyze:
+
+- response delays
+- overloaded shared inboxes
+- unresolved correspondence
+- meeting overload
+- communication bottlenecks
+- external response delays
+
+AI may recommend improvements.
+
+---
+
+# 76. MEETING ANALYTICS
+
+Support:
+
+- meetings per department
+- meeting duration
+- recurring meetings
+- attendance
+- action item completion
+- overdue follow-ups
+
+Do not use employee communication analytics as a surveillance system without appropriate policy, transparency and legal review.
+
+---
+
+# 77. COMMUNICATION SEARCH
+
+Search:
+
+- messages
+- conversations
+- channels
+- email
+- announcements
+- meetings
+- templates
+- correspondence
+
+Filters:
+
+- sender
+- recipient
+- date
+- channel
+- organization
+- department
+- project
+- customer
+- partner
+- supplier
+- status
+- classification
+
+Permissions must apply.
+
+---
+
+# 78. AI SEARCH
+
+Allow users to ask:
+
+> "Show my unanswered partner conversations."
+
+> "Summarize this project conversation."
+
+> "What decisions were made in yesterday's meeting?"
+
+AI must only retrieve conversations the user is authorized to access.
+
+---
+
+# 79. COMMUNICATION + DOCUMENTS
+
+Attachments should reference centralized Documents & Knowledge storage where appropriate.
+
+Do not create uncontrolled duplicate file copies.
+
+Example:
+
+Message
+
+→ attachment reference
+
+→ Document ID
+
+→ document permissions
+
+→ document lifecycle
+
+---
+
+# 80. COMMUNICATION + PROJECTS
+
+Project communication can connect to:
+
+- project
+- workstream
+- task
+- milestone
+- decision
+- risk
+- issue
+
+But Projects remains the source of truth for project work records.
+
+---
+
+# 81. COMMUNICATION + LEGAL
+
+Legal correspondence may be linked to:
+
+- contract
+- matter
+- dispute
+- legal hold
+
+Legal owns the legal process.
+
+Communications preserves the communication record according to applicable policies.
+
+---
+
+# 82. COMMUNICATION + AUDIT
+
+Audit communications where required without exposing message content unnecessarily.
+
+The system should distinguish:
+
+**Audit Metadata**
+
+from
+
+**Message Content**
+
+Access to content should require appropriate permissions.
+
+---
+
+# 83. COMMUNICATION + RISK
+
+Risk events may trigger:
+
+- alerts
+- notifications
+- escalation
+- communication workflows
+
+But Risk remains the source of truth for the risk record.
+
+---
+
+# 84. COMMUNICATION + SECURITY
+
+Security incidents may trigger:
+
+- emergency communications
+- incident notifications
+- internal alerts
+
+Security remains the source of truth for the incident.
+
+Only authorized users may send emergency communications.
+
+---
+
+# 85. COMMUNICATION + AI AUTOMATION
+
+Use the AI & Automation module for:
+
+- routing
+- classification
+- summarization
+- draft generation
+- reminders
+- escalation
+- follow-ups
+- meeting action extraction
+
+Do not duplicate the automation engine.
+
+---
+
+# 86. COMMUNICATION TEMPLATES GOVERNANCE
+
+Every important template should have:
+
+- Template ID
+- name
+- purpose
+- channel
+- owner
+- version
+- language
+- variables
+- approval
+- status
+- review date
+
+Lifecycle:
+
+**Draft → Review → Approved → Active → Deprecated → Retired**
+
+---
+
+# 87. APPROVALS
+
+Use the central approval engine for:
+
+- mass communication
+- emergency communications where required
+- sensitive external communication
+- official correspondence
+- policy announcements
+- high-risk communication
+- communications requiring executive approval
+
+Do not create a separate approval system.
+
+---
+
+# 88. COMMUNICATION WORKFLOWS
+
+Examples:
+
+### Customer escalation
+
+Customer message
+
+→ Support case
+
+→ assigned agent
+
+→ response
+
+→ escalation if SLA breached
+
+### Supplier communication
+
+Supplier message
+
+→ Procurement record
+
+→ assigned buyer
+
+→ response
+
+### Employee announcement
+
+Draft
+
+→ HR review
+
+→ approval
+
+→ publish
+
+→ acknowledgement
+
+### Project update
+
+Project manager
+
+→ draft update
+
+→ review
+
+→ publish
+
+→ team notification
+
+---
+
+# 89. COMMUNICATION POLICIES
+
+Create configurable policies for:
+
+- acceptable use
+- external communication
+- confidential information
+- attachments
+- mass communication
+- retention
+- deletion
+- recording
+- meeting communication
+- AI-assisted communication
+- automated messaging
+
+Policies should be linked to Documents & Knowledge where the authoritative policy document resides.
+
+---
+
+# 90. COMMUNICATION RECORDS
+
+Important communications may become official records.
+
+Support:
+
+- record classification
+- retention
+- legal hold
+- archive
+- audit
+
+Do not classify every chat message as a formal record automatically.
+
+---
+
+# 91. DATA MODEL
+
+Use proper normalized entities.
+
+Examples:
+
+### Core
+
+- Communication
+- CommunicationParticipant
+- CommunicationThread
+- Message
+- MessageAttachment
+- MessageReaction
+- MessageReference
+
+### Channels
+
+- Channel
+- ChannelMember
+- ChannelPermission
+- ChannelSettings
+
+### Email
+
+- EmailMessage
+- EmailThread
+- Mailbox
+- MailboxMember
+
+### Meetings
+
+- Meeting
+- MeetingParticipant
+- MeetingAgenda
+- MeetingNote
+- MeetingDecision
+- MeetingActionItem
+
+### Announcements
+
+- Announcement
+- AnnouncementAudience
+- AnnouncementAcknowledgement
+
+### Templates
+
+- CommunicationTemplate
+- TemplateVersion
+- TemplateVariable
+
+### Delivery
+
+- DeliveryAttempt
+- DeliveryStatus
+- ProviderEvent
+
+### Governance
+
+- CommunicationPolicy
+- RetentionPolicy
+- CommunicationClassification
+
+Do not duplicate existing user, organization, document, task, approval, notification or audit entities.
+
+---
+
+# 92. IDENTIFIERS
+
+Use stable identifiers such as:
+
+- COM-000001
+- MSG-000001
+- CONV-000001
+- CHN-000001
+- EMAIL-000001
+- MTG-000001
+- ANN-000001
+- TMP-000001
+
+Use existing project conventions if already established.
+
+---
+
+# 93. PROVIDER ABSTRACTION
+
+Do not hard-code one communication provider.
+
+Create provider interfaces for:
+
+- email
+- SMS
+- push
+- messaging
+- video meetings where integrated
+
+This allows providers to be changed later without rewriting Business OS.
+
+---
+
+# 94. WEBHOOKS AND EVENTS
+
+Support provider events such as:
+
+- sent
+- delivered
+- bounced
+- failed
+- read
+- unsubscribed where applicable
+
+Verify webhook authenticity.
+
+Do not trust arbitrary client-provided delivery status.
+
+---
+
+# 95. IDEMPOTENCY
+
+Communication sending must support idempotency.
+
+If the same event is received twice:
+
+Do not send the same message twice.
+
+Use:
+
+- event ID
+- communication ID
+- provider message ID
+- idempotency key
+
+---
+
+# 96. RELIABILITY
+
+Use:
+
+- queues
+- retries
+- dead-letter queues
+- timeouts
+- circuit breakers where appropriate
+- provider failover where appropriate
+- monitoring
+- alerting
+
+Do not infinitely retry failed messages.
+
+---
+
+# 97. EMERGENCY STOP
+
+Authorized administrators should be able to pause:
+
+- provider
+- channel
+- bulk communication
+- automation
+- template
+- organization communication
+
+Example:
+
+If a template is accidentally sending incorrect information:
+
+**Pause Template**
+
+and stop further sends.
+
+---
+
+# 98. BULK COMMUNICATION SAFETY
+
+Before bulk sending:
+
+Show:
+
+- audience count
+- channel
+- template
+- sender
+- estimated volume
+- exclusions
+- consent/eligibility status where applicable
+- expected cost where applicable
+- approval requirement
+
+Require confirmation or approval based on policy.
+
+---
+
+# 99. COST MANAGEMENT
+
+Track communication costs for:
+
+- SMS
+- email provider
+- push
+- external messaging
+- meeting providers
+
+Show:
+
+- organization
+- department
+- channel
+- provider
+- volume
+- estimated cost
+
+Finance remains the accounting source of truth.
+
+---
+
+# 100. MULTI-ORGANIZATION
+
+Support:
+
+Organization
+
+→ Business Unit
+
+→ Region
+
+→ Location
+
+→ Department
+
+→ Team
+
+→ User
+
+Communication scope must follow the organization's hierarchy and permissions.
+
+---
+
+# 101. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Mobile should prioritize:
+
+- inbox
+- messages
+- channels
+- notifications
+- meetings
+- approvals
+- quick replies
+
+---
+
+# 102. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader support
+- accessible message controls
+- accessible notifications
+- focus management
+- proper labels
+- sufficient contrast
+- accessible attachments
+- reduced-motion support
+
+---
+
+# 103. LOADING / EMPTY / ERROR STATES
+
+Every communication screen must have:
+
+### Loading
+
+- skeletons
+- loading indicators
+- message sending state
+
+### Empty
+
+Examples:
+
+"No conversations yet."
+
+"No unread messages."
+
+"No upcoming meetings."
+
+### Error
+
+Clearly explain:
+
+- what failed
+- whether message was sent
+- whether retry is safe
+
+Never leave the user uncertain whether a message was sent.
+
+---
+
+# 104. SECURITY TESTING
+
+Explicitly test:
+
+### Authentication
+
+Unauthenticated users cannot access communications.
+
+### Authorization
+
+Users cannot access unauthorized conversations.
+
+### Organization isolation
+
+Users cannot access another organization's communication.
+
+### External isolation
+
+External participants cannot see internal messages.
+
+### Search
+
+Restricted messages do not appear.
+
+### AI
+
+AI cannot retrieve unauthorized conversations.
+
+### API
+
+Direct API access must enforce permissions.
+
+### Attachments
+
+Attachments follow document permissions.
+
+### Notifications
+
+Restricted content cannot leak through notifications.
+
+### Export
+
+Unauthorized communication export must fail.
+
+### Admin
+
+System administrators must not automatically gain unrestricted message-content access unless policy explicitly grants it.
+
+---
+
+# 105. PRIVACY TESTING
+
+Test:
+
+- employee private messages
+- customer conversations
+- partner conversations
+- legal communications
+- security communications
+- confidential attachments
+- deleted/retracted messages
+- archived conversations
+- offboarded employees
+- suspended partners
+
+---
+
+# 106. SEED DATA
+
+Create realistic development data:
+
+### Internal
+
+- organization channels
+- department channels
+- direct messages
+- project conversations
+- announcements
+
+### External
+
+- customer conversations
+- partner conversations
+- supplier conversations
+
+### Email
+
+- inbox
+- sent
+- drafts
+- correspondence
+
+### Meetings
+
+- meetings
+- agendas
+- decisions
+- action items
+
+### Templates
+
+- onboarding
+- support
+- supplier
+- partner
+- customer
+- announcement
+
+Clearly identify development/demo data.
+
+---
+
+# 107. ANALYTICS
+
+Provide analytics for:
+
+- communication volume
+- response time
+- delivery
+- failures
+- unread
+- channel activity
+- meeting volume
+- announcement acknowledgement
+- external communication
+- shared inbox workload
+- provider health
+- communication costs
+
+Respect privacy.
+
+---
+
+# 108. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Communication Home works
+- unified inbox works
+- direct messaging works
+- group messaging works
+- channels work
+- threads work
+- mentions work
+- reactions work
+- message status works
+- email integration works
+- shared mailboxes work
+- correspondence works
+- external communication works
+- customer communication integration works
+- partner communication works
+- supplier communication works
+- meetings work
+- meeting notes work
+- decisions work
+- action items work
+- announcements work
+- emergency communications work
+- communication templates work
+- scheduled communication works
+- delivery tracking works
+- failure handling works
+- queue processing works
+- rate limiting works
+- duplicate prevention works
+- communication preferences work
+- consent integration works
+- AI assistance works
+- automation integration works
+- document integration works
+- CRM integration works
+- Support integration works
+- Marketing integration works
+- Analytics integration works
+- audit works
+- retention works
+- legal hold integration works
+- security works
+- organization isolation works
+- external access controls work
+- responsive UI works
+- accessibility works
+- loading/empty/error states work
+
+---
+
+# 109. FINAL SOURCE-OF-TRUTH MODEL
+
+The architecture must remain:
+
+### Communications
+
+Owns:
+
+- messages
+- conversations
+- channels
+- communication delivery
+- correspondence
+- meetings
+- announcements
+- templates
+- communication preferences
+- communication governance
+
+### Notifications
+
+Owns:
+
+- system alerts and notifications.
+
+### CRM
+
+Owns:
+
+- customer relationship.
+
+### Customer Support
+
+Owns:
+
+- support cases and resolution.
+
+### Marketing
+
+Owns:
+
+- marketing campaigns and promotional communication.
+
+### Documents & Knowledge
+
+Owns:
+
+- documents
+- knowledge
+- records
+- authoritative content.
+
+### Projects
+
+Owns:
+
+- project work and project decisions.
+
+### HR
+
+Owns:
+
+- employee lifecycle.
+
+### Partners & Suppliers
+
+Owns:
+
+- external organization relationships.
+
+### Finance
+
+Owns:
+
+- accounting and financial records.
+
+### AI & Automation
+
+Owns:
+
+- AI
+- agents
+- automation
+- orchestration.
+
+Communications connects these systems but does not replace them.
+
+---
+
+# 110. FINAL COMMUNICATION ARCHITECTURE
+
+The finished system should follow:
+
+**PERSON / ORGANIZATION / SYSTEM**
+
+↓
+
+**COMMUNICATION CONTEXT**
+
+↓
+
+**CHANNEL**
+
+↓
+
+**MESSAGE / MEETING / ANNOUNCEMENT**
+
+↓
+
+**DELIVERY**
+
+↓
+
+**RESPONSE**
+
+↓
+
+**BUSINESS RECORD REFERENCE**
+
+↓
+
+**TASK / FOLLOW-UP**
+
+↓
+
+**WORKFLOW**
+
+↓
+
+**RESOLUTION / OUTCOME**
+
+↓
+
+**AUDIT / RETENTION**
+
+---
+
+# 111. FINAL BUSINESS RULES
+
+Implement these as hard rules:
+
+1. **Communications is the centralized enterprise communication and collaboration layer.**
+
+2. **Communications is not the notification system.**
+
+3. **Communications is not the marketing platform.**
+
+4. **Communications is not the CRM.**
+
+5. **Communications is not Customer Support.**
+
+6. **Communications is not Documents & Knowledge.**
+
+7. **Communications is not the approval engine.**
+
+8. **Communications is not the AI/automation engine.**
+
+9. **Formal approvals must use the centralized approval system.**
+
+10. **Customer relationship data remains owned by CRM.**
+
+11. **Support cases remain owned by Customer Support.**
+
+12. **Marketing campaigns remain owned by Marketing.**
+
+13. **Documents remain owned by Documents & Knowledge.**
+
+14. **Project work remains owned by Projects & Work Management.**
+
+15. **Financial records remain owned by Finance.**
+
+16. **Employee records remain owned by HR.**
+
+17. **Partner and supplier relationships remain owned by Partners & Suppliers.**
+
+18. **Communication must respect identity and permissions.**
+
+19. **External participants must only see explicitly authorized information.**
+
+20. **AI must never bypass communication permissions.**
+
+21. **Automation must never bypass communication permissions or approval policies.**
+
+22. **Communication preferences must not automatically be treated as legal consent.**
+
+23. **Marketing consent remains governed by the appropriate marketing/consent system.**
+
+24. **Critical communications may require policy-based overrides of normal preferences.**
+
+25. **Sensitive communications must receive appropriate access controls.**
+
+26. **Important communications must remain auditable where required.**
+
+27. **Legal holds must prevent unauthorized deletion or disposition.**
+
+28. **Message delivery status must reflect actual provider-confirmed status.**
+
+29. **The system must prevent duplicate automated communication.**
+
+30. **Bulk communication must have appropriate controls and limits.**
+
+31. **Every important communication template must have an owner and version.**
+
+32. **Every external communication must clearly identify the communication context and participants.**
+
+33. **Internal notes must never be exposed to external participants.**
+
+34. **Attachments must follow the security and lifecycle rules of the underlying document system.**
+
+35. **Communication history must remain connected to relevant business context without duplicating business records.**
+
+36. **AI-generated drafts are not automatically approved or sent.**
+
+37. **AI-generated meeting summaries are not automatically authoritative records until appropriately reviewed.**
+
+38. **A message reaction is not a formal business approval unless explicitly defined by an approved process.**
+
+39. **Suspending a user or partner must not automatically destroy historical communication records.**
+
+40. **The Communications module must provide a secure, searchable, contextual and governed communication layer across the entire Click Business OS.**
+
+The final objective is:
+
+**CONNECT PEOPLE → COMMUNICATE → COLLABORATE → RESPOND → TAKE ACTION → TRACK OUTCOME → PRESERVE RECORD**
+
+while ensuring that every communication remains **secure, contextual, permission-aware, auditable and connected to the correct Business OS source of truth.**

@@ -1,0 +1,1451 @@
+# CLICK. CUSTOMER APP — PARCEL PAGE
+## FULL PRODUCTION IMPLEMENTATION
+
+Build the **Parcel** page of the Click. Customer App as a complete, production-quality **local logistics and parcel delivery platform**.
+
+This is NOT a simple form page and NOT a copy of Uber/Porter/Borzo. Use those products only as functional inspiration for logistics patterns. Click. must have its own premium visual identity, layout, interactions, and user experience.
+
+Reference patterns worth incorporating where appropriate include:
+- Uber Parcel: send/receive/store pickup, pickup/dropoff, delivery PIN, tracking, scheduling and package restrictions.
+- Porter: two-wheelers, larger goods vehicles, multiple stops, goods type and vehicle selection.
+- Borzo: same-day/express/scheduled delivery, tracking, status updates and business-oriented delivery workflows.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the existing Click. Customer App.
+2. Inspect:
+   - routing
+   - global Click. header
+   - bottom navigation
+   - Explore
+   - authentication
+   - Firebase integration
+   - Django backend
+   - PostgreSQL models
+   - API architecture
+   - shared components
+   - location/address system
+   - orders
+   - payments
+   - notifications
+   - existing delivery/order functionality
+   - existing design system
+   - existing Parcel routes/components if any
+3. Reuse existing architecture wherever possible.
+4. Do NOT create duplicate APIs, components, feature registries, location systems, authentication systems, or order systems.
+5. Preserve existing working functionality.
+
+Do not rewrite unrelated parts of the application.
+
+---
+
+# 2. PARCEL PAGE — CORE CONCEPT
+
+Parcel should feel like:
+
+**"Send anything safely. From here to there."**
+
+The page should communicate that Click. is not merely a courier booking form.
+
+It should support:
+
+- Send a parcel
+- Receive a parcel
+- Store pickup
+- Local delivery
+- Same-day delivery
+- Express delivery
+- Scheduled delivery
+- Multiple stops where supported
+- Small packages
+- Documents
+- Business parcels
+- Larger goods through suitable vehicles
+- Delivery tracking
+- Delivery PIN
+- Proof of delivery
+- Delivery history
+- Saved addresses
+- Saved recipients
+- Support
+- Re-order/repeat delivery
+
+Do NOT claim services are available in a location unless the backend actually supports them.
+
+---
+
+# 3. COMPLETELY DIFFERENT PAGE LAYOUT
+
+Do NOT reuse the same layout used for Food, Groceries, Shopping, or other pages.
+
+Parcel should have a **logistics-command-center style**.
+
+Keep the Click. global identity, but make this page visually different.
+
+Use a deep graphite/dark logistics theme with:
+
+- charcoal surfaces
+- subtle blue/cyan logistics accents
+- violet secondary accents
+- soft gradients
+- glass/soft cards
+- route-line visual language
+- map-inspired elements
+- professional delivery icons
+- subtle motion
+
+Do NOT turn the entire page into a map.
+
+The map/route visual should support the logistics concept rather than dominate the whole interface.
+
+---
+
+# 4. GLOBAL CLICK. HEADER
+
+Keep the existing Click. header system.
+
+Header:
+
+**Click.**
+
+Right-side:
+
+- Buddy
+- Notifications
+- Profile
+
+Below it:
+
+Location selector.
+
+The selected location should influence available delivery services and pickup defaults.
+
+Do not invent GPS information.
+
+---
+
+# 5. HERO / LOGISTICS INTRO
+
+Create a strong Parcel hero section.
+
+Title:
+
+**Parcel**
+
+Subtitle/quote:
+
+**"Send it. Track it. Delivered."**
+
+or another equally strong Click. logistics tagline if the existing design system has a better approved phrase.
+
+Visually show a subtle route/path concept:
+
+Pickup → Transit → Drop
+
+Use professional icons and animated route progression.
+
+Do NOT use fake live tracking here.
+
+This is only a visual explanation of the service.
+
+---
+
+# 6. MAIN BOOKING EXPERIENCE
+
+The main booking interaction should be the visual centerpiece.
+
+Instead of a generic form, create a **Parcel Mission Card**.
+
+At the top provide three modes:
+
+### SEND
+Send something to another person/location.
+
+### RECEIVE
+Receive a parcel from someone else.
+
+### STORE PICKUP
+Have Click. collect an item from a store and deliver it to you.
+
+Use compact segmented controls/cards.
+
+Selecting a mode dynamically changes the required fields.
+
+---
+
+# 7. PICKUP + DROP DESIGN
+
+Create a premium route card.
+
+Show:
+
+**PICKUP**
+
+Current/saved location
+
+↓
+
+animated route connector
+
+**DROP**
+
+Recipient location
+
+The user must be able to:
+
+- use current location where permission is available
+- choose saved Home
+- choose saved Work
+- choose another saved address
+- search for an address
+- manually enter an address
+- confirm the location
+- edit the location
+
+For Send:
+
+Pickup = sender
+
+Drop = recipient
+
+For Receive:
+
+Pickup = sender
+
+Drop = customer
+
+For Store Pickup:
+
+Pickup = store
+
+Drop = customer
+
+Do not assume a location is accurate simply because the frontend says it is.
+
+Use the existing address/location backend.
+
+---
+
+# 8. RECIPIENT INFORMATION
+
+When required, allow:
+
+Recipient name
+
+Recipient phone number
+
+Optional alternate contact
+
+Delivery instructions
+
+Recipient availability/instructions
+
+Validate phone numbers and required fields properly.
+
+Allow saved recipients if the existing architecture supports them.
+
+Do not expose unnecessary personal information.
+
+---
+
+# 9. PACKAGE DETAILS
+
+After locations, create a visually distinct:
+
+## What's inside?
+
+Allow the customer to select:
+
+- Document
+- Small parcel
+- Clothing
+- Electronics
+- Food/non-perishable
+- Gift
+- Household item
+- Business item
+- Other
+
+Do NOT silently allow prohibited/restricted items.
+
+Add:
+
+### Package size
+
+- Small
+- Medium
+- Large
+- Custom
+
+### Approximate weight
+
+Allow appropriate weight selection/input.
+
+### Optional dimensions
+
+Length
+
+Width
+
+Height
+
+### Package value
+
+Only where required for the applicable delivery service.
+
+### Special instructions
+
+Optional notes.
+
+Do not collect unnecessary information.
+
+---
+
+# 10. PACKAGE SAFETY
+
+Before booking, show concise package rules.
+
+Examples:
+
+- Package must be securely sealed.
+- Item must fit within the selected vehicle/service limits.
+- Restricted/prohibited items are not allowed.
+- Customer is responsible for declaring the contents correctly.
+
+Make this data-driven so rules can eventually vary by delivery service/location.
+
+Do not hardcode fake legal claims.
+
+---
+
+# 11. DELIVERY TYPE
+
+Create a premium horizontal service selector.
+
+Possible options:
+
+### Express
+Fastest available option.
+
+### Same Day
+Delivered within the supported same-day window.
+
+### Scheduled
+Choose a future date/time.
+
+### Standard
+Lower-cost delivery where supported.
+
+Only show services that the backend says are available.
+
+Do not promise "within 30 minutes" or "within 1 hour" unless the backend actually calculates and supports that SLA.
+
+---
+
+# 12. VEHICLE / DELIVERY MODE
+
+Create a visual vehicle selector.
+
+Possible backend-driven options:
+
+### Bike
+Small/light parcels.
+
+### Scooter
+Small/medium parcels.
+
+### Auto / 3-Wheeler
+Medium goods.
+
+### Mini Truck
+Large/heavy goods.
+
+### Other supported vehicle
+Only if actually available.
+
+Each card should show:
+
+- icon/image
+- vehicle name
+- supported capacity
+- estimated price if available
+- estimated delivery time if available
+
+Do not invent capacity limits.
+
+The backend should determine eligibility from:
+
+- package weight
+- dimensions
+- distance
+- service availability
+- vehicle availability
+- location
+- pricing rules
+
+---
+
+# 13. MULTI-STOP DELIVERY
+
+Where supported, allow:
+
+**+ Add another stop**
+
+Example:
+
+Pickup → Stop 1 → Stop 2 → Final Drop
+
+Allow the user to:
+
+- add stop
+- remove stop
+- reorder stops
+
+The backend must calculate the actual route and pricing.
+
+Do not fake route distance or pricing.
+
+---
+
+# 14. PRICE ESTIMATE
+
+After sufficient information is entered, show:
+
+### Estimated delivery cost
+
+Include a transparent breakdown where available:
+
+Base fare
+
+Distance/time component
+
+Vehicle/service fee
+
+Additional stop fee
+
+Applicable taxes
+
+Discount/offer
+
+Total
+
+Clearly label it:
+
+**Estimated**
+
+until the backend confirms the final price.
+
+Do not calculate fake prices in the frontend.
+
+Use the backend pricing engine.
+
+---
+
+# 15. BOOKING SUMMARY
+
+Before confirmation create a premium summary card:
+
+**Parcel Summary**
+
+From:
+
+Pickup
+
+To:
+
+Drop
+
+Package:
+
+Type / size / weight
+
+Service:
+
+Express / Same Day / Scheduled / etc.
+
+Vehicle:
+
+Selected vehicle
+
+Recipient:
+
+Name + masked phone
+
+Delivery:
+
+Estimated time/window
+
+Price:
+
+Estimated/confirmed total
+
+Then:
+
+### Continue to Payment
+
+---
+
+# 16. PAYMENT
+
+Reuse Click.'s existing payment architecture.
+
+Support whatever payment methods are genuinely implemented:
+
+- Wallet
+- UPI
+- Card
+- Other supported Click. payment methods
+- COD only if the backend actually supports it for the applicable parcel service
+
+Do NOT build fake payment success.
+
+Payment should connect to:
+
+Customer
+
+→ Parcel Order
+
+→ Payment
+
+→ Transaction
+
+→ Delivery
+
+Use proper backend verification.
+
+---
+
+# 17. BOOKING CONFIRMATION
+
+After successful booking show a premium confirmation state.
+
+Example:
+
+**Parcel booked**
+
+Show:
+
+- Parcel ID
+- pickup
+- drop
+- service
+- vehicle
+- estimated delivery
+- payment status
+- recipient
+- tracking access
+
+Buttons:
+
+**Track Parcel**
+
+**View Details**
+
+**Share Tracking**
+
+**Back to Parcel**
+
+If the backend supports a delivery PIN:
+
+Show:
+
+**Delivery PIN**
+
+with appropriate privacy/security handling.
+
+---
+
+# 18. LIVE TRACKING PAGE
+
+Build a dedicated Parcel Tracking experience.
+
+Do NOT fake live GPS.
+
+If live location is actually available:
+
+Show:
+
+- courier/vehicle position
+- pickup
+- route
+- drop
+- current status
+- ETA
+- last updated time
+- delivery partner information
+- contact options
+- support
+
+If live GPS is not available yet:
+
+Show an honest status timeline instead.
+
+Example:
+
+Booked
+
+→ Partner Assigned
+
+→ Partner Arriving
+
+→ Parcel Picked Up
+
+→ In Transit
+
+→ Near Destination
+
+→ Delivered
+
+Do not display fake movement.
+
+---
+
+# 19. DELIVERY STATUS SYSTEM
+
+Use backend-driven statuses.
+
+At minimum structure the lifecycle around:
+
+- Draft
+- Quoted
+- Payment Pending
+- Booked
+- Searching for Partner
+- Partner Assigned
+- Partner Arriving
+- Pickup Confirmed
+- Picked Up
+- In Transit
+- Arriving
+- Delivered
+- Cancelled
+- Failed
+- Support Required
+
+Use the existing order/delivery status architecture if already present.
+
+Do not create a second unrelated status system.
+
+---
+
+# 20. PICKUP VERIFICATION
+
+At pickup, support proper verification where applicable:
+
+- pickup OTP/PIN
+- pickup confirmation
+- package handover confirmation
+- optional photo/proof
+
+Do not mark a package as picked up merely because the frontend button was pressed.
+
+Backend must validate the state transition.
+
+---
+
+# 21. DELIVERY VERIFICATION
+
+Support:
+
+### Delivery PIN
+
+Recipient provides the PIN when required.
+
+Also support:
+
+- delivery confirmation
+- proof of delivery
+- timestamp
+- delivery location where technically appropriate
+- photo/signature only if the product actually implements secure storage and consent
+
+Do not claim proof exists if it was not captured.
+
+---
+
+# 22. PARCEL HOME / DASHBOARD SECTIONS
+
+Below the booking area, create a different discovery layout.
+
+### Active Parcel
+
+If the customer has an active delivery:
+
+Show a large tracking card.
+
+Status
+
+ETA
+
+Route
+
+Track button
+
+---
+
+### Quick Actions
+
+Compact icon actions:
+
+- Send
+- Receive
+- Store Pickup
+- Schedule
+- Track
+- Repeat Delivery
+
+---
+
+### Recent Parcels
+
+Show previous parcel orders.
+
+Each card:
+
+Parcel ID
+
+Date
+
+From
+
+To
+
+Status
+
+Amount
+
+Repeat button
+
+View button
+
+---
+
+### Saved Recipients
+
+Show frequently used recipients.
+
+Allow:
+
+Use recipient
+
+Edit
+
+Remove
+
+---
+
+### Saved Places
+
+Home
+
+Work
+
+Other
+
+Use the existing address system.
+
+---
+
+### Delivery Options
+
+Small visual cards explaining:
+
+Express
+
+Same Day
+
+Scheduled
+
+Large Goods
+
+Business Delivery
+
+Only display services actually supported.
+
+---
+
+# 23. BUSINESS / BULK DELIVERY
+
+Include a section for users who frequently send parcels.
+
+Title:
+
+**Sending often?**
+
+Options:
+
+- Repeat delivery
+- Multiple parcels
+- Business deliveries
+- Bulk delivery request
+
+If the Business OS/partner architecture supports business accounts, connect this properly.
+
+Do not build a fake enterprise workflow.
+
+---
+
+# 24. SEARCH / TRACK PARCEL
+
+Add a compact tracking tool:
+
+**Track a parcel**
+
+Input:
+
+Parcel ID / tracking ID
+
+Button:
+
+Track
+
+Allow the user to access a parcel's tracking information according to backend authorization.
+
+Do not expose another customer's private delivery information.
+
+---
+
+# 25. SUPPORT
+
+Provide Parcel-specific support:
+
+- Delayed parcel
+- Pickup issue
+- Recipient unavailable
+- Wrong address
+- Damaged parcel
+- Missing parcel
+- Payment issue
+- Cancellation
+- Other issue
+
+Connect to the existing Click. Help & Support system.
+
+Do not create a duplicate support backend.
+
+---
+
+# 26. CANCELLATION
+
+Allow cancellation only when the backend says cancellation is permitted.
+
+Show:
+
+Cancellation reason
+
+Possible fee/refund information
+
+Confirmation
+
+Then update the actual parcel/order state.
+
+Do not allow frontend-only cancellation.
+
+---
+
+# 27. NOTIFICATIONS
+
+Connect Parcel events to the existing notification system.
+
+Examples:
+
+Parcel booked
+
+Partner assigned
+
+Partner arriving
+
+Parcel picked up
+
+In transit
+
+Near destination
+
+Delivered
+
+Issue detected
+
+Payment/refund
+
+Do not create a second notification system.
+
+---
+
+# 28. BUZZ INTEGRATION
+
+Keep the persistent Click. Buzz handle exactly as established elsewhere in the Customer App.
+
+Parcel-related content can eventually connect to Buzz, but do NOT fill Buzz with fake logistics videos.
+
+---
+
+# 29. BOTTOM NAVIGATION
+
+Keep the existing global navigation exactly:
+
+**Home | Ride | Food | Explore | Profile**
+
+Parcel must NOT replace or modify the global bottom navigation.
+
+Parcel gets its own page theme while remaining clearly Click.
+
+---
+
+# 30. BUDDY INTEGRATION
+
+Connect Parcel to the existing Click. Buddy architecture.
+
+Examples:
+
+User:
+
+"Send this package to my brother."
+
+Buddy should be able to guide the customer into:
+
+Pickup
+
+Drop
+
+Recipient
+
+Package
+
+Service
+
+Vehicle
+
+Price
+
+Booking
+
+But:
+
+**Buddy must never silently complete payment.**
+
+Customer must review and confirm the final booking/payment.
+
+Buddy must use real backend availability/data and must never invent:
+
+- price
+- delivery time
+- driver
+- availability
+- tracking status
+
+---
+
+# 31. CUSTOMER → PARTNER → BUSINESS OS CONNECTION
+
+Parcel must be designed as one shared ecosystem.
+
+### Customer App
+Creates parcel request.
+
+↓
+
+### Backend
+Creates Parcel Order / Delivery Job.
+
+↓
+
+### Partner App
+Eligible delivery partner receives the job.
+
+↓
+
+### Partner
+Accepts → Pickup → Transit → Delivery.
+
+↓
+
+### Customer
+Receives real status updates.
+
+↓
+
+### Business OS
+Can manage:
+
+- parcel orders
+- delivery partners
+- service areas
+- pricing
+- vehicle types
+- delivery jobs
+- cancellations
+- disputes
+- support
+- analytics
+- operational performance
+
+Do not create fake independent systems.
+
+---
+
+# 32. DATABASE / BACKEND
+
+Use existing Django + PostgreSQL architecture.
+
+Reuse existing models where possible.
+
+Conceptually the parcel domain may require:
+
+Customer
+
+ParcelOrder
+
+ParcelItem
+
+PickupLocation
+
+DropLocation
+
+Recipient
+
+DeliveryService
+
+VehicleType
+
+DeliveryJob
+
+DeliveryPartner
+
+DeliveryStatusEvent
+
+ParcelTracking
+
+DeliveryVerification
+
+DeliveryProof
+
+PricingQuote
+
+Payment
+
+Cancellation
+
+SupportTicket
+
+Notification
+
+Do not blindly create all these models if equivalent models already exist.
+
+Use proper relationships.
+
+Do NOT store the entire parcel lifecycle as one giant JSON object.
+
+---
+
+# 33. API DESIGN
+
+Use centralized Django REST APIs.
+
+Examples conceptually:
+
+POST /api/parcels/quote
+
+POST /api/parcels/
+
+GET /api/parcels/
+
+GET /api/parcels/:id
+
+GET /api/parcels/:id/tracking
+
+POST /api/parcels/:id/cancel
+
+POST /api/parcels/:id/confirm-pickup
+
+POST /api/parcels/:id/confirm-delivery
+
+POST /api/parcels/:id/issues
+
+But first inspect the existing API conventions and follow them instead of blindly creating these exact URLs.
+
+---
+
+# 34. AUTHENTICATION + SECURITY
+
+Use:
+
+Firebase Phone Authentication
+
+→ Firebase UID/token
+
+→ Django authentication layer
+
+→ PostgreSQL customer identity
+
+Backend must resolve the authenticated customer.
+
+Never trust a customer_id sent by the frontend.
+
+Enforce ownership on:
+
+- parcel orders
+- addresses
+- recipients
+- tracking
+- payments
+- support tickets
+- delivery information
+
+Protect sensitive recipient information.
+
+Validate every request server-side.
+
+---
+
+# 35. REAL LOCATION BEHAVIOR
+
+Use the existing Click location architecture.
+
+Support:
+
+- current location permission
+- saved addresses
+- address search
+- manual address
+- map selection if already implemented
+
+Do NOT pretend GPS is available.
+
+Do NOT show a fake moving map marker.
+
+If mapping/routing integration is not yet connected, build the correct interface and backend contracts without pretending live routing works.
+
+---
+
+# 36. IMAGES / VISUALS
+
+Use real supplied/licensed assets where needed.
+
+Do NOT generate fake parcel-company photographs.
+
+Use professional icons, illustrations, route graphics and subtle 3D elements only where they improve the interface.
+
+Do not overload the page with images.
+
+---
+
+# 37. RESPONSIVE DESIGN
+
+Must work properly at:
+
+320px mobile
+
+360px
+
+390px
+
+430px
+
+tablet
+
+laptop
+
+desktop
+
+large screens
+
+No horizontal overflow.
+
+Booking cards should adapt intelligently.
+
+On mobile, prioritize:
+
+Pickup
+
+Drop
+
+Package
+
+Delivery type
+
+Vehicle
+
+Price
+
+Book
+
+---
+
+# 38. LOADING / EMPTY / ERROR STATES
+
+Implement proper states.
+
+Loading:
+
+Skeletons/spinners where appropriate.
+
+Empty:
+
+"No active parcels"
+
+"No recent deliveries"
+
+"No saved recipients"
+
+Error:
+
+Clear actionable error.
+
+Offline:
+
+Explain that live tracking/booking may require connection.
+
+Never leave blank screens.
+
+---
+
+# 39. ACCESSIBILITY
+
+Use:
+
+- proper button labels
+- keyboard navigation
+- readable contrast
+- touch targets
+- screen-reader-friendly labels
+- reduced-motion support
+- clear focus states
+
+---
+
+# 40. PERFORMANCE
+
+Do not load large images unnecessarily.
+
+Lazy-load heavy content.
+
+Avoid unnecessary API requests.
+
+Cache appropriate read-only data.
+
+Do not poll tracking aggressively.
+
+Use real-time updates/WebSockets only where the backend actually supports them.
+
+---
+
+# 41. DEVELOPMENT DATA
+
+If real delivery partners/services are not available during development:
+
+Create clearly isolated development seed data.
+
+Use realistic records for testing:
+
+- multiple parcel types
+- different statuses
+- different vehicle types
+- different delivery services
+- completed deliveries
+- active delivery
+- cancelled delivery
+- failed delivery
+- different locations
+- different prices
+
+But NEVER present development seed data as real production availability.
+
+Do not hardcode fake production values inside the UI.
+
+---
+
+# 42. TEST THE COMPLETE FLOW
+
+Test the entire journey:
+
+### Flow A — Send
+
+Open Parcel
+
+→ Send
+
+→ Pickup
+
+→ Drop
+
+→ Recipient
+
+→ Package
+
+→ Delivery type
+
+→ Vehicle
+
+→ Quote
+
+→ Summary
+
+→ Payment
+
+→ Booking
+
+→ Tracking
+
+→ Pickup
+
+→ Transit
+
+→ Delivery
+
+→ PIN/proof
+
+→ Completed
+
+---
+
+### Flow B — Receive
+
+Receive
+
+→ sender information
+
+→ pickup
+
+→ drop
+
+→ package
+
+→ service
+
+→ quote
+
+→ booking
+
+→ tracking
+
+---
+
+### Flow C — Scheduled
+
+Create parcel
+
+→ Scheduled
+
+→ select future date/time
+
+→ quote
+
+→ confirm
+
+→ scheduled status
+
+---
+
+### Flow D — Cancel
+
+Booking
+
+→ Cancel
+
+→ reason
+
+→ backend validation
+
+→ cancellation
+
+→ refund handling if applicable
+
+---
+
+### Flow E — Repeat
+
+Completed parcel
+
+→ Repeat
+
+→ verify locations/package
+
+→ new quote
+
+→ new booking
+
+---
+
+# 43. DESIGN QUALITY
+
+The final Parcel page should feel like a serious logistics product inside a larger super-app.
+
+It should visually communicate:
+
+**Speed + trust + control + tracking + simplicity.**
+
+Do not make it look like:
+
+- a basic courier form
+- a clone of Uber
+- a clone of Porter
+- a clone of Borzo
+- a generic admin dashboard
+
+Click. should have its own identity.
+
+---
+
+# 44. FINAL DEFINITION OF DONE
+
+Do not consider this complete when only the UI exists.
+
+Parcel is complete only when:
+
+- Page implemented
+- Unique Parcel layout implemented
+- Click header works
+- Location works
+- Send/Receive/Store Pickup works
+- Pickup/drop selection works
+- Recipient works
+- Package details work
+- Service selection works
+- Vehicle selection works
+- Quote API works
+- Pricing is backend-driven
+- Booking works
+- Payment connects correctly
+- Parcel order is persisted
+- Tracking architecture works
+- Status lifecycle works
+- Delivery verification works
+- History works
+- Repeat delivery works
+- Cancellation works
+- Support works
+- Notifications connect
+- Buddy integration connects
+- Partner App integration is structurally supported
+- Business OS integration is structurally supported
+- Firebase authentication works
+- PostgreSQL persistence works
+- Django APIs work
+- Authorization works
+- Loading states work
+- Empty states work
+- Error states work
+- Responsive behavior works
+- Accessibility checked
+- No fake production functionality
+- No duplicate systems
+- No dead buttons
+- No console errors
+- Existing Click. features remain intact
+
+Finally:
+
+1. Run frontend tests/build.
+2. Run backend checks/tests.
+3. Test the complete Parcel booking flow.
+4. Test responsive layouts.
+5. Inspect Git diff.
+6. Do NOT use `git reset --hard`.
+7. Do NOT use `git clean -fd`.
+8. Do NOT force-push.
+9. Preserve all existing Click. work.
+10. Report exactly what was implemented, what is genuinely functional, and any dependency that still requires configuration.

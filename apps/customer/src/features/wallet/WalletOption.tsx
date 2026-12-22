@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { formatMoney } from '../../lib/format';
 import { useWallet } from './useWallet';
 
@@ -10,10 +11,10 @@ export function WalletOption({ total, currency, checked, onSelect }: { total: st
     <label className="option" style={!enough ? { opacity: 0.6, cursor: 'not-allowed' } : undefined}>
       <input type="radio" name="payment" checked={checked} disabled={!enough || wallet.isPending} onChange={onSelect} />
       <div>
-        <strong>Click Wallet</strong>
+        <strong>{tr('s.click_wallet')}</strong>
         <div className="muted small">
-          {wallet.isPending ? 'Checking balance…' : wallet.isError ? 'Wallet unavailable right now'
-            : `Balance ${formatMoney(balance, currency)}${enough ? ' · paid instantly' : ' · not enough for this payment'}`}
+          {wallet.isPending ? tr('s.c_checking_balance') : wallet.isError ? tr('s.c_wallet_unavailable')
+            : tr(enough ? 's.c_balance_paid' : 's.c_balance_short', { amount: formatMoney(balance, currency) })}
         </div>
       </div>
     </label>

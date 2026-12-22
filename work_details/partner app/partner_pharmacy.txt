@@ -1,0 +1,1757 @@
+# CLICK PARTNER APP — TRAVEL PARTNER MODE
+
+## ROLE
+
+You are building the **Travel Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a separate travel application.
+
+It is one partner mode inside the Click Partner App and must connect directly with:
+
+**Click Customer App ↔ Click Backend/API ↔ Click Partner App ↔ Click Business OS**
+
+The partner type is:
+
+**TRAVEL**
+
+This mode is for travel businesses, tour operators, travel agencies, trip organizers, transport operators, and other approved travel providers who sell or organize travel experiences through Click.
+
+Examples:
+
+- Tour operators
+- Travel agencies
+- Holiday package providers
+- Local trip organizers
+- Destination experience providers
+- Group tour organizers
+- Transport + trip providers
+- Adventure/activity organizers
+- Pilgrimage trip organizers
+- Weekend trip organizers
+- Domestic travel providers
+- International travel providers where supported
+
+Do not hard-code these categories. The Business OS should be able to configure travel categories and capabilities.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing Partner App.
+2. Inspect Firebase OTP authentication.
+3. Inspect partner-type selection.
+4. Inspect routing/navigation.
+5. Inspect backend/API architecture.
+6. Inspect database models.
+7. Inspect Customer App travel/booking pages.
+8. Inspect existing booking architecture.
+9. Inspect Hotel mode if already implemented.
+10. Inspect Driver mode.
+11. Inspect Services mode.
+12. Inspect Shop mode.
+13. Inspect Show/Cinema mode.
+14. Inspect shared Buzz.
+15. Inspect Offers.
+16. Inspect Earnings.
+17. Inspect Notifications.
+18. Inspect Support.
+19. Inspect location/address infrastructure.
+20. Inspect payment/checkout.
+21. Inspect Business OS.
+22. Inspect existing media/image/video upload infrastructure.
+
+Then determine what should be reused.
+
+### DO NOT
+
+- rebuild the whole application
+- create duplicate authentication
+- create duplicate booking systems
+- create duplicate payment systems
+- create duplicate media systems
+- create duplicate Buzz
+- create duplicate Offers
+- create duplicate Earnings
+- create duplicate notifications
+- create duplicate Customer profiles
+
+Extend the existing Click architecture.
+
+---
+
+# 2. TRAVEL PARTNER TYPE ISOLATION
+
+When the partner selects:
+
+**TRAVEL**
+
+the Partner App must switch to Travel mode.
+
+The partner must not see irrelevant controls from:
+
+- Driver
+- Restaurant
+- Shop
+- Services
+- Hotel
+- Cinema
+
+The backend must enforce this isolation.
+
+A Travel partner should only access their own:
+
+- Travel business
+- Destinations
+- Packages
+- Trips
+- Itineraries
+- Vehicles/transport where applicable
+- Activities
+- Media
+- Bookings
+- Customers where permitted
+- Offers
+- Buzz
+- Earnings
+- Reviews
+- Staff
+- Documents
+- Settings
+
+---
+
+# 3. TRAVEL BUSINESS ONBOARDING
+
+Create a professional Travel onboarding flow.
+
+## Business Information
+
+Collect:
+
+- Travel business name
+- Owner/contact person
+- Phone
+- Email
+- Business description
+- Travel category
+- Logo
+- Cover image
+- Business photos
+
+## Travel Capabilities
+
+Allow the partner to select what they provide:
+
+- Tour packages
+- Custom trips
+- Group tours
+- Private trips
+- Transport
+- Activities
+- Sightseeing
+- Pilgrimage trips
+- Adventure trips
+- Weekend trips
+- Hotel + travel packages
+- Airport transfers
+- Local experiences
+
+Only enable relevant sections based on the selected capabilities.
+
+---
+
+# 4. TRAVEL VERIFICATION
+
+Use:
+
+**Draft → Submitted → Under Review → Verified / Rejected → Active**
+
+Support verification of:
+
+- Business identity
+- Required registrations
+- Licenses where applicable
+- Transport documents where applicable
+- Insurance where applicable
+- Certifications
+- Bank/settlement information
+- Other required documents
+
+Show:
+
+- Verification status
+- Missing documents
+- Expiring documents
+- Rejection reason
+- Resubmission
+
+Do not allow restricted travel services to go live without required verification.
+
+---
+
+# 5. TRAVEL BUSINESS PROFILE
+
+Create a public travel-provider profile.
+
+Display:
+
+- Business name
+- Logo
+- Cover image
+- Description
+- Destinations
+- Travel categories
+- Packages
+- Reviews
+- Ratings
+- Offers
+- Buzz posts
+- Photos
+- Videos
+- Contact/booking actions
+
+Customers should immediately understand:
+
+**Who this travel provider is + what they offer + where they operate.**
+
+---
+
+# 6. IMPORTANT — TRAVEL MEDIA / IMAGE UPLOAD SYSTEM
+
+This is a core requirement.
+
+Travel partners must be able to upload their own **real images and videos**.
+
+Do NOT rely on random generated images.
+
+Create a proper media management system.
+
+## Partner can upload:
+
+### Destination Images
+
+Example:
+
+- Beaches
+- Mountains
+- Temples
+- Cities
+- Waterfalls
+- Resorts
+- Attractions
+
+### Package Images
+
+Each travel package should have its own gallery.
+
+### Trip Images
+
+Photos from previous trips.
+
+### Vehicle Images
+
+For:
+
+- Buses
+- Cars
+- Vans
+- Other travel vehicles
+
+### Hotel/Stay Images
+
+If included in the package.
+
+### Activity Images
+
+Examples:
+
+- Trekking
+- Boating
+- Camping
+- Safari
+- Water sports
+
+### Business Images
+
+- Office
+- Team
+- Vehicles
+- Facilities
+
+### Videos
+
+Allow short promotional videos where appropriate.
+
+---
+
+# 7. MEDIA GALLERY
+
+Create a dedicated:
+
+**Media / Gallery**
+
+section.
+
+Partners should be able to:
+
+- Upload
+- Preview
+- Reorder
+- Set cover image
+- Add captions
+- Delete
+- Replace
+- Categorize
+- Mark featured media
+
+Categories:
+
+- Destinations
+- Packages
+- Trips
+- Vehicles
+- Hotels
+- Activities
+- Business
+- Team
+- Other
+
+---
+
+# 8. MEDIA QUALITY & STORAGE
+
+When uploading:
+
+- Validate file type
+- Validate file size
+- Compress/optimize images
+- Generate appropriate thumbnails
+- Preserve good visual quality
+- Use existing Click storage/media infrastructure
+- Avoid duplicate uploads
+- Show upload progress
+- Support retry
+- Handle failed uploads
+
+For videos:
+
+- Optimize file size
+- Generate poster/thumbnail
+- Do not autoplay sound
+- Support reduced-motion preferences
+- Avoid blocking the entire application during upload
+
+---
+
+# 9. MEDIA APPROVAL
+
+If Click Business OS requires moderation:
+
+**Uploaded → Processing → Pending Review → Approved / Rejected**
+
+Rejected media should show a reason.
+
+Only approved production media should appear publicly if moderation is enabled.
+
+---
+
+# 10. DESTINATION MANAGEMENT
+
+Create a dedicated **Destinations** area.
+
+A partner can create a destination they offer.
+
+Information:
+
+- Destination name
+- Country
+- State/region
+- City
+- Description
+- Best time to visit
+- Duration recommendation
+- Attractions
+- Activities
+- Travel notes
+- Destination gallery
+- Videos
+- Location
+
+Allow multiple images.
+
+Example:
+
+**Araku Valley**
+
+Gallery:
+
+- Valley view
+- Waterfalls
+- Coffee plantations
+- Tribal museum
+- Sunrise
+
+Customers should be able to explore the destination before booking.
+
+---
+
+# 11. TRAVEL PACKAGE CREATION
+
+This is one of the most important features.
+
+Allow partners to create packages.
+
+Example:
+
+**3 Days / 2 Nights — Goa Beach Escape**
+
+Configure:
+
+- Package name
+- Destination
+- Duration
+- Start/end location
+- Description
+- Highlights
+- Images
+- Video
+- Price
+- Available dates
+- Minimum travelers
+- Maximum travelers
+- Included services
+- Excluded services
+- Cancellation policy
+- Terms
+
+---
+
+# 12. PACKAGE ITINERARY BUILDER
+
+Create a day-by-day itinerary builder.
+
+Example:
+
+### Day 1
+
+- Pickup
+- Hotel check-in
+- Beach visit
+- Dinner
+
+### Day 2
+
+- Breakfast
+- Sightseeing
+- Water activity
+- Free time
+
+### Day 3
+
+- Breakfast
+- Checkout
+- Return journey
+
+Partners should be able to:
+
+- Add day
+- Add activities
+- Add location
+- Add description
+- Add images
+- Add timings
+- Reorder activities
+
+The Customer App should display this itinerary beautifully.
+
+---
+
+# 13. PACKAGE INCLUSIONS
+
+Allow partners to define:
+
+### Included
+
+- Hotel
+- Breakfast
+- Transport
+- Sightseeing
+- Activity
+- Guide
+
+### Not Included
+
+- Personal expenses
+- Additional meals
+- Entry fees
+- Optional activities
+
+Never hide important exclusions.
+
+---
+
+# 14. PACKAGE PRICING
+
+Support:
+
+- Per person
+- Per couple
+- Per room
+- Per group
+- Child pricing
+- Adult pricing
+- Infant pricing where applicable
+
+Allow configurable:
+
+- Base price
+- Taxes/fees
+- Seasonal price
+- Promotional price
+
+Final customer price must be calculated/validated by the backend.
+
+Never trust frontend pricing.
+
+---
+
+# 15. TRAVEL DATES & AVAILABILITY
+
+Allow partners to configure:
+
+- Fixed departure dates
+- Daily departures
+- Weekly departures
+- Custom dates
+- Seasonal availability
+- Blackout dates
+- Minimum travelers
+- Maximum travelers
+
+Example:
+
+**15 Dec — 30 seats**
+
+**22 Dec — 25 seats**
+
+Customers should see real availability.
+
+---
+
+# 16. SEAT / CAPACITY MANAGEMENT
+
+For group tours or transport-linked packages:
+
+Support:
+
+- Total capacity
+- Reserved
+- Available
+- Waitlist where appropriate
+
+Example:
+
+**30 seats**
+
+**18 booked**
+
+**12 available**
+
+Do not allow overbooking.
+
+---
+
+# 17. CUSTOM TRIP REQUESTS
+
+This is an important Click differentiator.
+
+Allow customers to request a customized trip.
+
+Customer submits:
+
+- Destination
+- Travel dates
+- Number of travelers
+- Budget
+- Preferred hotel category
+- Transport preference
+- Activities
+- Special requirements
+
+Partner receives:
+
+**Custom Travel Request**
+
+Then can:
+
+**Accept Request → Build Proposal → Send Quote**
+
+---
+
+# 18. CUSTOM TRAVEL QUOTES
+
+Create a quote builder.
+
+Partner can configure:
+
+- Transport
+- Accommodation
+- Activities
+- Guide
+- Meals
+- Tickets
+- Taxes/fees
+- Discounts
+- Service charges
+
+Show:
+
+**Estimated Total**
+
+Quote states:
+
+**Draft → Sent → Viewed → Negotiation → Accepted / Rejected → Expired**
+
+Once accepted, convert it into a booking.
+
+---
+
+# 19. TRAVEL BOOKING FLOW
+
+Customer flow:
+
+**Discover → Destination → Package → Details → Dates → Travelers → Add-ons → Checkout → Payment → Confirmation**
+
+Partner flow:
+
+**New Booking → Review → Accept/Confirm → Prepare → Trip → Complete**
+
+Where instant booking is enabled, confirmation can happen automatically according to business rules.
+
+---
+
+# 20. TRAVEL BOOKING MANAGEMENT
+
+Create a dedicated Bookings page.
+
+Tabs:
+
+- New
+- Upcoming
+- Active
+- Completed
+- Cancelled
+- Refunded
+
+Search:
+
+- Booking ID
+- Customer
+- Destination
+- Package
+- Date
+
+---
+
+# 21. BOOKING DETAILS
+
+Show:
+
+- Booking ID
+- Customer information permitted by privacy rules
+- Destination
+- Package
+- Travel dates
+- Number of travelers
+- Selected options
+- Amount
+- Payment status
+- Booking status
+- Special requirements
+- Timeline
+
+---
+
+# 22. TRAVELER INFORMATION
+
+Where required, support traveler details.
+
+Examples:
+
+- Full name
+- Age category
+- Contact information where necessary
+- Government ID information only where legitimately required
+- Special requirements
+
+Handle sensitive travel information securely.
+
+Do not collect unnecessary identity documents.
+
+---
+
+# 23. HOTEL / STAY INTEGRATION
+
+If the travel package includes accommodation:
+
+Allow:
+
+- Hotel
+- Room type
+- Number of nights
+- Check-in
+- Check-out
+- Meal plan
+
+If Click Hotel Partner infrastructure exists, connect to it where appropriate.
+
+Do not create a disconnected hotel inventory system unnecessarily.
+
+---
+
+# 24. TRANSPORT INTEGRATION
+
+Support:
+
+- Bus
+- Car
+- Van
+- Tempo traveller
+- Train/flight information where the partner is legitimately offering it
+- Airport transfer
+- Local transportation
+
+For Click-owned/partner transport:
+
+connect to the existing Driver/transport infrastructure where applicable.
+
+---
+
+# 25. ACTIVITY MANAGEMENT
+
+Packages can include activities.
+
+Examples:
+
+- Trekking
+- Camping
+- Boating
+- Safari
+- Sightseeing
+- Water sports
+- Cultural experiences
+- Local tours
+
+Each activity can have:
+
+- Name
+- Description
+- Duration
+- Location
+- Price
+- Capacity
+- Images
+- Safety requirements
+
+---
+
+# 26. OPTIONAL ADD-ONS
+
+Allow customers to add optional extras.
+
+Examples:
+
+- Extra night
+- Airport pickup
+- Adventure activity
+- Meal package
+- Private vehicle
+- Guide
+- Room upgrade
+- Photography
+
+Partner should configure:
+
+- Price
+- Availability
+- Capacity
+- Eligibility
+
+---
+
+# 27. CUSTOMER DOCUMENTS / TRAVEL INFORMATION
+
+For confirmed bookings, provide a proper booking information area.
+
+Depending on the package:
+
+- Booking confirmation
+- Itinerary
+- Meeting point
+- Pickup details
+- Hotel information
+- Contact information
+- Required documents
+- Important instructions
+
+Do not generate false tickets or confirmations.
+
+Only show confirmed backend data.
+
+---
+
+# 28. TRIP MANAGEMENT
+
+For upcoming trips, provide:
+
+- Traveler list
+- Package
+- Departure time
+- Pickup points
+- Vehicle
+- Assigned staff/guide
+- Itinerary
+- Special requests
+- Trip status
+
+Trip lifecycle:
+
+**Scheduled → Preparing → Boarding/Pickup → In Progress → Completed**
+
+---
+
+# 29. PICKUP POINTS
+
+Allow partners to configure:
+
+- Pickup location
+- Pickup time
+- Meeting point
+- Instructions
+
+Customers should receive appropriate pickup information.
+
+If multiple pickup points exist:
+
+**Pickup Point A — 6:00 AM**
+
+**Pickup Point B — 6:30 AM**
+
+**Pickup Point C — 7:00 AM**
+
+---
+
+# 30. TRAVEL STAFF / GUIDE MANAGEMENT
+
+Support future/current staff such as:
+
+- Trip manager
+- Guide
+- Driver
+- Coordinator
+- Support staff
+
+Each can have:
+
+- Profile
+- Role
+- Availability
+- Assigned trips
+
+Permissions must be role-based.
+
+---
+
+# 31. TRAVEL CHECK-IN
+
+For group trips, support:
+
+- Traveler check-in
+- QR/booking validation
+- Boarding status
+- No-show status
+
+Example:
+
+**24 / 30 travelers checked in**
+
+Do not expose unnecessary traveler information.
+
+---
+
+# 32. TRAVEL STATUS UPDATES
+
+Customers should receive useful status updates:
+
+- Booking confirmed
+- Pickup reminder
+- Trip starting
+- Vehicle assigned
+- Guide assigned
+- Pickup delayed
+- Trip started
+- Important itinerary update
+
+Use existing Click notification infrastructure.
+
+---
+
+# 33. CANCELLATION & REFUNDS
+
+Support:
+
+- Customer cancellation
+- Partner cancellation
+- Rescheduling
+- Partial refund where applicable
+- Full refund
+- Refund pending
+- Refund completed
+
+Display:
+
+- Policy
+- Reason
+- Amount
+- Status
+- Timestamp
+
+Backend must enforce cancellation policy.
+
+---
+
+# 34. TRAVEL OFFERS
+
+Support travel-specific offers.
+
+Examples:
+
+- Early bird
+- Couple offer
+- Group discount
+- Festival offer
+- Weekend offer
+- First booking
+- Seasonal offer
+- Last-minute offer
+
+Configure:
+
+- Validity
+- Destination
+- Package
+- Minimum travelers
+- Discount
+- Maximum discount
+- Usage limits
+
+---
+
+# 35. CLICK BUZZ FOR TRAVEL
+
+Travel Buzz should be a major discovery channel.
+
+Partners can publish:
+
+- New destinations
+- New packages
+- Trip photos
+- Travel videos
+- Customer-approved trip memories
+- Seasonal travel ideas
+- Offers
+- Upcoming departures
+- Destination guides
+- Behind-the-scenes
+- Travel tips
+
+Example:
+
+**"Explore Araku this weekend — 3D/2N package now available."**
+
+The post should connect directly to:
+
+**Destination → Package → Dates → Book**
+
+Do not make Buzz disconnected from booking.
+
+---
+
+# 36. CUSTOMER-APP IMAGE DISCOVERY
+
+When a travel partner uploads approved images, they should be usable across the Customer App.
+
+For example:
+
+Partner uploads:
+
+**Araku Package Gallery**
+
+The Customer App can display:
+
+- Cover image
+- Gallery
+- Itinerary images
+- Activity images
+- Destination images
+
+The Partner App must show exactly where each image is being used where practical.
+
+This gives travel partners real control over their storefront.
+
+---
+
+# 37. TRAVEL PORTFOLIO
+
+Create:
+
+**My Trips / Portfolio**
+
+Partners can showcase:
+
+- Previous trips
+- Destinations
+- Group photos
+- Landscapes
+- Activities
+- Hotels
+- Vehicles
+
+Allow captions and dates.
+
+Only publish customer/group photos when the partner has appropriate rights/consent.
+
+---
+
+# 38. REVIEWS & RATINGS
+
+Show:
+
+- Overall rating
+- Package ratings
+- Destination/trip feedback
+- Recent reviews
+- Provider responses where supported
+
+Useful categories:
+
+- Trip organization
+- Guide
+- Transport
+- Accommodation
+- Value
+- Overall experience
+
+Do not allow partners to manipulate legitimate reviews.
+
+---
+
+# 39. EARNINGS
+
+Create Travel Earnings.
+
+Show:
+
+- Package sales
+- Custom trip sales
+- Add-ons
+- Discounts
+- Refunds
+- Platform fees
+- Taxes/adjustments where applicable
+- Net earnings
+- Pending settlements
+- Completed settlements
+
+Views:
+
+- Today
+- Week
+- Month
+- Custom range
+
+---
+
+# 40. ANALYTICS
+
+Provide useful Travel analytics.
+
+### Bookings
+
+- Total bookings
+- Confirmed
+- Cancelled
+- Completed
+
+### Packages
+
+- Best-selling package
+- Lowest-selling package
+- Most popular destination
+- Average booking value
+
+### Capacity
+
+- Occupancy
+- Seats sold
+- Remaining capacity
+- Most popular departure date
+
+### Customers
+
+- New customers
+- Repeat customers
+- Group size
+
+### Marketing
+
+- Buzz engagement
+- Offer usage
+- Package conversion
+
+Never fabricate analytics.
+
+---
+
+# 41. AI TRAVEL ASSISTANT
+
+Use Click's shared AI.
+
+Partner can ask:
+
+> "Which package sold the most this month?"
+
+> "Which destinations are getting the most bookings?"
+
+> "How many seats are available for next Saturday?"
+
+> "Which package should I promote?"
+
+> "Create a Buzz post for this Goa package."
+
+> "Create a description for this destination."
+
+AI must use actual authorized backend data.
+
+Never invent availability, bookings, prices, or revenue.
+
+---
+
+# 42. AI ITINERARY ASSISTANT
+
+Allow AI to help draft itineraries.
+
+Partner enters:
+
+- Destination
+- Duration
+- Activities
+- Travel style
+
+AI can suggest a draft itinerary.
+
+But:
+
+**Partner must review and approve it before publishing.**
+
+AI must not invent confirmed hotel reservations, tickets, availability, or transport.
+
+---
+
+# 43. MEDIA + AI
+
+AI can help with:
+
+- Image captions
+- Package descriptions
+- Destination descriptions
+- Buzz copy
+- Promotional content
+- Itinerary wording
+
+Do not modify or fabricate uploaded travel photographs.
+
+Partner's original media remains the source asset.
+
+---
+
+# 44. TRAVEL DOCUMENTS
+
+Allow partners to manage:
+
+- Business documents
+- Licenses
+- Vehicle documents
+- Insurance
+- Certifications
+- Partner agreements
+
+Show:
+
+- Valid
+- Expiring soon
+- Expired
+- Pending verification
+
+Notify before expiration.
+
+---
+
+# 45. SAFETY
+
+Travel needs strong safety features.
+
+Include:
+
+- Emergency support
+- Trip support
+- Incident reporting
+- Customer safety information
+- Provider safety information
+- Emergency contact workflow
+- Trip status tracking where supported
+
+Use Click's existing Safety Center instead of creating a duplicate safety system.
+
+---
+
+# 46. SUPPORT
+
+Reuse Click Support.
+
+Categories:
+
+- Booking
+- Payment
+- Cancellation
+- Refund
+- Package
+- Hotel
+- Transport
+- Pickup
+- Traveler issue
+- Partner issue
+- Technical issue
+
+Do not create a second support backend.
+
+---
+
+# 47. CUSTOMER COMMUNICATION
+
+Provide controlled communication for:
+
+- Booking instructions
+- Pickup information
+- Trip updates
+- Schedule changes
+- Important travel notices
+
+Protect personal contact information wherever possible.
+
+---
+
+# 48. NOTIFICATIONS
+
+Partner notifications:
+
+- New booking
+- New custom request
+- Quote accepted
+- Booking cancelled
+- Payment received
+- Traveler update
+- Upcoming trip
+- Low availability
+- Offer expiring
+- New review
+- Document expiring
+- Settlement completed
+- Support update
+
+Avoid unnecessary spam.
+
+---
+
+# 49. BUSINESS OS INTEGRATION
+
+Business OS should manage:
+
+- Travel partners
+- Verification
+- Destinations
+- Packages
+- Media
+- Bookings
+- Custom requests
+- Quotes
+- Hotels/stays
+- Transport
+- Activities
+- Offers
+- Buzz
+- Reviews
+- Earnings
+- Settlements
+- Complaints
+- Performance
+- Documents
+
+Partner App:
+
+**Run the travel business**
+
+Business OS:
+
+**Manage the Click travel ecosystem**
+
+---
+
+# 50. CUSTOMER APP INTEGRATION
+
+Complete experience:
+
+### Customer
+
+Discover → Destination → Package → Gallery → Itinerary → Dates → Travelers → Add-ons → Checkout → Booking → Trip Information → Travel → Review
+
+### Partner
+
+Create → Publish → Receive Booking → Prepare → Manage Travelers → Operate Trip → Complete → Settlement
+
+### Business OS
+
+Manage → Monitor → Verify → Support → Analyze → Control
+
+All must use the same authoritative Click backend.
+
+---
+
+# 51. SEARCH & DISCOVERY
+
+Customer discovery should support:
+
+- Destination
+- Package
+- Travel dates
+- Price
+- Duration
+- Travel category
+- Activities
+- Rating
+- Offers
+- Location
+
+Examples:
+
+**Weekend trips**
+
+**Araku packages**
+
+**Goa trips**
+
+**Pilgrimage tours**
+
+**Adventure trips**
+
+**Family holidays**
+
+---
+
+# 52. LOCATION
+
+Support:
+
+- Destination coordinates
+- Pickup points
+- Meeting points
+- Hotel locations
+- Activity locations
+
+Where supported, customers should be able to view the destination on a map and navigate to pickup/meeting locations.
+
+---
+
+# 53. RESPONSIVE DESIGN
+
+Support:
+
+- Mobile
+- Tablet
+- Desktop
+
+Mobile priority:
+
+- Bookings
+- Upcoming trips
+- Traveler list
+- Notifications
+- Quick actions
+- Trip status
+
+Desktop priority:
+
+- Package builder
+- Itinerary builder
+- Media management
+- Booking management
+- Analytics
+- Business management
+
+---
+
+# 54. NAVIGATION
+
+Recommended:
+
+**Home**
+**Trips**
+**Packages**
+**Bookings**
+**Media**
+**Buzz**
+**Earnings**
+**More**
+
+Inside More:
+
+- Destinations
+- Custom Requests
+- Quotes
+- Offers
+- Reviews
+- Vehicles
+- Activities
+- Documents
+- Analytics
+- Staff
+- Support
+- Settings
+
+If the existing Click Partner navigation differs, extend it rather than replacing it.
+
+---
+
+# 55. TRAVEL-SPECIFIC DIFFERENTIATION
+
+Do NOT make Travel mode look like Hotel mode or Services mode.
+
+Travel is:
+
+**Destination → Package → Itinerary → Availability → Travelers → Booking → Preparation → Trip → Completion**
+
+Hotel is:
+
+**Property → Room → Availability → Reservation → Check-in → Stay → Checkout**
+
+Services is:
+
+**Service → Availability → Booking → Provider → Job → Completion**
+
+These distinctions must exist in the UX and backend.
+
+---
+
+# 56. FUTURE-READY ARCHITECTURE
+
+Prepare for:
+
+- Multi-day trips
+- Multi-destination trips
+- Group tours
+- Private tours
+- Custom itineraries
+- Dynamic packages
+- Travel memberships
+- Loyalty
+- Travel credits
+- Corporate travel
+- School/college trips
+- Pilgrimage groups
+- International travel
+- Flight integration
+- Train integration
+- Hotel integration
+- Vehicle fleets
+- Tour guides
+- Travel insurance integration
+- Visa-related partner services where legally appropriate
+- Travel marketplace capabilities
+
+Do not implement unnecessary complexity immediately, but do not block future expansion.
+
+---
+
+# 57. DATA MODEL
+
+Reuse existing Click models where possible.
+
+Conceptually support:
+
+- Partner
+- TravelBusiness
+- Destination
+- DestinationMedia
+- TravelPackage
+- PackageMedia
+- Itinerary
+- ItineraryItem
+- Departure
+- Capacity
+- Booking
+- Traveler
+- AddOn
+- CustomTravelRequest
+- Quote
+- Transport
+- Activity
+- Accommodation
+- PickupPoint
+- Trip
+- TripStaff
+- TripCheckIn
+- Offer
+- BuzzPost
+- Review
+- Payment
+- Refund
+- Settlement
+- Document
+- Notification
+- AuditLog
+
+Do not create duplicate models if equivalent shared models already exist.
+
+---
+
+# 58. REAL DATA ONLY
+
+Do not use fake production:
+
+- bookings
+- travelers
+- revenue
+- availability
+- packages
+- reviews
+- trip statistics
+
+If seed data is needed:
+
+- isolate it as development/test data
+- clearly identify it
+- make it removable
+- never mix it with production
+
+Production must support proper empty states.
+
+---
+
+# 59. SECURITY & DATA ISOLATION
+
+Travel partners must never access another partner's:
+
+- Packages
+- Customers
+- Travelers
+- Bookings
+- Quotes
+- Earnings
+- Media
+- Documents
+- Staff
+- Private business information
+
+Enforce authorization at backend/database/API level.
+
+Do not rely only on frontend route protection.
+
+Traveler information must be handled securely.
+
+---
+
+# 60. ERROR & NETWORK HANDLING
+
+Every important action must support:
+
+- Loading
+- Success
+- Error
+- Empty state
+- Retry
+- Upload progress
+- Upload failure
+- Network failure
+- Expired session
+- Duplicate booking prevention
+
+Do not mark bookings or trips as confirmed until the backend confirms them.
+
+---
+
+# 61. PERFORMANCE
+
+Travel businesses can have large media libraries and many bookings.
+
+Use:
+
+- Pagination
+- Image thumbnails
+- Lazy loading
+- Image compression
+- Efficient media delivery
+- Search
+- Filtering
+- Caching where appropriate
+- Efficient APIs
+
+Do not load every image in original resolution on every page.
+
+---
+
+# 62. TEST THE COMPLETE FLOW
+
+### Partner
+
+Login → Select Travel → Onboarding → Verification → Create Destination → Upload Images → Create Package → Build Itinerary → Set Dates → Set Capacity → Publish → Receive Booking → Manage Travelers → Operate Trip → Complete → Settlement.
+
+### Customer
+
+Discover → Destination → Gallery → Package → Itinerary → Date → Travelers → Add-ons → Checkout → Payment → Booking → Trip Information → Review.
+
+### Custom Trip
+
+Customer Request → Partner Receives → Builds Quote → Customer Accepts → Booking → Trip.
+
+### Media
+
+Upload → Process → Approve → Display in Customer App.
+
+Test:
+
+- Failed uploads
+- Large images
+- Video upload
+- Duplicate bookings
+- Capacity limits
+- Cancellation
+- Refund
+- Rescheduling
+- Network failure
+- Unauthorized access
+- Cross-partner data access
+
+---
+
+# 63. IMPORTANT IMPLEMENTATION RULES
+
+DO NOT:
+
+- rebuild Click architecture
+- duplicate authentication
+- duplicate booking APIs
+- duplicate media storage
+- duplicate payment systems
+- use random stock/AI images as production travel assets
+- fabricate package availability
+- fabricate bookings
+- fabricate revenue
+- allow overbooking
+- expose private traveler data
+- allow cross-partner data access
+- publish unapproved media where moderation is required
+
+DO:
+
+- reuse Click's existing architecture
+- use Firebase OTP
+- connect Firebase UID to Click backend partner identity
+- use Click backend as source of truth
+- provide real image/video uploads
+- optimize uploaded media
+- support media galleries
+- support destination and package galleries
+- support itinerary images
+- support custom trip requests
+- support quote-based travel
+- support real availability
+- connect Customer App
+- connect Hotel/Driver/Services infrastructure where appropriate
+- connect Business OS
+- maintain responsive design
+- handle errors and upload failures correctly
+- test complete travel workflows
+
+---
+
+# 64. DEFINITION OF DONE
+
+Travel mode is complete only when:
+
+- Onboarding works
+- Verification works
+- Travel profile works
+- Destination management works
+- Image upload works
+- Video upload works
+- Media gallery works
+- Media approval works where required
+- Package creation works
+- Package gallery works
+- Itinerary builder works
+- Package pricing works
+- Availability works
+- Capacity management works
+- Booking works
+- Traveler management works
+- Custom trip requests work
+- Quote workflow works
+- Add-ons work
+- Pickup points work
+- Trip management works
+- Check-in works where enabled
+- Cancellation works
+- Refunds work
+- Offers work
+- Buzz works
+- Reviews work
+- Earnings work
+- Analytics work
+- Notifications work
+- Safety features work
+- Business OS integration works
+- Customer App integration works
+- Backend authorization works
+- Partner data isolation works
+- Overbooking is prevented
+- Media is optimized
+- Responsive layouts work
+- Loading/error/empty states work
+- No critical console/API/database errors remain.
+
+---
+
+# 65. FINAL IMPLEMENTATION REPORT
+
+After implementation, report:
+
+1. What existing architecture was inspected.
+2. What systems were reused.
+3. What files/components were changed.
+4. What backend APIs were added/extended.
+5. What database models/migrations were added/extended.
+6. What Travel pages were created.
+7. What media upload system was implemented.
+8. What Customer App integration was implemented.
+9. What Hotel/Driver/Services integrations were implemented.
+10. What Business OS integration was implemented.
+11. What security/authorization was implemented.
+12. What tests were performed.
+13. Any remaining issues.
+14. Exact commands required to run and test the application.
+
+Do not claim functionality is complete if it is only visually mocked.
+
+Build the **complete functional Travel Partner Mode**, not an MVP and not a collection of static pages.

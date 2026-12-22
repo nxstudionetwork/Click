@@ -1,0 +1,1896 @@
+You are working on the Click. Customer App.
+
+Implement the **Hotels** feature as a complete, production-quality hotel/accommodation marketplace.
+
+IMPORTANT:
+This is NOT a generic booking page.
+This is NOT the Travel page.
+This is NOT the Shows page.
+Hotels must be its own complete Click. experience focused specifically on finding, comparing, selecting and booking accommodation.
+
+Before changing anything:
+1. Inspect the existing Click. Customer App.
+2. Inspect routing, shared components, global header, bottom navigation, active-location system, authentication, API layer, database models, backend, feature registry, Explore, Profile, Addresses, Payments, Bookings, Notifications, Wishlist and existing booking/order architecture.
+3. Reuse existing architecture and components wherever appropriate.
+4. Do NOT create duplicate headers, navigation systems, address systems, payment systems, wishlist systems, booking systems or APIs.
+5. If Hotels already partially exists, improve and complete it rather than rebuilding it unnecessarily.
+6. Preserve all working Click. features.
+7. Follow the existing React + TypeScript frontend, Django + DRF backend, PostgreSQL database and Firebase authentication architecture.
+8. Do not introduce Google Cloud, Gemini, Google AI, Google Cloud hosting or unrelated Google services.
+9. Firebase Phone Authentication is allowed because it is already part of Click.'s authentication architecture.
+
+==================================================
+1. CLICK. HOTELS — PRODUCT DEFINITION
+==================================================
+
+Hotels means:
+
+"Find a place. Compare it. Book it. Stay with confidence."
+
+Customers should be able to:
+
+- Search destinations
+- Select check-in/check-out dates
+- Select guests and rooms
+- Discover hotels and other supported accommodations
+- Compare properties
+- Filter and sort results
+- View property details
+- View real property photos
+- View rooms
+- Compare room options
+- Check amenities
+- Check policies
+- Check cancellation conditions
+- Check meal inclusion
+- Check payment options
+- View taxes/fees where supported
+- Select a room
+- Enter guest details
+- Apply valid offers
+- Pay through Click. Payments
+- Receive booking confirmation
+- Access booking details
+- Manage/cancel bookings where policy allows
+- Receive notifications
+- Review the stay after legitimate completion
+
+Hotels must feel like a complete accommodation marketplace.
+
+==================================================
+2. IMPORTANT DIFFERENCE FROM TRAVEL
+==================================================
+
+Do NOT combine Hotels with Travel.
+
+Travel:
+- buses
+- trains
+- flights
+- long-distance transportation
+
+Hotels:
+- accommodation
+- hotel rooms
+- resorts
+- apartments
+- villas
+- hostels
+- homestays
+- supported alternative stays
+
+A customer can eventually combine Travel + Hotels into a trip, but they remain separate Click. features.
+
+For example:
+
+Travel:
+"How do I get to Hyderabad?"
+
+Hotels:
+"Where should I stay in Hyderabad?"
+
+Do not merge their primary pages.
+
+==================================================
+3. VISUAL IDENTITY
+==================================================
+
+Hotels must look noticeably different from:
+
+- Home
+- Ride
+- Food
+- Shop
+- Parcel
+- Services
+- Events
+- Shows
+
+Create a premium hospitality/travel visual identity.
+
+Use:
+
+- deep graphite
+- charcoal
+- dark slate
+- warm ivory
+- muted gold/champagne
+- subtle emerald or teal accents
+- premium photography
+- large destination/property imagery
+- elegant typography
+- soft glass surfaces
+- subtle gradients
+- sophisticated shadows
+- refined cards
+- smooth transitions
+
+Do NOT make the page look like a generic e-commerce grid.
+
+The visual language should communicate:
+
+TRAVEL
++
+COMFORT
++
+TRUST
++
+PREMIUM STAY
+
+Use real supplied/licensed hotel/property images where available.
+
+Do NOT generate fake AI hotel photos.
+
+Do NOT use random internet images without appropriate licensing/integration.
+
+If development seed data is necessary, clearly isolate it from production data and use appropriate development assets.
+
+==================================================
+4. GLOBAL CLICK. EXPERIENCE
+==================================================
+
+Reuse the existing Click. global header.
+
+Do NOT create another global header.
+
+The header must remain consistent with the latest Click. architecture.
+
+Do NOT place the selected location permanently inside the global header.
+
+Hotels should use the existing active app location only where relevant.
+
+Hotel search destination is NOT necessarily the customer's current location.
+
+For example:
+
+Customer is in Vijayawada
+→ searches Hyderabad
+→ Hotels shows Hyderabad properties.
+
+Therefore:
+
+CURRENT LOCATION
+and
+HOTEL SEARCH DESTINATION
+
+must remain separate concepts.
+
+Do not incorrectly force the Home active location into the hotel destination field.
+
+Keep:
+
+Home | Ride | Food | Shop | Explore
+
+as the global bottom navigation where the existing architecture requires it.
+
+Keep the persistent Click. Buzz access if already implemented.
+
+==================================================
+5. HOTELS LANDING PAGE
+==================================================
+
+Create a distinctive Hotels landing page.
+
+Top:
+
+Hotels
+
+"Stay somewhere you'll love."
+
+Below it, create the main hotel search panel.
+
+The search panel should be the visual centerpiece.
+
+It should contain:
+
+DESTINATION
+
+Example:
+
+"Where do you want to stay?"
+
+Allow:
+
+- city
+- area
+- landmark
+- airport
+- destination
+- supported location search
+
+Do not use fake autocomplete results.
+
+Use the existing location/search architecture where available.
+
+CHECK-IN
+
+Date selector.
+
+CHECK-OUT
+
+Date selector.
+
+GUESTS & ROOMS
+
+Allow:
+
+Adults
+Children
+Rooms
+
+The interface should clearly show:
+
+2 Adults · 1 Room
+
+or equivalent.
+
+Add a prominent:
+
+SEARCH HOTELS
+
+button.
+
+The search panel should feel premium and easy to use.
+
+==================================================
+6. SMART DESTINATION DISCOVERY
+==================================================
+
+Below the main search area, add destination discovery.
+
+Examples:
+
+- Popular destinations
+- Weekend stays
+- Beach escapes
+- City stays
+- Family getaways
+- Business stays
+- Luxury stays
+- Budget stays
+- Nature retreats
+
+These must be data-driven.
+
+Do not hardcode fake production claims.
+
+If development data is required, use clearly isolated seed data.
+
+Use real supplied/licensed destination imagery.
+
+==================================================
+7. SEARCH RESULTS
+==================================================
+
+After searching, create a dedicated hotel results experience.
+
+Do NOT simply reload the landing page.
+
+The result page should clearly display:
+
+Destination
+
+Dates
+
+Guests
+
+Rooms
+
+Search/edit controls
+
+Then:
+
+"Hotels in Hyderabad"
+
+or the appropriate destination.
+
+Display:
+
+- number of available results when real
+- property cards
+- filters
+- sorting
+- pagination/infinite loading
+- loading states
+- empty state
+- error state
+
+Hotel result cards should be visually strong.
+
+Each property card can include:
+
+- large property image
+- hotel name
+- property type
+- star rating where legitimate
+- guest review score
+- review count
+- location
+- distance from relevant destination point when real
+- key amenities
+- room availability summary
+- cancellation badge if applicable
+- breakfast badge if applicable
+- payment flexibility if applicable
+- offer badge if legitimate
+- price per night
+- total stay price where available
+- taxes/fees indicator
+- primary CTA
+
+Example:
+
+"The Grand Click"
+4.6 ★
+Excellent
+1,284 reviews
+
+3.2 km from city centre
+
+Free Wi-Fi
+Breakfast available
+Pool
+Parking
+
+₹4,999/night
+₹11,997 total
+
+Free cancellation until...
+
+VIEW ROOMS
+
+Do not fabricate actual hotel availability, ratings, prices or policies in production.
+
+==================================================
+8. FILTERS
+==================================================
+
+Hotels needs serious filtering.
+
+Implement filters based on real backend data.
+
+Include where supported:
+
+Price range
+
+Property type:
+- Hotel
+- Resort
+- Apartment
+- Villa
+- Hostel
+- Homestay
+- Guest house
+- Other supported types
+
+Star rating:
+
+- 1 star
+- 2 star
+- 3 star
+- 4 star
+- 5 star
+
+Guest rating:
+
+- Excellent
+- Very good
+- Good
+- etc., based on actual rating model
+
+Amenities:
+
+- Wi-Fi
+- Parking
+- Swimming pool
+- Air conditioning
+- Restaurant
+- Room service
+- Gym
+- Spa
+- Breakfast
+- Pet friendly
+- Family friendly
+- Accessibility
+- Airport transfer
+- Laundry
+- Other real amenities
+
+Room preferences:
+
+- Single
+- Double
+- Twin
+- Family
+- Suite
+- other supported room types
+
+Booking flexibility:
+
+- Free cancellation
+- Pay at property
+- Pay now
+- refundable
+- non-refundable
+
+Location:
+
+- city centre
+- airport
+- landmark
+- neighbourhood
+- beach
+- station
+- other relevant locations
+
+Do not display filters that the backend cannot actually support.
+
+The frontend filter state must map correctly to backend/API query parameters.
+
+==================================================
+9. SORTING
+==================================================
+
+Provide legitimate sorting:
+
+- Recommended
+- Price: Low to High
+- Price: High to Low
+- Guest Rating
+- Distance
+- Star Rating
+- Best Value
+
+Do not claim a ranking algorithm that does not exist.
+
+Recommended sorting should be backed by a real ranking/recommendation strategy.
+
+==================================================
+10. HOTEL DETAIL PAGE
+==================================================
+
+Clicking a hotel must open a complete property detail page.
+
+This should be one of the most polished pages in the Hotels experience.
+
+Top:
+
+Large photo gallery.
+
+Allow:
+
+- hero image
+- gallery
+- fullscreen image viewing
+- image categories if available
+
+Then:
+
+Hotel name
+
+Property type
+
+Star rating
+
+Guest rating
+
+Review count
+
+Location
+
+Map/location preview if legitimate
+
+Actions:
+
+- Wishlist
+- Share
+- View map
+
+Do not implement fake map/tracking behavior.
+
+==================================================
+11. PROPERTY OVERVIEW
+==================================================
+
+Show:
+
+- description
+- highlights
+- amenities
+- facilities
+- location
+- nearby places
+- property policies
+- check-in/check-out
+- languages
+- accessibility
+- parking
+- breakfast
+- cancellation policies
+- payment options
+
+Only show information actually stored/returned by backend data.
+
+Do not invent hotel facilities.
+
+==================================================
+12. ROOM SELECTION
+==================================================
+
+This is critical.
+
+The hotel page must allow customers to select a specific room/product.
+
+Do NOT allow:
+
+Hotel → directly fake booking.
+
+Correct flow:
+
+HOTEL
+→ VIEW ROOMS
+→ ROOM OPTIONS
+→ SELECT ROOM
+→ GUEST DETAILS
+→ REVIEW
+→ PAYMENT
+→ CONFIRMATION
+
+Each room option should display:
+
+Room name
+
+Example:
+
+Deluxe King Room
+
+Room photos
+
+Bed configuration
+
+Maximum occupancy
+
+Room size
+
+Amenities
+
+Meal plan
+
+Breakfast included/not included
+
+Cancellation policy
+
+Payment policy
+
+Available rooms if real
+
+Price per night
+
+Total stay price
+
+Taxes/fees
+
+Final price
+
+Booking conditions
+
+CTA:
+
+SELECT ROOM
+
+Room selection must be inventory-aware.
+
+Do not allow booking unavailable inventory.
+
+==================================================
+13. ROOM COMPARISON
+==================================================
+
+Add a premium room comparison experience where useful.
+
+For example:
+
+Deluxe King
+vs
+Premium King
+vs
+Executive Suite
+
+Compare:
+
+- price
+- room size
+- bed
+- guests
+- breakfast
+- cancellation
+- amenities
+- payment conditions
+
+Make this extremely easy to understand.
+
+Take inspiration from modern accommodation platforms, but do not clone their UI.
+
+==================================================
+14. HOTEL AI / BUDDY INTEGRATION
+==================================================
+
+Buddy should work inside Hotels.
+
+Example:
+
+"Find me a hotel in Hyderabad for 2 adults under ₹5,000 per night."
+
+Buddy should convert this into a structured search.
+
+Another example:
+
+"Find me a family hotel with breakfast and free cancellation."
+
+Buddy should apply legitimate filters.
+
+Another:
+
+"Which room is better for 2 adults and a child?"
+
+Buddy can explain room differences using actual hotel data.
+
+Important:
+
+Buddy must NOT invent:
+
+- hotels
+- prices
+- room availability
+- ratings
+- policies
+- amenities
+- cancellation terms
+
+Buddy must use the actual Hotels API/data layer.
+
+Booking still requires proper customer confirmation.
+
+Payment must never happen silently.
+
+==================================================
+15. HOTEL MAP / LOCATION EXPERIENCE
+==================================================
+
+Where mapping is implemented, provide a useful map experience.
+
+Show hotel locations.
+
+Allow users to understand:
+
+- distance from destination centre
+- nearby landmarks
+- airport proximity
+- station proximity
+- nearby attractions
+
+Do not claim exact travel time unless a legitimate routing/data source provides it.
+
+Map should support the hotel discovery experience without taking over the entire page.
+
+==================================================
+16. REVIEWS
+==================================================
+
+Reviews must be trustworthy.
+
+Only allow reviews from legitimate completed stays where the booking architecture supports verified reviews.
+
+Display:
+
+- overall rating
+- cleanliness
+- location
+- comfort
+- facilities
+- staff/service
+- value
+- review count
+- written reviews
+- photo reviews if implemented
+
+Allow sorting:
+
+- Most relevant
+- Most recent
+- Highest rated
+- Lowest rated
+
+Do not create fake reviews.
+
+Development seed reviews must remain development-only.
+
+==================================================
+17. WISHLIST
+==================================================
+
+Integrate with the existing Click. Wishlist architecture.
+
+Customer can:
+
+- save hotel
+- remove hotel
+- view saved hotels
+
+Do NOT create a separate hotel wishlist database if a shared Wishlist system already exists.
+
+Hotel Wishlist must be connected to the authenticated customer.
+
+==================================================
+18. OFFERS
+==================================================
+
+Support legitimate hotel offers.
+
+Examples:
+
+- Early booking
+- Last-minute deal
+- Weekend offer
+- Member price
+- Coupon
+- Breakfast included
+- Free cancellation
+- Limited-time promotion
+
+Offers must come from actual backend data.
+
+Never show a fake discount as a production offer.
+
+Discount calculation must be server-validated.
+
+==================================================
+19. BOOKING FLOW
+==================================================
+
+Implement the complete flow:
+
+SEARCH
+→ HOTEL
+→ ROOM
+→ GUEST DETAILS
+→ REVIEW BOOKING
+→ PAYMENT
+→ CONFIRMATION
+
+Guest details:
+
+Primary guest:
+
+- full name
+- email
+- phone
+- required identity fields if legitimately required by property/jurisdiction
+
+Additional guests if required.
+
+Do not collect unnecessary sensitive information.
+
+==================================================
+20. REVIEW BOOKING PAGE
+==================================================
+
+Before payment show:
+
+Property
+
+Room
+
+Check-in
+
+Check-out
+
+Number of nights
+
+Guests
+
+Rooms
+
+Meal plan
+
+Cancellation policy
+
+Payment policy
+
+Room price
+
+Taxes
+
+Fees
+
+Discount
+
+Total
+
+Payment method
+
+Important property conditions
+
+Then:
+
+CONFIRM & PAY
+
+The customer must clearly understand what they are paying for.
+
+No hidden UI pricing.
+
+==================================================
+21. PAYMENTS
+==================================================
+
+Reuse the existing Click. Payments architecture.
+
+Do NOT build a second payment system.
+
+Support only payment methods actually implemented.
+
+Payment flow must use:
+
+Customer
+→ Django backend
+→ legitimate payment provider
+→ verified payment result
+→ hotel booking confirmation
+
+Never trust frontend payment success.
+
+Use:
+
+- idempotency
+- payment intent/reference
+- server-side verification
+- webhook verification
+- duplicate-payment protection
+- failed payment handling
+- pending payment handling
+- refund handling
+
+Do not store raw card numbers or CVV in PostgreSQL.
+
+==================================================
+22. BOOKING CONFIRMATION
+==================================================
+
+After successful booking show a premium confirmation page.
+
+Display:
+
+"Hotel booked successfully"
+
+Booking ID
+
+Hotel name
+
+Room
+
+Guest
+
+Check-in
+
+Check-out
+
+Number of nights
+
+Payment status
+
+Total paid
+
+Cancellation policy
+
+Property address
+
+Contact/support options where legitimately available
+
+Actions:
+
+VIEW BOOKING
+
+ADD TO TRIP
+
+SHARE
+
+GET DIRECTIONS
+
+CONTACT SUPPORT
+
+The booking must be persisted in PostgreSQL.
+
+==================================================
+23. HOTEL BOOKING DETAILS
+==================================================
+
+Create a complete booking details page.
+
+Display:
+
+- Booking ID
+- Hotel
+- Room
+- Guest details
+- Dates
+- Nights
+- Payment
+- Amount
+- Status
+- Cancellation policy
+- Check-in information
+- Booking timeline
+- confirmation/reference number
+- documents/receipt where applicable
+
+Actions:
+
+- View receipt
+- Cancel if allowed
+- Contact support
+- Get directions
+- View property
+- Rebook where supported
+
+==================================================
+24. BOOKING STATUS
+==================================================
+
+Use legitimate statuses.
+
+For example:
+
+Pending Payment
+
+Payment Processing
+
+Confirmed
+
+Modification Requested
+
+Modification Confirmed
+
+Cancellation Requested
+
+Cancelled
+
+Refund Pending
+
+Refunded
+
+Completed
+
+Failed
+
+Do not create statuses that are unsupported by backend logic.
+
+==================================================
+25. CANCELLATION / MODIFICATION
+==================================================
+
+Implement policy-aware cancellation.
+
+The system must calculate eligibility from actual booking/property policy.
+
+Do NOT simply display:
+
+"CANCEL"
+
+for every booking.
+
+If cancellation is allowed:
+
+show:
+
+- deadline
+- cancellation fee
+- refund amount
+- refund method
+- refund timeline if supported
+
+If modification is supported:
+
+allow supported changes such as:
+
+- dates
+- guests
+- room
+
+Otherwise clearly explain that modification requires cancellation/rebooking or support.
+
+Never promise a refund that the backend/payment provider has not confirmed.
+
+==================================================
+26. HOTEL BOOKINGS HUB
+==================================================
+
+Integrate Hotels with the existing Click. Bookings feature.
+
+Bookings should contain hotel reservations alongside:
+
+- Travel
+- Shows
+- Events
+- Services
+- other supported bookable features
+
+Do not create a separate isolated hotel booking history.
+
+The Hotels booking record must be identifiable by type.
+
+Example:
+
+Booking
+→ Type: HOTEL
+
+==================================================
+27. TRIP CONNECTION
+==================================================
+
+Add a useful future-ready connection between:
+
+Travel
++
+Hotels
++
+Shows
++
+Events
+
+For example:
+
+Trip to Hyderabad
+
+Travel:
+Train
+
+Stay:
+Hotel
+
+Entertainment:
+Shows
+
+Event:
+Conference
+
+Do not force this into the first version if the architecture is not ready, but structure the hotel booking data so it can later connect to a Click. Trip/Itinerary system.
+
+==================================================
+28. NOTIFICATIONS
+==================================================
+
+Integrate with existing Click. Notifications.
+
+Examples:
+
+Hotel booking confirmed
+
+Payment successful
+
+Payment failed
+
+Upcoming check-in
+
+Check-in reminder
+
+Cancellation confirmed
+
+Refund initiated
+
+Refund completed
+
+Booking modification
+
+Important property update
+
+Do not create a second notification system.
+
+==================================================
+29. PROFILE / CUSTOMER DATA
+==================================================
+
+Use the existing authenticated customer.
+
+Firebase UID
+→ Django authentication
+→ PostgreSQL customer
+
+Do not trust a customer ID supplied by the frontend.
+
+Backend must resolve ownership from authenticated identity.
+
+Hotel bookings must belong to the authenticated customer.
+
+Customer must never be able to access another customer's reservation.
+
+==================================================
+30. DATA MODEL
+==================================================
+
+Inspect the existing database before creating models.
+
+Reuse existing entities where appropriate.
+
+Conceptually, Hotels may require:
+
+HotelProperty
+
+HotelPropertyType
+
+HotelLocation
+
+HotelAmenity
+
+HotelRoom
+
+HotelRoomAmenity
+
+HotelRoomInventory
+
+HotelRatePlan
+
+HotelMealPlan
+
+HotelCancellationPolicy
+
+HotelAvailability
+
+HotelPrice
+
+HotelOffer
+
+HotelReview
+
+HotelReviewCategory
+
+HotelImage
+
+HotelBooking
+
+HotelBookingGuest
+
+HotelBookingRoom
+
+HotelBookingStatusEvent
+
+HotelPaymentReference
+
+HotelCancellation
+
+HotelRefund
+
+HotelSupportTicket
+
+WishlistItem
+
+Notification
+
+But DO NOT blindly create all these models.
+
+First inspect the existing schema.
+
+Reuse shared:
+
+User
+
+Customer
+
+Address
+
+Payment
+
+Transaction
+
+Refund
+
+Wishlist
+
+Notification
+
+Support
+
+Booking
+
+Review
+
+Offer
+
+Media/File
+
+Audit
+
+where appropriate.
+
+Use PostgreSQL relational structure.
+
+Use JSONB only where genuinely useful.
+
+==================================================
+31. API ARCHITECTURE
+==================================================
+
+Create clean Django REST APIs.
+
+Examples conceptually:
+
+GET /api/hotels/search
+
+GET /api/hotels/{id}
+
+GET /api/hotels/{id}/rooms
+
+GET /api/hotels/{id}/availability
+
+GET /api/hotels/{id}/reviews
+
+GET /api/hotels/{id}/offers
+
+POST /api/hotel-bookings
+
+GET /api/hotel-bookings
+
+GET /api/hotel-bookings/{id}
+
+POST /api/hotel-bookings/{id}/cancel
+
+POST /api/hotel-bookings/{id}/modify
+
+POST /api/hotel-bookings/{id}/review
+
+POST /api/hotels/{id}/wishlist
+
+DELETE /api/hotels/{id}/wishlist
+
+Use the project's existing API naming/versioning conventions instead if they already exist.
+
+Centralize API configuration.
+
+Do not create duplicate API clients.
+
+==================================================
+32. SEARCH PERFORMANCE
+==================================================
+
+Hotel search can become large.
+
+Implement:
+
+- pagination
+- efficient queries
+- indexes
+- server-side filtering
+- server-side sorting
+- caching where appropriate
+- debounced search
+- lazy image loading
+- optimized images
+- efficient room availability queries
+
+Do not load every hotel and every room into the browser.
+
+==================================================
+33. REAL DATA VS DEVELOPMENT DATA
+==================================================
+
+Production:
+
+Never invent:
+
+- hotels
+- prices
+- rooms
+- ratings
+- availability
+- policies
+- reviews
+- offers
+
+If real hotel inventory integration is not yet available:
+
+create a clean provider/inventory abstraction.
+
+For development only:
+
+seed realistic test properties.
+
+Use approximately 20 development records where useful to validate:
+
+- search
+- filtering
+- sorting
+- property detail
+- room selection
+- booking
+- reviews
+- wishlist
+- offers
+- empty states
+
+Mark seed data internally as development data.
+
+Never show:
+
+"Mock Data"
+
+"Development Build"
+
+"API Demo"
+
+to normal customers.
+
+==================================================
+34. PARTNER APP CONNECTION
+==================================================
+
+Hotels must be designed to eventually connect to the Click. Partner App.
+
+Hotel partners should eventually be able to manage:
+
+- property profile
+- property photos
+- room types
+- room inventory
+- prices
+- availability
+- amenities
+- meal plans
+- cancellation policies
+- offers
+- bookings
+- guest information allowed by policy
+- check-in/check-out status
+- reviews
+- payouts
+- analytics
+
+Do not build a fake partner system inside the customer app.
+
+Create proper backend boundaries so Partner App can use the same hotel domain.
+
+==================================================
+35. BUSINESS OS CONNECTION
+==================================================
+
+Business OS should eventually manage:
+
+- hotel partners
+- property verification
+- property approval
+- room inventory
+- commissions
+- offers
+- booking monitoring
+- refunds
+- disputes
+- support
+- fraud/risk
+- analytics
+- payouts
+- audit logs
+
+Hotels must therefore be designed as a real marketplace domain, not just frontend screens.
+
+==================================================
+36. BUDDY HOTEL ACTIONS
+==================================================
+
+Buddy should support requests such as:
+
+"Find hotels in Hyderabad."
+
+"Find a hotel under ₹4,000."
+
+"Find a 4-star hotel near the airport."
+
+"Find a family hotel with breakfast."
+
+"Show hotels with free cancellation."
+
+"Compare these hotels."
+
+"Which room is better?"
+
+"Show my hotel bookings."
+
+"How much did I pay for my hotel?"
+
+"Cancel my hotel booking."
+
+For destructive/financial actions:
+
+require confirmation.
+
+Never silently book or pay.
+
+==================================================
+37. HOTEL-SPECIFIC SMART FEATURES
+==================================================
+
+Add useful Click. differentiators.
+
+### Stay Match
+
+Allow customers to specify:
+
+- budget
+- purpose
+- family/couple/solo/business
+- preferred area
+- amenities
+- breakfast
+- cancellation preference
+- rating
+- property type
+
+Then rank actual matching properties.
+
+### Compare Stays
+
+Allow 2–4 properties to be compared.
+
+### Smart Room Choice
+
+Help users understand room differences using actual room data.
+
+### Stay Highlights
+
+Show:
+
+"Best for families"
+
+"Best value"
+
+"Best location"
+
+"Best for business"
+
+only when backed by legitimate scoring/data.
+
+Do not fabricate these labels.
+
+### Flexible Stay
+
+Surface properties with:
+
+- free cancellation
+- pay later/pay at property
+- flexible dates
+
+when actually available.
+
+### Nearby
+
+Show relevant nearby attractions/landmarks only when legitimate location data exists.
+
+==================================================
+38. RESPONSIVE DESIGN
+==================================================
+
+Must work correctly on:
+
+320px mobile
+
+360px
+
+390px
+
+430px
+
+tablet
+
+laptop
+
+desktop
+
+large screens
+
+Mobile must NOT simply be a compressed desktop page.
+
+Hotel search should become a mobile-friendly stacked interface.
+
+Filters should become a bottom sheet/drawer on mobile.
+
+Room comparison should remain usable on small screens.
+
+Photo gallery must work on touch.
+
+No horizontal overflow.
+
+No clipped buttons.
+
+No text outside the viewport.
+
+==================================================
+39. LOADING / EMPTY / ERROR STATES
+==================================================
+
+Implement polished states for:
+
+Searching hotels
+
+Loading properties
+
+Loading rooms
+
+Loading reviews
+
+No hotels found
+
+No rooms available
+
+Price changed
+
+Room became unavailable
+
+Payment failed
+
+Booking failed
+
+Network error
+
+Booking pending
+
+Cancellation pending
+
+Refund pending
+
+No reviews
+
+No wishlist hotels
+
+No bookings
+
+Do not leave blank screens.
+
+Provide retry/recovery actions.
+
+==================================================
+40. ACCESSIBILITY
+==================================================
+
+Implement:
+
+- semantic buttons
+- keyboard navigation
+- accessible labels
+- focus states
+- adequate contrast
+- screen-reader-friendly controls
+- reduced motion
+- touch-friendly controls
+- proper form validation
+- meaningful error messages
+
+==================================================
+41. SECURITY
+==================================================
+
+Implement:
+
+- authenticated API access
+- ownership enforcement
+- authorization
+- server-side validation
+- rate limiting where appropriate
+- secure payment verification
+- webhook verification
+- idempotency
+- CSRF protection where applicable
+- secure file/image handling
+- input sanitization
+- audit logging for important booking/payment actions
+
+Never expose secrets in frontend code.
+
+==================================================
+42. TESTING
+==================================================
+
+Test the complete customer journey.
+
+TEST 1:
+
+Open Hotels
+
+→ enter destination
+
+→ select dates
+
+→ select guests
+
+→ search
+
+→ results
+
+→ filter
+
+→ sort
+
+→ open hotel
+
+→ view photos
+
+→ view amenities
+
+→ view rooms
+
+→ select room
+
+→ enter guest details
+
+→ review price
+
+→ payment
+
+→ booking confirmation
+
+→ booking details
+
+TEST 2:
+
+Search
+
+→ no results
+
+→ empty state
+
+→ change filters
+
+→ results
+
+TEST 3:
+
+Select room
+
+→ room becomes unavailable
+
+→ show correct error
+
+→ allow reselection
+
+TEST 4:
+
+Payment fails
+
+→ booking does not falsely become confirmed
+
+→ retry payment
+
+TEST 5:
+
+Payment succeeds
+
+→ server verifies payment
+
+→ booking confirmed
+
+TEST 6:
+
+Existing booking
+
+→ open Bookings
+
+→ Hotel booking
+
+→ view details
+
+→ cancellation if eligible
+
+→ refund status
+
+TEST 7:
+
+Wishlist
+
+→ save hotel
+
+→ leave page
+
+→ Profile/Wishlist
+
+→ hotel remains saved
+
+TEST 8:
+
+Buddy
+
+"Find me a hotel in Hyderabad for 2 adults under ₹5,000 with breakfast."
+
+→ structured search
+
+→ actual results
+
+→ user selects
+
+→ booking confirmation required
+
+→ payment confirmation required
+
+TEST 9:
+
+Responsive:
+
+mobile
+
+tablet
+
+desktop
+
+No layout breakage.
+
+==================================================
+43. FINAL UI QUALITY
+==================================================
+
+The finished Hotels experience should feel like a serious startup product capable of competing with modern accommodation platforms.
+
+Do NOT make it look like:
+
+- a template
+- a basic CRUD page
+- a generic card grid
+- an AI-generated mockup
+- a college project
+- a copied Booking.com page
+
+Click. should have its own identity.
+
+Use:
+
+- premium hospitality photography
+- strong destination visuals
+- excellent typography
+- elegant room cards
+- clear pricing
+- strong filters
+- smooth interactions
+- meaningful micro-animations
+- polished booking states
+- trustworthy information hierarchy
+
+The customer should immediately understand:
+
+WHERE am I staying?
+WHEN am I staying?
+WHO is staying?
+WHAT room am I getting?
+HOW MUCH am I paying?
+WHAT are the cancellation/payment conditions?
+
+==================================================
+44. IMPORTANT IMPLEMENTATION RULE
+==================================================
+
+Do not stop at the UI.
+
+Hotels is considered COMPLETE only when:
+
+Frontend UI
++
+Frontend state
++
+Routing
++
+Backend APIs
++
+PostgreSQL models
++
+Migrations
++
+Authentication
++
+Authorization
++
+Hotel search
++
+Availability
++
+Rooms
++
+Pricing
++
+Booking
++
+Payment integration
++
+Cancellation
++
+Refund handling
++
+Wishlist
++
+Reviews
++
+Notifications
++
+Buddy integration
++
+Partner integration architecture
++
+Business OS integration architecture
++
+Loading states
++
+Empty states
++
+Error handling
++
+Responsive design
++
+Accessibility
++
+Security
++
+Tests
+
+are implemented or correctly connected to existing systems.
+
+If an external hotel inventory/provider is required and has not yet been connected, do NOT fake a live inventory integration. Build the provider abstraction and development seed-data path cleanly so a legitimate hotel inventory provider can be connected later.
+
+==================================================
+45. FINAL INSPECTION
+==================================================
+
+After implementation:
+
+1. Inspect all changed files.
+2. Remove duplicate components.
+3. Remove dead CSS.
+4. Remove unused imports.
+5. Check routing.
+6. Check API calls.
+7. Check database migrations.
+8. Check authentication.
+9. Check ownership/security.
+10. Check responsive layouts.
+11. Check loading/empty/error states.
+12. Check payment/booking failure handling.
+13. Check browser console.
+14. Run frontend tests/build.
+15. Run backend tests.
+16. Verify migrations.
+17. Verify hotel search and booking flow.
+18. Verify Hotels appears correctly in Explore.
+19. Verify Bookings correctly displays hotel reservations.
+20. Verify Profile/Wishlist integration.
+21. Verify Notifications integration.
+22. Verify global navigation.
+23. Verify no existing Click. feature was broken.
+
+Do not rewrite unrelated working features.
+
+At the end, report:
+
+- what was already present
+- what you changed
+- frontend routes created/updated
+- backend APIs created/updated
+- database models/migrations created/updated
+- integrations reused
+- tests performed
+- build status
+- remaining external dependencies, if any
+- exact local preview URL
+- any genuine blockers
+
+Do not claim something is complete if it is only mocked or visually implemented.

@@ -1,3 +1,4 @@
+const WEBSITE = ((import.meta.env.VITE_WEBSITE_URL as string | undefined) ?? 'http://localhost:5178').replace(/\/$/, '');
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { ApiError, type Partner, type PartnerField } from '@click/api';
@@ -52,6 +53,7 @@ export function ReviewPage() {
   const [error, setError] = useState<string | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   if (!partner) return <Navigate to="/onboarding/category" replace />;
 
   async function submit() {
@@ -60,7 +62,7 @@ export function ReviewPage() {
     setMissing([]);
     try {
       // The route guard moves a completed partner to their new Partner card.
-      setPartnerState(await api.partner.submit());
+      setPartnerState(await api.partner.submit(agreed));
     } catch (err) {
       setError(apiMessage(err));
       if (err instanceof ApiError && err.code === 'onboarding_incomplete' && err.details) setMissing(Object.keys(err.details));
@@ -85,7 +87,11 @@ export function ReviewPage() {
           )}
         </div>
       )}
-      <Button block onClick={() => void submit()} loading={saving}>{saving ? 'Creating your Partner ID…' : 'Create my Partner ID'}</Button>
+      <label className="check small" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+        <span>I agree to the <a href={`${WEBSITE}/terms`} target="_blank" rel="noreferrer">Click Partner Terms</a> and have read the <a href={`${WEBSITE}/privacy`} target="_blank" rel="noreferrer">Privacy Notice</a>. My acceptance is recorded with the date and time.</span>
+      </label>
+      <Button block onClick={() => void submit()} loading={saving} disabled={!agreed}>{saving ? 'Creating your Partner ID…' : 'Create my Partner ID'}</Button>
     </OnboardingLayout>
   );
 }

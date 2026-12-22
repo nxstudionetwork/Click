@@ -1,0 +1,3825 @@
+# BUSINESS OS — TREASURY & PAYMENTS
+
+Build the **Treasury & Payments** module as the centralized enterprise treasury, cash-management, banking, payment-control, liquidity-management and financial-risk execution layer of Click Business OS.
+
+This must be a **full enterprise Treasury & Payments system**, not a basic payments page.
+
+The module must manage:
+
+- cash visibility
+- bank accounts
+- banking relationships
+- cash positioning
+- liquidity
+- cash forecasting
+- collections
+- payment execution
+- payment approvals
+- payment batches
+- payment methods
+- payment providers
+- bank connectivity
+- bank statements
+- bank reconciliation coordination
+- settlements
+- refunds
+- payouts
+- partner payments
+- supplier payments
+- employee payments where applicable
+- intercompany transfers
+- funding
+- debt facilities
+- investments where legally/organizationally applicable
+- FX exposure
+- interest-rate exposure
+- treasury risk
+- payment fraud controls
+- payment security
+- cash concentration
+- liquidity planning
+- treasury reporting
+- payment monitoring
+- payment exceptions
+- treasury auditability
+
+The central principle is:
+
+**CASH VISIBILITY → LIQUIDITY PLANNING → PAYMENT CONTROL → EXECUTION → RECONCILIATION → RISK MANAGEMENT → REPORTING**
+
+Treasury should provide timely visibility into cash and liquidity while ensuring the organization can meet obligations without unnecessarily holding idle cash. Cash forecasting should integrate bank, receivables, payables, payment and operating data rather than exist as an isolated report.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING SYSTEM
+
+Before building anything, inspect the complete Click Business OS codebase.
+
+Inspect:
+
+- frontend
+- backend
+- database
+- schema
+- API architecture
+- authentication
+- authorization
+- identity
+- users
+- roles
+- permissions
+- organizations
+- legal entities
+- locations
+- Finance
+- Accounts Payable
+- Accounts Receivable
+- Procurement
+- Inventory
+- Supply Chain
+- Sales & Commerce
+- CRM
+- Partners & Suppliers
+- HR
+- Projects
+- Risk
+- Compliance
+- Security
+- Audit
+- Integrations
+- Analytics
+- Notifications
+- Communications
+- Documents
+- Workflows
+- Approval engine
+- Search
+- AI
+- Automation
+- background jobs
+- queues
+- event system
+- payment integrations
+- bank integrations
+
+Do NOT create duplicate:
+
+- users
+- organizations
+- roles
+- permissions
+- approval engine
+- workflow engine
+- audit engine
+- notifications
+- communications
+- Finance ledger
+- supplier master
+- customer master
+- partner master
+- integration engine
+- analytics engine
+
+Reuse the existing architecture.
+
+---
+
+# 2. CORE RESPONSIBILITY
+
+Treasury & Payments answers:
+
+> "Where is our cash, what cash is available, what cash is expected, what must be paid, what can be paid, who can authorize it, how will it be paid, what financial institution/provider will execute it, did it succeed, and has the resulting cash movement been reconciled?"
+
+---
+
+# 3. IMPORTANT BOUNDARY — TREASURY VS FINANCE
+
+Do not merge Treasury and Finance.
+
+### Finance owns:
+
+- General Ledger
+- accounting entries
+- chart of accounts
+- financial statements
+- AP accounting
+- AR accounting
+- tax accounting
+- official revenue recognition
+- official expense recognition
+- accounting periods
+- financial close
+- accounting treatment
+
+### Treasury owns:
+
+- cash
+- liquidity
+- bank relationships
+- bank accounts
+- payment execution
+- payment controls
+- payment routing
+- cash forecasting
+- cash positioning
+- funding
+- treasury risk
+- payment provider relationships
+- payment operations
+- bank connectivity
+- treasury reconciliation operations
+
+### Shared process:
+
+Finance creates/approves financial obligations.
+
+Treasury controls and executes the cash movement.
+
+Finance records the accounting result.
+
+Treasury monitors the actual cash movement.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create:
+
+## Treasury Home
+
+- Treasury Command Center
+- Cash Position
+- Liquidity
+- Payments
+- Collections
+- Bank Accounts
+- Bank Transactions
+- Reconciliation
+- Settlements
+- Funding
+- Debt
+- Investments
+- FX & Treasury Risk
+- Treasury Forecasting
+- Treasury Reports
+- Treasury Analytics
+- Exceptions & Alerts
+- Administration
+
+---
+
+# 5. TREASURY HOME
+
+Create an executive treasury command center.
+
+Display:
+
+### Cash Position
+
+- total cash
+- available cash
+- restricted cash
+- operating cash
+- reserve cash
+- cash by legal entity
+- cash by currency
+- cash by bank
+- cash by location
+
+### Today's Activity
+
+- incoming payments
+- outgoing payments
+- pending payments
+- approved payments
+- rejected payments
+- failed payments
+- refunds
+- settlements
+
+### Liquidity
+
+- today's expected inflows
+- today's expected outflows
+- 7-day forecast
+- 30-day forecast
+- 90-day forecast
+- projected minimum cash
+- liquidity gap
+- available credit
+
+### Risk
+
+- payment fraud alerts
+- unusual payments
+- failed payments
+- bank connectivity issues
+- expiring credentials
+- covenant warnings
+- FX exposure
+- concentration risk
+
+---
+
+# 6. CASH POSITION
+
+Build a real-time/near-real-time cash-position view where provider capabilities allow.
+
+Show:
+
+- bank
+- account
+- currency
+- opening balance
+- receipts
+- payments
+- transfers
+- closing balance
+- available balance
+- restricted balance
+- pending balance
+- reconciled balance
+- unreconciled amount
+- timestamp
+- source
+
+Clearly label:
+
+**Actual**
+
+vs
+
+**Expected**
+
+vs
+
+**Forecast**
+
+Never present forecast cash as actual cash.
+
+---
+
+# 7. CASH HIERARCHY
+
+Support:
+
+Organization
+
+→ Legal Entity
+
+→ Region
+
+→ Country
+
+→ Bank
+
+→ Bank Account
+
+→ Currency
+
+→ Balance
+
+This should allow consolidated and detailed views.
+
+---
+
+# 8. BANK ACCOUNT MANAGEMENT
+
+Create a dedicated Bank Accounts workspace.
+
+Each account should contain:
+
+- Bank Account ID
+- bank
+- legal entity
+- account name
+- masked account number
+- currency
+- country
+- account type
+- purpose
+- status
+- opening date
+- closing date
+- signatories
+- authorized users
+- payment capabilities
+- collection capabilities
+- linked payment providers
+- reconciliation status
+- owner
+- risk classification
+
+Never expose full bank-account numbers unnecessarily.
+
+---
+
+# 9. BANK ACCOUNT TYPES
+
+Support:
+
+- operating account
+- collection account
+- payment account
+- payroll account
+- escrow/restricted account
+- reserve account
+- tax account
+- settlement account
+- foreign currency account
+- merchant settlement account
+- virtual account where supported
+
+---
+
+# 10. BANK ACCOUNT LIFECYCLE
+
+Use:
+
+**Requested**
+
+→ **Review**
+
+→ **Approval**
+
+→ **Opened**
+
+→ **Active**
+
+→ **Restricted**
+
+→ **Suspended**
+
+→ **Closing**
+
+→ **Closed**
+
+Never delete historical bank-account records.
+
+---
+
+# 11. BANK ACCOUNT OPENING
+
+Opening a bank account should require:
+
+- legal entity
+- business purpose
+- currency
+- country
+- bank
+- account type
+- expected transaction volume
+- signatories
+- approval
+- documentation
+- compliance review where required
+
+---
+
+# 12. BANK ACCOUNT CLOSURE
+
+Before closure verify:
+
+- pending payments
+- pending receipts
+- unreconciled transactions
+- outstanding balances
+- linked payment providers
+- recurring instructions
+- settlement relationships
+- payroll dependencies
+- tax dependencies
+
+Then:
+
+**Closure Request → Review → Approval → Disable Transactions → Final Reconciliation → Close**
+
+---
+
+# 13. BANK SIGNATORIES
+
+Support:
+
+- primary signatory
+- secondary signatory
+- joint authorization
+- approval limits
+- effective dates
+- expiry/review
+
+Do not rely on a single individual for high-risk payment authorization where organizational policy requires dual control.
+
+---
+
+# 14. BANK CONNECTIVITY
+
+Connect through the centralized Integrations module.
+
+Support where providers allow:
+
+- bank APIs
+- host-to-host
+- SFTP
+- open-banking connectivity
+- statement feeds
+- payment files
+- payment APIs
+
+Treasury owns the banking relationship/business process.
+
+Integrations owns the technical connection.
+
+---
+
+# 15. BANK STATEMENTS
+
+Support:
+
+- automated statement import
+- manual statement upload
+- transaction parsing
+- transaction matching
+- opening balance
+- closing balance
+- transaction date
+- value date
+- reference
+- amount
+- currency
+- counterparty
+- bank reference
+
+---
+
+# 16. BANK TRANSACTIONS
+
+Classify:
+
+- receipt
+- payment
+- transfer
+- bank charge
+- interest
+- tax
+- refund
+- settlement
+- FX
+- adjustment
+- unknown
+
+Unknown transactions must enter an exception workflow.
+
+---
+
+# 17. CASH RECONCILIATION
+
+Treasury must compare:
+
+**Expected Cash**
+
+vs
+
+**Actual Bank Cash**
+
+Support:
+
+- automatic matching
+- manual matching
+- tolerance
+- reference matching
+- amount matching
+- date matching
+- counterparty matching
+- batch matching
+
+---
+
+# 18. RECONCILIATION STATES
+
+Use:
+
+- Unmatched
+- Suggested Match
+- Matched
+- Partially Matched
+- Exception
+- Investigating
+- Resolved
+
+---
+
+# 19. RECONCILIATION RULE
+
+Treasury may identify and resolve cash-movement differences.
+
+Finance remains responsible for the official accounting treatment.
+
+---
+
+# 20. DAILY RECONCILIATION
+
+For critical operating accounts support daily reconciliation.
+
+Show:
+
+- opening balance
+- total inflows
+- total outflows
+- transfers
+- adjustments
+- closing balance
+- bank closing balance
+- difference
+- reconciliation status
+
+Daily bank reconciliation is a common treasury control, especially for organizations with material payment activity.
+
+---
+
+# 21. CASH FORECASTING
+
+Create a dedicated Cash Forecasting workspace.
+
+Support:
+
+- daily
+- weekly
+- monthly
+- rolling 13-week forecast
+- quarterly
+- annual
+
+Forecast:
+
+**Opening Cash**
+
++
+
+**Expected Inflows**
+
+−
+
+**Expected Outflows**
+
+=
+
+**Projected Closing Cash**
+
+---
+
+# 22. FORECAST INPUTS
+
+Integrate:
+
+- Accounts Receivable
+- Accounts Payable
+- Sales
+- Orders
+- subscriptions
+- payroll
+- taxes
+- procurement
+- inventory
+- projects
+- debt
+- investments
+- settlements
+- refunds
+- recurring expenses
+- bank balances
+- committed obligations
+
+---
+
+# 23. FORECAST CATEGORIES
+
+### Inflows
+
+- customer receipts
+- partner settlements
+- financing
+- asset sales
+- refunds received
+- investment maturity
+- other approved inflows
+
+### Outflows
+
+- suppliers
+- payroll
+- taxes
+- rent
+- utilities
+- debt service
+- partners
+- refunds
+- payment fees
+- logistics
+- procurement
+- projects
+- investments
+
+---
+
+# 24. FORECAST CONFIDENCE
+
+Each forecast item may have:
+
+- committed
+- highly probable
+- probable
+- possible
+- uncertain
+
+Show confidence separately.
+
+Do not present uncertain forecasts as guaranteed cash.
+
+---
+
+# 25. FORECAST VARIANCE
+
+Compare:
+
+Forecast
+
+vs
+
+Actual
+
+Show:
+
+- amount variance
+- percentage variance
+- reason
+- owner
+- correction
+
+Track forecast accuracy over time. Forecast accuracy and cycle time should be measurable treasury metrics.
+
+---
+
+# 26. LIQUIDITY MANAGEMENT
+
+Create:
+
+- available liquidity
+- committed liquidity
+- restricted liquidity
+- minimum operating cash
+- liquidity buffer
+- shortfall
+- surplus
+- liquidity horizon
+
+---
+
+# 27. LIQUIDITY ALERTS
+
+Alert when:
+
+- cash below threshold
+- forecast below minimum
+- major payment due
+- unexpected outflow
+- expected receipt delayed
+- credit facility nearing limit
+- concentration risk rises
+
+---
+
+# 28. CASH CONCENTRATION
+
+Where organizational structure and banking arrangements support it, manage:
+
+- cash pooling
+- sweeping
+- concentration
+- intercompany funding
+
+Never execute automatically without appropriate legal, tax, accounting and approval controls.
+
+---
+
+# 29. INTERCOMPANY TRANSFERS
+
+Support:
+
+Entity A
+
+→
+
+Entity B
+
+with:
+
+- transfer request
+- purpose
+- amount
+- currency
+- approval
+- source account
+- destination account
+- settlement
+- reconciliation
+- accounting reference
+
+---
+
+# 30. PAYMENT CENTER
+
+Create a dedicated Payment Center.
+
+Show:
+
+- payment requests
+- payment batches
+- pending approvals
+- approved
+- scheduled
+- processing
+- submitted
+- successful
+- failed
+- rejected
+- cancelled
+- returned
+- reconciled
+
+---
+
+# 31. PAYMENT TYPES
+
+Support:
+
+- supplier payment
+- partner payout
+- employee payment
+- refund
+- customer payout
+- tax payment
+- utility payment
+- rent
+- subscription
+- loan repayment
+- interest
+- intercompany transfer
+- settlement
+- reimbursement
+- miscellaneous approved payment
+
+---
+
+# 32. PAYMENT REQUEST
+
+Each payment request must contain:
+
+- Payment ID
+- requester
+- beneficiary
+- amount
+- currency
+- purpose
+- source document
+- due date
+- payment method
+- bank/payment provider
+- legal entity
+- cost center
+- project where applicable
+- tax information where applicable
+- approval status
+- risk status
+
+---
+
+# 33. PAYMENT SOURCE
+
+Payment must be linked to an originating business event/document where applicable.
+
+Examples:
+
+PO
+
+→ Invoice
+
+→ AP Approval
+
+→ Payment Request
+
+→ Treasury
+
+→ Bank
+
+or:
+
+Customer Refund
+
+→ Refund Approval
+
+→ Payment
+
+→ Provider
+
+---
+
+# 34. PAYMENT APPROVAL
+
+Use centralized approval engine.
+
+Approval factors:
+
+- amount
+- currency
+- legal entity
+- payment type
+- beneficiary
+- risk
+- department
+- project
+- account
+- payment method
+
+---
+
+# 35. PAYMENT LIMITS
+
+Support:
+
+- per transaction
+- daily
+- weekly
+- monthly
+- per user
+- per role
+- per legal entity
+- per payment method
+
+---
+
+# 36. DUAL CONTROL
+
+For sensitive payments:
+
+**Prepare**
+
+≠
+
+**Approve**
+
+≠
+
+**Release**
+
+Where organizational policy requires it.
+
+High-value payments should support multiple approval levels.
+
+---
+
+# 37. PAYMENT SEGREGATION OF DUTIES
+
+Do not allow one user to:
+
+create beneficiary
+
++
+
+modify beneficiary bank details
+
++
+
+approve payment
+
++
+
+release payment
+
++
+
+reconcile payment
+
+unless an explicitly approved exception policy exists.
+
+---
+
+# 38. BENEFICIARY MANAGEMENT
+
+Create secure beneficiary records.
+
+Support:
+
+- beneficiary ID
+- legal name
+- type
+- country
+- bank
+- masked account
+- payment method
+- verification status
+- risk status
+- effective date
+
+---
+
+# 39. BENEFICIARY TYPES
+
+- supplier
+- partner
+- employee
+- customer
+- government
+- service provider
+- bank
+- internal entity
+
+---
+
+# 40. BENEFICIARY BANK-DETAIL CHANGES
+
+This is a high-risk action.
+
+Require:
+
+- change request
+- reason
+- supporting evidence
+- verification
+- approval
+- maker-checker control
+- audit
+
+Never allow an unverified bank-detail change to automatically redirect a payment.
+
+Treasury control guidance emphasizes strict control over payment instructions and bank details because incorrect payment instructions can cause cash to be sent to the wrong destination.
+
+---
+
+# 41. PAYMENT VALIDATION
+
+Before release verify:
+
+- beneficiary
+- bank details
+- amount
+- currency
+- source
+- approval
+- duplicate
+- sanctions/compliance checks where applicable
+- available funds
+- payment limit
+- payment date
+- payment method
+
+---
+
+# 42. DUPLICATE PAYMENT DETECTION
+
+Detect:
+
+- same beneficiary
+- same invoice
+- same amount
+- same date
+- same reference
+- similar payment
+- repeated payment
+
+Flag suspicious duplicates before release.
+
+---
+
+# 43. PAYMENT FRAUD CONTROLS
+
+Detect:
+
+- unusual amount
+- unusual beneficiary
+- new bank account
+- changed bank details
+- unusual time
+- unusual user
+- unusual country
+- unusual payment frequency
+- split payments
+- round-number anomalies
+- duplicate payments
+
+Risk/Security should receive relevant risk events.
+
+---
+
+# 44. PAYMENT BATCHES
+
+Allow approved payments to be grouped.
+
+Example:
+
+100 supplier payments
+
+→ Payment Batch
+
+→ Validation
+
+→ Approval
+
+→ Bank Submission
+
+→ Status Tracking
+
+---
+
+# 45. PAYMENT FILES
+
+Support bank-specific payment files where required.
+
+Flow:
+
+Payment Batch
+
+→ Generate File
+
+→ Validate
+
+→ Approve
+
+→ Secure Transfer
+
+→ Bank
+
+→ Acknowledgment
+
+→ Reconciliation
+
+---
+
+# 46. PAYMENT API
+
+Where banks/providers support APIs:
+
+Payment
+
+→ API
+
+→ Provider
+
+→ Processing
+
+→ Status
+
+→ Confirmation
+
+→ Reconciliation
+
+---
+
+# 47. PAYMENT STATUS
+
+Use:
+
+- Draft
+- Submitted
+- Pending Validation
+- Pending Approval
+- Approved
+- Scheduled
+- Processing
+- Sent to Bank
+- Bank Accepted
+- Processing by Bank
+- Successful
+- Failed
+- Rejected
+- Returned
+- Cancelled
+- Reversed
+- Reconciled
+
+---
+
+# 48. PAYMENT FAILURE
+
+When payment fails:
+
+Show:
+
+- payment ID
+- failure reason
+- provider
+- bank response
+- retry eligibility
+- next action
+- owner
+
+Do not automatically retry potentially non-idempotent payment operations.
+
+---
+
+# 49. PAYMENT IDEMPOTENCY
+
+Every payment submission must have a unique reference/idempotency mechanism.
+
+The same payment request must not accidentally create two actual payments.
+
+---
+
+# 50. PAYMENT REVERSAL
+
+Support controlled:
+
+- cancellation
+- return
+- reversal
+- refund
+
+Never treat reversal as simply deleting the original payment.
+
+Preserve the full transaction history.
+
+---
+
+# 51. PAYMENT RECONCILIATION
+
+Match:
+
+Payment Request
+
+→ Treasury Payment
+
+→ Bank Transaction
+
+→ Finance Accounting Entry
+
+→ Settlement
+
+All references must remain traceable.
+
+---
+
+# 52. PAYMENT METHODS
+
+Support configurable:
+
+- bank transfer
+- card
+- UPI where applicable
+- ACH where applicable
+- wire
+- direct debit
+- payment gateway
+- wallet
+- cash where legally/operationally permitted
+
+Do not hard-code one country's payment methods into the core architecture.
+
+---
+
+# 53. PAYMENT PROVIDERS
+
+Use Integrations for provider connectivity.
+
+Examples may include:
+
+- payment gateways
+- banks
+- payout providers
+- card processors
+- UPI/payment systems
+- tax payment systems
+
+The specific provider must be configurable.
+
+---
+
+# 54. COLLECTIONS
+
+Treasury should monitor incoming cash.
+
+Support:
+
+- expected receipts
+- actual receipts
+- pending collections
+- failed collections
+- settlement
+- refunds
+- chargebacks
+- unidentified receipts
+
+---
+
+# 55. CUSTOMER RECEIPTS
+
+Flow:
+
+Customer
+
+→ Payment Provider
+
+→ Settlement
+
+→ Bank
+
+→ Treasury
+
+→ Reconciliation
+
+→ Finance
+
+---
+
+# 56. PARTNER SETTLEMENTS
+
+For Click marketplace activity distinguish:
+
+- customer transaction value
+- partner amount
+- Click commission
+- Click platform fee
+- discounts
+- taxes
+- payment gateway fees
+- refunds
+- chargebacks
+- net partner payable
+
+Treasury executes the cash movement.
+
+Finance determines accounting.
+
+---
+
+# 57. PARTNER PAYOUT
+
+Flow:
+
+Order Completed
+
+→ Eligibility Check
+
+→ Partner Settlement Calculation
+
+→ Settlement Approval
+
+→ Treasury Payment
+
+→ Provider/Bank
+
+→ Confirmation
+
+→ Reconciliation
+
+→ Finance Posting
+
+---
+
+# 58. IMPORTANT CLICK RULE
+
+Do NOT classify:
+
+**Partner payout = Click expense**
+
+automatically.
+
+The accounting treatment depends on the underlying commercial model and Finance's accounting policy.
+
+---
+
+# 59. CUSTOMER REFUNDS
+
+Flow:
+
+Refund Request
+
+→ Commerce/Support validation
+
+→ Refund Approval where required
+
+→ Treasury/Payment Provider
+
+→ Customer
+
+→ Provider Confirmation
+
+→ Reconciliation
+
+→ Finance Accounting
+
+---
+
+# 60. CHARGEBACKS
+
+Support:
+
+- chargeback received
+- case
+- transaction reference
+- amount
+- reason
+- provider
+- deadline
+- evidence
+- response
+- outcome
+- accounting reference
+
+---
+
+# 61. SETTLEMENT MANAGEMENT
+
+Manage settlements from:
+
+- payment gateways
+- banks
+- marketplace partners
+- merchants
+- logistics
+- service providers
+
+Track:
+
+- gross
+- fees
+- taxes
+- refunds
+- adjustments
+- net
+- settlement date
+- expected date
+- actual date
+
+---
+
+# 62. SETTLEMENT RECONCILIATION
+
+Compare:
+
+Expected Settlement
+
+vs
+
+Provider Settlement
+
+vs
+
+Bank Receipt
+
+vs
+
+Finance Posting
+
+Flag differences.
+
+---
+
+# 63. PAYMENT FEES
+
+Track:
+
+- gateway fees
+- bank fees
+- transaction fees
+- FX fees
+- payout fees
+- settlement fees
+
+Finance determines accounting treatment.
+
+---
+
+# 64. FOREIGN CURRENCY
+
+Support:
+
+- currency
+- exchange rate
+- transaction currency
+- functional currency
+- settlement currency
+- FX gain/loss reference
+- exposure
+
+---
+
+# 65. FX MANAGEMENT
+
+Monitor:
+
+- open exposure
+- currency position
+- forecast exposure
+- settlement exposure
+- hedge position where applicable
+
+Treasury manages the exposure.
+
+Finance handles accounting treatment of FX results.
+
+---
+
+# 66. FX TRANSACTIONS
+
+Where applicable support:
+
+- spot
+- forward
+- swap
+- other approved treasury instruments
+
+Only implement instruments appropriate to Click's legal entity, policy, risk appetite and regulatory environment.
+
+---
+
+# 67. INTEREST RATE RISK
+
+Where Click has material debt or interest-sensitive exposures:
+
+Track:
+
+- debt
+- rate
+- maturity
+- fixed/floating
+- exposure
+- sensitivity
+- hedge where applicable
+
+---
+
+# 68. DEBT MANAGEMENT
+
+Create:
+
+- debt facilities
+- lenders
+- principal
+- interest
+- maturity
+- repayment schedule
+- covenants
+- fees
+- available facility
+- utilized facility
+- headroom
+
+---
+
+# 69. DEBT COVENANTS
+
+Track:
+
+- covenant
+- definition
+- threshold
+- measurement
+- reporting date
+- current value
+- headroom
+- warning
+- breach
+- owner
+
+---
+
+# 70. FUNDING
+
+Support:
+
+- funding requirements
+- short-term funding
+- long-term funding
+- credit facilities
+- equity funding reference
+- intercompany funding
+
+Do not create legal financing arrangements automatically.
+
+Legal & Contracts must govern contractual documentation.
+
+---
+
+# 71. INVESTMENTS
+
+Where applicable and legally permitted, support:
+
+- investment account
+- instrument
+- amount
+- currency
+- maturity
+- yield
+- counterparty
+- liquidity classification
+- approval
+- valuation
+- maturity tracking
+
+Investment capabilities should be enabled only according to Click's treasury policy and legal/regulatory requirements.
+
+---
+
+# 72. CASH BUFFER
+
+Define:
+
+- minimum cash
+- operating buffer
+- emergency reserve
+- restricted cash
+
+Alert when projected cash falls below policy thresholds.
+
+---
+
+# 73. LIQUIDITY SCENARIOS
+
+Support:
+
+### Base Case
+
+Expected operations.
+
+### Downside
+
+Lower collections/higher expenses.
+
+### Severe Stress
+
+Major customer/partner receipts delayed.
+
+### Growth Case
+
+Higher transaction volume.
+
+Show:
+
+- cash position
+- liquidity gap
+- funding requirement
+- recovery time
+
+---
+
+# 74. STRESS TESTING
+
+Test:
+
+- payment provider outage
+- bank outage
+- major customer default
+- delayed settlements
+- sudden refunds
+- major supplier payments
+- FX movement
+- funding reduction
+
+Treasury should be able to assess whether obligations can still be met.
+
+---
+
+# 75. BANK RELATIONSHIP MANAGEMENT
+
+Track:
+
+- bank
+- relationship owner
+- accounts
+- services
+- fees
+- limits
+- contracts
+- connectivity
+- service performance
+- contacts
+
+---
+
+# 76. BANK FEE ANALYSIS
+
+Track:
+
+- account fees
+- transfer fees
+- transaction fees
+- FX fees
+- monthly charges
+
+Analyze:
+
+- fee by bank
+- fee by account
+- fee by transaction type
+- fee trends
+
+---
+
+# 77. BANK ACCOUNT OPTIMIZATION
+
+Identify:
+
+- dormant accounts
+- redundant accounts
+- low-use accounts
+- excessive fees
+- concentration
+- unused balances
+
+Do not automatically close accounts.
+
+---
+
+# 78. CASH CONCENTRATION RISK
+
+Monitor:
+
+- bank concentration
+- country concentration
+- currency concentration
+- provider concentration
+
+---
+
+# 79. PAYMENT PROVIDER HEALTH
+
+Track:
+
+- uptime
+- failure rate
+- latency
+- settlement delay
+- fees
+- disputes
+- outage history
+
+---
+
+# 80. PAYMENT ROUTING
+
+Where multiple providers exist, support controlled routing based on:
+
+- payment method
+- geography
+- currency
+- transaction type
+- cost
+- availability
+- risk
+- provider limits
+
+Do not route solely based on lowest cost if risk/reliability requirements dictate otherwise.
+
+---
+
+# 81. PAYMENT FAILOVER
+
+Where contractually and technically supported:
+
+Primary Provider
+
+→ failure
+
+→ Secondary Provider
+
+Use safe idempotency and reconciliation.
+
+Never duplicate a payment during failover.
+
+---
+
+# 82. PAYMENT ORCHESTRATION
+
+Support:
+
+Payment Initiated
+
+→ Risk Check
+
+→ Validation
+
+→ Approval
+
+→ Routing
+
+→ Provider
+
+→ Bank
+
+→ Confirmation
+
+→ Reconciliation
+
+→ Finance
+
+---
+
+# 83. TREASURY WORKFLOW
+
+Example:
+
+Payment Need
+
+→ Finance/Business Module
+
+→ Payment Request
+
+→ Treasury Validation
+
+→ Approval
+
+→ Payment Batch
+
+→ Provider/Bank
+
+→ Bank Confirmation
+
+→ Reconciliation
+
+→ Finance Posting
+
+---
+
+# 84. EMERGENCY PAYMENTS
+
+Support emergency payment workflow.
+
+Require:
+
+- reason
+- urgency
+- business impact
+- authorized approver
+- evidence
+- enhanced audit
+
+Emergency status must not bypass security.
+
+---
+
+# 85. PAYMENT HOLD
+
+Allow authorized users to place:
+
+**Payment Hold**
+
+Reasons:
+
+- suspected fraud
+- incorrect beneficiary
+- missing documentation
+- dispute
+- compliance review
+- duplicate
+- insufficient funds
+
+---
+
+# 86. PAYMENT RELEASE
+
+A hold can only be released by an authorized role.
+
+Require:
+
+- release reason
+- reviewer
+- approval
+- audit
+
+---
+
+# 87. PAYMENT CANCELLATION
+
+Support cancellation before execution where provider permits.
+
+Show whether cancellation is:
+
+- requested
+- accepted
+- rejected
+- completed
+
+---
+
+# 88. PAYMENT EXCEPTIONS
+
+Create an Exception Center.
+
+Examples:
+
+- insufficient funds
+- invalid bank details
+- duplicate payment
+- provider failure
+- bank rejection
+- compliance hold
+- missing approval
+- settlement mismatch
+- unreconciled payment
+
+---
+
+# 89. EXCEPTION OWNERSHIP
+
+Each exception must have:
+
+- owner
+- severity
+- deadline
+- status
+- resolution
+- root cause
+
+---
+
+# 90. TREASURY ALERTS
+
+Alerts:
+
+- low cash
+- high payment volume
+- unusual payment
+- failed payment
+- bank outage
+- credential expiry
+- settlement delay
+- reconciliation mismatch
+- FX threshold
+- debt maturity
+- covenant warning
+
+---
+
+# 91. TREASURY AI
+
+Provide an AI Treasury Assistant.
+
+AI may:
+
+- summarize cash position
+- explain cash movement
+- identify unusual transactions
+- forecast cash
+- identify forecast variance
+- suggest liquidity actions
+- detect payment anomalies
+- summarize bank activity
+- identify reconciliation exceptions
+- predict settlement delays
+- identify provider performance issues
+- explain payment failures
+- summarize debt maturities
+- analyze treasury KPIs
+
+AI must NOT independently:
+
+- release payments
+- approve payments
+- change beneficiaries
+- change bank details
+- transfer money
+- create bank accounts
+- execute investments
+- change liquidity thresholds
+- bypass approval
+- disable fraud controls
+- change accounting records
+
+**AI recommendation ≠ financial authorization.**
+
+---
+
+# 92. AI CASH FORECAST
+
+AI can produce:
+
+"Projected cash may fall below minimum operating buffer in 18 days."
+
+Then show:
+
+- data used
+- assumptions
+- confidence
+- drivers
+- recommended actions
+
+Human treasury decision remains required.
+
+---
+
+# 93. AI PAYMENT ANOMALY
+
+Example:
+
+"Payment is 4.7× above the beneficiary's normal average and bank details changed 2 days ago."
+
+Mark:
+
+**Risk Review Required**
+
+Do not automatically block unless the configured risk engine authorizes automatic blocking.
+
+---
+
+# 94. TREASURY ANALYTICS
+
+Provide:
+
+### Cash
+
+- cash balance
+- cash by bank
+- cash by currency
+- cash trend
+
+### Liquidity
+
+- liquidity ratio
+- minimum cash
+- forecast gap
+- cash runway
+
+### Payments
+
+- payment volume
+- payment value
+- success rate
+- failure rate
+- average processing time
+
+### Collections
+
+- expected
+- actual
+- delay
+
+### Reconciliation
+
+- matched
+- unmatched
+- aging
+
+### Settlements
+
+- expected
+- received
+- delayed
+- disputed
+
+### Banking
+
+- fees
+- usage
+- provider performance
+
+---
+
+# 95. TREASURY KPIs
+
+Support configurable KPIs such as:
+
+- Daily Cash Position
+- Forecast Accuracy
+- Cash Conversion
+- Payment Success Rate
+- Payment Failure Rate
+- Payment Processing Time
+- Outstanding Reconciliation Items
+- Reconciliation Aging
+- Settlement Delay
+- Bank Fees
+- FX Exposure
+- Liquidity Headroom
+- Available Credit
+- Debt Utilization
+- Idle Cash
+- Cash Concentration
+
+Analytics & BI remains the enterprise analytical source of truth for certified cross-module KPIs.
+
+---
+
+# 96. PAYMENT COST ANALYSIS
+
+Analyze:
+
+- cost/payment
+- provider fees
+- bank fees
+- FX fees
+- failed-payment cost
+- refund cost
+
+---
+
+# 97. WORKING CAPITAL
+
+Treasury should monitor:
+
+- receivables timing
+- payables timing
+- inventory cash tied up
+- settlement timing
+- operating cash
+
+But do not duplicate working-capital accounting.
+
+---
+
+# 98. TREASURY POLICIES
+
+Create policy configuration for:
+
+- minimum cash
+- payment limits
+- approval thresholds
+- bank accounts
+- payment methods
+- dual control
+- emergency payments
+- FX
+- investments
+- debt
+- bank signatories
+
+---
+
+# 99. POLICY VERSIONING
+
+Every policy:
+
+- version
+- owner
+- effective date
+- expiry/review date
+- approval
+- status
+
+---
+
+# 100. PAYMENT APPROVAL MATRIX
+
+Support:
+
+Amount
+
+→ Approver Level
+
+Example:
+
+Small
+
+→ Manager
+
+Medium
+
+→ Finance/Treasury Manager
+
+High
+
+→ Finance Head
+
+Very High
+
+→ CFO/Authorized Executive
+
+Exact thresholds must be configurable rather than hard-coded.
+
+---
+
+# 101. ORGANIZATION SCOPING
+
+Payments must respect:
+
+- organization
+- legal entity
+- business unit
+- region
+- location
+- department
+- project
+- cost center
+
+---
+
+# 102. MULTI-CURRENCY
+
+Support:
+
+- transaction currency
+- account currency
+- settlement currency
+- reporting currency
+- FX rate
+- rate source
+- rate date
+
+---
+
+# 103. MULTI-ENTITY
+
+Support multiple legal entities.
+
+Never allow:
+
+Entity A
+
+→
+
+Entity B's bank account
+
+without explicit authorization.
+
+---
+
+# 104. CROSS-BORDER PAYMENTS
+
+Support where legally/technically applicable:
+
+- currency
+- destination
+- bank
+- fees
+- FX
+- compliance checks
+- documentation
+- payment reference
+
+---
+
+# 105. TAX PAYMENTS
+
+Support controlled tax-payment workflows.
+
+Examples:
+
+- GST
+- TDS
+- other applicable taxes
+
+Treasury executes the payment.
+
+Tax/Finance determines:
+
+- liability
+- amount
+- accounting
+- tax treatment
+
+---
+
+# 106. PAYROLL PAYMENTS
+
+HR/Payroll determines employee payroll amounts.
+
+Treasury manages payment execution.
+
+Finance records accounting.
+
+Do not duplicate payroll calculation in Treasury.
+
+---
+
+# 107. SUPPLIER PAYMENTS
+
+Procurement/AP determines the payable obligation.
+
+Treasury validates and executes.
+
+Flow:
+
+Supplier Invoice
+
+→ AP Approval
+
+→ Payment Request
+
+→ Treasury
+
+→ Bank
+
+→ Reconciliation
+
+---
+
+# 108. PARTNER PAYMENTS
+
+Partner settlement engine calculates payable amount.
+
+Treasury executes.
+
+Finance accounts.
+
+---
+
+# 109. CUSTOMER PAYMENTS
+
+Commerce/payment provider manages payment initiation.
+
+Treasury monitors settlement.
+
+Finance records accounting.
+
+---
+
+# 110. CUSTOMER REFUNDS
+
+Commerce/Support approves eligibility.
+
+Treasury executes.
+
+Finance records accounting.
+
+---
+
+# 111. PAYMENT DATA SECURITY
+
+Restrict:
+
+- bank details
+- payment credentials
+- payment tokens
+- sensitive financial data
+
+Use:
+
+- masking
+- encryption
+- least privilege
+- audit
+- MFA
+- secure storage
+
+---
+
+# 112. NO RAW CARD DATA
+
+Do not store sensitive card data unless the architecture, legal requirements, security standards and payment-provider model explicitly permit it.
+
+Prefer tokenization/provider-hosted mechanisms.
+
+---
+
+# 113. PCI RESPONSIBILITY
+
+Where card payments are involved, minimize Click's card-data exposure and integrate with appropriately compliant payment providers.
+
+Do not build an unnecessary card-data storage layer.
+
+---
+
+# 114. PAYMENT TOKENIZATION
+
+Where supported:
+
+Customer/Card
+
+→ Provider Token
+
+→ Click stores token/reference
+
+rather than raw sensitive payment credentials.
+
+---
+
+# 115. SECURITY MONITORING
+
+Monitor:
+
+- payment anomalies
+- login anomalies
+- credential misuse
+- unusual payment patterns
+- beneficiary changes
+- suspicious exports
+- repeated failed payments
+
+---
+
+# 116. TREASURY AUDIT
+
+Every high-risk treasury action must be auditable.
+
+Record:
+
+- actor
+- action
+- timestamp
+- organization
+- payment
+- beneficiary
+- amount
+- old value
+- new value
+- approval
+- device/session where appropriate
+- correlation ID
+- result
+
+---
+
+# 117. AUDIT EVENTS
+
+Examples:
+
+- bank account created
+- bank account changed
+- beneficiary created
+- beneficiary changed
+- bank detail changed
+- payment created
+- payment approved
+- payment rejected
+- payment released
+- payment cancelled
+- payment failed
+- payment retried
+- refund executed
+- payout executed
+- settlement reconciled
+- reconciliation adjusted
+
+---
+
+# 118. SEGREGATION OF DUTIES
+
+Enforce:
+
+Treasury Preparer
+
+≠
+
+Payment Approver
+
+≠
+
+Payment Releaser
+
+≠
+
+Reconciler
+
+where policy requires.
+
+---
+
+# 119. BREAK-GLASS
+
+Emergency privileged access may exist only through:
+
+- strong authentication
+- explicit reason
+- limited duration
+- restricted scope
+- complete audit
+- post-event review
+
+---
+
+# 120. SEARCH
+
+Global search must support:
+
+- payment ID
+- bank account
+- beneficiary
+- transaction reference
+- settlement
+- reconciliation
+- payment batch
+- bank transaction
+- provider reference
+- debt facility
+- forecast
+
+Search must respect permissions.
+
+---
+
+# 121. NOTIFICATIONS
+
+Notify:
+
+- pending approval
+- payment approved
+- payment rejected
+- payment failed
+- payment returned
+- payment released
+- reconciliation exception
+- low cash
+- settlement delayed
+- bank outage
+- credential expiry
+
+Use the centralized Notifications/Communications system.
+
+---
+
+# 122. DOCUMENTS
+
+Attach:
+
+- invoices
+- payment evidence
+- bank confirmations
+- settlement reports
+- agreements
+- approvals
+- supporting documents
+
+Documents & Knowledge remains the document source of truth.
+
+---
+
+# 123. INTEGRATION BOUNDARY
+
+Treasury integrates with:
+
+### Finance
+
+Accounting and liabilities.
+
+### Procurement
+
+Supplier obligations.
+
+### Sales & Commerce
+
+Customer payments/refunds.
+
+### CRM
+
+Customer context where authorized.
+
+### Partners & Suppliers
+
+Beneficiary/settlement relationships.
+
+### HR
+
+Payroll payment execution.
+
+### Inventory
+
+Working-capital information.
+
+### Supply Chain
+
+Freight/payment obligations.
+
+### Projects
+
+Project cash requirements.
+
+### Risk/Compliance/Security
+
+Fraud and financial risk.
+
+### Audit
+
+Audit trail.
+
+### Analytics
+
+Treasury analytics.
+
+### Integrations
+
+Bank/payment-provider connectivity.
+
+---
+
+# 124. SOURCE-OF-TRUTH MODEL
+
+### Treasury owns:
+
+- cash position
+- bank accounts
+- bank relationships
+- payment execution
+- payment status
+- liquidity
+- cash forecasting
+- treasury risk
+- funding
+- debt monitoring
+- treasury reconciliation
+- payment operations
+
+### Finance owns:
+
+- accounting
+- GL
+- official financial statements
+- accounting treatment
+- AP/AR accounting
+- tax accounting
+- financial close
+
+### Commerce owns:
+
+- orders
+- pricing
+- refunds/business transaction rules
+
+### Procurement owns:
+
+- purchase requests
+- purchase orders
+- supplier sourcing
+
+### Partners & Suppliers owns:
+
+- external organization relationship
+
+### Integrations owns:
+
+- technical API/bank/provider connections
+
+### Audit owns:
+
+- audit engagements and findings
+
+### Risk/Security owns:
+
+- enterprise risk/security controls
+
+---
+
+# 125. CRITICAL CLICK BUSINESS RULES
+
+Never assume:
+
+**Customer payment = Click revenue**
+
+Never assume:
+
+**Partner payout = Click expense**
+
+Never assume:
+
+**Transaction value = accounting revenue**
+
+Never assume:
+
+**Payment provider settlement = final accounting result**
+
+Never assume:
+
+**Bank transaction = automatically reconciled accounting entry**
+
+Finance determines accounting.
+
+Treasury manages cash movement.
+
+---
+
+# 126. PAYMENT LIFECYCLE
+
+The complete payment lifecycle should be:
+
+**Business Obligation**
+
+→
+
+**Payment Request**
+
+→
+
+**Validation**
+
+→
+
+**Risk Check**
+
+→
+
+**Approval**
+
+→
+
+**Payment Batch**
+
+→
+
+**Payment Routing**
+
+→
+
+**Provider/Bank Submission**
+
+→
+
+**Bank Acceptance**
+
+→
+
+**Processing**
+
+→
+
+**Success/Failure**
+
+→
+
+**Settlement**
+
+→
+
+**Bank Transaction**
+
+→
+
+**Reconciliation**
+
+→
+
+**Finance Posting**
+
+→
+
+**Closure**
+
+---
+
+# 127. CASH LIFECYCLE
+
+**Expected Inflow**
+
+→
+
+**Collection**
+
+→
+
+**Provider Settlement**
+
+→
+
+**Bank Receipt**
+
+→
+
+**Treasury Visibility**
+
+→
+
+**Reconciliation**
+
+→
+
+**Finance Posting**
+
+---
+
+# 128. PARTNER SETTLEMENT LIFECYCLE
+
+**Order**
+
+→
+
+**Completion**
+
+→
+
+**Settlement Calculation**
+
+→
+
+**Eligibility**
+
+→
+
+**Approval**
+
+→
+
+**Payment**
+
+→
+
+**Bank/Provider**
+
+→
+
+**Partner Receipt**
+
+→
+
+**Reconciliation**
+
+→
+
+**Finance**
+
+---
+
+# 129. BANK RECONCILIATION LIFECYCLE
+
+**Bank Statement**
+
+→
+
+**Import**
+
+→
+
+**Normalize**
+
+→
+
+**Match**
+
+→
+
+**Exception**
+
+→
+
+**Investigation**
+
+→
+
+**Resolution**
+
+→
+
+**Finance Reference**
+
+→
+
+**Completed**
+
+---
+
+# 130. LIQUIDITY LIFECYCLE
+
+**Current Cash**
+
++
+
+**Expected Inflows**
+
+−
+
+**Expected Outflows**
+
+=
+
+**Projected Cash**
+
+↓
+
+Compare with:
+
+**Minimum Cash Requirement**
+
+↓
+
+Identify:
+
+**Surplus / Adequate / Shortfall**
+
+↓
+
+Treasury Decision
+
+---
+
+# 131. TREASURY REPORTS
+
+Provide:
+
+- Daily Cash Position
+- Bank Balance Report
+- Cash Forecast
+- Liquidity Report
+- Payment Register
+- Payment Failure Report
+- Payment Approval Report
+- Beneficiary Change Report
+- Bank Reconciliation
+- Settlement Report
+- Partner Payout Report
+- Refund Report
+- Chargeback Report
+- Bank Fee Report
+- FX Exposure Report
+- Debt Report
+- Funding Report
+- Treasury Risk Report
+
+---
+
+# 132. TREASURY DASHBOARDS
+
+Create:
+
+### Executive Treasury
+
+Cash + Liquidity + Funding + Risk.
+
+### Payment Operations
+
+Payment pipeline + failures + approvals.
+
+### Bank Management
+
+Accounts + balances + fees + connectivity.
+
+### Liquidity
+
+Forecast + scenarios + cash gaps.
+
+### Settlement
+
+Expected + received + exceptions.
+
+### Risk
+
+Fraud + FX + interest + concentration.
+
+---
+
+# 133. TREASURY FORECAST SCENARIOS
+
+Support:
+
+- Base
+- Upside
+- Downside
+- Stress
+- Custom
+
+Each scenario must maintain:
+
+- assumptions
+- owner
+- creation date
+- version
+- data snapshot
+- result
+
+---
+
+# 134. WHAT-IF ANALYSIS
+
+Allow:
+
+"What if customer collections fall 20%?"
+
+"What if supplier payments increase 15%?"
+
+"What if settlement is delayed 7 days?"
+
+"What if a major payment provider is unavailable?"
+
+"What if monthly revenue increases 30%?"
+
+Show impact on:
+
+- cash
+- liquidity
+- funding
+- minimum cash
+- payment capacity
+
+---
+
+# 135. TREASURY WORK QUEUE
+
+Create:
+
+**My Treasury Work**
+
+Show:
+
+- approvals
+- exceptions
+- payment reviews
+- reconciliation
+- bank account tasks
+- forecast reviews
+- expiring facilities
+- expiring credentials
+
+---
+
+# 136. ADMINISTRATION
+
+Treasury Administration should manage:
+
+- payment methods
+- approval thresholds
+- bank configuration
+- payment routing
+- reconciliation rules
+- tolerance rules
+- forecast rules
+- liquidity thresholds
+- treasury policies
+- provider settings
+- payment templates
+- notification rules
+
+Global system settings remain in Administration/System Settings.
+
+---
+
+# 137. CONFIGURATION SAFETY
+
+High-risk configuration changes require:
+
+- impact preview
+- approval
+- audit
+- effective date
+- rollback where possible
+
+---
+
+# 138. PAYMENT TEMPLATES
+
+Allow templates for recurring legitimate payments.
+
+Examples:
+
+- rent
+- utilities
+- approved subscriptions
+- recurring supplier payments
+
+Templates must not bypass approval or beneficiary controls.
+
+---
+
+# 139. RECURRING PAYMENTS
+
+Support:
+
+- schedule
+- amount
+- frequency
+- end date
+- beneficiary
+- approval
+- cancellation
+
+Review high-risk recurring payments periodically.
+
+---
+
+# 140. PAYMENT SCHEDULING
+
+Support:
+
+- immediate
+- future date
+- due date
+- recurring
+
+Show:
+
+- scheduled date
+- expected cash impact
+- approval deadline
+
+---
+
+# 141. CASH RUNWAY
+
+For applicable Click entities, calculate:
+
+**Available Operating Cash ÷ Expected Net Cash Burn**
+
+Show assumptions.
+
+Never present a runway calculation as a guarantee.
+
+---
+
+# 142. TREASURY MATURITY CALENDAR
+
+Show:
+
+- debt maturity
+- facility renewal
+- investment maturity
+- major payments
+- tax dates
+- lease payments
+- contract payments
+- large settlements
+
+---
+
+# 143. TREASURY RISK REGISTER
+
+Track:
+
+- liquidity risk
+- payment fraud risk
+- bank risk
+- provider risk
+- FX risk
+- interest-rate risk
+- concentration risk
+- settlement risk
+- operational risk
+- technology risk
+
+Risk & Compliance remains the enterprise risk source of truth.
+
+Treasury contributes treasury-specific risk data.
+
+---
+
+# 144. BUSINESS CONTINUITY
+
+For critical payment operations support:
+
+- backup provider
+- alternate bank
+- manual payment procedure
+- emergency authorization
+- recovery procedure
+- provider outage plan
+- communication plan
+
+---
+
+# 145. DISASTER RECOVERY
+
+Treasury must not depend on one unavailable system.
+
+Critical data and workflows require:
+
+- backup
+- recovery
+- failover where supported
+- reconciliation after recovery
+
+---
+
+# 146. PROVIDER OUTAGE
+
+When a payment provider fails:
+
+Show:
+
+- outage status
+- affected payment methods
+- affected transactions
+- queued transactions
+- retry status
+- alternative provider
+- customer impact
+
+Do not automatically duplicate payments through another provider.
+
+---
+
+# 147. PAYMENT RECOVERY
+
+After provider recovery:
+
+- identify pending
+- identify successful
+- identify failed
+- reconcile
+- deduplicate
+- retry safe transactions
+
+---
+
+# 148. PERFORMANCE
+
+Treasury must handle:
+
+- high transaction volumes
+- large payment batches
+- high-frequency bank transactions
+- large reconciliation jobs
+- large statement files
+
+Use:
+
+- asynchronous processing
+- queues
+- batching
+- pagination
+- indexing
+- background reconciliation
+
+---
+
+# 149. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+
+Optimize payment approval and treasury command-center workflows for desktop while preserving mobile usability for authorized approvals and monitoring.
+
+---
+
+# 150. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader support
+- accessible tables
+- clear status indicators
+- accessible forms
+- focus states
+- confirmation dialogs
+- error messages
+
+---
+
+# 151. LOADING STATES
+
+Implement:
+
+- skeletons
+- progress indicators
+- processing states
+- retry states
+
+For large payment batches show processing progress.
+
+---
+
+# 152. EMPTY STATES
+
+Examples:
+
+"No pending payments."
+
+"No unreconciled transactions."
+
+"No liquidity alerts."
+
+"No active bank accounts."
+
+---
+
+# 153. ERROR STATES
+
+Never display only:
+
+"Something went wrong."
+
+Show:
+
+- what failed
+- payment/reference
+- provider response
+- whether money moved
+- whether retry is safe
+- recommended next step
+
+---
+
+# 154. SEED DATA
+
+Create realistic development/test data.
+
+### Bank Accounts
+
+- operating
+- settlement
+- payroll
+- reserve
+- foreign currency
+
+### Payments
+
+- pending
+- approved
+- scheduled
+- processing
+- successful
+- failed
+- returned
+- reconciled
+
+### Beneficiaries
+
+- supplier
+- partner
+- employee
+- customer
+
+### Settlements
+
+- successful
+- delayed
+- mismatched
+
+### Reconciliation
+
+- matched
+- unmatched
+- partial
+- exception
+
+### Forecasts
+
+- base
+- upside
+- downside
+- stress
+
+### Risk
+
+- suspicious payment
+- low cash
+- settlement delay
+- FX exposure
+
+All seed data must be clearly marked as mock/test data.
+
+---
+
+# 155. DATA MODEL
+
+Create appropriate entities such as:
+
+- bank_accounts
+- bank_account_signatories
+- bank_relationships
+- bank_transactions
+- bank_statements
+- cash_positions
+- cash_position_snapshots
+- cash_forecasts
+- cash_forecast_items
+- liquidity_positions
+- liquidity_scenarios
+- payment_requests
+- payments
+- payment_batches
+- payment_approvals
+- payment_routes
+- payment_providers
+- beneficiaries
+- beneficiary_bank_accounts
+- beneficiary_change_requests
+- payment_failures
+- payment_holds
+- payment_reversals
+- refunds
+- chargebacks
+- collections
+- settlements
+- settlement_items
+- reconciliation_runs
+- reconciliation_items
+- intercompany_transfers
+- debt_facilities
+- debt_schedules
+- debt_covenants
+- investments
+- fx_exposures
+- treasury_risks
+- treasury_policies
+- treasury_alerts
+
+Reuse existing entities for:
+
+- users
+- organizations
+- legal entities
+- customers
+- partners
+- suppliers
+- employees
+- invoices
+- purchase orders
+- orders
+- accounting entries
+- integrations
+- audit records
+
+---
+
+# 156. ID STRATEGY
+
+Use stable identifiers:
+
+- TRS-000001 — Treasury record
+- BANK-000001 — Bank account
+- PAY-000001 — Payment
+- PB-000001 — Payment batch
+- BEN-000001 — Beneficiary
+- SET-000001 — Settlement
+- REC-000001 — Reconciliation
+- CF-000001 — Cash forecast
+- DEBT-000001 — Debt facility
+
+Never reuse IDs.
+
+---
+
+# 157. MULTI-ORGANIZATION SECURITY
+
+Every treasury record must respect:
+
+- organization
+- legal entity
+- currency
+- business unit
+- role
+- permission
+- scope
+
+Organization A must never see or control Organization B's:
+
+- bank accounts
+- payments
+- beneficiaries
+- cash
+- settlements
+- debt
+- treasury data
+
+---
+
+# 158. FIELD-LEVEL SECURITY
+
+Restrict sensitive fields such as:
+
+- bank account details
+- beneficiary account
+- payment credentials
+- payment tokens
+- funding details
+- debt information
+- sensitive treasury risk information
+
+---
+
+# 159. API SECURITY
+
+All treasury APIs must enforce:
+
+- authentication
+- authorization
+- organization scope
+- permission
+- approval state
+- idempotency
+- audit
+- validation
+
+Never trust frontend permission checks alone.
+
+---
+
+# 160. DIRECT URL/API TESTING
+
+Verify that restricted treasury data cannot be accessed through:
+
+- direct URL
+- API
+- search
+- export
+- filters
+- notifications
+- AI
+- reports
+- saved views
+
+---
+
+# 161. AUDIT INTEGRATION
+
+Use the central Audit module.
+
+Treasury must not create a separate isolated audit database.
+
+---
+
+# 162. RISK & SECURITY INTEGRATION
+
+Use central Risk/Compliance/Security for:
+
+- fraud risk
+- payment risk
+- suspicious activity
+- security incidents
+- control monitoring
+
+Treasury provides relevant signals.
+
+---
+
+# 163. ANALYTICS INTEGRATION
+
+Send governed treasury data to Analytics & BI.
+
+Do not duplicate certified KPI definitions.
+
+---
+
+# 164. DOCUMENTS INTEGRATION
+
+Use Documents & Knowledge for:
+
+- bank agreements
+- payment evidence
+- facility agreements
+- treasury policies
+- bank confirmations
+- settlement reports
+
+---
+
+# 165. COMMUNICATIONS INTEGRATION
+
+Use Communications/Notifications for:
+
+- approvals
+- payment status
+- alerts
+- provider incidents
+- treasury notifications
+
+---
+
+# 166. AI & AUTOMATION INTEGRATION
+
+AI & Automation can trigger:
+
+- forecast refresh
+- reconciliation jobs
+- payment alerts
+- settlement checks
+- credential expiry alerts
+
+But financial execution must remain permissioned and approval-controlled.
+
+---
+
+# 167. AUTOMATION SAFETY
+
+Automations may:
+
+- prepare
+- calculate
+- validate
+- notify
+- reconcile
+- recommend
+
+High-risk financial actions should require explicit authorized approval.
+
+---
+
+# 168. NEVER AUTOMATE BLINDLY
+
+Never allow automation to independently:
+
+- change beneficiary bank details
+- release high-value payments
+- transfer money
+- change payment limits
+- disable fraud controls
+- create bank accounts
+- change treasury policies
+- approve its own financial action
+
+---
+
+# 169. FINAL SOURCE-OF-TRUTH RULE
+
+The architecture must remain:
+
+**Finance**
+
+= accounting truth
+
+**Treasury**
+
+= cash/payment/liquidity execution truth
+
+**Integrations**
+
+= technical connectivity truth
+
+**Commerce**
+
+= commercial transaction truth
+
+**Partners & Suppliers**
+
+= external relationship truth
+
+**Procurement**
+
+= purchasing obligation truth
+
+**Risk/Security**
+
+= risk/control truth
+
+**Audit**
+
+= audit truth
+
+**Analytics**
+
+= analytical truth
+
+---
+
+# 170. FINAL CLICK PAYMENT MODEL
+
+For every payment-related transaction preserve:
+
+**Business Event**
+
+↓
+
+**Commercial / Operational Amount**
+
+↓
+
+**Payment Amount**
+
+↓
+
+**Fees**
+
+↓
+
+**Taxes**
+
+↓
+
+**Discounts**
+
+↓
+
+**Refunds**
+
+↓
+
+**Settlement**
+
+↓
+
+**Bank Movement**
+
+↓
+
+**Reconciliation**
+
+↓
+
+**Accounting**
+
+Do not collapse these into one amount.
+
+---
+
+# 171. ACCEPTANCE CRITERIA
+
+Treasury & Payments is complete only when:
+
+- Treasury Home works
+- Cash Position works
+- Bank Accounts works
+- Bank Relationships works
+- Bank Transactions works
+- Bank Statements work
+- Cash Forecasting works
+- Liquidity Management works
+- Cash Scenarios work
+- Payment Center works
+- Payment Requests work
+- Payment Approvals work
+- Payment Batches work
+- Beneficiary Management works
+- Beneficiary Change Controls work
+- Payment Routing works
+- Payment Providers work
+- Payment Scheduling works
+- Payment Holds work
+- Payment Cancellation works
+- Payment Failure handling works
+- Payment Retry controls work
+- Payment Idempotency works
+- Refunds work
+- Chargebacks work
+- Collections work
+- Settlements work
+- Partner Payouts work
+- Bank Reconciliation works
+- Settlement Reconciliation works
+- Intercompany Transfers work
+- Funding management works
+- Debt management works
+- Covenant tracking works
+- Investment management works where enabled
+- FX exposure works where enabled
+- Treasury risk works
+- Fraud controls work
+- Liquidity alerts work
+- Payment alerts work
+- Treasury analytics work
+- Treasury reporting works
+- Approval matrix works
+- Segregation of duties works
+- Audit works
+- Notifications work
+- Search works
+- AI assistance works with strict controls
+- Organization isolation works
+- Legal entity isolation works
+- API security works
+- Integration with Finance works
+- Integration with Procurement works
+- Integration with Commerce works
+- Integration with Partners works
+- Integration with HR works
+- Integration with Risk/Security works
+- Integration with Audit works
+- Integration with Analytics works
+- Integration with Integrations works
+- Responsive design works
+- Accessibility works
+- Loading states work
+- Empty states work
+- Error states work
+- Production/test environments are separated
+- Mock data is clearly identified
+- No duplicate financial source-of-truth systems exist
+
+---
+
+# 172. FINAL TREASURY ARCHITECTURE
+
+The final architecture should be:
+
+**BUSINESS OBLIGATIONS**
+
+↓
+
+Finance  
+Procurement  
+Commerce  
+HR  
+Partners  
+Projects  
+Operations
+
+↓
+
+**TREASURY**
+
+Cash
+
+Liquidity
+
+Payments
+
+Collections
+
+Settlements
+
+Bank Accounts
+
+Funding
+
+Debt
+
+FX
+
+Treasury Risk
+
+↓
+
+**INTEGRATIONS**
+
+Banks
+
+Payment Providers
+
+Payout Providers
+
+Financial Institutions
+
+↓
+
+**ACTUAL CASH MOVEMENT**
+
+↓
+
+**BANK TRANSACTIONS**
+
+↓
+
+**RECONCILIATION**
+
+↓
+
+**FINANCE**
+
+Accounting
+
+↓
+
+**ANALYTICS**
+
+Reporting
+
+Forecasting
+
+Decision Support
+
+---
+
+# 173. FINAL PRINCIPLE
+
+Treasury & Payments must operate as the organization's **financial movement and liquidity control center**.
+
+It must answer:
+
+**Where is our cash?**
+
+**How much is available?**
+
+**What cash is coming?**
+
+**What cash must leave?**
+
+**Can we meet our obligations?**
+
+**Who requested the payment?**
+
+**Who approved it?**
+
+**Who released it?**
+
+**Where was it sent?**
+
+**Did the bank/provider accept it?**
+
+**Did the money actually move?**
+
+**Was it reconciled?**
+
+**What was the accounting impact?**
+
+**What risks exist?**
+
+**What happens if liquidity changes?**
+
+The final operating model is:
+
+**FORECAST → PLAN → AUTHORIZE → EXECUTE → MONITOR → RECONCILE → ACCOUNT → ANALYZE → CONTROL → IMPROVE**

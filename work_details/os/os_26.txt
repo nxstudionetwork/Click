@@ -1,0 +1,3721 @@
+# BUSINESS OS — QUALITY MANAGEMENT
+
+Build the **Quality Management** module as the centralized enterprise quality, inspection, nonconformance, corrective-action, preventive-action, supplier-quality, process-quality, customer-quality and continuous-improvement system for Click Business OS.
+
+This must be a **full enterprise Quality Management System (QMS)**, not a simple checklist or inspection page.
+
+The module must manage:
+
+- quality policies
+- quality standards
+- quality objectives
+- quality plans
+- quality requirements
+- specifications
+- inspection plans
+- inspection characteristics
+- incoming quality
+- in-process quality
+- final quality
+- service quality
+- product quality
+- supplier quality
+- partner quality
+- warehouse quality
+- logistics quality
+- customer complaints
+- defects
+- nonconformances
+- corrective actions
+- preventive actions
+- CAPA
+- root-cause analysis
+- deviations
+- concessions
+- waivers
+- quarantine
+- holds
+- release decisions
+- quality audits
+- quality evidence
+- calibration
+- testing
+- sampling
+- certificates
+- quality scorecards
+- quality KPIs
+- quality risks
+- continuous improvement
+- lessons learned
+- quality analytics
+- quality AI
+- quality automation
+
+The central principle is:
+
+**DEFINE → PREVENT → INSPECT → DETECT → CONTAIN → INVESTIGATE → CORRECT → PREVENT RECURRENCE → VERIFY → IMPROVE**
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING SYSTEM
+
+Before building anything, inspect the entire Click Business OS architecture.
+
+Inspect:
+
+- frontend
+- backend
+- database
+- schema
+- API architecture
+- authentication
+- authorization
+- organizations
+- legal entities
+- locations
+- branches
+- users
+- roles
+- permissions
+- workflows
+- approvals
+- notifications
+- communications
+- documents
+- search
+- audit
+- risk
+- compliance
+- security
+- procurement
+- suppliers
+- partners
+- inventory
+- warehouse
+- supply chain
+- operations
+- sales
+- commerce
+- CRM
+- customer support
+- projects
+- analytics
+- AI
+- automation
+- integrations
+
+Reuse the existing architecture.
+
+Do NOT create duplicate:
+
+- users
+- organizations
+- roles
+- permissions
+- approval engine
+- workflow engine
+- audit engine
+- document storage
+- notification engine
+- search
+- analytics
+- supplier master
+- partner master
+- inventory master
+- customer master
+- risk engine
+
+Quality Management must integrate with those systems.
+
+---
+
+# 2. CORE PURPOSE
+
+Quality Management should answer:
+
+> "Are our products, services, processes, suppliers, partners and operations meeting defined requirements, and when they do not, can we detect, contain, investigate, correct and prevent the problem?"
+
+It must manage both:
+
+### Preventive Quality
+
+Prevent defects before they occur.
+
+### Detective Quality
+
+Detect defects when they occur.
+
+### Corrective Quality
+
+Correct an identified problem.
+
+### Preventive Action
+
+Prevent recurrence or potential occurrence.
+
+### Continuous Improvement
+
+Improve the underlying process.
+
+---
+
+# 3. QUALITY MANAGEMENT IS NOT JUST INSPECTION
+
+The system must distinguish:
+
+**Quality Planning**
+
+from
+
+**Quality Control**
+
+from
+
+**Quality Assurance**
+
+from
+
+**Quality Improvement**
+
+### Quality Planning
+
+Define requirements, standards, specifications and controls.
+
+### Quality Control
+
+Inspect and test outputs.
+
+### Quality Assurance
+
+Ensure processes consistently operate according to defined requirements.
+
+### Quality Improvement
+
+Analyze failures and improve processes.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create:
+
+## Quality Home
+
+- Quality Command Center
+- Quality Pulse
+- Quality Alerts
+- Open Defects
+- Open Nonconformances
+- CAPA
+- Inspections
+- Complaints
+- Supplier Quality
+- Partner Quality
+- Process Quality
+- Audits
+- Certificates
+- Calibration
+- Quality Risks
+- Continuous Improvement
+- Analytics
+- Administration
+
+---
+
+# 5. QUALITY HOME
+
+Create a Quality Command Center.
+
+Display:
+
+### Quality Pulse
+
+- overall quality score
+- open defects
+- critical defects
+- open nonconformances
+- CAPA overdue
+- complaints
+- supplier quality
+- partner quality
+- inspection pass rate
+- first-pass yield
+- rejection rate
+- rework rate
+
+### Alerts
+
+- critical defect
+- product hold
+- supplier failure
+- partner quality issue
+- repeated defect
+- CAPA overdue
+- certificate expiry
+- calibration due
+- audit finding
+- complaint escalation
+
+### Today's Work
+
+- inspections
+- reviews
+- approvals
+- CAPA actions
+- investigations
+- releases
+
+---
+
+# 6. QUALITY OBJECTIVES
+
+Define organization-level quality objectives.
+
+Examples:
+
+- reduce defect rate
+- reduce customer complaints
+- improve first-pass yield
+- reduce rework
+- improve supplier quality
+- improve service reliability
+- reduce repeat nonconformances
+- reduce CAPA recurrence
+- improve inspection completion
+
+Each objective should have:
+
+- objective
+- owner
+- metric
+- baseline
+- target
+- deadline
+- status
+- review frequency
+
+---
+
+# 7. QUALITY POLICY
+
+Support:
+
+- quality policy
+- quality principles
+- quality objectives
+- approved standards
+- responsibilities
+- escalation rules
+
+Documents & Knowledge remains the authoritative document repository.
+
+Quality Management controls quality-specific applicability and workflow.
+
+---
+
+# 8. QUALITY REQUIREMENTS
+
+Define requirements for:
+
+- products
+- services
+- processes
+- suppliers
+- partners
+- warehouses
+- logistics
+- customer experience
+
+Each requirement should have:
+
+- requirement ID
+- description
+- source
+- category
+- severity
+- applicable entity
+- effective date
+- owner
+- verification method
+
+---
+
+# 9. SPECIFICATIONS
+
+Support:
+
+- product specifications
+- service specifications
+- packaging specifications
+- material specifications
+- process specifications
+- acceptance criteria
+- tolerance
+- measurement unit
+- revision
+
+Do not hard-code specifications into frontend screens.
+
+---
+
+# 10. SPECIFICATION VERSIONING
+
+Every specification must support:
+
+- version
+- status
+- effective date
+- superseded date
+- owner
+- approval
+- change history
+
+Do not overwrite historical specifications.
+
+---
+
+# 11. QUALITY PLANS
+
+Create Quality Plans.
+
+A quality plan may define:
+
+- what is inspected
+- where
+- when
+- by whom
+- method
+- sampling
+- acceptance criteria
+- required evidence
+- escalation
+- disposition
+
+---
+
+# 12. INSPECTION PLAN
+
+Support:
+
+### Incoming Inspection
+
+Materials/products received.
+
+### In-Process Inspection
+
+During operations.
+
+### Final Inspection
+
+Before release.
+
+### Outgoing Inspection
+
+Before shipment.
+
+### Service Inspection
+
+During/after service delivery.
+
+### Periodic Inspection
+
+Scheduled quality checks.
+
+### Customer-Specific Inspection
+
+Requirements for specific customers/contracts.
+
+---
+
+# 13. INSPECTION CHARACTERISTICS
+
+Each inspection characteristic should contain:
+
+- characteristic ID
+- name
+- type
+- unit
+- minimum
+- maximum
+- target
+- tolerance
+- inspection method
+- sampling rule
+- acceptance rule
+- required evidence
+
+---
+
+# 14. MEASUREMENT TYPES
+
+Support:
+
+- numeric
+- pass/fail
+- text
+- checklist
+- image
+- document
+- barcode
+- QR
+- laboratory result
+- sensor result where integrated
+
+---
+
+# 15. SAMPLING
+
+Support configurable sampling plans.
+
+Examples:
+
+- 100% inspection
+- random sample
+- percentage
+- fixed quantity
+- risk-based sample
+
+Sampling rules must be configurable rather than hard-coded.
+
+---
+
+# 16. QUALITY INSPECTION LIFECYCLE
+
+Use:
+
+**Scheduled**
+
+→ **Assigned**
+
+→ **In Progress**
+
+→ **Sample Collected**
+
+→ **Testing**
+
+→ **Review**
+
+→ **Pass**
+
+or
+
+**Fail**
+
+or
+
+**Conditional Release**
+
+→ **Disposition**
+
+→ **Closed**
+
+---
+
+# 17. INSPECTION RECORD
+
+Each inspection should contain:
+
+- Inspection ID
+- object
+- product/service
+- batch/lot/serial
+- supplier/partner
+- location
+- inspector
+- date/time
+- inspection plan
+- sample size
+- characteristics
+- results
+- evidence
+- deviations
+- conclusion
+- disposition
+- approval
+
+---
+
+# 18. INSPECTOR ASSIGNMENT
+
+Support:
+
+- inspector
+- quality engineer
+- reviewer
+- laboratory
+- external testing organization
+
+Ensure appropriate permissions and competency requirements.
+
+---
+
+# 19. QUALITY COMPETENCY
+
+Where inspection requires specialized competence, track:
+
+- required skill
+- certification
+- authorization
+- expiry
+- training
+
+Do not assign restricted inspections to unauthorized users.
+
+---
+
+# 20. TESTING
+
+Support:
+
+- test request
+- test method
+- sample
+- laboratory
+- result
+- unit
+- acceptance criteria
+- evidence
+- reviewer
+
+---
+
+# 21. LABORATORY INTEGRATION
+
+Where applicable integrate with:
+
+- internal laboratory
+- external laboratory
+- testing provider
+
+Use Integrations for technical connectivity.
+
+Quality owns test requirements and interpretation.
+
+---
+
+# 22. CERTIFICATES
+
+Support:
+
+- Certificate of Analysis
+- Certificate of Conformance
+- quality certificate
+- inspection certificate
+- test certificate
+- supplier certificate
+
+Track:
+
+- issuer
+- issue date
+- expiry
+- scope
+- related product/batch
+- verification
+
+---
+
+# 23. CERTIFICATE VERIFICATION
+
+Support:
+
+- document verification
+- issuer verification
+- expiry monitoring
+- authenticity status
+- related inspection
+
+Never mark an unverified certificate as approved.
+
+---
+
+# 24. BATCH / LOT QUALITY
+
+Where applicable, quality records must connect to:
+
+- batch
+- lot
+- serial
+- product
+- supplier
+- warehouse
+- receipt
+- production/processing
+- shipment
+
+This allows traceability.
+
+---
+
+# 25. TRACEABILITY
+
+Support:
+
+**Supplier**
+
+→ **Material/Product**
+
+→ **Batch/Lot**
+
+→ **Warehouse**
+
+→ **Processing**
+
+→ **Inspection**
+
+→ **Order**
+
+→ **Shipment**
+
+→ **Customer**
+
+Where the business process requires this level of traceability.
+
+---
+
+# 26. NONCONFORMANCE
+
+Create a dedicated Nonconformance workspace.
+
+A nonconformance means a defined requirement was not met.
+
+Examples:
+
+- product outside specification
+- damaged goods
+- incorrect quantity
+- incorrect packaging
+- service failure
+- process deviation
+- supplier failure
+- partner failure
+- documentation failure
+
+---
+
+# 27. NONCONFORMANCE RECORD
+
+Include:
+
+- NC ID
+- source
+- requirement violated
+- object
+- location
+- date
+- detected by
+- severity
+- evidence
+- containment
+- root cause
+- corrective action
+- preventive action
+- owner
+- due date
+- disposition
+- verification
+- closure
+
+---
+
+# 28. NONCONFORMANCE SEVERITY
+
+Configurable levels:
+
+- Minor
+- Major
+- Critical
+
+Organizations may define additional categories.
+
+---
+
+# 29. CRITICAL QUALITY EVENT
+
+For critical defects:
+
+Immediately trigger:
+
+- escalation
+- containment
+- notification
+- risk review
+- responsible owner
+- management visibility
+
+Where required, connect to Compliance, Legal, Risk or Security.
+
+---
+
+# 30. CONTAINMENT
+
+Containment prevents further spread.
+
+Examples:
+
+- hold inventory
+- stop shipment
+- stop process
+- isolate batch
+- suspend supplier lot
+- suspend partner service
+- inspect additional samples
+- notify responsible team
+
+Containment is not the same as corrective action.
+
+---
+
+# 31. QUARANTINE
+
+Integrate with Inventory/Warehouse.
+
+Quality may request:
+
+**QUARANTINE**
+
+Inventory remains the source of truth for physical stock state.
+
+Quality owns the quality reason/decision.
+
+---
+
+# 32. QUALITY HOLD
+
+Support:
+
+- product hold
+- batch hold
+- shipment hold
+- service hold
+- supplier hold
+- partner hold
+
+Every hold should have:
+
+- reason
+- owner
+- start date
+- review date
+- release authority
+
+---
+
+# 33. DISPOSITION
+
+After a failed inspection/nonconformance, support:
+
+- release
+- reject
+- rework
+- repair
+- return to supplier
+- scrap
+- downgrade
+- use-as-is
+- conditional release
+- additional inspection
+
+Availability must be controlled by authorization.
+
+---
+
+# 34. DISPOSITION APPROVAL
+
+High-impact dispositions require approval.
+
+Examples:
+
+- use-as-is
+- conditional release
+- major deviation
+- critical batch release
+- customer-impacting release
+
+---
+
+# 35. CAPA
+
+Create a full CAPA system.
+
+CAPA =:
+
+**Corrective Action**
+
++
+
+**Preventive Action**
+
+---
+
+# 36. CORRECTIVE ACTION
+
+Corrective action addresses the cause of an existing nonconformance.
+
+Flow:
+
+Problem
+
+→ Investigation
+
+→ Root Cause
+
+→ Corrective Action
+
+→ Implementation
+
+→ Verification
+
+→ Effectiveness Check
+
+→ Closure
+
+---
+
+# 37. PREVENTIVE ACTION
+
+Preventive action addresses potential causes of problems before they occur.
+
+Examples:
+
+- process redesign
+- additional controls
+- training
+- supplier improvement
+- inspection enhancement
+- automation
+- documentation update
+
+---
+
+# 38. ROOT-CAUSE ANALYSIS
+
+Support:
+
+- 5 Whys
+- Fishbone/Ishikawa
+- Pareto analysis
+- fault-tree analysis where appropriate
+- process analysis
+- trend analysis
+
+Do not allow users to close a critical CAPA with "human error" as the complete root cause without appropriate investigation.
+
+---
+
+# 39. CAPA RECORD
+
+Include:
+
+- CAPA ID
+- source
+- problem
+- severity
+- root cause
+- corrective action
+- preventive action
+- owner
+- due date
+- evidence
+- implementation
+- effectiveness review
+- result
+- closure approval
+
+---
+
+# 40. CAPA EFFECTIVENESS
+
+A CAPA is not complete simply because an action was marked done.
+
+Require:
+
+**Action Completed**
+
+→
+
+**Effectiveness Review**
+
+→
+
+**Evidence**
+
+→
+
+**No Recurrence / Acceptable Result**
+
+→
+
+**Closure**
+
+---
+
+# 41. REPEAT DEFECT DETECTION
+
+Automatically identify:
+
+- repeated defect
+- same supplier
+- same product
+- same process
+- same location
+- same partner
+- same customer complaint
+
+Repeated problems should trigger investigation.
+
+---
+
+# 42. DEVIATIONS
+
+Support controlled deviations from approved requirements.
+
+Each deviation:
+
+- requirement
+- requested deviation
+- reason
+- impact
+- risk
+- duration
+- approval
+- expiry
+- affected records
+
+Never create permanent deviations accidentally.
+
+---
+
+# 43. WAIVERS
+
+Support approved waivers where organizational policy permits.
+
+A waiver must have:
+
+- scope
+- reason
+- risk assessment
+- approver
+- expiry
+- affected records
+
+---
+
+# 44. CHANGE CONTROL
+
+Quality-related changes must be controlled.
+
+Examples:
+
+- specification change
+- inspection-plan change
+- process change
+- supplier change
+- packaging change
+- test method change
+
+Flow:
+
+**Change Request**
+
+→ **Impact Analysis**
+
+→ **Quality Review**
+
+→ **Approval**
+
+→ **Implementation**
+
+→ **Verification**
+
+→ **Effective Date**
+
+---
+
+# 45. QUALITY CHANGE IMPACT
+
+Assess impact on:
+
+- product
+- service
+- customer
+- supplier
+- partner
+- inventory
+- operations
+- compliance
+- contracts
+- cost
+- training
+- documentation
+
+---
+
+# 46. SUPPLIER QUALITY
+
+Create dedicated Supplier Quality Management.
+
+Track:
+
+- supplier quality score
+- incoming defect rate
+- rejection rate
+- late quality documentation
+- repeat defects
+- CAPA performance
+- inspection results
+- complaints
+- audit results
+- certificates
+- corrective actions
+
+---
+
+# 47. SUPPLIER QUALITY LIFECYCLE
+
+**Supplier Qualification**
+
+→
+
+**Initial Quality Review**
+
+→
+
+**Approval**
+
+→
+
+**Monitoring**
+
+→
+
+**Inspection**
+
+→
+
+**Issue**
+
+→
+
+**CAPA**
+
+→
+
+**Reassessment**
+
+→
+
+**Approved / Restricted / Suspended**
+
+---
+
+# 48. SUPPLIER QUALITY SCORECARD
+
+Metrics:
+
+- defect rate
+- acceptance rate
+- first-pass rate
+- complaint rate
+- CAPA closure
+- audit score
+- documentation compliance
+- delivery quality
+- recurring defects
+
+Procurement owns commercial supplier management.
+
+Quality owns supplier quality performance.
+
+---
+
+# 49. PARTNER QUALITY
+
+Click must also monitor partner/service-provider quality.
+
+Examples:
+
+- restaurants
+- merchants
+- drivers
+- hotels
+- travel partners
+- service providers
+- pharmacies
+- parcel partners
+- cinema/show providers
+
+Track:
+
+- service quality
+- customer complaints
+- cancellations
+- fulfillment issues
+- SLA failures
+- safety-related quality events
+- repeat issues
+- corrective actions
+
+Partner quality does not make the partner a supplier.
+
+---
+
+# 50. CUSTOMER QUALITY
+
+Customer complaints can create quality events.
+
+Flow:
+
+Customer Complaint
+
+→
+
+Quality Review
+
+→
+
+Classification
+
+→
+
+Nonconformance if applicable
+
+→
+
+Investigation
+
+→
+
+CAPA
+
+→
+
+Customer Support
+
+→
+
+Resolution
+
+→
+
+Closure
+
+---
+
+# 51. COMPLAINT CATEGORIES
+
+Support:
+
+- product defect
+- service quality
+- damaged product
+- wrong item
+- poor packaging
+- delivery quality
+- partner service
+- safety concern
+- documentation
+- recurring problem
+
+Customer Support remains the case-management source of truth.
+
+Quality owns the quality investigation.
+
+---
+
+# 52. QUALITY ESCALATION
+
+If complaint indicates:
+
+- safety issue
+- regulatory issue
+- widespread defect
+- serious customer harm
+- fraud
+- security issue
+
+escalate to appropriate:
+
+- Risk
+- Compliance
+- Legal
+- Security
+- Operations
+- Executive management
+
+---
+
+# 53. PROCESS QUALITY
+
+Quality Management must monitor process quality.
+
+Examples:
+
+- order processing
+- procurement
+- receiving
+- warehouse
+- delivery
+- service delivery
+- customer onboarding
+- support resolution
+- partner onboarding
+
+---
+
+# 54. PROCESS CONTROL
+
+For critical processes define:
+
+- process
+- step
+- requirement
+- control
+- owner
+- measurement
+- frequency
+- evidence
+- escalation
+
+---
+
+# 55. QUALITY CONTROL POINTS
+
+Identify:
+
+- preventive controls
+- inspection points
+- approval points
+- verification points
+- release points
+
+---
+
+# 56. SERVICE QUALITY
+
+For Click's service ecosystem, support service-quality controls.
+
+Examples:
+
+### Ride
+
+- driver/service quality
+- cancellation
+- vehicle/service standard
+- complaint
+
+### Food
+
+- food quality
+- packaging
+- temperature where applicable
+- preparation/fulfillment quality
+
+### Hotel
+
+- room/service quality
+- cleanliness
+- booking/service issue
+
+### Pharmacy
+
+- order accuracy
+- packaging
+- documentation
+- applicable compliance escalation
+
+### Parcel
+
+- package condition
+- pickup quality
+- delivery quality
+
+### Services
+
+- service completion
+- SLA
+- customer rating
+- complaint
+- repeat issue
+
+Do not hard-code every category into the architecture; use configurable quality templates.
+
+---
+
+# 57. QUALITY TEMPLATES
+
+Create reusable templates:
+
+- product inspection
+- service inspection
+- supplier inspection
+- partner inspection
+- warehouse inspection
+- delivery inspection
+- complaint investigation
+- CAPA
+- audit
+- calibration
+- certification
+
+---
+
+# 58. AUDIT MANAGEMENT
+
+Quality-specific audits should support:
+
+- audit plan
+- audit scope
+- auditor
+- criteria
+- checklist
+- evidence
+- findings
+- corrective actions
+- follow-up
+- closure
+
+Audit module remains the enterprise audit source of truth.
+
+Quality provides quality-specific audit programs and findings.
+
+---
+
+# 59. QUALITY AUDIT TYPES
+
+Support:
+
+- internal quality audit
+- supplier quality audit
+- partner quality audit
+- process audit
+- product audit
+- service audit
+- system audit
+- follow-up audit
+
+---
+
+# 60. AUDIT FINDINGS
+
+Classify:
+
+- observation
+- minor finding
+- major finding
+- critical finding
+
+Connect findings to CAPA where required.
+
+---
+
+# 61. QUALITY CHECKLISTS
+
+Support:
+
+- reusable checklists
+- conditional questions
+- required evidence
+- scoring
+- pass/fail
+- comments
+- images
+- documents
+- signatures where appropriate
+
+---
+
+# 62. QUALITY EVIDENCE
+
+Allow evidence:
+
+- images
+- videos
+- documents
+- test results
+- measurements
+- certificates
+- signatures
+- timestamps
+- location where legitimately required
+
+Store files through the central Documents/Storage architecture.
+
+---
+
+# 63. DIGITAL SIGNATURES
+
+Where legally and technically appropriate support:
+
+- reviewer
+- inspector
+- approver
+- date/time
+- reason
+
+Do not build an ungoverned signature system if an existing enterprise signing service exists.
+
+---
+
+# 64. CALIBRATION
+
+Create calibration management for measurement equipment where applicable.
+
+Track:
+
+- equipment
+- asset ID
+- measurement type
+- calibration frequency
+- last calibration
+- next due date
+- certificate
+- provider
+- result
+- status
+
+---
+
+# 65. CALIBRATION STATUS
+
+Use:
+
+- Calibrated
+- Due Soon
+- Due
+- Overdue
+- Failed
+- Out of Service
+
+---
+
+# 66. EQUIPMENT FAILURE
+
+If calibration fails:
+
+- identify affected measurements
+- identify affected inspections
+- quarantine where required
+- investigate impact
+- document disposition
+
+Do not automatically invalidate all historical records without an impact assessment.
+
+---
+
+# 67. QUALITY RISK
+
+Track quality risks:
+
+- product risk
+- service risk
+- process risk
+- supplier risk
+- partner risk
+- customer risk
+- safety risk
+- operational risk
+
+Risk & Compliance remains the enterprise risk source of truth.
+
+Quality contributes quality-specific risk assessments.
+
+---
+
+# 68. RISK-BASED QUALITY
+
+Use risk to determine:
+
+- inspection frequency
+- sampling size
+- supplier monitoring
+- audit frequency
+- escalation
+- release controls
+
+High-risk areas should receive stronger controls.
+
+---
+
+# 69. QUALITY RISK SCORE
+
+Configurable factors:
+
+- severity
+- occurrence
+- detectability
+- customer impact
+- safety impact
+- regulatory impact
+
+Do not hard-code one scoring methodology if the organization may use different standards.
+
+---
+
+# 70. QUALITY INCIDENTS
+
+A major quality incident should have:
+
+- incident ID
+- discovery
+- affected scope
+- severity
+- containment
+- owner
+- investigation
+- communications
+- CAPA
+- closure
+
+---
+
+# 71. PRODUCT RECALL READINESS
+
+Where Click's business model requires it, support recall workflows.
+
+Flow:
+
+Defect Identified
+
+→
+
+Affected Batch/Lot
+
+→
+
+Traceability
+
+→
+
+Risk Review
+
+→
+
+Recall Decision
+
+→
+
+Affected Inventory/Orders
+
+→
+
+Customer/Partner Communication
+
+→
+
+Returns/Disposition
+
+→
+
+Reconciliation
+
+→
+
+CAPA
+
+Not every business line requires recall functionality; it should be configurable.
+
+---
+
+# 72. QUALITY HOLD AND INVENTORY
+
+When quality identifies a potentially defective inventory item:
+
+Quality:
+
+**requests/authorizes quality hold**
+
+Inventory:
+
+**maintains the actual stock status**
+
+Supply Chain:
+
+**controls movement/transport**
+
+This prevents duplicate stock systems.
+
+---
+
+# 73. QUALITY RELEASE
+
+Release decisions should be controlled.
+
+Possible statuses:
+
+- Released
+- Restricted Release
+- Conditional Release
+- Rejected
+- Rework Required
+- Return Required
+- Scrap Required
+
+---
+
+# 74. QUALITY AND PROCUREMENT
+
+Procurement:
+
+- purchases
+- contracts
+- supplier selection
+
+Quality:
+
+- quality requirements
+- supplier quality qualification
+- inspection
+- quality score
+
+Finance:
+
+- financial obligation/accounting
+
+---
+
+# 75. QUALITY AND INVENTORY
+
+Inventory:
+
+- stock quantity
+- warehouse location
+- movement
+
+Quality:
+
+- quality status
+- inspection
+- hold
+- disposition
+
+---
+
+# 76. QUALITY AND SUPPLY CHAIN
+
+Supply Chain:
+
+- transportation
+- shipment
+- delivery
+
+Quality:
+
+- shipment quality
+- damage
+- temperature/condition where applicable
+- delivery-quality issues
+
+---
+
+# 77. QUALITY AND OPERATIONS
+
+Operations:
+
+- executes processes
+
+Quality:
+
+- defines/checks quality controls
+- monitors deviations
+- investigates failures
+- improves processes
+
+---
+
+# 78. QUALITY AND CUSTOMER SUPPORT
+
+Support:
+
+- customer case
+- communication
+- resolution workflow
+
+Quality:
+
+- quality investigation
+- defect classification
+- CAPA
+
+---
+
+# 79. QUALITY AND SALES & COMMERCE
+
+Commerce:
+
+- products
+- pricing
+- orders
+- transactions
+
+Quality:
+
+- product/service quality information
+- defects
+- release status
+- quality-related restrictions
+
+---
+
+# 80. QUALITY AND PARTNERS
+
+Partners & Suppliers:
+
+- relationship
+- commercial terms
+- onboarding
+
+Quality:
+
+- quality qualification
+- quality score
+- inspections
+- complaints
+- CAPA
+
+---
+
+# 81. QUALITY AND PROJECTS
+
+Projects may have:
+
+- quality deliverables
+- acceptance criteria
+- inspections
+- quality gates
+- testing
+- defects
+- sign-off
+
+Projects owns project execution.
+
+Quality owns quality governance and verification.
+
+---
+
+# 82. QUALITY GATES
+
+Support stage gates.
+
+Example:
+
+Design
+
+→
+
+Prototype
+
+→
+
+Testing
+
+→
+
+Quality Review
+
+→
+
+Approval
+
+→
+
+Production/Launch
+
+Each gate can have:
+
+- criteria
+- evidence
+- approval
+- outcome
+
+---
+
+# 83. ACCEPTANCE CRITERIA
+
+Every major deliverable may define:
+
+- requirement
+- acceptance criteria
+- test
+- evidence
+- reviewer
+- approval
+
+---
+
+# 84. QUALITY OF CHANGE
+
+Any major operational change may trigger:
+
+- quality impact assessment
+- inspection plan review
+- training
+- documentation update
+- validation
+
+---
+
+# 85. CONTINUOUS IMPROVEMENT
+
+Create a dedicated workspace.
+
+Support:
+
+- improvement ideas
+- process improvement
+- defect reduction
+- cost-of-quality improvement
+- automation opportunities
+- waste reduction
+- customer experience improvement
+
+---
+
+# 86. IMPROVEMENT IDEA
+
+Fields:
+
+- idea
+- problem
+- current state
+- proposed improvement
+- expected benefit
+- owner
+- cost
+- risk
+- target
+- status
+
+---
+
+# 87. CONTINUOUS IMPROVEMENT LIFECYCLE
+
+**Idea**
+
+→
+
+**Review**
+
+→
+
+**Prioritize**
+
+→
+
+**Approve**
+
+→
+
+**Implement**
+
+→
+
+**Measure**
+
+→
+
+**Standardize**
+
+→
+
+**Close**
+
+---
+
+# 88. COST OF QUALITY
+
+Track where data permits:
+
+### Prevention Cost
+
+Training, quality planning, preventive controls.
+
+### Appraisal Cost
+
+Inspection, testing, audits.
+
+### Internal Failure Cost
+
+Rework, scrap, correction.
+
+### External Failure Cost
+
+Returns, complaints, refunds, warranty/service recovery.
+
+Do not double-count financial amounts already owned by Finance.
+
+Quality provides the quality classification and analysis.
+
+Finance provides official accounting values.
+
+---
+
+# 89. QUALITY ANALYTICS
+
+Provide:
+
+- defect trend
+- defect rate
+- inspection pass rate
+- first-pass yield
+- rejection rate
+- rework rate
+- scrap rate
+- complaint rate
+- CAPA aging
+- repeat defect rate
+- supplier quality
+- partner quality
+- audit findings
+- calibration compliance
+- certificate compliance
+
+---
+
+# 90. QUALITY KPI DEFINITIONS
+
+Every certified KPI should have:
+
+- KPI ID
+- name
+- definition
+- formula
+- owner
+- data source
+- target
+- threshold
+- frequency
+- unit
+- effective date
+
+Analytics & BI remains the enterprise source for certified cross-module KPI definitions.
+
+---
+
+# 91. DEFECT TRENDING
+
+Analyze by:
+
+- product
+- service
+- supplier
+- partner
+- location
+- process
+- employee/team where appropriate
+- time
+- batch
+- customer segment
+
+Apply privacy and access restrictions.
+
+---
+
+# 92. PARETO ANALYSIS
+
+Identify the largest contributors to:
+
+- defects
+- complaints
+- returns
+- failures
+- rework
+
+---
+
+# 93. QUALITY HEATMAP
+
+Show quality issues by:
+
+- location
+- product
+- partner
+- supplier
+- process
+- severity
+
+---
+
+# 94. CUSTOMER QUALITY TREND
+
+Combine approved data from:
+
+CRM
+
++
+
+Customer Support
+
++
+
+Commerce
+
++
+
+Quality
+
+to identify recurring quality problems.
+
+---
+
+# 95. SUPPLIER QUALITY TREND
+
+Track:
+
+- incoming defects
+- repeat defects
+- inspection failures
+- CAPA
+- audit findings
+- documentation failures
+
+---
+
+# 96. PARTNER QUALITY TREND
+
+Track:
+
+- complaints
+- service failures
+- SLA failures
+- cancellations
+- quality ratings
+- repeat incidents
+
+---
+
+# 97. QUALITY ALERTS
+
+Automatically alert on:
+
+- critical defect
+- repeat defect
+- sudden defect increase
+- supplier quality collapse
+- partner quality collapse
+- CAPA overdue
+- certificate expiry
+- calibration overdue
+- critical audit finding
+- customer safety concern
+
+---
+
+# 98. QUALITY AUTOMATION
+
+Automate low-risk activities:
+
+- inspection scheduling
+- certificate expiry reminders
+- calibration reminders
+- CAPA reminders
+- quality score calculation
+- defect trend alerts
+- report generation
+- follow-up tasks
+
+High-impact quality decisions must remain controlled.
+
+---
+
+# 99. AI FOR QUALITY
+
+Provide an AI Quality Assistant.
+
+AI may:
+
+- summarize inspection results
+- identify defect patterns
+- identify recurring issues
+- suggest root-cause hypotheses
+- draft CAPA
+- suggest inspection plans
+- analyze complaints
+- summarize supplier quality
+- summarize partner quality
+- detect anomalies
+- recommend preventive controls
+- identify potential process improvement
+- generate quality reports
+- identify overdue quality actions
+
+AI must NOT independently:
+
+- approve critical release
+- release quarantined inventory
+- close critical CAPA
+- declare a product safe
+- override inspection criteria
+- change quality specifications
+- waive requirements
+- approve deviations
+- suppress complaints
+- delete quality records
+- make regulatory decisions
+
+**AI recommendation ≠ quality approval.**
+
+---
+
+# 100. AI ROOT-CAUSE ASSISTANT
+
+AI can suggest:
+
+Possible causes:
+
+1. Process variation
+2. Supplier material variation
+3. Training gap
+4. Equipment issue
+5. Incorrect specification
+6. Measurement issue
+
+But the investigator must verify the root cause.
+
+---
+
+# 101. AI QUALITY SUMMARY
+
+For executives:
+
+"Defects increased 18% this month, primarily from two suppliers and one warehouse."
+
+Show:
+
+- supporting data
+- time period
+- confidence
+- affected records
+- recommended investigation
+
+Do not fabricate causes.
+
+---
+
+# 102. AI DATA PROVENANCE
+
+Every AI-generated quality insight should identify:
+
+- data sources
+- time range
+- calculation
+- confidence where appropriate
+
+---
+
+# 103. QUALITY SEARCH
+
+Global search must support:
+
+- inspection ID
+- defect ID
+- NC ID
+- CAPA ID
+- product
+- batch
+- lot
+- serial
+- supplier
+- partner
+- complaint
+- certificate
+- audit finding
+- calibration record
+
+---
+
+# 104. QUALITY NOTIFICATIONS
+
+Notify:
+
+- inspector
+- reviewer
+- quality manager
+- process owner
+- supplier
+- partner where appropriate
+- customer support
+- operations
+
+Use centralized Notifications/Communications.
+
+---
+
+# 105. QUALITY DOCUMENTS
+
+Use central Documents & Knowledge for:
+
+- specifications
+- quality plans
+- inspection procedures
+- certificates
+- test reports
+- audit evidence
+- CAPA evidence
+- quality policies
+
+Do not create another document-storage system.
+
+---
+
+# 106. QUALITY AUDIT TRAIL
+
+Record:
+
+- inspection created
+- result changed
+- defect created
+- hold created
+- hold released
+- disposition changed
+- CAPA created
+- CAPA modified
+- CAPA closed
+- specification changed
+- quality plan changed
+- certificate verified
+- calibration updated
+- quality approval
+
+---
+
+# 107. RECORD IMMUTABILITY
+
+Historical quality results must not be silently overwritten.
+
+If a result needs correction:
+
+Create:
+
+- correction
+- reason
+- actor
+- timestamp
+- original value
+- corrected value
+- approval where required
+
+---
+
+# 108. DATA RETENTION
+
+Quality records should have configurable retention rules.
+
+Do not delete records simply because they are old.
+
+Consider:
+
+- product lifecycle
+- contracts
+- legal requirements
+- regulatory requirements
+- warranty periods
+- audit requirements
+
+Legal/Compliance should govern mandatory retention requirements.
+
+---
+
+# 109. ACCESS CONTROL
+
+Support roles such as:
+
+- Quality Administrator
+- Quality Manager
+- Quality Inspector
+- Quality Engineer
+- Auditor
+- Process Owner
+- Supplier Quality Manager
+- Partner Quality Manager
+- Reviewer
+- Approver
+- Read-Only Quality Analyst
+
+Do not assume job title equals permission.
+
+Use the central Identity & Permissions module.
+
+---
+
+# 110. SEGREGATION OF DUTIES
+
+Where appropriate:
+
+Inspector
+
+≠
+
+Approver
+
+≠
+
+CAPA Investigator
+
+≠
+
+CAPA Closure Approver
+
+Especially for critical quality decisions.
+
+---
+
+# 111. MULTI-ORGANIZATION
+
+Quality must respect:
+
+- organization
+- legal entity
+- business unit
+- location
+- warehouse
+- supplier
+- partner
+
+No cross-organization quality data leakage.
+
+---
+
+# 112. QUALITY DATA SECURITY
+
+Restrict:
+
+- confidential quality investigations
+- supplier performance
+- customer complaints
+- safety-related issues
+- internal audit evidence
+- corrective actions
+- sensitive commercial quality data
+
+---
+
+# 113. DIRECT ACCESS TESTING
+
+Verify restrictions through:
+
+- direct URL
+- API
+- search
+- export
+- reports
+- dashboards
+- AI
+- notifications
+- integrations
+
+---
+
+# 114. INTEGRATION WITH RISK & COMPLIANCE
+
+Quality events may create:
+
+- risk
+- compliance issue
+- regulatory concern
+- security concern
+
+Do not duplicate risk registers.
+
+Create controlled links to Risk/Compliance/Security.
+
+---
+
+# 115. INTEGRATION WITH AUDIT
+
+Quality audits should connect to the central Audit module where appropriate.
+
+Do not duplicate enterprise audit engagements.
+
+---
+
+# 116. INTEGRATION WITH LEGAL & CONTRACTS
+
+Quality issues may affect:
+
+- supplier contracts
+- partner contracts
+- customer commitments
+- warranties
+- claims
+- obligations
+
+Create controlled references.
+
+Legal remains the legal source of truth.
+
+---
+
+# 117. INTEGRATION WITH FINANCE
+
+Quality may provide financial-impact indicators:
+
+- scrap
+- rework
+- returns
+- refunds
+- claims
+
+Finance remains the accounting source of truth.
+
+---
+
+# 118. INTEGRATION WITH INVENTORY
+
+Quality can trigger:
+
+- hold
+- quarantine
+- release
+- disposition request
+
+Inventory remains responsible for actual stock quantities and locations.
+
+---
+
+# 119. INTEGRATION WITH PROCUREMENT
+
+Quality can provide:
+
+- supplier quality score
+- supplier inspection results
+- supplier corrective actions
+- supplier approval recommendations
+
+Procurement owns purchasing decisions.
+
+---
+
+# 120. INTEGRATION WITH PARTNERS & SUPPLIERS
+
+Quality provides:
+
+- qualification
+- quality score
+- quality incidents
+- CAPA
+- audit results
+
+Partners & Suppliers owns relationship lifecycle.
+
+---
+
+# 121. INTEGRATION WITH CUSTOMER SUPPORT
+
+Support creates:
+
+Customer Complaint
+
+→
+
+Quality Investigation
+
+→
+
+CAPA
+
+→
+
+Resolution
+
+Support remains responsible for customer communication/case management.
+
+---
+
+# 122. INTEGRATION WITH OPERATIONS
+
+Operations provides:
+
+- process execution
+- output
+- incidents
+- performance
+
+Quality provides:
+
+- controls
+- inspections
+- findings
+- improvement actions
+
+---
+
+# 123. INTEGRATION WITH PROJECTS
+
+Projects can consume:
+
+- quality gates
+- inspections
+- acceptance criteria
+- defects
+- CAPA
+
+---
+
+# 124. INTEGRATION WITH ANALYTICS
+
+Analytics receives governed quality data.
+
+Quality remains responsible for operational quality records.
+
+Analytics owns certified enterprise KPI definitions.
+
+---
+
+# 125. QUALITY MASTER DATA
+
+Avoid creating duplicate master data.
+
+Quality should reference:
+
+- product master
+- service catalog
+- supplier master
+- partner master
+- customer master
+- employee/identity
+- location
+- warehouse
+- asset
+- project
+
+---
+
+# 126. QUALITY OBJECT IDENTIFICATION
+
+Support quality records against:
+
+- product
+- SKU
+- service
+- batch
+- lot
+- serial
+- asset
+- process
+- location
+- supplier
+- partner
+- customer order
+- shipment
+- project
+
+---
+
+# 127. QUALITY RECORD RELATIONSHIPS
+
+A quality record should be able to connect:
+
+Product
+
+→ Batch
+
+→ Supplier
+
+→ Inspection
+
+→ Defect
+
+→ Nonconformance
+
+→ CAPA
+
+→ Customer Complaint
+
+→ Corrective Action
+
+→ Closure
+
+---
+
+# 128. QUALITY DASHBOARD DRILL-DOWN
+
+Every KPI should allow:
+
+Dashboard
+
+→ Metric
+
+→ Trend
+
+→ Segment
+
+→ Record
+
+→ Evidence
+
+→ Action
+
+---
+
+# 129. QUALITY ACTION MANAGEMENT
+
+Every significant quality issue should create actionable work:
+
+- owner
+- priority
+- due date
+- status
+- dependency
+- evidence
+- completion
+- verification
+
+Use the centralized Work/Projects task system where appropriate.
+
+---
+
+# 130. QUALITY SLAs
+
+Define SLAs for:
+
+- critical defect response
+- inspection completion
+- CAPA response
+- CAPA closure
+- complaint investigation
+- supplier response
+- audit finding response
+
+---
+
+# 131. ESCALATION
+
+If SLA is breached:
+
+Level 1
+
+→ Owner
+
+Level 2
+
+→ Manager
+
+Level 3
+
+→ Quality Head
+
+Level 4
+
+→ Executive / Risk / Compliance depending on severity
+
+---
+
+# 132. QUALITY REVIEW MEETINGS
+
+Support recurring quality reviews:
+
+- weekly
+- monthly
+- quarterly
+
+Review:
+
+- defects
+- CAPA
+- complaints
+- suppliers
+- partners
+- trends
+- risks
+- improvement projects
+
+---
+
+# 133. MANAGEMENT REVIEW
+
+Create a Quality Management Review workspace.
+
+Show:
+
+- objectives
+- KPI trends
+- major issues
+- audit results
+- customer feedback
+- supplier performance
+- CAPA
+- risks
+- improvement projects
+- decisions
+- actions
+
+---
+
+# 134. QUALITY MATURITY
+
+Track quality maturity across:
+
+- people
+- process
+- technology
+- suppliers
+- controls
+- data
+- continuous improvement
+
+---
+
+# 135. QUALITY TRAINING
+
+Quality-related training may include:
+
+- inspection procedures
+- process standards
+- quality policy
+- equipment use
+- corrective action
+- safety-related quality procedures
+
+HR/Learning remains the employee training source of truth.
+
+Quality defines required quality competency.
+
+---
+
+# 136. QUALITY CERTIFICATION
+
+Track required certifications for:
+
+- inspectors
+- laboratories
+- suppliers
+- partners
+- facilities
+- processes
+
+Do not assume every certificate is legally required; configure requirements by business area.
+
+---
+
+# 137. FACILITY QUALITY
+
+Where relevant inspect:
+
+- warehouse conditions
+- cleanliness
+- equipment
+- storage
+- process conditions
+- safety-related quality requirements
+
+Locations & Branches owns facility/location master data.
+
+---
+
+# 138. COLD CHAIN
+
+Where Click handles temperature-sensitive products, support configurable:
+
+- temperature requirements
+- monitoring
+- excursions
+- alerts
+- inspection
+- disposition
+
+Do not hard-code cold-chain requirements for unrelated categories.
+
+---
+
+# 139. QUALITY SENSOR INTEGRATION
+
+Where sensors exist, support:
+
+- readings
+- threshold
+- timestamp
+- device
+- location
+- alert
+- quality event
+
+Do not invent sensor readings when no sensor integration exists.
+
+---
+
+# 140. IMAGE-BASED QUALITY
+
+Where appropriate support image evidence.
+
+AI/computer vision may assist with:
+
+- visible damage
+- packaging issues
+- label mismatch
+- visual defects
+
+But critical release decisions require configured human/validated controls.
+
+---
+
+# 141. QUALITY AUTOMATED DETECTION
+
+Support automated alerts from:
+
+- inventory
+- warehouse
+- logistics
+- customer complaints
+- ratings
+- sensors
+- supplier data
+- partner data
+
+---
+
+# 142. QUALITY CONTROL PLAN
+
+Each critical product/service/process may have:
+
+- quality requirement
+- inspection point
+- inspection method
+- frequency
+- sample size
+- acceptance criteria
+- owner
+- escalation
+
+---
+
+# 143. QUALITY GATES
+
+Examples:
+
+### Supplier Gate
+
+Supplier must pass qualification.
+
+### Receiving Gate
+
+Goods must pass incoming inspection.
+
+### Production/Processing Gate
+
+Process must pass in-process inspection.
+
+### Release Gate
+
+Final quality approval required.
+
+### Shipment Gate
+
+Quality release before shipment where applicable.
+
+### Service Completion Gate
+
+Service quality accepted.
+
+---
+
+# 144. CUSTOMER ACCEPTANCE
+
+For applicable B2B/project/service deliveries support:
+
+- customer acceptance criteria
+- inspection
+- sign-off
+- rejection
+- rework
+- acceptance date
+
+---
+
+# 145. WARRANTY / AFTER-SALES QUALITY
+
+Where applicable connect:
+
+Warranty Claim
+
+→ Product
+
+→ Batch/Serial
+
+→ Quality History
+
+→ Defect
+
+→ CAPA
+
+Do not duplicate warranty accounting.
+
+---
+
+# 146. REWORK MANAGEMENT
+
+Track:
+
+- rework reason
+- quantity
+- process
+- owner
+- cost reference
+- result
+- inspection after rework
+
+---
+
+# 147. SCRAP MANAGEMENT
+
+Quality may authorize scrap.
+
+Inventory controls stock movement.
+
+Finance controls financial accounting.
+
+---
+
+# 148. RETURN-TO-SUPPLIER
+
+Support:
+
+Quality Failure
+
+→ Supplier Return Request
+
+→ Procurement/Supply Chain
+
+→ Inventory Movement
+
+→ Supplier Credit/Replacement
+
+→ CAPA
+
+---
+
+# 149. QUALITY ESCALATION MATRIX
+
+Severity should determine:
+
+- notification
+- containment
+- approval
+- investigation
+- CAPA
+- management review
+- external escalation where legally required
+
+---
+
+# 150. QUALITY GOVERNANCE
+
+Quality Administration should manage:
+
+- quality categories
+- severity levels
+- inspection templates
+- sampling rules
+- defect categories
+- CAPA templates
+- disposition types
+- quality policies
+- SLA
+- escalation rules
+- scoring rules
+
+Global system configuration remains in Administration/System Settings.
+
+---
+
+# 151. VERSIONING
+
+Version:
+
+- specifications
+- quality plans
+- inspection plans
+- checklists
+- test methods
+- quality policies
+- CAPA templates
+
+Never silently modify historical definitions.
+
+---
+
+# 152. CHANGE HISTORY
+
+For every configuration change:
+
+- actor
+- timestamp
+- old value
+- new value
+- reason
+- approval
+- effective date
+
+---
+
+# 153. QUALITY REPORTING
+
+Generate:
+
+- Quality Summary
+- Inspection Report
+- Nonconformance Report
+- CAPA Report
+- Supplier Quality Report
+- Partner Quality Report
+- Customer Complaint Quality Report
+- Defect Trend Report
+- Quality Audit Report
+- Calibration Report
+- Certificate Expiry Report
+- Quality Risk Report
+- Cost of Quality Report
+
+---
+
+# 154. QUALITY EXPORTS
+
+Exports require:
+
+- permission
+- data scope
+- classification check
+- audit
+- PII handling
+
+---
+
+# 155. PERFORMANCE
+
+Quality must support:
+
+- large inspection volumes
+- large batch histories
+- high-frequency quality events
+- large complaint datasets
+- large supplier/partner datasets
+
+Use:
+
+- pagination
+- indexing
+- asynchronous analytics
+- background jobs
+- caching
+- optimized queries
+
+---
+
+# 156. RESPONSIVE DESIGN
+
+Support:
+
+- desktop
+- laptop
+- tablet
+- mobile inspection workflows where appropriate
+
+Inspection screens should be usable in warehouses, facilities and field environments.
+
+---
+
+# 157. ACCESSIBILITY
+
+Support:
+
+- keyboard navigation
+- screen readers
+- accessible forms
+- accessible tables
+- clear status indicators
+- high-contrast states
+- focus management
+
+---
+
+# 158. LOADING STATES
+
+Provide:
+
+- skeletons
+- progress
+- processing
+- upload progress
+- inspection submission progress
+
+---
+
+# 159. EMPTY STATES
+
+Examples:
+
+"No inspections scheduled."
+
+"No open nonconformances."
+
+"No CAPA actions."
+
+"No quality alerts."
+
+---
+
+# 160. ERROR STATES
+
+Show:
+
+- what failed
+- affected record
+- whether data was saved
+- recovery action
+
+Never silently lose inspection results.
+
+---
+
+# 161. OFFLINE / FIELD READINESS
+
+Where field inspections require it, support controlled offline operation:
+
+- assigned inspections
+- local temporary data
+- evidence capture
+- sync queue
+- conflict handling
+- final server validation
+
+Do not treat unsynchronized offline data as final quality evidence until server synchronization succeeds.
+
+---
+
+# 162. MOBILE INSPECTION
+
+For authorized users support:
+
+- scan QR/barcode
+- open inspection
+- capture measurement
+- capture image
+- complete checklist
+- submit
+- sync
+
+---
+
+# 163. QR / BARCODE
+
+Use for:
+
+- product
+- batch
+- lot
+- serial
+- equipment
+- inspection
+- location
+
+---
+
+# 164. DATA VALIDATION
+
+Prevent:
+
+- invalid measurements
+- impossible values
+- missing mandatory evidence
+- duplicate inspections
+- invalid batch
+- unauthorized release
+
+---
+
+# 165. QUALITY DUPLICATE DETECTION
+
+Detect duplicate:
+
+- inspection
+- defect
+- CAPA
+- complaint
+- certificate
+
+Do not automatically merge critical quality records.
+
+---
+
+# 166. TESTING
+
+Test:
+
+### Functional
+
+- inspection
+- defect
+- NC
+- CAPA
+- hold
+- release
+- disposition
+- audit
+- certificate
+- calibration
+
+### Workflow
+
+- approvals
+- escalation
+- SLA
+- closure
+
+### Security
+
+- permissions
+- organization isolation
+- restricted evidence
+
+### Integration
+
+- inventory
+- procurement
+- suppliers
+- partners
+- support
+- finance
+- risk
+- audit
+- analytics
+
+---
+
+# 167. SECURITY TESTING
+
+Verify quality records cannot leak through:
+
+- URL
+- API
+- search
+- filters
+- exports
+- reports
+- notifications
+- AI
+- integrations
+
+---
+
+# 168. AUDIT TESTING
+
+Verify:
+
+- result corrections are tracked
+- approvals are tracked
+- holds are tracked
+- releases are tracked
+- CAPA closure is tracked
+- specification changes are tracked
+- certificate verification is tracked
+
+---
+
+# 169. SEED DATA
+
+Create realistic development data.
+
+### Inspections
+
+- passed
+- failed
+- pending
+- conditional
+
+### Defects
+
+- minor
+- major
+- critical
+
+### Nonconformances
+
+- open
+- investigating
+- contained
+- resolved
+
+### CAPA
+
+- draft
+- active
+- overdue
+- effectiveness review
+- closed
+
+### Suppliers
+
+- excellent
+- average
+- poor
+
+### Partners
+
+- good
+- warning
+- restricted
+
+### Complaints
+
+- new
+- investigating
+- resolved
+- escalated
+
+### Certificates
+
+- valid
+- expiring
+- expired
+
+### Calibration
+
+- valid
+- due
+- overdue
+
+Clearly mark all mock data.
+
+---
+
+# 170. DATA MODEL
+
+Create appropriate entities such as:
+
+- quality_objectives
+- quality_policies
+- quality_requirements
+- specifications
+- specification_versions
+- quality_plans
+- inspection_plans
+- inspection_characteristics
+- sampling_plans
+- inspections
+- inspection_results
+- test_requests
+- test_results
+- certificates
+- defects
+- nonconformances
+- containment_actions
+- dispositions
+- deviations
+- waivers
+- capa_records
+- corrective_actions
+- preventive_actions
+- effectiveness_reviews
+- quality_audits
+- quality_findings
+- quality_checklists
+- quality_evidence
+- calibration_records
+- quality_risks
+- quality_incidents
+- complaints_quality_links
+- supplier_quality_records
+- partner_quality_records
+- quality_hold_records
+- quality_release_records
+- improvement_ideas
+- improvement_projects
+- quality_alerts
+- quality_reviews
+
+Reuse existing master entities.
+
+---
+
+# 171. ID STRATEGY
+
+Use stable IDs:
+
+- QL-000001 — Quality Record
+- INSP-000001 — Inspection
+- DEF-000001 — Defect
+- NC-000001 — Nonconformance
+- CAPA-000001 — CAPA
+- AUD-Q-000001 — Quality Audit
+- CERT-000001 — Certificate
+- CAL-000001 — Calibration
+- QH-000001 — Quality Hold
+
+IDs must never be reused.
+
+---
+
+# 172. MULTI-TENANCY
+
+Every quality record must contain appropriate organization scope.
+
+Never allow cross-organization access without explicit authorization.
+
+---
+
+# 173. SOURCE-OF-TRUTH BOUNDARIES
+
+### Quality Management owns:
+
+- quality requirements
+- specifications
+- inspection plans
+- inspection results
+- defects
+- nonconformances
+- CAPA
+- quality holds/release decisions
+- quality disposition decisions
+- supplier quality
+- partner quality
+- quality audits
+- quality evidence
+- calibration
+- quality improvement
+- quality KPIs at operational source level
+
+### Inventory owns:
+
+- stock quantity
+- warehouse location
+- stock movements
+
+### Procurement owns:
+
+- purchasing
+- purchase orders
+- supplier commercial process
+
+### Partners & Suppliers owns:
+
+- organization
+- relationship
+- commercial lifecycle
+
+### Customer Support owns:
+
+- customer cases
+
+### Risk & Compliance owns:
+
+- enterprise risk
+- compliance
+- regulatory controls
+
+### Audit owns:
+
+- enterprise audit engagements
+
+### Finance owns:
+
+- accounting
+
+### Operations owns:
+
+- process execution
+
+### Analytics owns:
+
+- analytical models
+- certified enterprise metrics
+- dashboards
+
+---
+
+# 174. IMPORTANT BUSINESS RULES
+
+1. A failed inspection does not automatically mean inventory is deleted.
+
+2. A quality hold does not replace Inventory's stock record.
+
+3. A supplier quality issue does not automatically terminate the supplier relationship.
+
+4. A partner quality issue does not make the partner a supplier.
+
+5. A customer complaint does not automatically mean a product defect exists.
+
+6. An AI suggestion does not equal a quality decision.
+
+7. A completed CAPA action does not automatically mean CAPA is effective.
+
+8. A certificate does not automatically prove product quality.
+
+9. A passing inspection applies to the defined scope/sample unless the quality rule explicitly says otherwise.
+
+10. Historical quality records must remain traceable.
+
+11. Quality must never silently overwrite historical results.
+
+12. Critical quality decisions require appropriate human authorization.
+
+---
+
+# 175. FINAL QUALITY LIFECYCLE
+
+The complete quality lifecycle should be:
+
+**REQUIREMENT**
+
+→
+
+**SPECIFICATION**
+
+→
+
+**QUALITY PLAN**
+
+→
+
+**CONTROL**
+
+→
+
+**INSPECTION**
+
+→
+
+**RESULT**
+
+→
+
+**PASS / FAIL**
+
+→
+
+**CONTAINMENT**
+
+→
+
+**NONCONFORMANCE**
+
+→
+
+**ROOT CAUSE**
+
+→
+
+**CAPA**
+
+→
+
+**EFFECTIVENESS**
+
+→
+
+**CLOSE**
+
+→
+
+**TREND ANALYSIS**
+
+→
+
+**CONTINUOUS IMPROVEMENT**
+
+---
+
+# 176. FINAL ENTERPRISE QUALITY MODEL
+
+The architecture should connect:
+
+**QUALITY REQUIREMENTS**
+
+↓
+
+**QUALITY PLANNING**
+
+↓
+
+**PROCESS CONTROLS**
+
+↓
+
+**SUPPLIER / PARTNER QUALITY**
+
+↓
+
+**INCOMING QUALITY**
+
+↓
+
+**IN-PROCESS QUALITY**
+
+↓
+
+**FINAL QUALITY**
+
+↓
+
+**SERVICE / DELIVERY QUALITY**
+
+↓
+
+**CUSTOMER FEEDBACK**
+
+↓
+
+**DEFECT / NONCONFORMANCE**
+
+↓
+
+**CONTAINMENT**
+
+↓
+
+**CAPA**
+
+↓
+
+**EFFECTIVENESS**
+
+↓
+
+**AUDIT**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**CONTINUOUS IMPROVEMENT**
+
+---
+
+# 177. FINAL PRINCIPLE
+
+Quality Management must make Click capable of moving from:
+
+**"Something went wrong"**
+
+to:
+
+**"We detected it."**
+
+→
+
+**"We contained it."**
+
+→
+
+**"We found the cause."**
+
+→
+
+**"We corrected it."**
+
+→
+
+**"We verified the correction."**
+
+→
+
+**"We prevented recurrence."**
+
+→
+
+**"We improved the process."**
+
+The final operating principle is:
+
+**DEFINE → PREVENT → CONTROL → INSPECT → DETECT → CONTAIN → INVESTIGATE → CORRECT → VERIFY → IMPROVE → STANDARDIZE**

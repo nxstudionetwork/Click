@@ -1,0 +1,2815 @@
+# MODULE — DOCUMENTS & KNOWLEDGE
+
+Build the **Documents & Knowledge** module as the centralized enterprise information, document management, records management, knowledge management, and controlled content layer of Click Business OS.
+
+This must be an **enterprise document and knowledge platform**, not a simple file manager, Google Drive-style folder page, or basic wiki.
+
+The module must manage the full lifecycle of organizational information:
+
+**Create → Upload → Capture → Classify → Review → Approve → Publish → Use → Version → Retain → Archive → Dispose**
+
+It must support both structured and unstructured business information while respecting:
+
+- organization
+- business unit
+- department
+- location
+- role
+- permissions
+- confidentiality
+- legal requirements
+- retention
+- audit
+- approval
+- document ownership
+- version history
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING SYSTEM
+
+Before implementing anything, inspect the complete existing Business OS.
+
+Review:
+
+- frontend
+- backend
+- routing
+- authentication
+- identity
+- organizations
+- users
+- roles
+- permissions
+- approval engine
+- notifications
+- search
+- audit
+- file upload system
+- object/file storage
+- database
+- API architecture
+- document-related entities
+- existing knowledge/wiki functionality
+- existing AI knowledge functionality
+- analytics
+- integrations
+- reusable UI components
+- design system
+- environment/configuration
+- activity/timeline system
+- comments
+- tasks
+- workflows
+
+Reuse existing infrastructure wherever possible.
+
+Do NOT create duplicate:
+
+- users
+- organizations
+- permissions
+- authentication
+- notifications
+- audit
+- search
+- document storage
+- file upload infrastructure
+- approval engine
+- workflow engine
+- activity logs
+
+If a centralized file/document service already exists, extend it instead of replacing it.
+
+---
+
+# 2. PURPOSE OF THIS MODULE
+
+Documents & Knowledge should answer:
+
+### Documents
+
+> "Where is the authoritative business document, what version is current, who owns it, who can access it, what is its status, and what is its lifecycle?"
+
+### Knowledge
+
+> "What does the organization know, what is the approved source of that knowledge, who maintains it, and how should people and authorized systems use it?"
+
+### Records
+
+> "What information must be preserved as an official business record, for how long, and under what controls?"
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH PRINCIPLE
+
+Documents & Knowledge owns:
+
+- document records
+- document metadata
+- files
+- versions
+- document status
+- document classification
+- document ownership
+- document relationships
+- document approval/publishing state
+- document retention
+- records management
+- knowledge articles
+- SOPs
+- policies
+- procedures
+- internal knowledge
+- document access history
+- document lifecycle
+
+It does NOT become the source of truth for the underlying business transaction.
+
+For example:
+
+### Finance
+
+Finance owns accounting records.
+
+Documents & Knowledge may store:
+
+- invoices
+- receipts
+- financial policies
+- reports
+- supporting documents
+
+But it does not replace Finance.
+
+### HR
+
+HR owns employee records.
+
+Documents & Knowledge may store:
+
+- offer letters
+- employment agreements
+- certificates
+- policies
+- training documents
+
+But HR remains the source of truth for employee lifecycle data.
+
+### Procurement
+
+Procurement owns:
+
+- PR
+- RFQ
+- PO
+- sourcing process
+
+Documents & Knowledge stores their supporting documents.
+
+### Legal
+
+Legal/Contracts owns the legal process and contract business records.
+
+Documents & Knowledge stores the actual documents and controlled versions.
+
+### Projects
+
+Projects owns project execution.
+
+Documents & Knowledge stores:
+
+- project plans
+- requirements
+- meeting documents
+- specifications
+- reports
+- deliverables
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create the following structure:
+
+## Documents
+
+- Documents Home
+- My Documents
+- Shared With Me
+- Recent
+- Favorites
+- Starred
+- Folders
+- Files
+- Templates
+- Uploads
+- Document Requests
+- Review Queue
+- Approval Queue
+- Published Documents
+- Archived Documents
+- Trash / Recovery where applicable
+
+## Knowledge
+
+- Knowledge Home
+- Knowledge Base
+- Articles
+- SOPs
+- Policies
+- Procedures
+- Guidelines
+- FAQs
+- Playbooks
+- How-To Guides
+- Glossary
+- Business Terms
+- Lessons Learned
+- Best Practices
+
+## Records
+
+- Records Home
+- Official Records
+- Record Categories
+- Retention
+- Legal Holds
+- Disposition
+- Archived Records
+
+## Collaboration
+
+- Comments
+- Reviews
+- Approvals
+- Document Tasks
+- Discussions
+- Change Requests
+
+## Search & Discovery
+
+- Global Document Search
+- Knowledge Search
+- Advanced Search
+- Saved Searches
+- Recent Searches
+
+## Governance
+
+- Classification
+- Access Policies
+- Retention Policies
+- Version Policies
+- Publishing Policies
+- Document Owners
+- Knowledge Owners
+- Review Schedules
+
+## Administration
+
+- Document Types
+- Metadata
+- Templates
+- Taxonomy
+- Storage
+- Integrations
+- Settings
+- Permissions
+- Audit
+- Lifecycle Configuration
+
+---
+
+# 5. DOCUMENTS HOME
+
+Create a useful document command center.
+
+Show:
+
+- total documents
+- documents created recently
+- documents awaiting review
+- documents awaiting approval
+- documents expiring
+- documents requiring renewal
+- documents recently updated
+- documents shared with me
+- documents I own
+- documents I need to review
+- recently published documents
+- recently archived documents
+- storage usage
+- document classification summary
+- retention alerts
+
+### My Work
+
+Show:
+
+- pending review
+- pending approval
+- assigned document tasks
+- expiring documents
+- requested documents
+- documents needing metadata
+- documents needing classification
+
+---
+
+# 6. DOCUMENT LIBRARY
+
+Create an enterprise document library.
+
+Support:
+
+- folders
+- files
+- nested folders
+- document types
+- metadata
+- tags
+- categories
+- owners
+- departments
+- locations
+- business units
+- projects
+- customers
+- partners
+- suppliers
+- contracts
+- transactions
+- assets
+- cases
+- policies
+
+Do not rely only on folders.
+
+Documents must be discoverable through metadata and relationships.
+
+---
+
+# 7. DOCUMENT TYPES
+
+Support configurable document types such as:
+
+### Corporate
+
+- company profile
+- strategy
+- policies
+- board documents
+- organizational documents
+
+### Finance
+
+- invoice
+- receipt
+- payment support
+- financial report
+- tax document
+
+### HR
+
+- offer letter
+- employment agreement
+- certificate
+- training document
+- employee policy
+
+### Procurement
+
+- RFQ
+- quotation
+- purchase order
+- supplier document
+- evaluation
+
+### Legal
+
+- contract
+- agreement
+- NDA
+- legal notice
+- amendment
+
+### Operations
+
+- SOP
+- checklist
+- inspection report
+- operational report
+
+### Projects
+
+- project charter
+- requirements
+- specification
+- design
+- meeting minutes
+- status report
+- deliverable
+
+### Compliance
+
+- policy
+- evidence
+- certification
+- assessment
+- control document
+
+### Security
+
+- security policy
+- incident evidence
+- assessment
+- security procedure
+
+Allow administrators to create additional document types.
+
+---
+
+# 8. DOCUMENT METADATA
+
+Each document should support structured metadata.
+
+Examples:
+
+- Document ID
+- title
+- description
+- document type
+- category
+- owner
+- department
+- business unit
+- location
+- organization
+- author
+- created date
+- modified date
+- effective date
+- expiry date
+- review date
+- status
+- version
+- classification
+- retention category
+- record status
+- related module
+- related record
+- related project
+- related customer
+- related partner
+- related supplier
+- related contract
+- tags
+- keywords
+- language
+- document size
+- file format
+
+Use configurable metadata rather than hard-coding every field.
+
+---
+
+# 9. DOCUMENT IDENTIFICATION
+
+Every important document should receive a stable identifier.
+
+Examples:
+
+- DOC-000001
+- POL-000001
+- SOP-000001
+- REC-000001
+- KB-000001
+
+Use the existing project's ID conventions if available.
+
+Do not use filename as the primary identifier.
+
+---
+
+# 10. DOCUMENT VERSION CONTROL
+
+This is critical.
+
+Support:
+
+- version number
+- major version
+- minor version
+- draft version
+- published version
+- previous versions
+- version comparison
+- version notes
+- author
+- timestamp
+- approval history
+
+Example:
+
+**Policy v1.0**
+
+→ revision
+
+**Policy v1.1**
+
+→ major approved change
+
+**Policy v2.0**
+
+The system must never silently overwrite the authoritative version.
+
+---
+
+# 11. VERSION STATES
+
+Support:
+
+- Draft
+- In Review
+- Changes Requested
+- Approved
+- Published
+- Superseded
+- Archived
+- Retired
+
+A published document must remain traceable to its approved version.
+
+---
+
+# 12. DOCUMENT LIFECYCLE
+
+Standard lifecycle:
+
+**Created**
+
+↓
+
+**Draft**
+
+↓
+
+**Review**
+
+↓
+
+**Revision**
+
+↓
+
+**Approval**
+
+↓
+
+**Published**
+
+↓
+
+**Active**
+
+↓
+
+**Review Due**
+
+↓
+
+**Superseded / Retired**
+
+↓
+
+**Archived**
+
+↓
+
+**Disposed**
+
+Where appropriate.
+
+Not every document needs every stage.
+
+Document lifecycle should be configurable by document type.
+
+---
+
+# 13. DOCUMENT APPROVAL
+
+Use the existing centralized approval engine.
+
+Support:
+
+- single approval
+- sequential approval
+- parallel approval
+- multi-level approval
+- delegated approval
+- rejection
+- revision request
+- approval comments
+- approval deadline
+- escalation
+
+Never create a second approval engine.
+
+---
+
+# 14. DOCUMENT REVIEW
+
+Support scheduled review.
+
+Examples:
+
+Policy review every 12 months.
+
+Contract review every 6 months.
+
+SOP review every 12 months.
+
+For each review:
+
+- reviewer
+- due date
+- review status
+- comments
+- changes
+- approval
+- next review date
+
+---
+
+# 15. DOCUMENT EXPIRY
+
+Support expiry tracking.
+
+Examples:
+
+- licenses
+- certifications
+- contracts
+- insurance
+- permits
+- partner documents
+- supplier documents
+- employee certificates
+
+Create alerts:
+
+- 90 days
+- 60 days
+- 30 days
+- 7 days
+- expired
+
+These thresholds must be configurable.
+
+---
+
+# 16. DOCUMENT REQUESTS
+
+Create a **Document Request** system.
+
+Users can request:
+
+- document upload
+- document review
+- document approval
+- missing document
+- updated document
+- supporting evidence
+
+Each request should have:
+
+- request ID
+- requester
+- owner
+- document type
+- reason
+- due date
+- priority
+- status
+- attachments
+- comments
+- history
+
+---
+
+# 17. DOCUMENT SHARING
+
+Support controlled sharing.
+
+Types:
+
+- internal
+- department
+- team
+- organization
+- specific users
+- external collaborator
+- public only where explicitly permitted
+
+For external sharing support:
+
+- expiry
+- password/protection where appropriate
+- download restrictions
+- view-only
+- watermarking where appropriate
+- access logs
+- revoke access
+
+Do not create unrestricted public links by default.
+
+---
+
+# 18. DOCUMENT ACCESS CONTROL
+
+Use the existing identity and permission architecture.
+
+Support:
+
+- organization access
+- business unit access
+- department access
+- location access
+- team access
+- role access
+- individual access
+
+Actions:
+
+- View
+- Create
+- Upload
+- Edit
+- Comment
+- Download
+- Share
+- Print
+- Approve
+- Publish
+- Archive
+- Restore
+- Delete
+- Manage permissions
+- Export
+
+Apply permissions to both metadata and file contents where necessary.
+
+---
+
+# 19. CONFIDENTIAL DOCUMENTS
+
+Support classifications such as:
+
+- Public
+- Internal
+- Confidential
+- Restricted
+- Highly Restricted
+
+Classification must influence access and handling.
+
+Examples of restricted information:
+
+- employee compensation
+- bank information
+- legal investigations
+- security incidents
+- sensitive customer information
+- confidential contracts
+- strategic documents
+
+AI and search must respect these classifications.
+
+---
+
+# 20. DOCUMENT WATERMARKING
+
+Where appropriate, support controlled watermarking:
+
+- user name
+- organization
+- timestamp
+- document classification
+- "Confidential"
+- "Internal Use Only"
+
+Do not rely on watermarking as the primary security control.
+
+Permissions remain the actual access control.
+
+---
+
+# 21. DOCUMENT PREVIEW
+
+Support browser preview for common formats:
+
+- PDF
+- images
+- text
+- supported office documents
+
+Where preview is unavailable:
+
+- provide secure download
+- show file type
+- show metadata
+
+Do not expose files through insecure public paths.
+
+---
+
+# 22. FILE UPLOAD
+
+Support:
+
+- drag and drop
+- multi-file upload
+- folder upload where supported
+- progress
+- pause/resume where supported
+- validation
+- duplicate detection
+- file-size limits
+- file-type restrictions
+- malware/security scanning where infrastructure supports it
+
+Show upload errors clearly.
+
+---
+
+# 23. DUPLICATE DETECTION
+
+Detect potential duplicates using:
+
+- filename
+- checksum/hash
+- metadata
+- content similarity where appropriate
+
+Do not automatically delete duplicates.
+
+Instead show:
+
+**Possible Duplicate**
+
+and allow authorized users to decide.
+
+---
+
+# 24. DOCUMENT RELATIONSHIPS
+
+Documents should be linkable to business records.
+
+Examples:
+
+Document
+
+→ Customer
+
+Document
+
+→ Partner
+
+Document
+
+→ Supplier
+
+Document
+
+→ Contract
+
+Document
+
+→ Purchase Order
+
+Document
+
+→ Invoice
+
+Document
+
+→ Project
+
+Document
+
+→ Employee
+
+Document
+
+→ Asset
+
+Document
+
+→ Compliance Control
+
+Document
+
+→ Risk
+
+Document
+
+→ Audit Finding
+
+This creates a connected enterprise information layer.
+
+---
+
+# 25. DOCUMENT TIMELINE
+
+Every important document should have an activity timeline.
+
+Show:
+
+- created
+- uploaded
+- edited
+- versioned
+- reviewed
+- approved
+- published
+- shared
+- accessed where appropriate
+- downloaded where appropriate
+- commented
+- archived
+- restored
+- permission changed
+
+Use the central audit system for authoritative audit records.
+
+---
+
+# 26. SEARCH
+
+Build powerful enterprise search.
+
+Search by:
+
+- title
+- document ID
+- content
+- metadata
+- owner
+- department
+- location
+- document type
+- classification
+- date
+- status
+- tags
+- related record
+
+Support:
+
+- exact search
+- keyword search
+- semantic search where available
+- filters
+- saved searches
+- advanced search
+
+---
+
+# 27. SEARCH SECURITY
+
+This is extremely important.
+
+Search must not reveal restricted information.
+
+Test:
+
+- title leakage
+- metadata leakage
+- snippets
+- preview
+- file contents
+- related records
+- AI-generated summaries
+
+If a user cannot access the document, the document must not appear in their search results unless the metadata itself is explicitly permitted.
+
+---
+
+# 28. KNOWLEDGE MANAGEMENT
+
+Create a separate **Knowledge Base**.
+
+Knowledge is not simply uploaded files.
+
+Knowledge should include structured content such as:
+
+- articles
+- SOPs
+- policies
+- procedures
+- guidelines
+- FAQs
+- playbooks
+- how-to guides
+- troubleshooting
+- business definitions
+- best practices
+- lessons learned
+- onboarding material
+
+---
+
+# 29. KNOWLEDGE ARTICLE
+
+Each article should contain:
+
+- article ID
+- title
+- summary
+- body
+- category
+- owner
+- author
+- reviewer
+- status
+- version
+- effective date
+- review date
+- tags
+- related documents
+- related processes
+- related modules
+- related roles
+- audience
+- language
+- references
+
+---
+
+# 30. KNOWLEDGE ARTICLE LIFECYCLE
+
+Use:
+
+**Draft → Review → Approved → Published → Review Due → Revised → Superseded → Archived**
+
+Only approved/published knowledge should be presented as authoritative knowledge to users and AI unless explicitly marked otherwise.
+
+---
+
+# 31. SOP MANAGEMENT
+
+Support structured SOPs.
+
+An SOP can contain:
+
+1. Purpose
+2. Scope
+3. Owner
+4. Preconditions
+5. Required roles
+6. Required systems
+7. Steps
+8. Decision points
+9. Exceptions
+10. Controls
+11. Documents
+12. Related policies
+13. KPIs
+14. Review frequency
+15. Version
+16. Approval
+
+Example:
+
+**Supplier Onboarding SOP**
+
+→ application
+
+→ document verification
+
+→ risk review
+
+→ approval
+
+→ supplier activation
+
+Each step can link to the relevant Business OS module.
+
+---
+
+# 32. POLICY MANAGEMENT
+
+Policies should support:
+
+- policy owner
+- policy number
+- version
+- effective date
+- approval
+- audience
+- acknowledgement
+- review date
+- superseded policy
+- related SOPs
+- related controls
+- related risks
+- related regulations
+
+---
+
+# 33. POLICY ACKNOWLEDGEMENT
+
+For applicable policies, support employee/user acknowledgement.
+
+Track:
+
+- person
+- policy
+- version
+- acknowledgement date
+- status
+- reminder
+- escalation
+
+Example:
+
+Employee must acknowledge:
+
+**Information Security Policy v3.0**
+
+If a new major version is published, determine whether new acknowledgement is required according to policy.
+
+---
+
+# 34. KNOWLEDGE TAXONOMY
+
+Create a controlled taxonomy.
+
+Examples:
+
+### Corporate
+
+- Strategy
+- Governance
+- Policies
+
+### People
+
+- HR
+- Training
+- Employee Handbook
+
+### Finance
+
+- Accounting
+- Expenses
+- Procurement Finance
+
+### Operations
+
+- SOPs
+- Procedures
+- Checklists
+
+### Customer
+
+- Support
+- Service Procedures
+- FAQs
+
+### Technology
+
+- Architecture
+- Systems
+- Troubleshooting
+
+### Security
+
+- Security Procedures
+- Incident Response
+- Access Management
+
+### Compliance
+
+- Controls
+- Policies
+- Regulatory Guidance
+
+Allow administrators to customize taxonomy.
+
+---
+
+# 35. BUSINESS GLOSSARY
+
+Create a **Business Glossary**.
+
+Define important terms such as:
+
+- GTV
+- GMV
+- Click Revenue
+- Commission
+- Partner Earnings
+- Platform Fee
+- Net Settlement
+- Customer
+- Partner
+- Supplier
+- Business Unit
+- Branch
+- Active Customer
+- Churned Customer
+
+Each term should have:
+
+- definition
+- owner
+- related KPI
+- related modules
+- synonyms
+- examples
+- status
+- approval
+- version
+
+This prevents different departments from using different definitions.
+
+---
+
+# 36. KNOWLEDGE OWNERSHIP
+
+Every important knowledge item must have:
+
+- owner
+- reviewer
+- department
+- review schedule
+- status
+
+Do not allow critical SOPs or policies to become ownerless.
+
+---
+
+# 37. KNOWLEDGE QUALITY
+
+Track:
+
+- stale content
+- missing owner
+- overdue review
+- conflicting content
+- duplicate articles
+- outdated versions
+- low usage
+- unanswered searches
+- broken references
+
+AI may identify these problems but authorized users decide what to change.
+
+---
+
+# 38. KNOWLEDGE SEARCH
+
+Build:
+
+**Ask Knowledge**
+
+Users can ask:
+
+> "How do I onboard a new supplier?"
+
+The system should retrieve the approved SOP.
+
+Another:
+
+> "What is the expense approval limit?"
+
+The system should retrieve the applicable approved policy.
+
+Where multiple policies exist, show:
+
+- source
+- version
+- effective date
+- applicability
+
+Do not invent an answer when authoritative knowledge is unavailable.
+
+---
+
+# 39. AI INTEGRATION
+
+The AI & Automation module should consume authorized knowledge from Documents & Knowledge.
+
+Documents & Knowledge owns:
+
+**Knowledge Source**
+
+AI owns:
+
+**AI reasoning and interaction**
+
+This means:
+
+Document/Knowledge
+
+↓
+
+classification
+
+↓
+
+approval
+
+↓
+
+publication
+
+↓
+
+authorized AI retrieval
+
+↓
+
+AI answer
+
+AI must not treat every draft document as authoritative.
+
+---
+
+# 40. AI KNOWLEDGE GROUNDING
+
+Support:
+
+- document indexing
+- approved knowledge retrieval
+- metadata filtering
+- permission-aware retrieval
+- source references
+- version awareness
+- effective-date awareness
+
+AI responses should preferably identify the source used.
+
+Example:
+
+> "According to Procurement SOP v2.1..."
+
+This should link back to the authorized knowledge source.
+
+---
+
+# 41. AI SECURITY
+
+AI must never retrieve:
+
+- restricted documents
+- confidential documents
+- employee confidential records
+- legal privileged content
+- security-sensitive information
+
+unless the user/agent has appropriate permission.
+
+Test:
+
+**Document → Search → AI → Automation → Notification**
+
+for data leakage.
+
+---
+
+# 42. DOCUMENT INTELLIGENCE
+
+Integrate AI for authorized document assistance.
+
+Capabilities:
+
+- summarization
+- classification
+- metadata extraction
+- OCR where available
+- document comparison
+- duplicate detection
+- key-date extraction
+- clause identification
+- missing-field detection
+- translation
+- tagging
+- content suggestions
+
+AI output must be clearly distinguished from authoritative document content.
+
+---
+
+# 43. OCR / SCANNED DOCUMENTS
+
+Support scanned documents where infrastructure permits.
+
+Flow:
+
+Upload
+
+→ security scan
+
+→ OCR
+
+→ text extraction
+
+→ metadata extraction
+
+→ classification
+
+→ review
+
+→ storage
+
+Maintain the original file.
+
+Never replace the original scanned document with extracted text.
+
+---
+
+# 44. DOCUMENT COMPARISON
+
+Support version comparison.
+
+Show:
+
+- additions
+- removals
+- changed sections
+- metadata changes
+- approval changes
+
+For contracts and legal documents, provide structured comparison where technically appropriate.
+
+AI-generated comparisons must be treated as assistance, not legal conclusions.
+
+---
+
+# 45. TEMPLATES
+
+Create document templates.
+
+Examples:
+
+- offer letter
+- purchase request
+- meeting minutes
+- project charter
+- SOP
+- policy
+- contract request
+- customer communication
+- report
+- business proposal
+
+Templates should support:
+
+- version
+- owner
+- approval
+- fields
+- placeholders
+- permissions
+- usage tracking
+
+---
+
+# 46. DOCUMENT GENERATION
+
+Allow authorized users to generate documents from approved templates.
+
+Example:
+
+Project → Generate Project Status Report
+
+Customer → Generate Customer Summary
+
+Procurement → Generate RFQ
+
+HR → Generate approved HR document
+
+AI may assist with drafting, but final publication must follow approval rules.
+
+---
+
+# 47. DOCUMENT AUTOMATION
+
+Integrate with Automation.
+
+Examples:
+
+Contract expires in 60 days
+
+→ create review task
+
+→ notify owner
+
+→ retrieve current contract
+
+→ request updated document
+
+→ approval
+
+→ publish new version
+
+Another:
+
+New employee joins
+
+→ create onboarding document package
+
+→ assign required policies
+
+→ request acknowledgement
+
+---
+
+# 48. RECORDS MANAGEMENT
+
+Documents and Knowledge must support official records.
+
+A record is not simply a file.
+
+Records may have:
+
+- record category
+- business purpose
+- owner
+- retention rule
+- legal hold
+- creation date
+- retention start
+- retention end
+- disposition status
+- evidence/history
+
+---
+
+# 49. RETENTION MANAGEMENT
+
+Support configurable retention policies.
+
+Example:
+
+Document type
+
+→ retention period
+
+→ retention trigger
+
+→ retention end date
+
+Possible triggers:
+
+- creation
+- contract end
+- employee exit
+- case closure
+- project closure
+- transaction completion
+
+Do not hard-code legal retention periods.
+
+They must be configurable according to applicable law, policy and jurisdiction.
+
+---
+
+# 50. LEGAL HOLD
+
+Support legal holds.
+
+When a legal hold applies:
+
+- prevent disposal
+- identify affected records
+- notify responsible owners
+- preserve versions
+- record hold
+- record release
+
+Legal hold must override normal disposition where applicable.
+
+---
+
+# 51. DISPOSITION
+
+When retention expires:
+
+Do not automatically delete critical records without policy authorization.
+
+Support:
+
+- review
+- disposition approval
+- archive
+- secure deletion where permitted
+- disposition certificate/log
+- reason
+- authorized user
+- date
+
+---
+
+# 52. ARCHIVE
+
+Support:
+
+- active
+- inactive
+- archived
+- retired
+- disposed
+
+Archived information must remain searchable to authorized users.
+
+Archive should not mean uncontrolled deletion.
+
+---
+
+# 53. RECOVERY
+
+Support recovery where appropriate.
+
+Examples:
+
+- accidental deletion
+- version rollback
+- archive restoration
+- failed upload
+- corrupted document
+
+Use secure recovery controls.
+
+---
+
+# 54. COLLABORATION
+
+Support:
+
+- comments
+- mentions
+- review requests
+- tasks
+- discussions
+- change requests
+
+Avoid building an entirely separate collaboration platform if one already exists in Business OS.
+
+---
+
+# 55. DOCUMENT REVIEW WORKFLOW
+
+Example:
+
+Author
+
+→ Draft
+
+→ Reviewer
+
+→ Changes Requested
+
+→ Author Revises
+
+→ Approver
+
+→ Approved
+
+→ Published
+
+→ Review Date
+
+This must integrate with the centralized workflow/approval engine.
+
+---
+
+# 56. DOCUMENT REQUEST WORKFLOW
+
+Example:
+
+User requests:
+
+"Upload current insurance certificate."
+
+↓
+
+Document Request
+
+↓
+
+Assigned Owner
+
+↓
+
+Upload
+
+↓
+
+Validation
+
+↓
+
+Review
+
+↓
+
+Approved
+
+↓
+
+Published
+
+↓
+
+Expiry Tracking
+
+---
+
+# 57. KNOWLEDGE FEEDBACK
+
+Allow users to provide:
+
+- helpful/not helpful
+- missing information
+- outdated information
+- incorrect information
+- request update
+
+Knowledge owners can review feedback.
+
+Do not let users directly edit authoritative content without permission.
+
+---
+
+# 58. KNOWLEDGE USAGE ANALYTICS
+
+Track:
+
+- most viewed documents
+- most searched knowledge
+- failed searches
+- unanswered questions
+- outdated content
+- frequently referenced SOPs
+- policy acknowledgement
+- document access
+- download activity
+- knowledge usefulness
+
+Integrate with Analytics & BI.
+
+---
+
+# 59. KNOWLEDGE GAP DETECTION
+
+AI/analytics can identify:
+
+- repeated unanswered questions
+- missing SOPs
+- outdated procedures
+- duplicate documents
+- conflicting instructions
+- high support volume caused by missing documentation
+
+Recommend:
+
+**Create Knowledge Article**
+
+or
+
+**Update Existing SOP**
+
+but require human ownership/approval.
+
+---
+
+# 60. DOCUMENT RELATIONSHIP GRAPH
+
+Create relationships between:
+
+**Policy**
+
+→ SOP
+
+→ Process
+
+→ Control
+
+→ Risk
+
+→ Audit
+
+→ Evidence
+
+This can provide powerful enterprise traceability.
+
+Example:
+
+Information Security Policy
+
+→ Access Management SOP
+
+→ Security Control
+
+→ Security Risk
+
+→ Audit Evidence
+
+---
+
+# 61. CROSS-MODULE DOCUMENT CONNECTIONS
+
+### HR
+
+Employee
+
+→ employment document
+
+→ policy acknowledgement
+
+→ training document
+
+### Procurement
+
+Supplier
+
+→ quotation
+
+→ PO
+
+→ invoice
+
+→ compliance certificate
+
+### Finance
+
+Transaction
+
+→ invoice
+
+→ receipt
+
+→ supporting document
+
+### Projects
+
+Project
+
+→ charter
+
+→ requirements
+
+→ design
+
+→ deliverable
+
+### Legal
+
+Contract
+
+→ amendment
+
+→ renewal
+
+→ legal hold
+
+### Compliance
+
+Control
+
+→ policy
+
+→ evidence
+
+→ assessment
+
+### Audit
+
+Finding
+
+→ evidence
+
+→ corrective action
+
+### Security
+
+Incident
+
+→ evidence
+
+→ report
+
+This creates a connected information ecosystem.
+
+---
+
+# 62. EXTERNAL DOCUMENTS
+
+Support external document contributors where appropriate.
+
+Examples:
+
+- partners
+- suppliers
+- customers
+- contractors
+- consultants
+
+External users should have isolated access.
+
+They must never gain access to internal documents merely because they can upload a document.
+
+---
+
+# 63. DOCUMENT PORTALS
+
+Where appropriate, support controlled external document collection.
+
+Example:
+
+Supplier Portal
+
+→ upload GST/tax document
+
+→ upload certificate
+
+→ upload insurance
+
+→ expiry tracking
+
+→ review
+
+→ approval
+
+Only the required document request should be visible.
+
+---
+
+# 64. MULTI-ORGANIZATION SUPPORT
+
+Support:
+
+- organization
+- business unit
+- region
+- location
+- department
+
+Documents must belong to the correct organization scope.
+
+Do not leak information across organizations.
+
+---
+
+# 65. MULTI-LANGUAGE KNOWLEDGE
+
+Support multilingual knowledge where needed.
+
+A knowledge article can have:
+
+- original language
+- translated versions
+- translation status
+- translator
+- approval
+- version relationship
+
+Do not allow an unapproved translation to replace an approved source.
+
+---
+
+# 66. DOCUMENT SECURITY
+
+Implement:
+
+- encryption at rest where infrastructure supports it
+- secure transport
+- access control
+- malware scanning
+- secure file paths
+- signed/controlled downloads
+- access logging
+- classification
+- retention
+- data loss controls where applicable
+
+Never expose storage credentials to frontend code.
+
+---
+
+# 67. DOCUMENT INTEGRITY
+
+Use checksums/hashes where appropriate.
+
+Track:
+
+- original upload
+- version
+- file hash
+- modified time
+- uploader
+- source
+- storage location
+
+This helps detect unauthorized alteration.
+
+---
+
+# 68. AUDIT
+
+Use the central Audit module.
+
+Audit:
+
+- upload
+- create
+- edit
+- rename
+- move
+- share
+- permission change
+- download
+- preview where required
+- version
+- approve
+- publish
+- archive
+- restore
+- delete
+- disposition
+- legal hold
+- metadata changes
+
+Do not silently erase audit history.
+
+---
+
+# 69. AI + DOCUMENT GOVERNANCE
+
+AI must not:
+
+- publish documents automatically unless explicitly authorized
+- change approved policies silently
+- delete records
+- bypass retention
+- bypass legal hold
+- expose confidential files
+- approve its own generated document
+- change permissions without authorization
+
+AI can:
+
+- draft
+- summarize
+- classify
+- suggest metadata
+- identify duplicates
+- recommend review
+- identify missing information
+- assist search
+
+---
+
+# 70. AUTOMATION + DOCUMENT GOVERNANCE
+
+Automation may:
+
+- route documents
+- request reviews
+- notify owners
+- create tasks
+- start approvals
+- update allowed metadata
+- archive according to approved policy
+- request missing documents
+
+High-risk actions such as disposal, permission changes, or release of restricted information must follow appropriate controls.
+
+---
+
+# 71. DOCUMENT REQUEST AUTOMATION
+
+Example:
+
+Partner insurance expires in 30 days.
+
+Automation:
+
+→ identify document
+
+→ notify partner
+
+→ create document request
+
+→ collect replacement
+
+→ validate
+
+→ review
+
+→ approve
+
+→ publish
+
+→ update expiry
+
+→ notify responsible team
+
+---
+
+# 72. KNOWLEDGE VERSION GOVERNANCE
+
+When an SOP changes:
+
+Old:
+
+**SOP v1.0**
+
+New:
+
+**SOP v2.0**
+
+System should preserve:
+
+- previous version
+- new version
+- change summary
+- approval
+- effective date
+- affected users
+- acknowledgement requirements
+
+AI must retrieve the currently effective version when answering operational questions.
+
+---
+
+# 73. EFFECTIVE-DATE INTELLIGENCE
+
+A document may be:
+
+- approved but not yet effective
+- currently effective
+- expired
+- superseded
+
+Search and AI should understand effective dates.
+
+Example:
+
+If Policy v3 is approved today but effective next month, AI should not incorrectly present it as the current operational policy unless clearly identified as upcoming.
+
+---
+
+# 74. DOCUMENT EXPIRY INTELLIGENCE
+
+AI can detect:
+
+- upcoming expiry
+- missing renewal
+- expired document
+- inconsistent expiry dates
+- missing required documents
+
+Create recommendations and tasks.
+
+---
+
+# 75. KNOWLEDGE ASSISTANT
+
+Provide a dedicated knowledge experience.
+
+Users can ask:
+
+- "How do I create a purchase request?"
+- "What is the customer complaint process?"
+- "What is the current expense policy?"
+- "What is the employee onboarding process?"
+- "How do I handle an inventory discrepancy?"
+
+Answers should be grounded in approved knowledge.
+
+Show:
+
+- answer
+- source
+- document/article
+- version
+- effective date
+
+---
+
+# 76. KNOWLEDGE QUALITY CONTROLS
+
+Every authoritative knowledge article should have:
+
+- owner
+- reviewer
+- review date
+- version
+- approval
+- source
+- status
+
+Flag:
+
+- expired
+- overdue review
+- missing owner
+- conflicting content
+- duplicate
+- low confidence
+- outdated references
+
+---
+
+# 77. BUSINESS KNOWLEDGE GRAPH
+
+Where practical, build relationships among:
+
+- people
+- teams
+- departments
+- processes
+- SOPs
+- policies
+- systems
+- documents
+- customers
+- partners
+- suppliers
+- projects
+- controls
+- risks
+- audit findings
+
+This allows users to navigate:
+
+**Process → SOP → Policy → Control → Risk → Evidence → Audit**
+
+---
+
+# 78. DOCUMENT ANALYTICS
+
+Provide analytics such as:
+
+- document volume
+- document growth
+- storage usage
+- document types
+- active vs archived
+- review compliance
+- expiry compliance
+- approval cycle time
+- document request completion
+- knowledge usage
+- search success
+- failed searches
+- outdated content
+- policy acknowledgement
+
+---
+
+# 79. ADMINISTRATION
+
+Administration should include:
+
+### Document Settings
+
+- document types
+- metadata
+- taxonomy
+- classifications
+- versioning
+- sharing
+- upload limits
+
+### Knowledge Settings
+
+- article types
+- categories
+- glossary
+- review periods
+- publishing rules
+
+### Records Settings
+
+- retention categories
+- retention policies
+- legal holds
+- disposition rules
+
+### Security
+
+- permissions
+- external access
+- download policies
+- classification
+
+### Integrations
+
+- storage
+- email
+- OCR
+- e-signature
+- AI
+- workflow
+- analytics
+
+---
+
+# 80. E-SIGNATURE INTEGRATION
+
+Where required, integrate with an approved electronic-signature provider.
+
+Support:
+
+- signature request
+- signers
+- signing order
+- status
+- completed document
+- signature evidence
+- timestamps
+
+The signed document should become the authoritative completed document where the relevant business process requires it.
+
+Do not build a full e-signature platform unnecessarily if an approved integration already exists.
+
+---
+
+# 81. DOCUMENT GENERATION + SIGNATURE FLOW
+
+Example:
+
+Contract Request
+
+→ approved template
+
+→ generate draft
+
+→ legal review
+
+→ business approval
+
+→ signature request
+
+→ signing
+
+→ completed document
+
+→ archive
+
+→ renewal tracking
+
+Each stage remains owned by the appropriate module.
+
+---
+
+# 82. DOCUMENT STORAGE ARCHITECTURE
+
+Use proper object/file storage rather than storing large binary files directly in ordinary relational tables unless there is a deliberate architectural reason.
+
+Database should generally hold:
+
+- document metadata
+- references
+- permissions
+- versions
+- relationships
+- lifecycle
+- audit references
+
+Object storage should hold:
+
+- file content
+
+Use secure access mechanisms.
+
+---
+
+# 83. PERFORMANCE
+
+Support:
+
+- pagination
+- lazy loading
+- background indexing
+- asynchronous OCR
+- asynchronous document processing
+- caching
+- efficient search
+- thumbnails/previews
+- large-file handling
+- resumable uploads where supported
+
+Do not load entire document libraries into the browser.
+
+---
+
+# 84. RESPONSIVE EXPERIENCE
+
+Support:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Mobile should support:
+
+- search
+- preview
+- approval
+- review
+- comments
+- upload
+- document requests
+- notifications
+
+---
+
+# 85. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader support
+- accessible file controls
+- proper labels
+- focus management
+- sufficient contrast
+- accessible tables
+- accessible document metadata
+- reduced motion where appropriate
+
+---
+
+# 86. LOADING / EMPTY / ERROR STATES
+
+Every page must have:
+
+### Loading
+
+Use skeletons/progress indicators.
+
+### Empty
+
+Explain what can be done next.
+
+### Error
+
+Show:
+
+- what failed
+- why
+- retry option
+- recovery option where appropriate
+
+Never show a blank page.
+
+---
+
+# 87. SEARCH + AI + PERMISSIONS TESTING
+
+Explicitly test this chain:
+
+**Document**
+
+↓
+
+**Metadata**
+
+↓
+
+**Search**
+
+↓
+
+**Knowledge Retrieval**
+
+↓
+
+**AI**
+
+↓
+
+**Automation**
+
+↓
+
+**Notification**
+
+At every step verify that unauthorized information cannot leak.
+
+---
+
+# 88. SEED DATA
+
+Create realistic development data for:
+
+### Documents
+
+- policies
+- SOPs
+- contracts
+- invoices
+- project documents
+- HR documents
+- procurement documents
+- compliance evidence
+
+### Knowledge
+
+- FAQs
+- SOPs
+- policies
+- procedures
+- playbooks
+- business glossary
+- lessons learned
+
+### Records
+
+- retention examples
+- archived records
+- review items
+- legal holds
+
+Clearly label development/demo data.
+
+---
+
+# 89. TESTING
+
+Test:
+
+### Documents
+
+- upload
+- download
+- preview
+- versioning
+- sharing
+- permissions
+- approval
+- publishing
+- archive
+- restore
+- expiry
+- retention
+- disposition
+
+### Knowledge
+
+- create
+- edit
+- review
+- approval
+- publish
+- version
+- search
+- feedback
+- expiry
+- ownership
+
+### Security
+
+- organization isolation
+- role isolation
+- restricted documents
+- external access
+- direct URL
+- API
+- search
+- AI
+- notification
+- export
+
+### Records
+
+- retention
+- legal hold
+- disposition
+- audit
+
+### Performance
+
+- large document library
+- large files
+- concurrent users
+- search
+- indexing
+- upload
+
+---
+
+# 90. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- document library works
+- folders work
+- metadata works
+- document types work
+- uploads work
+- secure storage works
+- preview works
+- versioning works
+- document approval works
+- document publishing works
+- review schedules work
+- expiry tracking works
+- document requests work
+- sharing works
+- access control works
+- classification works
+- records management works
+- retention works
+- legal hold works
+- disposition works
+- archive/recovery works
+- knowledge base works
+- SOP management works
+- policy management works
+- policy acknowledgement works
+- business glossary works
+- knowledge search works
+- AI knowledge integration works
+- document intelligence works
+- document comparison works
+- templates work
+- document generation works
+- automation integration works
+- e-signature integration readiness works
+- analytics integration works
+- audit works
+- notifications work
+- global search works
+- responsive UI works
+- accessibility works
+- security tests pass
+- data isolation tests pass
+- AI cannot bypass document permissions
+- automation cannot bypass document governance
+
+---
+
+# 91. FINAL SOURCE-OF-TRUTH MODEL
+
+The architecture must follow:
+
+**BUSINESS MODULE**
+
+↓
+
+**BUSINESS RECORD**
+
+↓
+
+**RELATED DOCUMENT / RECORD**
+
+↓
+
+**DOCUMENT METADATA**
+
+↓
+
+**VERSION**
+
+↓
+
+**REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**PUBLICATION**
+
+↓
+
+**USE**
+
+↓
+
+**RETENTION**
+
+↓
+
+**ARCHIVE / DISPOSITION**
+
+For knowledge:
+
+**BUSINESS KNOWLEDGE**
+
+↓
+
+**AUTHOR**
+
+↓
+
+**REVIEW**
+
+↓
+
+**APPROVAL**
+
+↓
+
+**PUBLISHED KNOWLEDGE**
+
+↓
+
+**USER / PROCESS / AI RETRIEVAL**
+
+↓
+
+**FEEDBACK**
+
+↓
+
+**REVIEW**
+
+↓
+
+**VERSION**
+
+---
+
+# 92. FINAL BUSINESS RULES
+
+Implement these as hard rules:
+
+1. **Documents & Knowledge is the centralized information and knowledge layer.**
+
+2. **A document is not automatically the source of truth for the underlying business transaction.**
+
+3. **The relevant business module remains the source of truth for its own records.**
+
+4. **Every important document must have an owner.**
+
+5. **Every authoritative knowledge item must have an owner and review cycle.**
+
+6. **Published documents must be version-controlled.**
+
+7. **Published knowledge must be version-controlled.**
+
+8. **Do not silently overwrite authoritative versions.**
+
+9. **Draft knowledge must not automatically be treated as authoritative.**
+
+10. **AI must retrieve authorized knowledge only.**
+
+11. **AI must respect document classification and permissions.**
+
+12. **AI-generated content is not automatically authoritative.**
+
+13. **Retention must be configurable.**
+
+14. **Legal holds must prevent unauthorized disposition.**
+
+15. **Disposal of important records must follow approved policy.**
+
+16. **External users must receive only explicitly authorized document access.**
+
+17. **Search must enforce the same permissions as direct document access.**
+
+18. **AI search must enforce the same permissions as document search.**
+
+19. **Automation must not bypass document governance.**
+
+20. **Audit history must remain traceable.**
+
+21. **Documents and Knowledge must integrate with AI & Automation, Analytics & BI, Legal, Compliance, Risk, Security, Audit, HR, Finance, Procurement, Projects, Operations, CRM, Sales and other Business OS modules without duplicating their source-of-truth records.**
+
+22. **A file, a document, a record, and a knowledge article are related but are not automatically the same thing.**
+
+23. **A published document is not necessarily a legal record.**
+
+24. **A knowledge article is not automatically an approved policy.**
+
+25. **A generated document is not automatically an approved document.**
+
+26. **An AI summary is not the original document.**
+
+27. **An extracted field is not authoritative until validated where validation is required.**
+
+28. **Document permissions must be enforced at UI, API, search, AI, automation, notification and export layers.**
+
+29. **The system must preserve document history and provenance.**
+
+30. **The objective is to create a trusted enterprise information layer where people, processes, AI and Business OS modules can reliably find and use the correct information.**
+
+The final architecture should therefore be:
+
+**DOCUMENTS + RECORDS + KNOWLEDGE + GOVERNANCE + SEARCH + VERSIONING + WORKFLOW + AI ACCESS + AUDIT**
+
+with the central principle:
+
+**CREATE → CONTROL → APPROVE → PUBLISH → FIND → USE → REVIEW → RETAIN → PRESERVE**

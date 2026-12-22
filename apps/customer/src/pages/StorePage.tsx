@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { tr } from '../i18n';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams, Navigate } from 'react-router-dom';
 import type { Product } from '@click/api';
 import { ApiError } from '@click/api';
 import { EmptyState, ErrorState, Icon, Rating, Skeleton, SmartImage, useToast } from '../components/ui';
@@ -14,10 +15,13 @@ import { WishlistButton } from '../features/wishlist/WishlistButton';
 import { serviceForStoreType } from '../config/services';
 import { useThemeOverride } from '../components/layout/AppShell';
 import { etaLabel, formatMoney, priceLevelLabel } from '../lib/format';
+import { track } from '../lib/analytics';
 
 export function StorePage() {
   const { slug = '' } = useParams();
   const store = useStore(slug);
+  const storeType = store.data?.storeType;
+  useEffect(() => { if (slug && storeType) track('store_viewed', { store_id: slug, service: storeType }); }, [slug, storeType]);
   useThemeOverride(store.data ? serviceForStoreType(store.data.storeType).theme : null);
   const menu = useMenu(slug);
   const { data: cart } = useCart();
@@ -37,7 +41,7 @@ export function StorePage() {
 
   if (store.isError) {
     return store.error instanceof ApiError && store.error.status === 404 ? (
-      <EmptyState icon="alert" title="Store not found" message="It may have moved or is no longer on Click." action={<Link className="btn btn--outline" to="/food">Browse food</Link>} />
+      <EmptyState icon="alert" title={tr('s.store_not_found')} message={tr('s.it_may_have_moved_or_is_no_longer_on')} action={<Link className="btn btn--outline" to="/food">{tr('s.browse_food')}</Link>} />
     ) : (
       <ErrorState error={store.error} onRetry={() => store.refetch()} />
     );
@@ -45,15 +49,20 @@ export function StorePage() {
   if (store.isPending) return <div className="stack"><Skeleton height={200} radius={22} /><Skeleton height={28} width="60%" /><Skeleton height={60} /></div>;
 
   const s = store.data;
+  if (s.storeType === 'grocery') return <Navigate to={`/groceries/store/${s.slug}`} replace />;
   const service = serviceForStoreType(s.storeType);
   const isRestaurant = s.storeType === 'restaurant';
-  const qtyFor = (productId: string) => cart?.items.find((i) => i.product.id === productId);
+  // Customisable dishes can sit on several cart lines (one per choice combination); the row shows their total.
+  const qtyFor = (productId: string) => {
+    const lines = cart?.items.filter((i) => i.product.id === productId) ?? [];
+    return lines.length ? { ...lines[0]!, quantity: lines.reduce((n, i) => n + i.quantity, 0) } : undefined;
+  };
   const busy = isAdding || update.isPending || remove.isPending;
 
   const changeQty = (productId: string, next: number) => {
     const item = qtyFor(productId);
     if (!item) return;
-    const onError = (e: unknown) => toast(e instanceof Error ? e.message : 'Could not update cart.', 'error');
+    const onError = (e: unknown) => toast(e instanceof Error ? e.message : tr('s.c_could_not_update_cart'), 'error');
     if (next <= 0) remove.mutate(item.id, { onError });
     else update.mutate({ id: item.id, quantity: next }, { onError });
   };
@@ -68,11 +77,11 @@ export function StorePage() {
             <div className="spread" style={{ alignItems: 'flex-start' }}><h1>{s.name}</h1><WishlistButton target={{ storeId: s.id }} name={s.name} /></div>
             <span className="muted">{s.categories.map((c) => c.name).join(' · ')} {s.locality && <span className="dot-sep">{s.locality}</span>}</span>
           </div>
-          {!s.isOpen && <div className="badge badge--danger" style={{ alignSelf: 'flex-start', padding: '6px 12px' }}>Closed — not accepting orders right now</div>}
+          {!s.isOpen && <div className="badge badge--danger" style={{ alignSelf: 'flex-start', padding: '6px 12px' }}>{tr('s.closed_not_accepting_orders_right_no')}</div>}
           <div className="store-facts">
-            <div><strong><Rating value={s.ratingAverage} /></strong><span>{s.ratingCount.toLocaleString('en-IN')} ratings</span></div>
-            <div><strong>{etaLabel(s.deliveryTimeMin, s.deliveryTimeMax)}</strong><span>Delivery</span></div>
-            <div><strong>{priceLevelLabel(s.priceLevel)}</strong><span>{Number(s.minOrderAmount) ? `Min ${formatMoney(s.minOrderAmount, s.currency)}` : "No minimum"}</span></div>
+            <div><strong><Rating value={s.ratingAverage} /></strong><span>{tr('s.c_ratings', { n: s.ratingCount.toLocaleString('en-IN') })}</span></div>
+            <div><strong>{etaLabel(s.deliveryTimeMin, s.deliveryTimeMax)}</strong><span>{tr('s.delivery')}</span></div>
+            <div><strong>{priceLevelLabel(s.priceLevel)}</strong><span>{Number(s.minOrderAmount) ? tr('s.c_min_amount', { amount: formatMoney(s.minOrderAmount, s.currency) }) : tr('s.c_no_minimum')}</span></div>
           </div>
           {s.offers.length > 0 && (
             <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -87,19 +96,19 @@ export function StorePage() {
       ) : menu.isPending ? (
         <div className="stack" style={{ marginTop: 24 }}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={96} />)}</div>
       ) : menu.data.categories.length === 0 ? (
-        <EmptyState title={isRestaurant ? 'Menu coming soon' : 'No products yet'} message="This store hasn’t published its catalogue yet." />
+        <EmptyState title={isRestaurant ? tr('s.c_menu_soon') : tr('s.c_no_products')} message={tr('s.this_store_hasn_t_published_its_cata')} />
       ) : (
         <>
           <div className="search" role="search" style={{ marginTop: 'var(--s-5)' }}>
             <Icon name="search" />
-            <input value={menuQuery} onChange={(e) => setMenuQuery(e.target.value)} placeholder={`Search in ${s.name}`} aria-label={`Search in ${s.name}`} />
+            <input value={menuQuery} onChange={(e) => setMenuQuery(e.target.value)} placeholder={tr('s.c_search_in', { name: s.name })} aria-label={tr('s.c_search_in', { name: s.name })} />
           </div>
-          <nav className="menu-nav chips" aria-label="Menu sections">
+          <nav className="menu-nav chips" aria-label={tr('s.menu_sections')}>
             {categories.map((c) => (
               <a key={c.id} className="chip" href={`#menu-${c.id}`} style={{ display: 'inline-flex', alignItems: 'center' }}>{c.name}</a>
             ))}
           </nav>
-          {categories.length === 0 && <EmptyState title="No matching items" message="Try another search term." />}
+          {categories.length === 0 && <EmptyState title={tr('s.no_matching_items')} message={tr('s.try_another_search_term')} />}
           {categories.map((c) => (
             <section key={c.id} id={`menu-${c.id}`} className="menu-section section" style={{ marginTop: 'var(--s-4)' }}>
               <h2>{c.name} <span className="muted small">({c.products.length})</span></h2>
@@ -146,7 +155,7 @@ export function StorePage() {
         canOrder={s.isOpen}
         busy={isAdding}
         onClose={() => setSelected(null)}
-        onAdd={async (p, qty, note) => { if (await addToCart(p, qty, note)) setSelected(null); }}
+        onAdd={async (p, qty, note, optionIds) => { if (await addToCart(p, qty, note, optionIds)) setSelected(null); }}
       />
       <CartBar storeId={s.id} />
     </>

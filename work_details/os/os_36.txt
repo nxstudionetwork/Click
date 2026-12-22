@@ -1,0 +1,3069 @@
+# BUSINESS OS — CLICK LOYALTY, REWARDS & GIFT CARDS
+## Complete Production-Ready Enterprise Loyalty, Rewards, Wallet-Adjacent & Stored-Value Management Module
+
+Build the **Loyalty, Rewards & Gift Cards** module inside Click Business OS as a complete, production-ready enterprise system.
+
+This is NOT merely a points page.
+
+It must provide a centralized platform for:
+
+- Loyalty programs
+- Customer membership
+- Loyalty tiers
+- Points
+- Points earning
+- Points redemption
+- Rewards
+- Reward catalog
+- Vouchers
+- Coupons integration
+- Cashback references
+- Referral rewards
+- Promotional rewards
+- Streaks
+- Missions
+- Challenges
+- Badges
+- Achievements
+- Benefits
+- Memberships
+- Gift cards
+- Gift card issuance
+- Gift card redemption
+- Gift card balance
+- Gift card expiry
+- Gift card transfers where allowed
+- Gift card refunds/voids where permitted
+- Partner-funded rewards
+- Click-funded rewards
+- Shared-funded rewards
+- Campaign rewards
+- Customer segmentation
+- Loyalty lifecycle
+- Reward fraud prevention
+- Reward liability tracking
+- Loyalty analytics
+- Gift card reconciliation
+- Reward approvals
+- Customer service tools
+- Partner participation
+- Enterprise loyalty governance
+
+The system must work across:
+
+- Customer App
+- Partner App
+- Business OS
+- Click marketplace
+- Click services
+- Click food
+- Click rides
+- Click shopping
+- Click bookings
+- Click merchant ecosystem
+- Click memberships
+- Future Click products/services
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before coding, inspect the complete existing system.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- Routing
+- Authentication
+- Identity
+- Customers
+- Organizations
+- Partners
+- Suppliers
+- Employees
+- Roles
+- Permissions
+- Finance
+- Payments
+- Sales & Commerce
+- Customer / CRM
+- Marketing
+- Merchant & Business Management
+- Bookings & Reservations
+- Services
+- Orders
+- Communications
+- Notifications
+- Analytics & BI
+- AI & Automation
+- Documents
+- Audit
+- Search
+- Wallet
+- Coupons
+- Promotions
+- Referral systems
+- Existing loyalty logic
+- Existing reward logic
+- Existing gift card functionality
+
+Understand the architecture before making changes.
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- Authentication
+- Customer identity
+- Organization identity
+- Permissions
+- Finance
+- Payment processing
+- Customer CRM
+- Marketing campaigns
+- Notifications
+- Communications
+- Analytics
+- Audit
+- Search
+- AI
+- Wallet infrastructure
+
+---
+
+# 2. CORE PURPOSE
+
+The module answers:
+
+> **What value, benefit, reward, membership, or stored-value instrument does a customer have, why did they receive it, how can they use it, what rules apply, who funded it, and what financial liability or commercial impact does it create?**
+
+Core lifecycle:
+
+**PROGRAM → ELIGIBILITY → EARN → ACCRUE → HOLD/LOCK → REDEEM → SETTLE → EXPIRE/REVERSE → ANALYZE**
+
+For gift cards:
+
+**ISSUE → ACTIVATE → LOAD → HOLD → REDEEM → BALANCE UPDATE → PARTIAL USE → RELOAD/TRANSFER WHERE ALLOWED → EXPIRE/CLOSE**
+
+---
+
+# 3. CRITICAL ARCHITECTURAL PRINCIPLE
+
+Loyalty & Rewards owns:
+
+- Loyalty accounts
+- Points ledger
+- Loyalty tiers
+- Reward definitions
+- Reward eligibility
+- Reward issuance
+- Reward redemption
+- Reward lifecycle
+- Membership benefits
+- Referral reward rules
+- Missions
+- Challenges
+- Achievements
+- Gift card lifecycle
+- Gift card balance
+- Loyalty liability references
+- Reward fraud controls
+- Loyalty analytics references
+
+It does NOT own:
+
+- Customer identity
+- Accounting
+- Payment processing
+- Product master
+- Pricing
+- Orders
+- Campaign execution
+- Customer support cases
+- Merchant relationship
+- Official financial ledger
+
+---
+
+# 4. CLICK BUSINESS MODEL
+
+Click is primarily a:
+
+**Technology platform / marketplace / mediator / ecosystem operator**
+
+Therefore every loyalty reward must identify its funding and commercial ownership.
+
+A reward may be:
+
+### Click-funded
+
+Click bears the reward cost.
+
+### Partner-funded
+
+Partner funds the reward.
+
+### Merchant-funded
+
+Merchant funds the reward.
+
+### Shared-funded
+
+Click + partner/merchant share the cost.
+
+### Campaign-funded
+
+Funding comes from a specific campaign budget.
+
+### Promotional
+
+Funding follows an approved commercial promotion.
+
+Do not assume all rewards are Click-funded.
+
+---
+
+# 5. CRITICAL FINANCIAL DISTINCTION
+
+Never confuse:
+
+- Points
+- Reward value
+- Gift card face value
+- Customer discount
+- Cashback
+- Click revenue
+- Partner earnings
+- Commission
+- Platform fee
+- Accounting liability
+- Payment
+- Refund
+
+Example:
+
+Customer earns:
+
+**1,000 points**
+
+That does NOT automatically mean:
+
+**₹1,000 Click revenue**
+
+or even necessarily:
+
+**₹1,000 cash liability**
+
+The program must define:
+
+- Point value
+- Redemption value
+- Funding source
+- Accounting treatment
+- Expiry
+- Restrictions
+
+Finance remains the official accounting source of truth.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create:
+
+## Loyalty Home
+
+- Loyalty Command Center
+- Customer Loyalty Pulse
+- Active Programs
+- Active Members
+- Points Issued
+- Points Redeemed
+- Rewards Issued
+- Rewards Redeemed
+- Gift Cards Outstanding
+- Gift Card Balance
+- Expiring Rewards
+- Fraud Alerts
+- Program Alerts
+
+## Loyalty Programs
+
+- All Programs
+- Create Program
+- Program Rules
+- Eligibility
+- Earning Rules
+- Redemption Rules
+- Tier Rules
+- Benefits
+- Program Versions
+- Program Status
+
+## Members
+
+- Loyalty Members
+- Member 360
+- Membership Status
+- Tiers
+- Benefits
+- Points Balance
+- Points Ledger
+- Reward History
+- Membership History
+
+## Points
+
+- Points Ledger
+- Earn Rules
+- Redemption Rules
+- Adjustments
+- Expirations
+- Reversals
+- Holds
+- Expiring Points
+
+## Rewards
+
+- Reward Catalog
+- Reward Definitions
+- Reward Issuance
+- Reward Redemption
+- Reward Codes
+- Vouchers
+- Benefits
+- Reward Expiry
+- Reward Reversals
+
+## Memberships
+
+- Membership Programs
+- Plans
+- Tiers
+- Benefits
+- Eligibility
+- Renewals
+- Upgrades
+- Downgrades
+- Suspensions
+- Expiry
+
+## Gift Cards
+
+- Gift Card Dashboard
+- Gift Card Products
+- Issue Gift Card
+- Activate
+- Load / Reload
+- Balance
+- Transactions
+- Redeem
+- Transfer
+- Expiry
+- Void
+- Refund References
+- Gift Card Reconciliation
+
+## Referrals
+
+- Referral Programs
+- Referral Codes
+- Referral Links
+- Invitations
+- Qualification
+- Rewards
+- Fraud Review
+
+## Engagement
+
+- Missions
+- Challenges
+- Streaks
+- Badges
+- Achievements
+- Gamification Rules
+
+## Partner Programs
+
+- Partner Rewards
+- Partner Funding
+- Partner Benefits
+- Partner Campaigns
+- Partner Settlements
+- Partner Performance
+
+## Fraud & Risk
+
+- Fraud Dashboard
+- Suspicious Activity
+- Reward Abuse
+- Referral Abuse
+- Gift Card Abuse
+- Multiple Account Detection
+- Manual Review
+- Restrictions
+
+## Analytics
+
+- Loyalty Analytics
+- Member Analytics
+- Points Analytics
+- Reward Analytics
+- Membership Analytics
+- Gift Card Analytics
+- Referral Analytics
+- Partner Analytics
+- Liability Analytics
+- Fraud Analytics
+- ROI / Incrementality
+
+## Administration
+
+- Program Settings
+- Rule Engine
+- Reward Configuration
+- Gift Card Configuration
+- Expiry Rules
+- Eligibility Rules
+- Funding Rules
+- Approval Rules
+- Limits
+- Fraud Rules
+- Notifications
+- Integrations
+- Audit
+
+---
+
+# 7. LOYALTY COMMAND CENTER
+
+Show:
+
+- Total loyalty members
+- Active members
+- New members
+- Returning members
+- Tier distribution
+- Points outstanding
+- Points earned
+- Points redeemed
+- Points expired
+- Rewards issued
+- Rewards redeemed
+- Rewards expired
+- Gift cards issued
+- Gift card outstanding balance
+- Gift card redemption
+- Referral activity
+- Fraud alerts
+- Expiring benefits
+- Program performance
+
+---
+
+# 8. LOYALTY PROGRAM
+
+A loyalty program must support:
+
+- Program ID
+- Program name
+- Description
+- Owner
+- Organization
+- Business unit
+- Target audience
+- Eligible channels
+- Eligible products/services
+- Eligible partners
+- Earning rules
+- Redemption rules
+- Tier rules
+- Benefits
+- Funding
+- Budget reference
+- Start date
+- End date
+- Status
+- Version
+- Approval
+- Terms
+- Privacy/consent requirements
+
+---
+
+# 9. PROGRAM STATUS
+
+Support:
+
+- Draft
+- Design
+- Review
+- Approval Pending
+- Approved
+- Scheduled
+- Active
+- Paused
+- Suspended
+- Expired
+- Archived
+- Retired
+
+Do not delete historical program versions.
+
+---
+
+# 10. PROGRAM VERSIONING
+
+When rules change:
+
+Do NOT silently rewrite historical rules.
+
+Create:
+
+**Program Version 1**
+
+→
+
+**Program Version 2**
+
+Historical transactions remain linked to the version that governed them.
+
+---
+
+# 11. LOYALTY MEMBER
+
+A loyalty member is linked to an existing customer identity.
+
+Do NOT create a second customer account.
+
+Member record may contain:
+
+- Loyalty Member ID
+- Customer ID
+- Program
+- Enrollment date
+- Status
+- Tier
+- Points balance
+- Lifetime points earned
+- Lifetime points redeemed
+- Rewards
+- Benefits
+- Membership dates
+- Referral status
+- Preferences
+- Restrictions
+
+---
+
+# 12. LOYALTY MEMBER STATUS
+
+Support:
+
+- Invited
+- Enrolled
+- Active
+- Inactive
+- Suspended
+- Restricted
+- Expired
+- Closed
+
+Suspension must NOT delete history.
+
+---
+
+# 13. CUSTOMER 360 INTEGRATION
+
+CRM remains customer source of truth.
+
+Loyalty displays:
+
+- Membership
+- Tier
+- Points
+- Rewards
+- Gift cards
+- Referrals
+- Achievements
+- Benefits
+- Loyalty history
+
+Do not duplicate customer profile data.
+
+---
+
+# 14. POINTS SYSTEM
+
+Support configurable points.
+
+Examples:
+
+- 1 point per ₹100
+- 10 points for booking
+- 50 points for referral
+- 100 points for completing mission
+
+Rules must be configurable.
+
+---
+
+# 15. POINTS LEDGER
+
+Never store only a mutable balance.
+
+Maintain a ledger.
+
+Each transaction must contain:
+
+- Ledger ID
+- Customer
+- Program
+- Transaction type
+- Points
+- Direction
+- Source
+- Reference
+- Reason
+- Rule version
+- Expiry date
+- Created by
+- Timestamp
+
+Balance should be derived/reconciled against ledger.
+
+---
+
+# 16. POINT TRANSACTION TYPES
+
+Support:
+
+- Earn
+- Redeem
+- Expire
+- Reverse Earn
+- Reverse Redemption
+- Adjustment Credit
+- Adjustment Debit
+- Bonus
+- Transfer where allowed
+- Hold
+- Release
+- Correction
+
+---
+
+# 17. POINT EARNING
+
+Points may be earned through:
+
+- Purchases
+- Orders
+- Bookings
+- Services
+- Rides
+- Food orders
+- Shopping
+- Referrals
+- Reviews where allowed
+- Missions
+- Challenges
+- Membership
+- Events
+- Partner activities
+- Campaigns
+- First transaction
+- Repeat transaction
+- Specific categories
+
+Do not award points merely because a transaction exists if the program rule does not qualify it.
+
+---
+
+# 18. EARNING RULE ENGINE
+
+Rules can consider:
+
+- Customer segment
+- Tier
+- Product
+- Service
+- Category
+- Partner
+- Merchant
+- Location
+- Channel
+- Transaction amount
+- Quantity
+- Time
+- Campaign
+- Membership
+- Payment method where legally/operationally appropriate
+- Frequency
+- First purchase
+- Repeat purchase
+
+---
+
+# 19. POINT EXCLUSIONS
+
+Support exclusions:
+
+- Cancelled transactions
+- Refunded transactions
+- Fraudulent transactions
+- Taxes
+- Delivery fees
+- Certain categories
+- Gift card purchases
+- Restricted products/services
+- Partner-specific exclusions
+
+Rules must be explicit.
+
+---
+
+# 20. POINT REVERSAL
+
+If an earning transaction is later:
+
+- Cancelled
+- Refunded
+- Reversed
+- Fraud-confirmed
+
+the related points may need reversal.
+
+Do NOT silently delete the original earning transaction.
+
+Create a reversal ledger entry.
+
+---
+
+# 21. POINT EXPIRY
+
+Support:
+
+- Never expire
+- Fixed date
+- Rolling expiry
+- Activity-based expiry
+- Program-specific expiry
+
+Example:
+
+Points expire after:
+
+**12 months of inactivity**
+
+---
+
+# 22. EXPIRY WARNING
+
+Notify customers before expiry.
+
+Example:
+
+30 days
+
+7 days
+
+1 day
+
+Rules must be configurable.
+
+---
+
+# 23. POINT HOLD
+
+Where required:
+
+Earned points may initially be:
+
+**Pending**
+
+then:
+
+**Available**
+
+Example:
+
+Purchase completed
+
+→ Points pending
+
+→ Return period ends
+
+→ Points available
+
+---
+
+# 24. REDEMPTION
+
+Support redemption for:
+
+- Discounts
+- Coupons
+- Vouchers
+- Services
+- Products
+- Bookings
+- Partner rewards
+- Gift items
+- Membership benefits
+- Experiences
+- Other approved rewards
+
+---
+
+# 25. REDEMPTION RULES
+
+Rules may include:
+
+- Minimum points
+- Maximum points
+- Customer tier
+- Product restrictions
+- Partner restrictions
+- Location
+- Channel
+- Date
+- Campaign
+- Redemption frequency
+- Per-order limit
+
+---
+
+# 26. POINTS + MONEY
+
+Support:
+
+- Points-only
+- Money-only
+- Points + money
+
+Example:
+
+₹500 item
+
+→ 2,000 points
+
+or
+
+₹300 + 800 points
+
+Commercial and accounting treatment must be clearly defined.
+
+---
+
+# 27. REWARD CATALOG
+
+Create a reward catalog containing:
+
+- Reward ID
+- Name
+- Description
+- Type
+- Value
+- Points required
+- Eligibility
+- Inventory/availability where applicable
+- Partner
+- Funding source
+- Start/end date
+- Expiry
+- Terms
+- Redemption channel
+- Status
+
+---
+
+# 28. REWARD TYPES
+
+Support:
+
+- Discount
+- Coupon
+- Voucher
+- Free service
+- Free item
+- Cashback reference
+- Membership benefit
+- Partner benefit
+- Gift
+- Experience
+- Booking benefit
+- Delivery benefit
+- Priority service
+- Fee waiver
+
+---
+
+# 29. REWARD ISSUANCE
+
+Reward can be issued by:
+
+- Purchase
+- Campaign
+- Loyalty rule
+- Referral
+- Mission
+- Challenge
+- Tier upgrade
+- Customer service
+- Manual approved adjustment
+
+Manual issuance must require appropriate permissions.
+
+---
+
+# 30. REWARD REDEMPTION
+
+Track:
+
+- Reward
+- Customer
+- Booking/order/service
+- Redemption time
+- Channel
+- Value
+- Funding source
+- Status
+- Reference
+
+---
+
+# 31. REWARD STATUS
+
+Support:
+
+- Created
+- Issued
+- Available
+- Reserved
+- Redeemed
+- Partially Redeemed
+- Expired
+- Cancelled
+- Revoked
+- Reversed
+
+---
+
+# 32. VOUCHERS
+
+Support:
+
+- Single-use
+- Multi-use
+- Customer-specific
+- Partner-specific
+- Campaign-specific
+- Category-specific
+- Date restricted
+- Location restricted
+
+Never expose private voucher codes unnecessarily.
+
+---
+
+# 33. COUPON INTEGRATION
+
+Sales & Commerce owns commercial pricing.
+
+Loyalty can issue a coupon/reward.
+
+Flow:
+
+Loyalty
+
+→ Reward/Coupon entitlement
+
+→ Sales & Commerce
+
+→ Pricing validation
+
+→ Order
+
+---
+
+# 34. MEMBERSHIP
+
+Support paid and free membership programs.
+
+Membership can provide:
+
+- Discount
+- Priority
+- Free delivery
+- Booking priority
+- Special offers
+- Exclusive rewards
+- Partner benefits
+- Early access
+- Service benefits
+
+---
+
+# 35. MEMBERSHIP LIFECYCLE
+
+**ELIGIBILITY**
+
+↓
+
+**ENROLL**
+
+↓
+
+**ACTIVE**
+
+↓
+
+**RENEW**
+
+↓
+
+**UPGRADE/DOWNGRADE**
+
+↓
+
+**EXPIRE**
+
+↓
+
+**REACTIVATE**
+
+---
+
+# 36. MEMBERSHIP TIERS
+
+Example:
+
+- Basic
+- Silver
+- Gold
+- Platinum
+- Premium
+
+Do not hard-code names.
+
+---
+
+# 37. TIER QUALIFICATION
+
+Qualification may depend on:
+
+- Spend
+- Transactions
+- Points
+- Frequency
+- Bookings
+- Services
+- Membership duration
+- Approved engagement criteria
+
+Rules must be configurable.
+
+---
+
+# 38. TIER BENEFITS
+
+Benefits may include:
+
+- Bonus points
+- Discounts
+- Priority booking
+- Free services
+- Exclusive offers
+- Higher redemption limits
+- Partner benefits
+- Early access
+
+---
+
+# 39. TIER MOVEMENT
+
+Support:
+
+- Upgrade
+- Downgrade
+- Grace period
+- Review period
+- Temporary status
+
+Record historical tier changes.
+
+---
+
+# 40. REFERRAL PROGRAM
+
+Support:
+
+**Referrer**
+
++
+
+**Invitee**
+
+→ Qualification
+
+→ Reward
+
+Rules must prevent self-referral abuse.
+
+---
+
+# 41. REFERRAL STATES
+
+- Created
+- Invited
+- Clicked
+- Registered
+- Qualified
+- Reward Pending
+- Rewarded
+- Rejected
+- Fraud Review
+- Expired
+
+---
+
+# 42. REFERRAL QUALIFICATION
+
+Example:
+
+Friend joins
+
++
+
+completes first eligible transaction
+
+→ reward issued.
+
+Do not reward merely for registration unless configured.
+
+---
+
+# 43. REFERRAL FRAUD
+
+Detect:
+
+- Same device
+- Same payment method
+- Same address where appropriate
+- Repeated account creation
+- Suspicious patterns
+- Self-referrals
+- Circular referrals
+- Bot activity
+
+Do not make irreversible decisions solely from AI suspicion.
+
+---
+
+# 44. MISSIONS
+
+Support customer missions.
+
+Examples:
+
+- Complete 3 bookings
+- Order from 3 categories
+- Use 2 Click services
+- Refer 2 friends
+
+Mission structure:
+
+**Goal → Progress → Completion → Reward**
+
+---
+
+# 45. CHALLENGES
+
+Support:
+
+- Daily
+- Weekly
+- Monthly
+- Seasonal
+- Campaign-based
+
+---
+
+# 46. STREAKS
+
+Support:
+
+- Daily login
+- Weekly usage
+- Monthly purchase
+- Service usage
+
+Define exact qualification rules.
+
+Avoid manipulative or misleading mechanics.
+
+---
+
+# 47. BADGES
+
+Support achievement badges:
+
+- First Booking
+- First Ride
+- First Food Order
+- Frequent Shopper
+- Explorer
+- Community Contributor
+
+Badges are recognition, not necessarily financial value.
+
+---
+
+# 48. ACHIEVEMENTS
+
+Track:
+
+- Achievement
+- Criteria
+- Progress
+- Completion
+- Date
+- Reward if applicable
+
+---
+
+# 49. GAMIFICATION GOVERNANCE
+
+Gamification must not automatically imply monetary value.
+
+Clearly distinguish:
+
+- Points
+- Badge
+- Achievement
+- Reward
+- Benefit
+- Gift card
+- Cash-equivalent value
+
+---
+
+# 50. GIFT CARDS
+
+Gift cards must be treated separately from loyalty points.
+
+A gift card is a **stored-value instrument** where applicable.
+
+Do not implement gift cards as ordinary loyalty points.
+
+---
+
+# 51. GIFT CARD TYPES
+
+Support:
+
+- Physical gift card
+- Digital gift card
+- Customer-specific gift card
+- General gift card
+- Partner gift card
+- Click gift card
+- Promotional gift card
+
+---
+
+# 52. GIFT CARD MASTER
+
+Fields:
+
+- Gift Card ID
+- Card number/token
+- Product
+- Issuer
+- Owner
+- Recipient
+- Face value
+- Current balance
+- Currency
+- Issue date
+- Activation date
+- Expiry
+- Status
+- Funding source
+- Restrictions
+- Terms
+- Security state
+
+Never store sensitive card data insecurely.
+
+---
+
+# 53. GIFT CARD STATUS
+
+Support:
+
+- Created
+- Pending Activation
+- Active
+- Partially Used
+- Fully Redeemed
+- Suspended
+- Expired
+- Voided
+- Cancelled
+- Reissued
+
+---
+
+# 54. GIFT CARD ISSUANCE
+
+Gift card can originate from:
+
+- Customer purchase
+- Business purchase
+- Campaign
+- Customer service
+- Promotion
+- Partner program
+
+Issuance must identify funding and ownership.
+
+---
+
+# 55. GIFT CARD ACTIVATION
+
+Where required:
+
+Created
+
+→ Payment Verification
+
+→ Activation
+
+→ Available
+
+Do not activate paid gift cards before the required payment condition is satisfied.
+
+---
+
+# 56. GIFT CARD BALANCE
+
+Track:
+
+- Original value
+- Loaded value
+- Redeemed value
+- Refund/reversal
+- Remaining balance
+
+Never rely only on a mutable balance.
+
+Maintain transaction history.
+
+---
+
+# 57. GIFT CARD LEDGER
+
+Every gift card transaction must be recorded.
+
+Types:
+
+- Issue
+- Activate
+- Load
+- Reload
+- Redeem
+- Partial Redeem
+- Refund
+- Reversal
+- Transfer
+- Expire
+- Void
+- Adjustment
+
+---
+
+# 58. PARTIAL REDEMPTION
+
+Example:
+
+Gift card:
+
+₹5,000
+
+Redeem:
+
+₹1,500
+
+Remaining:
+
+₹3,500
+
+The ledger must preserve both transactions.
+
+---
+
+# 59. GIFT CARD REDEMPTION
+
+Support redemption through:
+
+- Customer App
+- Website
+- Partner checkout where approved
+- Physical store
+- Click services
+- Bookings
+- Orders
+
+Commercial acceptance must be explicitly configured.
+
+---
+
+# 60. GIFT CARD TRANSFER
+
+Allow transfer only where policy permits.
+
+Track:
+
+- Sender
+- Recipient
+- Time
+- Reason
+- Authorization
+- Original ownership history
+
+---
+
+# 61. GIFT CARD EXPIRY
+
+Expiry must be configurable according to applicable law, product terms, and jurisdiction.
+
+Do not hard-code one universal expiry rule.
+
+Show customers the applicable terms clearly.
+
+---
+
+# 62. GIFT CARD REFUNDS
+
+Refund rules must distinguish:
+
+- Original purchase refund
+- Redemption reversal
+- Merchant cancellation
+- Customer service adjustment
+
+Finance owns official refund/accounting treatment.
+
+---
+
+# 63. GIFT CARD SECURITY
+
+Protect against:
+
+- Brute force
+- Card enumeration
+- Code guessing
+- Duplicate redemption
+- Stolen codes
+- Unauthorized transfers
+- Fake activation
+- Balance manipulation
+
+Use secure tokenization and rate limiting.
+
+---
+
+# 64. GIFT CARD CODE SECURITY
+
+Never expose full gift card codes unnecessarily.
+
+Display masked information.
+
+Use secure hashing/tokenization where technically appropriate.
+
+---
+
+# 65. GIFT CARD FRAUD
+
+Detect:
+
+- Rapid activation
+- Large-value purchases
+- Multiple cards
+- Suspicious redemption
+- Unusual transfers
+- Repeated refunds
+- Card testing
+- Account takeover indicators
+
+Flag for review.
+
+---
+
+# 66. PARTNER REWARDS
+
+Partners may provide:
+
+- Discounts
+- Free services
+- Vouchers
+- Experiences
+- Points multipliers
+- Membership benefits
+
+Partner participation must be linked to:
+
+- Partner
+- Agreement
+- Funding
+- Validity
+- Geography
+- Channel
+- Eligibility
+
+---
+
+# 67. PARTNER FUNDING
+
+Track:
+
+- Partner-funded amount
+- Click-funded amount
+- Shared funding
+- Campaign reference
+- Settlement reference
+
+Do not assume Click pays for every reward.
+
+---
+
+# 68. PARTNER SETTLEMENT
+
+Partner reward usage may generate a settlement obligation.
+
+Example:
+
+Customer redeems partner-funded reward.
+
+→ Reward redemption
+
+→ Partner usage record
+
+→ Settlement calculation/reference
+
+→ Finance
+
+Finance owns final accounting and payment.
+
+---
+
+# 69. REWARD FUNDING
+
+Every financially meaningful reward should have:
+
+- Funding source
+- Funding owner
+- Program
+- Campaign
+- Budget reference
+- Commercial agreement where applicable
+- Accounting reference where applicable
+
+---
+
+# 70. BUDGET CONTROL
+
+Support:
+
+- Program budget
+- Campaign budget
+- Partner budget
+- Reward budget
+- Gift card issuance budget
+- Promotional budget
+
+Do not allow uncontrolled reward issuance.
+
+---
+
+# 71. APPROVALS
+
+Use centralized approval engine for:
+
+- New loyalty program
+- High-value rewards
+- Large reward budget
+- Gift card issuance limits
+- Manual gift card adjustment
+- Large points adjustment
+- Reward policy override
+- Partner funding
+- Exceptional customer reward
+- Tier rule changes
+
+---
+
+# 72. MANUAL ADJUSTMENT
+
+Support authorized adjustments.
+
+Example:
+
+Customer support grants:
+
+500 points.
+
+Record:
+
+- Customer
+- Amount
+- Reason
+- Agent
+- Approval
+- Original balance
+- New balance
+- Timestamp
+
+Never directly edit the ledger history.
+
+Create an adjustment transaction.
+
+---
+
+# 73. CUSTOMER SERVICE TOOLS
+
+Support authorized support agents to:
+
+- View points
+- View rewards
+- View gift card balance
+- View transactions
+- Investigate missing rewards
+- Request adjustment
+- Resend reward
+- Revoke reward where authorized
+- Escalate fraud
+- Explain expiry
+
+Do not give unrestricted financial adjustment authority.
+
+---
+
+# 74. REWARD DISPUTE
+
+Support:
+
+- Missing points
+- Incorrect points
+- Missing reward
+- Failed redemption
+- Gift card balance dispute
+- Referral dispute
+- Membership dispute
+
+Link to Customer Support.
+
+---
+
+# 75. CUSTOMER NOTIFICATIONS
+
+Use Communications/Notifications.
+
+Notify:
+
+- Points earned
+- Points pending
+- Points available
+- Points expiring
+- Reward issued
+- Reward expiring
+- Reward redeemed
+- Tier upgraded
+- Tier downgraded
+- Membership expiring
+- Referral qualified
+- Referral reward
+- Gift card issued
+- Gift card activated
+- Gift card redeemed
+- Gift card expiring
+- Suspicious activity
+
+Respect communication preferences and consent.
+
+---
+
+# 76. MARKETING INTEGRATION
+
+Marketing owns:
+
+- Campaign strategy
+- Audience
+- Campaign execution
+- Marketing spend
+- Attribution
+
+Loyalty provides:
+
+- Loyalty segments
+- Tier
+- Points
+- Benefits
+- Reward eligibility
+- Engagement data
+
+Marketing must not directly alter loyalty balances.
+
+---
+
+# 77. CRM INTEGRATION
+
+CRM owns customer relationship.
+
+Loyalty provides:
+
+- Loyalty status
+- Tier
+- Membership
+- Points
+- Rewards
+- Engagement
+- Referral status
+
+---
+
+# 78. SALES & COMMERCE INTEGRATION
+
+Sales & Commerce owns:
+
+- Pricing
+- Offers
+- Orders
+- Commercial transaction
+
+Loyalty provides:
+
+- Reward entitlement
+- Coupon
+- Points redemption
+- Membership benefit
+
+---
+
+# 79. BOOKINGS INTEGRATION
+
+Bookings may generate:
+
+- Points
+- Rewards
+- Tier progress
+
+Loyalty may provide:
+
+- Booking discount
+- Priority benefit
+- Reward
+
+Bookings owns reservation lifecycle.
+
+---
+
+# 80. SERVICES INTEGRATION
+
+Services may generate loyalty rewards.
+
+Loyalty may provide service benefits.
+
+Services remains service source of truth.
+
+---
+
+# 81. FINANCE INTEGRATION
+
+Finance owns:
+
+- Accounting
+- Liability recognition
+- Payment
+- Refund
+- Settlement
+- Tax treatment
+- Reconciliation
+
+Loyalty provides:
+
+- Points activity
+- Reward usage
+- Gift card transactions
+- Funding references
+- Settlement references
+
+Do not duplicate accounting.
+
+---
+
+# 82. GIFT CARD ACCOUNTING
+
+Gift card issuance/redemption may have financial/accounting implications.
+
+Do NOT invent accounting treatment.
+
+Provide structured events/references for Finance.
+
+Finance determines:
+
+- Liability
+- Revenue recognition
+- Breakage treatment
+- Refund
+- Tax
+- Settlement
+
+according to the applicable accounting rules and business configuration.
+
+---
+
+# 83. BREAKAGE
+
+Where legally/accountingly applicable, support tracking of:
+
+- Unused gift card value
+- Expired value
+- Unredeemed points
+- Expected breakage
+
+Do NOT automatically recognize revenue from expiry.
+
+Finance must determine accounting treatment.
+
+---
+
+# 84. LOYALTY LIABILITY
+
+Track analytical/financial references for:
+
+- Outstanding points
+- Outstanding rewards
+- Gift card outstanding balance
+- Membership obligations
+
+Finance remains accounting source of truth.
+
+---
+
+# 85. FRAUD & ABUSE ENGINE
+
+Monitor:
+
+- Account farming
+- Referral abuse
+- Coupon abuse
+- Points manipulation
+- Gift card fraud
+- Reward farming
+- Refund + reward abuse
+- Multiple accounts
+- Suspicious redemptions
+- Velocity anomalies
+
+---
+
+# 86. FRAUD ACTIONS
+
+Possible states:
+
+- Normal
+- Monitoring
+- Flagged
+- Restricted
+- Review Required
+- Confirmed Abuse
+- Cleared
+
+Actions must be authorized.
+
+---
+
+# 87. AI LOYALTY ASSISTANT
+
+AI may:
+
+- Recommend loyalty segments
+- Predict churn
+- Recommend rewards
+- Analyze reward performance
+- Identify abnormal earning
+- Identify abnormal redemption
+- Forecast points liability
+- Predict membership renewal
+- Suggest tier strategies
+- Analyze referral performance
+- Recommend campaign ideas
+- Summarize customer loyalty history
+
+---
+
+# 88. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Change points
+- Grant high-value rewards
+- Change membership tier
+- Activate gift cards
+- Transfer gift cards
+- Approve financial adjustments
+- Change accounting
+- Change expiry rules
+- Override fraud controls
+- Disable fraud protection
+- Approve partner funding
+- Modify customer consent
+- Expose private loyalty data
+- Make irreversible financial decisions
+
+AI recommendation ≠ approval.
+
+---
+
+# 89. LOYALTY ANALYTICS
+
+Track:
+
+### Membership
+
+- Members
+- Active members
+- Enrollment
+- Retention
+- Churn
+- Tier movement
+
+### Points
+
+- Earned
+- Redeemed
+- Expired
+- Reversed
+- Outstanding
+
+### Rewards
+
+- Issued
+- Redeemed
+- Expired
+- Cost reference
+- Utilization
+
+### Gift Cards
+
+- Issued
+- Activated
+- Loaded
+- Redeemed
+- Outstanding
+- Expired
+- Voided
+
+### Referral
+
+- Invites
+- Registrations
+- Qualified referrals
+- Rewards
+- Fraud rate
+
+---
+
+# 90. LOYALTY ROI
+
+Analyze:
+
+- Incremental transactions
+- Repeat purchase
+- Retention
+- Customer value
+- Reward cost
+- Partner contribution
+- Campaign contribution
+- Redemption rate
+- Breakage
+- Membership revenue
+
+Do not claim causality from correlation alone.
+
+---
+
+# 91. CUSTOMER LIFETIME VALUE
+
+CRM/Analytics may calculate customer value.
+
+Loyalty can provide:
+
+- Loyalty engagement
+- Membership
+- Reward usage
+- Retention signals
+
+Do not make Loyalty the accounting source for CLV.
+
+---
+
+# 92. REWARD EFFECTIVENESS
+
+For each reward:
+
+- Issued
+- Viewed
+- Claimed
+- Redeemed
+- Expired
+- Cost
+- Incremental behavior where measurable
+- Customer segment
+- Partner
+- Campaign
+
+---
+
+# 93. TIER ANALYTICS
+
+Analyze:
+
+- Members per tier
+- Upgrade rate
+- Downgrade rate
+- Retention
+- Spend
+- Frequency
+- Benefit usage
+- Cost
+- Profitability reference
+
+---
+
+# 94. GIFT CARD ANALYTICS
+
+Analyze:
+
+- Sales
+- Activation
+- Redemption
+- Balance
+- Partial redemption
+- Expiry
+- Transfer
+- Refund
+- Fraud
+- Outstanding liability reference
+
+---
+
+# 95. REWARD EXPIRY MANAGEMENT
+
+Dashboard:
+
+- Expiring today
+- Expiring in 7 days
+- Expiring in 30 days
+- High-value expiring
+- Customer notifications
+- Partner-funded expiry
+
+---
+
+# 96. SEARCH
+
+Support:
+
+- Loyalty Member ID
+- Customer
+- Program
+- Tier
+- Points transaction
+- Reward ID
+- Voucher
+- Gift Card ID
+- Referral
+- Membership
+- Partner
+- Campaign
+
+Permission-aware.
+
+---
+
+# 97. AUDIT
+
+Audit:
+
+- Program creation
+- Program changes
+- Rule changes
+- Point issuance
+- Point reversal
+- Point adjustment
+- Reward issuance
+- Reward revocation
+- Redemption
+- Membership changes
+- Tier changes
+- Gift card creation
+- Activation
+- Load
+- Redemption
+- Transfer
+- Void
+- Expiry
+- Fraud actions
+- Manual changes
+- Administrative actions
+
+---
+
+# 98. DATA IMMUTABILITY
+
+Do not delete historical:
+
+- Points transactions
+- Gift card transactions
+- Reward redemptions
+- Tier history
+- Membership history
+- Program versions
+
+Corrections must be represented by new transactions/events.
+
+---
+
+# 99. API DESIGN
+
+Create secure APIs for:
+
+- Member
+- Program
+- Points
+- Rewards
+- Membership
+- Tiers
+- Benefits
+- Gift Cards
+- Referrals
+- Missions
+- Challenges
+- Achievements
+- Fraud
+- Analytics
+
+All APIs must enforce:
+
+- Authentication
+- Authorization
+- Organization scope
+- Customer ownership
+- Idempotency where applicable
+- Validation
+- Rate limits
+- Audit
+
+---
+
+# 100. EVENT MODEL
+
+Support:
+
+- loyalty.member.enrolled
+- loyalty.member.updated
+- loyalty.points.earned
+- loyalty.points.pending
+- loyalty.points.available
+- loyalty.points.redeemed
+- loyalty.points.expired
+- loyalty.points.reversed
+- loyalty.reward.issued
+- loyalty.reward.redeemed
+- loyalty.reward.expired
+- loyalty.reward.revoked
+- loyalty.tier.upgraded
+- loyalty.tier.downgraded
+- loyalty.membership.started
+- loyalty.membership.renewed
+- loyalty.membership.expired
+- loyalty.referral.created
+- loyalty.referral.qualified
+- loyalty.referral.rewarded
+- loyalty.giftcard.issued
+- loyalty.giftcard.activated
+- loyalty.giftcard.loaded
+- loyalty.giftcard.redeemed
+- loyalty.giftcard.transferred
+- loyalty.giftcard.expired
+- loyalty.giftcard.voided
+- loyalty.fraud.flagged
+
+Events must be idempotent.
+
+---
+
+# 101. NOTIFICATION DUPLICATION CONTROL
+
+Do not send duplicate notifications when:
+
+- Same event is received twice
+- Provider retries
+- User refreshes page
+- Background job retries
+
+---
+
+# 102. MULTI-TENANCY
+
+Support:
+
+- Click organization
+- Business units
+- Partner programs
+- Merchant programs
+- Regional programs
+- Program-specific permissions
+
+Strictly isolate data.
+
+---
+
+# 103. PARTNER PORTAL
+
+Authorized partners should be able to view:
+
+- Their loyalty programs
+- Rewards they fund
+- Redemptions
+- Usage
+- Funding
+- Performance
+- Settlement references
+
+They must not see unrelated partners' data.
+
+---
+
+# 104. CUSTOMER APP
+
+Customer should be able to see:
+
+- Points
+- Tier
+- Membership
+- Benefits
+- Rewards
+- Gift cards
+- Referral
+- Missions
+- Badges
+- Expiry
+- History
+- Redemption options
+
+Make the value and terms clear.
+
+---
+
+# 105. REWARD REDEMPTION UX
+
+Customer:
+
+**Select Reward**
+
+→
+
+**Check Eligibility**
+
+→
+
+**Confirm**
+
+→
+
+**Redeem**
+
+→
+
+**Generate Entitlement**
+
+→
+
+**Use**
+
+Do not deduct points before successful redemption unless the transaction is safely held/atomic and can be reversed.
+
+---
+
+# 106. GIFT CARD REDEMPTION UX
+
+Customer:
+
+**Enter / Scan Gift Card**
+
+→
+
+**Authenticate**
+
+→
+
+**Check Balance**
+
+→
+
+**Validate Merchant/Service**
+
+→
+
+**Authorize Amount**
+
+→
+
+**Redeem**
+
+→
+
+**Update Balance**
+
+→
+
+**Receipt**
+
+Use atomic transaction handling.
+
+---
+
+# 107. GIFT CARD BALANCE PROTECTION
+
+Never permit:
+
+- Negative balance
+- Double redemption
+- Race-condition redemption
+- Unauthorized balance adjustment
+
+Use transactional controls.
+
+---
+
+# 108. POINT BALANCE PROTECTION
+
+Never permit:
+
+- Double redemption
+- Negative balance unless explicitly supported
+- Concurrent redemption race
+- Unauthorized adjustment
+
+---
+
+# 109. CONCURRENCY TEST
+
+Example:
+
+Customer has:
+
+**1,000 points**
+
+Two devices simultaneously redeem:
+
+**800 points**
+
+Expected:
+
+Only one successful redemption.
+
+Do not allow:
+
+**1,600 points redeemed from 1,000.**
+
+---
+
+# 110. GIFT CARD CONCURRENCY TEST
+
+Gift card balance:
+
+**₹1,000**
+
+Two simultaneous redemptions:
+
+₹800 + ₹800
+
+Expected:
+
+Only one can consume the available balance unless configured partial authorization rules safely handle it.
+
+---
+
+# 111. PROGRAM RULE ENGINE
+
+Build reusable rule components:
+
+- Conditions
+- Eligibility
+- Earning
+- Redemption
+- Funding
+- Expiry
+- Limits
+- Tier qualification
+- Referral qualification
+- Membership benefits
+
+Do not hard-code every program.
+
+---
+
+# 112. RULE PRIORITY
+
+When multiple rules apply:
+
+- Define precedence
+- Prevent conflicting rules
+- Show applicable rule
+- Record rule version
+
+Do not silently stack incompatible rewards.
+
+---
+
+# 113. STACKING
+
+Support configurable rules:
+
+- Stackable
+- Non-stackable
+- Exclusive
+- Highest benefit
+- Lowest cost
+- Priority rule
+
+Commercial policy must define the behavior.
+
+---
+
+# 114. CUSTOMER ELIGIBILITY
+
+Eligibility can consider:
+
+- Customer type
+- Tier
+- Membership
+- Location
+- Partner
+- Service
+- Product
+- Order value
+- Booking
+- Campaign
+- Previous usage
+- Date
+- Channel
+
+---
+
+# 115. PROGRAM LIMITS
+
+Support:
+
+- Daily
+- Weekly
+- Monthly
+- Per customer
+- Per household where appropriate
+- Per transaction
+- Per campaign
+- Per partner
+- Total program budget
+
+---
+
+# 116. PROGRAM PAUSE
+
+When program is paused:
+
+- Stop new issuance
+- Preserve existing valid rewards where policy requires
+- Continue necessary redemption
+- Notify affected parties
+- Audit change
+
+Do not destroy historical data.
+
+---
+
+# 117. EMERGENCY CONTROLS
+
+Provide controlled:
+
+- Pause program
+- Disable earning
+- Disable redemption
+- Suspend gift card issuance
+- Suspend gift card redemption
+- Freeze suspicious reward activity
+
+High-risk emergency actions require appropriate authorization and audit.
+
+---
+
+# 118. DATA PRIVACY
+
+Protect:
+
+- Loyalty history
+- Spending patterns
+- Reward behavior
+- Gift card ownership
+- Referral relationships
+- Membership information
+
+Do not expose customer behavioral data to partners beyond authorized scope.
+
+---
+
+# 119. SECURITY TESTING
+
+Test unauthorized access through:
+
+- URL
+- API
+- Search
+- Customer ID manipulation
+- Gift card ID manipulation
+- Reward ID manipulation
+- Export
+- Notifications
+- AI
+- Partner portal
+- Admin screens
+
+---
+
+# 120. EXPORT CONTROLS
+
+Exports may contain sensitive customer information.
+
+Require appropriate permissions for:
+
+- Customer loyalty exports
+- Points ledger
+- Gift card reports
+- Referral data
+- Partner reports
+
+Log exports.
+
+---
+
+# 121. RETENTION
+
+Define retention for:
+
+- Loyalty transactions
+- Gift card transactions
+- Program versions
+- Fraud cases
+- Audit records
+- Customer support adjustments
+
+Legal hold must override normal deletion where applicable.
+
+---
+
+# 122. SEED DATA
+
+Create realistic development data.
+
+At minimum:
+
+### Loyalty Programs
+
+10+
+
+Include:
+
+- General loyalty
+- Partner loyalty
+- Membership
+- Campaign
+- Referral
+- Seasonal
+
+### Members
+
+20+
+
+Different tiers.
+
+### Points
+
+50+
+
+Include:
+
+- Earn
+- Redeem
+- Expire
+- Reverse
+- Adjustment
+
+### Rewards
+
+20+
+
+### Gift Cards
+
+20+
+
+Include:
+
+- Active
+- Partial balance
+- Fully redeemed
+- Expiring
+- Expired
+- Suspended
+
+### Referrals
+
+20+
+
+### Missions
+
+10+
+
+### Badges
+
+10+
+
+---
+
+# 123. TESTING
+
+Test:
+
+### Points
+
+Earn → Balance
+
+Redeem → Balance
+
+Refund → Reverse points
+
+Expiry → Expire
+
+Adjustment → Ledger entry
+
+### Rewards
+
+Issue → Redeem
+
+Issue → Expire
+
+Revoke → Audit
+
+### Membership
+
+Enroll → Upgrade → Downgrade → Renew → Expire
+
+### Referral
+
+Invite → Qualify → Reward
+
+### Gift Card
+
+Issue → Activate → Redeem → Partial Redeem → Balance
+
+### Fraud
+
+Flag → Review → Restrict → Clear
+
+### Concurrency
+
+Two simultaneous redemptions.
+
+### Permissions
+
+Unauthorized user cannot modify points.
+
+---
+
+# 124. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Loyalty programs work
+- Member lifecycle works
+- Points ledger works
+- Earning rules work
+- Redemption rules work
+- Expiry works
+- Reversal works
+- Adjustments work
+- Rewards work
+- Reward catalog works
+- Vouchers work
+- Membership works
+- Tiers work
+- Benefits work
+- Referrals work
+- Missions work
+- Challenges work
+- Badges work
+- Gift cards work
+- Gift card ledger works
+- Gift card balance works
+- Gift card redemption works
+- Gift card transfer works where permitted
+- Gift card expiry works
+- Partner-funded rewards work
+- Funding is traceable
+- Finance integration works
+- CRM integration works
+- Marketing integration works
+- Sales & Commerce integration works
+- Bookings integration works
+- Services integration works
+- Customer Support integration works
+- Communications work
+- Notifications work
+- Fraud controls work
+- AI works with guardrails
+- Audit works
+- Permissions work
+- Multi-tenant isolation works
+- Concurrency protection works
+- Idempotency works
+- Historical records remain traceable
+- Customer experience works
+- Partner experience works
+- Business OS administration works
+
+---
+
+# 125. SOURCE-OF-TRUTH MODEL
+
+### Loyalty, Rewards & Gift Cards
+
+Owns:
+
+- Loyalty programs
+- Member loyalty status
+- Points ledger
+- Reward catalog
+- Reward entitlement
+- Membership
+- Tiers
+- Benefits
+- Referral lifecycle
+- Missions
+- Challenges
+- Achievements
+- Gift card lifecycle
+- Reward funding references
+- Loyalty fraud controls
+
+### CRM
+
+Owns:
+
+- Customer identity
+- Customer relationship
+- Customer lifecycle
+- Customer profile
+
+### Sales & Commerce
+
+Owns:
+
+- Pricing
+- Orders
+- Promotions
+- Commercial transactions
+
+### Marketing
+
+Owns:
+
+- Campaigns
+- Audiences
+- Marketing execution
+- Campaign attribution
+
+### Finance
+
+Owns:
+
+- Accounting
+- Payment
+- Refund
+- Settlement
+- Revenue
+- Liability accounting
+- Tax
+
+### Payments
+
+Owns:
+
+- Payment processing
+- Payment authorization
+- Payment status
+
+### Bookings
+
+Owns:
+
+- Reservations
+- Availability
+- Capacity allocation
+- Check-in
+
+### Services
+
+Owns:
+
+- Service definition
+- Service execution
+
+### Merchant & Business Management
+
+Owns:
+
+- Merchant
+- Business
+- Merchant relationships
+
+### Customer Support
+
+Owns:
+
+- Cases
+- Complaints
+- Support resolution
+
+### Communications
+
+Owns:
+
+- Calls
+- Messages
+- Emails
+- Communication delivery
+
+### Analytics & BI
+
+Owns:
+
+- Certified metrics
+- Analytical models
+- Dashboards
+- Forecasts
+
+---
+
+# 126. CRITICAL BUSINESS RULES
+
+1. Loyalty account ≠ Customer account.
+2. Points ≠ Cash.
+3. Points ≠ Gift card balance.
+4. Reward ≠ Coupon.
+5. Coupon ≠ Payment.
+6. Gift card ≠ Loyalty points.
+7. Gift card ≠ Bank account.
+8. Gift card balance must not be treated as ordinary points.
+9. Points ledger must preserve history.
+10. Gift card ledger must preserve history.
+11. Historical program rules must remain traceable.
+12. Refund may require point reversal.
+13. Cancellation may require reward reversal.
+14. Fraud must not automatically equal guilt.
+15. AI recommendation ≠ approval.
+16. Partner-funded reward ≠ Click-funded reward.
+17. Partner earnings ≠ Click revenue.
+18. Reward value ≠ accounting revenue.
+19. Gift card face value ≠ Click revenue.
+20. Gift card issuance ≠ revenue recognition.
+21. Gift card expiry ≠ automatic revenue recognition.
+22. Finance determines accounting treatment.
+23. Marketing cannot directly modify points.
+24. CRM cannot directly modify points.
+25. Customer Support cannot independently grant unlimited rewards.
+26. High-value manual adjustments require authorization.
+27. Membership tier changes must be auditable.
+28. Referral rewards require defined qualification.
+29. Self-referrals must be controlled.
+30. Reward stacking must follow explicit rules.
+31. Program changes must be versioned.
+32. Expiry rules must be transparent.
+33. Customer consent and privacy must be respected.
+34. Gift card codes must be protected.
+35. Points redemption must be concurrency-safe.
+36. Gift card redemption must be concurrency-safe.
+37. Duplicate events must not duplicate rewards.
+38. Duplicate orders must not duplicate points.
+39. Cancelled/refunded transactions must not retain invalid rewards.
+40. Click is not automatically the reward funder.
+41. Merchant is not automatically the reward funder.
+42. Partner is not automatically the reward funder.
+43. Every reward with financial impact must identify its funding source.
+44. Every gift card must have an auditable lifecycle.
+45. Every manual adjustment must have a reason.
+46. Every high-risk action must be authorized.
+47. Customer loyalty data must remain permission-controlled.
+48. Loyalty analytics must not be treated as accounting.
+49. Rewards must not bypass commercial or financial controls.
+50. No historical loyalty transaction may be silently deleted or rewritten.
+
+---
+
+# 127. FINAL LOYALTY LIFECYCLE
+
+**PROGRAM**
+
+↓
+
+**ELIGIBILITY**
+
+↓
+
+**ENROLLMENT**
+
+↓
+
+**EARN**
+
+↓
+
+**PENDING**
+
+↓
+
+**AVAILABLE**
+
+↓
+
+**REDEEM**
+
+↓
+
+**BENEFIT / REWARD**
+
+↓
+
+**REVERSE / EXPIRE WHERE APPLICABLE**
+
+↓
+
+**ANALYZE**
+
+↓
+
+**IMPROVE**
+
+For memberships:
+
+**ELIGIBILITY → ENROLL → ACTIVE → BENEFITS → RENEW / UPGRADE / DOWNGRADE → EXPIRE / REACTIVATE**
+
+For referrals:
+
+**INVITE → REGISTER → QUALIFY → REWARD → MONITOR**
+
+For gift cards:
+
+**ISSUE → ACTIVATE → LOAD → HOLD → REDEEM → BALANCE UPDATE → PARTIAL USE / RELOAD / TRANSFER → EXPIRE / CLOSE**
+
+---
+
+# 128. FINAL CLICK ARCHITECTURE
+
+The module should connect:
+
+**CUSTOMER**
+
+↓
+
+**CRM**
+
+↓
+
+**LOYALTY PROGRAM**
+
+↓
+
+**ELIGIBILITY**
+
+↓
+
+**EARNING**
+
+↓
+
+**POINTS LEDGER**
+
+↓
+
+**REWARD / MEMBERSHIP / GIFT CARD**
+
+↓
+
+**REDEMPTION**
+
+↓
+
+**COMMERCE / BOOKINGS / SERVICES / PARTNERS**
+
+↓
+
+**FINANCE**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**CUSTOMER RETENTION**
+
+while preserving strict ownership between systems.
+
+---
+
+# 129. FINAL PRINCIPLE
+
+Build the system around:
+
+**IDENTITY → PROGRAM → ELIGIBILITY → EARN → LEDGER → BENEFIT → REDEEM → SETTLE → EXPIRE/REVERSE → ANALYZE → IMPROVE**
+
+And maintain the most important separation:
+
+**LOYALTY = CUSTOMER VALUE & ENGAGEMENT**
+
+**REWARDS = BENEFITS EARNED OR GRANTED**
+
+**MEMBERSHIP = STATUS + ENTITLEMENTS**
+
+**POINTS = PROGRAMMATIC LOYALTY UNIT**
+
+**GIFT CARDS = STORED-VALUE INSTRUMENT**
+
+**SALES & COMMERCE = COMMERCIAL TRANSACTION**
+
+**FINANCE = ACCOUNTING & FINANCIAL TRUTH**
+
+**CRM = CUSTOMER RELATIONSHIP**
+
+**MARKETING = CUSTOMER ENGAGEMENT & CAMPAIGNS**
+
+**ANALYTICS & BI = BUSINESS INSIGHT**
+
+This separation must remain intact throughout the implementation.

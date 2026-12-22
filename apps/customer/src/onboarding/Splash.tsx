@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import { SLIDES, slideSrc } from './slides';
 
@@ -20,7 +21,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
   }, [onDone, reduce]);
 
   return (
-    <div className={`splash ${leaving ? 'splash--out' : ''}`} role="status" aria-label="Loading Click">
+    <div className={`splash ${leaving ? 'splash--out' : ''}`} role="status" aria-label={tr('s.loading_click')}>
       <div className="splash__mosaic" aria-hidden="true">
         {SLIDES.map((s, i) => (
           <div key={s.key} className="splash__tile" style={{ background: s.tint, animationDelay: `${i * 90}ms` }}>
@@ -31,14 +32,10 @@ export function Splash({ onDone }: { onDone: () => void }) {
       <div className="splash__veil" />
       <div className="splash__center">
         <div className="splash__mark">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="var(--c-brand)" />
-            <circle cx="16" cy="16" r="7.5" fill="none" stroke="#fff" strokeWidth="3" />
-            <circle cx="16" cy="16" r="2.6" fill="var(--c-accent)" />
-          </svg>
+          <img src="/brand/click-icon-192.png" srcSet="/brand/click-icon-192.png 1x, /brand/click-icon-512.png 2x" width={96} height={96} alt="" decoding="async" />
         </div>
-        <div className="splash__word">click</div>
-        <p className="splash__tag">Everything you need. One Click away.</p>
+        <div className="splash__word">Click<span>.</span></div>
+        <p className="splash__tag">{tr('login.tagline')}</p>
         <div className="splash__bar"><span /></div>
       </div>
     </div>

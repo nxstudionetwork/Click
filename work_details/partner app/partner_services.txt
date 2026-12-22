@@ -1,0 +1,1608 @@
+# CLICK PARTNER APP — SERVICES MODE
+
+## ROLE
+
+You are building the **Services Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a separate services application.
+
+It is one partner mode inside the Click Partner App and must connect directly with:
+
+**Click Customer App ↔ Click Backend/API ↔ Click Partner App ↔ Click Business OS**
+
+The partner type is:
+
+**SERVICES**
+
+This mode is for businesses and professionals who provide services through Click.
+
+Examples may include:
+
+- Home cleaning
+- AC repair/service
+- Plumbing
+- Electrical work
+- Appliance repair
+- Pest control
+- Beauty & salon services
+- Car/bike services
+- Home maintenance
+- Painting
+- Moving services
+- Photography
+- Event services
+- Computer/mobile repair
+- Professional services
+- Fitness/wellness services where supported
+- Other approved local services
+
+Do not hard-code only these categories. The Click Business OS should be able to manage service categories and subcategories.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing code:
+
+1. Inspect the complete existing Partner App.
+2. Inspect Firebase OTP authentication.
+3. Inspect partner-type selection.
+4. Inspect routing/navigation.
+5. Inspect backend/API architecture.
+6. Inspect database models.
+7. Inspect Customer App service-booking flow.
+8. Inspect existing booking architecture.
+9. Inspect Driver Mode.
+10. Inspect Restaurant Mode.
+11. Inspect Shop Mode.
+12. Inspect Show/Cinema Mode.
+13. Inspect shared Buzz.
+14. Inspect Offers.
+15. Inspect Earnings.
+16. Inspect Notifications.
+17. Inspect Support.
+18. Inspect Business OS.
+19. Inspect shared UI/components.
+20. Inspect location/address handling.
+21. Inspect payment/checkout architecture.
+
+Then determine what can be reused.
+
+### IMPORTANT
+
+Do NOT rebuild existing systems.
+
+Do NOT create duplicate:
+
+- Authentication
+- Booking APIs
+- Payment systems
+- Notifications
+- Buzz
+- Offers
+- Earnings
+- Support
+- Customer profiles
+- Location services
+
+Extend the existing Click architecture.
+
+---
+
+# 2. SERVICE PARTNER TYPE ISOLATION
+
+When a partner selects:
+
+**SERVICES**
+
+the Partner App must switch into Service mode.
+
+The partner must not see irrelevant features from:
+
+- Driver
+- Restaurant
+- Shop
+- Hotel
+- Travel
+- Cinema
+
+The backend must enforce service-partner authorization.
+
+Frontend hiding is not enough.
+
+A service partner can only access their own:
+
+- Business profile
+- Services
+- Service areas
+- Staff/providers
+- Availability
+- Bookings
+- Customers where permitted
+- Quotes
+- Offers
+- Buzz posts
+- Earnings
+- Reviews
+- Settings
+
+---
+
+# 3. SERVICE BUSINESS ONBOARDING
+
+Create a professional onboarding flow.
+
+## Business Information
+
+Collect:
+
+- Business/service name
+- Owner/professional name
+- Phone
+- Email
+- Business description
+- Service category
+- Subcategory
+- Logo
+- Cover image
+- Service photos
+
+## Business Type
+
+Allow appropriate choices such as:
+
+- Individual professional
+- Local service business
+- Service center
+- Agency/company
+- Multi-provider business
+
+## Location
+
+Collect:
+
+- Business address where applicable
+- City
+- State
+- PIN code
+- Service location
+- Operating area
+
+Not every service needs a physical storefront.
+
+---
+
+# 4. SERVICE VERIFICATION
+
+Use:
+
+**Draft → Submitted → Under Review → Verified / Rejected → Active**
+
+Verification may include:
+
+- Identity
+- Business details
+- Relevant licenses
+- Certifications
+- Documents
+- Service category requirements
+
+Show:
+
+- Pending items
+- Missing documents
+- Verification status
+- Rejection reason
+- Resubmission
+
+Do not allow restricted services to operate without required verification.
+
+---
+
+# 5. SERVICE PROFILE
+
+Create a customer-facing service-provider profile.
+
+Show:
+
+- Business/professional name
+- Profile image/logo
+- Cover image
+- Description
+- Categories
+- Services
+- Starting prices
+- Service area
+- Availability
+- Experience
+- Certifications where applicable
+- Ratings
+- Reviews
+- Portfolio
+- Offers
+- Buzz posts
+
+Provide clear actions:
+
+**Book Service**
+
+**Request Quote**
+
+depending on the service type.
+
+---
+
+# 6. SERVICE CATALOG
+
+Create a dedicated Service Management area.
+
+Each service can contain:
+
+- Service name
+- Category
+- Description
+- Images
+- Video where appropriate
+- Duration
+- Base price
+- Pricing type
+- Required materials
+- Service location
+- Service area
+- Availability
+- Cancellation policy
+- Warranty/guarantee information where applicable
+- Terms
+
+---
+
+# 7. DIFFERENT SERVICE PRICING MODELS
+
+Do not force every service to use one pricing model.
+
+Support:
+
+### Fixed Price
+
+Example:
+
+**AC Service — ₹499**
+
+### Starting From
+
+Example:
+
+**Home Painting — From ₹2,999**
+
+### Hourly
+
+Example:
+
+**Electrician — ₹300/hour**
+
+### Per Unit
+
+Example:
+
+**Cleaning — ₹20/sq.ft**
+
+### Package
+
+Example:
+
+**Full Home Cleaning — ₹2,499**
+
+### Quote Required
+
+Example:
+
+**Complete Home Renovation — Request Quote**
+
+The backend must calculate or validate the final price according to the service configuration.
+
+---
+
+# 8. SERVICE AVAILABILITY
+
+Allow providers to configure:
+
+- Working days
+- Working hours
+- Breaks
+- Holidays
+- Time slots
+- Maximum bookings per slot
+- Advance booking window
+- Same-day availability
+- Emergency/instant service availability
+
+Do not allow double booking.
+
+---
+
+# 9. SERVICE LOCATION TYPES
+
+Support different service models.
+
+### At Customer Location
+
+Example:
+
+- Plumbing
+- Cleaning
+- AC repair
+
+### At Partner Location
+
+Example:
+
+- Salon
+- Repair center
+- Car service center
+
+### Online / Remote
+
+Example:
+
+- Consultation
+- Tutoring
+- Technical support
+
+### Both
+
+Allow the provider to configure supported options.
+
+---
+
+# 10. SERVICE AREA
+
+For home/local services, allow providers to define:
+
+- Service radius
+- PIN codes
+- Cities
+- Delivery/service zones
+
+Customers should not be able to book a service outside the supported area unless the partner explicitly allows it.
+
+---
+
+# 11. BOOKING TYPES
+
+Support:
+
+### Instant Booking
+
+Customer books an available slot immediately.
+
+### Scheduled Booking
+
+Customer selects:
+
+**Date + Time Slot**
+
+### Request Booking
+
+Customer submits a request and provider confirms.
+
+### Quote-Based Booking
+
+Customer explains requirement → provider sends quote → customer accepts → booking is created.
+
+### Emergency Service
+
+For approved categories:
+
+**Request Now → Provider accepts → Provider travels → Service starts → Completed**
+
+Do not force every service into the same booking workflow.
+
+---
+
+# 12. CUSTOMER SERVICE FLOW
+
+The Customer App should support:
+
+**Discover Service → View Provider → Select Service → Choose Location → Choose Date/Time → Add Details → Price/Quote → Confirm → Pay → Booking Confirmation**
+
+For quote services:
+
+**Request → Provider Reviews → Quote → Customer Accepts → Booking → Payment**
+
+---
+
+# 13. NEW BOOKING SCREEN
+
+When a new booking arrives, show:
+
+- Booking ID
+- Customer name
+- Service
+- Date
+- Time
+- Location
+- Requirements
+- Price/quote
+- Payment status
+- Booking type
+- Special instructions
+
+Actions:
+
+**Accept**
+**Reject**
+**Reschedule**
+**Contact/Message where supported**
+
+Do not expose unnecessary customer private information.
+
+---
+
+# 14. BOOKING LIFECYCLE
+
+Support appropriate statuses.
+
+### Scheduled Service
+
+**Requested → Accepted → Confirmed → Provider Assigned → On The Way → Arrived → In Progress → Completed**
+
+### At-Partner Location
+
+**Requested → Accepted → Confirmed → Customer Arrived → In Progress → Completed**
+
+### Quote
+
+**Request → Quote Sent → Customer Accepted → Confirmed → In Progress → Completed**
+
+### Cancellation
+
+**Cancelled**
+
+### Dispute
+
+**Under Review**
+
+Do not allow arbitrary status changes that break the workflow.
+
+---
+
+# 15. PROVIDER ASSIGNMENT
+
+For businesses with multiple staff/providers, support:
+
+- Provider list
+- Availability
+- Skill/category
+- Assignment
+- Reassignment
+- Provider status
+
+Example:
+
+**AC Repair Booking**
+
+Assign:
+
+**Technician — Ravi**
+
+The customer can receive the appropriate provider information permitted by Click's privacy and safety rules.
+
+---
+
+# 16. MULTIPLE STAFF / SERVICE PROVIDERS
+
+Prepare for businesses with multiple workers.
+
+Roles could include:
+
+- Owner
+- Manager
+- Service Provider
+- Technician
+- Reception
+- Finance
+- Support
+
+Each provider can have:
+
+- Profile
+- Skills
+- Service categories
+- Availability
+- Rating
+- Completed jobs
+- Assigned bookings
+
+Permissions must be role-based.
+
+---
+
+# 17. PROVIDER AVAILABILITY
+
+Providers should be able to manage:
+
+- Online/offline
+- Available/unavailable
+- Working hours
+- Leave
+- Break
+- Assigned jobs
+- Upcoming jobs
+
+Do not assign bookings to unavailable providers.
+
+---
+
+# 18. SERVICE JOB SCREEN
+
+For an active service, create a dedicated operational screen.
+
+Show:
+
+- Customer
+- Service
+- Location
+- Booking time
+- Requirements
+- Assigned provider
+- Price
+- Payment status
+- Job timeline
+
+Actions:
+
+**Start Travel**
+
+**Arrived**
+
+**Start Service**
+
+**Complete Service**
+
+Where relevant.
+
+---
+
+# 19. LOCATION / ARRIVAL
+
+For at-home services, integrate with the existing Click location/driver infrastructure where appropriate.
+
+Provider should be able to:
+
+- View service address
+- Navigate
+- Mark arrival
+- Contact customer through approved Click communication
+- Start service
+
+Do not expose private information unnecessarily.
+
+---
+
+# 20. BEFORE-SERVICE DETAILS
+
+Allow customers to provide useful information before booking.
+
+Examples:
+
+### AC Repair
+
+- AC type
+- Brand
+- Problem
+- Photos
+
+### Cleaning
+
+- Home size
+- Number of rooms
+- Required cleaning type
+
+### Plumbing
+
+- Problem description
+- Photos
+- Urgency
+
+### Appliance Repair
+
+- Appliance type
+- Brand
+- Model
+- Problem
+
+Service-specific forms should be configurable rather than hard-coded for every category.
+
+---
+
+# 21. SERVICE REQUIREMENTS
+
+Allow providers to configure required customer information.
+
+Examples:
+
+- Photos
+- Measurements
+- Address
+- Appliance model
+- Vehicle model
+- Room size
+- Special instructions
+
+This should make the booking more accurate before the provider arrives.
+
+---
+
+# 22. QUOTATIONS
+
+For quote-based services, create a proper quote workflow.
+
+Provider can create:
+
+- Quote number
+- Service
+- Description
+- Labour
+- Materials
+- Additional charges
+- Discount
+- Taxes/fees where applicable
+- Total
+- Valid until
+- Notes
+
+Customer can:
+
+**Accept**
+
+**Reject**
+
+**Request Changes**
+
+Once accepted, create the appropriate booking/payment flow.
+
+---
+
+# 23. ADDITIONAL CHARGES
+
+Some services discover additional work after inspection.
+
+Support controlled additional charges.
+
+Example:
+
+Original:
+
+**AC Service — ₹499**
+
+Additional approved work:
+
+**Gas refill — ₹800**
+
+Customer must see and approve additional charges where required.
+
+Do not allow hidden charges.
+
+---
+
+# 24. MATERIALS / PARTS
+
+For repair/maintenance services, support optional materials.
+
+Examples:
+
+- Spare parts
+- Cleaning materials
+- Replacement components
+
+Provider can add:
+
+- Item
+- Quantity
+- Price
+
+Customer must receive clear pricing.
+
+This can later connect with Click Shop/Inventory where appropriate.
+
+---
+
+# 25. SERVICE COMPLETION
+
+When service is completed, record:
+
+- Start time
+- End time
+- Provider
+- Service performed
+- Final amount
+- Materials
+- Customer confirmation
+- Notes
+- Photos where appropriate
+
+For applicable services, support:
+
+**Before/After photos**
+
+---
+
+# 26. CUSTOMER CONFIRMATION
+
+After completion:
+
+**Provider marks completed → Customer confirms → Order/service closes**
+
+Where business rules require it, allow OTP/QR/customer confirmation to prevent false completion.
+
+---
+
+# 27. PAYMENTS
+
+Reuse the existing Click payment system.
+
+Support where applicable:
+
+- Online payment
+- Wallet
+- UPI
+- Cards
+- COD/payment after service
+- Partial payment
+- Advance payment
+- Remaining balance
+
+Do not create a separate payment backend.
+
+---
+
+# 28. SERVICE CANCELLATIONS
+
+Support:
+
+- Customer cancellation
+- Partner cancellation
+- No-show
+- Rescheduling
+
+Show:
+
+- Reason
+- Timestamp
+- Cancellation policy
+- Applicable charge
+- Refund status
+
+Do not allow partners to bypass cancellation rules.
+
+---
+
+# 29. RESCHEDULING
+
+Allow providers and customers to reschedule when permitted.
+
+Show:
+
+**Current Booking**
+
+**Requested New Time**
+
+**Confirmed Time**
+
+Notify both sides.
+
+Prevent conflicts with provider availability.
+
+---
+
+# 30. REVIEWS & RATINGS
+
+After completion, customers can rate:
+
+- Provider
+- Service
+- Overall experience
+
+Where useful, support category ratings:
+
+- Professionalism
+- Quality
+- Timeliness
+- Communication
+
+Partners can view reviews and respond where permitted.
+
+Do not allow partners to manipulate legitimate ratings.
+
+---
+
+# 31. SERVICE PORTFOLIO
+
+Allow providers to showcase completed work.
+
+Examples:
+
+- Before/after photos
+- Projects
+- Completed jobs
+- Certifications
+- Work samples
+
+This should appear on the customer-facing provider profile where appropriate.
+
+---
+
+# 32. CLICK BUZZ FOR SERVICES
+
+Reuse the shared Click Buzz system.
+
+Service partners can post:
+
+- New services
+- Before/after transformations
+- Offers
+- Completed projects
+- Service tips
+- Seasonal services
+- New staff
+- Service-area announcements
+- Customer-approved work showcases
+
+Example:
+
+**"AC summer service now available — Book Now"**
+
+Buzz post should connect directly to:
+
+**Service → Provider → Booking**
+
+Do not turn Buzz into disconnected social media.
+
+---
+
+# 33. SERVICE OFFERS
+
+Support service-specific promotions.
+
+Examples:
+
+- First booking discount
+- Flat discount
+- Percentage discount
+- Seasonal offer
+- Package discount
+- Repeat customer offer
+- Off-peak discount
+- New service launch offer
+
+Configure:
+
+- Validity
+- Service eligibility
+- Minimum value
+- Maximum discount
+- Usage limit
+- Customer eligibility
+
+Backend must validate offers.
+
+---
+
+# 34. SUBSCRIPTIONS / SERVICE PLANS
+
+Prepare for recurring service plans.
+
+Examples:
+
+**Monthly AC Maintenance**
+
+**Weekly Home Cleaning**
+
+**Annual Appliance Maintenance**
+
+**Monthly Salon Package**
+
+Support future concepts such as:
+
+- Subscription
+- Recurring booking
+- Service credits
+- Membership
+
+Do not implement recurring billing incorrectly if the existing payment architecture does not support it yet.
+
+---
+
+# 35. SERVICE PACKAGES
+
+Allow providers to bundle services.
+
+Example:
+
+**Home Deep Clean Package**
+
+Includes:
+
+- Living room cleaning
+- Bedroom cleaning
+- Kitchen cleaning
+- Bathroom cleaning
+
+Show:
+
+- Individual value
+- Package price
+- Savings
+
+Customer should be able to book the package as one service.
+
+---
+
+# 36. EMERGENCY / INSTANT SERVICE
+
+For eligible categories, support:
+
+**Request Service Now**
+
+Examples:
+
+- Plumber
+- Electrician
+- Towing
+- Locksmith
+- Emergency repair
+
+Provider sees:
+
+- Distance
+- Service type
+- Customer location
+- Estimated job details
+
+Provider can accept/reject.
+
+Use the existing Click location and driver-style infrastructure where appropriate.
+
+Do not expose emergency functionality to service categories that should not use it.
+
+---
+
+# 37. SERVICE AREA DISCOVERY
+
+Customers should be able to discover providers based on:
+
+- Location
+- Category
+- Availability
+- Rating
+- Price
+- Distance
+- Service type
+
+Examples:
+
+**Electricians near me**
+
+**AC service near me**
+
+**Home cleaning**
+
+**Car service**
+
+**Beauty services**
+
+---
+
+# 38. SEARCH & FILTERS
+
+Customer-facing service discovery should support:
+
+- Category
+- Subcategory
+- Location
+- Price
+- Rating
+- Availability
+- Instant service
+- At-home service
+- Provider type
+- Offers
+
+Partner's service catalog must be searchable.
+
+---
+
+# 39. EARNINGS
+
+Create a complete Services Earnings area.
+
+Show:
+
+- Gross service revenue
+- Completed jobs
+- Discounts
+- Refunds
+- Platform fees
+- Additional charges
+- Materials
+- Net earnings
+- Pending settlement
+- Completed settlement
+
+Views:
+
+- Today
+- Week
+- Month
+- Custom range
+
+---
+
+# 40. ANALYTICS
+
+Useful service analytics:
+
+### Jobs
+
+- Bookings
+- Completed jobs
+- Cancelled jobs
+- No-shows
+
+### Revenue
+
+- Revenue
+- Average booking value
+- Revenue by service
+
+### Providers
+
+- Jobs completed
+- Ratings
+- Completion rate
+- Availability
+
+### Services
+
+- Most booked
+- Least booked
+- Highest revenue
+- Low-demand services
+
+### Customers
+
+- New customers
+- Repeat customers
+- Repeat booking rate
+
+Do not create fake analytics.
+
+---
+
+# 41. AI SERVICE ASSISTANT
+
+Use Click's shared AI.
+
+Partner can ask:
+
+> "Which service generated the most revenue this month?"
+
+> "Which services are most booked?"
+
+> "Show tomorrow's schedule."
+
+> "Which providers are available tomorrow?"
+
+> "Which services should I promote?"
+
+> "Create a Buzz post for my new AC service."
+
+AI must use actual authorized backend data.
+
+Never fabricate:
+
+- bookings
+- revenue
+- availability
+- customers
+- ratings
+
+---
+
+# 42. AI CUSTOMER REQUEST SUMMARY
+
+For complicated service requests, AI can summarize customer information.
+
+Example:
+
+**Customer needs AC repair.**
+
+- Split AC
+- 1.5 ton
+- LG
+- Cooling issue
+- Uploaded 3 photos
+- Preferred time: 4–6 PM
+
+This helps providers understand the job quickly.
+
+Do not allow AI to make unsafe technical decisions.
+
+---
+
+# 43. DOCUMENTS & CERTIFICATIONS
+
+Allow providers to manage:
+
+- Licenses
+- Certifications
+- Insurance documents where applicable
+- Identity verification
+- Business documents
+
+Show:
+
+- Valid
+- Expiring soon
+- Expired
+- Under review
+
+Notify partners before expiration.
+
+---
+
+# 44. SAFETY
+
+Add service-specific safety controls.
+
+Examples:
+
+- Customer/service location visibility
+- Emergency support
+- Report issue
+- Block/report customer where supported
+- Provider safety assistance
+- Trip/job timeline
+- Check-in/check-out
+- Incident reporting
+
+Use the existing Click Safety Center if available.
+
+Do not create a separate safety backend.
+
+---
+
+# 45. CUSTOMER COMMUNICATION
+
+Provide controlled communication through Click.
+
+Support where appropriate:
+
+- Booking messages
+- Service instructions
+- Arrival updates
+- Rescheduling communication
+- Support escalation
+
+Protect personal phone numbers where possible through Click's communication layer.
+
+---
+
+# 46. NOTIFICATIONS
+
+Useful notifications:
+
+- New booking
+- Booking accepted
+- Booking cancelled
+- Booking rescheduled
+- Quote request
+- Quote accepted
+- Quote rejected
+- Provider assigned
+- Upcoming job
+- Customer arrival
+- Payment received
+- Review received
+- Offer expiring
+- Document expiring
+- Settlement completed
+
+Avoid unnecessary notification spam.
+
+---
+
+# 47. BUSINESS OS CONNECTION
+
+Business OS should be able to manage:
+
+- Service partners
+- Service categories
+- Service verification
+- Services
+- Pricing
+- Providers
+- Bookings
+- Quotes
+- Offers
+- Buzz
+- Reviews
+- Earnings
+- Settlements
+- Complaints
+- Service quality
+- Performance
+- Documents
+
+Partner App:
+
+**Run the service business**
+
+Business OS:
+
+**Manage the Click service ecosystem**
+
+Keep these responsibilities separate.
+
+---
+
+# 48. CUSTOMER APP CONNECTION
+
+Complete flow:
+
+### Customer
+
+Discover → Select Service → Select Provider → Choose Location → Choose Time → Book/Request Quote → Pay → Track → Service → Confirm → Review
+
+### Partner
+
+Receive → Accept → Assign → Travel/Prepare → Arrive → Start → Complete → Settlement
+
+### Business OS
+
+Monitor → Manage → Support → Analyze → Control
+
+All use the same authoritative backend.
+
+---
+
+# 49. DATA ISOLATION
+
+A service partner must never access another provider's:
+
+- Customers
+- Bookings
+- Quotes
+- Earnings
+- Services
+- Staff
+- Documents
+- Reviews
+- Private business information
+
+Enforce authorization at backend/database/API level.
+
+---
+
+# 50. PERFORMANCE
+
+Service businesses may eventually have:
+
+- Thousands of bookings
+- Hundreds of providers
+- Large service catalogs
+- Large review histories
+
+Use:
+
+- Pagination
+- Search
+- Filtering
+- Lazy loading
+- Efficient API calls
+- Caching where appropriate
+- Debounced search
+
+Do not load every historical booking on startup.
+
+---
+
+# 51. ERROR & NETWORK HANDLING
+
+Every important operation must have:
+
+- Loading
+- Success
+- Error
+- Empty state
+- Retry
+- Confirmation
+- Network failure handling
+
+Do not mark a booking complete until the backend confirms it.
+
+---
+
+# 52. RESPONSIVE DESIGN
+
+Support:
+
+- Mobile
+- Tablet
+- Desktop
+
+Mobile priority:
+
+- New bookings
+- Today's jobs
+- Provider status
+- Navigation
+- Quick actions
+
+Desktop priority:
+
+- Schedule
+- Service catalog
+- Provider management
+- Analytics
+- Quotes
+
+Do not simply stretch one layout across devices.
+
+---
+
+# 53. NAVIGATION
+
+Recommended:
+
+**Home**
+**Bookings**
+**Services**
+**Providers**
+**Buzz**
+**Earnings**
+**More**
+
+Inside More:
+
+- Schedule
+- Quotes
+- Offers
+- Reviews
+- Portfolio
+- Documents
+- Service Areas
+- Analytics
+- Staff
+- Support
+- Settings
+
+Reuse the existing Partner App navigation architecture if already available.
+
+---
+
+# 54. SERVICE-SPECIFIC DIFFERENTIATION
+
+Do NOT make Services mode look like Shop mode.
+
+Shop is:
+
+**Catalog → Inventory → Order → Fulfillment → Delivery**
+
+Services is:
+
+**Service → Availability → Booking/Quote → Provider → Appointment/Job → Completion → Review**
+
+This distinction must be visible in the UI and backend architecture.
+
+---
+
+# 55. FUTURE-READY FEATURES
+
+Structure the architecture for future capabilities such as:
+
+- Recurring services
+- Memberships
+- Service subscriptions
+- Multi-provider companies
+- Service franchises
+- Multiple branches
+- Provider ratings
+- Provider matching
+- Skill-based assignment
+- AI scheduling
+- Route optimization
+- Service warranties
+- Maintenance contracts
+- Annual service plans
+- Corporate service contracts
+- B2B services
+- Service packages
+- Emergency service network
+
+Do not block these capabilities with an overly rigid data model.
+
+---
+
+# 56. DATA MODEL
+
+Reuse existing Click models wherever possible.
+
+Conceptually support:
+
+- Partner
+- Business
+- ServiceProvider
+- ServiceCategory
+- Service
+- ServiceVariant
+- ServiceArea
+- Availability
+- TimeSlot
+- Booking
+- BookingItem
+- Quote
+- QuoteItem
+- Assignment
+- Job
+- Payment
+- Refund
+- Review
+- Offer
+- BuzzPost
+- Document
+- Settlement
+- StaffMember
+- Notification
+- AuditLog
+
+Do not create duplicate models when equivalent shared models already exist.
+
+---
+
+# 57. NO FAKE PRODUCTION DATA
+
+Do not use fake:
+
+- bookings
+- revenue
+- providers
+- customers
+- ratings
+- service completion numbers
+
+If seed data is required for development:
+
+- isolate it as test/development data
+- clearly label it
+- make it removable
+- never mix it into production
+
+Production must handle empty states correctly.
+
+---
+
+# 58. TEST THE COMPLETE FLOW
+
+### Partner
+
+Login → Select Services → Onboarding → Verification → Create Service → Set Price → Configure Availability → Receive Booking → Accept → Assign Provider → Start Job → Complete → Settlement.
+
+### Quote
+
+Customer Request → Partner Reviews → Quote → Customer Accepts → Booking → Service → Completion.
+
+### Customer
+
+Discover → Service → Provider → Location → Date/Time → Booking → Payment → Tracking → Service → Review.
+
+### Emergency
+
+Request Now → Provider Available → Accept → Navigate → Arrive → Start → Complete.
+
+### Integration
+
+Customer App ↔ Partner App ↔ Backend ↔ Driver/Location infrastructure where applicable ↔ Business OS.
+
+Test cancellation, rescheduling, refunds, unavailable providers, network failure, duplicate requests, and overlapping bookings.
+
+---
+
+# 59. IMPORTANT IMPLEMENTATION RULES
+
+DO NOT:
+
+- rebuild existing Click architecture
+- duplicate authentication
+- duplicate booking APIs
+- duplicate payment systems
+- create fake production data
+- fabricate analytics
+- allow double booking
+- allow unauthorized provider access
+- allow hidden charges
+- expose private customer information
+- create disconnected location/delivery systems
+
+DO:
+
+- reuse existing Click architecture
+- use Firebase OTP already implemented
+- connect Firebase UID to Click backend partner identity
+- use Click backend as the source of truth
+- enforce backend authorization
+- support different service pricing models
+- support instant/scheduled/quote-based services
+- support provider assignment
+- connect Customer App
+- connect Driver/location infrastructure where appropriate
+- connect Business OS
+- maintain responsive UI
+- provide complete loading/error/empty states
+- test real end-to-end workflows
+
+---
+
+# 60. DEFINITION OF DONE
+
+Services mode is complete only when:
+
+- Onboarding works
+- Verification works
+- Service profile works
+- Service catalog works
+- Multiple pricing models work
+- Service areas work
+- Availability works
+- Time slots work
+- Instant booking works where enabled
+- Scheduled booking works
+- Quote workflow works
+- Provider assignment works
+- Active job workflow works
+- Customer location workflow works
+- Additional charges work
+- Payments work
+- Cancellation works
+- Rescheduling works
+- Refunds work
+- Reviews work
+- Buzz works
+- Offers work
+- Earnings work
+- Analytics work
+- Notifications work
+- Safety workflow works
+- Documents work
+- Business OS integration works
+- Customer App integration works
+- Backend authorization works
+- Partner isolation works
+- No double bookings occur
+- Responsive layouts work
+- Loading/error/empty states work
+- No critical console/API/database errors remain.
+
+---
+
+# 61. FINAL IMPLEMENTATION REPORT
+
+After implementation, report:
+
+1. What you inspected.
+2. What existing Click systems you reused.
+3. What files/components were changed.
+4. What backend APIs were added/extended.
+5. What database models/migrations were added/extended.
+6. What Services pages were created.
+7. What Customer App integration was implemented.
+8. What location/Driver integration was implemented.
+9. What Business OS integration was implemented.
+10. What security/authorization was implemented.
+11. What tests were performed.
+12. Any remaining issues.
+13. Exact commands required to run and test the application.
+
+Do not claim functionality is complete if it is only visually mocked.
+
+Build the **complete functional Services Partner Mode**, not an MVP and not a collection of static screens.

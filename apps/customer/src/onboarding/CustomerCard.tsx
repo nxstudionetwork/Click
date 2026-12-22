@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import type { User } from '@click/api';
@@ -15,7 +16,7 @@ export function CustomerCard({ user }: { user: User }) {
   useEffect(() => { QRCode.toDataURL(qrPayload(user), { margin: 1, width: 240, color: { dark: '#14121f', light: '#ffffff' } }).then(setQr).catch(() => setQr('')); }, [user]);
   const initial = (user.fullName || user.email || '?').trim()[0]!.toUpperCase();
   return (
-    <article className="ccard" aria-label="Your Click customer card">
+    <article className="ccard" aria-label={tr('s.your_click_customer_card')}>
       <div className="ccard__glow" aria-hidden="true" />
       <header className="ccard__head">
         <span className="ccard__brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff" /><circle cx="16" cy="16" r="7.5" fill="none" stroke="var(--c-brand)" strokeWidth="3" /><circle cx="16" cy="16" r="2.6" fill="var(--c-accent)" /></svg>click</span>
@@ -24,13 +25,13 @@ export function CustomerCard({ user }: { user: User }) {
       <div className="ccard__body">
         <div className="ccard__avatar">{user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <span>{initial}</span>}</div>
         <div style={{ minWidth: 0 }}>
-          <h2 className="ccard__name">{user.fullName}{user.phoneVerified && <span className="ccard__verified" title="Phone verified"><Icon name="check" size={14} /></span>}</h2>
+          <h2 className="ccard__name">{user.fullName}{user.phoneVerified && <span className="ccard__verified" title={tr('verify.verified')}><Icon name="check" size={14} /></span>}</h2>
           <div className="ccard__id"><span>Click ID</span><strong>{user.customerCode}</strong></div>
         </div>
       </div>
       <footer className="ccard__foot">
         <div className="ccard__meta">
-          <span><Icon name="shield" size={14} /> {user.phone ? maskPhone(user.phone) : 'Phone not added'}</span>
+          <span><Icon name="shield" size={14} /> {user.phone ? maskPhone(user.phone) : tr('s.p_phone_not_added')}</span>
           {user.email && <span>{maskEmail(user.email)}</span>}
         </div>
         {qr && <img className="ccard__qr" src={qr} alt={`QR code for Click ID ${user.customerCode}`} />}

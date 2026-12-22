@@ -1,0 +1,2137 @@
+# CLICK. CUSTOMER APP — RIDE PAGE
+## Full Production Implementation Prompt for Claude Code
+
+We are now implementing the **Ride page** of the Click. Customer App.
+
+This must be treated as a **real production startup feature**, not an MVP, mockup, static UI, or disconnected frontend screen.
+
+The Ride experience should take useful interaction ideas from mature ride-hailing products such as Uber and Rapido — especially pickup/drop selection, ride-type selection, estimated fare/ETA, driver matching, tracking, scheduling, safety and trip completion — but **DO NOT copy their branding, layout, colors, wording, or UI**.
+
+Click. must have its own identity.
+
+For Ride specifically, I want a **different visual structure from Food**.
+
+Food is discovery/feed-oriented.
+
+Ride should feel like:
+
+**LOCATION → ROUTE → RIDE OPTIONS → CONFIRM → MATCH → TRACK → COMPLETE**
+
+The page should feel fast, intelligent, premium and extremely easy to use.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK PROJECT
+
+Before modifying anything:
+
+Inspect the complete existing repository and identify:
+
+- Customer App
+- React + TypeScript
+- routing
+- global header
+- bottom navigation
+- Home
+- Food
+- Explore
+- Profile
+- Firebase authentication
+- customer identity
+- location/address system
+- API architecture
+- Django backend
+- PostgreSQL
+- existing ride models
+- existing partner/driver models
+- notifications
+- payments
+- wallet
+- Activity
+- offers
+- shared components
+- shared icons
+- design system
+- theme system
+- existing map/location integration
+- existing state management
+- existing API client
+
+If Ride functionality already exists, inspect it carefully and extend it.
+
+Do NOT rebuild working architecture.
+
+Do NOT create duplicate:
+
+- authentication
+- API client
+- location system
+- customer system
+- payment system
+- wallet
+- notifications
+- Activity
+- global header
+- bottom navigation
+- map system
+- driver system
+
+Reuse what already exists.
+
+---
+
+# 2. RIDE PAGE SHOULD HAVE ITS OWN VISUAL LANGUAGE
+
+Do NOT make Ride look like Food.
+
+Ride should have a **mobility/navigation style**.
+
+Recommended Click Ride visual direction:
+
+### Base
+
+- deep charcoal
+- graphite
+- near-black
+- dark slate
+
+### Ride accent
+
+Use a distinctive **electric blue / cyan / blue-violet direction**.
+
+Do not turn the entire page blue.
+
+Use the accent for:
+
+- route lines
+- selected ride
+- primary CTA
+- location markers
+- active states
+- ETA
+- important controls
+- subtle glow
+
+Use restrained glass/surface layers.
+
+The map should become a major visual element.
+
+Ride should feel:
+
+**fast + intelligent + safe + premium + urban + connected**
+
+Do not use excessive gradients.
+
+Do not use emoji as primary icons.
+
+Use professional transportation/map icons.
+
+---
+
+# 3. PAGE STRUCTURE
+
+Unlike Food, Ride should NOT be:
+
+```text
+title
+horizontal categories
+search
+vertical feed
+```
+
+Instead, Ride should use a **map-first / booking-console structure**.
+
+Overall concept:
+
+```text
+FIXED CLICK HEADER
+        ↓
+RIDE + QUOTE
+        ↓
+MAP / LOCATION VISUAL
+        ↓
+PICKUP + DROP CONTROL PANEL
+        ↓
+QUICK LOCATION SHORTCUTS
+        ↓
+RIDE OPTIONS
+        ↓
+TRIP DETAILS
+        ↓
+CONFIRM RIDE
+        ↓
+TRACKING / STATUS
+        ↓
+BOTTOM NAVIGATION
+```
+
+This structure should become the visual pattern for Ride.
+
+---
+
+# 4. FIXED CLICK HEADER
+
+At the top:
+
+Use the existing Click. global header.
+
+Keep it fixed/sticky according to the existing architecture.
+
+It should preserve the Click. identity.
+
+Use existing appropriate controls such as:
+
+- Click. logo
+- location
+- Buddy
+- notifications
+- profile
+
+Do NOT create a completely separate unrelated header.
+
+Do NOT duplicate header systems.
+
+---
+
+# 5. RIDE INTRODUCTION
+
+Below the fixed header:
+
+Show:
+
+## Ride
+
+Then a short premium quote.
+
+Possible style:
+
+> Wherever you're going, get there with Click.
+
+Other examples:
+
+> Your next destination starts here.
+
+> Move smarter. Go further.
+
+> Your city. Your way.
+
+Choose one strong default.
+
+Do not use a huge marketing hero.
+
+The Ride page should immediately transition into the booking experience.
+
+---
+
+# 6. MAP-FIRST EXPERIENCE
+
+The primary visual area should be a **map/location experience**.
+
+This is the major difference from Food.
+
+The map should visually communicate:
+
+- current/selected pickup
+- destination when selected
+- route when available
+- relevant ride context
+- pickup marker
+- drop marker
+- route line
+- map controls
+
+Use a real map integration if one already exists in the project.
+
+If a map provider is not yet integrated:
+
+DO NOT fake a live map.
+
+Create the proper integration architecture and clearly identify the missing provider/configuration.
+
+Do not use Google Maps or Google Cloud.
+
+Do not introduce Google Cloud services.
+
+The project has explicitly prohibited Google Cloud/GCP services.
+
+---
+
+# 7. PICKUP / DROP BOOKING PANEL
+
+The main booking control should be a premium **dialogue/route box** layered over or directly below the map.
+
+Visually:
+
+```text
+┌──────────────────────────────┐
+│  Where are you going?        │
+│                              │
+│  ●  Pick-up                  │
+│     Current location         │
+│                              │
+│  │                           │
+│  │                           │
+│  ○  Drop                      │
+│     Enter destination        │
+└──────────────────────────────┘
+```
+
+But make it much more polished and Click-specific.
+
+Use:
+
+- pickup marker
+- drop marker
+- connecting vertical route indicator
+- clean typography
+- subtle glass surface
+- clear interaction states
+
+The customer should immediately understand:
+
+**where am I being picked up?**
+
+and
+
+**where am I going?**
+
+---
+
+# 8. PICKUP INTERACTION
+
+When the customer clicks:
+
+### Pick-up
+
+Open a dedicated pickup selection interface.
+
+Title:
+
+**Choose pickup location**
+
+Provide two clear choices:
+
+### Option 1 — Use Current Location
+
+Use the customer's real current location if location permission/integration is available.
+
+Show:
+
+**Use my current location**
+
+Do not fake GPS.
+
+If permission is denied:
+
+show an appropriate explanation and allow manual selection.
+
+---
+
+### Option 2 — Enter Location
+
+Allow the customer to:
+
+- search address
+- type location
+- choose autocomplete result
+- select saved address
+- choose Home
+- choose Work
+- choose Other
+- confirm location
+
+If map pin selection is supported:
+
+allow the user to move the pin and confirm the pickup point.
+
+The pickup location must be stored correctly.
+
+---
+
+# 9. PICKUP SEARCH
+
+When entering a pickup manually:
+
+Show:
+
+**Search pickup location**
+
+Support:
+
+- address
+- landmark
+- building
+- area
+- locality
+
+Use backend/map provider geocoding architecture where appropriate.
+
+Do not hard-code fake addresses.
+
+Show relevant search results.
+
+Allow:
+
+**Select → Confirm pickup**
+
+---
+
+# 10. DROP INTERACTION
+
+When the customer taps:
+
+### Drop
+
+Open:
+
+**Where are you going?**
+
+Allow:
+
+- search destination
+- saved locations
+- recent destinations
+- Home
+- Work
+- Other
+- map selection
+
+The customer should be able to enter the destination naturally.
+
+Example:
+
+```text
+Where are you going?
+
+Search destination
+```
+
+Once selected:
+
+show the destination in the Ride booking panel.
+
+---
+
+# 11. LOCATION FLOW
+
+The expected interaction:
+
+```text
+Ride
+ ↓
+Tap Pick-up
+ ↓
+Choose:
+   Current Location
+   OR
+   Enter Location
+ ↓
+Confirm pickup
+ ↓
+Tap Drop
+ ↓
+Enter destination
+ ↓
+Choose destination
+ ↓
+Confirm
+ ↓
+Route calculated
+```
+
+Do not make the user fight through unnecessary screens.
+
+The interaction should be fast.
+
+---
+
+# 12. SAVED LOCATIONS
+
+Support saved locations from the existing Click. address system:
+
+- Home
+- Work
+- Other
+
+Also support:
+
+### Recent locations
+
+where real ride/search history exists.
+
+Do not fabricate recent locations.
+
+---
+
+# 13. ROUTE CALCULATION
+
+Once pickup and destination are selected:
+
+calculate the route through the proper backend/map architecture.
+
+Show where supported:
+
+- route
+- distance
+- estimated duration
+- pickup information
+- destination
+
+Do not fabricate route data.
+
+Do not claim live traffic if the map provider does not supply it.
+
+---
+
+# 14. ADD STOPS
+
+Provide an optional:
+
+### + Add stop
+
+This should allow additional destinations where supported.
+
+Example:
+
+```text
+Pickup
+ ↓
+Stop 1
+ ↓
+Drop
+```
+
+Allow editing/removing stops.
+
+Do not allow unlimited stops.
+
+Use a sensible system-defined limit.
+
+Uber currently supports adding stops, so this is a useful mature ride-flow pattern, but Click should implement it independently.
+
+---
+
+# 15. QUICK ACTIONS BELOW BOOKING BOX
+
+Add a compact horizontal quick-action area.
+
+Possible actions:
+
+### Home
+Go home
+
+### Work
+Go to work
+
+### Recent
+Recent destinations
+
+### Schedule
+Schedule a ride
+
+### Ride for someone
+Book for another person
+
+### Offers
+Available ride offers
+
+Only display actions that are actually supported.
+
+Do not clutter the page.
+
+---
+
+# 16. RIDE OPTIONS
+
+After pickup and destination are selected, show available ride types.
+
+This should be a **horizontal selectable ride-option panel** or premium cards.
+
+Possible categories:
+
+### Bike
+
+Fast and affordable.
+
+### Auto
+
+Affordable city travel.
+
+### Cab
+
+Comfortable everyday ride.
+
+### Premium
+
+Higher-comfort option where available.
+
+### XL
+
+For larger groups where available.
+
+Do NOT blindly create every possible service.
+
+Ride types must come from the backend/partner availability system.
+
+Rapido's current consumer flow prominently supports Bike Taxi, Auto and Cab, while Uber provides multiple ride classes depending on city/region. Use this as product inspiration, not as a list to blindly copy.
+
+---
+
+# 17. RIDE OPTION CARD
+
+Each option should show useful information:
+
+- ride icon/image
+- ride type
+- passenger capacity
+- estimated arrival time
+- estimated trip duration
+- estimated fare
+- key benefit
+- availability
+
+Example:
+
+```text
+Bike
+2 seats
+4 min away
+₹120–₹145
+Fastest
+```
+
+But ONLY display values returned by the actual ride/fare API.
+
+Do not hard-code prices.
+
+Do not fake ETA.
+
+---
+
+# 18. UPFRONT FARE
+
+After route calculation:
+
+display the estimated fare clearly.
+
+The customer should understand the expected cost before confirming.
+
+Fare calculation should account for the actual backend pricing system.
+
+Potential inputs:
+
+- distance
+- estimated time
+- ride type
+- demand/surge where applicable
+- tolls
+- fees
+- applicable discounts
+
+Uber currently exposes upfront pricing before ride confirmation and calculates pricing from multiple trip factors. Use the principle, but implement Click's own pricing engine.
+
+Never trust a frontend-submitted fare.
+
+The backend must calculate/validate the final fare.
+
+---
+
+# 19. RIDE OFFERS
+
+Show relevant valid offers.
+
+Example:
+
+```text
+20% OFF
+Up to ₹80
+```
+
+But never hard-code fake production promotions.
+
+Offers must come from backend data.
+
+Allow the customer to:
+
+- view offer
+- apply offer
+- remove offer
+- see updated fare
+
+---
+
+# 20. SCHEDULE RIDE
+
+Include:
+
+### Schedule
+
+Allow the customer to schedule a ride for a future date/time if this capability is supported by the backend.
+
+Flow:
+
+```text
+Schedule
+ ↓
+Date
+ ↓
+Time
+ ↓
+Pickup
+ ↓
+Drop
+ ↓
+Ride type
+ ↓
+Fare/availability
+ ↓
+Confirm schedule
+```
+
+Do not show scheduling as functional if backend support does not exist.
+
+Uber currently supports advance scheduling, so this is a useful mature interaction pattern.
+
+---
+
+# 21. RIDE FOR SOMEONE
+
+Where supported, provide:
+
+### Ride for someone
+
+Allow the customer to select another person/passenger.
+
+Do not expose another customer's private data.
+
+The system should properly store:
+
+- requester
+- passenger
+- pickup
+- destination
+- ride details
+
+Notifications should go to the appropriate person.
+
+---
+
+# 22. CONFIRM RIDE
+
+The main CTA should be:
+
+## Confirm Ride
+
+Before confirmation show:
+
+- pickup
+- destination
+- ride type
+- fare
+- payment method
+- offers
+- important ride information
+
+Do not make the customer hunt for the total.
+
+---
+
+# 23. PAYMENT
+
+Integrate with the existing Click. payment system.
+
+Possible payment methods:
+
+- Wallet
+- saved payment method
+- supported online payment
+- cash if legitimately supported
+
+Do not fake payment.
+
+Do not create a Ride-specific payment system.
+
+Payment should be validated server-side.
+
+---
+
+# 24. RIDE REQUEST CREATION
+
+When Confirm Ride is tapped:
+
+Backend must:
+
+1. authenticate customer
+2. resolve customer from Firebase identity
+3. validate pickup
+4. validate destination
+5. validate route
+6. validate ride type
+7. validate fare
+8. validate offer
+9. validate payment
+10. create ride request
+11. create trip record
+12. enter matching state
+13. notify available drivers/partners
+14. return ride status
+
+Prevent duplicate ride requests from repeated taps.
+
+Use idempotency where appropriate.
+
+---
+
+# 25. MATCHING EXPERIENCE
+
+After confirmation:
+
+show a dedicated **Finding your ride** state.
+
+This should feel polished.
+
+Example:
+
+```text
+Finding your ride
+
+Looking for the best available
+driver near your pickup...
+
+[animated search state]
+```
+
+Show:
+
+- pickup
+- destination
+- ride type
+- estimated fare
+- cancel option where supported
+
+Do not pretend a driver exists until the backend actually matches one.
+
+---
+
+# 26. DRIVER MATCH
+
+When a driver/partner accepts:
+
+show:
+
+- driver name
+- driver rating
+- vehicle type
+- vehicle model
+- vehicle color
+- license plate
+- ETA
+- pickup location
+- contact options where legally/technically supported
+
+This is a critical safety feature.
+
+Uber emphasizes verifying driver identity, vehicle and license plate before entering the vehicle. Click should adopt the same safety principle while implementing its own UX.
+
+---
+
+# 27. LIVE RIDE TRACKING
+
+Once matched:
+
+show the map prominently.
+
+Display:
+
+- customer pickup
+- driver location
+- route
+- destination
+- ETA
+- ride status
+
+Only call it **live** if the system actually receives live location updates.
+
+Do not animate a fake vehicle marker across the map.
+
+If live tracking isn't implemented yet:
+
+build the correct data architecture and show the appropriate non-live state rather than pretending.
+
+---
+
+# 28. RIDE STATUS
+
+Use clear states:
+
+```text
+Requested
+ ↓
+Searching
+ ↓
+Driver Assigned
+ ↓
+Driver Arriving
+ ↓
+Driver Arrived
+ ↓
+Trip Started
+ ↓
+Trip In Progress
+ ↓
+Arrived
+ ↓
+Completed
+```
+
+Backend should control the authoritative status.
+
+Frontend must not invent status transitions.
+
+---
+
+# 29. DRIVER ARRIVED
+
+When driver reaches pickup:
+
+show a clear state:
+
+**Your driver has arrived**
+
+Display:
+
+- driver
+- vehicle
+- plate
+- pickup point
+- safety information
+
+Include:
+
+### Contact
+
+where supported.
+
+### Cancel
+
+with applicable cancellation rules.
+
+### Safety
+
+open Ride Safety tools.
+
+---
+
+# 30. SAFETY CENTER
+
+Ride should have a visible but non-intrusive safety option.
+
+Include where supported:
+
+- Share trip
+- Emergency/SOS
+- Driver/vehicle details
+- Trip information
+- Support
+- Report issue
+
+Do not create fake emergency integrations.
+
+If SOS requires a real backend/provider integration, implement the architecture and clearly identify the integration dependency.
+
+Rapido publicly highlights safety features such as real-time tracking and SOS, and its safety materials describe captain verification/training. Use safety as a first-class product principle for Click.
+
+---
+
+# 31. SHARE TRIP
+
+Allow:
+
+### Share trip
+
+to generate/share appropriate trip information through the supported device/app mechanism.
+
+Do not expose sensitive information unnecessarily.
+
+---
+
+# 32. TRIP COMPLETION
+
+When the ride reaches the destination:
+
+show:
+
+## Ride Completed
+
+Include:
+
+- route
+- pickup
+- destination
+- final fare
+- payment status
+- driver
+- ride ID
+- trip duration
+- receipt
+
+Then:
+
+### Rate your ride
+
+Support:
+
+- 1–5 stars
+- optional feedback
+- compliment where supported
+- report issue
+- tip where supported
+
+Do not fabricate payment completion.
+
+---
+
+# 33. RIDE ACTIVITY
+
+Every completed/attempted ride should appear in:
+
+**Profile → Activity**
+
+Do not create a separate disconnected history.
+
+Activity should contain:
+
+- ride
+- date/time
+- pickup
+- destination
+- fare
+- payment
+- status
+- ride ID
+
+Tapping the ride should open detailed ride history.
+
+---
+
+# 34. RIDE AGAIN
+
+For completed rides:
+
+provide:
+
+### Ride Again
+
+It should reuse the previous route where appropriate but require the customer to confirm:
+
+- pickup
+- destination
+- ride type
+- fare
+- payment
+
+Do not automatically book a ride.
+
+---
+
+# 35. RIDE PAGE BOTTOM NAVIGATION
+
+Keep the existing global bottom navigation:
+
+**Home | Ride | Food | Explore | Profile**
+
+Ride is active.
+
+Ride should have its own blue/cyan active treatment.
+
+Do NOT redesign the global navbar.
+
+Clicking other items must continue working.
+
+---
+
+# 36. BUZZ HANDLE
+
+Keep the Click. Buzz edge/floating handle.
+
+Ride-related Buzz content could deep-link to:
+
+- ride offers
+- travel tips
+- local destinations
+- partner promotions
+- city experiences
+
+Do not create a separate Buzz implementation.
+
+---
+
+# 37. BUDDY + RIDE
+
+Integrate Ride with the existing Click. Buddy.
+
+Examples:
+
+> “Take me to the airport.”
+
+Buddy should be able to:
+
+1. understand the request
+2. identify/ask for pickup
+3. identify destination
+4. show available rides
+5. present fare
+6. let customer choose
+7. prepare the ride
+8. require customer confirmation before booking/payment
+
+Another example:
+
+> “Find the cheapest way to get to the railway station.”
+
+Buddy can search available ride options.
+
+Never silently confirm a paid ride.
+
+---
+
+# 38. BACKEND / DATABASE
+
+Use the existing Django + PostgreSQL architecture.
+
+Reuse existing models where available.
+
+If Ride models are missing, create proper modular models such as:
+
+```text
+RideType
+RideRequest
+Trip
+TripStop
+PickupLocation
+DropLocation
+Driver/Partner
+Vehicle
+DriverAssignment
+Fare
+RideOffer
+RidePayment
+RideStatusHistory
+RideRating
+RideSafetyEvent
+```
+
+Do not duplicate existing partner/driver/customer models.
+
+Use proper foreign keys and relationships.
+
+Do not put the entire ride system into one giant JSON column.
+
+---
+
+# 39. DRIVER/PARTNER CONNECTION
+
+Ride must be designed to connect with the future/existing **Click Partner App**.
+
+The Ride customer request should eventually flow:
+
+```text
+Customer App
+     ↓
+Ride API
+     ↓
+Matching Engine
+     ↓
+Available Partner/Driver
+     ↓
+Partner App
+     ↓
+Accept
+     ↓
+Customer
+```
+
+Do not build a fake driver system inside Customer App.
+
+Partner availability must come from backend data.
+
+---
+
+# 40. MATCHING ENGINE FOUNDATION
+
+Build the architecture so matching can later consider:
+
+- driver availability
+- distance
+- vehicle type
+- service area
+- ride type
+- driver status
+- customer pickup
+- partner eligibility
+
+Do not implement a fake random driver assignment.
+
+If matching is not yet fully implemented, create the proper service boundary and development seed environment without pretending it is production matching.
+
+---
+
+# 41. LOCATION DATA
+
+Never trust arbitrary frontend coordinates.
+
+Validate location data.
+
+Use proper:
+
+- latitude
+- longitude
+- address
+- place/landmark
+- timestamp where relevant
+
+Protect location/privacy data.
+
+Only collect what is necessary.
+
+---
+
+# 42. API ARCHITECTURE
+
+Reuse the centralized API layer.
+
+Do not write fetch calls everywhere.
+
+Conceptual structure:
+
+```text
+ride/
+ ├── rideTypes
+ ├── locations
+ ├── routes
+ ├── fares
+ ├── offers
+ ├── requests
+ ├── matching
+ ├── trips
+ ├── safety
+ └── history
+```
+
+Adapt this to the existing Click architecture.
+
+---
+
+# 43. REAL-TIME ARCHITECTURE
+
+For future live ride status/location:
+
+prefer an appropriate real-time architecture such as:
+
+- WebSocket
+- server-sent events
+- polling fallback
+
+depending on what the existing backend supports.
+
+Do not simulate live movement with frontend timers.
+
+---
+
+# 44. DEVELOPMENT DATA
+
+If actual driver/ride data is not available yet:
+
+create proper development seed data.
+
+Examples:
+
+- ride types
+- sample partner drivers
+- vehicle records
+- development ride offers
+- development ride statuses
+- test rides
+
+Do NOT hard-code these objects into React.
+
+Keep development data clearly separated from production.
+
+---
+
+# 45. ERROR STATES
+
+Handle:
+
+### Location permission denied
+
+Give user a clear manual option.
+
+### Pickup unavailable
+
+Ask them to select another pickup point.
+
+### Destination unavailable
+
+Allow another search.
+
+### No rides available
+
+Show:
+
+**No rides available right now. Try another ride type or pickup point.**
+
+### Fare unavailable
+
+Retry fare calculation.
+
+### Driver unavailable
+
+Return to ride options.
+
+### Payment failed
+
+Allow retry/change payment.
+
+### Network failure
+
+Show retry.
+
+Never show raw backend errors.
+
+---
+
+# 46. LOADING STATES
+
+Use premium skeleton/loading states.
+
+Examples:
+
+- map loading
+- location search
+- route calculation
+- fare calculation
+- ride matching
+- driver assignment
+
+Do not freeze the UI.
+
+---
+
+# 47. RESPONSIVE DESIGN
+
+Ride must work across:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablets
+- laptops
+- desktops
+
+Mobile is the primary design target.
+
+On mobile:
+
+- map should have enough usable space
+- booking panel should remain accessible
+- bottom navbar must not overlap controls
+- pickup/drop controls must be tappable
+- ride option cards must be horizontally scrollable if necessary
+- CTA must remain obvious
+
+On desktop:
+
+use a more spacious split/map layout where appropriate.
+
+Do not stretch the mobile design awkwardly across desktop.
+
+---
+
+# 48. ANIMATION
+
+Use subtle mobility-focused animations.
+
+Examples:
+
+- map transition
+- route drawing
+- location marker pulse
+- panel transition
+- ride option selection
+- matching animation
+- driver arrival state
+- success state
+
+Do NOT fake driver movement.
+
+Do NOT use excessive animation.
+
+Respect reduced-motion settings.
+
+---
+
+# 49. PREMIUM RIDE EXPERIENCE
+
+The final page should feel like:
+
+**Click. Mobility**
+
+not:
+
+**Uber clone**
+
+and not:
+
+**Rapido clone**.
+
+The visual language should be uniquely Click.
+
+Use:
+
+- Click typography
+- Click logo
+- Click. brand
+- Click. component system
+- Ride-specific blue/cyan accent
+- premium map interaction
+- clean route controls
+- strong hierarchy
+
+The customer should immediately know:
+
+**“I am inside Click. Ride.”**
+
+---
+
+# 50. FUTURE EXTENSIBILITY
+
+Design Ride so it can later support:
+
+- Bike
+- Auto
+- Cab
+- Premium
+- XL
+- EV
+- Intercity
+- Rentals
+- Scheduled rides
+- Multiple stops
+- Ride for someone
+- Corporate rides
+- airport rides
+- shared rides
+- accessible rides
+
+BUT:
+
+Do not build every future feature now if backend/product support does not exist.
+
+Build the architecture so they can be added cleanly.
+
+---
+
+# 51. DO NOT DO THESE THINGS
+
+DO NOT:
+
+- clone Uber
+- clone Rapido
+- use their branding
+- copy their exact UI
+- hard-code fares
+- fake GPS
+- fake driver movement
+- fake live tracking
+- fake payment
+- fake driver availability
+- create dead booking buttons
+- create a static map image and call it live
+- create duplicate location systems
+- create duplicate payment systems
+- create duplicate Activity
+- create duplicate customer accounts
+- create duplicate global navigation
+- use Google Cloud
+- use Google Maps/Google Cloud unless the project explicitly changes its approved architecture later
+- use Gemini
+- use Google AI services
+- introduce unrelated Google services
+- replace React
+- rewrite working Click architecture
+- delete existing work
+
+Firebase Phone Authentication remains allowed because it is already part of the established Click. authentication architecture.
+
+---
+
+# 52. GIT SAFETY
+
+Before changes:
+
+```bash
+git status
+git branch
+git remote -v
+```
+
+Never run:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Do not destroy previous Customer App work.
+
+After implementation:
+
+- inspect diff
+- run frontend tests
+- run backend tests
+- run lint
+- run build
+- verify database migrations
+- verify API
+- verify routes
+- verify authentication
+- verify authorization
+- verify responsive behavior
+
+Commit only legitimate work.
+
+---
+
+# 53. COMPLETE RIDE FLOW TEST
+
+Actually test:
+
+```text
+Home
+ ↓
+Ride
+ ↓
+Ride + quote
+ ↓
+Map
+ ↓
+Pick-up
+ ↓
+Current Location
+      OR
+Enter Location
+ ↓
+Confirm Pickup
+ ↓
+Drop
+ ↓
+Search Destination
+ ↓
+Confirm Destination
+ ↓
+Route
+ ↓
+Ride Options
+ ↓
+Fare
+ ↓
+Offer
+ ↓
+Payment
+ ↓
+Confirm Ride
+ ↓
+Finding Ride
+ ↓
+Driver Assigned
+ ↓
+Driver Arriving
+ ↓
+Driver Arrived
+ ↓
+Trip Started
+ ↓
+Trip In Progress
+ ↓
+Trip Completed
+ ↓
+Payment
+ ↓
+Rating
+ ↓
+Activity
+```
+
+Also test:
+
+```text
+Ride
+ → Pickup
+ → Cancel selection
+ → Pickup again
+```
+
+```text
+Ride
+ → Pickup
+ → Drop
+ → Add Stop
+ → Remove Stop
+```
+
+```text
+Ride
+ → Saved Home
+ → Destination
+```
+
+```text
+Ride
+ → Schedule
+ → Cancel
+ → Normal Ride
+```
+
+```text
+Ride
+ → No driver
+ → Retry
+```
+
+```text
+Ride
+ → Payment failure
+ → Change payment
+ → Retry
+```
+
+---
+
+# 54. FINAL REPORT
+
+After implementation, report:
+
+## UI
+
+- fixed Click header
+- Ride title
+- quote
+- map
+- pickup/drop booking panel
+- location selector
+- saved locations
+- search
+- route
+- ride options
+- fare
+- offers
+- schedule
+- bottom navigation
+- Buzz
+- Ride theme
+
+## Functionality
+
+- pickup
+- destination
+- route
+- fare
+- ride selection
+- booking
+- matching
+- driver information
+- tracking
+- safety
+- payment
+- trip completion
+- rating
+- Activity
+
+## Backend
+
+- Django APIs
+- PostgreSQL
+- ride models
+- authentication
+- authorization
+- pricing
+- matching architecture
+- trip status
+- customer ownership
+
+## Quality
+
+- responsive
+- accessibility
+- performance
+- loading states
+- empty states
+- errors
+- testing
+- build
+
+## Git
+
+- current branch
+- changed files
+- commit
+- push status
+
+## Blockers
+
+Clearly identify anything genuinely unavailable, such as:
+
+- map provider configuration
+- real driver network
+- payment provider
+- real-time tracking infrastructure
+
+Do not claim something is production-ready if it is only a visual placeholder.
+
+---
+
+# DEFINITION OF DONE
+
+Ride is complete only when the customer can move through the real architecture:
+
+**Open Ride → choose pickup → choose destination → calculate route → see available ride types → see real fare → select payment → confirm → create ride request → matching → driver assignment → trip status → completion → payment → rating → Activity**
+
+with:
+
+**UI + frontend logic + Django API + PostgreSQL + authentication + authorization + location architecture + ride architecture + proper states + responsive design + testing**
+
+working together.
+
+Start by inspecting the existing Click. project. Preserve everything already working. Then implement Ride as a distinct Click. experience with its own visual language and interaction model.
+
+
+# CLICK. CUSTOMER APP — HOME PAGE CORRECTIONS
+
+Make the following **targeted corrections to the existing Click. Customer Home page**. Do not rebuild the Home page or change unrelated functionality.
+
+## 1. LOCATION SELECTOR — CORRECT BEHAVIOR
+
+When the user taps the **location** shown in the Home header:
+
+- Do NOT show "Manage Location".
+- Do NOT show "Save Location".
+- Do NOT ask the user to create/save a location from Home.
+- Do NOT create a new location-management system.
+
+The Home location selector should ONLY allow the customer to **select one of the locations that already exist in their Profile → Addresses**.
+
+Show the customer's saved locations, for example:
+
+- Home
+- Work
+- Other saved addresses
+
+The user should simply tap one location and select it.
+
+### Important behavior
+
+- The selected location must immediately become the active Home location.
+- The selected location must remain visible in the Home header.
+- Do not let the location text/icon go outside the screen.
+- Use responsive truncation/wrapping so long addresses remain inside the viewport.
+- On mobile, keep the location selector compact and readable.
+- If the address is long, show a shortened version such as:
+  `Home • Vijayawada`
+  or
+  `Benz Circle, Vijayawada`
+  with proper ellipsis where necessary.
+- Do not cause horizontal overflow.
+- The selector should open as a compact premium dropdown/bottom sheet rather than navigating to another page.
+
+### Data source
+
+The location selector must use the **existing Profile → Addresses data**.
+
+Flow:
+
+`Profile → Addresses → Saved locations`
+
+↓
+
+`Home location selector`
+
+↓
+
+`Select existing location`
+
+↓
+
+`Home updates to selected location`
+
+Do not duplicate address data.
+
+If the customer has no saved address, show a proper empty state explaining that an address needs to be added from Profile → Addresses, with a clear navigation option to the existing address page. Do not create/save the address directly from Home.
+
+---
+
+# 2. HOME CONTENT MUST RESPOND TO LOCATION
+
+Once a saved location is selected:
+
+- Nearby restaurants/stores/services should use the selected location where the backend supports location-based discovery.
+- Offers/recommendations should use the correct location context where applicable.
+- Do not display fake location-based results.
+- Do not claim something is "nearby" unless the backend/location system actually supports it.
+
+The selected location should persist during the customer session and follow the existing app state architecture.
+
+---
+
+# 3. SECTION SEPARATORS — MODERN TECH STYLE
+
+Improve the visual separation between major Home sections.
+
+Do NOT use plain basic horizontal lines.
+
+Use a modern premium **Click. section-separator system**.
+
+Examples of suitable treatments:
+
+- subtle gradient divider
+- thin glowing route-like line
+- small accent node/dot
+- soft light streak
+- minimal glass separator
+- tiny animated transition element
+- subtle section label + divider combination
+
+Keep it elegant and restrained.
+
+Do NOT make every separator heavily animated.
+
+Each major section should visually feel like a distinct content module while still belonging to the same Click. Home page.
+
+For example:
+
+`Offers`
+
+→ modern separator
+
+`Nearby`
+
+→ modern separator
+
+`Popular`
+
+→ modern separator
+
+`Recommended`
+
+→ modern separator
+
+`Buzz`
+
+Use the existing Click. color system and the relevant service accent colors.
+
+---
+
+# 4. SECTION HEADERS
+
+Improve section headings so they are visually clear and premium.
+
+Use:
+
+- strong typography
+- appropriate spacing
+- subtle accent
+- optional small icon where useful
+- clear "See all" action where the section supports it
+
+Do not overcrowd the screen.
+
+Keep the Home page visually clean.
+
+---
+
+# 5. BOTTOM NAVIGATION — FINAL STRUCTURE
+
+The Home bottom navigation must be exactly:
+
+**Home | Ride | Food | Services | Explore**
+
+Remove/replace any existing incorrect navigation item such as **Profile** from the bottom navbar.
+
+### Active states
+
+Each item should have a clear active state.
+
+Home → Click primary accent
+
+Ride → Ride blue/cyan accent
+
+Food → Food orange/coral accent
+
+Services → Shopping blue/indigo accent
+
+Explore → Explore's own accent
+
+Use professional icons.
+
+Do not use emoji.
+
+The navbar must:
+
+- remain fixed at the bottom
+- stay inside the viewport
+- work correctly on mobile/tablet/desktop
+- have proper safe-area spacing
+- not overlap page content
+- animate the active state smoothly
+- navigate to the existing correct routes
+- preserve state where appropriate
+
+Do not create duplicate routes.
+
+---
+
+# 6. IMPORTANT — DO NOT BREAK EXISTING HOME FUNCTIONALITY
+
+After making these corrections, verify that all existing Home functionality still works:
+
+- Click. logo
+- Buddy
+- Notifications
+- Profile
+- Location selector
+- Search
+- Voice
+- Camera
+- Hero/customer greeting
+- Feature/service shortcuts
+- Offers
+- Nearby
+- Popular
+- Recommended
+- Buzz
+- All existing cards/actions
+- Bottom navigation
+
+Profile should remain accessible through the **Home header/profile icon** even though it is no longer a bottom-nav item.
+
+---
+
+# 7. RESPONSIVE / SCREEN FIT
+
+This is especially important.
+
+Test Home at:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablet
+- laptop
+- desktop
+
+Nothing should:
+
+- overflow horizontally
+- be cut off
+- disappear outside the viewport
+- overlap the navbar
+- overlap the header
+- become unusably small
+
+Pay particular attention to:
+
+**Location selector + long address + header icons**
+
+and
+
+**bottom navigation labels/icons.**
+
+---
+
+# 8. FINAL VALIDATION
+
+After implementation:
+
+1. Open Home.
+2. Tap location.
+3. Verify ONLY existing Profile → Addresses locations appear.
+4. Select one.
+5. Verify Home header updates correctly.
+6. Verify long addresses remain inside the screen.
+7. Verify location-dependent content updates correctly where supported.
+8. Check every Home section separator.
+9. Check all five navbar items:
+   - Home
+   - Ride
+   - Food
+   - services 
+   - Explore
+10. Verify each navigates to the correct existing page.
+11. Test mobile and desktop layouts.
+12. Check browser console for errors.
+13. Check API/network errors.
+14. Do not create duplicate components or APIs.
+15. Do not modify unrelated completed features.
+
+Keep the existing premium Click. Home design. These are **corrections and refinements**, not a Home-page rebuild.
+
+Make this a small, targeted correction to the existing Click. Customer App.
+
+First inspect the existing header, location selector, Home location logic, routing, shared layout, and page components. Do not rebuild working architecture.
+
+### 1. FIXED HEADER ACROSS THE APP
+
+Make the existing Click. global header fixed/sticky on all applicable customer-facing pages.
+
+Requirements:
+- Header stays visible while scrolling.
+- Page content starts below the header.
+- No content is hidden behind the header.
+- Reuse the existing shared header component.
+- Do not create separate headers for individual pages.
+- Do not duplicate header elements.
+- Keep responsive behavior correct on mobile, tablet, and desktop.
+
+### 2. LOCATION MUST BE SELECTED ONCE
+
+The location selected from **Home** should become the customer's active app-level location.
+
+After the user selects a saved location on Home:
+
+**Home location selection → active location → shared across the entire Customer App**
+
+The selected location should remain active when navigating between:
+
+- Home
+- Ride
+- Food
+- Shop
+- Explore
+- Groceries
+- Parcel
+- Services
+- Events
+- Shows
+- other applicable Click pages
+
+Do NOT ask the user to select the location again on every page.
+
+Do NOT create separate location state for each page.
+
+Use one centralized location state/context/store and persist it appropriately for the current customer session.
+
+### 3. IMPORTANT HEADER EXCEPTION
+
+Do **NOT** show the selected location inside the global header on every page.
+
+The fixed global header should contain only the existing appropriate Click/header controls.
+
+Do not add:
+
+- location text
+- address text
+- location icon + address
+- duplicate location selector
+
+to every page's header.
+
+The active location exists globally in the app state, but it does **not** need to be visually displayed in every header.
+
+### 4. HOME LOCATION
+
+Home remains the primary place where the customer can change the active location.
+
+When the customer taps the Home location selector:
+
+- Show the customer's already-saved Profile → Addresses.
+- Allow selecting one saved address.
+- Set it as the active location.
+- Update the Home UI immediately.
+- Persist the selected location appropriately.
+- Do not ask the customer to "Manage" or "Save" from the Home selector.
+- Do not create a new address directly from this selector unless the existing product architecture explicitly supports it.
+
+If no saved address exists, use the existing Profile → Addresses flow.
+
+### 5. OTHER PAGES
+
+Other pages should simply **consume the active location** when location is relevant.
+
+Examples:
+
+- Food → nearby restaurants based on active location
+- Groceries → nearby stores
+- Services → available professionals/service area
+- Events → relevant providers/venues
+- Parcel → use the active location when appropriate
+- Ride → use active location where appropriate, but still allow pickup/drop selection because Ride has its own booking requirements
+
+Do not force location selection when the page does not actually need location.
+
+Do not show location UI just because the app has an active location.
+
+### 6. LOCATION DATA FLOW
+
+Use one source of truth:
+
+**Profile → Saved Addresses**
+↓
+**Home Location Selector**
+↓
+**Active App Location**
+↓
+**Relevant Pages/APIs**
+
+Do not duplicate location logic across pages.
+
+Do not create multiple competing location states.
+
+### 7. IMPORTANT
+
+The active location is **global app context**, not a global header element.
+
+Therefore:
+
+- Location selected on Home = remains active across the app.
+- Location changes only when the customer intentionally changes it.
+- Other pages can use it when required.
+- Other pages do not repeatedly ask for it.
+- Global header does not display it by default.
+- Home can continue displaying the selected location because Home is the primary location-selection surface.
+
+### 8. FINAL CHECK
+
+Test this exact flow:
+
+Home
+→ select saved location
+→ open Food
+→ no location selection prompt
+→ open Shop
+→ no location selection prompt
+→ open Services
+→ no location selection prompt
+→ open Events
+→ no location selection prompt
+→ return Home
+→ previously selected location is still active
+→ change location on Home
+→ navigate again
+→ new location is used where relevant.
+
+Also verify:
+
+- fixed header works on all pages
+- no duplicate headers
+- no location duplicated in headers
+- no unnecessary location prompts
+- no horizontal overflow
+- no broken routing
+- existing page-specific location controls remain only where genuinely required.
+
+Do not change unrelated functionality.
+Do not redesign pages.
+Do not create duplicate components or APIs.

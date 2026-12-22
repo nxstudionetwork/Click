@@ -1,0 +1,1344 @@
+Implement **Buddy** as the central AI assistant and action layer of the Click. Customer App.
+
+This is NOT a normal chatbot page.
+
+Buddy should become the customer's intelligent interface to the Click. ecosystem — capable of understanding what the customer wants, navigating Click, searching real Click data, recommending options, preparing actions, and executing permitted actions through the existing Click systems.
+
+IMPORTANT:
+- First inspect the existing Click. project thoroughly.
+- Inspect frontend, routing, global header, navigation, authentication, Firebase integration, Django backend, PostgreSQL models, API layer, service registry, feature registry, Explore, Home, Food, Ride, Shop, Groceries, Parcel, Services, Events, Payments, Orders, Profile, Addresses, Notifications, Buzz, Partner architecture, and any existing AI/Buddy code.
+- If Buddy already exists, improve and complete it rather than creating a duplicate.
+- Reuse existing architecture.
+- Do NOT create duplicate APIs, duplicate authentication, duplicate payment systems, duplicate search systems, duplicate feature registries, or duplicate notification systems.
+- Buddy must use the same authenticated customer identity and same Click backend.
+- Buddy must be available from the existing Buddy icon in the Click header.
+- Do not introduce Google Cloud, Gemini, Vertex AI, Google AI Studio, or other Google AI services.
+- Firebase Phone Authentication remains allowed only for the already-established authentication flow.
+- AI provider/model integration must be modular so it can be changed later without rewriting Buddy.
+
+# 1. BUDDY ENTRY POINT
+
+When the customer taps the **Buddy icon** from Click. Home/header:
+
+Do NOT immediately open the full Buddy interface.
+
+First show a premium Buddy choice interface with exactly two primary options:
+
+### MAN
+A visual/conversational Buddy experience.
+
+### GO
+A voice-first action experience.
+
+The selection screen should feel premium and intentional, not like a basic popup.
+
+Use:
+
+- dark graphite/charcoal background
+- Buddy-specific electric blue/cyan/violet accents
+- subtle glow
+- professional icons
+- smooth animation
+- clear descriptions
+- touch-friendly cards
+- responsive layout
+
+Suggested descriptions:
+
+**Man**
+“Talk, ask, search, plan and control Click.”
+
+**Go**
+“Just speak. Tell Click what you need.”
+
+Do not use emoji as the primary icons.
+
+The two modes must share the same underlying Buddy intelligence/context system.
+
+# 2. MAN — DEDICATED BUDDY INTERFACE
+
+When the user selects **Man**, navigate to a completely separate Buddy interface.
+
+This should NOT look like the normal Click. customer pages.
+
+Important:
+
+- No normal Click global header.
+- No normal Click bottom navbar.
+- No Home/Ride/Food/Shop/Explore bottom navigation.
+- Buddy has its own dedicated interface.
+- Do not duplicate the global Home header.
+
+The Buddy interface has its own dedicated header.
+
+## Buddy Header
+
+Top header should contain:
+
+### Left / Brand
+**Buddy**
+
+Use the Buddy identity/icon.
+
+### New Chat icon
+Creates a completely new conversation.
+
+### Home icon
+Returns to the Click. Home page.
+
+### Recent Chats icon
+Opens the user's previous Buddy conversations.
+
+The header should remain fixed/sticky while the Buddy conversation scrolls.
+
+Do not add a normal Click search bar to this header.
+
+# 3. BUDDY CONVERSATION AREA
+
+The main screen is a conversational workspace.
+
+It should support:
+
+- User messages
+- Buddy responses
+- Action cards
+- Search results
+- Product cards
+- Restaurant cards
+- Ride cards
+- Service-provider cards
+- Event/provider cards
+- Parcel cards
+- Order cards
+- Booking cards
+- Payment summaries
+- Navigation suggestions
+- Confirmation cards
+- Progress/status cards
+- Error/retry states
+
+Buddy should not respond with walls of text when a visual/action card would be better.
+
+For example:
+
+User:
+“Find me a birthday event team for 40 people.”
+
+Buddy should be able to show:
+
+- relevant event teams
+- ratings
+- services
+- location
+- availability if real
+- pricing/quote information if real
+- actions such as View / Compare / Request Quote
+
+# 4. BUDDY INPUT AREA
+
+At the bottom of the Man interface create a persistent Buddy input bar.
+
+It must contain:
+
+### Pin icon
+Used for context/attachments.
+
+Possible functionality:
+
+- Attach image
+- Attach document where supported
+- Share location
+- Select an existing Click item/order/booking
+- Share a product/service/event
+- Other supported contextual attachments
+
+Do not create fake attachment functionality.
+
+### Text prompt
+Placeholder:
+
+**“Ask Buddy anything…”**
+
+The text input must support:
+
+- normal typing
+- multiline input
+- send
+- enter behavior appropriate for desktop/mobile
+- loading state
+- cancel generation where supported
+
+### Voice icon
+Allows the customer to speak to Buddy.
+
+Voice input should convert speech to text/action through the Buddy architecture.
+
+Do not require the user to leave the Buddy page to use voice.
+
+The input area must remain visually attached to the bottom of the interface.
+
+Respect mobile safe areas.
+
+# 5. NO BOTTOM NAVBAR
+
+The Man Buddy page must NOT have:
+
+- Home
+- Ride
+- Food
+- Shop
+- Explore
+
+bottom navigation.
+
+Buddy is its own dedicated workspace.
+
+The Home icon in Buddy's own header is the correct way to return to Click. Home.
+
+# 6. NEW CHAT
+
+When New Chat is clicked:
+
+- Start a fresh conversation.
+- Do not delete old conversations.
+- Preserve previous conversations in Recent Chats.
+- Clear only the current conversation state.
+- Ask for confirmation only if there are unsaved actions/drafts that could be lost.
+
+Create a unique conversation ID.
+
+Persist conversations securely through the backend if conversation persistence is enabled.
+
+# 7. RECENT CHATS
+
+The Recent Chats icon should open a dedicated chat-history interface or side panel appropriate to the current responsive layout.
+
+Show:
+
+- conversation title
+- last message preview
+- last updated time
+- optional context indicator
+- delete/archive controls if supported
+
+Allow:
+
+- open conversation
+- rename where supported
+- archive
+- delete
+
+Do not expose another user's conversations.
+
+Backend must enforce ownership.
+
+# 8. BUDDY MEMORY / CONTEXT
+
+Buddy should maintain useful conversational context.
+
+Example:
+
+User:
+“Find me restaurants nearby.”
+
+Buddy:
+shows restaurants.
+
+User:
+“Only vegetarian.”
+
+Buddy should understand that this refers to the previous restaurant search.
+
+User:
+“Show me the cheapest one.”
+
+Buddy should understand the active context.
+
+Context should be scoped appropriately.
+
+Support:
+
+- current conversation context
+- selected location
+- active order/booking where relevant
+- selected product/service/event
+- recent relevant Click context
+
+Do NOT store sensitive information unnecessarily.
+
+Do NOT permanently remember every conversation detail by default.
+
+Use explicit, controlled memory architecture.
+
+# 9. GO — VOICE-FIRST BUDDY
+
+When the user selects **Go**, open the voice-first Buddy experience.
+
+Go should be designed for hands-free interaction.
+
+The interface should be extremely simple.
+
+Example:
+
+**“What can I do for you?”**
+
+Large Buddy voice visualizer/orb/waveform.
+
+States:
+
+- Ready
+- Listening
+- Thinking
+- Acting
+- Speaking
+- Completed
+- Error
+
+Use animation to communicate state.
+
+Do NOT make the user type.
+
+The user speaks naturally.
+
+Examples:
+
+“Book me a ride to the airport.”
+
+“Find a grocery store near me.”
+
+“Order the groceries from my usual store.”
+
+“Show me my pending orders.”
+
+“Find a birthday planner for 50 people.”
+
+“Track my parcel.”
+
+“Open my rewards.”
+
+“Take me to my wishlist.”
+
+“Find a movie tonight.”
+
+“Add milk and bread to my cart.”
+
+Go should understand natural language, not only predefined commands.
+
+# 10. GO VOICE FLOW
+
+Typical flow:
+
+User taps Buddy
+→ selects Go
+→ Go opens
+→ listens
+→ speech-to-text
+→ Buddy understands intent
+→ Buddy determines required Click action
+→ confirms if necessary
+→ executes permitted action
+→ reports result
+→ remains ready for another request
+
+Example:
+
+User:
+“Find me a plumber near my home.”
+
+Go:
+understands service intent + saved location.
+
+Buddy:
+searches real Click Services data.
+
+Buddy:
+returns available providers.
+
+If booking is requested:
+
+Buddy:
+“Found three available plumbers. The first is ₹___ based on the current quote. Would you like me to request/book this?”
+
+Customer confirms.
+
+Then Buddy executes the permitted action.
+
+# 11. BUDDY MUST HAVE REAL CLICK CONTROL
+
+This is critical.
+
+Buddy should be able to interact with Click's existing features through a secure action layer.
+
+Examples:
+
+### Navigation
+- Open Home
+- Open Food
+- Open Ride
+- Open Shop
+- Open Explore
+- Open Groceries
+- Open Parcel
+- Open Services
+- Open Events
+- Open Payments
+- Open Orders
+- Open Wishlist
+- Open Rewards
+- Open Wallet
+- Open Profile
+- Open Addresses
+- Open Settings
+- Open Support
+- Open Buzz
+
+### Search
+- Search restaurants
+- Search food
+- Search products
+- Search groceries
+- Search services
+- Search event providers
+- Search venues
+- Search shows
+- Search parcels/orders
+- Search Click content
+
+### Shopping
+- View product
+- Compare products
+- Add to wishlist
+- Add to cart
+- Change quantity
+- Remove from cart
+- Prepare checkout
+
+### Food
+- Find restaurants
+- Find dishes
+- Filter food
+- Add food to cart
+- View order
+- Track order
+
+### Ride
+- Prepare ride request
+- Select pickup
+- Select destination
+- Show ride options
+- Show fare estimate when real
+- Prepare booking
+- Confirm booking when authorized
+
+### Parcel
+- Create parcel request
+- Check parcel status
+- Track parcel
+- View previous parcels
+- Prepare delivery request
+
+### Services
+- Find providers
+- Compare providers
+- Request quotes
+- Book services
+- Check booking status
+
+### Events
+- Find events
+- Find event planners
+- Find venues
+- Build event requirements
+- Request quotes
+- Compare packages
+- Manage event booking
+
+### Shows
+- Find shows
+- Find venues
+- Show schedules
+- Prepare ticket booking
+- Continue to booking/payment
+
+### Payments
+- View transactions
+- Explain payment
+- View payment status
+- View refunds
+- Open payment details
+
+### Profile
+- View profile
+- View addresses
+- View wishlist
+- View rewards
+- View wallet
+- Open settings
+
+### Orders
+- Show recent orders
+- Show active order
+- Track order
+- Reorder where supported
+
+Buddy must use existing APIs and permissions rather than directly manipulating database records from the AI layer.
+
+# 12. ACTION ARCHITECTURE
+
+Do NOT allow the AI model to directly execute arbitrary backend/database commands.
+
+Create a secure structured action layer.
+
+Conceptually:
+
+User request
+→ Buddy AI
+→ Intent understanding
+→ Tool/action selection
+→ Permission validation
+→ Existing Click API/service
+→ Result
+→ Buddy response
+
+Example action:
+
+`search_restaurants`
+
+Example:
+
+`get_customer_orders`
+
+Example:
+
+`add_product_to_cart`
+
+Example:
+
+`create_service_request`
+
+Example:
+
+`prepare_ride`
+
+Example:
+
+`open_page`
+
+Example:
+
+`track_parcel`
+
+Use typed schemas for actions.
+
+Validate all action arguments server-side.
+
+Never trust AI-generated IDs or parameters without validation.
+
+# 13. ACTION PERMISSIONS
+
+Buddy has broad control of the app, but not unrestricted authority.
+
+Actions should be divided into:
+
+### Safe automatic actions
+
+Can execute immediately:
+
+- navigation
+- search
+- filtering
+- viewing
+- opening pages
+- reading user's own order/status information
+- reading rewards/wallet balances where permitted
+- preparing carts
+- adding items to wishlist
+- drafting service/event requests
+
+### Confirmation-required actions
+
+Require clear customer confirmation:
+
+- placing an order
+- booking a ride
+- booking a service
+- accepting a quote
+- booking an event
+- booking a ticket
+- submitting a paid request
+- cancelling an order/booking
+- spending wallet funds
+- applying a paid transaction
+
+### High-risk actions
+
+Require stronger confirmation/re-authentication where appropriate:
+
+- changing phone number
+- security/account changes
+- payment-method changes
+- sensitive profile changes
+- deleting account
+- irreversible financial actions
+
+Never bypass security because Buddy was asked to do it.
+
+# 14. PAYMENT CONTROL
+
+Buddy must NEVER silently make a payment.
+
+Correct flow:
+
+Buddy:
+“I found the service. Total is ₹X. Ready to continue?”
+
+Customer:
+“Yes.”
+
+Buddy:
+opens/initiates the existing secure checkout/payment flow.
+
+Customer completes required payment authentication.
+
+Buddy then reports the result.
+
+Do not store card numbers, CVV, UPI credentials, OTPs, or other payment secrets in Buddy conversation history.
+
+# 15. SMART CLARIFICATION
+
+Buddy should not ask unnecessary questions.
+
+Example:
+
+User:
+“Get me a ride home.”
+
+If a saved Home address and current location are available and valid:
+
+Buddy can use them.
+
+If destination is ambiguous:
+
+Buddy asks:
+
+“Which saved address should I use?”
+
+Do not ask the user to repeat information Buddy already has valid access to.
+
+# 16. LOCATION CONTEXT
+
+Buddy can use the customer's selected Click location and saved Profile → Addresses where authorized.
+
+Examples:
+
+“Find food near me.”
+
+“Find a plumber near my home.”
+
+“Show grocery stores near my selected address.”
+
+But:
+
+- Never fabricate location.
+- Never expose precise location unnecessarily.
+- Ask for permission when a new location permission is required.
+- Respect the existing Click location architecture.
+- Do not create a second address system.
+
+# 17. MULTI-STEP TASKS
+
+Buddy should be able to complete multi-step workflows.
+
+Example:
+
+“Plan a birthday party for 30 people next Saturday.”
+
+Buddy can:
+
+1. Understand event type.
+2. Ask for missing location if needed.
+3. Search event providers.
+4. Find suitable packages.
+5. Compare options.
+6. Prepare an event request.
+7. Show quote options.
+8. Continue to booking.
+9. Ask for confirmation before payment.
+
+Do not force the user through unnecessary pages when Buddy can safely streamline the workflow.
+
+However, the customer must still have visibility and control over important decisions.
+
+# 18. CROSS-APP CONTROL
+
+Buddy should work across all Click customer features.
+
+Example:
+
+User:
+“I have a movie tonight. Find me a ride and remind me to leave 30 minutes before it starts.”
+
+Buddy should understand:
+
+- movie booking
+- showtime
+- location
+- ride
+- reminder capability
+
+Where a required feature is not implemented, Buddy must clearly say so instead of pretending.
+
+Do not create fake capabilities.
+
+# 19. VISUAL ACTION CARDS
+
+Buddy should return rich UI instead of plain text where useful.
+
+Examples:
+
+Restaurant card:
+- image
+- name
+- rating
+- delivery time
+- price
+- View
+- Add to Cart
+
+Ride card:
+- ride type
+- estimated fare if real
+- ETA if real
+- Select
+
+Service card:
+- provider image
+- name
+- rating
+- experience
+- price/quote
+- View
+- Request
+
+Event card:
+- event/provider image
+- name
+- category
+- date
+- location
+- View
+
+Order card:
+- order
+- status
+- tracking
+- View
+
+These cards should use existing Click components where possible.
+
+# 20. BUDDY SHOULD UNDERSTAND CLICK TERMINOLOGY
+
+Buddy must understand Click-specific entities:
+
+- Click Customer ID
+- Profile
+- Addresses
+- Wallet
+- Rewards
+- Wishlist
+- Orders
+- Ride
+- Food
+- Shop
+- Groceries
+- Parcel
+- Services
+- Events
+- Shows
+- Buzz
+- Explore
+- Buddy
+
+Do not confuse customer-facing names.
+
+# 21. RECENT CHAT CONTEXT
+
+When reopening a previous chat:
+
+- restore the conversation
+- restore relevant UI context where safe
+- preserve action/result history
+- do not automatically re-execute previous actions
+
+For example, reopening:
+
+“Find me a birthday planner”
+
+must show the previous search, but must NOT automatically submit a new booking/request.
+
+# 22. CHAT TITLES
+
+Automatically generate useful conversation titles.
+
+Examples:
+
+“Birthday Planning”
+
+“Grocery Shopping”
+
+“Ride to Airport”
+
+“Find a Plumber”
+
+“Parcel Tracking”
+
+Allow the customer to rename where supported.
+
+# 23. VOICE EXPERIENCE QUALITY
+
+Go should support:
+
+- speech recognition
+- natural interruption where supported
+- listening indicator
+- processing indicator
+- spoken response where supported
+- stop/cancel
+- retry
+- permission handling
+- microphone failure handling
+
+Do not leave the user wondering whether Go is listening.
+
+Clearly show:
+
+**Listening**
+
+**Thinking**
+
+**Speaking**
+
+Never record microphone audio indefinitely.
+
+Respect microphone permissions and privacy.
+
+# 24. VOICE COMMAND SAFETY
+
+Voice alone should not silently authorize sensitive transactions.
+
+For example:
+
+“Buy this.”
+
+Buddy can prepare checkout.
+
+Then:
+
+“Confirm purchase.”
+
+should still follow the application's required confirmation/payment/security flow.
+
+Do not treat an ambiguous voice command as authorization for irreversible financial action.
+
+# 25. AI FAILURE HANDLING
+
+If Buddy does not understand:
+
+“I’m not sure what you mean. Do you want me to search Click, open a feature, or help you complete something?”
+
+If a service is unavailable:
+
+“Ride booking is currently unavailable.”
+
+Do not fabricate success.
+
+If API fails:
+
+- explain briefly
+- offer retry
+- preserve conversation
+
+If AI fails:
+
+- preserve the user's message
+- provide retry
+- never lose important context
+
+# 26. NO HALLUCINATIONS
+
+Buddy must never invent:
+
+- restaurants
+- products
+- providers
+- prices
+- ratings
+- discounts
+- stock
+- delivery times
+- ride availability
+- drivers
+- parcel status
+- event availability
+- showtimes
+- payment status
+- order status
+
+All factual Click data must come from authorized backend/API results.
+
+AI-generated recommendations must be clearly distinguishable from factual system data when necessary.
+
+# 27. SHARED AI LAYER
+
+Buddy should be designed as the shared AI intelligence layer for:
+
+- Customer App
+- Partner App
+- Business OS
+
+But maintain strict role permissions.
+
+Customer Buddy:
+- customer permissions only.
+
+Partner AI:
+- partner permissions.
+
+Business OS AI:
+- business/admin permissions.
+
+Do NOT allow customer Buddy to access partner/business/private data.
+
+# 28. PARTNER / BUSINESS INTEGRATION
+
+Buddy should eventually understand partner/business workflows through the shared AI architecture.
+
+For example:
+
+Customer asks:
+“Find a birthday planner.”
+
+Buddy searches approved partner/event provider data.
+
+Partner manages availability through Partner App.
+
+Business OS manages verification and platform rules.
+
+Buddy uses the resulting authorized data.
+
+This creates one connected Click ecosystem.
+
+# 29. BACKEND AI ARCHITECTURE
+
+Inspect the existing backend before creating new modules.
+
+If needed, create a modular AI/Buddy layer such as:
+
+- AI provider abstraction
+- Conversation
+- ConversationMessage
+- ConversationContext
+- AIAction
+- AIActionPermission
+- AIActionExecution
+- AIUsage
+- AIErrorLog
+
+Do not store unnecessary sensitive information.
+
+Use relational data where appropriate.
+
+Do not store entire customer state as one giant JSON object.
+
+# 30. API SECURITY
+
+Every Buddy action must be validated.
+
+The backend should verify:
+
+- Firebase identity
+- customer identity
+- authorization
+- resource ownership
+- action permissions
+- request validity
+- current resource state
+
+AI cannot bypass:
+
+- payment authorization
+- booking rules
+- inventory validation
+- cancellation rules
+- account security
+- provider permissions
+
+# 31. AI PROVIDER ABSTRACTION
+
+Do not hard-code Buddy to one AI provider.
+
+Create a provider abstraction so the project can support a configurable AI model/provider later.
+
+For example:
+
+AI service
+→ provider adapter
+→ model
+
+This allows changing models without rewriting:
+
+- UI
+- action layer
+- business logic
+- database
+- permissions
+
+Do not introduce prohibited Google AI services.
+
+# 32. BUDDY PERSONALIZATION
+
+Buddy should understand useful customer preferences when legitimately available.
+
+Examples:
+
+- saved locations
+- previous orders
+- favorite restaurants
+- wishlist
+- preferred services
+- recent activity
+- language preference
+
+Use customer-owned data with proper permissions.
+
+Do not infer sensitive personal attributes unnecessarily.
+
+# 33. LANGUAGE SUPPORT
+
+Buddy should be architected for multilingual interaction.
+
+Support the Click language strategy already used in the app.
+
+At minimum, design the system so future support can include:
+
+- English
+- Telugu
+- Hindi
+- other Click-supported languages
+
+Do not hard-code English-only AI prompts throughout the application.
+
+# 34. UI STATES
+
+Buddy must have polished:
+
+- first-time empty state
+- welcome state
+- typing state
+- thinking state
+- tool/action state
+- success state
+- error state
+- offline state
+- microphone permission state
+- attachment state
+- confirmation state
+
+Example welcome:
+
+**“Hi, I’m Buddy.”**
+
+**“What would you like to do with Click today?”**
+
+Quick actions:
+
+- Find something
+- Order food
+- Book a ride
+- Shop
+- Track parcel
+- Find a service
+- Plan an event
+
+These are shortcuts, not hard-coded limitations.
+
+# 35. PREMIUM DESIGN
+
+Buddy should feel like the intelligence layer of a serious startup.
+
+Use:
+
+- dark graphite background
+- electric cyan/blue/violet accents
+- subtle animated glow
+- clean message bubbles
+- premium action cards
+- smooth transitions
+- minimal clutter
+- strong typography
+- professional icons
+- responsive layout
+
+Avoid:
+
+- generic ChatGPT clone appearance
+- excessive rounded boxes
+- emoji-heavy interface
+- cheap-looking gradients
+- excessive glassmorphism
+- unnecessary 3D
+- giant empty areas
+
+Use subtle motion to communicate AI activity.
+
+# 36. RESPONSIVE
+
+Man must work on:
+
+- 320px phones
+- Android phones
+- iPhones
+- tablets
+- laptops
+- desktops
+
+Go must prioritize mobile and hands-free use while remaining responsive.
+
+Input bar must respect:
+
+- keyboard
+- safe-area insets
+- mobile viewport changes
+- microphone controls
+
+# 37. PERFORMANCE
+
+Use:
+
+- streaming responses where supported
+- optimistic UI where safe
+- efficient conversation loading
+- pagination for recent chats
+- lazy loading for rich cards
+- cached safe data
+- cancellation of abandoned requests
+- request timeouts
+- retry logic
+
+Do not reload the entire application for every Buddy action.
+
+# 38. PRIVACY
+
+Buddy conversations may contain personal information.
+
+Implement appropriate protections.
+
+Do not expose:
+
+- payment secrets
+- authentication tokens
+- private provider information
+- private addresses unnecessarily
+- sensitive account information
+
+Do not send unnecessary customer data to an AI provider.
+
+Use data minimization.
+
+# 39. ANALYTICS
+
+Track useful product analytics without collecting unnecessary sensitive content.
+
+Examples:
+
+- Buddy opened
+- Man selected
+- Go selected
+- action requested
+- action completed
+- action failed
+- feature navigation
+- response latency
+- voice interaction success
+
+Do not store raw voice recordings unless explicitly required and properly consented.
+
+# 40. TESTING
+
+Test Man:
+
+1. Open Buddy.
+2. Select Man.
+3. Confirm dedicated Buddy interface.
+4. Confirm Buddy-only header.
+5. Confirm header contains:
+   - Buddy
+   - New Chat
+   - Home
+   - Recent Chats
+6. Confirm no global Click bottom navbar.
+7. Confirm input bar.
+8. Confirm pin.
+9. Confirm text input.
+10. Confirm voice.
+11. Send message.
+12. Receive response.
+13. Search Click data.
+14. Open result.
+15. Navigate to another Click page.
+16. Return to Buddy.
+17. Create new chat.
+18. Open recent chat.
+19. Restore conversation.
+20. Verify customer ownership.
+
+Test Go:
+
+1. Open Buddy.
+2. Select Go.
+3. Confirm voice-first interface.
+4. Grant microphone permission.
+5. Speak naturally.
+6. Verify speech recognition.
+7. Verify intent detection.
+8. Verify Click action.
+9. Verify result.
+10. Test follow-up command.
+11. Test interruption/cancel.
+12. Test microphone denial.
+13. Test unclear speech.
+14. Test API failure.
+15. Test confirmation-required action.
+16. Test payment safety.
+17. Verify no silent financial action.
+
+# 41. CRITICAL END-TO-END TESTS
+
+Test commands such as:
+
+“Open my wishlist.”
+
+“Show my recent orders.”
+
+“Find vegetarian food near me.”
+
+“Add milk to my cart.”
+
+“Find a plumber near my home.”
+
+“Track my parcel.”
+
+“Find a birthday planner for 30 people.”
+
+“Show me my rewards.”
+
+“Take me to Payments.”
+
+“Find a ride to the airport.”
+
+For every command verify:
+
+User request
+→ AI understanding
+→ correct action
+→ authorization
+→ existing API
+→ correct result
+→ correct UI
+→ correct confirmation if required.
+
+# 42. DEFINITION OF DONE
+
+Buddy is NOT complete if it is only:
+
+- a chat UI
+- a voice button
+- a fake assistant
+- static demo responses
+- hard-coded commands
+
+Buddy is complete only when the architecture supports:
+
+- Man
+- Go
+- persistent conversations
+- recent chats
+- new chats
+- text
+- voice
+- attachments/context
+- AI reasoning
+- secure action execution
+- Click navigation
+- Click search
+- real Click data
+- cross-feature control
+- confirmation system
+- payment safety
+- permissions
+- customer ownership
+- error handling
+- responsive UI
+- accessibility
+- backend integration
+- database integration
+- tests
+- documentation
+
+# 43. FINAL IMPLEMENTATION RULE
+
+Before coding:
+
+1. Inspect the current Buddy implementation.
+2. Inspect the existing AI architecture.
+3. Inspect the existing Click feature registry.
+4. Inspect all existing customer APIs.
+5. Inspect authentication and authorization.
+6. Inspect Explore.
+7. Inspect navigation.
+8. Inspect Payments.
+9. Inspect Orders.
+10. Inspect Services.
+11. Inspect Events.
+12. Inspect Parcel.
+13. Inspect Food.
+14. Inspect Shop.
+15. Inspect Ride.
+16. Inspect Profile/Addresses.
+17. Inspect Notifications.
+18. Inspect Buzz.
+
+Then implement Buddy using the existing architecture.
+
+Do NOT create a disconnected AI demo.
+
+Buddy must be a real intelligence/action layer inside Click.
+
+The final architecture should allow the customer to think in natural language rather than having to understand Click's menus.
+
+The goal is:
+
+**“If Click can do it, Buddy should be able to help the customer do it.”**
+
+But always maintain authentication, authorization, confirmation, payment security, privacy, and real-data validation.
+
+After implementation:
+
+- run frontend checks
+- run backend checks
+- run database migrations if required
+- run tests
+- run build
+- test Man
+- test Go
+- test navigation
+- test actions
+- test authorization
+- test payment safety
+- fix all errors
+- document the implementation
+
+Do not destroy existing Click functionality.
+Do not create duplicate systems.
+Do not use fake AI responses as final functionality.
+Do not use prohibited Google AI services.

@@ -1,0 +1,2762 @@
+# CLICK BUSINESS OS
+## MODULE 3 — IDENTITY, ROLES & PERMISSIONS
+### Enterprise Identity, Access Control, Authorization, Delegation & Security Administration
+
+---
+
+## 0. IMPORTANT — BUILD THIS AS THE CENTRAL ACCESS SYSTEM
+
+Build **Module 3: Identity, Roles & Permissions** as the centralized enterprise identity and authorization layer for the entire Click Business OS.
+
+This is NOT simply:
+
+- a list of employees
+- a roles CRUD page
+- a permissions checkbox screen
+- a login page
+
+It must control **who can access what, what they can do, where they can do it, which records they can see, which actions require approval, and under which organization/business context they are operating.**
+
+This module must work across:
+
+- Click Business OS
+- Customer App
+- Partner App
+- Internal employee systems
+- Admin systems
+- Support systems
+- Operations
+- Finance
+- HR
+- Marketing
+- Partner management
+- Services
+- Technology
+- APIs
+- Integrations
+- Automated/system accounts
+- Future Click products
+
+Use the existing authentication, user, organization, department, location, role, permission, session, notification, audit, and workflow foundations wherever they already exist.
+
+**Do NOT create duplicate authentication, user, organization, permission, notification, audit, or session systems.**
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or changing code:
+
+1. Inspect the complete existing project.
+2. Identify:
+   - frontend architecture
+   - routing
+   - authentication
+   - users
+   - user profiles
+   - organizations
+   - business units
+   - departments
+   - teams
+   - locations/branches
+   - existing roles
+   - existing permissions
+   - APIs
+   - database/schema
+   - middleware
+   - session management
+   - notifications
+   - audit logs
+   - approval workflows
+   - reusable UI components
+   - design system
+   - tables
+   - forms
+   - modal/dialog systems
+   - search
+   - settings
+   - API client
+   - error handling
+   - loading states
+   - security mechanisms
+   - environment/configuration
+
+3. Determine what already exists and reuse it.
+
+4. Do NOT create duplicate:
+   - auth
+   - users
+   - roles
+   - permissions
+   - organization records
+   - API clients
+   - notification systems
+   - audit systems
+   - modal systems
+   - tables
+   - layouts
+   - CSS
+   - services
+   - database tables
+
+5. If the current implementation conflicts with the architecture established in the Business OS Foundation prompt, carefully refactor it into the centralized architecture rather than creating another parallel system.
+
+---
+
+# 2. CORE PURPOSE
+
+Identity, Roles & Permissions must answer these questions:
+
+### Identity
+**Who is this user/system?**
+
+### Organization
+**Which organization/business unit/location are they operating under?**
+
+### Role
+**What is their responsibility?**
+
+### Permission
+**What actions are they allowed to perform?**
+
+### Scope
+**Which records are they allowed to access?**
+
+### Approval Authority
+**What decisions can they approve?**
+
+### Delegation
+**Can somebody temporarily act on their behalf?**
+
+### Security
+**Under what conditions is access allowed?**
+
+### Audit
+**Who granted, changed, used, or revoked access?**
+
+The system must enforce these rules on the **backend/API/database level**, not only by hiding frontend buttons.
+
+---
+
+# 3. IDENTITY MODEL
+
+Create a centralized identity model.
+
+A user should have a stable internal identity.
+
+Example:
+
+```text
+Identity
+ ├── Identity ID
+ ├── User ID
+ ├── Login identifiers
+ ├── Name
+ ├── Contact information
+ ├── Account status
+ ├── Authentication methods
+ ├── Organizations
+ ├── Business units
+ ├── Locations
+ ├── Departments
+ ├── Teams
+ ├── Roles
+ ├── Permissions
+ ├── Approval authority
+ ├── Delegations
+ ├── Security policies
+ ├── Sessions
+ └── Audit history
+```
+
+Do not use email address or phone number as the permanent primary identity key.
+
+The system should use a stable internal ID.
+
+---
+
+# 4. IDENTITY TYPES
+
+Support multiple identity types.
+
+## 4.1 Employee
+
+Internal Click employee.
+
+Examples:
+
+- Executive
+- HR
+- Finance
+- Operations
+- Support
+- Marketing
+- Technology
+- Legal
+- Partner Management
+- Field Staff
+
+---
+
+## 4.2 Contractor
+
+External worker operating under a contract.
+
+---
+
+## 4.3 Consultant
+
+Professional/external specialist with limited access.
+
+---
+
+## 4.4 Intern
+
+Temporary internal identity with restricted access.
+
+---
+
+## 4.5 Temporary Worker
+
+Time-limited workforce identity.
+
+---
+
+## 4.6 Partner User
+
+User belonging to an external Click partner/business.
+
+Examples:
+
+- restaurant owner
+- restaurant manager
+- driver
+- hotel manager
+- shop manager
+- service provider
+- pharmacy operator
+- parcel partner
+- travel partner
+
+Partner users must NOT automatically receive employee permissions.
+
+---
+
+## 4.7 Customer Support User
+
+Restricted users working with customer support operations.
+
+---
+
+## 4.8 System Account
+
+Machine/service identity used by:
+
+- APIs
+- integrations
+- automation
+- background workers
+- scheduled jobs
+- internal services
+
+System accounts must never be treated as normal employees.
+
+---
+
+## 4.9 API Client / Integration Identity
+
+For external systems communicating with Click.
+
+Examples:
+
+```text
+Payment Provider
+Maps Provider
+Messaging Provider
+Partner API
+Accounting Integration
+Analytics Integration
+```
+
+Use scoped credentials and permissions.
+
+---
+
+# 5. ACCOUNT LIFECYCLE
+
+Every identity must have a lifecycle.
+
+Possible statuses:
+
+```text
+Invited
+Pending Activation
+Active
+Temporarily Suspended
+Locked
+Inactive
+Expired
+Deactivated
+Archived
+```
+
+Do NOT permanently delete identities merely because access has ended.
+
+Historical audit records must remain associated with the original identity.
+
+---
+
+# 6. IDENTITY PROFILE
+
+Create a detailed Identity Profile.
+
+Sections:
+
+### Basic Information
+
+- Name
+- Profile photo
+- Identity ID
+- Employee/Partner ID
+- Identity type
+- Status
+
+### Contact
+
+- Email
+- Phone
+- Alternate contact where appropriate
+
+### Organization
+
+- Organization
+- Business unit
+- Region
+- State
+- City
+- Branch/location
+- Department
+- Team
+
+### Employment / Relationship
+
+- Job title
+- Manager
+- Start date
+- End date
+- Employment type
+- Contract information where appropriate
+
+### Access
+
+- Assigned roles
+- Effective permissions
+- Permission scopes
+- Approval authority
+- Delegations
+- Security policies
+
+### Authentication
+
+- Login methods
+- MFA status
+- Last login
+- Active sessions
+- Security events
+
+### Activity
+
+- Recent activity
+- Access history
+- Permission changes
+- Administrative changes
+
+Sensitive information must be permission-controlled.
+
+---
+
+# 7. ORGANIZATION ACCESS
+
+Support the existing hierarchy:
+
+```text
+Organization
+    ↓
+Business Unit
+    ↓
+Region
+    ↓
+State
+    ↓
+City
+    ↓
+Location / Branch
+    ↓
+Department
+    ↓
+Team
+    ↓
+User
+```
+
+A user can potentially belong to multiple organizational contexts if authorized.
+
+Example:
+
+```text
+Hemanth
+Organization: Click
+Business Unit: Operations
+Region: South India
+State: Andhra Pradesh
+Location: Vijayawada
+Department: Service Operations
+Role: Operations Manager
+```
+
+Do not assume every user belongs to only one location.
+
+---
+
+# 8. MULTIPLE ROLES
+
+A user may have multiple roles.
+
+Example:
+
+```text
+User
+ ├── Operations Manager
+ ├── Regional Approver
+ └── Incident Manager
+```
+
+The system must calculate effective access from all applicable roles while respecting restrictions.
+
+Do not simply overwrite one role with another.
+
+---
+
+# 9. ROLE TYPES
+
+Create a structured role system.
+
+## 9.1 System Roles
+
+High-level roles created by Click.
+
+Examples:
+
+```text
+Platform Administrator
+Security Administrator
+System Administrator
+```
+
+These must be extremely restricted.
+
+---
+
+## 9.2 Business Roles
+
+Examples:
+
+```text
+CEO
+COO
+CFO
+CHRO
+CTO
+Finance Manager
+HR Manager
+Operations Manager
+Marketing Manager
+Support Manager
+Partner Manager
+```
+
+---
+
+## 9.3 Functional Roles
+
+Examples:
+
+```text
+Accounts Executive
+Recruiter
+Support Agent
+Operations Executive
+Partner Executive
+Procurement Officer
+Marketing Executive
+Data Analyst
+```
+
+---
+
+## 9.4 Location Roles
+
+Examples:
+
+```text
+Branch Manager
+Regional Manager
+City Operations Manager
+Field Supervisor
+```
+
+---
+
+## 9.5 Custom Roles
+
+Authorized administrators can create custom roles.
+
+Custom roles must follow the same centralized permission engine.
+
+---
+
+# 10. ROLE ARCHITECTURE
+
+A role should contain:
+
+```text
+Role
+ ├── Role ID
+ ├── Name
+ ├── Description
+ ├── Role Type
+ ├── Organization
+ ├── Assigned Users
+ ├── Included Roles
+ ├── Permissions
+ ├── Scope
+ ├── Approval Authority
+ ├── Restrictions
+ ├── Status
+ ├── Version
+ ├── Created By
+ ├── Created At
+ ├── Updated By
+ └── Updated At
+```
+
+---
+
+# 11. ROLE HIERARCHY
+
+Support role inheritance where appropriate.
+
+Example:
+
+```text
+Employee
+   ↓
+Finance Employee
+   ↓
+Finance Manager
+   ↓
+Finance Director
+```
+
+A child role can inherit selected permissions from a parent role.
+
+However:
+
+**Do not automatically give every parent permission to every child role.**
+
+Allow administrators to explicitly control inheritance.
+
+---
+
+# 12. PERMISSION MODEL
+
+Use a structured permission model:
+
+```text
+MODULE
+   ↓
+RESOURCE
+   ↓
+ACTION
+   ↓
+SCOPE
+   ↓
+CONDITION
+```
+
+Example:
+
+```text
+Finance
+ → Invoices
+ → Approve
+ → Regional
+ → Amount < ₹1,00,000
+```
+
+This is much more powerful than:
+
+```text
+Finance = ON
+```
+
+---
+
+# 13. MODULE-LEVEL PERMISSIONS
+
+Permissions must be organized by Business OS modules.
+
+Examples:
+
+```text
+Home
+People & HR
+Identity & Access
+Finance
+Sales
+Customers
+Partners
+Procurement
+Inventory
+Operations
+Services
+Bookings
+Marketing
+Advertising
+Support
+Legal
+Compliance
+Risk
+Security
+Technology
+Projects
+Analytics
+Reports
+Documents
+Communications
+Administration
+AI
+```
+
+The module list must automatically expand as new Business OS modules are implemented.
+
+Do not hard-code permissions in individual pages.
+
+---
+
+# 14. RESOURCE-LEVEL PERMISSIONS
+
+Within each module define resources.
+
+Example:
+
+```text
+Finance
+ ├── Accounts
+ ├── Invoices
+ ├── Bills
+ ├── Expenses
+ ├── Payments
+ ├── Refunds
+ ├── Settlements
+ ├── Taxes
+ ├── Budgets
+ └── Reports
+```
+
+Example:
+
+```text
+HR
+ ├── Employees
+ ├── Candidates
+ ├── Recruitment
+ ├── Attendance
+ ├── Leave
+ ├── Performance
+ ├── Compensation
+ └── Offboarding
+```
+
+---
+
+# 15. ACTION PERMISSIONS
+
+Support granular actions.
+
+Minimum actions:
+
+```text
+View
+Create
+Edit
+Delete
+Archive
+Restore
+Approve
+Reject
+Submit
+Assign
+Unassign
+Publish
+Unpublish
+Export
+Import
+Download
+Upload
+Share
+Comment
+Configure
+Manage
+Execute
+Escalate
+Close
+Reopen
+Override
+Impersonate
+```
+
+Dangerous actions such as:
+
+```text
+Delete
+Override
+Impersonate
+Change permissions
+Grant administrator access
+Change security settings
+Export sensitive data
+```
+
+must receive additional security controls.
+
+---
+
+# 16. RECORD-LEVEL ACCESS
+
+Do not stop at module-level access.
+
+Support:
+
+```text
+All Records
+Organization
+Business Unit
+Region
+State
+City
+Location
+Department
+Team
+Assigned Records
+Own Records
+Specific Records
+```
+
+Example:
+
+A regional manager may:
+
+```text
+View Orders → Region
+Edit Orders → Region
+Approve Refunds → Region
+```
+
+while a branch employee may:
+
+```text
+View Orders → Own Branch
+Edit Orders → Own Branch
+```
+
+---
+
+# 17. FIELD-LEVEL ACCESS
+
+Some information requires field-level protection.
+
+Examples:
+
+### HR
+
+- salary
+- bank details
+- government identifiers
+- confidential employee notes
+- disciplinary records
+
+### Finance
+
+- bank accounts
+- sensitive financial information
+- payment credentials
+- tax information
+
+### Security
+
+- security credentials
+- recovery information
+- sensitive audit data
+
+Permissions must support:
+
+```text
+View
+Edit
+Mask
+Hidden
+```
+
+Example:
+
+A manager may see:
+
+```text
+Salary: ₹XX,XXX
+```
+
+while HR/authorized payroll personnel can see the complete value.
+
+---
+
+# 18. CONDITIONAL PERMISSIONS
+
+Support contextual access rules.
+
+Examples:
+
+```text
+Approve expense
+ONLY IF amount <= approval limit
+```
+
+```text
+View employee compensation
+ONLY IF user is HR or authorized manager
+```
+
+```text
+Refund order
+ONLY IF amount <= assigned refund limit
+```
+
+```text
+Access branch records
+ONLY IF user belongs to that branch
+```
+
+This should be enforced server-side.
+
+---
+
+# 19. APPROVAL AUTHORITY
+
+Permissions and approval authority are related but NOT identical.
+
+A person may have:
+
+```text
+Permission:
+Create Expense
+```
+
+but not:
+
+```text
+Permission:
+Approve Expense
+```
+
+Create a dedicated Approval Authority system.
+
+Example:
+
+```text
+Finance Manager
+Approval Limit: ₹1,00,000
+
+Finance Director
+Approval Limit: ₹10,00,000
+
+CFO
+Approval Limit: ₹50,00,000
+```
+
+Support:
+
+- amount limits
+- transaction types
+- organizational scope
+- approval levels
+- delegation
+- escalation
+- temporary authority
+- effective dates
+
+---
+
+# 20. SEGREGATION OF DUTIES
+
+Build controls to prevent dangerous combinations of permissions.
+
+Examples:
+
+A user should not automatically be allowed to:
+
+```text
+Create Vendor
++
+Approve Vendor
++
+Create Payment
++
+Approve Payment
+```
+
+unless explicitly authorized under a controlled exception.
+
+Create a **Segregation of Duties** capability.
+
+It should detect conflicts such as:
+
+```text
+Create Payment + Approve Payment
+Create Employee + Approve Own Salary Change
+Create Vendor + Approve Vendor
+Create Purchase Order + Approve Purchase Order
+Create Refund + Approve Refund
+```
+
+When a conflict exists:
+
+```text
+Warning
+Blocked
+Exception Required
+Additional Approval Required
+```
+
+depending on policy.
+
+---
+
+# 21. TEMPORARY ACCESS
+
+Support temporary permissions.
+
+Example:
+
+```text
+Employee:
+Operations Manager
+
+Temporary Role:
+Finance Approver
+
+Start:
+01 Dec 2026
+
+End:
+15 Dec 2026
+
+Reason:
+CFO leave coverage
+```
+
+Automatically revoke access when the period ends.
+
+---
+
+# 22. DELEGATION
+
+Create a controlled delegation system.
+
+Example:
+
+```text
+CFO
+    ↓
+Delegates approval authority
+    ↓
+Finance Director
+```
+
+Delegation must contain:
+
+- delegator
+- delegate
+- permissions/authority
+- scope
+- reason
+- start date
+- end date
+- approval
+- audit record
+
+Delegation must never silently transfer ownership of the original account.
+
+---
+
+# 23. ACCESS REQUESTS
+
+Create an **Access Request Center**.
+
+Users can request:
+
+- role
+- permission
+- temporary access
+- application access
+- location access
+- data access
+
+Example workflow:
+
+```text
+Employee requests access
+        ↓
+Manager reviews
+        ↓
+Department owner reviews
+        ↓
+Security/IT review if required
+        ↓
+Approved
+        ↓
+Permission granted
+        ↓
+Audit recorded
+```
+
+Rejected requests must contain a reason.
+
+---
+
+# 24. ACCESS REVIEW / CERTIFICATION
+
+Create periodic access reviews.
+
+Managers and security administrators should be able to review:
+
+```text
+Who has access?
+Why do they have access?
+What roles do they have?
+What sensitive permissions exist?
+Is access still required?
+```
+
+Actions:
+
+```text
+Keep
+Modify
+Remove
+Suspend
+Escalate
+```
+
+Support:
+
+- monthly reviews
+- quarterly reviews
+- annual reviews
+- event-triggered reviews
+
+---
+
+# 25. JOINER / MOVER / LEAVER AUTOMATION
+
+Integrate Identity & Access with People & HR.
+
+### Joiner
+
+Employee joins:
+
+```text
+HR creates employee
+        ↓
+Identity created
+        ↓
+Manager assigned
+        ↓
+Department assigned
+        ↓
+Role assigned
+        ↓
+Required access provisioned
+        ↓
+Account activated
+```
+
+### Mover
+
+Employee changes:
+
+```text
+Department
+Role
+Location
+Manager
+Business Unit
+```
+
+The system must recalculate access.
+
+### Leaver
+
+Employee leaves:
+
+```text
+HR Offboarding
+       ↓
+Access review
+       ↓
+Sessions revoked
+       ↓
+Permissions revoked
+       ↓
+Tokens/API access revoked
+       ↓
+Devices/access reviewed
+       ↓
+Account deactivated
+       ↓
+Audit preserved
+```
+
+Do not rely on HR manually remembering to revoke access.
+
+---
+
+# 26. SESSION & SECURITY MANAGEMENT
+
+Create an Identity Security section.
+
+Show:
+
+```text
+Active Sessions
+Recent Logins
+Login Locations
+Login Devices
+Authentication Methods
+MFA Status
+Security Events
+Failed Login Attempts
+Suspicious Activity
+```
+
+Actions:
+
+```text
+Sign out session
+Sign out all sessions
+Revoke access token
+Require re-authentication
+Reset authentication method
+Require MFA
+Suspend account
+```
+
+Sensitive security actions should require elevated authorization.
+
+---
+
+# 27. MFA & AUTHENTICATION POLICY
+
+Support policies for:
+
+```text
+Password
+OTP
+Authenticator
+Passkeys
+MFA
+SSO
+Enterprise Identity Provider
+```
+
+Do not hard-code one authentication method into the authorization system.
+
+Authentication verifies identity.
+
+Authorization determines what the identity can do.
+
+Keep these concepts separate.
+
+---
+
+# 28. ACCESS POLICIES
+
+Create centralized security/access policies.
+
+Examples:
+
+```text
+MFA required for Finance
+MFA required for Administrators
+Re-authentication required for payment approval
+Session timeout for sensitive modules
+Export restrictions
+Restricted location access
+Restricted IP/network access where applicable
+Device trust requirements
+```
+
+Policies must be configurable by authorized administrators.
+
+---
+
+# 29. ADMINISTRATOR ROLES
+
+Create carefully separated administrative roles.
+
+Example:
+
+### Identity Administrator
+
+Manages identities.
+
+### Access Administrator
+
+Manages roles and permissions.
+
+### Security Administrator
+
+Manages security policies and security events.
+
+### Organization Administrator
+
+Manages organizational structures.
+
+### Audit Administrator
+
+Reviews access and audit history.
+
+Do not automatically make every administrator a full system administrator.
+
+---
+
+# 30. BREAK-GLASS / EMERGENCY ACCESS
+
+Add controlled emergency access.
+
+Example:
+
+```text
+Security incident
+        ↓
+Emergency access activated
+        ↓
+Reason required
+        ↓
+Additional authentication
+        ↓
+Limited time
+        ↓
+Full audit logging
+        ↓
+Automatic expiry
+        ↓
+Post-event review
+```
+
+Emergency access must never become a permanent bypass.
+
+---
+
+# 31. IMPERSONATION / ACT-AS USER
+
+If impersonation is required for support or administration:
+
+It must be explicitly permission-controlled.
+
+Rules:
+
+- never allow ordinary users
+- require reason
+- show clear impersonation banner
+- log administrator
+- log target user
+- log start/end
+- audit actions performed
+- prevent sensitive actions unless explicitly permitted
+- allow immediate exit
+
+Never implement hidden impersonation.
+
+---
+
+# 32. SERVICE ACCOUNTS
+
+Create a dedicated section for machine identities.
+
+Examples:
+
+```text
+Click Notifications Service
+Payment Integration
+Analytics Processor
+Order Processing Worker
+AI Service
+Partner API
+```
+
+Each service account should have:
+
+```text
+Name
+Purpose
+Owner
+Environment
+Permissions
+Scopes
+Credentials
+Status
+Created Date
+Last Used
+Expiration
+```
+
+Use least privilege.
+
+Do not give every service account administrator access.
+
+---
+
+# 33. API ACCESS
+
+Support API authorization using the same permission model.
+
+Example:
+
+```text
+Partner API
+ → Orders
+ → View
+ → Partner's Own Records
+```
+
+API authorization must not bypass Business OS permissions.
+
+---
+
+# 34. PERMISSION GROUPS / ACCESS PACKAGES
+
+To make enterprise administration practical, support reusable access packages.
+
+Example:
+
+### Finance Executive Package
+
+```text
+Finance
+Reports
+Invoices
+Expenses
+Payments
+Approval access
+```
+
+### Branch Manager Package
+
+```text
+Branch Operations
+Orders
+Staff
+Inventory
+Reports
+Approvals
+```
+
+### Support Agent Package
+
+```text
+Customer Support
+Tickets
+Customers
+Orders
+Refund requests
+```
+
+Access packages should reduce manual permission assignment.
+
+---
+
+# 35. ROLE ASSIGNMENT
+
+Create a clean role assignment interface.
+
+Administrator selects:
+
+```text
+User
+ ↓
+Organization
+ ↓
+Business Unit
+ ↓
+Location
+ ↓
+Role
+ ↓
+Scope
+ ↓
+Effective Date
+ ↓
+Expiry Date
+```
+
+Show a permission preview before saving.
+
+Example:
+
+```text
+This assignment will grant:
+
+Finance
+ ├── View invoices
+ ├── Create expenses
+ ├── Approve expenses up to ₹1,00,000
+
+Scope:
+Andhra Pradesh Operations
+
+Expires:
+Never
+```
+
+This preview is extremely important.
+
+---
+
+# 36. EFFECTIVE ACCESS VIEW
+
+Create a page where administrators can answer:
+
+> “What can this person actually do?”
+
+Show:
+
+```text
+Direct Roles
+Inherited Roles
+Direct Permissions
+Inherited Permissions
+Access Packages
+Delegated Permissions
+Temporary Permissions
+Restrictions
+Conflicts
+Effective Scope
+Approval Authority
+```
+
+This must calculate **effective permissions**, not merely display assigned roles.
+
+---
+
+# 37. WHO HAS ACCESS?
+
+Create reverse access search.
+
+Search:
+
+```text
+Who can approve refunds?
+
+Who can view employee salary?
+
+Who can export customer data?
+
+Who can manage partners?
+
+Who can delete invoices?
+
+Who has administrator access?
+```
+
+Results should show:
+
+```text
+User
+Role
+Permission
+Scope
+Reason
+Source
+Effective Date
+Expiry
+```
+
+This is essential for enterprise security.
+
+---
+
+# 38. ROLE COMPARISON
+
+Allow administrators to compare roles.
+
+Example:
+
+```text
+Finance Executive
+vs
+Finance Manager
+vs
+Finance Director
+```
+
+Show:
+
+```text
+Permission
+Role A
+Role B
+Role C
+```
+
+Highlight differences.
+
+---
+
+# 39. PERMISSION SIMULATOR
+
+Create a permission testing tool.
+
+Administrator can enter:
+
+```text
+User
+Module
+Resource
+Action
+Record
+```
+
+Example:
+
+```text
+User:
+EMP-000123
+
+Module:
+Finance
+
+Resource:
+Refund
+
+Action:
+Approve
+
+Amount:
+₹75,000
+
+Location:
+Vijayawada
+```
+
+System returns:
+
+```text
+ALLOWED
+
+Reason:
+Finance Manager role
++
+Regional scope
++
+Approval limit ₹1,00,000
+```
+
+or:
+
+```text
+DENIED
+
+Reason:
+Approval limit exceeded
+```
+
+This will be extremely useful for debugging and security administration.
+
+---
+
+# 40. ACCESS MATRIX
+
+Create a visual permission matrix.
+
+Example:
+
+| Module | Resource | View | Create | Edit | Approve | Delete | Scope |
+|---|---|---|---|---|---|---|---|
+| Finance | Invoice | ✓ | ✓ | ✓ | ✓ | — | Region |
+| HR | Employee | ✓ | — | ✓ | — | — | Department |
+| Support | Ticket | ✓ | ✓ | ✓ | — | — | Assigned |
+| Partners | Partner | ✓ | ✓ | ✓ | ✓ | — | Region |
+
+Make it filterable and searchable.
+
+Do not make the matrix the only permission interface.
+
+---
+
+# 41. AUDIT LOGGING
+
+Every important identity/access event must be auditable.
+
+Log:
+
+```text
+Identity created
+Identity activated
+Identity suspended
+Role created
+Role modified
+Role assigned
+Role removed
+Permission added
+Permission removed
+Scope changed
+Approval authority changed
+Delegation created
+Delegation ended
+Access request submitted
+Access request approved
+Access request rejected
+Security policy changed
+MFA changed
+Session revoked
+Emergency access activated
+Impersonation started
+Impersonation ended
+API credential created
+API credential revoked
+```
+
+Audit record:
+
+```text
+Event
+Actor
+Target
+Action
+Old Value
+New Value
+Reason
+Timestamp
+Organization
+IP/device metadata where appropriate
+```
+
+Audit logs must be tamper-resistant and not editable by ordinary administrators.
+
+---
+
+# 42. NOTIFICATIONS
+
+Integrate with the centralized notification system.
+
+Notify relevant users when:
+
+```text
+Access granted
+Access denied
+Access request submitted
+Access request approved
+Access request rejected
+Role changed
+Permission changed
+Temporary access expiring
+Delegation starting
+Delegation ending
+Access review due
+Account suspended
+Security event detected
+```
+
+Do not create another notification system.
+
+---
+
+# 43. DASHBOARD — IDENTITY & ACCESS HOME
+
+Create a dedicated module home.
+
+Show:
+
+### Identity Overview
+
+- Total identities
+- Active
+- Pending
+- Suspended
+- Expired
+- External identities
+- Service accounts
+
+### Access Overview
+
+- Total roles
+- Custom roles
+- High-privilege users
+- Temporary access
+- Expiring access
+- Pending requests
+
+### Security Overview
+
+- Failed logins
+- Suspicious activity
+- MFA coverage
+- Admin accounts
+- Emergency access events
+
+### Governance
+
+- Access reviews due
+- Permission conflicts
+- Segregation-of-duties violations
+- Orphaned accounts
+- Unused roles
+- Unused permissions
+
+### Quick Actions
+
+```text
+Create Identity
+Create Role
+Assign Role
+Request Access
+Review Access
+Run Permission Check
+View Security Events
+```
+
+---
+
+# 44. MAIN NAVIGATION
+
+Use proper module navigation rather than placing everything into one page.
+
+## Identity & Access
+
+### Identity
+- Identity Directory
+- Identity Profiles
+- Employee Identities
+- Partner Identities
+- External Identities
+- Service Accounts
+- API Clients
+
+### Roles
+- Role Directory
+- Role Builder
+- Role Hierarchy
+- Role Assignments
+- Access Packages
+- Role Comparison
+
+### Permissions
+- Permission Catalog
+- Permission Matrix
+- Effective Access
+- Permission Simulator
+- Access by Permission
+
+### Access Management
+- Access Requests
+- Temporary Access
+- Delegations
+- Access Reviews
+- Approval Authority
+
+### Security
+- Authentication Policies
+- MFA
+- Sessions
+- Security Events
+- Emergency Access
+- Impersonation
+
+### Governance
+- Segregation of Duties
+- Access Certification
+- Privileged Access
+- Policy Exceptions
+- Compliance Reviews
+
+### Audit
+- Identity Audit
+- Permission Audit
+- Role Changes
+- Access History
+
+### Administration
+- Identity Settings
+- Role Settings
+- Permission Settings
+- Security Policies
+- Templates
+- Configuration
+
+---
+
+# 45. PRIVILEGED ACCESS MANAGEMENT
+
+Create a separate high-security area for privileged access.
+
+Identify:
+
+```text
+System Administrators
+Security Administrators
+Identity Administrators
+Finance Administrators
+Database Administrators
+API Administrators
+```
+
+Show:
+
+- who has privileged access
+- why
+- scope
+- duration
+- last use
+- access review status
+
+Use stronger authentication and auditing for privileged actions.
+
+---
+
+# 46. ORPHANED ACCESS
+
+Detect identities that have:
+
+- no manager
+- no department
+- no active employment relationship
+- inactive organization
+- expired contract
+- no valid role
+- permissions without valid assignment
+
+Flag them for review.
+
+---
+
+# 47. UNUSED ACCESS
+
+Identify:
+
+```text
+Roles never used
+Permissions never used
+Inactive accounts
+Unused service accounts
+Expired temporary access
+Unused API credentials
+```
+
+Do not automatically remove access without policy/approval unless the configured security policy explicitly allows automatic revocation.
+
+---
+
+# 48. ACCESS RISK SCORE
+
+Create an internal risk indicator based on factors such as:
+
+```text
+Admin privileges
+Sensitive data access
+Number of roles
+Permission conflicts
+Temporary access
+Old/inactive access
+Unusual access
+Expired credentials
+MFA status
+```
+
+Use this for security review.
+
+Do not claim it is a legally or universally recognized security score.
+
+---
+
+# 49. CLICK-SPECIFIC BUSINESS MODEL CONTROL
+
+Because Click is primarily a **technology platform/mediator connecting customers with participating businesses and service providers**, identity and permissions must distinguish:
+
+```text
+Click Employee
+Click Administrator
+Click Customer
+Click Partner
+Partner Employee
+Partner Owner
+Partner Manager
+External Vendor
+Service Provider
+System Account
+Integration
+```
+
+A partner must NOT automatically gain access to Click's internal:
+
+```text
+Finance
+HR
+Employee Data
+Internal Strategy
+Security
+Other Partner Data
+Internal Analytics
+```
+
+unless explicitly authorized.
+
+Likewise, Click employees must not automatically receive unrestricted access to partner/customer sensitive information.
+
+Use organizational and data scopes to enforce separation.
+
+---
+
+# 50. DATA ISOLATION
+
+The authorization engine must enforce tenant/business isolation.
+
+Example:
+
+```text
+Partner A
+    ↓
+Partner A users
+    ↓
+Partner A records
+```
+
+must not be able to access:
+
+```text
+Partner B
+Partner B orders
+Partner B financial records
+Partner B customers
+```
+
+unless an explicitly authorized Click role has cross-partner access.
+
+This must be enforced server-side.
+
+---
+
+# 51. CUSTOMER DATA PROTECTION
+
+Customer-facing applications may expose customer permissions, but Business OS users must receive only the data required for their job.
+
+Examples:
+
+```text
+Support Agent
+→ Assigned customer support information
+
+Partner
+→ Relevant customer/order information required to fulfill service
+
+Finance
+→ Financial information required for finance operations
+
+Marketing
+→ Approved marketing/customer segments
+
+HR
+→ Employee data
+```
+
+Do not expose entire customer profiles unnecessarily.
+
+---
+
+# 52. AI ACCESS CONTROL
+
+The AI system must inherit the same permission model.
+
+This is critical.
+
+If a user cannot access a record manually, AI must not reveal it.
+
+Example:
+
+A user asks:
+
+> “Show me employee salaries.”
+
+If the user does not have permission:
+
+```text
+AI must refuse access.
+```
+
+AI must respect:
+
+```text
+Module permissions
+Resource permissions
+Action permissions
+Record scope
+Field permissions
+Organization scope
+Security policies
+```
+
+AI must never become a permission bypass.
+
+Also log sensitive AI access where appropriate.
+
+---
+
+# 53. GLOBAL SEARCH ACCESS CONTROL
+
+Search must use the same authorization rules.
+
+A user should not discover restricted information simply by searching for it.
+
+Unauthorized records should not appear in:
+
+- global search
+- suggestions
+- autocomplete
+- recent items
+- notifications
+- reports
+- exports
+- AI results
+
+---
+
+# 54. REPORTING & EXPORT CONTROL
+
+Permissions must apply to:
+
+```text
+View report
+Create report
+Export report
+Download data
+Schedule report
+Share report
+```
+
+Sensitive exports may require:
+
+```text
+Additional approval
+Reason
+Watermark
+Audit log
+Expiration
+```
+
+---
+
+# 55. FRONTEND + BACKEND ENFORCEMENT
+
+IMPORTANT:
+
+Never implement authorization only through:
+
+```text
+hidden buttons
+hidden menu items
+frontend route guards
+```
+
+The backend/API must enforce:
+
+```text
+Identity
+Role
+Permission
+Scope
+Condition
+```
+
+Frontend should improve UX by hiding unavailable options, but backend authorization is the final authority.
+
+Direct API calls must still be denied.
+
+Direct URL access must still be denied.
+
+---
+
+# 56. ERROR HANDLING
+
+Use clear states:
+
+### Unauthorized
+
+User is not authenticated.
+
+### Forbidden
+
+User is authenticated but lacks permission.
+
+### Scope Restricted
+
+User has permission but not for this organization/location/record.
+
+### Approval Required
+
+User may initiate the action but cannot complete it without approval.
+
+### Temporarily Unavailable
+
+System/service issue.
+
+Do not expose sensitive security information in error messages.
+
+---
+
+# 57. BULK OPERATIONS
+
+Support controlled bulk actions:
+
+```text
+Bulk role assignment
+Bulk role removal
+Bulk identity activation
+Bulk identity suspension
+Bulk access review
+Bulk permission review
+```
+
+Require confirmation and audit logging.
+
+For high-risk actions, require additional confirmation/approval.
+
+---
+
+# 58. IMPORT / EXPORT
+
+Support controlled import/export for authorized administrators.
+
+Import:
+
+```text
+Identities
+Roles
+Role assignments
+Access packages
+```
+
+Validate before committing.
+
+Show:
+
+```text
+Valid
+Invalid
+Warnings
+Duplicates
+Conflicts
+```
+
+Never allow a CSV upload to silently grant administrator access.
+
+---
+
+# 59. VERSIONING
+
+Roles and permissions should support version history.
+
+Example:
+
+```text
+Finance Manager v1
+Finance Manager v2
+Finance Manager v3
+```
+
+Show:
+
+```text
+What changed
+Who changed it
+When
+Why
+Affected users
+```
+
+Avoid changing historical audit meaning when a role changes.
+
+---
+
+# 60. SOFT DELETION / ARCHIVING
+
+Do not permanently delete:
+
+- identities with historical activity
+- roles referenced by historical audit
+- permissions referenced by historical events
+
+Use:
+
+```text
+Deactivate
+Archive
+Retire
+```
+
+where appropriate.
+
+---
+
+# 61. ADMIN UX
+
+The administrator interface should be clear and enterprise-grade.
+
+Use:
+
+- searchable tables
+- filters
+- status badges
+- permission trees
+- role cards
+- detail panels
+- tabs
+- drawers
+- approval flows
+- confirmation dialogs
+- audit timeline
+- bulk actions
+- advanced filters
+- saved views
+- export controls
+
+Avoid turning every configuration into a huge form.
+
+Use progressive disclosure for advanced permissions.
+
+---
+
+# 62. SECURITY PRINCIPLES
+
+Implement:
+
+### Least Privilege
+
+Give only required access.
+
+### Deny by Default
+
+No permission means no access.
+
+### Separation of Duties
+
+Prevent dangerous combinations.
+
+### Explicit Scope
+
+Always know where access applies.
+
+### Time-Bound Access
+
+Temporary access expires.
+
+### Strong Authentication
+
+Sensitive operations require stronger authentication.
+
+### Complete Auditability
+
+Important changes are logged.
+
+### No Hidden Backdoors
+
+No bypass accounts.
+
+### Server-Side Enforcement
+
+Frontend is never the security boundary.
+
+### Permission Inheritance Control
+
+Do not accidentally grant excessive permissions.
+
+---
+
+# 63. PERFORMANCE
+
+Do not calculate large permission trees inefficiently on every request.
+
+Use an appropriate authorization architecture with:
+
+- cached effective permissions where safe
+- cache invalidation when access changes
+- efficient scope resolution
+- indexed database queries
+- permission versioning
+- server-side authorization middleware/policies
+
+Do not sacrifice security for performance.
+
+---
+
+# 64. SETTINGS
+
+Identity & Access Settings should include:
+
+### Identity Settings
+- identity types
+- lifecycle policies
+- activation rules
+
+### Role Settings
+- role inheritance
+- custom roles
+- role naming rules
+
+### Permission Settings
+- permission catalog
+- action types
+- scope types
+
+### Security Settings
+- MFA
+- sessions
+- authentication policies
+- privileged access
+
+### Access Review Settings
+- review frequency
+- reviewer rules
+- escalation
+
+### Delegation Settings
+- allowed delegation
+- maximum duration
+- approval requirements
+
+### Audit Settings
+- retention
+- event categories
+- export controls
+
+---
+
+# 65. ANALYTICS
+
+Provide dedicated Identity & Access analytics.
+
+### Identity Analytics
+
+- active identities
+- inactive identities
+- external users
+- service accounts
+- identity growth
+
+### Access Analytics
+
+- roles per user
+- permissions per user
+- privileged users
+- temporary access
+- expired access
+
+### Security Analytics
+
+- MFA adoption
+- failed authentication
+- suspicious activity
+- emergency access
+- privileged actions
+
+### Governance Analytics
+
+- access reviews
+- SoD violations
+- orphaned accounts
+- unused roles
+- unused permissions
+
+Every metric must be drillable into actual records.
+
+---
+
+# 66. AI ASSISTANCE
+
+Add controlled AI capabilities.
+
+Examples:
+
+```text
+"Who has finance administrator access?"
+
+"Why can this user approve refunds?"
+
+"Show users with conflicting permissions."
+
+"Find accounts with expired temporary access."
+
+"Compare Finance Manager and Finance Director permissions."
+
+"Identify potentially excessive access."
+
+"Explain why this API request was denied."
+```
+
+AI may explain permissions but must not bypass them.
+
+Any AI action that changes access must require explicit authorization and appropriate confirmation/approval.
+
+---
+
+# 67. HOME PAGE WORKFLOW
+
+The typical administrator workflow should be:
+
+```text
+Identity & Access Home
+        ↓
+Review alerts
+        ↓
+Review privileged access
+        ↓
+Review pending requests
+        ↓
+Review access certifications
+        ↓
+Investigate risky access
+        ↓
+Make approved changes
+        ↓
+Audit
+```
+
+---
+
+# 68. CORE DATABASE ENTITIES
+
+Use the existing database architecture where available.
+
+Conceptually support entities such as:
+
+```text
+Identity
+IdentityType
+IdentityStatus
+Organization
+BusinessUnit
+Region
+Location
+Department
+Team
+Role
+RoleHierarchy
+Permission
+PermissionAction
+PermissionScope
+RolePermission
+IdentityRole
+AccessPackage
+AccessPackagePermission
+ApprovalAuthority
+Delegation
+AccessRequest
+AccessReview
+AccessReviewItem
+SecurityPolicy
+AuthenticationMethod
+Session
+ServiceAccount
+ApiClient
+Credential
+SecurityEvent
+SoDRule
+SoDViolation
+PermissionException
+AuditEvent
+```
+
+Do not blindly create duplicate tables if equivalent entities already exist.
+
+---
+
+# 69. IMPORTANT DATA RELATIONSHIP
+
+The system should conceptually resolve:
+
+```text
+IDENTITY
+   ↓
+ORGANIZATION
+   ↓
+BUSINESS CONTEXT
+   ↓
+ROLE
+   ↓
+PERMISSION
+   ↓
+SCOPE
+   ↓
+CONDITION
+   ↓
+ACTION
+```
+
+And separately:
+
+```text
+IDENTITY
+   ↓
+APPROVAL AUTHORITY
+   ↓
+LIMIT
+   ↓
+SCOPE
+   ↓
+DELEGATION
+```
+
+---
+
+# 70. TESTING REQUIREMENTS
+
+Test authorization from every direction.
+
+### UI
+
+- hidden unauthorized controls
+- disabled actions
+- restricted pages
+
+### Routing
+
+Attempt direct URL access.
+
+### API
+
+Attempt unauthorized API requests.
+
+### Database
+
+Verify tenant/data isolation.
+
+### Search
+
+Verify restricted records do not appear.
+
+### Notifications
+
+Verify restricted information is not leaked.
+
+### Reports
+
+Verify unauthorized exports fail.
+
+### AI
+
+Verify AI cannot reveal restricted information.
+
+### Role Changes
+
+Verify permissions update correctly.
+
+### Employee Transfer
+
+Verify old access is removed and new access is granted correctly.
+
+### Employee Exit
+
+Verify access is revoked.
+
+### Temporary Access
+
+Verify automatic expiry.
+
+### Delegation
+
+Verify start/end dates.
+
+### Privilege Escalation
+
+Attempt to grant unauthorized permissions.
+
+### Cross-Partner Isolation
+
+Verify Partner A cannot access Partner B data.
+
+### Click Employee vs Partner
+
+Verify their data boundaries remain separate.
+
+---
+
+# 71. ACCEPTANCE CRITERIA
+
+Module 3 is complete only when:
+
+- Identity management works.
+- Identity lifecycle works.
+- Roles work.
+- Role inheritance works.
+- Permissions work.
+- Resource-level permissions work.
+- Action permissions work.
+- Scope permissions work.
+- Conditional permissions work.
+- Field-level protection works where required.
+- Approval authority works.
+- Delegation works.
+- Temporary access works.
+- Access requests work.
+- Access reviews work.
+- Segregation of duties works.
+- Privileged access is controlled.
+- Service accounts work.
+- API authorization works.
+- Audit logging works.
+- Search respects permissions.
+- Notifications respect permissions.
+- Reports respect permissions.
+- AI respects permissions.
+- Partner isolation works.
+- Organization isolation works.
+- Joiner/mover/leaver flows work.
+- Frontend restrictions work.
+- Backend enforcement works.
+- Direct URL/API bypass attempts fail.
+- Permission simulator works.
+- Effective access view works.
+- Who-has-access search works.
+- Role comparison works.
+- Security events work.
+- Emergency access is controlled.
+- No duplicate authorization systems exist.
+
+---
+
+# 72. DO NOT BUILD THESE AS SEPARATE DUPLICATE SYSTEMS
+
+Do NOT create separate permission logic inside:
+
+```text
+Finance
+HR
+Operations
+Support
+Marketing
+Partner Management
+Customer Management
+AI
+Reports
+```
+
+Each module may define its own resources and permissions, but authorization must be resolved through the **central Identity, Roles & Permissions engine**.
+
+Example:
+
+```text
+Finance defines:
+Invoices → View/Create/Edit/Approve
+
+Central Identity System decides:
+WHO can perform those actions
+WHERE
+ON WHICH RECORDS
+UNDER WHICH CONDITIONS
+```
+
+---
+
+# 73. FINAL BUSINESS OS ARCHITECTURE
+
+After this module, the Business OS should conceptually work as:
+
+```text
+IDENTITY
+   ↓
+ORGANIZATION
+   ↓
+ROLE
+   ↓
+PERMISSION
+   ↓
+SCOPE
+   ↓
+APPROVAL AUTHORITY
+   ↓
+BUSINESS MODULE
+   ↓
+RESOURCE
+   ↓
+ACTION
+   ↓
+AUDIT
+```
+
+Example:
+
+```text
+Employee
+   ↓
+Click Organization
+   ↓
+Finance Department
+   ↓
+Finance Manager
+   ↓
+Finance Approval Permission
+   ↓
+Andhra Pradesh Scope
+   ↓
+Approval Limit ₹1,00,000
+   ↓
+Refund
+   ↓
+₹75,000
+   ↓
+Approved
+   ↓
+Audit Event
+```
+
+This becomes the central authorization foundation for every future Business OS module.
+
+---
+
+# 74. FINAL IMPLEMENTATION RULE
+
+Build this as a **real enterprise authorization platform**, not a visual permissions page.
+
+The goal is that every future module can simply declare:
+
+```text
+Module
+Resource
+Action
+Scope
+Condition
+```
+
+and the centralized Identity & Access engine determines whether the current identity is allowed to perform the action.
+
+Do not hard-code user-specific permission checks throughout the application.
+
+Do not create hidden administrator bypasses.
+
+Do not trust frontend permissions.
+
+Do not expose restricted information through search, notifications, reports, exports, or AI.
+
+Do not weaken authorization for convenience.
+
+Build the foundation so that Click can scale from a small internal team to a large multi-business, multi-location organization without redesigning the access-control architecture later.
+
+After implementation, run complete security, permission, isolation, lifecycle, audit, performance, responsive UI, and regression testing and fix all issues found before considering Module 3 complete.

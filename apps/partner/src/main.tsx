@@ -6,10 +6,15 @@ import { ApiError } from '@click/api';
 import { ToastProvider } from '@click/ui';
 import { App } from './App';
 import { PartnerSessionProvider } from './session/PartnerSession';
+import '@fontsource-variable/inter'; // the Click typeface, served from the app itself (same as the customer app)
 import './styles/tokens.css';
 import './styles/base.css';
 import '@click/ui/ui.css';
 import './styles/partner.css';
+import './styles/home.css';
+import './styles/restaurant.css';
+import './styles/buzz.css';
+import './styles/account.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

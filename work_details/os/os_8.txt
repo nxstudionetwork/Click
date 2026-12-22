@@ -1,0 +1,2463 @@
+# Click Business OS — Module 7: Supply Chain & Logistics
+
+## 1. OBJECTIVE
+
+Build **Supply Chain & Logistics** as a complete enterprise-grade module inside Click Business OS.
+
+This must **not** be a simple delivery-tracking page.
+
+It must manage and coordinate the broader movement of:
+
+**Demand → Planning → Sourcing → Procurement → Inventory → Warehousing → Fulfillment → Transportation → Delivery → Returns → Reverse Logistics → Reconciliation → Performance**
+
+The module must provide Click with visibility and operational control across its supply network while respecting the critical distinction between:
+
+- Click-owned supply
+- Click-operated logistics
+- Partner-operated logistics
+- Third-party logistics providers
+- Supplier-managed fulfillment
+- Marketplace/mediator transactions
+- Customer-managed pickup/collection where applicable
+
+Click must **not automatically be treated as the supplier, carrier, warehouse owner, or fulfillment provider** simply because a transaction occurs through the Click platform.
+
+---
+
+# 2. FIRST: INSPECT THE EXISTING PROJECT
+
+Before implementing anything:
+
+1. Inspect the entire existing Business OS codebase.
+2. Inspect:
+   - architecture
+   - frontend
+   - routing
+   - navigation
+   - authentication
+   - Identity & Access
+   - People & HR
+   - Finance
+   - Procurement
+   - Inventory & Warehouse
+   - Orders
+   - Partner Management
+   - Notifications
+   - Audit
+   - Search
+   - Documents
+   - APIs
+   - backend
+   - database
+   - reusable components
+   - design system
+   - workflows
+   - approval engine
+3. Reuse existing systems.
+4. Do not create duplicate:
+   - users
+   - authentication
+   - permissions
+   - organizations
+   - warehouses
+   - inventory
+   - products
+   - suppliers
+   - partners
+   - orders
+   - finance
+   - notifications
+   - audit
+   - documents
+   - search
+   - workflow
+5. Do not rebuild existing modules.
+6. Extend existing services and APIs where possible.
+7. Maintain the existing Business OS design language.
+
+Supply Chain & Logistics must become an **integrated orchestration layer**, not another isolated database.
+
+---
+
+# 3. CORE SUPPLY CHAIN PRINCIPLE
+
+The module must answer:
+
+> **What is required, where is it coming from, where is it now, who owns it, who is responsible for moving it, where is it going, when should it arrive, what is delayed, what does it cost, and what happens if something goes wrong?**
+
+Every supply-chain movement must have clear:
+
+- source
+- destination
+- owner
+- operator
+- supplier
+- partner
+- carrier
+- shipment
+- order/reference
+- quantity
+- value where applicable
+- status
+- expected date
+- actual date
+- responsible party
+- cost
+- exception status
+- audit trail
+
+---
+
+# 4. CLICK'S COMMERCIAL MODEL MUST BE PRESERVED
+
+This is one of the most important requirements.
+
+Click can operate under different models.
+
+### Model A — Marketplace / Mediator
+
+Click connects:
+
+Customer ↔ Partner
+
+The partner owns the goods/service.
+
+Click facilitates the transaction and may earn:
+
+- commission
+- platform fee
+- service fee
+- other approved revenue
+
+Click does not automatically own the inventory or goods.
+
+---
+
+### Model B — Click-Owned Inventory
+
+Click purchases and owns goods.
+
+Supply chain records must connect to:
+
+- Procurement
+- Inventory
+- Finance
+- Warehouse
+- Fulfillment
+
+---
+
+### Model C — Click-Operated Fulfillment
+
+Click may fulfill goods belonging to a partner.
+
+Track:
+
+- inventory owner
+- warehouse operator
+- fulfillment responsibility
+- service agreement
+- fees
+- settlement
+
+---
+
+### Model D — Third-Party Logistics
+
+A logistics provider performs transportation or warehousing.
+
+Click tracks the logistics relationship and performance without incorrectly treating the third party as an employee or Click-owned operation.
+
+---
+
+### Model E — Partner-Managed Fulfillment
+
+Partner handles:
+
+- packing
+- dispatch
+- delivery
+
+Click receives status updates and coordinates the customer experience.
+
+---
+
+### Model F — Click-Operated Service
+
+Click itself operates the relevant service/logistics process.
+
+The system must identify this explicitly.
+
+---
+
+# 5. SUPPLY CHAIN HOME / COMMAND CENTER
+
+Create a dedicated Supply Chain & Logistics Command Center.
+
+This must be operational, not a generic analytics dashboard.
+
+## Supply Chain Pulse
+
+Show:
+
+- active supply orders
+- open purchase orders
+- inbound shipments
+- inventory in transit
+- outbound shipments
+- deliveries today
+- delayed shipments
+- failed deliveries
+- returns in transit
+- pending returns
+- warehouse capacity issues
+- supplier delays
+- carrier delays
+- stockout risks
+- critical exceptions
+
+---
+
+## Logistics Pulse
+
+- shipments today
+- pickup pending
+- pickup completed
+- in transit
+- out for delivery
+- delivered
+- failed delivery
+- cancelled
+- returned
+- delivery SLA
+- average delivery time
+- cost per shipment
+- carrier performance
+
+---
+
+## Risk Watch
+
+Highlight:
+
+- supplier delay
+- shipment delay
+- route disruption
+- warehouse bottleneck
+- stockout risk
+- demand spike
+- capacity shortage
+- carrier failure
+- repeated delivery failures
+- damaged shipments
+- lost shipments
+- temperature/cold-chain exceptions where applicable
+
+---
+
+# 6. MAIN NAVIGATION
+
+Do not put everything into one flat sidebar.
+
+## Supply Chain & Logistics
+
+### Overview
+- Supply Chain Command Center
+- Network Overview
+- Supply Chain Health
+- Alerts & Exceptions
+
+### Planning
+- Demand Planning
+- Supply Planning
+- Replenishment Planning
+- Capacity Planning
+- Inventory Requirements
+- Scenario Planning
+
+### Sourcing & Supply
+- Supplier Supply
+- Purchase Order Tracking
+- Supplier Confirmations
+- Inbound Planning
+- Supplier Performance
+
+### Inbound Logistics
+- Expected Shipments
+- Advance Shipping Notices
+- Pickup Planning
+- Inbound Shipments
+- Receiving Coordination
+- Inbound Exceptions
+
+### Warehousing & Fulfillment
+- Warehouse Network
+- Fulfillment Planning
+- Fulfillment Orders
+- Picking
+- Packing
+- Dispatch
+- Fulfillment Exceptions
+
+### Transportation
+- Transportation Planning
+- Carrier Management
+- Shipment Management
+- Route Planning
+- Fleet/Driver Integration
+- Freight Management
+- Delivery Tracking
+
+### Last-Mile
+- Delivery Queue
+- Delivery Assignments
+- Out for Delivery
+- Delivery Proof
+- Failed Delivery
+- Reattempts
+- Customer Communication
+
+### Reverse Logistics
+- Returns in Transit
+- Return Pickup
+- Return Receipt
+- Return Inspection
+- Restocking
+- Supplier Returns
+- Disposal
+
+### Control Tower
+- End-to-End Shipment Visibility
+- Exception Management
+- ETA Monitoring
+- SLA Monitoring
+- Supply Chain Risk
+- Network Performance
+
+### Analytics
+- Supply Chain Analytics
+- Logistics Analytics
+- Carrier Analytics
+- Supplier Analytics
+- Warehouse Analytics
+- Delivery Analytics
+- Cost Analytics
+
+### Administration
+- Logistics Policies
+- Service Levels
+- Carrier Rules
+- Route Rules
+- Shipping Methods
+- Reason Codes
+- Workflow Configuration
+- Integration Settings
+
+---
+
+# 7. SUPPLY CHAIN NETWORK
+
+Create a network view showing:
+
+Supplier  
+↓  
+Supplier Warehouse  
+↓  
+Inbound Transportation  
+↓  
+Click Warehouse / Partner Warehouse  
+↓  
+Fulfillment Center / Store / Center  
+↓  
+Outbound Transportation  
+↓  
+Customer / Partner / Destination
+
+Support multiple nodes.
+
+Nodes can include:
+
+- suppliers
+- manufacturers
+- warehouses
+- fulfillment centers
+- dark stores
+- stores
+- organic centers
+- agri centers
+- partner facilities
+- 3PL facilities
+- cross-docks
+- customers
+
+The network must respect ownership.
+
+---
+
+# 8. SUPPLY CHAIN NODE MASTER
+
+Every operational node should have:
+
+- node ID
+- name
+- type
+- owner
+- operator
+- organization
+- business unit
+- location
+- address
+- operating hours
+- capacity
+- services
+- contact
+- status
+- supported inventory
+- supported transportation
+- SLA
+- commercial relationship
+
+Do not create duplicate warehouse records if Inventory & Warehouse already owns them.
+
+Supply Chain should reference the existing warehouse master.
+
+---
+
+# 9. DEMAND PLANNING
+
+Create demand planning capabilities.
+
+Use data from:
+
+- customer orders
+- historical sales
+- seasonal demand
+- promotions
+- product launches
+- inventory
+- stockouts
+- cancellations
+- returns
+- regional demand
+- partner demand where applicable
+
+Support:
+
+- forecast
+- actual
+- forecast variance
+- demand trend
+- demand spikes
+- demand decline
+
+Clearly distinguish:
+
+**Actual**
+
+from
+
+**Forecast**
+
+Never present predictions as confirmed demand.
+
+---
+
+# 10. SUPPLY PLANNING
+
+Convert expected demand into supply requirements.
+
+Example:
+
+Demand Forecast  
+→ Current Inventory  
+→ Reserved Inventory  
+→ Inbound Inventory  
+→ Safety Stock  
+→ Supply Gap  
+→ Replenishment Requirement  
+→ Procurement / Transfer / Partner Supply
+
+Do not automatically purchase inventory unless an authorized automated workflow exists.
+
+---
+
+# 11. SUPPLY REQUIREMENTS
+
+For each SKU/location:
+
+Track:
+
+- forecast demand
+- available inventory
+- reserved inventory
+- inbound inventory
+- safety stock
+- expected demand
+- supply gap
+- recommended quantity
+- supplier lead time
+- warehouse capacity
+- recommended source
+
+Possible sources:
+
+- supplier
+- existing warehouse
+- partner
+- transfer
+- Click-owned inventory
+
+---
+
+# 12. REPLENISHMENT
+
+Integrate with Inventory.
+
+Support:
+
+- reorder point
+- minimum stock
+- maximum stock
+- safety stock
+- lead time
+- supplier availability
+- transfer availability
+- demand forecast
+
+Recommended replenishment:
+
+**Projected Demand + Safety Stock − Available + Inbound**
+
+Use configurable formulas rather than hardcoding one universal formula.
+
+---
+
+# 13. SUPPLIER SUPPLY VISIBILITY
+
+Integrate with Procurement.
+
+Track:
+
+- purchase order
+- supplier confirmation
+- promised quantity
+- promised date
+- actual shipment
+- expected arrival
+- actual arrival
+- shortage
+- overage
+- delay
+- quality issue
+
+Procurement remains the source of truth for purchase orders.
+
+Supply Chain provides operational visibility.
+
+---
+
+# 14. SUPPLIER LEAD TIME
+
+Track supplier performance by:
+
+- average lead time
+- promised lead time
+- actual lead time
+- variability
+- late deliveries
+- partial deliveries
+- rejected quantities
+- quality issues
+
+Use this data in planning.
+
+---
+
+# 15. INBOUND SUPPLY CHAIN
+
+Create complete inbound visibility.
+
+### Flow
+
+Supplier  
+→ Shipment Preparation  
+→ Pickup  
+→ In Transit  
+→ Arrival  
+→ Receiving  
+→ Inspection  
+→ Put-Away  
+→ Inventory Available
+
+Integrate with:
+
+- Procurement
+- Inventory
+- Finance
+- Supplier Management
+
+---
+
+# 16. ADVANCE SHIPPING NOTICE
+
+Support ASN where applicable.
+
+Supplier can communicate:
+
+- shipment number
+- PO
+- expected arrival
+- products
+- quantities
+- batch
+- serial
+- package count
+- carrier
+- tracking
+- estimated arrival
+
+This should improve warehouse preparation.
+
+---
+
+# 17. INBOUND EXCEPTIONS
+
+Track:
+
+- late shipment
+- missing shipment
+- incorrect quantity
+- damaged goods
+- wrong SKU
+- missing documentation
+- temperature violation
+- unexpected arrival
+- duplicate shipment
+
+Create an Exception record rather than silently changing data.
+
+---
+
+# 18. TRANSPORTATION MANAGEMENT
+
+Create transportation planning.
+
+Support:
+
+- shipment creation
+- transport mode
+- carrier
+- vehicle
+- driver
+- route
+- pickup
+- delivery
+- tracking
+- ETA
+- cost
+- status
+
+Transport modes:
+
+- bike
+- two-wheeler
+- three-wheeler
+- van
+- truck
+- rail
+- air
+- sea
+- partner logistics
+- other configurable modes
+
+Do not hardcode these unnecessarily.
+
+---
+
+# 19. CARRIER MANAGEMENT
+
+Create carrier profiles.
+
+Track:
+
+- carrier ID
+- company
+- contact
+- service areas
+- transport modes
+- pricing
+- SLA
+- capacity
+- performance
+- insurance/document status where relevant
+- compliance
+- active/inactive
+
+Do not confuse carriers with suppliers or Click partners.
+
+A company may have multiple relationships, but the relationship must be explicitly defined.
+
+---
+
+# 20. SHIPMENT MANAGEMENT
+
+Each shipment must have:
+
+- shipment ID
+- reference
+- source
+- destination
+- owner
+- carrier
+- shipment type
+- package count
+- weight
+- dimensions
+- value where applicable
+- contents
+- tracking
+- pickup time
+- ETA
+- actual delivery
+- cost
+- status
+
+Shipment statuses:
+
+- Draft
+- Planned
+- Ready
+- Pickup Assigned
+- Picked Up
+- In Transit
+- At Hub
+- Out for Delivery
+- Delivered
+- Failed
+- Cancelled
+- Returned
+- Lost
+- Damaged
+- Exception
+
+---
+
+# 21. SHIPMENT OWNERSHIP
+
+Clearly distinguish:
+
+**Goods Owner**
+
+from
+
+**Shipment Operator**
+
+from
+
+**Carrier**
+
+from
+
+**Customer**
+
+from
+
+**Click**
+
+For example:
+
+Partner owns product.
+
+Click facilitates order.
+
+Third-party carrier transports it.
+
+Click should not automatically become owner of the goods.
+
+---
+
+# 22. ROUTE PLANNING
+
+Support:
+
+- route creation
+- stop sequence
+- pickup stops
+- delivery stops
+- estimated distance
+- estimated time
+- capacity
+- route status
+- driver assignment
+- vehicle assignment
+
+Future readiness for route optimization.
+
+Do not build fake map intelligence if no real map service is connected.
+
+---
+
+# 23. LAST-MILE DELIVERY
+
+Support:
+
+Order  
+→ Fulfillment  
+→ Dispatch  
+→ Delivery Assignment  
+→ Out for Delivery  
+→ Customer Contact  
+→ Delivery  
+→ Proof of Delivery
+
+Track:
+
+- rider/driver
+- vehicle
+- route
+- ETA
+- delivery attempt
+- customer contact
+- OTP where applicable
+- signature where applicable
+- photo proof where applicable
+- delivery status
+- failure reason
+
+Do not duplicate customer order data.
+
+---
+
+# 24. DELIVERY PROOF
+
+Support configurable proof methods:
+
+- OTP
+- signature
+- photo
+- geolocation where legally and technically appropriate
+- timestamp
+- recipient name
+- delivery notes
+
+Store proof through the centralized document/media system.
+
+---
+
+# 25. FAILED DELIVERY
+
+Create structured reasons:
+
+- customer unavailable
+- wrong address
+- customer refused
+- damaged package
+- vehicle issue
+- weather/disruption
+- carrier issue
+- operational issue
+- payment issue where applicable
+- other approved reason
+
+Then workflow:
+
+Failed Delivery  
+→ Customer Communication  
+→ Reattempt / Return / Cancellation
+
+---
+
+# 26. DELIVERY REATTEMPTS
+
+Support:
+
+- reattempt scheduling
+- new route
+- new driver
+- customer instructions
+- additional cost
+- reason
+- approval where required
+
+Do not create duplicate orders.
+
+---
+
+# 27. DELIVERY SLA
+
+Track:
+
+- promised delivery time
+- expected delivery
+- actual delivery
+- SLA status
+- delay duration
+- delay reason
+- responsible party
+
+SLA reporting must distinguish:
+
+- Click delay
+- partner delay
+- carrier delay
+- warehouse delay
+- supplier delay
+- customer-caused delay
+- external disruption
+
+Do not automatically blame one party.
+
+---
+
+# 28. ETA MANAGEMENT
+
+Support:
+
+- initial ETA
+- updated ETA
+- actual arrival
+- ETA variance
+
+AI may estimate ETA, but clearly mark predicted ETA.
+
+Never present an AI prediction as confirmed.
+
+---
+
+# 29. COST MANAGEMENT
+
+Track logistics costs such as:
+
+- transportation
+- delivery
+- fuel
+- carrier charges
+- warehouse handling
+- packaging
+- return transportation
+- failed delivery
+- storage
+- expedited shipment
+- cross-docking
+- other approved logistics costs
+
+Finance remains the source of truth for accounting.
+
+Supply Chain provides operational cost data.
+
+---
+
+# 30. FREIGHT / SHIPPING CHARGES
+
+Support:
+
+- carrier rate
+- distance-based rates
+- weight-based rates
+- package-based rates
+- zone pricing
+- fixed rates
+- negotiated contracts
+- surge/exception pricing
+
+Do not hardcode pricing logic.
+
+Make rules configurable.
+
+---
+
+# 31. LOGISTICS PROCUREMENT INTEGRATION
+
+When logistics services are purchased from a carrier:
+
+Procurement  
+→ Contract / Rate Agreement  
+→ Purchase Order where applicable  
+→ Service Receipt  
+→ Invoice  
+→ Finance
+
+Supply Chain should consume the operational service data.
+
+Do not create a duplicate procurement system.
+
+---
+
+# 32. INVENTORY INTEGRATION
+
+Supply Chain must integrate with Module 6.
+
+### Inbound
+
+Supplier  
+→ Transportation  
+→ Warehouse  
+→ Receiving  
+→ Inventory
+
+### Outbound
+
+Inventory  
+→ Allocation  
+→ Picking  
+→ Packing  
+→ Shipment  
+→ Delivery
+
+### Transfer
+
+Warehouse A  
+→ Shipment  
+→ In Transit  
+→ Warehouse B  
+→ Receipt  
+→ Inventory
+
+Inventory remains the source of truth for physical stock.
+
+---
+
+# 33. ORDER INTEGRATION
+
+Integrate with Click's central order system.
+
+Do not duplicate orders.
+
+Supply Chain receives operational fulfillment requirements from the order system.
+
+Order:
+
+Customer Order  
+→ Fulfillment Requirement  
+→ Inventory Allocation  
+→ Warehouse Fulfillment  
+→ Shipment  
+→ Delivery  
+→ Completion
+
+---
+
+# 34. PARTNER LOGISTICS
+
+Support partner logistics models.
+
+Examples:
+
+- restaurant delivery partner
+- merchant delivery
+- partner courier
+- external logistics provider
+- Click driver/partner network
+- third-party fulfillment
+
+Track:
+
+- responsible party
+- commercial model
+- SLA
+- cost
+- commission/fee
+- settlement relationship
+
+---
+
+# 35. 3PL MANAGEMENT
+
+Create readiness for third-party logistics.
+
+Track:
+
+- 3PL provider
+- warehouse
+- services
+- inventory owner
+- fulfillment responsibility
+- rates
+- SLA
+- performance
+- invoices
+- contracts
+- exceptions
+
+Do not treat 3PL inventory as Click-owned unless the commercial relationship explicitly says so.
+
+---
+
+# 36. CROSS-DOCKING
+
+Support cross-docking.
+
+Example:
+
+Inbound Shipment  
+→ Receiving  
+→ Sorting  
+→ Outbound Shipment
+
+without long-term storage.
+
+Track:
+
+- inbound reference
+- outbound reference
+- quantity
+- package
+- destination
+- responsible operator
+- timestamps
+
+---
+
+# 37. CONSOLIDATION / SPLIT SHIPMENTS
+
+Support:
+
+### Consolidation
+
+Multiple orders  
+→ One shipment
+
+### Split Shipment
+
+One order  
+→ Multiple fulfillment locations  
+→ Multiple shipments
+
+Customer-facing order status must remain connected to the central order system.
+
+---
+
+# 38. MULTI-STOP ROUTES
+
+Support routes with multiple:
+
+- pickups
+- deliveries
+- hubs
+- returns
+
+Track:
+
+- stop sequence
+- arrival
+- departure
+- delay
+- completion
+
+---
+
+# 39. HUB MANAGEMENT
+
+Support logistics hubs.
+
+Track:
+
+- inbound
+- outbound
+- sorting
+- transfer
+- holding
+- capacity
+- processing time
+- exceptions
+
+Hubs may be:
+
+- Click-operated
+- partner-operated
+- 3PL-operated
+
+---
+
+# 40. REVERSE LOGISTICS
+
+Create a complete reverse logistics system.
+
+### Flow
+
+Customer Return  
+→ Return Authorization  
+→ Pickup  
+→ In Transit  
+→ Return Facility  
+→ Inspection  
+→ Decision  
+→ Restock / Repair / Quarantine / Supplier Return / Disposal
+
+Integrate with:
+
+- Orders
+- Inventory
+- Finance
+- Partner Management
+
+---
+
+# 41. RETURNS OWNERSHIP
+
+For every return determine:
+
+- who sold the item
+- who owns the item
+- who picks it up
+- who receives it
+- who pays return transportation
+- who receives refund responsibility
+- who bears loss/damage
+
+This is especially important for marketplace transactions.
+
+---
+
+# 42. COLD CHAIN / SPECIAL HANDLING
+
+Create configurable special handling requirements.
+
+Examples:
+
+- temperature controlled
+- fragile
+- perishable
+- frozen
+- chilled
+- hazardous where legally applicable
+- high-value
+- security-sensitive
+- medical/pharmaceutical where legally applicable
+
+Do not hardcode legal requirements.
+
+Allow category-specific compliance rules.
+
+---
+
+# 43. TEMPERATURE / SENSOR READINESS
+
+Prepare architecture for future integrations with:
+
+- temperature sensors
+- GPS
+- IoT
+- cold-chain monitoring
+
+Track:
+
+- threshold
+- reading
+- timestamp
+- shipment
+- location
+- exception
+
+Do not invent sensor readings when no sensor exists.
+
+---
+
+# 44. SUPPLY CHAIN EXCEPTION CENTER
+
+Create a centralized Exception Center.
+
+Examples:
+
+- supplier late
+- PO overdue
+- inbound delayed
+- shipment delayed
+- warehouse bottleneck
+- carrier failure
+- failed delivery
+- stockout risk
+- inventory mismatch
+- damaged shipment
+- lost shipment
+- missing tracking
+- incorrect ETA
+- SLA breach
+- return delay
+
+Every exception should have:
+
+- severity
+- owner
+- status
+- source
+- detected time
+- due time
+- resolution
+- notes
+- audit trail
+
+---
+
+# 45. CONTROL TOWER
+
+Build an enterprise Supply Chain Control Tower.
+
+This should provide:
+
+### Visibility
+
+What is happening now?
+
+### Exceptions
+
+What requires attention?
+
+### Prediction
+
+What may go wrong?
+
+### Action
+
+What can the authorized user do?
+
+### Impact
+
+What customers, inventory, partners, revenue or cost could be affected?
+
+Provide drill-down from:
+
+**Global → Region → Business Unit → Warehouse → Shipment → Order → Item**
+
+---
+
+# 46. SUPPLY CHAIN RISK
+
+Track risk categories:
+
+- supplier concentration
+- supplier dependency
+- long lead time
+- transportation dependency
+- warehouse capacity
+- stockout
+- geopolitical/external disruption where relevant
+- weather disruption
+- carrier dependency
+- single-source supply
+- demand volatility
+- quality failure
+- inventory aging
+
+Risk records should support:
+
+- probability
+- impact
+- severity
+- owner
+- mitigation
+- status
+
+---
+
+# 47. SCENARIO PLANNING
+
+Support what-if planning.
+
+Examples:
+
+> What happens if demand increases 30%?
+
+> What happens if Supplier A is unavailable?
+
+> What happens if Warehouse A reaches 90% capacity?
+
+> What happens if delivery cost increases?
+
+> What happens if a carrier fails?
+
+Show:
+
+- expected shortage
+- capacity impact
+- cost impact
+- alternative sources
+- recommended actions
+
+Clearly label scenarios as simulations.
+
+---
+
+# 48. SUPPLY CHAIN ANALYTICS
+
+Create serious analytics.
+
+### Supplier
+
+- lead time
+- reliability
+- fill rate
+- quality
+- delays
+
+### Warehouse
+
+- throughput
+- utilization
+- processing time
+- bottlenecks
+
+### Carrier
+
+- pickup performance
+- delivery SLA
+- cost
+- failure rate
+
+### Delivery
+
+- on-time rate
+- average delivery time
+- failed delivery
+- reattempt rate
+
+### Inventory
+
+- stockout
+- turnover
+- aging
+- excess
+
+### Network
+
+- total supply cost
+- lead time
+- node performance
+- route performance
+- network bottlenecks
+
+---
+
+# 49. KEY SUPPLY CHAIN KPIs
+
+Include:
+
+- On-Time In-Full (OTIF)
+- supplier on-time rate
+- supplier fill rate
+- order cycle time
+- procurement lead time
+- inbound lead time
+- warehouse processing time
+- fulfillment time
+- delivery time
+- delivery success rate
+- return rate
+- failed delivery rate
+- inventory turnover
+- stockout rate
+- logistics cost per order
+- logistics cost per shipment
+- cost per km where applicable
+- average ETA variance
+- SLA breach rate
+- perfect order rate
+
+Metrics must have clearly defined formulas.
+
+Do not show misleading metrics.
+
+---
+
+# 50. AI SUPPLY CHAIN ASSISTANT
+
+Use the shared Click AI system.
+
+AI can help with:
+
+- demand forecasting
+- supply shortage prediction
+- supplier delay prediction
+- carrier performance analysis
+- route suggestions
+- inventory transfer recommendations
+- ETA estimation
+- exception prioritization
+- cost anomaly detection
+- network bottleneck detection
+- risk analysis
+- scenario analysis
+- supply chain summaries
+
+Example questions:
+
+> “Which shipments are most likely to miss their SLA today?”
+
+> “Which suppliers caused the most delays this month?”
+
+> “Which warehouse should receive the next replenishment?”
+
+> “What are the biggest supply chain risks right now?”
+
+> “Which carrier is most cost-effective for this route?”
+
+AI must respect permissions.
+
+AI must not independently:
+
+- approve purchases
+- select suppliers
+- change carrier contracts
+- change inventory ownership
+- approve refunds
+- alter financial records
+- modify shipments
+- override safety/compliance controls
+
+unless an explicitly authorized workflow exists.
+
+---
+
+# 51. NOTIFICATIONS
+
+Reuse the central notification system.
+
+Notify relevant users about:
+
+- supplier delays
+- inbound delays
+- shipment delays
+- ETA changes
+- SLA breaches
+- failed deliveries
+- returns
+- warehouse capacity
+- stockout risks
+- critical exceptions
+- route disruptions
+- approval requests
+
+Notifications must respect permissions and organizational scope.
+
+---
+
+# 52. DOCUMENTS
+
+Use the centralized document system.
+
+Attach:
+
+- shipment documents
+- delivery proofs
+- carrier documents
+- bills of lading where applicable
+- packing lists
+- ASN
+- inspection documents
+- return documents
+- damage reports
+- contracts
+- freight invoices
+
+Do not create duplicate document storage.
+
+---
+
+# 53. SEARCH
+
+Use Global Search.
+
+Search by:
+
+- shipment ID
+- tracking number
+- order
+- PO
+- SKU
+- supplier
+- carrier
+- warehouse
+- customer
+- partner
+- route
+- vehicle
+- driver
+- return
+
+Search must enforce permissions.
+
+---
+
+# 54. PERMISSIONS
+
+Use the centralized Identity & Access module.
+
+Example roles:
+
+- Supply Chain Director
+- Supply Chain Manager
+- Planner
+- Logistics Manager
+- Warehouse Manager
+- Transport Manager
+- Dispatcher
+- Carrier Manager
+- Fulfillment Manager
+- Delivery Operations Manager
+- Returns Manager
+- Supply Chain Analyst
+- Executive
+
+Permissions:
+
+- View
+- Create
+- Edit
+- Plan
+- Assign
+- Dispatch
+- Confirm
+- Cancel
+- Approve
+- Manage
+- Configure
+- Export
+
+Scope:
+
+- organization
+- business unit
+- region
+- warehouse
+- hub
+- route
+- carrier
+- assigned shipments
+
+---
+
+# 55. SEGREGATION OF DUTIES
+
+Implement controls such as:
+
+- planner ≠ final shipment approver where required
+- carrier administrator ≠ carrier payment approver
+- delivery operator ≠ settlement approver
+- return inspector ≠ refund approver where separation is required
+- logistics user ≠ financial approver
+
+Use the central Identity & Permissions system.
+
+---
+
+# 56. FINANCE INTEGRATION
+
+Finance remains the source of truth for accounting.
+
+Supply Chain sends relevant operational information for:
+
+- freight costs
+- carrier charges
+- logistics service invoices
+- inventory movement impacts
+- returns
+- write-offs
+- shipping charges
+- cost allocation
+
+Finance owns:
+
+- accounting
+- AP
+- payments
+- GL
+- financial posting
+- reconciliation
+
+Do not create another accounting system inside Supply Chain.
+
+---
+
+# 57. PROCUREMENT INTEGRATION
+
+Procurement owns:
+
+- purchase requests
+- sourcing
+- supplier selection
+- purchase orders
+- procurement contracts
+
+Supply Chain owns:
+
+- supply visibility
+- shipment planning
+- inbound logistics
+- delivery monitoring
+- logistics execution
+
+Connect the two rather than duplicating them.
+
+---
+
+# 58. INVENTORY INTEGRATION
+
+Inventory owns:
+
+- stock quantity
+- stock location
+- inventory movement
+- warehouse stock
+- receiving
+- picking
+- packing
+
+Supply Chain owns:
+
+- movement planning
+- shipment orchestration
+- transportation
+- delivery
+- logistics exceptions
+
+---
+
+# 59. PARTNER MANAGEMENT INTEGRATION
+
+Partner Management owns the relationship.
+
+Supply Chain tracks:
+
+- partner fulfillment
+- logistics responsibility
+- partner SLA
+- partner shipment status
+- partner performance
+
+Do not recreate partner profiles.
+
+---
+
+# 60. CUSTOMER EXPERIENCE INTEGRATION
+
+Customer-facing status should come from the central order/fulfillment system.
+
+Supply Chain should provide operational events such as:
+
+- order packed
+- shipment dispatched
+- pickup completed
+- in transit
+- out for delivery
+- delivered
+- failed
+- return initiated
+
+Do not create a competing customer order timeline.
+
+---
+
+# 61. API / EVENT ARCHITECTURE
+
+Prepare reusable APIs/events.
+
+Examples:
+
+- SupplyRequirementCreated
+- PurchaseOrderConfirmed
+- InboundShipmentCreated
+- ShipmentPickedUp
+- ShipmentInTransit
+- ShipmentArrived
+- ShipmentDelayed
+- ShipmentDispatched
+- DeliveryAssigned
+- OutForDelivery
+- DeliveryCompleted
+- DeliveryFailed
+- ReturnCreated
+- ReturnPickedUp
+- ReturnReceived
+- SupplyChainExceptionCreated
+- SLA Breached
+
+Use consistent event IDs and idempotency.
+
+Do not create duplicate events during retries.
+
+---
+
+# 62. INTEGRATION WITH CUSTOMER APP
+
+The Customer App may consume:
+
+- shipment status
+- ETA
+- delivery tracking
+- delivery instructions
+- return tracking
+- notifications
+
+The Business OS remains the operational control layer.
+
+Do not expose sensitive internal information to customers.
+
+---
+
+# 63. INTEGRATION WITH PARTNER APP
+
+Partners may receive:
+
+- pickup requests
+- shipment tasks
+- delivery tasks
+- status updates
+- fulfillment instructions
+- return requests
+- SLA information
+- operational alerts
+
+Partner permissions must be restricted to their own business and authorized operations.
+
+---
+
+# 64. MOBILE OPERATIONS
+
+Create a focused operational experience for authorized logistics users.
+
+Actions should include:
+
+- scan shipment
+- confirm pickup
+- update status
+- scan package
+- confirm delivery
+- capture proof
+- report damage
+- report delay
+- initiate return
+- update exception
+
+Do not force drivers/field workers to use the complete Business OS desktop interface.
+
+---
+
+# 65. BARCODE / QR / SCANNING
+
+Prepare for:
+
+- shipment barcode
+- package barcode
+- QR code
+- warehouse location scan
+- pickup scan
+- delivery scan
+- return scan
+
+Ensure scanning actions are idempotent and cannot accidentally duplicate movement events.
+
+---
+
+# 66. ROUTE OPTIMIZATION READINESS
+
+Prepare for future optimization using:
+
+- distance
+- traffic
+- delivery windows
+- vehicle capacity
+- driver availability
+- package dimensions
+- priority
+- service level
+
+Do not claim live traffic or routing intelligence unless a real integration is connected.
+
+---
+
+# 67. FLEET INTEGRATION
+
+If Click operates or manages its own fleet, support:
+
+- vehicle
+- registration
+- type
+- capacity
+- status
+- driver assignment
+- maintenance integration
+- fuel
+- insurance/compliance documents where applicable
+
+Do not assume every driver is a Click employee.
+
+A driver may be:
+
+- employee
+- contractor
+- partner
+- third-party carrier worker
+
+Identity and employment status must remain controlled by the appropriate systems.
+
+---
+
+# 68. DRIVER / CARRIER PERFORMANCE
+
+Track:
+
+- completed deliveries
+- on-time delivery
+- failed delivery
+- reattempts
+- customer complaints
+- damage
+- route efficiency
+- cost
+- SLA
+
+Do not automatically punish or classify individuals based solely on AI predictions.
+
+Use verified operational data and configurable business rules.
+
+---
+
+# 69. CAPACITY PLANNING
+
+Track:
+
+- warehouse capacity
+- transport capacity
+- vehicle capacity
+- carrier capacity
+- labor capacity
+- expected demand
+
+Warn when:
+
+- capacity is insufficient
+- utilization is too high
+- demand exceeds planned supply
+
+---
+
+# 70. BUSINESS CONTINUITY
+
+Prepare for:
+
+- carrier outage
+- warehouse outage
+- API failure
+- network failure
+- route disruption
+- supplier failure
+- demand spike
+- logistics partner failure
+
+Support alternative:
+
+- warehouse
+- supplier
+- carrier
+- route
+- fulfillment location
+
+where business rules permit.
+
+---
+
+# 71. SUPPLY CHAIN MASTER DATA
+
+Create controlled administration for:
+
+- supply nodes
+- carriers
+- transport modes
+- shipping methods
+- service levels
+- routes
+- zones
+- delivery regions
+- reason codes
+- SLA rules
+- cost rules
+- exception categories
+
+Changes must be permission-controlled and audited.
+
+---
+
+# 72. AUDIT
+
+Audit:
+
+- shipment creation
+- carrier assignment
+- route changes
+- delivery status
+- ETA changes
+- exception resolution
+- cost changes
+- SLA changes
+- return decisions
+- ownership changes
+- manual overrides
+
+Audit should capture:
+
+- who
+- what
+- when
+- before
+- after
+- reason
+- source
+- related document
+
+---
+
+# 73. SECURITY
+
+Implement:
+
+- backend authorization
+- role-based access
+- organization isolation
+- business-unit isolation
+- warehouse scope
+- carrier scope
+- partner scope
+- secure APIs
+- input validation
+- audit logging
+- rate limiting
+- secure documents
+- protected customer information
+
+Do not rely on frontend visibility alone.
+
+---
+
+# 74. DATA MODEL / CORE ENTITIES
+
+Create or reuse appropriate entities such as:
+
+- Supply Plan
+- Demand Forecast
+- Supply Requirement
+- Replenishment Plan
+- Supply Node
+- Inbound Shipment
+- ASN
+- Shipment
+- Shipment Line
+- Package
+- Carrier
+- Transport Method
+- Route
+- Route Stop
+- Vehicle
+- Driver/Operator Reference
+- Delivery Task
+- Delivery Attempt
+- Proof of Delivery
+- Logistics Cost
+- SLA
+- Logistics Exception
+- Return Shipment
+- Reverse Logistics Task
+- Capacity Plan
+- Supply Risk
+- Scenario Plan
+
+Do not duplicate entities already owned by:
+
+- Procurement
+- Inventory
+- Orders
+- Partner Management
+- Finance
+- Identity
+
+---
+
+# 75. SOURCE-OF-TRUTH BOUNDARIES
+
+Maintain these boundaries.
+
+### Identity & Access
+Users, authentication, roles, permissions.
+
+### People & HR
+Employees and employment lifecycle.
+
+### Procurement
+Purchase requests, sourcing, suppliers in purchasing context, purchase orders.
+
+### Inventory & Warehouse
+Physical stock, locations, warehouse inventory movements.
+
+### Supply Chain & Logistics
+Planning, movement orchestration, transportation, shipment execution, delivery operations and logistics exceptions.
+
+### Orders
+Customer orders and order lifecycle.
+
+### Partner Management
+Partner relationship and commercial relationship.
+
+### Finance
+Accounting, AP, payments, GL, financial postings.
+
+### Documents
+Central document storage.
+
+Never create competing sources of truth.
+
+---
+
+# 76. REPORTS
+
+Include:
+
+### Supply Chain
+
+- Supply Chain Health
+- Demand vs Supply
+- Supply Gap
+- Supplier Reliability
+- Supply Risk
+- Lead Time
+- Supply Cost
+
+### Logistics
+
+- Shipment Summary
+- Shipment Aging
+- Delivery Performance
+- Carrier Performance
+- Route Performance
+- Failed Delivery
+- Return Logistics
+- Logistics Cost
+
+### Warehouse
+
+- Inbound Performance
+- Fulfillment Performance
+- Warehouse Bottlenecks
+- Capacity
+
+### Customer
+
+- On-Time Delivery
+- Delivery SLA
+- Failed Delivery
+- Reattempt
+- Return Time
+
+### Executive
+
+- Network Health
+- Total Logistics Cost
+- Supply Risk
+- Critical Exceptions
+- Service Level
+- Operational Trends
+
+All reports need:
+
+- filters
+- drill-down
+- date range
+- organization
+- business unit
+- region
+- warehouse
+- carrier
+- partner
+- export permissions
+
+---
+
+# 77. DASHBOARD CUSTOMIZATION
+
+Allow authorized users to customize:
+
+- widgets
+- saved views
+- filters
+- default region
+- default warehouse
+- favorite reports
+
+Do not allow dashboard customization to bypass permission controls.
+
+---
+
+# 78. EMPTY / LOADING / ERROR STATES
+
+Every page must have:
+
+- loading state
+- empty state
+- error state
+- permission denied
+- no search results
+- synchronization failure
+- unavailable integration state
+
+Never leave dead/blank pages.
+
+---
+
+# 79. PERFORMANCE
+
+Design for large-scale data.
+
+Use:
+
+- server-side pagination
+- indexed queries
+- filtering
+- aggregation
+- lazy loading
+- virtualized tables where useful
+- asynchronous processing
+- background jobs
+- caching where appropriate
+
+Do not load every shipment into the browser.
+
+Architecture must be able to scale to millions of shipment and tracking events.
+
+---
+
+# 80. TESTING
+
+Test complete workflows.
+
+### Supply
+
+Demand  
+→ Supply Requirement  
+→ Procurement  
+→ Supplier  
+→ Inbound Shipment  
+→ Warehouse
+
+### Outbound
+
+Order  
+→ Inventory  
+→ Fulfillment  
+→ Shipment  
+→ Carrier  
+→ Delivery
+
+### Returns
+
+Customer Return  
+→ Pickup  
+→ Return Shipment  
+→ Warehouse  
+→ Inspection  
+→ Inventory/Finance
+
+### Transfer
+
+Warehouse A  
+→ Transfer  
+→ Carrier  
+→ In Transit  
+→ Warehouse B  
+→ Receipt
+
+### Exceptions
+
+Supplier Delay  
+→ Exception  
+→ Owner  
+→ Action  
+→ Resolution  
+→ Audit
+
+---
+
+# 81. SECURITY TESTING
+
+Attempt:
+
+- unauthorized shipment access
+- unauthorized carrier modification
+- unauthorized route changes
+- unauthorized delivery confirmation
+- fake delivery status through API
+- unauthorized cost modification
+- unauthorized partner shipment access
+- unauthorized customer data access
+- bypassing approval
+- duplicate shipment events
+- duplicate delivery confirmations
+
+All must be properly controlled.
+
+---
+
+# 82. DATA INTEGRITY TESTING
+
+Test:
+
+- duplicate shipment creation
+- duplicate tracking events
+- duplicate delivery confirmation
+- shipment without owner
+- shipment without destination
+- invalid carrier
+- invalid warehouse
+- negative quantities
+- incorrect package quantities
+- partial delivery
+- split shipment
+- failed delivery
+- return during active delivery
+- retry after network failure
+- simultaneous status updates
+
+---
+
+# 83. FINAL ARCHITECTURE
+
+The final ecosystem should work approximately as:
+
+**Demand / Customer Orders**
+
+↓  
+
+**Supply Planning**
+
+↓
+
+**Procurement**
+
+↓
+
+**Supplier**
+
+↓
+
+**Inbound Logistics**
+
+↓
+
+**Warehouse / Inventory**
+
+↓
+
+**Fulfillment**
+
+↓
+
+**Transportation**
+
+↓
+
+**Last-Mile Delivery**
+
+↓
+
+**Customer / Partner**
+
+↓
+
+**Returns / Reverse Logistics**
+
+↓
+
+**Inventory / Finance / Settlement**
+
+with the **Supply Chain & Logistics module orchestrating visibility and operational movement**, while each specialized module remains the source of truth for its own domain.
+
+---
+
+# 84. CRITICAL BUSINESS RULE
+
+Never assume:
+
+**Transaction = Click-owned goods**
+
+Never assume:
+
+**Partner = Supplier**
+
+Never assume:
+
+**Driver = Click employee**
+
+Never assume:
+
+**Carrier = Click partner**
+
+Never assume:
+
+**Warehouse = Click-owned**
+
+Every relationship must be explicitly represented.
+
+Examples:
+
+**Customer → Click → Restaurant**
+
+may mean:
+
+Click is mediator.
+
+Another transaction:
+
+**Customer → Click-owned inventory → Click fulfillment**
+
+means Click is supplier/operator.
+
+Another:
+
+**Customer → Partner → Partner fulfillment → Third-party carrier**
+
+means Click is facilitating and coordinating.
+
+The system must support all models without corrupting financial, inventory, logistics or reporting data.
+
+---
+
+# 85. FINAL QUALITY CHECK
+
+Before declaring Module 7 complete:
+
+- Inspect existing architecture again.
+- Confirm no duplicate authentication.
+- Confirm no duplicate users.
+- Confirm no duplicate roles/permissions.
+- Confirm no duplicate warehouses.
+- Confirm no duplicate inventory.
+- Confirm no duplicate products.
+- Confirm no duplicate orders.
+- Confirm no duplicate suppliers.
+- Confirm no duplicate partner records.
+- Confirm no duplicate Finance system.
+- Confirm Procurement integration.
+- Confirm Inventory integration.
+- Confirm Orders integration.
+- Confirm Partner Management integration.
+- Confirm Finance integration.
+- Confirm centralized notifications.
+- Confirm centralized audit.
+- Confirm centralized search.
+- Confirm centralized documents.
+- Confirm centralized workflow/approval system.
+- Confirm Click-owned vs partner-owned vs marketplace transactions.
+- Confirm shipment ownership and operator are separately represented.
+- Confirm backend authorization.
+- Confirm API security.
+- Confirm idempotency.
+- Confirm exception handling.
+- Confirm SLA tracking.
+- Confirm warehouse and carrier scope permissions.
+- Confirm responsive operation.
+- Confirm mobile logistics workflows.
+- Confirm loading/error/empty states.
+- Confirm large-data performance.
+- Confirm no fake integrations or fake live tracking.
+- Confirm no dead buttons/pages/routes.
+- Confirm existing Business OS modules still work.
+- Run end-to-end testing across Procurement → Inventory → Supply Chain → Delivery → Finance.
+
+Do not mark the module complete until the complete operational flow works correctly.

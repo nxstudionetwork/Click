@@ -41,9 +41,19 @@ TRANSITIONS: dict[str, set[str]] = {
 # --- lookup ---------------------------------------------------------------
 
 def owned_partner(user, *, for_update: bool = False) -> Partner | None:
-    qs = Partner.objects.select_related("partner_type", "category", "profile").filter(
-        memberships__user=user, memberships__role=PartnerMembership.Role.OWNER, memberships__is_active=True,
-    )
+    """The business this user runs. A manager / staff member gets their business only on routes that admit them
+    (apps.partners.team.member_route); everywhere else this stays owner-only."""
+    from .team import admitted_member
+
+    member = admitted_member()
+    if member is not None and member.user_id == getattr(user, "pk", None):
+        qs = Partner.objects.select_related("partner_type", "category", "profile").filter(
+            pk=member.partner_id, memberships__user=user, memberships__is_active=True,
+        )
+    else:
+        qs = Partner.objects.select_related("partner_type", "category", "profile").filter(
+            memberships__user=user, memberships__role=PartnerMembership.Role.OWNER, memberships__is_active=True,
+        )
     if for_update:
         qs = qs.select_for_update(of=("self",))
     return qs.first()
@@ -52,12 +62,32 @@ def owned_partner(user, *, for_update: bool = False) -> Partner | None:
 def require_owned_partner(user, *, for_update: bool = False) -> Partner:
     partner = owned_partner(user, for_update=for_update)
     if partner is None:
+        if PartnerMembership.objects.filter(user=user, is_active=True).exclude(role=PartnerMembership.Role.OWNER).exists():
+            raise DomainError("Only the business owner can open this.", code="role_not_allowed", status_code=403)
         raise DomainError("Choose what you provide through Click first.", code="partner_not_found", status_code=404)
     return partner
 
 
 def configuration_for(category: PartnerCategory) -> dict:
     return resolve_configuration(category.partner_type.configuration, category.configuration)
+
+
+def capabilities_of(partner: Partner) -> list[dict]:
+    """The capabilities this partner has: Click's explicit grant, or the category defaults when none was set."""
+    available = configuration_for(partner.category)["capabilities"]
+    granted = set(partner.capabilities) if partner.capabilities is not None else {c["key"] for c in available if c["default"]}
+    return [{"key": c["key"], "label": c["label"]} for c in available if c["key"] in granted]
+
+
+def has_capability(partner: Partner, key: str) -> bool:
+    return any(c["key"] == key for c in capabilities_of(partner))
+
+
+def capability_filter(key: str, prefix: str = ""):
+    """Queryset filter for partners holding `key` (default grant or explicit), for matching and routing."""
+    from django.db.models import Q
+
+    return Q(**{f"{prefix}capabilities__isnull": True}) | Q(**{f"{prefix}capabilities__contains": [key]})
 
 
 def primary_address(partner: Partner) -> PartnerAddress | None:
@@ -88,9 +118,13 @@ def _ensure_draft(partner: Partner) -> None:
 def transition(partner: Partner, to_status: str, *, actor=None, note: str = "") -> None:
     if to_status not in TRANSITIONS.get(partner.status, set()):
         raise ConflictError(f"A partner cannot move from {partner.status} to {to_status}.", code="invalid_status_transition")
+    from .listing import on_status_changed
+
+    old_status = partner.status
     PartnerStatusEvent.objects.create(partner=partner, from_status=partner.status, to_status=to_status, actor=actor, note=note)
     partner.status = to_status
     partner.save(update_fields=["status", "updated_at"])
+    on_status_changed(partner, old_status, to_status)  # suspension takes their listings off the Customer App
     audit.info("partner.status", extra={"partner": partner.partner_code or str(partner.pk), "to": to_status})
 
 
@@ -104,6 +138,9 @@ def choose_category(user, type_slug: str, category_slug: str) -> Partner:
     )
     if category is None:
         raise DomainError("Choose a partner category from the list.", code="invalid_category")
+    if PartnerMembership.objects.filter(user=user, is_active=True).exclude(role=PartnerMembership.Role.OWNER).exists():
+        raise ConflictError("This number is part of another business’s team. Use a different number to start your own.",
+                            code="team_member")
 
     with transaction.atomic():
         # Serialise onboarding per user so retries/double taps can't create two partners.
@@ -210,3 +247,7 @@ def review_verification(partner: Partner, *, approve: bool, reviewer, note: str 
         verification.reviewer_note = note
         verification.save()
         transition(partner, S.VERIFIED if approve else S.REJECTED, actor=reviewer, note=note or "Verification reviewed")
+        if approve:
+            from .listing import connect
+
+            connect(partner)  # the customer-facing listing the partner manages from now on (starts hidden)

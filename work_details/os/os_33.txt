@@ -1,0 +1,2893 @@
+# BUSINESS OS — CLICK SERVICES
+## Complete Enterprise Service Management & Service Marketplace Module
+
+Build the **Click Services** module inside Click Business OS as a complete, production-ready enterprise service management and service marketplace operating layer.
+
+This must NOT be a simple service list, service catalog page, booking page, or provider directory.
+
+It must support Click's complete service ecosystem, including:
+
+- Service definition
+- Service catalog integration
+- Service categories
+- Service providers
+- Service areas
+- Service availability
+- Service capacity
+- Service pricing
+- Service packages
+- Service options/add-ons
+- Service requests
+- Bookings
+- Appointments
+- Assignments
+- Dispatch
+- Service execution
+- Status tracking
+- Customer communication
+- Provider communication
+- Service quality
+- Completion
+- Proof of service
+- Cancellations
+- Rescheduling
+- No-shows
+- Refunds
+- Disputes
+- Ratings
+- Reviews
+- Provider performance
+- Service SLAs
+- Service incidents
+- Service warranties where applicable
+- Recurring services
+- Subscription services
+- On-demand services
+- Scheduled services
+- Location-based services
+- At-home services
+- Business services
+- Partner-provided services
+- Click-operated services
+- Third-party/marketplace services
+- Service analytics
+- Service governance
+
+The module must work with the existing:
+
+- Customer App
+- Partner App
+- Business OS
+- Shared backend
+- Shared database
+- Shared identity
+- Shared permissions
+- Shared AI
+- Shared notifications
+- Shared communications
+- Shared analytics
+
+Do NOT create duplicate systems.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or modifying code, thoroughly inspect:
+
+- Frontend
+- Backend
+- Database
+- Schema
+- Routing
+- Authentication
+- Identity
+- Organizations
+- Users
+- Customers
+- Partners
+- Suppliers
+- Employees
+- Roles
+- Permissions
+- Approval engine
+- Workflow engine
+- Notifications
+- Communications
+- Customer/CRM
+- Sales & Commerce
+- Partners & Suppliers
+- Operations
+- Locations & Branches
+- Supply Chain
+- Inventory
+- Finance
+- Quality Management
+- Projects
+- Marketing
+- Social Media
+- Analytics & BI
+- AI & Automation
+- Documents & Knowledge
+- Audit
+- Search
+- Existing service systems
+- Existing booking systems
+- Existing order systems
+- Existing dispatch systems
+- Existing maps/location integrations
+- Existing payment integrations
+- Existing rating/review systems
+
+Understand the existing architecture before implementing anything.
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- Auth
+- User records
+- Customer records
+- Partner records
+- Organization records
+- Permissions
+- Approval engine
+- Workflow engine
+- Notification engine
+- Communication engine
+- Finance ledger
+- Payment system
+- Search
+- Analytics
+- Audit
+- AI
+- File storage
+- Maps/location infrastructure
+
+---
+
+# 2. CORE PURPOSE
+
+Click Services answers:
+
+> **What service is being offered, by whom, where, when, under what commercial model, how is it booked or requested, how is it assigned and executed, and what happened afterward?**
+
+The core lifecycle must be:
+
+**DEFINE → CONFIGURE → PUBLISH → DISCOVER → REQUEST/BOOK → CONFIRM → ASSIGN → DISPATCH → EXECUTE → COMPLETE → VERIFY → RATE → SETTLE → ANALYZE → IMPROVE**
+
+---
+
+# 3. CRITICAL CLICK BUSINESS MODEL
+
+Click is primarily a **platform/marketplace/mediator** unless a specific service is explicitly designated as Click-operated or Click-owned.
+
+Every service must have an explicit operating model.
+
+Examples:
+
+### Marketplace / Mediator
+
+Customer
+
+→ Click
+
+→ Partner Service Provider
+
+### Click-operated
+
+Customer
+
+→ Click
+
+→ Click Operations
+
+### Agency / Managed Service
+
+Customer
+
+→ Click
+
+→ Approved Service Provider
+
+with Click managing the commercial/service relationship.
+
+### Third-party fulfillment
+
+Customer
+
+→ Click
+
+→ External Provider
+
+### Hybrid
+
+Click may coordinate multiple providers or operational layers.
+
+Never assume Click is the actual service provider merely because the booking happens inside Click.
+
+---
+
+# 4. SERVICE OPERATING MODEL
+
+Every service must identify:
+
+- Service owner
+- Commercial owner
+- Fulfillment owner
+- Provider
+- Provider organization
+- Provider type
+- Service operating model
+- Service location
+- Service area
+- Service capacity
+- Pricing owner
+- Cancellation policy owner
+- Refund responsibility
+- Quality responsibility
+- Customer support responsibility
+- Settlement model
+
+---
+
+# 5. SERVICE TYPES
+
+Support:
+
+### On-demand
+
+Customer requests service immediately.
+
+### Scheduled
+
+Customer selects a future time.
+
+### Appointment
+
+Customer books a defined appointment slot.
+
+### Recurring
+
+Service repeats on a schedule.
+
+### Subscription
+
+Service is provided under recurring commercial terms.
+
+### Quote-based
+
+Customer requests a quote before booking.
+
+### Request-based
+
+Customer submits a requirement and provider responds.
+
+### Project-based
+
+Service is delivered through a project/work-management relationship.
+
+### Location-based
+
+Service depends on a physical service location.
+
+### At-home
+
+Provider travels to customer.
+
+### Business service
+
+Service is delivered to an organization.
+
+### Marketplace service
+
+Third-party partner provides service.
+
+### Click-operated service
+
+Click directly operates or controls fulfillment.
+
+---
+
+# 6. MAIN NAVIGATION
+
+Create:
+
+## Services Home
+
+- Service Command Center
+- Service Pulse
+- Today's Services
+- Live Services
+- Pending Requests
+- Upcoming Bookings
+- Exceptions
+- SLA Alerts
+- Service Issues
+- Provider Alerts
+- Quality Alerts
+
+## Service Catalog
+
+- Service Categories
+- Services
+- Service Packages
+- Add-ons
+- Service Options
+- Service Variants
+- Service Requirements
+- Service Policies
+- Service Templates
+
+## Service Operations
+
+- Requests
+- Bookings
+- Appointments
+- Assignments
+- Dispatch
+- Live Services
+- Service Execution
+- Completion
+- Proof of Service
+- Cancellations
+- Rescheduling
+- No-Shows
+- Failed Services
+- Re-Service
+
+## Providers
+
+- Service Providers
+- Provider Capabilities
+- Service Areas
+- Availability
+- Capacity
+- Provider Schedules
+- Provider Performance
+- Provider Quality
+- Provider Compliance
+
+## Commercial
+
+- Service Pricing
+- Price Rules
+- Packages
+- Add-ons
+- Discounts
+- Fees
+- Commission Rules
+- Service Agreements
+- Quote Management
+- Settlement References
+
+## Customer Experience
+
+- Customer Requests
+- Customer Bookings
+- Customer Service History
+- Ratings
+- Reviews
+- Complaints
+- Disputes
+- Refund Requests
+- Service Recovery
+
+## Quality
+
+- Service Quality
+- Inspections
+- Checklists
+- SLA Performance
+- Defects
+- Service Incidents
+- Corrective Actions
+- Provider Quality
+
+## Analytics
+
+- Service Analytics
+- Booking Analytics
+- Provider Analytics
+- Capacity Analytics
+- Revenue Analytics
+- Commission Analytics
+- SLA Analytics
+- Quality Analytics
+- Customer Analytics
+- Cancellation Analytics
+- Service Area Analytics
+
+## Administration
+
+- Service Configuration
+- Categories
+- Templates
+- Statuses
+- Policies
+- Assignment Rules
+- Dispatch Rules
+- SLA Rules
+- Pricing Rules
+- Cancellation Rules
+- Service Types
+- Permissions
+- Workflows
+- Integrations
+- Audit
+
+---
+
+# 7. SERVICE COMMAND CENTER
+
+Create a real operational dashboard.
+
+### Service Pulse
+
+Show:
+
+- Active services
+- Today's bookings
+- Upcoming bookings
+- Pending requests
+- Unassigned services
+- Delayed services
+- Failed services
+- Cancelled services
+- No-shows
+- Open service issues
+- SLA breaches
+- Provider availability
+- Capacity utilization
+- Customer complaints
+- Quality alerts
+
+### Live Operations
+
+Show:
+
+- Service ID
+- Customer
+- Service
+- Provider
+- Location
+- Scheduled time
+- Current status
+- SLA
+- Assigned staff/provider
+- ETA where applicable
+- Exception
+
+---
+
+# 8. SERVICE MASTER
+
+Each service must have:
+
+- Service ID
+- Service name
+- Short description
+- Full description
+- Category
+- Subcategory
+- Service type
+- Operating model
+- Owner
+- Provider model
+- Service requirements
+- Eligibility
+- Service area
+- Service duration
+- Availability
+- Capacity
+- Pricing model
+- Cancellation policy
+- Rescheduling policy
+- Refund policy
+- SLA
+- Quality standard
+- Required documents
+- Required certifications
+- Required equipment
+- Required skills
+- Required personnel
+- Add-ons
+- Packages
+- Status
+- Version
+- Effective date
+- Expiry date
+
+---
+
+# 9. SERVICE STATUS
+
+Support:
+
+- Draft
+- Under Review
+- Approved
+- Published
+- Active
+- Temporarily Unavailable
+- Paused
+- Suspended
+- Expired
+- Archived
+- Retired
+
+Do not delete historical service definitions.
+
+---
+
+# 10. SERVICE CATEGORIES
+
+Create configurable categories.
+
+Examples may include:
+
+- Home Services
+- Repair & Maintenance
+- Cleaning
+- Beauty & Wellness
+- Professional Services
+- Business Services
+- Transport
+- Delivery
+- Manpower
+- Technical Services
+- Event Services
+- Education
+- Healthcare-related services where legally permitted
+- Agricultural Services
+- Local Services
+- Travel-related Services
+- Property Services
+- Digital Services
+
+Do not hard-code categories if the system needs to grow.
+
+---
+
+# 11. SERVICE PACKAGE
+
+A service package may contain:
+
+- Base service
+- Included tasks
+- Duration
+- Included quantity
+- Add-ons
+- Price
+- Eligibility
+- Provider requirements
+- SLA
+- Terms
+
+Example:
+
+Basic
+
+→ Standard
+
+→ Premium
+
+Each must remain a distinct commercial configuration.
+
+---
+
+# 12. SERVICE ADD-ONS
+
+Support:
+
+- Additional time
+- Additional quantity
+- Additional person
+- Additional equipment
+- Additional location
+- Express service
+- Premium support
+- Special requirement
+
+Add-ons must have:
+
+- Pricing
+- Availability
+- Eligibility
+- Capacity impact
+- Approval where required
+
+---
+
+# 13. SERVICE VARIANTS
+
+Support variants based on:
+
+- Location
+- Duration
+- Provider
+- Service level
+- Customer type
+- Business customer
+- Time
+- Day
+- Capacity
+- Package
+- Equipment
+- Requirement
+
+---
+
+# 14. SERVICE REQUIREMENTS
+
+Some services require:
+
+- Customer information
+- Address
+- Photos
+- Documents
+- Measurements
+- Special instructions
+- Identification where legally required
+- Equipment
+- Access instructions
+- Safety information
+
+Make requirements configurable by service.
+
+---
+
+# 15. SERVICE ELIGIBILITY
+
+Support rules such as:
+
+- Geographic area
+- Customer type
+- Age where legally required
+- Business eligibility
+- Membership
+- Subscription
+- Service availability
+- Required documents
+- Capacity
+- Provider capability
+
+Do not implement sensitive eligibility rules without appropriate governance.
+
+---
+
+# 16. SERVICE AREAS
+
+Integrate with Locations & Branches.
+
+Service areas may be:
+
+- Country
+- State
+- District
+- City
+- Zone
+- Postal code
+- Radius
+- Specific branch coverage
+- Custom geographic area
+
+Service area ≠ provider location.
+
+---
+
+# 17. PROVIDER CAPABILITY
+
+A provider must have:
+
+- Provider organization
+- Service capability
+- Category
+- Skills
+- Certifications
+- Service area
+- Operating hours
+- Capacity
+- Equipment
+- Team members where applicable
+- Availability
+- Quality score
+- SLA performance
+- Status
+
+Provider data remains integrated with Partners & Suppliers.
+
+---
+
+# 18. PARTNER VS EMPLOYEE
+
+A provider can be:
+
+- External Partner
+- Independent Provider
+- Partner Organization
+- Click Employee
+- Click-operated team
+- Approved third-party provider
+
+Do NOT automatically classify service providers as employees.
+
+Partner ≠ Employee.
+
+---
+
+# 19. PROVIDER COMPLIANCE
+
+Where applicable, track:
+
+- Registration
+- Business verification
+- Certifications
+- Licenses
+- Insurance
+- Safety requirements
+- Required documents
+- Expiry dates
+- Service eligibility
+
+Partners & Suppliers remains the relationship source of truth.
+
+---
+
+# 20. AVAILABILITY
+
+Support:
+
+- Provider availability
+- Service availability
+- Location availability
+- Time slots
+- Working hours
+- Holidays
+- Blackout periods
+- Capacity
+- Booking limits
+- Lead time
+- Minimum notice
+
+---
+
+# 21. CAPACITY MANAGEMENT
+
+Capacity may be:
+
+- Provider
+- Staff
+- Vehicle
+- Equipment
+- Location
+- Time slot
+- Service category
+
+Avoid double booking.
+
+---
+
+# 22. BOOKING ENGINE
+
+Support:
+
+Customer
+
+→ Service Discovery
+
+→ Service Selection
+
+→ Location
+
+→ Date/Time
+
+→ Options
+
+→ Customer Details
+
+→ Price
+
+→ Terms
+
+→ Payment/Authorization
+
+→ Booking Confirmation
+
+→ Provider Assignment
+
+→ Service Execution
+
+---
+
+# 23. REQUEST-BASED SERVICES
+
+For quote/request services:
+
+Customer
+
+→ Request
+
+→ Requirements
+
+→ Provider Matching
+
+→ Quote
+
+→ Customer Review
+
+→ Acceptance
+
+→ Booking
+
+→ Execution
+
+Do not force every service into instant booking.
+
+---
+
+# 24. QUOTE MANAGEMENT
+
+Support:
+
+- Request for quote
+- Provider response
+- Quote validity
+- Line items
+- Taxes
+- Fees
+- Discounts
+- Terms
+- Expiry
+- Customer acceptance
+- Rejection
+- Revision
+
+Sales & Commerce remains the commercial transaction source where applicable.
+
+---
+
+# 25. BOOKING OBJECT
+
+Each booking should contain:
+
+- Booking ID
+- Customer
+- Service
+- Service version
+- Provider
+- Location
+- Date
+- Time
+- Duration
+- Package
+- Add-ons
+- Price reference
+- Commercial model
+- Payment status reference
+- Assignment
+- SLA
+- Status
+- Instructions
+- Documents
+- Communication history
+- Quality records
+- Completion evidence
+- Rating
+- Dispute
+- Settlement reference
+
+---
+
+# 26. BOOKING STATUS
+
+Support:
+
+- Requested
+- Pending Confirmation
+- Confirmed
+- Payment Pending
+- Scheduled
+- Assigned
+- Provider Accepted
+- En Route
+- Arrived
+- In Progress
+- Paused
+- Completed
+- Verification Pending
+- Verified
+- Cancelled
+- Rescheduled
+- No-Show
+- Failed
+- Disputed
+- Re-Service Required
+- Closed
+
+---
+
+# 27. ASSIGNMENT ENGINE
+
+Assign services using configurable rules:
+
+- Service capability
+- Location
+- Availability
+- Capacity
+- Skill
+- Certification
+- SLA
+- Provider status
+- Customer requirements
+- Distance
+- Workload
+- Quality
+- Cost
+- Commercial terms
+
+AI may recommend assignment.
+
+The system must not automatically override business rules or approval requirements.
+
+---
+
+# 28. DISPATCH
+
+For field services support:
+
+- Dispatch queue
+- Provider assignment
+- Route reference
+- ETA
+- Arrival
+- Service start
+- Service completion
+- Reassignment
+- Escalation
+
+Integrate with existing maps/location services.
+
+Do not create a second mapping platform.
+
+---
+
+# 29. SERVICE EXECUTION
+
+The execution workspace should show:
+
+- Booking
+- Customer
+- Service
+- Provider
+- Location
+- Requirements
+- Checklist
+- Instructions
+- Tasks
+- SLA
+- Communications
+- Attachments
+- Photos
+- Documents
+- Start time
+- End time
+- Completion evidence
+- Exceptions
+
+---
+
+# 30. SERVICE CHECKLISTS
+
+Configurable by service.
+
+Examples:
+
+Before service
+
+→ Safety check
+
+→ Equipment check
+
+→ Customer confirmation
+
+→ Service execution
+
+→ Quality check
+
+→ Completion
+
+---
+
+# 31. PROOF OF SERVICE
+
+Support:
+
+- Customer confirmation
+- Provider confirmation
+- Signature where appropriate
+- OTP verification where appropriate
+- Timestamp
+- Location evidence where legally and operationally appropriate
+- Photos
+- Documents
+- Completion checklist
+
+Do not collect unnecessary location or personal data.
+
+---
+
+# 32. SERVICE COMPLETION
+
+Completion should require configurable evidence.
+
+Example:
+
+Service finished
+
+→ Checklist complete
+
+→ Required evidence uploaded
+
+→ Customer confirmation where required
+
+→ Quality validation where required
+
+→ Completion
+
+---
+
+# 33. FAILED SERVICE
+
+If service fails:
+
+- Record failure
+- Reason
+- Provider
+- Customer impact
+- SLA impact
+- Evidence
+- Recovery action
+- Reassignment
+- Re-service
+- Refund reference
+- Complaint reference
+- Quality issue if applicable
+
+Do not simply mark failed services as cancelled.
+
+---
+
+# 34. RESCHEDULING
+
+Support:
+
+- Customer reschedule
+- Provider reschedule
+- Operational reschedule
+- Weather/emergency reschedule where relevant
+- Capacity reschedule
+- System reschedule
+
+Track:
+
+- Original slot
+- New slot
+- Reason
+- Initiator
+- Approval if required
+- Customer notification
+- Provider notification
+
+---
+
+# 35. CANCELLATIONS
+
+Track:
+
+- Who cancelled
+- Reason
+- Time
+- Policy
+- Cancellation fee
+- Refund eligibility
+- Provider impact
+- Customer impact
+- Commercial impact
+
+Do not automatically charge cancellation fees without configured policy.
+
+---
+
+# 36. NO-SHOW
+
+Support:
+
+- Customer no-show
+- Provider no-show
+- Both parties absent
+- Access unavailable
+- Location inaccessible
+
+Record evidence and policy outcome.
+
+---
+
+# 37. SERVICE RECOVERY
+
+Support:
+
+- Re-service
+- Reschedule
+- Replacement provider
+- Refund request
+- Credit
+- Compensation request
+- Escalation
+- Customer support case
+- Quality case
+
+Do not bypass Finance when a financial adjustment is required.
+
+---
+
+# 38. SERVICE QUALITY
+
+Integrate with Quality Management.
+
+Track:
+
+- Quality checklist
+- Inspection
+- Defect
+- Complaint
+- Service incident
+- CAPA reference
+- Provider quality
+- Customer feedback
+- Re-service rate
+
+Quality Management remains the source of truth for formal quality records.
+
+---
+
+# 39. CUSTOMER RATINGS
+
+Support:
+
+- Overall rating
+- Service rating
+- Provider rating
+- Timeliness
+- Professionalism
+- Quality
+- Value
+- Communication
+
+Do not reduce service quality to one star rating.
+
+---
+
+# 40. REVIEWS
+
+Support:
+
+- Review
+- Rating
+- Media
+- Moderation
+- Response
+- Report
+- Appeal
+- Publication status
+
+Integrate with Customer/CRM and Social Media where appropriate.
+
+---
+
+# 41. REVIEW MODERATION
+
+Support:
+
+- Spam detection
+- Abuse detection
+- Personal data detection
+- Fraud detection
+- Policy violation
+- Provider response
+- Customer appeal
+
+AI may assist moderation but should not be the only decision-maker for important disputes.
+
+---
+
+# 42. SERVICE DISPUTES
+
+Support:
+
+- Customer dispute
+- Provider dispute
+- Price dispute
+- Quality dispute
+- Cancellation dispute
+- No-show dispute
+- Completion dispute
+- Refund dispute
+
+Link disputes to:
+
+- Booking
+- Customer
+- Provider
+- Communication
+- Quality
+- Finance
+
+---
+
+# 43. CUSTOMER SUPPORT INTEGRATION
+
+Customer Support owns the support case.
+
+Services owns:
+
+- Service execution context
+- Booking
+- Assignment
+- Service status
+- Operational evidence
+
+Flow:
+
+Service Issue
+
+→ Support Case
+
+→ Investigation
+
+→ Operational Action
+
+→ Resolution
+
+---
+
+# 44. COMMUNICATION INTEGRATION
+
+Use Customer & Partner Communications for:
+
+- Booking confirmation
+- Reminder
+- Provider assignment
+- Provider arrival
+- Reschedule
+- Cancellation
+- Delay
+- Completion
+- Feedback request
+- Service recovery
+
+Services should trigger authorized communication events, not create another messaging system.
+
+---
+
+# 45. NOTIFICATION EVENTS
+
+Support:
+
+- Booking created
+- Booking confirmed
+- Booking changed
+- Provider assigned
+- Provider accepted
+- Provider en route
+- Provider arrived
+- Service started
+- Service delayed
+- Service completed
+- Service failed
+- Service cancelled
+- Service rescheduled
+- Review requested
+
+---
+
+# 46. PRICING
+
+Support:
+
+- Fixed price
+- Hourly
+- Daily
+- Per unit
+- Distance-based
+- Time-based
+- Quote-based
+- Tiered
+- Package
+- Subscription
+- Commission-based commercial model
+
+Pricing must integrate with Sales & Commerce.
+
+Do not create an independent accounting system.
+
+---
+
+# 47. FEES
+
+Support:
+
+- Service fee
+- Platform fee
+- Convenience fee
+- Travel fee
+- Cancellation fee
+- Rush fee
+- Add-on fee
+
+Clearly distinguish:
+
+**Customer Charge**
+
+from:
+
+**Provider Earnings**
+
+from:
+
+**Click Revenue**
+
+from:
+
+**Commission**
+
+from:
+
+**Taxes**
+
+from:
+
+**Gateway Fees**
+
+from:
+
+**Refund**
+
+from:
+
+**Net Settlement**
+
+---
+
+# 48. CRITICAL FINANCIAL RULE
+
+For a marketplace service:
+
+Customer Payment
+
+≠ Automatically Click Revenue
+
+Example conceptual structure:
+
+**Transaction Value**
+
+→ Provider/Partner Amount
+
+→ Click Commission / Platform Fee
+
+→ Applicable Taxes
+
+→ Payment Gateway Fees
+
+→ Refunds/Adjustments
+
+→ Net Settlement
+
+Finance remains the accounting source of truth.
+
+---
+
+# 49. COMMISSION
+
+Support:
+
+- Percentage
+- Fixed
+- Tiered
+- Category-based
+- Provider-based
+- Location-based
+- Volume-based
+- Promotional
+
+Commission rules require proper approval.
+
+---
+
+# 50. DISCOUNT FUNDING
+
+Every discount should identify funding:
+
+- Click-funded
+- Provider-funded
+- Shared
+- Campaign-funded
+- Other approved model
+
+Do not hide discount funding inside generic pricing.
+
+---
+
+# 51. SUBSCRIPTIONS
+
+Support service subscriptions:
+
+- Plan
+- Frequency
+- Included services
+- Limits
+- Renewal
+- Pause
+- Cancellation
+- Upgrade
+- Downgrade
+- Usage
+- Overages
+
+Commerce/Billing remains the commercial/accounting source of truth.
+
+---
+
+# 52. RECURRING SERVICES
+
+Support:
+
+- Weekly
+- Monthly
+- Custom schedule
+- Recurring booking
+- Provider assignment
+- Exceptions
+- Skip
+- Reschedule
+- Pause
+- Cancellation
+
+Do not create uncontrolled duplicate bookings.
+
+---
+
+# 53. SLA MANAGEMENT
+
+Each service may have:
+
+- Response SLA
+- Acceptance SLA
+- Arrival SLA
+- Start SLA
+- Completion SLA
+- Resolution SLA
+
+Track:
+
+- Target
+- Actual
+- Breach
+- Reason
+- Exception
+- Escalation
+
+---
+
+# 54. SERVICE ESCALATION
+
+Escalate when:
+
+- Provider does not accept
+- Assignment fails
+- SLA approaching
+- SLA breached
+- Customer waiting too long
+- Provider unavailable
+- Service failed
+- Quality issue
+- Safety issue
+- Payment issue
+
+Use existing workflow/notification engines.
+
+---
+
+# 55. SERVICE INCIDENTS
+
+Support service incidents:
+
+- Delay
+- Provider failure
+- Customer access issue
+- Equipment failure
+- Safety incident
+- Quality failure
+- Service outage
+- System failure
+
+Risk/Security/Compliance owns formal enterprise incidents where applicable.
+
+Services maintains operational service incident context.
+
+---
+
+# 56. SERVICE AREA CAPACITY
+
+Analyze:
+
+- Demand
+- Provider supply
+- Capacity
+- Utilization
+- Unserved requests
+- Peak periods
+- Underutilized areas
+
+Use Analytics & BI for certified reporting.
+
+---
+
+# 57. PROVIDER PERFORMANCE
+
+Track:
+
+- Acceptance rate
+- Completion rate
+- On-time rate
+- Cancellation rate
+- No-show rate
+- Customer rating
+- Complaint rate
+- Re-service rate
+- SLA compliance
+- Quality score
+- Utilization
+- Earnings reference
+
+Do not automatically terminate a provider solely from one metric.
+
+---
+
+# 58. SERVICE PERFORMANCE
+
+Track:
+
+- Bookings
+- Requests
+- Conversion
+- Completion
+- Cancellation
+- Failure
+- Re-service
+- Average duration
+- SLA
+- Customer rating
+- Complaint rate
+- Repeat usage
+- Revenue reference
+- Commission reference
+- Capacity utilization
+
+---
+
+# 59. SERVICE DEMAND FORECASTING
+
+AI/Analytics may predict:
+
+- Demand
+- Peak hours
+- Peak locations
+- Provider shortage
+- Capacity needs
+- Cancellation probability
+- Service delays
+
+Predictions must be clearly identified as predictions.
+
+---
+
+# 60. AI SERVICE ASSISTANT
+
+AI may:
+
+- Recommend provider
+- Recommend time slot
+- Predict demand
+- Detect unusual cancellations
+- Detect service delays
+- Summarize service history
+- Recommend service recovery
+- Suggest customer communication
+- Suggest operational actions
+- Identify capacity gaps
+- Identify provider performance trends
+- Recommend service improvements
+- Forecast workload
+
+---
+
+# 61. AI GUARDRAILS
+
+AI must NOT independently:
+
+- Approve refunds
+- Change prices
+- Change commission
+- Suspend providers
+- Approve providers
+- Override service policies
+- Change financial records
+- Alter payment status
+- Approve compensation
+- Make safety decisions without required human control
+- Falsify completion
+- Mark service completed without evidence
+- Change customer data
+- Change permissions
+- Bypass approval
+- Override Quality Management
+- Override legal/compliance rules
+
+AI recommendation ≠ authorization.
+
+---
+
+# 62. SERVICE MATCHING
+
+Matching can consider:
+
+- Capability
+- Location
+- Availability
+- Capacity
+- Skill
+- Quality
+- SLA
+- Workload
+- Distance
+- Customer requirement
+- Commercial rules
+
+The matching engine must remain explainable.
+
+Where automated assignment is enabled, record:
+
+- Rule
+- Inputs
+- Result
+- Timestamp
+- Assignment
+- Override
+
+---
+
+# 63. MANUAL OVERRIDE
+
+Authorized operations users may override assignment.
+
+Require:
+
+- Reason
+- User
+- Timestamp
+- Previous assignment
+- New assignment
+
+Audit the override.
+
+---
+
+# 64. CUSTOMER SERVICE HISTORY
+
+Show customer service history:
+
+- Services
+- Bookings
+- Providers
+- Locations
+- Ratings
+- Complaints
+- Re-services
+- Cancellations
+- Preferences where permitted
+
+CRM remains the source of truth for customer relationship data.
+
+---
+
+# 65. PROVIDER SERVICE HISTORY
+
+Show:
+
+- Completed services
+- Failed services
+- Ratings
+- Complaints
+- Quality
+- SLA
+- Earnings reference
+- Cancellations
+- Reassignments
+
+Do not duplicate the complete partner master record.
+
+---
+
+# 66. SERVICE SEARCH
+
+Search:
+
+- Service
+- Category
+- Provider
+- Location
+- Booking
+- Customer
+- Service ID
+- Status
+- Date
+- SLA
+- Issue
+- Rating
+
+Permission-aware.
+
+---
+
+# 67. SERVICE DOCUMENTS
+
+Link:
+
+- Service instructions
+- Terms
+- Agreements
+- Certificates
+- Proof
+- Completion documents
+- Customer documents
+
+Documents & Knowledge remains the document source of truth.
+
+---
+
+# 68. SERVICE PROJECTS
+
+For complex services:
+
+Service
+
+→ Project
+
+→ Workstreams
+
+→ Tasks
+
+→ Deliverables
+
+Projects & Work Management remains the source of truth for project governance.
+
+Services should only maintain service execution context.
+
+---
+
+# 69. SERVICE + INVENTORY
+
+Where a service consumes inventory:
+
+Service
+
+→ Required Item
+
+→ Inventory Reservation
+
+→ Consumption
+
+Inventory remains the stock source of truth.
+
+Do not duplicate stock quantities inside Services.
+
+---
+
+# 70. SERVICE + PROCUREMENT
+
+Where external procurement is required:
+
+Service Requirement
+
+→ Procurement Request
+
+→ Purchase
+
+→ Receipt
+
+Procurement remains the procurement source of truth.
+
+---
+
+# 71. SERVICE + FINANCE
+
+Services should send approved financial events/references to Finance.
+
+Finance owns:
+
+- Accounting
+- Ledger
+- Payment
+- Refund accounting
+- Revenue recognition where applicable
+- Settlement accounting
+- Tax accounting
+
+---
+
+# 72. SERVICE + QUALITY
+
+Services creates quality events.
+
+Quality Management owns:
+
+- Quality standards
+- Inspections
+- Nonconformance
+- CAPA
+- Quality records
+
+---
+
+# 73. SERVICE + PARTNERS
+
+Partners & Suppliers owns:
+
+- Partner organization
+- Partner relationship
+- Partner users
+- Compliance
+- Commercial relationship
+
+Services owns:
+
+- Service capability reference
+- Service availability
+- Service assignment
+- Service execution
+
+---
+
+# 74. SERVICE + LOCATIONS
+
+Locations & Branches owns:
+
+- Location master
+- Address
+- Branch
+- Region
+- Operating location
+
+Services owns:
+
+- Service coverage
+- Service booking location
+- Service-area configuration
+
+---
+
+# 75. SERVICE + MARKETING
+
+Marketing may promote services.
+
+Services provides:
+
+- Service availability
+- Service information
+- Service packages
+- Service status
+
+Marketing owns:
+
+- Campaign
+- Audience
+- Promotion strategy
+
+---
+
+# 76. SERVICE + CRM
+
+CRM owns:
+
+- Customer relationship
+- Customer lifecycle
+- Customer health
+- Segmentation
+
+Services owns:
+
+- Service usage
+- Booking
+- Execution
+- Service outcome
+
+---
+
+# 77. SERVICE + SALES & COMMERCE
+
+Sales & Commerce owns:
+
+- Commercial transaction
+- Pricing
+- Offers
+- Promotions
+- Orders
+- Commercial terms
+
+Services owns:
+
+- Service fulfillment lifecycle
+
+Example:
+
+**Commerce → Order/Booking Commercial Record**
+
+**Services → Service Execution**
+
+---
+
+# 78. SERVICE + CUSTOMER SUPPORT
+
+Support owns:
+
+- Case
+- Complaint
+- Escalation case
+- Resolution record
+
+Services owns:
+
+- Service execution context
+
+---
+
+# 79. SERVICE + ANALYTICS
+
+Services provides operational data.
+
+Analytics & BI creates:
+
+- Certified KPIs
+- Dashboards
+- Forecasts
+- Business insights
+
+Do not build a separate analytics warehouse inside Services.
+
+---
+
+# 80. SERVICE QUALITY RULES
+
+1. A booking is not automatically a completed service.
+2. A provider assignment is not proof of acceptance.
+3. Provider acceptance is not proof of service start.
+4. Service start is not proof of completion.
+5. Completion is not automatically customer acceptance.
+6. Customer rating is not the only quality measure.
+7. Customer complaint is not automatically a confirmed provider fault.
+8. Failed service must remain traceable.
+9. Re-service must preserve the original service history.
+10. Cancellation must preserve who cancelled and why.
+11. Rescheduling must preserve original and new schedules.
+12. Service provider ≠ employee.
+13. Partner ≠ supplier.
+14. Provider earnings ≠ Click revenue.
+15. Customer payment ≠ Click revenue.
+16. Commission ≠ transaction value.
+17. Service ≠ product.
+18. Booking ≠ accounting record.
+19. Booking ≠ support case.
+20. Service execution ≠ project management.
+21. Inventory quantity remains owned by Inventory.
+22. Financial truth remains owned by Finance.
+23. Partner relationship remains owned by Partners & Suppliers.
+24. Quality records remain owned by Quality Management.
+25. AI recommendation ≠ approval.
+26. Automated matching must remain auditable.
+27. High-risk service decisions require human authorization.
+28. Historical service records must remain traceable.
+
+---
+
+# 81. SECURITY
+
+Enforce:
+
+- Organization isolation
+- Role permissions
+- Service-level permissions
+- Location scope
+- Provider scope
+- Customer privacy
+- Field-level restrictions
+- Financial data restrictions
+- Personal data protection
+- Audit logging
+
+Test access through:
+
+- URL
+- API
+- Search
+- Export
+- Notifications
+- AI
+- Reports
+
+---
+
+# 82. DATA MODEL
+
+Design normalized entities such as:
+
+- Service
+- ServiceVersion
+- ServiceCategory
+- ServicePackage
+- ServiceAddon
+- ServiceVariant
+- ServiceRequirement
+- ServicePolicy
+- ServiceArea
+- ServiceAvailability
+- ServiceCapacity
+- ProviderCapability
+- ServiceRequest
+- ServiceQuote
+- Booking
+- BookingItem
+- Appointment
+- Assignment
+- Dispatch
+- ServiceExecution
+- ServiceChecklist
+- ServiceEvidence
+- ServiceCompletion
+- ServiceException
+- ServiceCancellation
+- ServiceReschedule
+- ServiceNoShow
+- ServiceIncident
+- ServiceRating
+- ServiceReview
+- ServiceDispute
+- ServiceRecovery
+- ServiceSLA
+- ServiceQualityReference
+- CommissionRuleReference
+- SettlementReference
+- ServiceEvent
+- ServiceAudit
+
+Reuse existing:
+
+- Organization
+- User
+- Customer
+- Partner
+- Employee
+- Location
+- Product
+- Order
+- Payment
+- Invoice
+- Communication
+- Case
+- Project
+- Inventory
+- Quality
+- Audit
+
+Do not duplicate master records.
+
+---
+
+# 83. ID DESIGN
+
+Use stable IDs such as:
+
+- SRV-000000
+- SREQ-000000
+- BKG-000000
+- ASN-000000
+- DSP-000000
+- SEX-000000
+- REV-000000
+- SID-000000
+
+Use database-generated identifiers internally where appropriate.
+
+Human-readable IDs must not replace primary keys.
+
+---
+
+# 84. AUDIT
+
+Audit:
+
+- Service creation
+- Service changes
+- Pricing changes
+- Provider changes
+- Availability changes
+- Booking
+- Assignment
+- Dispatch
+- Status change
+- Cancellation
+- Rescheduling
+- Completion
+- Evidence
+- Rating
+- Review moderation
+- Refund request
+- Commission configuration
+- Manual override
+- AI recommendation
+- Administrative change
+
+---
+
+# 85. ADMINISTRATION
+
+Allow authorized administrators to configure:
+
+- Service categories
+- Service types
+- Statuses
+- Policies
+- SLAs
+- Assignment rules
+- Dispatch rules
+- Capacity rules
+- Cancellation rules
+- Rescheduling rules
+- Service templates
+- Quality checklists
+- Required fields
+- Approval rules
+- Notification triggers
+- Service area rules
+
+Do not allow administrators to bypass financial, security, legal, or quality controls merely through configuration.
+
+---
+
+# 86. WORKFLOW ENGINE
+
+Use existing workflow engine.
+
+Examples:
+
+### New Service
+
+Draft
+
+→ Review
+
+→ Approval
+
+→ Publish
+
+### Provider Service
+
+Application
+
+→ Verification
+
+→ Capability Review
+
+→ Approval
+
+→ Active
+
+### Booking
+
+Request
+
+→ Confirmation
+
+→ Assignment
+
+→ Execution
+
+→ Completion
+
+### Failed Service
+
+Failure
+
+→ Investigation
+
+→ Recovery
+
+→ Resolution
+
+→ Closure
+
+---
+
+# 87. APPROVALS
+
+Use centralized approval engine for:
+
+- New service
+- High-risk service
+- New provider service capability
+- Special pricing
+- Large discount
+- Exceptional compensation
+- Commission change
+- High-value refund
+- Policy exception
+- Service suspension
+- Critical service recovery
+
+---
+
+# 88. NOTIFICATIONS
+
+Use centralized notification system.
+
+Never create duplicate notification infrastructure.
+
+---
+
+# 89. REPORTING
+
+Provide operational reports:
+
+- Daily services
+- Upcoming bookings
+- Failed services
+- Cancellation
+- Provider performance
+- Service performance
+- SLA
+- Capacity
+- Customer satisfaction
+- Service recovery
+- Re-service
+- Service area demand
+- Provider availability
+
+Analytics & BI remains the enterprise reporting layer.
+
+---
+
+# 90. PERFORMANCE
+
+Design for:
+
+- High booking volume
+- Concurrent bookings
+- Real-time status
+- Provider assignment
+- Large service catalogs
+- Geographic searches
+- High notification volume
+- Event processing
+- Background jobs
+- Webhooks
+- Retry
+- Idempotency
+
+---
+
+# 91. REAL-TIME UPDATES
+
+Where appropriate support:
+
+- Booking status
+- Provider status
+- Assignment
+- Dispatch
+- Arrival
+- Service start
+- Service completion
+- Delay
+- Cancellation
+
+Use existing real-time infrastructure if available.
+
+---
+
+# 92. OFFLINE / FIELD OPERATION
+
+Where providers need field execution:
+
+Support appropriate offline capabilities for:
+
+- Service checklist
+- Notes
+- Evidence
+- Start/stop
+- Completion
+
+Synchronize safely when connectivity returns.
+
+Do not create conflicting duplicate records.
+
+---
+
+# 93. MOBILE EXPERIENCE
+
+Provider-facing execution should be optimized for mobile.
+
+Customer booking should be optimized for:
+
+- Search
+- Service details
+- Location
+- Time
+- Price
+- Booking
+- Tracking
+- Communication
+- Completion
+- Rating
+
+Business OS should be optimized for:
+
+- Operations
+- Dispatch
+- Service management
+- Provider management
+- Analytics
+- Exceptions
+
+---
+
+# 94. ACCESSIBILITY
+
+Support:
+
+- Keyboard navigation
+- Screen readers
+- Accessible forms
+- Accessible booking controls
+- Accessible status indicators
+- Accessible maps where possible
+- Proper labels
+- Focus management
+
+---
+
+# 95. ERROR STATES
+
+Handle:
+
+- Provider unavailable
+- No capacity
+- Slot unavailable
+- Payment failure
+- Assignment failure
+- Dispatch failure
+- Provider rejection
+- Customer cancellation
+- Provider cancellation
+- Service failure
+- Network failure
+- Integration failure
+
+Never show a successful booking when the underlying transaction failed.
+
+---
+
+# 96. INTEGRATION FAILURE
+
+For external provider/payment/map systems:
+
+- Retry safely
+- Use idempotency
+- Record provider event
+- Detect duplicate webhook
+- Maintain status reconciliation
+- Alert operations
+- Never assume success because a request was sent
+
+---
+
+# 97. SEED DATA
+
+Create realistic development data.
+
+### Services
+
+At least:
+
+- 20+ service records
+- Multiple categories
+- Multiple service types
+- Multiple providers
+- Multiple locations
+- Different pricing models
+- Different availability
+- Different SLAs
+
+### Bookings
+
+Include:
+
+- Pending
+- Confirmed
+- Assigned
+- En Route
+- In Progress
+- Completed
+- Cancelled
+- Rescheduled
+- No-show
+- Failed
+- Disputed
+
+### Providers
+
+Include:
+
+- Active
+- Pending
+- Limited
+- Suspended
+- Different service capabilities
+
+### Quality
+
+Include:
+
+- Good services
+- Complaints
+- Re-service
+- SLA breach
+- Quality issue
+
+Do not use unrealistic placeholder data in the production interface.
+
+---
+
+# 98. TESTING
+
+Test:
+
+### Service creation
+
+Draft
+
+→ Review
+
+→ Approval
+
+→ Publish
+
+### Booking
+
+Discover
+
+→ Select
+
+→ Slot
+
+→ Book
+
+→ Confirm
+
+### Provider
+
+Assign
+
+→ Accept
+
+→ Execute
+
+→ Complete
+
+### Failure
+
+Fail
+
+→ Recover
+
+→ Re-service
+
+### Cancellation
+
+Cancel
+
+→ Policy
+
+→ Refund reference
+
+→ Notify
+
+### Quality
+
+Service
+
+→ Rating
+
+→ Complaint
+
+→ Quality review
+
+### Financial
+
+Customer charge
+
+→ Commercial calculation
+
+→ Finance reference
+
+→ Settlement
+
+### Security
+
+Unauthorized user
+
+→ URL
+
+→ API
+
+→ Search
+
+→ Export
+
+→ AI
+
+must all remain blocked.
+
+---
+
+# 99. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- Service catalog integration works
+- Service master works
+- Categories work
+- Packages work
+- Add-ons work
+- Variants work
+- Service requirements work
+- Service areas work
+- Provider capabilities work
+- Availability works
+- Capacity works
+- Service requests work
+- Quote services work
+- Booking works
+- Appointment works
+- Assignment works
+- Dispatch works
+- Live execution works
+- Completion works
+- Proof of service works
+- Cancellation works
+- Rescheduling works
+- No-show works
+- Failed service handling works
+- Service recovery works
+- SLA works
+- Quality integration works
+- Ratings work
+- Reviews work
+- Disputes work
+- Communications work
+- Finance integration works
+- Commission reference works
+- Settlement reference works
+- Partner integration works
+- CRM integration works
+- Customer Support integration works
+- Inventory integration works
+- Project integration works
+- Analytics integration works
+- AI assistance works with guardrails
+- Audit works
+- Permissions work
+- Mobile works
+- Accessibility works
+- Performance is acceptable
+- Existing modules remain functional
+
+---
+
+# 100. FINAL SOURCE-OF-TRUTH ARCHITECTURE
+
+Use this separation:
+
+**Services**
+
+→ Service definition  
+→ Service availability  
+→ Service capacity  
+→ Service request  
+→ Booking  
+→ Assignment  
+→ Dispatch  
+→ Service execution  
+→ Service completion  
+→ Service recovery  
+→ Service operational performance
+
+**Sales & Commerce**
+
+→ Commercial transaction  
+→ Pricing  
+→ Offers  
+→ Promotions  
+→ Orders  
+→ Commercial terms
+
+**Finance**
+
+→ Accounting  
+→ Payments  
+→ Refund accounting  
+→ Revenue  
+→ Commission accounting  
+→ Settlements  
+→ Taxes
+
+**Partners & Suppliers**
+
+→ Provider organization  
+→ Partner relationship  
+→ Provider compliance  
+→ Partner users
+
+**Operations**
+
+→ Operational execution where the service is part of broader business operations
+
+**Locations & Branches**
+
+→ Official locations  
+→ Address  
+→ Branch  
+→ Geographic hierarchy
+
+**Inventory**
+
+→ Stock  
+→ Reservation  
+→ Consumption  
+→ Movement
+
+**Supply Chain & Logistics**
+
+→ Transportation  
+→ Shipment  
+→ Delivery
+
+**Quality Management**
+
+→ Quality standards  
+→ Inspection  
+→ Defect  
+→ CAPA  
+→ Quality investigation
+
+**Customer & CRM**
+
+→ Customer identity/relationship  
+→ Customer lifecycle  
+→ Customer health
+
+**Customer Support**
+
+→ Cases  
+→ Complaints  
+→ Escalations
+
+**Communications**
+
+→ Calls  
+→ Messages  
+→ Emails  
+→ Notifications  
+→ Communication history
+
+**Projects & Work Management**
+
+→ Project governance  
+→ Workstreams  
+→ Tasks  
+→ Deliverables
+
+**Analytics & BI**
+
+→ Certified metrics  
+→ Dashboards  
+→ Forecasting  
+→ Business intelligence
+
+---
+
+# 101. CRITICAL RULES FOR CLICK SERVICES
+
+The implementation must enforce these rules:
+
+1. Click is not automatically the service provider.
+2. Click is not automatically the supplier.
+3. Click is not automatically the employer of the provider.
+4. Partner ≠ Employee.
+5. Partner ≠ Supplier.
+6. Service Provider ≠ Supplier by default.
+7. Service Provider ≠ Click Employee.
+8. Booking ≠ Order unless explicitly linked.
+9. Booking ≠ Payment record.
+10. Booking ≠ Accounting record.
+11. Customer payment ≠ Click revenue.
+12. Provider earnings ≠ Click revenue.
+13. Commission ≠ transaction value.
+14. Service execution ≠ financial settlement.
+15. Service completion ≠ payment settlement.
+16. Assignment ≠ acceptance.
+17. Acceptance ≠ start.
+18. Start ≠ completion.
+19. Completion ≠ customer satisfaction.
+20. Rating ≠ complete quality measurement.
+21. Complaint ≠ confirmed fault.
+22. Cancellation ≠ refund automatically.
+23. Refund request ≠ approved refund.
+24. AI recommendation ≠ authorization.
+25. Automated assignment must be auditable.
+26. Provider performance must use multiple relevant measures.
+27. Inventory remains owned by Inventory.
+28. Financial truth remains owned by Finance.
+29. Partner relationship remains owned by Partners & Suppliers.
+30. Customer relationship remains owned by CRM.
+31. Support cases remain owned by Customer Support.
+32. Quality records remain owned by Quality Management.
+33. Service history must remain immutable/auditable.
+34. Re-service must retain the original service history.
+35. Historical pricing/status/assignment must remain traceable.
+36. High-risk service decisions require appropriate approval.
+37. Sensitive customer/provider data must be permission-controlled.
+38. External provider integrations must be idempotent.
+39. Duplicate webhook events must not create duplicate bookings or status changes.
+40. Failed integrations must not be falsely reported as successful.
+
+---
+
+# 102. FINAL OPERATING MODEL
+
+The finished system must implement:
+
+**SERVICE IDEA**
+
+↓
+
+**SERVICE DEFINITION**
+
+↓
+
+**SERVICE CONFIGURATION**
+
+↓
+
+**PROVIDER / CAPABILITY**
+
+↓
+
+**SERVICE AREA + AVAILABILITY + CAPACITY**
+
+↓
+
+**PUBLISH**
+
+↓
+
+**DISCOVERY**
+
+↓
+
+**REQUEST / BOOK**
+
+↓
+
+**COMMERCIAL VALIDATION**
+
+↓
+
+**CONFIRM**
+
+↓
+
+**ASSIGN**
+
+↓
+
+**DISPATCH**
+
+↓
+
+**EXECUTE**
+
+↓
+
+**VERIFY**
+
+↓
+
+**COMPLETE**
+
+↓
+
+**CUSTOMER CONFIRMATION**
+
+↓
+
+**RATE / REVIEW**
+
+↓
+
+**QUALITY**
+
+↓
+
+**SETTLEMENT**
+
+↓
+
+**ANALYTICS**
+
+↓
+
+**IMPROVEMENT**
+
+---
+
+# 103. FINAL ARCHITECTURE PRINCIPLE
+
+Build Click Services around:
+
+**DEFINE → CONFIGURE → DISCOVER → REQUEST → BOOK → CONFIRM → ASSIGN → DISPATCH → EXECUTE → VERIFY → COMPLETE → EXPERIENCE → SETTLE → ANALYZE → IMPROVE**
+
+The final Business OS should make **Services** the operational bridge between Click's commercial ecosystem and real-world service fulfillment.
+
+The architecture should clearly separate:
+
+**WHAT IS THE SERVICE?**
+→ Services
+
+**WHO PROVIDES IT?**
+→ Partners & Suppliers / approved Click-operated teams
+
+**WHAT IS THE CUSTOMER BUYING?**
+→ Sales & Commerce
+
+**HOW MUCH IS CHARGED?**
+→ Sales & Commerce
+
+**WHAT IS THE OFFICIAL FINANCIAL IMPACT?**
+→ Finance
+
+**WHEN/WHERE/HOW IS IT DELIVERED?**
+→ Services + Operations
+
+**IS IT GOOD/SAFE/COMPLIANT?**
+→ Quality / Risk / Compliance
+
+**WHO IS THE CUSTOMER AND WHAT IS OUR RELATIONSHIP?**
+→ CRM
+
+**WHAT COMMUNICATION OCCURRED?**
+→ Customer & Partner Communications
+
+**WHAT HAPPENED TO THE SERVICE?**
+→ Services
+
+**WHAT DOES THE BUSINESS LEARN?**
+→ Analytics & BI

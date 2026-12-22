@@ -1,0 +1,3384 @@
+# BUSINESS OS — CLICK MAPS, LOCATIONS & GEOSPATIAL OPERATIONS
+## Complete Production-Ready Enterprise Maps, Location Intelligence, Geospatial Data & Spatial Operations Module
+
+Build the **Maps, Locations & Geospatial Operations** module inside Click Business OS as a complete enterprise-grade **location intelligence and geospatial operations platform**.
+
+This module must be significantly more than:
+
+- A map screen
+- A Google Maps wrapper
+- A branch locator
+- A GPS tracker
+- A route page
+- A list of addresses
+- A geofence tool
+
+It must provide Click with a centralized geospatial foundation for:
+
+- Locations
+- Addresses
+- Coordinates
+- Places
+- Branches
+- Facilities
+- Service areas
+- Territories
+- Regions
+- Zones
+- Geofences
+- Routes
+- Distance
+- Travel time
+- Coverage
+- Spatial relationships
+- Location intelligence
+- Field operations
+- Delivery operations
+- Booking availability
+- Service availability
+- Partner coverage
+- Customer proximity
+- Geographic analytics
+- Territory management
+- Network planning
+- Geospatial events
+- Spatial rules
+- Maps
+- Geocoding
+- Reverse geocoding
+- Routing
+- Geospatial search
+- Geospatial visualization
+
+The module must function as a **shared geospatial capability for the entire Click ecosystem**.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING CLICK SYSTEM
+
+Before writing or changing code, inspect the complete existing Click ecosystem.
+
+Inspect:
+
+- Frontend
+- Backend
+- Database
+- Database schema
+- API architecture
+- Authentication
+- Identity
+- Organization
+- Roles
+- Permissions
+- HR
+- People
+- Partners
+- Suppliers
+- Customers
+- CRM
+- Services
+- Operations
+- Bookings
+- Sales & Commerce
+- Orders
+- Inventory
+- Warehouse
+- Supply Chain
+- Logistics
+- Field Workforce
+- Projects
+- Finance
+- Procurement
+- Quality
+- Trust, Safety & Fraud
+- Risk, Compliance & Security
+- Communications
+- Notifications
+- Documents & Knowledge
+- Content & Media
+- Analytics & BI
+- AI & Automation
+- Administration
+- Audit
+- Search
+- Existing maps
+- Location systems
+- Address systems
+- GPS integrations
+- Routing providers
+- Geocoding providers
+- Geospatial databases
+- Location APIs
+- Existing branch/location records
+- Existing service areas
+- Existing delivery zones
+
+Understand what already exists.
+
+Reuse it.
+
+Do NOT create duplicate:
+
+- Authentication
+- Users
+- Customers
+- Partners
+- Organizations
+- Branches
+- Employees
+- Service definitions
+- Booking records
+- Orders
+- Inventory
+- Shipments
+- Field assignments
+- Accounting
+- Analytics infrastructure
+- Notification systems
+- Permission systems
+
+---
+
+# 2. CORE PURPOSE
+
+Maps, Locations & Geospatial Operations answers:
+
+> **Where is something, what geographic area does it belong to, what is near it, what can operate there, how can people or goods move there, what geographic rules apply, and what does the location data tell Click about its operations?**
+
+Core lifecycle:
+
+**CAPTURE → VALIDATE → GEOCODE → STANDARDIZE → CLASSIFY → ORGANIZE → MAP → ANALYZE → OPERATE → MONITOR → UPDATE → GOVERN**
+
+---
+
+# 3. IMPORTANT ARCHITECTURAL BOUNDARY
+
+### This module owns:
+
+- Geospatial location records
+- Coordinates
+- Address normalization
+- Geocoding references
+- Reverse geocoding
+- Places
+- Geographic hierarchy
+- Regions
+- Zones
+- Territories
+- Service areas
+- Coverage areas
+- Geofences
+- Spatial relationships
+- Spatial calculations
+- Distance calculations
+- Travel-time calculations
+- Route references
+- Route optimization capabilities
+- Geospatial search
+- Map visualization
+- Spatial rules
+- Geographic events
+- Location intelligence
+- Geospatial analytics
+- Geospatial data quality
+- Geospatial APIs
+- Map provider abstraction
+- Geospatial infrastructure
+
+### Locations & Branches owns:
+
+- Official business location/branch entity
+- Branch lifecycle
+- Branch management
+- Branch operational configuration
+
+This module provides the geographic layer for those records.
+
+### Field Workforce owns:
+
+- Workforce assignment
+- Worker execution
+- Worker status
+
+This module provides:
+
+- Maps
+- Location
+- Route
+- Distance
+- Geofence
+- Spatial intelligence
+
+### Supply Chain owns:
+
+- Shipment
+- Logistics execution
+- Transportation operations
+
+This module provides:
+
+- Route
+- Geographic calculations
+- Geospatial visibility
+
+### Bookings owns:
+
+- Booking
+- Reservation
+- Availability
+
+This module provides:
+
+- Location
+- Distance
+- Service area
+- Travel information
+
+### Finance owns:
+
+- Financial transactions
+
+This module may provide geographic dimensions for financial analysis.
+
+---
+
+# 4. CLICK GEOSPATIAL FOUNDATION
+
+Build a reusable geospatial foundation for:
+
+**Customer App**
+
+**Partner App**
+
+**Business OS**
+
+**Website**
+
+**Admin**
+
+**Field Workforce**
+
+**Supply Chain**
+
+**Bookings**
+
+**Services**
+
+**Sales & Commerce**
+
+**Marketing**
+
+**Analytics**
+
+**Trust & Safety**
+
+---
+
+# 5. LOCATION OBJECT MODEL
+
+Create a standardized location model.
+
+A location should support:
+
+- Location ID
+- Name
+- Type
+- Address
+- Coordinates
+- Latitude
+- Longitude
+- Country
+- State/Province
+- District/County
+- City/Town
+- Postal code
+- Locality
+- Neighborhood
+- Landmark
+- Time zone
+- Geo hierarchy
+- Parent location
+- Child locations
+- Organization
+- Business unit
+- Branch reference
+- Facility reference
+- Service area reference
+- Status
+- Source
+- Verification status
+- Accuracy
+- Created date
+- Updated date
+
+---
+
+# 6. LOCATION TYPES
+
+Support configurable types:
+
+### Geographic
+
+- Country
+- State
+- Province
+- District
+- County
+- City
+- Town
+- Village
+- Locality
+- Neighborhood
+- Postal Area
+- Region
+
+### Business
+
+- Headquarters
+- Office
+- Branch
+- Store
+- Warehouse
+- Distribution Center
+- Service Center
+- Hub
+- Pickup Point
+- Drop-off Point
+- Partner Location
+- Merchant Location
+- Customer Location
+- Facility
+
+### Operational
+
+- Service Area
+- Delivery Zone
+- Coverage Area
+- Territory
+- Route
+- Worksite
+- Project Site
+- Event Site
+- Restricted Zone
+- Emergency Zone
+
+---
+
+# 7. LOCATION HIERARCHY
+
+Support:
+
+**Country**
+
+→
+
+**State/Province**
+
+→
+
+**District/County**
+
+→
+
+**City/Town**
+
+→
+
+**Locality**
+
+→
+
+**Neighborhood**
+
+→
+
+**Street**
+
+→
+
+**Address**
+
+→
+
+**Building/Unit**
+
+Where applicable.
+
+Do not force every location into every hierarchy level.
+
+---
+
+# 8. MULTI-LEVEL BUSINESS GEOGRAPHY
+
+Support:
+
+**Organization**
+
+→
+
+**Region**
+
+→
+
+**Territory**
+
+→
+
+**Zone**
+
+→
+
+**Branch**
+
+→
+
+**Service Area**
+
+→
+
+**Operational Site**
+
+This must be configurable.
+
+---
+
+# 9. ADDRESS MANAGEMENT
+
+Support structured addresses:
+
+- Address line 1
+- Address line 2
+- Building
+- Unit
+- Street
+- Locality
+- City
+- District
+- State
+- Postal code
+- Country
+- Landmark
+- Contact reference
+
+---
+
+# 10. ADDRESS STANDARDIZATION
+
+Normalize addresses.
+
+Detect:
+
+- Duplicate addresses
+- Misspellings
+- Invalid postal codes
+- Missing locality
+- Conflicting city/state
+- Invalid coordinates
+- Duplicate locations
+
+Never silently replace an approved official address.
+
+---
+
+# 11. ADDRESS VERIFICATION
+
+Track:
+
+- Verified
+- Partially verified
+- Unverified
+- Invalid
+- Pending review
+
+Support verification sources.
+
+---
+
+# 12. GEOCODING
+
+Provide geocoding services:
+
+**Address → Coordinates**
+
+Support:
+
+- Provider
+- Confidence
+- Accuracy
+- Timestamp
+- Result source
+- Match type
+
+---
+
+# 13. REVERSE GEOCODING
+
+Support:
+
+**Coordinates → Address / Geographic Area**
+
+Use cases:
+
+- Field arrival
+- Delivery
+- Customer location
+- Geospatial event
+- Map interaction
+- Service area detection
+
+---
+
+# 14. GEOCODING PROVIDER ABSTRACTION
+
+Do NOT tightly couple Click to one map provider.
+
+Create a provider abstraction layer.
+
+Potential providers may include approved commercial or open-source services.
+
+Support:
+
+- Primary provider
+- Secondary provider
+- Failover
+- Rate limits
+- API credentials
+- Usage monitoring
+- Cost monitoring
+- Provider health
+
+Provider configuration belongs in Administration.
+
+---
+
+# 15. MAP PROVIDER ABSTRACTION
+
+The frontend should use a common Click Maps interface.
+
+The underlying provider can be changed without rewriting the entire application.
+
+---
+
+# 16. MAP TYPES
+
+Support:
+
+- Standard map
+- Satellite where licensed
+- Terrain where available
+- Hybrid
+- Dark map
+- Light map
+- Operational map
+- Heat map
+- Route map
+- Coverage map
+- Territory map
+
+Provider capabilities determine which are available.
+
+---
+
+# 17. MAP COMPONENT
+
+Create reusable:
+
+## ClickMap
+
+Reusable across:
+
+- Customer
+- Partner
+- Business OS
+- Field Workforce
+- Supply Chain
+- Bookings
+- Services
+- Locations
+- Analytics
+
+---
+
+# 18. MAP CONTROLS
+
+Support:
+
+- Zoom
+- Search
+- Current location
+- Layers
+- Full screen
+- Map style
+- Measure distance
+- Draw area
+- Draw line
+- Draw point
+- Route
+- Clear
+- Legend
+- Filters
+
+---
+
+# 19. MAP LAYERS
+
+Support:
+
+- Locations
+- Branches
+- Warehouses
+- Partners
+- Service areas
+- Delivery zones
+- Territories
+- Workforce
+- Routes
+- Shipments
+- Bookings
+- Projects
+- Customers where authorized
+- Incidents
+- Geofences
+- Heat maps
+
+Permissions must apply to every layer.
+
+---
+
+# 20. LOCATION SEARCH
+
+Search by:
+
+- Name
+- Address
+- City
+- Postal code
+- Coordinates
+- Location ID
+- Branch
+- Organization
+- Service
+- Territory
+- Region
+
+---
+
+# 21. GEOSPATIAL SEARCH
+
+Support:
+
+### Near Me
+
+Find nearby authorized locations.
+
+### Within Radius
+
+Example:
+
+“Locations within 5 km.”
+
+### Within Area
+
+Find records inside a polygon.
+
+### Along Route
+
+Find locations along a route.
+
+### Nearest
+
+Find nearest qualified:
+
+- Worker
+- Partner
+- Branch
+- Warehouse
+- Service provider
+- Facility
+
+---
+
+# 22. DISTANCE CALCULATION
+
+Support:
+
+- Straight-line distance
+- Road distance
+- Travel distance
+
+Clearly distinguish them.
+
+Do not present straight-line distance as driving distance.
+
+---
+
+# 23. TRAVEL TIME
+
+Support:
+
+- Estimated travel time
+- Provider
+- Timestamp
+- Traffic-aware estimate where available
+- Mode
+
+---
+
+# 24. TRAVEL MODES
+
+Configurable:
+
+- Driving
+- Walking
+- Cycling
+- Two-wheeler
+- Public transport where supported
+- Other approved modes
+
+---
+
+# 25. ROUTING
+
+Support:
+
+**Origin → Destination**
+
+and:
+
+**Origin → Stop 1 → Stop 2 → Destination**
+
+---
+
+# 26. ROUTE OPTIMIZATION
+
+Support multi-stop optimization.
+
+Consider:
+
+- Distance
+- Travel time
+- Time windows
+- Priority
+- Capacity
+- Service duration
+- Worker eligibility
+- Vehicle constraints
+
+Do not automatically execute route changes without authorization where business impact is significant.
+
+---
+
+# 27. ROUTE OBJECT
+
+Track:
+
+- Route ID
+- Origin
+- Destination
+- Stops
+- Distance
+- Estimated time
+- Actual time reference
+- Mode
+- Provider
+- Generated time
+- Version
+- Status
+
+---
+
+# 28. ROUTE HISTORY
+
+Do not overwrite previous route decisions.
+
+Maintain:
+
+- Original route
+- Updated route
+- Reason
+- Timestamp
+- User/system
+- Provider
+
+---
+
+# 29. SERVICE AREAS
+
+Create service areas using:
+
+- Radius
+- Polygon
+- Administrative boundary
+- Postal code
+- Custom zone
+- Drive-time area
+
+---
+
+# 30. SERVICE AREA OBJECT
+
+Fields:
+
+- Service Area ID
+- Name
+- Type
+- Geometry
+- Services
+- Organization
+- Branch
+- Partner
+- Workforce
+- Availability
+- Effective date
+- Expiry
+- Status
+
+---
+
+# 31. SERVICE AREA RULES
+
+Determine:
+
+- Service available
+- Service unavailable
+- Service surcharge reference
+- Workforce eligibility
+- Booking eligibility
+- Delivery eligibility
+- Partner eligibility
+
+Actual commercial pricing remains with Sales & Commerce.
+
+---
+
+# 32. DELIVERY ZONES
+
+Support:
+
+- Zone
+- Geometry
+- Delivery availability
+- Delivery time
+- Capacity
+- Operational restrictions
+
+Supply Chain/Commerce remains source of truth for delivery execution/commercial rules.
+
+---
+
+# 33. TERRITORIES
+
+Support territories for:
+
+- Sales
+- Service
+- Workforce
+- Partner management
+- Operations
+- Marketing
+- Support
+
+A territory can be reused by multiple modules.
+
+---
+
+# 34. TERRITORY HIERARCHY
+
+Example:
+
+**Country**
+
+→
+
+**State**
+
+→
+
+**Region**
+
+→
+
+**Territory**
+
+→
+
+**Zone**
+
+→
+
+**Local Area**
+
+---
+
+# 35. TERRITORY OWNERSHIP
+
+A territory may have:
+
+- Owner
+- Manager
+- Team
+- Branch
+- Partner group
+- Service group
+
+Do not duplicate employee or team records.
+
+---
+
+# 36. GEOPOLITICAL DATA
+
+Support:
+
+- Country
+- State
+- Province
+- District
+- City
+- Postal code
+- Administrative boundaries
+
+Use authoritative/licensed geographic datasets.
+
+Do not hard-code temporary boundaries into business logic.
+
+---
+
+# 37. TIME ZONES
+
+Each location should support time zone.
+
+Use location-aware time handling for:
+
+- Bookings
+- Services
+- Workforce
+- Communications
+- Operating hours
+- Analytics
+
+Do not assume the organization's default time zone applies everywhere.
+
+---
+
+# 38. OPERATING HOURS
+
+Location records may reference:
+
+- Opening time
+- Closing time
+- Holidays
+- Special hours
+- Service hours
+- Delivery hours
+- Booking hours
+
+Locations/Branches owns official operating hours where applicable.
+
+---
+
+# 39. HOLIDAY / BLACKOUT AREAS
+
+Support geographic rules for:
+
+- Holiday closure
+- Temporary closure
+- Restricted access
+- Emergency restriction
+- Event restriction
+
+---
+
+# 40. GEOFENCES
+
+Support:
+
+- Circular geofence
+- Polygon geofence
+- Multi-polygon
+- Route corridor
+- Administrative boundary
+
+---
+
+# 41. GEOFENCE EVENTS
+
+Support:
+
+- Enter
+- Exit
+- Dwell
+- Cross
+- Approaching
+
+---
+
+# 42. GEOFENCE USE CASES
+
+Examples:
+
+- Worker arrival
+- Worker departure
+- Delivery arrival
+- Warehouse arrival
+- Service site arrival
+- Restricted zone
+- Event perimeter
+- Customer pickup area
+- Emergency area
+
+---
+
+# 43. IMPORTANT GEOFENCE RULE
+
+A geofence event is a **signal**, not automatically proof of:
+
+- Work completion
+- Customer presence
+- Service quality
+- Delivery completion
+- Attendance
+- Fraud
+
+Business rules must determine how it is used.
+
+---
+
+# 44. LOCATION EVENTS
+
+Create a standardized location event model:
+
+- Event ID
+- Entity
+- Event type
+- Coordinates
+- Timestamp
+- Accuracy
+- Source
+- Device/reference
+- Related business record
+- Geofence
+- Audit
+
+---
+
+# 45. REAL-TIME LOCATION
+
+Support authorized real-time location for operational use cases such as:
+
+- Active field work
+- Active delivery
+- Active route
+- Fleet operations
+
+Do not build unrestricted permanent tracking.
+
+---
+
+# 46. LOCATION PRIVACY
+
+Location collection must be:
+
+- Purpose-specific
+- Permission-controlled
+- Transparent
+- Secure
+- Retained appropriately
+
+---
+
+# 47. LOCATION ACCURACY
+
+Store:
+
+- Latitude
+- Longitude
+- Accuracy radius
+- Timestamp
+- Source
+
+Never assume GPS coordinates are exact.
+
+---
+
+# 48. LOCATION SOURCE
+
+Track:
+
+- GPS
+- Network
+- Device
+- User entered
+- Geocoded
+- Provider
+- Imported
+- System generated
+
+---
+
+# 49. LOCATION QUALITY
+
+Create:
+
+- High confidence
+- Medium confidence
+- Low confidence
+- Unknown
+
+---
+
+# 50. MAP MATCHING
+
+Where supported, match noisy GPS traces to roads/routes.
+
+Useful for:
+
+- Fleet
+- Delivery
+- Field operations
+
+---
+
+# 51. LOCATION HISTORY
+
+Store historical location events according to retention policy.
+
+Do not retain detailed location history forever by default.
+
+---
+
+# 52. CUSTOMER LOCATION
+
+Customer locations should support:
+
+- Saved address
+- Coordinates
+- Address label
+- Delivery instructions
+- Landmark
+- Verification
+
+CRM/customer identity remains source of truth for customer identity.
+
+---
+
+# 53. ADDRESS LABELS
+
+Support:
+
+- Home
+- Work
+- Other
+- Office
+- Farm
+- Site
+- Custom
+
+Do not assume a label proves physical residence.
+
+---
+
+# 54. PARTNER LOCATION
+
+Partner location may include:
+
+- Business address
+- Branch
+- Service area
+- Pickup point
+- Warehouse
+- Merchant location
+
+Partners & Suppliers remains source of truth for partner organization.
+
+---
+
+# 55. BUSINESS LOCATION
+
+Support:
+
+- HQ
+- Branch
+- Office
+- Warehouse
+- Service center
+- Hub
+- Store
+- Facility
+
+Locations & Branches remains source of truth for business locations.
+
+---
+
+# 56. LOCATION RELATIONSHIPS
+
+A location can be related to:
+
+- Organization
+- Branch
+- Partner
+- Supplier
+- Customer
+- Service
+- Booking
+- Order
+- Project
+- Warehouse
+- Worker
+- Route
+- Territory
+- Campaign
+- Event
+
+Use references, not duplicated records.
+
+---
+
+# 57. LOCATION HISTORY
+
+Track:
+
+- Created
+- Updated
+- Moved
+- Renamed
+- Reclassified
+- Closed
+- Reopened
+- Boundary changed
+
+---
+
+# 58. TEMPORARY LOCATIONS
+
+Support:
+
+- Event location
+- Pop-up store
+- Temporary warehouse
+- Temporary service site
+- Project site
+- Emergency facility
+
+---
+
+# 59. MOBILE LOCATION CAPTURE
+
+Allow authorized mobile users to:
+
+- Capture location
+- Confirm location
+- Search location
+- Scan QR
+- Save place
+- Report incorrect location
+
+---
+
+# 60. QR LOCATION
+
+Support QR codes for:
+
+- Branch
+- Warehouse
+- Service site
+- Equipment location
+- Pickup point
+- Worksite
+
+QR must resolve to an authorized Click record.
+
+---
+
+# 61. LOCATION VALIDATION
+
+Validate:
+
+- Coordinates
+- Address
+- Postal code
+- Administrative boundary
+- Duplicate
+- Serviceability
+- Provider confidence
+
+---
+
+# 62. DUPLICATE LOCATION DETECTION
+
+Detect duplicates using:
+
+- Coordinates
+- Address
+- Name
+- Organization
+- Distance
+- Postal code
+
+Never automatically merge official records without appropriate review.
+
+---
+
+# 63. LOCATION MERGE
+
+Support controlled merge:
+
+- Source record
+- Target record
+- Reason
+- Dependencies
+- Approval
+- Audit
+- Redirect/reference handling
+
+---
+
+# 64. LOCATION SPLIT
+
+Support cases where one location record must become multiple locations.
+
+Preserve historical relationships.
+
+---
+
+# 65. MAP DRAWING
+
+Authorized users may draw:
+
+- Point
+- Line
+- Polygon
+- Circle
+- Route corridor
+
+Use cases:
+
+- Service area
+- Territory
+- Delivery zone
+- Restricted area
+- Project site
+- Operational zone
+
+---
+
+# 66. GEOMETRY VALIDATION
+
+Validate:
+
+- Self-intersections
+- Invalid polygons
+- Missing coordinates
+- Invalid coordinate system
+- Excessive complexity
+
+---
+
+# 67. GEOSPATIAL DATA FORMAT
+
+Support standards such as:
+
+- GeoJSON
+- Coordinates
+- Point
+- LineString
+- Polygon
+- MultiPoint
+- MultiLineString
+- MultiPolygon
+
+Use a proper geospatial database type where supported.
+
+---
+
+# 68. COORDINATE REFERENCE SYSTEM
+
+Use a standardized coordinate reference system.
+
+Default web mapping coordinates should generally use **WGS84 / EPSG:4326** where appropriate.
+
+Do not mix coordinate systems without explicit conversion.
+
+---
+
+# 69. SPATIAL DATABASE
+
+Use a proper geospatial database capability.
+
+If PostgreSQL is used, prefer **PostGIS** for spatial operations instead of storing latitude/longitude as the only representation.
+
+Support:
+
+- Spatial indexes
+- Distance queries
+- Intersection
+- Containment
+- Polygon operations
+- Nearest-neighbor queries
+
+---
+
+# 70. GEOSPATIAL OPERATIONS
+
+Support:
+
+- Distance
+- Within
+- Contains
+- Intersects
+- Overlaps
+- Touches
+- Nearest
+- Buffer
+- Union
+- Difference
+- Simplification
+
+---
+
+# 71. SPATIAL INDEXING
+
+Optimize:
+
+- Nearby search
+- Polygon search
+- Map loading
+- Territory queries
+- Geofence queries
+- Route queries
+
+---
+
+# 72. MAP PERFORMANCE
+
+Do not load thousands of markers individually.
+
+Use:
+
+- Clustering
+- Vector tiles where appropriate
+- Server-side filtering
+- Bounding-box queries
+- Pagination
+- Lazy loading
+- Simplified geometry
+- Aggregation
+
+---
+
+# 73. MAP CLUSTERING
+
+Support marker clustering based on:
+
+- Zoom
+- Density
+- Entity type
+- Permission
+- Layer
+
+---
+
+# 74. HEAT MAPS
+
+Support heat maps for authorized analytics such as:
+
+- Orders
+- Demand
+- Service requests
+- Bookings
+- Delivery demand
+- Incidents
+- Workforce demand
+- Partner density
+
+Do not expose sensitive individual-level data through heat maps.
+
+---
+
+# 75. GEOSPATIAL ANALYTICS
+
+Support:
+
+- Demand density
+- Service coverage
+- Customer density
+- Partner density
+- Workforce coverage
+- Delivery density
+- Booking density
+- Sales density
+- Incident density
+- Operational bottlenecks
+
+---
+
+# 76. COVERAGE ANALYSIS
+
+Compare:
+
+**Demand**
+
+vs
+
+**Available capacity**
+
+by geography.
+
+Example:
+
+- Demand high
+- Workforce low
+- Partner capacity low
+- Service coverage insufficient
+
+---
+
+# 77. SERVICEABILITY ENGINE
+
+Create a reusable serviceability engine.
+
+Input:
+
+- Customer location
+- Service
+- Date/time
+- Capacity
+- Partner
+- Workforce
+- Operational rules
+
+Output:
+
+- Serviceable
+- Not serviceable
+- Conditionally serviceable
+- Requires review
+
+---
+
+# 78. SERVICEABILITY RULE
+
+Do not define serviceability using distance alone.
+
+Consider:
+
+- Service area
+- Workforce
+- Partner
+- Operating hours
+- Capacity
+- Booking availability
+- Restrictions
+- Logistics
+- Safety
+- Commercial rules
+
+---
+
+# 79. NEAREST RESOURCE ENGINE
+
+Find nearest eligible:
+
+- Worker
+- Partner
+- Branch
+- Warehouse
+- Service center
+- Pickup point
+- Vehicle
+
+Eligibility must be checked before distance ranking.
+
+---
+
+# 80. GEOGRAPHIC ASSIGNMENT
+
+Support:
+
+- Territory assignment
+- Branch assignment
+- Service area assignment
+- Workforce area
+- Partner area
+- Sales territory
+
+Rules must be versioned.
+
+---
+
+# 81. TERRITORY OVERLAP
+
+Detect:
+
+- Overlapping territories
+- Missing territory
+- Conflicting ownership
+- Duplicate boundaries
+
+---
+
+# 82. TERRITORY VERSIONING
+
+Maintain:
+
+- Version
+- Effective date
+- Previous version
+- New version
+- Change reason
+- Approver
+
+Historical analytics must use the appropriate geography version.
+
+---
+
+# 83. LOCATION-BASED RULE ENGINE
+
+Support rules such as:
+
+IF customer is inside service area  
+→ service available.
+
+IF branch is inside territory  
+→ territory owner applies.
+
+IF worker is within operational zone  
+→ arrival signal eligible.
+
+IF location is restricted  
+→ assignment blocked.
+
+Rules must be permission-controlled and auditable.
+
+---
+
+# 84. LOCATION-BASED PRICING REFERENCE
+
+Provide geographic inputs to Sales & Commerce.
+
+Examples:
+
+- Delivery zone
+- Distance band
+- Service area
+- Location surcharge reference
+
+Do NOT own final pricing.
+
+---
+
+# 85. LOCATION-BASED MARKETING
+
+Marketing may use approved geographic segments.
+
+Examples:
+
+- City campaign
+- Local offer
+- Branch catchment
+- Service area
+
+Marketing owns campaign execution.
+
+---
+
+# 86. LOCATION-BASED BOOKINGS
+
+Bookings may use:
+
+- Service area
+- Distance
+- Travel time
+- Provider location
+- Resource location
+
+Bookings owns reservation.
+
+---
+
+# 87. FIELD WORKFORCE INTEGRATION
+
+Field Workforce uses:
+
+- Worker location
+- Service location
+- Distance
+- Route
+- Geofence
+- Travel time
+
+Field Workforce owns worker assignment and execution.
+
+---
+
+# 88. SUPPLY CHAIN INTEGRATION
+
+Supply Chain uses:
+
+- Origin
+- Destination
+- Route
+- Delivery zone
+- Vehicle route
+- Warehouse geography
+- Shipment location
+
+Supply Chain owns shipment execution.
+
+---
+
+# 89. INVENTORY INTEGRATION
+
+Inventory may use:
+
+- Warehouse location
+- Stock location
+- Nearby warehouse
+- Transfer route
+
+Inventory owns physical stock.
+
+---
+
+# 90. PARTNER INTEGRATION
+
+Partners may have:
+
+- Business location
+- Service area
+- Coverage
+- Pickup point
+- Delivery area
+
+Partners owns relationship.
+
+---
+
+# 91. CUSTOMER CRM INTEGRATION
+
+CRM may use geographic attributes for:
+
+- Customer segmentation
+- Territory
+- Service coverage
+- Customer analytics
+
+CRM remains source of truth for relationship data.
+
+---
+
+# 92. SALES TERRITORIES
+
+Support:
+
+- Sales territory
+- Owner
+- Team
+- Geography
+- Account coverage
+
+Sales owns commercial pipeline.
+
+---
+
+# 93. SUPPORT TERRITORIES
+
+Support may route cases based on:
+
+- Customer location
+- Service location
+- Branch
+- Region
+
+Support owns case lifecycle.
+
+---
+
+# 94. PROJECT SITES
+
+Projects may reference:
+
+- Project site
+- Coordinates
+- Territory
+- Nearby facilities
+- Route
+
+Projects owns project.
+
+---
+
+# 95. EMERGENCY GEOGRAPHY
+
+Support emergency geographic controls:
+
+- Emergency zones
+- Incident area
+- Evacuation area
+- Restricted area
+- Safety perimeter
+
+Trust & Safety / Risk / Operations own incident decisions.
+
+---
+
+# 96. RESTRICTED AREAS
+
+Support:
+
+- No-service zones
+- Temporary restrictions
+- Safety zones
+- Regulatory zones
+- Operational restrictions
+
+Never assume a restricted zone means a permanent ban.
+
+---
+
+# 97. GEOSPATIAL RISK
+
+Integrate with Trust, Safety & Fraud for:
+
+- Location anomalies
+- Impossible travel
+- Suspicious geographic patterns
+- High-risk areas
+
+Location alone must never be treated as proof of fraud.
+
+---
+
+# 98. IMPOSSIBLE TRAVEL
+
+Detect potentially impossible movement such as:
+
+Location A → Location B
+
+within an unrealistic time.
+
+This should create a signal for investigation, not an automatic fraud determination.
+
+---
+
+# 99. LOCATION ANOMALIES
+
+Detect:
+
+- Sudden impossible movement
+- Repeated GPS jumps
+- Duplicate coordinates
+- Spoofing indicators
+- Provider inconsistency
+
+Treat anomalies as signals.
+
+---
+
+# 100. LOCATION SPOOFING
+
+Where applicable, detect:
+
+- Mock location indicators
+- Impossible accuracy
+- Teleportation
+- Device inconsistency
+- Sensor inconsistency
+
+Do not automatically punish users solely from one signal.
+
+---
+
+# 101. LOCATION PRIVACY GOVERNANCE
+
+Define:
+
+- Who can view location
+- What granularity
+- When
+- Why
+- Retention
+- Export restrictions
+- Audit
+
+Sensitive location data must be protected.
+
+---
+
+# 102. CUSTOMER LOCATION PRIVACY
+
+Do not expose:
+
+- Exact home coordinates unnecessarily
+- Private saved addresses
+- Customer location history
+- Other customers' locations
+
+---
+
+# 103. WORKER LOCATION PRIVACY
+
+Do not expose:
+
+- Private location history
+- Off-duty location
+- Home location
+- Unnecessary movement history
+
+---
+
+# 104. PARTNER LOCATION PRIVACY
+
+Protect:
+
+- Business location
+- Warehouse
+- Operational facility
+- Restricted location
+- Partner activity
+
+---
+
+# 105. LOCATION DATA RETENTION
+
+Retention must vary by:
+
+- Operational need
+- Legal requirement
+- Safety requirement
+- Business need
+- Privacy policy
+
+Do not retain precise location indefinitely by default.
+
+---
+
+# 106. MAP EXPORT
+
+Support controlled export of:
+
+- Map image
+- GeoJSON
+- CSV
+- Route
+- Territory
+- Analytical result
+
+Apply permission and privacy rules.
+
+---
+
+# 107. EXTERNAL SHARING
+
+External map links must:
+
+- Expire
+- Be scoped
+- Avoid sensitive data
+- Be auditable
+
+---
+
+# 108. LOCATION API
+
+Create reusable APIs:
+
+- Geocode
+- Reverse geocode
+- Nearby
+- Distance
+- Route
+- Serviceability
+- Geofence
+- Territory
+- Location lookup
+- Spatial search
+
+---
+
+# 109. API RATE LIMITING
+
+Control:
+
+- Geocoding
+- Routing
+- Reverse geocoding
+- Map tiles
+- Spatial queries
+
+Monitor provider usage and cost.
+
+---
+
+# 110. PROVIDER FAILURE
+
+If map provider fails:
+
+- Show graceful fallback
+- Preserve business records
+- Retry safely
+- Switch provider where supported
+- Do not corrupt location data
+
+---
+
+# 111. PROVIDER COST MONITORING
+
+Track:
+
+- API requests
+- Geocoding usage
+- Routing usage
+- Map usage
+- Cost estimates
+- Quotas
+- Errors
+
+---
+
+# 112. OFFLINE MAP SUPPORT
+
+Where legally/licensing-wise supported, provide limited offline capabilities for:
+
+- Field workers
+- Delivery
+- Remote sites
+
+Never assume offline maps are available from every provider.
+
+---
+
+# 113. MAP CACHE
+
+Cache safe data such as:
+
+- Geocoding references
+- Route results
+- Location metadata
+
+Respect provider licensing and retention rules.
+
+---
+
+# 114. REAL-TIME MAP
+
+Support real-time operational map for authorized users.
+
+Show:
+
+- Active workers
+- Active deliveries
+- Active routes
+- Incidents
+- Open jobs
+
+Use event streaming where required.
+
+---
+
+# 115. LIVE MAP SECURITY
+
+Real-time maps must enforce permissions at the backend.
+
+Do not rely only on frontend hiding.
+
+---
+
+# 116. LOCATION NOTIFICATION
+
+Location events can trigger:
+
+- Arrival notification
+- Delivery update
+- Service ETA
+- Supervisor alert
+- Geofence alert
+
+Use centralized Communications/Notifications.
+
+---
+
+# 117. MAP SEARCH
+
+Provide fast search with:
+
+- Address autocomplete
+- Location suggestions
+- Recent locations
+- Saved locations
+- Nearby places
+- Business locations
+
+---
+
+# 118. PLACE MANAGEMENT
+
+Support place records:
+
+- Name
+- Category
+- Coordinates
+- Address
+- Hours
+- Organization
+- Verification
+- Source
+- Status
+
+---
+
+# 119. PLACE CATEGORIES
+
+Examples:
+
+- Restaurant
+- Hotel
+- Store
+- Hospital
+- School
+- Office
+- Warehouse
+- Service center
+- Cinema
+- Facility
+- Pickup point
+
+Do not automatically create Click-owned businesses from third-party place data.
+
+---
+
+# 120. THIRD-PARTY PLACE DATA
+
+Track:
+
+- Provider
+- External ID
+- Retrieved date
+- Usage rights
+- Confidence
+
+Do not claim third-party place information is Click-owned.
+
+---
+
+# 121. LOCATION VERIFICATION
+
+Support:
+
+- Internal verification
+- Partner verification
+- Customer confirmation
+- Provider verification
+
+Track verification source.
+
+---
+
+# 122. MAP DATA QUALITY
+
+Measure:
+
+- Invalid coordinates
+- Missing address
+- Duplicate locations
+- Low confidence
+- Stale data
+- Boundary conflicts
+- Unverified places
+
+---
+
+# 123. GEOSPATIAL DATA GOVERNANCE
+
+Maintain:
+
+- Data owner
+- Source
+- Version
+- Effective date
+- Expiry
+- Confidence
+- Update frequency
+
+---
+
+# 124. GEOSPATIAL MASTER DATA
+
+Centralize reusable:
+
+- Countries
+- States
+- Districts
+- Cities
+- Postal codes
+- Administrative boundaries
+- Service zones
+- Territories
+- Operational zones
+
+---
+
+# 125. ANALYTICS
+
+Create:
+
+### Location Analytics
+
+- Location count
+- Coverage
+- Density
+- Growth
+
+### Service Analytics
+
+- Service demand
+- Serviceability
+- Coverage gaps
+
+### Workforce Analytics
+
+- Workforce density
+- Capacity
+- Response time
+
+### Logistics Analytics
+
+- Route distance
+- Travel time
+- Delivery density
+
+### Customer Analytics
+
+- Customer density
+- Geographic retention
+- Demand
+
+### Partner Analytics
+
+- Partner density
+- Coverage
+- Performance geography
+
+---
+
+# 126. GEOSPATIAL BI
+
+Integrate with Analytics & BI.
+
+Support:
+
+- Choropleth maps
+- Heat maps
+- Bubble maps
+- Territory maps
+- Route maps
+- Density maps
+- Coverage maps
+
+Analytics & BI remains source of truth for certified KPIs.
+
+---
+
+# 127. SPATIAL FORECASTING
+
+Support:
+
+- Demand forecast by geography
+- Workforce forecast
+- Partner coverage forecast
+- Delivery demand
+- Service expansion
+
+---
+
+# 128. NETWORK PLANNING
+
+Support:
+
+- New branch analysis
+- Warehouse location analysis
+- Service center placement
+- Workforce hub planning
+- Partner coverage
+- Delivery hub planning
+
+---
+
+# 129. LOCATION OPTIMIZATION
+
+Analyze candidate locations based on:
+
+- Demand
+- Customers
+- Revenue
+- Workforce
+- Competitor/reference data where legally available
+- Logistics
+- Travel time
+- Coverage gaps
+- Operating cost references
+
+Do not automatically approve real-world expansion decisions.
+
+---
+
+# 130. CATCHMENT AREAS
+
+Support:
+
+- Branch catchment
+- Store catchment
+- Service center catchment
+- Warehouse catchment
+
+---
+
+# 131. DRIVE-TIME AREAS
+
+Where routing provider supports it, calculate:
+
+- 5-minute area
+- 10-minute area
+- 15-minute area
+- 30-minute area
+- Custom duration
+
+Do not confuse drive-time area with geographic radius.
+
+---
+
+# 132. DISTANCE BANDS
+
+Support:
+
+- 0–5 km
+- 5–10 km
+- 10–20 km
+- Custom
+
+Use configurable business rules.
+
+---
+
+# 133. GEO-SEGMENTATION
+
+Support segmentation by:
+
+- City
+- Region
+- Territory
+- Postal code
+- Service area
+- Radius
+- Polygon
+- Demand density
+
+Marketing/CRM owns customer segmentation decisions.
+
+---
+
+# 134. LOCATION-BASED CONTENT
+
+Content & Media may reference location:
+
+- Branch content
+- Local campaigns
+- Event content
+- Local service information
+
+Content remains source of truth for content.
+
+---
+
+# 135. LOCATION-BASED COMMUNICATION
+
+Communications may use:
+
+- Service area
+- Branch
+- Region
+- Event location
+
+Consent and communication policies still apply.
+
+---
+
+# 136. LOCATION-BASED ADS
+
+Marketing/Ads may use geographic targeting.
+
+This module provides geography.
+
+Marketing owns advertising.
+
+Trust/Safety/Compliance controls applicable restrictions.
+
+---
+
+# 137. LOCATION-BASED BOOKINGS
+
+Booking availability can depend on:
+
+- Service area
+- Provider location
+- Resource location
+- Customer location
+- Travel time
+
+Bookings owns the reservation.
+
+---
+
+# 138. LOCATION-BASED SERVICES
+
+Service availability may depend on:
+
+- Geographic coverage
+- Workforce
+- Partner
+- Capacity
+- Operating hours
+
+Services owns service definition.
+
+---
+
+# 139. LOCATION-BASED ORDERS
+
+Orders may reference:
+
+- Customer address
+- Pickup
+- Delivery
+- Warehouse
+- Route
+
+Orders/Commerce/Supply Chain remain source of truth.
+
+---
+
+# 140. LOCATION-BASED FRAUD SIGNALS
+
+Potential signals:
+
+- Impossible location
+- Repeated suspicious patterns
+- GPS spoofing
+- Multiple accounts at unusual location
+
+Do not automatically classify as fraud.
+
+---
+
+# 141. AI GEOSPATIAL ASSISTANT
+
+AI may:
+
+- Find nearby resources
+- Explain geographic patterns
+- Suggest service coverage
+- Recommend workforce zones
+- Identify coverage gaps
+- Analyze travel patterns
+- Suggest route options
+- Summarize map analytics
+- Detect spatial anomalies
+- Suggest candidate locations
+- Explain territory overlap
+
+---
+
+# 142. AI GUARDRAILS
+
+AI must NOT:
+
+- Invent coordinates
+- Invent addresses
+- Claim exact travel time without data
+- Make legal boundary claims without authoritative data
+- Change territories without authorization
+- Disable geofences
+- Override safety restrictions
+- Reveal private locations
+- Expose customer home addresses
+- Make fraud decisions solely from location
+- Automatically approve expansion
+- Automatically alter operational geography
+
+**AI recommendation ≠ geographic decision.**
+
+---
+
+# 143. MAP DATA SOURCES
+
+Every important geographic dataset should identify:
+
+- Source
+- Provider
+- Version
+- Timestamp
+- License
+- Confidence
+
+---
+
+# 144. BOUNDARY GOVERNANCE
+
+Administrative boundaries must be:
+
+- Versioned
+- Source-identified
+- Effective-dated
+
+Historical analytics must preserve the boundary version used.
+
+---
+
+# 145. LEGAL / REGULATORY GEOGRAPHY
+
+Where geographic boundaries have legal significance:
+
+- Use authoritative sources
+- Record source
+- Record effective date
+- Avoid unsupported legal conclusions
+
+---
+
+# 146. MAP ACCESSIBILITY
+
+Support:
+
+- Keyboard controls
+- Screen-reader alternatives
+- Textual location information
+- Accessible lists
+- High contrast
+- Reduced motion
+- Non-map alternative for important information
+
+A map must never be the only way to access critical information.
+
+---
+
+# 147. RESPONSIVE DESIGN
+
+Support:
+
+### Desktop
+
+Advanced operational GIS-style workspace.
+
+### Tablet
+
+Field and management map.
+
+### Mobile
+
+Search, location, navigation, serviceability, assigned operational data.
+
+---
+
+# 148. MAP PERFORMANCE
+
+Use:
+
+- Clustering
+- Spatial indexes
+- Tile strategies
+- Lazy loading
+- Bounding boxes
+- Server-side filtering
+- Geometry simplification
+- Background processing
+
+---
+
+# 149. SECURITY TESTING
+
+Test:
+
+- Unauthorized location access
+- Customer address leakage
+- Worker location leakage
+- Partner location leakage
+- Restricted zone leakage
+- Map layer leakage
+- Search leakage
+- API leakage
+- Export leakage
+- Shared-link leakage
+- AI leakage
+- Analytics leakage
+- Notification leakage
+
+---
+
+# 150. AUDIT
+
+Audit:
+
+- Location creation
+- Location change
+- Geocode
+- Reverse geocode
+- Boundary change
+- Territory change
+- Service area change
+- Geofence creation
+- Geofence modification
+- Route generation where business-critical
+- Manual override
+- Location export
+- Sensitive location access
+
+---
+
+# 151. DATA RETENTION
+
+Apply retention by:
+
+- Location type
+- Data sensitivity
+- Business purpose
+- Legal requirement
+- Operational requirement
+
+---
+
+# 152. ADMINISTRATION
+
+Configure:
+
+- Map providers
+- Geocoding providers
+- Routing providers
+- Coordinate systems
+- Location types
+- Geography hierarchy
+- Territory rules
+- Service area rules
+- Geofence rules
+- Location retention
+- Privacy
+- Map layers
+- API limits
+- Provider quotas
+- Data sources
+
+Global configuration belongs in Administration & System Settings.
+
+---
+
+# 153. API EVENTS
+
+Support:
+
+- location.created
+- location.updated
+- location.verified
+- location.invalidated
+- geocode.completed
+- geocode.failed
+- service_area.created
+- service_area.updated
+- territory.created
+- territory.updated
+- geofence.created
+- geofence.entered
+- geofence.exited
+- route.created
+- route.updated
+- route.failed
+- spatial_rule.triggered
+- location_data_quality.alerted
+
+Use event IDs and idempotency.
+
+---
+
+# 154. ERROR HANDLING
+
+Handle:
+
+- Provider unavailable
+- Invalid address
+- Geocode failure
+- Routing failure
+- Invalid geometry
+- GPS unavailable
+- Low GPS accuracy
+- Offline mode
+- Rate limit
+- API quota
+- Map tile failure
+- Spatial query timeout
+
+---
+
+# 155. FALLBACK
+
+If map visualization fails:
+
+The underlying location information must still be available through:
+
+- Address
+- Coordinates
+- Textual route information
+- Location list
+- Status
+
+The application must not become unusable simply because the map provider is unavailable.
+
+---
+
+# 156. DATA MODEL
+
+Create or integrate entities such as:
+
+- Location
+- Address
+- Coordinate
+- Place
+- Geography
+- AdministrativeBoundary
+- Territory
+- Zone
+- ServiceArea
+- CoverageArea
+- DeliveryZone
+- Geofence
+- GeofenceEvent
+- LocationEvent
+- Route
+- RouteStop
+- TravelEstimate
+- SpatialRule
+- LocationRelationship
+- LocationVerification
+- LocationSource
+- LocationHistory
+- MapProvider
+- GeocodingProvider
+- RoutingProvider
+- MapLayer
+- GeographicDataset
+- GeographicDatasetVersion
+
+---
+
+# 157. SOURCE-OF-TRUTH MODEL
+
+### Locations & Branches
+
+→ Official business locations, branches and facilities.
+
+### Maps, Locations & Geospatial Operations
+
+→ **Geospatial representation, geography, coordinates, spatial relationships, geocoding, routing, service areas, territories, geofences and spatial intelligence.**
+
+### Field Workforce
+
+→ Workforce assignment and field execution.
+
+### Supply Chain
+
+→ Shipment and logistics execution.
+
+### Bookings
+
+→ Reservations.
+
+### Services
+
+→ Service definitions.
+
+### Sales & Commerce
+
+→ Pricing and commercial transactions.
+
+### CRM
+
+→ Customer relationship.
+
+### Partners & Suppliers
+
+→ External organization relationships.
+
+### Inventory
+
+→ Physical stock.
+
+### Trust, Safety & Fraud
+
+→ Trust/fraud/safety decisions.
+
+### Analytics & BI
+
+→ Certified analytical models and KPIs.
+
+---
+
+# 158. CRITICAL BUSINESS RULES
+
+1. A map is a visualization, not the source of truth for every business record.
+2. A location is not automatically a branch.
+3. A branch is not automatically a warehouse.
+4. A customer address is not automatically a public place.
+5. Coordinates are not automatically exact.
+6. GPS presence is not proof of service completion.
+7. Geofence entry is not proof of work quality.
+8. Distance is not the same as travel time.
+9. Straight-line distance is not road distance.
+10. Serviceability is not based on distance alone.
+11. A service area is not automatically a territory.
+12. A territory is not automatically a service area.
+13. A geofence is not automatically a legal boundary.
+14. A map provider's place data is not automatically Click-owned data.
+15. Third-party place data requires appropriate usage rights.
+16. Historical geography must remain traceable.
+17. Territory changes must not silently rewrite historical analytics.
+18. Location history must respect privacy and retention.
+19. Customer home location must be protected.
+20. Worker private location must be protected.
+21. Real-time location must have a legitimate operational purpose.
+22. AI geographic recommendation ≠ authorization.
+23. Location anomaly ≠ fraud.
+24. Impossible travel ≠ confirmed fraud.
+25. Geofence event ≠ attendance automatically.
+26. Route estimate ≠ guaranteed arrival time.
+27. Provider outage must not destroy business records.
+28. Provider change must not require rewriting the entire application.
+29. Spatial rules must be auditable.
+30. High-impact geographic decisions require authorization.
+31. Official locations remain owned by the appropriate business/location module.
+32. Maps & Geospatial Operations owns the **geographic intelligence layer**, not every business object shown on the map.
+
+---
+
+# 159. END-TO-END EXAMPLE — CUSTOMER SERVICE
+
+**Customer Address**
+
+→
+
+**Geocode**
+
+→
+
+**Coordinates**
+
+→
+
+**Service Area Check**
+
+→
+
+**Serviceability**
+
+→
+
+**Available Personnel**
+
+→
+
+**Distance / Travel Time**
+
+→
+
+**Booking**
+
+→
+
+**Field Assignment**
+
+→
+
+**Route**
+
+→
+
+**Geofence / Arrival**
+
+→
+
+**Service Execution**
+
+→
+
+**Completion**
+
+→
+
+**Analytics**
+
+Maps & Geospatial Operations provides the geographic intelligence throughout this flow.
+
+---
+
+# 160. END-TO-END EXAMPLE — DELIVERY
+
+**Customer Address**
+
+→
+
+**Geocode**
+
+→
+
+**Delivery Zone**
+
+→
+
+**Warehouse**
+
+→
+
+**Route**
+
+→
+
+**Vehicle / Driver**
+
+→
+
+**Dispatch**
+
+→
+
+**Live Location**
+
+→
+
+**Arrival**
+
+→
+
+**Delivery**
+
+→
+
+**Completion**
+
+Supply Chain owns delivery execution.
+
+---
+
+# 161. END-TO-END EXAMPLE — WORKFORCE
+
+**Work Request**
+
+→
+
+**Required Skill**
+
+→
+
+**Eligible Workers**
+
+→
+
+**Nearest Qualified Worker**
+
+→
+
+**Travel Time**
+
+→
+
+**Assignment**
+
+→
+
+**Route**
+
+→
+
+**Arrival**
+
+→
+
+**Field Work**
+
+Maps provides spatial intelligence.
+
+Field Workforce owns the work execution.
+
+---
+
+# 162. END-TO-END EXAMPLE — NEW BRANCH
+
+**Candidate Area**
+
+→
+
+**Demand Analysis**
+
+→
+
+**Customer Density**
+
+→
+
+**Competitor/Market Reference**
+
+→
+
+**Workforce Availability**
+
+→
+
+**Logistics**
+
+→
+
+**Service Coverage**
+
+→
+
+**Drive-Time Analysis**
+
+→
+
+**Candidate Location**
+
+→
+
+**Business Decision**
+
+Locations & Branches owns the actual branch record.
+
+---
+
+# 163. END-TO-END EXAMPLE — SERVICE AREA
+
+**Service Definition**
+
+→
+
+**Geographic Area**
+
+→
+
+**Workforce Capacity**
+
+→
+
+**Partner Capacity**
+
+→
+
+**Operating Hours**
+
+→
+
+**Serviceability Rule**
+
+→
+
+**Customer Request**
+
+→
+
+**Available / Unavailable**
+
+Services/Bookings remain owners of their respective records.
+
+---
+
+# 164. SEED DATA
+
+Create realistic synthetic development data:
+
+- 100+ locations
+- 20+ branches
+- 10+ warehouses
+- 20+ partners
+- 20+ service areas
+- 10+ territories
+- 20+ geofences
+- 100+ location relationships
+- 50+ routes
+- 100+ route stops
+- 50+ geospatial events
+- 20+ geographic datasets
+- 20+ spatial rules
+
+Use clearly synthetic development data.
+
+---
+
+# 165. ACCEPTANCE TESTS
+
+### Test 1
+
+Search an address:
+
+→ Geocode returns coordinates with confidence.
+
+### Test 2
+
+Reverse geocode coordinates:
+
+→ Returns appropriate geographic information.
+
+### Test 3
+
+Find nearby branches:
+
+→ Returns only authorized branches.
+
+### Test 4
+
+Customer outside service area:
+
+→ Serviceability returns unavailable according to policy.
+
+### Test 5
+
+Customer inside service area:
+
+→ Serviceability returns available if capacity/rules permit.
+
+### Test 6
+
+Worker location:
+
+→ Worker is visible only to authorized operational users.
+
+### Test 7
+
+Geofence entry:
+
+→ Generates an event.
+
+### Test 8
+
+Geofence entry:
+
+→ Does NOT automatically mark work completed.
+
+### Test 9
+
+Route:
+
+→ Calculates route and clearly identifies estimate.
+
+### Test 10
+
+Map provider failure:
+
+→ Business records remain accessible.
+
+### Test 11
+
+Duplicate location:
+
+→ Duplicate detection occurs.
+
+### Test 12
+
+Territory changed:
+
+→ Historical version remains traceable.
+
+### Test 13
+
+Customer address:
+
+→ Unauthorized user cannot retrieve exact address.
+
+### Test 14
+
+Worker off duty:
+
+→ Private location is not exposed.
+
+### Test 15
+
+AI:
+
+→ Cannot modify geographic rules without authorization.
+
+---
+
+# 166. FINAL CLICK GEOSPATIAL ARCHITECTURE
+
+## LOCATION
+
+**CAPTURE**
+
+→
+
+**VALIDATE**
+
+→
+
+**STANDARDIZE**
+
+→
+
+**GEOCODE**
+
+→
+
+**VERIFY**
+
+→
+
+**STORE**
+
+## GEOGRAPHY
+
+**COUNTRY**
+
+→
+
+**REGION**
+
+→
+
+**STATE**
+
+→
+
+**DISTRICT**
+
+→
+
+**CITY**
+
+→
+
+**LOCALITY**
+
+→
+
+**ZONE**
+
+→
+
+**TERRITORY**
+
+→
+
+**SERVICE AREA**
+
+## OPERATIONS
+
+**LOCATION**
+
+→
+
+**DISTANCE**
+
+→
+
+**TRAVEL TIME**
+
+→
+
+**ROUTE**
+
+→
+
+**GEOFENCE**
+
+→
+
+**EVENT**
+
+→
+
+**SPATIAL RULE**
+
+→
+
+**ACTION**
+
+## INTELLIGENCE
+
+**DATA**
+
+→
+
+**SPATIAL ANALYSIS**
+
+→
+
+**COVERAGE**
+
+→
+
+**DEMAND**
+
+→
+
+**CAPACITY**
+
+→
+
+**FORECAST**
+
+→
+
+**DECISION SUPPORT**
+
+---
+
+# 167. FINAL PRINCIPLE
+
+**MAPS, LOCATIONS & GEOSPATIAL OPERATIONS = CLICK'S GEOGRAPHIC INTELLIGENCE AND SPATIAL OPERATIONS FOUNDATION.**
+
+It should answer:
+
+> **WHERE is it?**
+
+> **WHAT geographic area does it belong to?**
+
+> **WHAT is nearby?**
+
+> **CAN Click operate there?**
+
+> **WHO can operate there?**
+
+> **HOW FAR is it?**
+
+> **HOW LONG will it take?**
+
+> **WHAT route should be considered?**
+
+> **WHAT geographic rules apply?**
+
+> **WHERE are the gaps, opportunities, risks, and operational constraints?**
+
+But it must never become the owner of every business record displayed on a map.
+
+The architecture must remain:
+
+**LOCATION → GEOGRAPHY → SPATIAL DATA → MAP → DISTANCE → ROUTING → SERVICEABILITY → GEOFENCE → SPATIAL OPERATIONS → GEOSPATIAL ANALYTICS → DECISION SUPPORT**
+
+### FINAL CLICK RULE
+
+**Locations & Branches = WHAT BUSINESS LOCATIONS EXIST**
+
+**Maps, Locations & Geospatial Operations = WHERE THEY ARE AND HOW GEOGRAPHY AFFECTS OPERATIONS**
+
+**Field Workforce = WHO PERFORMS FIELD WORK**
+
+**Supply Chain = HOW GOODS MOVE**
+
+**Bookings = WHAT IS RESERVED**
+
+**Services = WHAT SERVICE EXISTS**
+
+**Sales & Commerce = WHAT IS SOLD AND AT WHAT COMMERCIAL TERMS**
+
+**Trust, Safety & Fraud = WHAT GEOGRAPHIC RISK SIGNALS EXIST**
+
+**Analytics & BI = WHAT THE BUSINESS LEARNS FROM THE DATA**
+
+**Finance = WHAT THE OFFICIAL FINANCIAL IMPACT IS**
+
+The geospatial layer should therefore become a **shared Click platform capability**, not an isolated map page.
+
+**CAPTURE → GEOCODE → ORGANIZE → MAP → MEASURE → ROUTE → GOVERN → OPERATE → ANALYZE → OPTIMIZE**

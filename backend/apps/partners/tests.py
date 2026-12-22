@@ -9,7 +9,7 @@ from django.test import override_settings
 from apps.identity import services as identity_services
 from apps.identity.models import ExternalIdentity
 from apps.identity.providers import VerifiedIdentity
-from apps.identity.tests import CERT, OTHER_KEY, PROJECT, token
+from conftest import otp_credential
 from apps.partners import services
 from apps.partners.models import Partner, PartnerCategory, PartnerMembership, PartnerStatusEvent, PartnerVerification
 from apps.users.models import User
@@ -29,16 +29,16 @@ def partner_catalog(db):
 
 
 @pytest.fixture(autouse=True)
-def firebase_keys(settings):
-    """Real RS256 verification (shared identity layer) against a test certificate instead of Google's."""
-    settings.FIREBASE_PROJECT_ID = PROJECT
-    with mock.patch("apps.identity.firebase.fetch_certificates", return_value={"k1": CERT}):
-        yield
+def _otp(settings):
+    settings.CLICK_OTP_RESEND_SECONDS = 0
+    settings.CLICK_OTP_MAX_PER_HOUR = 100
+    settings.CLICK_OTP_MAX_PER_IP_HOUR = 1000
 
 
-def sign_in(api, uid="fb-uid-1", phone="+919876543210", **kw):
-    """The Partner App's sign-in: shared identity exchange, then partner sign-up for a new phone."""
-    r = api.post("/api/v1/auth/identity/exchange", {"provider": "firebase", "token": token(uid=uid, phone=phone, **kw)}, **CLIENT)
+def sign_in(api, uid=None, phone="+919876543210", forged=False):
+    """The Partner App's sign-in: Click OTP, shared identity exchange, then partner sign-up for a new phone."""
+    cred = otp_credential(api, phone, wrong=forged, **CLIENT)
+    r = api.post("/api/v1/auth/identity/exchange", {"provider": "phone_otp", "token": cred}, **CLIENT)
     if r.status_code == 200 and r.json()["status"] == "profile_required":
         r = api.post("/api/v1/auth/identity/partner-signup", {"signupToken": r.json()["signupToken"]}, **CLIENT)
     return r
@@ -53,14 +53,14 @@ def authed(api, **kw):
 
 # --- Partner sign-in on the shared identity layer ---------------------------------
 
-def test_new_phone_becomes_phone_only_user_linked_to_firebase_uid(api):
+def test_new_phone_becomes_phone_only_user_linked_to_verified_phone(api):
     r = sign_in(api)
     assert r.status_code == 201
     user = r.json()["user"]
     assert user["phone"] == "+919876543210" and user["email"] is None and user["roles"] == []
     assert r.cookies["click_refresh"]["httponly"]
     link = ExternalIdentity.objects.get()
-    assert (link.provider, link.subject) == ("firebase", "fb-uid-1")
+    assert (link.provider, link.subject) == ("phone_otp", "+919876543210")
     assert link.user.phone_verified and not link.user.has_usable_password()
 
 
@@ -79,7 +79,7 @@ def test_existing_customer_with_verified_phone_is_the_same_person(api):
 
 
 def test_forged_token_is_rejected(api):
-    r = sign_in(api, key=OTHER_KEY)
+    r = sign_in(api, forged=True)
     assert r.status_code == 401 and User.objects.count() == 0
 
 
@@ -89,7 +89,7 @@ def test_tampered_signup_token_is_rejected(api):
 
 
 def test_partner_signup_is_idempotent_and_race_safe():
-    identity = VerifiedIdentity(provider="firebase", subject="race-uid", phone_number="+919111122222")
+    identity = VerifiedIdentity(provider="phone_otp", subject="+919111122222", phone_number="+919111122222")
     a, created_a = identity_services.complete_partner_signup(identity)
     b, created_b = identity_services.complete_partner_signup(identity)
     assert a == b and created_a and not created_b
@@ -119,16 +119,36 @@ def test_catalog_is_public_and_carries_resolved_configuration(api):
     r = api.get("/api/v1/partner/categories")
     assert r.status_code == 200
     types = {t["slug"]: t for t in r.data["types"]}
-    assert {"transport", "food", "retail", "logistics", "services", "entertainment", "hospitality", "local"} <= set(types)
+    # The 10 core partner types plus Events, in sign-up order.
+    assert list(types) == ["food", "transport", "retail", "services", "hospitality", "entertainment", "travel", "pharmacy",
+                           "logistics", "manpower", "events"]
+    assert [types[k]["name"] for k in ("food", "transport", "retail", "services", "manpower", "events")] == [
+        "Restaurant / Food", "Driver / Ride", "Shop / Retail", "Services", "Manpower", "Event"]
+    assert "groceries" not in types and "local" not in types  # their categories are shops now
+    assert "experiences" not in types  # its categories moved under Event and Travel
     auto = next(c for c in types["transport"]["categories"] if c["slug"] == "auto-driver")
     cfg = auto["configuration"]
     assert cfg["identity"]["individual"] is True
     keys = [f["key"] for f in cfg["fields"]]
     assert "vehicleNumber" in keys  # field keys are camelCase like the rest of the API
     assert next(f for f in cfg["fields"] if f["key"] == "vehicleType")["default"] == "auto"
-    assert [m["label"] for m in cfg["home"]["modules"]][:2] == ["Ride requests", "Active ride"]
-    fleet = next(c for c in types["transport"]["categories"] if c["slug"] == "fleet-operator")
-    assert "vehicleNumber" not in [f["key"] for f in fleet["configuration"]["fields"]]
+    assert cfg["home"]["mode"] == "driver" and cfg["home"]["workspace"] == "rides"
+    assert [(c["key"], c["default"]) for c in cfg["capabilities"]] == [("rides", True), ("parcel_delivery", False)]
+    assert "drivingLicence" not in [d["key"] for d in cfg["documents"]] and "driving_licence" in [d["key"] for d in cfg["documents"]]
+    assert "fleet-operator" not in [c["slug"] for c in types["transport"]["categories"]]  # retired, hidden
+    # Regrouped categories keep the configuration of the Click service they use.
+    rider = next(c for c in types["logistics"]["categories"] if c["slug"] == "delivery-rider")
+    assert [c["key"] for c in rider["configuration"]["capabilities"] if c["default"]] == ["parcel_delivery"]
+    assert "vehicleNumber" in [f["key"] for f in rider["configuration"]["fields"]]
+    assert rider["configuration"]["home"]["mode"] == "parcel"
+    temple = next(c for c in types["events"]["categories"] if c["slug"] == "temple")
+    assert temple["configuration"]["home"]["mode"] == "experiences"
+    assert "dailyCapacity" in [f["key"] for f in temple["configuration"]["fields"]]
+    assert "baseConfiguration" not in temple["configuration"]
+    assert {"grocery-store", "fresh-produce", "natural-products", "snacks-store", "local-business"} <= {c["slug"] for c in types["retail"]["categories"]}
+    manpower = {c["slug"]: c for c in types["manpower"]["categories"]}
+    assert set(manpower) == {"manpower-provider", "security-staffing", "housekeeping-staffing"}
+    assert all(c["configuration"]["home"]["mode"] == "services" for c in manpower.values())
 
 
 def test_inactive_category_is_hidden_and_cannot_be_chosen(api):
@@ -148,9 +168,20 @@ PROFILES = {
     ("food", "restaurant"): {"businessName": "Spice Route", "contactName": "Meera", "email": "Owner@SpiceRoute.in",
                              "details": {"cuisines": ["south_indian", "biryani"], "foodType": "both", "opensAt": "09:00", "closesAt": "23:00"}},
     ("retail", "grocery-store"): {"businessName": "Fresh Mart", "contactName": "Anil",
-                                  "details": {"opensAt": "07:00", "closesAt": "22:00", "fulfilment": ["delivery", "pickup"]}},
+                                     "details": {"opensAt": "07:00", "closesAt": "22:00", "fulfilment": ["delivery", "pickup"]}},
+    ("retail", "fashion-store"): {"businessName": "Thread Story", "contactName": "Nisha",
+                                  "details": {"opensAt": "10:00", "closesAt": "21:00", "fulfilment": ["delivery"]}},
+    ("pharmacy", "pharmacy"): {"businessName": "CarePlus Pharmacy", "contactName": "Dr. Rao",
+                               "details": {"drugLicenceNumber": "KA-B-20-123456", "pharmacistName": "S. Rao",
+                                           "pharmacistRegistration": "KSPC 45678", "opensAt": "08:00", "closesAt": "22:00",
+                                           "fulfilment": ["delivery", "pickup"]}},
+    ("events", "event-planner"): {"businessName": "Shubh Events", "contactName": "Kiran", "details": {"workforceSize": 12}},
+    ("events", "temple"): {"businessName": "Sri Lakshmi Temple Trust", "contactName": "Trustee",
+                                "details": {"dailyCapacity": 4000, "opensAt": "05:00", "closesAt": "21:00"}},
+    ("travel", "bus-operator"): {"businessName": "Ridgeway Coaches", "contactName": "Manoj",
+                                 "details": {"travelServices": ["bus"], "fleetSize": 18}},
     ("logistics", "parcel-partner"): {"businessName": "Sunil Parcel", "details": {"services": ["same_day"], "dailyCapacity": 40}},
-    ("services", "manpower-provider"): {"businessName": "Skilled Hands", "contactName": "Joseph",
+    ("manpower", "manpower-provider"): {"businessName": "Skilled Hands", "contactName": "Joseph",
                                         "details": {"serviceTypes": ["cleaning", "security"], "workforceSize": 25, "availability": "all_days"}},
     ("entertainment", "cinema-hall"): {"businessName": "Galaxy Screens", "contactName": "Priya",
                                        "details": {"screens": 4, "opensAt": "10:00", "closesAt": "23:59"}},
@@ -173,7 +204,7 @@ def complete_onboarding(api, ptype="food", category="restaurant"):
     assert r.status_code == 200, r.content
     r = api.patch("/api/v1/partner/onboarding/location", LOCATION)
     assert r.status_code == 200, r.content
-    r = api.post("/api/v1/partner/onboarding/submit")
+    r = api.post("/api/v1/partner/onboarding/submit", {"acceptTerms": True}, format="json")
     assert r.status_code == 200, r.content
     return r.json()["partner"]
 
@@ -181,7 +212,8 @@ def complete_onboarding(api, ptype="food", category="restaurant"):
 def test_new_partner_has_no_partner_yet(api):
     authed(api)
     r = api.get("/api/v1/partner/me")
-    assert r.status_code == 200 and r.json() == {"partner": None, "onboardingStep": "category"}
+    assert r.status_code == 200 and {k: v for k, v in r.json().items() if k != "legal"} == {"partner": None, "onboardingStep": "category", "membership": None}
+    assert r.json()["legal"]["accepted"] is False
 
 
 def test_partner_endpoints_require_authentication(api):
@@ -209,7 +241,8 @@ def test_full_onboarding_per_category(api, ptype, category):
     authed(api)
     me = api.get("/api/v1/partner/me").json()["partner"]
     assert me["category"]["slug"] == category and me["partnerCode"] == p["partnerCode"]
-    assert me["category"]["configuration"]["home"]["modules"]
+    assert me["mode"] == me["category"]["configuration"]["home"]["mode"] != "upcoming"
+    assert me["capabilities"] and all({"key", "label"} == set(c) for c in me["capabilities"])
 
 
 def test_individual_partner_uses_name_as_contact_and_email_is_normalised(api):
@@ -265,7 +298,7 @@ def test_submit_requires_all_steps(api):
     authed(api)
     assert api.post("/api/v1/partner/onboarding/submit").status_code == 404
     api.post("/api/v1/partner/onboarding/category", {"partnerType": "food", "category": "restaurant"})
-    r = api.post("/api/v1/partner/onboarding/submit")
+    r = api.post("/api/v1/partner/onboarding/submit", {"acceptTerms": True}, format="json")
     assert r.status_code == 400 and r.json()["error"]["code"] == "onboarding_incomplete"
     assert set(r.json()["error"]["details"]) == {"profile", "location"}
     assert Partner.objects.get().partner_code is None
@@ -377,6 +410,41 @@ def test_user_roles_include_partner_after_onboarding(api):
 
 @override_settings(DEBUG=False)
 def test_error_responses_do_not_leak_internals(api):
-    r = sign_in(api, key=OTHER_KEY)
+    r = sign_in(api, forged=True)
     body = r.json()["error"]
     assert "Signature" not in body["message"] and "Traceback" not in str(body)
+
+
+def test_partner_type_is_locked_once_the_partner_id_exists(api):
+    """A restaurant can't turn itself into a driver from the app: the type is fixed once submitted (staff change it)."""
+    authed(api)
+    complete_onboarding(api)
+    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "transport", "category": "driver"})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "partner_locked"
+    me = api.get("/api/v1/partner/me").json()["partner"]
+    assert me["partnerType"]["slug"] == "food" and me["mode"] == "restaurant"
+    assert [c["key"] for c in me["capabilities"]] == ["food_orders", "delivery"]
+
+
+def test_retired_types_cannot_be_chosen_but_existing_partners_still_resolve(api):
+    authed(api)
+    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "transport", "category": "fleet-operator"})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_category"
+    r = api.post("/api/v1/partner/onboarding/category", {"partnerType": "experiences", "category": "temple"})
+    assert r.status_code == 400  # temple is chosen under Event now
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "local", "category": "other"}).status_code == 400
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "groceries", "category": "grocery-store"}).status_code == 400
+    assert api.post("/api/v1/partner/onboarding/category", {"partnerType": "retail", "category": "local-business"}).status_code == 200
+
+
+def test_caterers_work_in_events_mode_not_restaurant_mode(db):
+    """Caterers are booked through Click. Events (packages, quotes), so their Home and tools are Events, not food orders."""
+    from apps.partners.catalog import apply_catalog, categories_with_workspace
+    from apps.partners.models import Partner, PartnerCategory, PartnerType
+    from apps.partners.services import configuration_for
+
+    apply_catalog(PartnerType, PartnerCategory, Partner)
+    home = configuration_for(PartnerCategory.objects.get(slug="catering"))["home"]
+    assert (home["workspace"], home["mode"], home["work_noun"]) == ("events", "events", "event")
+    assert "catering" in categories_with_workspace("events") and "catering" not in categories_with_workspace("orders")
+    assert configuration_for(PartnerCategory.objects.get(slug="restaurant"))["home"]["mode"] == "restaurant"

@@ -1,0 +1,1782 @@
+# CLICK. — PHARMA
+## FULL PRODUCTION IMPLEMENTATION PROMPT
+
+You are working on the existing **Click. Customer App**, a serious production-scale multi-service super-app.
+
+Implement a complete **Pharma** feature where customers can discover pharmacies, search medicines and health products, upload prescriptions where legally permitted, order eligible products, manage refills, track pharmacy orders, and access pharmacy-related support.
+
+This is NOT an MVP, mockup, static catalog, or fake medicine-ordering page.
+
+The feature must be designed as a real **pharmacy marketplace / health-products commerce system**, while respecting applicable medicine-sale, prescription, privacy, and safety requirements.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before changing anything, inspect:
+
+- React + TypeScript frontend
+- routing
+- shared components
+- design system
+- global header
+- bottom navigation
+- Explore
+- Home
+- Search
+- Cart
+- Checkout
+- Orders
+- Payments
+- Wallet
+- Rewards
+- Offers
+- Wishlist
+- Activity
+- Notifications
+- Help & Support
+- Profile
+- Addresses
+- authentication
+- Firebase Phone Authentication
+- Django backend
+- PostgreSQL database
+- existing vendor/partner architecture
+- existing product/catalog architecture
+- existing inventory architecture
+- existing order architecture
+- existing prescription/file-upload architecture if any
+
+Reuse existing systems.
+
+Do NOT create duplicate:
+
+- carts
+- checkout
+- payments
+- orders
+- notifications
+- search
+- wishlist
+- activity
+- customer accounts
+- support
+- addresses
+
+---
+
+# 2. WHAT PHARMA MEANS IN CLICK.
+
+The Click. Pharma feature should provide:
+
+> **Medicines, health essentials, trusted pharmacies — all in one place.**
+
+It should support:
+
+- medicine discovery
+- pharmacy discovery
+- health-product shopping
+- prescription upload
+- prescription-based ordering where permitted
+- non-prescription/OTC product ordering where permitted
+- pharmacy selection
+- delivery address
+- delivery options
+- order tracking
+- prescription/order history
+- repeat/refill ordering
+- pharmacist support where available
+- medicine reminders
+- health-product categories
+- offers
+- rewards
+- payments
+- invoices
+- reviews
+- support
+
+Do NOT position Click. as a doctor or medical diagnosis platform.
+
+---
+
+# 3. IMPORTANT SAFETY / LEGAL PRINCIPLE
+
+Pharma must distinguish between:
+
+### OTC / non-prescription products
+
+and
+
+### Prescription-required medicines
+
+Prescription-required products must follow applicable local laws, pharmacy/provider rules, prescription validation, and age/identity requirements where applicable.
+
+Do NOT allow the frontend to bypass prescription requirements.
+
+Do NOT automatically approve prescriptions.
+
+Do NOT allow customers to upload a prescription and have the system pretend it was medically validated.
+
+The backend/provider/pharmacist workflow must determine whether an order can proceed.
+
+Do NOT provide medical diagnosis.
+
+Do NOT recommend prescription medicines based on symptoms.
+
+Do NOT tell customers to replace a doctor's prescription.
+
+---
+
+# 4. PHARMA LANDING PAGE
+
+Create a dedicated Pharma page.
+
+Title:
+
+**Pharma**
+
+Suggested tagline:
+
+> **Your medicines. Your essentials. Delivered with care.**
+
+Alternative if better for the existing Click. design:
+
+> **Health essentials, made simpler.**
+
+Use a distinct Pharma visual identity.
+
+Suggested colors:
+
+- deep graphite
+- dark slate
+- white/ivory
+- healthcare blue
+- teal
+- emerald
+- subtle cyan
+
+Do NOT make the page look like a hospital website.
+
+It should feel like a premium Click. commerce experience with healthcare trust.
+
+---
+
+# 5. GLOBAL HEADER
+
+Reuse the existing Click. global header.
+
+Do NOT create a duplicate header.
+
+Retain:
+
+- Click. branding
+- Buddy
+- Notifications
+- Profile
+- existing global navigation behavior
+
+Do not automatically treat the customer's Home location as the pharmacy delivery location.
+
+Use saved Profile → Addresses when needed.
+
+---
+
+# 6. PHARMA SEARCH
+
+The first major action should be search.
+
+Search placeholder:
+
+> **Search medicines, health products & pharmacies**
+
+Support searching:
+
+- medicine name
+- generic name
+- brand
+- health product
+- category
+- pharmacy
+- medical equipment
+- wellness product
+
+Examples:
+
+- Paracetamol
+- ORS
+- thermometer
+- vitamins
+- bandages
+- first aid
+- glucose monitor
+- baby care
+- personal care
+
+Do NOT provide dangerous or misleading medical advice from search.
+
+---
+
+# 7. SEARCH RESULT SAFETY
+
+Search results must clearly indicate:
+
+- product name
+- brand
+- generic/active ingredient where legally appropriate
+- product category
+- pack size
+- pharmacy/vendor
+- price
+- availability
+- prescription requirement
+- delivery availability
+
+For prescription-required products show:
+
+**Prescription Required**
+
+Do not show a misleading "Buy Now" flow that bypasses prescription validation.
+
+---
+
+# 8. QUICK ACTIONS
+
+Under search, provide useful actions:
+
+### Upload Prescription
+
+### Order Medicines
+
+### Find Pharmacy
+
+### Reorder
+
+### Track Order
+
+### Health Essentials
+
+### First Aid
+
+### Personal Care
+
+### Medical Devices
+
+### Baby Care
+
+### Wellness
+
+### Offers
+
+Use professional icons.
+
+---
+
+# 9. PHARMA CATEGORIES
+
+Create a horizontal category rail.
+
+Potential categories:
+
+### Medicines
+
+### Prescription Medicines
+
+### OTC / Non-Prescription
+
+### First Aid
+
+### Vitamins & Supplements
+
+### Personal Care
+
+### Baby Care
+
+### Women's Care
+
+### Men's Care
+
+### Dental Care
+
+### Skin Care
+
+### Hair Care
+
+### Medical Devices
+
+### Diabetes Care
+
+### Orthopedic Support
+
+### Elder Care
+
+### Wellness
+
+### Hygiene
+
+### Health Monitoring
+
+Only show categories that are legally and commercially supported.
+
+Do not make unsupported medical claims.
+
+---
+
+# 10. PHARMACY DISCOVERY
+
+Create:
+
+## Pharmacies Near You
+
+Show pharmacy cards containing:
+
+- pharmacy name
+- logo/image
+- location
+- distance when legitimately calculated
+- rating
+- verified indicator where applicable
+- opening status if verified
+- delivery availability
+- estimated delivery time if backend-supported
+- supported order types
+- View Pharmacy
+
+Do not invent pharmacy ratings or delivery times.
+
+---
+
+# 11. PHARMACY DETAIL PAGE
+
+Clicking a pharmacy should open:
+
+- pharmacy name
+- logo/image
+- verified status
+- address
+- service area
+- opening hours
+- delivery availability
+- supported categories
+- ratings/reviews
+- about
+- licenses/verification indicators where legally appropriate
+- policies
+- support
+- available products
+
+Do not expose private pharmacy information.
+
+---
+
+# 12. MEDICINE PRODUCT PAGE
+
+Create a proper product detail page.
+
+Show:
+
+- product image
+- product name
+- brand
+- generic/active ingredient where appropriate
+- dosage/strength where applicable
+- form
+- pack size
+- pharmacy/vendor
+- price
+- MRP where legally required/available
+- availability
+- prescription requirement
+- storage information if officially provided
+- manufacturer information where appropriate
+- basic product information
+- warnings/usage information from legitimate product data
+- seller/pharmacy information
+- reviews where permitted
+- related products
+- support
+
+Do NOT generate medical claims using AI.
+
+Do NOT invent dosage instructions.
+
+Do NOT tell the customer how much medicine to take.
+
+Use verified product information.
+
+---
+
+# 13. MEDICINE SEARCH INTELLIGENCE
+
+Support useful search behavior:
+
+Customer enters:
+
+**parac**
+
+Possible results:
+
+- Paracetamol
+- relevant brands
+- relevant OTC products
+
+Customer enters:
+
+**ORS**
+
+Show relevant products.
+
+Customer searches a generic ingredient:
+
+Show legitimate products containing that ingredient where data permits.
+
+Do NOT automatically substitute medicines.
+
+Do NOT automatically recommend a different active ingredient.
+
+If substitution is supported, it must be clearly controlled by the pharmacy/provider and applicable rules.
+
+---
+
+# 14. PRESCRIPTION UPLOAD
+
+Create a dedicated:
+
+**Upload Prescription**
+
+flow.
+
+Allow supported formats such as:
+
+- camera/photo
+- gallery
+- PDF
+
+Show clear guidance:
+
+> Upload a clear and readable prescription from a qualified healthcare professional.
+
+Before upload explain:
+
+- prescription must be valid
+- details must be readable
+- pharmacy may need to verify it
+- prescription medicines may require pharmacist/provider approval
+- upload does not guarantee order acceptance
+
+---
+
+# 15. PRESCRIPTION DATA
+
+Where legally and technically appropriate, collect:
+
+- prescription image/document
+- upload date
+- prescription status
+- associated order
+- pharmacy/provider
+- verification status
+- expiry where applicable
+
+Do not expose prescription documents publicly.
+
+Do not put prescription images into ordinary product listings.
+
+---
+
+# 16. PRESCRIPTION STATUS
+
+Possible statuses:
+
+- Uploaded
+- Under Review
+- Verified
+- Additional Information Required
+- Partially Accepted
+- Rejected
+- Expired
+- Used
+- Cancelled
+
+Only use statuses actually supported by the backend/provider workflow.
+
+---
+
+# 17. PHARMACIST / PROVIDER REVIEW
+
+Where supported, provide a workflow for the pharmacy/pharmacist to review a prescription.
+
+Possible outcomes:
+
+### Approved
+
+### Need Clarification
+
+### Not Valid
+
+### Product Unavailable
+
+### Alternative Available
+
+If an alternative medicine/product is proposed:
+
+The customer must be clearly informed.
+
+Do NOT silently substitute.
+
+Require appropriate customer/provider approval according to applicable rules.
+
+---
+
+# 18. PRESCRIPTION ORDER FLOW
+
+For prescription medicine:
+
+```text
+Search
+↓
+Select Medicine
+↓
+Prescription Required
+↓
+Upload / Select Prescription
+↓
+Select Pharmacy
+↓
+Pharmacy Review
+↓
+Approval
+↓
+Order Review
+↓
+Checkout
+↓
+Payment
+↓
+Order Confirmation
+```
+
+Do not allow checkout to bypass required prescription verification.
+
+---
+
+# 19. OTC ORDER FLOW
+
+For eligible non-prescription products:
+
+```text
+Search
+↓
+Product
+↓
+Add to Cart
+↓
+Cart
+↓
+Address
+↓
+Offers
+↓
+Rewards
+↓
+Wallet
+↓
+Payment
+↓
+Order Confirmation
+```
+
+Use the existing Click. Cart + Checkout architecture.
+
+Do NOT create a Pharma-specific cart unless the existing architecture genuinely requires domain-specific validation.
+
+---
+
+# 20. PHARMA CART
+
+Reuse the shared Click. Cart.
+
+Pharma products can participate in cart where commercially/legal compatible.
+
+Cart must validate:
+
+- product availability
+- pharmacy availability
+- price
+- quantity limits
+- prescription requirements
+- delivery availability
+- vendor rules
+- minimum order
+- applicable offers
+- taxes
+- fees
+
+Do not trust frontend values.
+
+---
+
+# 21. MIXED CART SAFETY
+
+If the customer adds products from different pharmacies:
+
+Do NOT silently create one impossible order.
+
+Use appropriate vendor grouping.
+
+Example:
+
+### Pharmacy A
+
+Medicine 1
+
+Medicine 2
+
+### Pharmacy B
+
+Health Product
+
+Then show separate fulfillment/order groups where required.
+
+If mixed pharmacy carts are not supported, clearly tell the customer and provide a useful alternative.
+
+---
+
+# 22. PHARMA CHECKOUT
+
+Reuse the existing Click. Checkout architecture.
+
+Checkout should include:
+
+### Delivery Address
+
+### Pharmacy / Vendor
+
+### Products
+
+### Prescription Status
+
+### Delivery Option
+
+### Offers
+
+### Rewards
+
+### Wallet
+
+### Payment
+
+### Final Review
+
+Do not bypass prescription validation.
+
+---
+
+# 23. DELIVERY OPTIONS
+
+Where supported:
+
+- Standard
+- Express
+- Scheduled
+
+Only display delivery options actually available for the pharmacy/address/order.
+
+Do not promise instant delivery unless the backend supports it.
+
+---
+
+# 24. ORDER TRACKING
+
+Create Pharma-specific order status while using the shared Orders architecture.
+
+Possible states:
+
+```text
+Order Placed
+↓
+Prescription Review
+↓
+Prescription Approved
+↓
+Pharmacy Preparing
+↓
+Packed
+↓
+Ready for Dispatch
+↓
+Out for Delivery
+↓
+Delivered
+```
+
+Possible exception states:
+
+- Payment Failed
+- Prescription Rejected
+- Product Unavailable
+- Pharmacy Cancelled
+- Delivery Failed
+- Customer Cancelled
+- Support Required
+- Refund Pending
+- Refunded
+
+Do not invent live GPS tracking.
+
+If actual delivery tracking exists, show it.
+
+Otherwise show an honest status timeline.
+
+---
+
+# 25. REORDER
+
+This is an important Pharma feature.
+
+From previous eligible orders:
+
+**Buy Again**
+
+or:
+
+**Reorder**
+
+The system should revalidate:
+
+- product availability
+- current price
+- prescription requirement
+- prescription validity
+- pharmacy availability
+
+Do NOT automatically reorder prescription medicines without required verification.
+
+---
+
+# 26. PRESCRIPTION HISTORY
+
+Create a secure area:
+
+**My Prescriptions**
+
+Show:
+
+- prescription thumbnail
+- uploaded date
+- status
+- linked order
+- pharmacy
+- expiry where applicable
+
+Actions:
+
+- View
+- Use for eligible order
+- Delete where legally/policy permitted
+
+Do not expose prescription data to unauthorized users.
+
+---
+
+# 27. REFILL REMINDERS
+
+Add a useful:
+
+**Refill Reminder**
+
+feature.
+
+Customers can set reminders for eligible products based on their own instructions/usage schedule.
+
+Important:
+
+The app must NOT diagnose or determine treatment duration.
+
+The customer should control reminder timing.
+
+Examples:
+
+**Refill reminder**
+
+Medicine/Product:
+
+ABC
+
+Reminder:
+
+Every 30 days
+
+Next reminder:
+
+01 Dec
+
+This is a reminder feature, NOT a medical recommendation.
+
+---
+
+# 28. PHARMA ORDER HISTORY
+
+Integrate with existing Orders.
+
+Allow filters:
+
+- Current
+- Delivered
+- Cancelled
+- Refunded
+- Prescription Orders
+- OTC Orders
+
+Order details should show:
+
+- pharmacy
+- products
+- prescription status
+- delivery
+- payment
+- invoice
+- support
+- reorder
+- review where eligible
+
+---
+
+# 29. REVIEWS & RATINGS
+
+Connect Pharma to the existing shared Reviews & Ratings system.
+
+Customers may review eligible:
+
+- pharmacy
+- health products
+- delivery experience where appropriate
+
+Only allow legitimate eligible transactions.
+
+Do not allow reviews of prescription treatment outcomes as if Click. were providing medical care.
+
+Review categories can include:
+
+- product quality
+- packaging
+- delivery
+- pharmacy service
+- overall experience
+
+---
+
+# 30. INVOICES
+
+Connect Pharma orders to the existing Invoice system.
+
+Invoice should show:
+
+- pharmacy/vendor
+- invoice number
+- order ID
+- date
+- customer billing information
+- products
+- quantity
+- price
+- taxes
+- fees
+- discounts
+- total
+
+Use actual backend data.
+
+Do not invent tax information.
+
+---
+
+# 31. PHARMA OFFERS
+
+Connect to the central Offers system.
+
+Possible legitimate promotions:
+
+- eligible health-product discounts
+- pharmacy offers
+- delivery offers
+- first-order promotions
+- category promotions
+
+Do not make prohibited or misleading claims.
+
+Do not create fake countdowns.
+
+---
+
+# 32. PHARMA REWARDS
+
+Connect to existing Rewards.
+
+Customers may earn eligible rewards from qualifying transactions according to actual business rules.
+
+Do not award points from frontend-only actions.
+
+---
+
+# 33. PHARMA WALLET / PAYMENTS
+
+Connect to existing:
+
+- Wallet
+- Payments
+
+Do not create separate Pharma payment architecture.
+
+Payment must be server validated.
+
+Prevent:
+
+- duplicate charges
+- duplicate orders
+- double wallet deduction
+
+---
+
+# 34. PHARMA SEARCH + GLOBAL SEARCH
+
+Pharma must integrate into the existing Global Search.
+
+Global search results may include:
+
+- medicines
+- health products
+- pharmacies
+- medical devices
+- categories
+
+Example:
+
+Search:
+
+**thermometer**
+
+Results:
+
+- Digital Thermometer
+- Infrared Thermometer
+- Pharmacies selling thermometers
+
+Search:
+
+**paracetamol**
+
+Results should clearly distinguish product results and prescription requirements.
+
+Do not make medical diagnosis suggestions.
+
+---
+
+# 35. BUDDY INTEGRATION
+
+Buddy can help with **commerce/navigation**, not medical diagnosis.
+
+Allowed examples:
+
+> “Find pharmacies near me.”
+
+> “Show my Pharma orders.”
+
+> “Find a digital thermometer.”
+
+> “Show my prescription orders.”
+
+> “Reorder my previous eligible health products.”
+
+> “Where is my medicine order?”
+
+Buddy must not say:
+
+> “You have this disease.”
+
+> “Take this medicine.”
+
+> “Replace your prescription with this.”
+
+> “You should take 500mg.”
+
+Do not allow Buddy to make medical decisions.
+
+For medicine-related questions, provide safe informational guidance and encourage consultation with a qualified healthcare professional where appropriate.
+
+---
+
+# 36. PHARMA SUPPORT
+
+Integrate with Help & Support.
+
+Support categories:
+
+- Order issue
+- Prescription issue
+- Product unavailable
+- Wrong product
+- Damaged product
+- Missing product
+- Delivery issue
+- Payment issue
+- Refund
+- Pharmacy issue
+- Account/privacy
+- Safety concern
+
+Create support tickets through the existing support system.
+
+Do not create a separate Pharma support database.
+
+---
+
+# 37. SAFETY CENTER INTEGRATION
+
+Pharma should connect to the existing Safety Center.
+
+Possible:
+
+**Report a Pharma Problem**
+
+- suspicious product
+- damaged package
+- wrong medicine/product
+- suspected counterfeit
+- unsafe delivery
+- privacy issue
+- pharmacy concern
+
+Use the existing safety-report/support architecture.
+
+Do not allow customers to make public accusations through the app without moderation.
+
+---
+
+# 38. PHARMA HOME SECTIONS
+
+Build a strong landing page.
+
+Suggested sections:
+
+### Search Medicines & Health Products
+
+### Upload Prescription
+
+### Pharmacies Near You
+
+### Order Again
+
+### Health Essentials
+
+### First Aid
+
+### Medical Devices
+
+### Personal Care
+
+### Baby Care
+
+### Diabetes Care
+
+### Wellness
+
+### Trending Products
+
+### Offers
+
+### Trusted Pharmacies
+
+### Your Pharma Orders
+
+### Refill Reminders
+
+Only show sections when actual data exists.
+
+---
+
+# 39. TRUST & VERIFICATION
+
+Trust is extremely important for Pharma.
+
+Show legitimate trust indicators such as:
+
+- Verified Pharmacy
+- Licensed Provider where verified
+- Authentic Product/verified seller where supported
+- Prescription Required
+- Secure Payment
+- Secure Prescription Handling
+
+Do not create fake verification badges.
+
+Do not claim medicines are genuine unless the supply/provider process supports that claim.
+
+---
+
+# 40. PRODUCT SAFETY
+
+Product records should support relevant information such as:
+
+- manufacturer
+- batch information where available/required
+- expiry information where appropriate
+- storage requirements
+- product warnings
+- prescription status
+
+Do not invent batch numbers or expiry dates.
+
+For delivered products, support appropriate issue reporting if the customer receives a product with a problem.
+
+---
+
+# 41. MEDICAL DEVICES
+
+Pharma should not be limited to medicines.
+
+Support legitimate health devices such as:
+
+- thermometers
+- blood pressure monitors
+- glucometers
+- weighing scales
+- pulse oximeters
+- nebulizers
+- first-aid devices
+- supports/braces
+- other legitimate medical equipment
+
+Product data must be accurate.
+
+Do not make medical performance claims without verified product information.
+
+---
+
+# 42. PERSONAL CARE / WELLNESS
+
+Support categories such as:
+
+- skincare
+- dental care
+- hair care
+- hygiene
+- baby care
+- women's care
+- men's care
+- wellness products
+
+Keep these separate from prescription medicine where appropriate.
+
+---
+
+# 43. PHARMACY PARTNER INTEGRATION
+
+The Pharma feature must be architected for the future Click. Partner App.
+
+Eligible pharmacy partners should eventually manage:
+
+- pharmacy profile
+- verification
+- products
+- categories
+- prices
+- inventory
+- prescription-required flag
+- prescription review
+- order acceptance
+- substitutions
+- packing
+- delivery handoff
+- cancellations
+- refunds
+- operating hours
+- delivery areas
+- offers
+- analytics
+
+Do NOT build Partner App UI in this task unless shared backend changes are necessary.
+
+---
+
+# 44. BUSINESS OS INTEGRATION
+
+Business OS should eventually manage:
+
+- pharmacy verification
+- provider approval
+- product catalog
+- medicine categories
+- prescription rules
+- orders
+- commissions
+- refunds
+- disputes
+- safety cases
+- support
+- analytics
+- compliance records
+- audit logs
+
+Do not implement Business OS UI in this task.
+
+---
+
+# 45. DATABASE ARCHITECTURE
+
+Inspect and reuse existing models first.
+
+Potential Pharma-specific models if genuinely missing:
+
+```text
+Pharmacy
+PharmacyVerification
+PharmacyLocation
+PharmacyOperatingHour
+PharmacyDeliveryArea
+
+PharmaProduct
+PharmaProductCategory
+PharmaProductVariant
+PharmaProductIngredient
+PharmaProductManufacturer
+PharmaProductImage
+PharmaInventory
+
+Prescription
+PrescriptionDocument
+PrescriptionStatusEvent
+PrescriptionReview
+
+PharmaOrder
+PharmaOrderItem
+PharmaOrderStatusEvent
+PharmaDelivery
+
+RefillReminder
+PharmaProductIssue
+```
+
+Do not create duplicate versions of:
+
+- Customer
+- Product
+- Vendor
+- Order
+- OrderItem
+- Payment
+- Invoice
+- Review
+- Notification
+- Address
+- SupportTicket
+- Wishlist
+- Activity
+
+if existing shared models can support Pharma.
+
+---
+
+# 46. API ARCHITECTURE
+
+Follow the existing Click. API conventions.
+
+Conceptually:
+
+```text
+GET    /api/pharma/products
+GET    /api/pharma/products/{id}
+GET    /api/pharma/categories
+
+GET    /api/pharmacies
+GET    /api/pharmacies/{id}
+
+POST   /api/prescriptions
+GET    /api/prescriptions
+GET    /api/prescriptions/{id}
+DELETE /api/prescriptions/{id}
+
+POST   /api/pharma/orders
+GET    /api/pharma/orders
+GET    /api/pharma/orders/{id}
+
+POST   /api/pharma/orders/{id}/cancel
+POST   /api/pharma/orders/{id}/reorder
+
+GET    /api/pharma/refill-reminders
+POST   /api/pharma/refill-reminders
+PATCH  /api/pharma/refill-reminders/{id}
+DELETE /api/pharma/refill-reminders/{id}
+```
+
+Use existing API naming conventions where different.
+
+---
+
+# 47. AUTHENTICATION & OWNERSHIP
+
+Use:
+
+**Firebase UID → Django → PostgreSQL**
+
+for customer identity.
+
+Backend must determine ownership.
+
+Never trust frontend-supplied:
+
+- customer ID
+- prescription owner
+- order owner
+- wallet ID
+- payment ID
+
+Ensure Customer A cannot access Customer B's:
+
+- prescriptions
+- Pharma orders
+- invoices
+- refill reminders
+- support cases
+- personal health-related information
+
+---
+
+# 48. PRIVACY
+
+Pharma can involve sensitive personal information.
+
+Protect:
+
+- prescriptions
+- medicine orders
+- customer details
+- health-related information
+- uploaded documents
+- pharmacy interactions
+
+Do not expose Pharma activity publicly through:
+
+- Buzz
+- search
+- recommendations
+- social profiles
+
+unless the customer explicitly chooses a safe public action.
+
+Do not use sensitive health-related information for unrelated personalization without appropriate controls.
+
+---
+
+# 49. UPLOAD SECURITY
+
+Prescription uploads must use secure upload architecture.
+
+Validate:
+
+- file type
+- file size
+- file content
+- malware/security controls
+- ownership
+- access permissions
+
+Do not expose raw upload URLs publicly.
+
+Do not store files in insecure frontend storage.
+
+---
+
+# 50. RESPONSIVE DESIGN
+
+Support:
+
+- 320px
+- 360px
+- 390px
+- 430px
+- tablets
+- laptops
+- desktop
+- large screens
+
+No horizontal overflow.
+
+Product cards, pharmacy cards, prescription upload and checkout must all work properly on mobile.
+
+---
+
+# 51. LOADING / EMPTY / ERROR STATES
+
+Implement proper:
+
+### Loading
+
+Skeletons and progress indicators.
+
+### Empty
+
+Examples:
+
+> No pharmacies available in this area.
+
+> No previous Pharma orders.
+
+> No prescriptions uploaded yet.
+
+### Error
+
+Clear explanation + Retry.
+
+### Prescription Error
+
+Explain what needs correction.
+
+### Product Unavailable
+
+Provide alternatives without automatically substituting medicine.
+
+---
+
+# 52. PERFORMANCE
+
+Optimize:
+
+- product images
+- pharmacy search
+- pagination
+- category loading
+- prescription file uploads
+- search
+- cart
+- checkout
+
+Do not load the entire pharmacy/product catalog into the browser.
+
+---
+
+# 53. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- accessible labels
+- readable text
+- proper focus states
+- sufficient contrast
+- screen-reader support
+- touch-friendly controls
+- reduced-motion support
+
+---
+
+# 54. SECURITY
+
+Implement:
+
+- Firebase authentication
+- Django authorization
+- customer ownership
+- secure prescription access
+- secure uploads
+- rate limiting
+- input validation
+- CSRF protection where applicable
+- payment security
+- audit logs
+- provider verification
+- secure API access
+- webhook verification where applicable
+- idempotency
+
+Do not store raw card information.
+
+---
+
+# 55. DEVELOPMENT DATA
+
+If real pharmacy/provider data is not yet connected, create isolated development seed data.
+
+Use approximately:
+
+- 20 pharmacies
+- 20+ product records per relevant category
+- realistic products
+- realistic categories
+- realistic inventory states
+- realistic prescription examples only for development
+
+Do NOT show fake data labels in the customer UI.
+
+Do not use fake prescription documents as if they were real medical prescriptions.
+
+Keep development data separate from production.
+
+---
+
+# 56. TESTING
+
+Test:
+
+### Discovery
+
+Pharma → Search → Product
+
+### Pharmacy
+
+Pharma → Pharmacy → Products
+
+### OTC
+
+Product → Cart → Checkout → Payment → Order
+
+### Prescription
+
+Product → Prescription Required → Upload → Review → Approval → Checkout
+
+### Prescription rejection
+
+Upload → Review → Rejected → Correct action
+
+### Reorder
+
+Order History → Reorder → Revalidation → Checkout
+
+### Refill
+
+Product/Order → Reminder → Reminder Notification
+
+### Invoice
+
+Order → Invoice
+
+### Review
+
+Completed Order → Review
+
+### Support
+
+Order → Support
+
+### Safety
+
+Order → Safety → Report
+
+### Search
+
+Global Search → Pharma Result → Product/Pharmacy
+
+### Security
+
+Customer A cannot access Customer B's:
+
+- prescription
+- order
+- invoice
+- refill reminder
+- support case
+
+### Payment
+
+Test:
+
+- success
+- failure
+- pending
+- duplicate submission
+- retry
+
+### Inventory
+
+Test:
+
+- out of stock
+- price changed
+- pharmacy unavailable
+
+---
+
+# 57. DO NOT CHANGE FINALIZED CLICK. NAVIGATION
+
+Keep:
+
+**Home | Ride | Food | Shop | Explore**
+
+Pharma should be discoverable through:
+
+- Explore
+- Global Search
+- Home
+- Buddy
+- relevant recommendations
+
+Do not add Pharma to the bottom navbar unless the product scope is explicitly changed later.
+
+---
+
+# 58. DO NOT CHANGE FINALIZED CLICK. FEATURE DEFINITIONS
+
+Preserve:
+
+- Click.
+- Home
+- Ride
+- Food
+- Shop
+- Explore
+- Travel
+- Hotels
+- Shows
+- Events
+- Streaming
+- Services
+- Parcel
+- Bookings
+- Payments
+- Wallet
+- Rewards
+- Offers
+- Activity
+- Wishlist
+- Buddy
+- Buzz
+- Profile
+- Help & Support
+- Settings
+
+Pharma is an additional Click. commerce/health-products feature and must integrate with these systems.
+
+---
+
+# 59. NO GOOGLE SERVICES
+
+Do not introduce:
+
+- Google Cloud
+- Gemini
+- Vertex AI
+- Google AI Studio
+- Google Cloud database
+- Google Cloud hosting
+
+The existing Firebase Phone Authentication is allowed because it is already part of the Click. authentication architecture.
+
+Do not introduce unrelated Google services.
+
+---
+
+# 60. FINAL DEFINITION OF DONE
+
+Pharma is NOT complete merely because the page looks good.
+
+It is complete only when:
+
+- Pharma page works
+- search works
+- pharmacy discovery works
+- product discovery works
+- product details work
+- categories work
+- prescription upload works
+- prescription security works
+- prescription workflow works
+- prescription-required products cannot bypass validation
+- OTC ordering works
+- pharmacy selection works
+- cart integration works
+- checkout integration works
+- payment integration works
+- order creation works
+- order tracking works
+- reorder works
+- refill reminders work
+- invoices work
+- reviews work
+- offers work
+- rewards work
+- wallet works where supported
+- notifications work
+- activity works
+- support works
+- safety center works
+- global search works
+- Buddy integration works safely
+- customer ownership works
+- Firebase authentication works
+- Django authorization works
+- PostgreSQL integration works
+- loading states work
+- empty states work
+- error states work
+- responsive design works
+- accessibility is addressed
+- privacy is addressed
+- security is addressed
+- applicable prescription/medicine restrictions are enforced
+- no duplicate architecture has been introduced
+- no existing Click. feature has been broken
+
+---
+
+# EXECUTION ORDER
+
+Follow this exact workflow:
+
+## PHASE 1 — INSPECT
+Inspect the current Click. architecture.
+
+## PHASE 2 — REUSE
+Identify existing shared product, vendor, order, cart, checkout, payment, invoice, review, search, support and notification systems.
+
+## PHASE 3 — PLAN
+Design Pharma-specific additions without duplicating shared systems.
+
+## PHASE 4 — BACKEND
+Implement database/API foundations.
+
+## PHASE 5 — FRONTEND
+Implement the complete Pharma experience.
+
+## PHASE 6 — INTEGRATE
+Connect Cart, Checkout, Orders, Payments, Wallet, Rewards, Offers, Reviews, Invoices, Activity, Notifications, Search, Buddy, Support and Safety.
+
+## PHASE 7 — SECURITY REVIEW
+Pay special attention to prescriptions, uploads, customer health-related information and medicine ordering.
+
+## PHASE 8 — TEST
+Test complete customer journeys and failure cases.
+
+## PHASE 9 — REVIEW
+Remove duplicate code/components/APIs and fix responsive/accessibility issues.
+
+## PHASE 10 — REPORT
+
+Report:
+
+1. Files changed
+2. Routes added/modified
+3. Database models/migrations
+4. APIs added/modified
+5. Shared systems reused
+6. Pharma functionality completed
+7. Prescription workflow status
+8. Cart/Checkout integration
+9. Order tracking
+10. Refill reminders
+11. Search integration
+12. Reviews/Invoices/Offers/Rewards integration
+13. Security/privacy measures
+14. Tests performed
+15. Provider-dependent limitations
+
+Do not hide limitations.
+
+If a real pharmacy/provider integration is not connected yet, build the correct architecture and clearly state that provider integration is pending rather than pretending real medicine availability, prescription validation, delivery times, prices, or pharmacy verification exist.
+
+At the end, if all implemented requirements pass, state:
+
+**CLICK. PHARMA — READY**
+
+Otherwise state:
+
+**CLICK. PHARMA — NOT READY**
+and list the exact blockers.

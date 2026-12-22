@@ -1,0 +1,1881 @@
+# CLICK PARTNER APP — HOTEL / STAY MODE
+
+You are building the **HOTEL / STAY Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a generic Services or Shop mode renamed to Hotel.
+
+Build a complete, production-level hotel/stay management system for Click that connects:
+
+**Customer App ↔ Hotel Partner App ↔ Shared Click Backend/Database ↔ Click Business OS**
+
+The system must support hotels, resorts, lodges, guest houses, homestays and other supported accommodation businesses while keeping the architecture extensible.
+
+Do NOT build an MVP or visual demo.
+
+Build the complete foundation properly for a serious startup that can scale.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing Partner App.
+2. Inspect:
+   - Firebase Phone OTP
+   - Partner Type selection
+   - authentication
+   - routing
+   - navigation
+   - backend/API architecture
+   - database
+   - shared components
+   - Customer App integration
+   - Business OS integration
+   - Driver/Delivery integration
+   - Services Mode
+   - Travel Mode
+   - Restaurant Mode
+   - Shop Mode
+   - Show/Cinema Mode
+   - Pharmacy Mode
+   - Buzz
+   - Offers
+   - Earnings
+   - Reviews
+   - notifications
+   - support
+   - profile/settings
+   - media upload
+3. Reuse existing infrastructure wherever appropriate.
+4. Do NOT create duplicate authentication, APIs, database systems, components or utilities.
+5. Do NOT break existing Partner Modes.
+6. Do NOT redesign unrelated completed pages.
+7. Extend existing shared systems instead of creating parallel versions.
+
+The Hotel Mode should feel like a native part of the Click Partner App.
+
+---
+
+# 2. PARTNER TYPE
+
+Partner Type:
+
+**HOTEL / STAY**
+
+The selected Partner Type must permanently determine the partner experience.
+
+After selecting Hotel / Stay:
+
+- Hotel-specific dashboard
+- Hotel-specific onboarding
+- Property management
+- Room management
+- Availability management
+- Reservation management
+- Guest management
+- Housekeeping
+- Pricing
+- Offers
+- Reviews
+- Earnings
+- Analytics
+- Buzz
+- Support
+- Settings
+
+A hotel partner must not see irrelevant Driver, Restaurant, Pharmacy, Cinema, or other partner workflows.
+
+Backend authorization must enforce this isolation too.
+
+---
+
+# 3. HOTEL ONBOARDING
+
+Build a complete hotel onboarding process.
+
+## Property information
+
+Collect:
+
+- Property name
+- Legal/business name
+- Property type
+- Owner/business details
+- Phone
+- Email
+- Address
+- Exact property location
+- Nearby landmarks
+- Description
+- Logo
+- Cover image
+- Property photos
+- Website/social links where applicable
+
+Property types can include:
+
+- Hotel
+- Resort
+- Lodge
+- Guest House
+- Homestay
+- Boutique Stay
+- Villa
+- Hostel
+- Other supported accommodation
+
+Keep this configurable.
+
+---
+
+# 4. PROPERTY VERIFICATION
+
+Create a verification lifecycle.
+
+States:
+
+- Draft
+- Submitted
+- Under Review
+- Additional Information Required
+- Verified
+- Rejected
+- Suspended
+
+Allow secure document upload where required.
+
+Possible documents may include:
+
+- business registration
+- property ownership/authorization
+- identity/business verification
+- tax information
+- applicable accommodation licenses/registrations
+- safety-related documents where required
+
+Do not hard-code jurisdiction-specific legal requirements as universal rules.
+
+The Business OS should control configurable verification requirements.
+
+Show:
+
+- verification status
+- missing documents
+- reviewer comments
+- rejection reason
+- resubmission
+- verification history
+
+---
+
+# 5. PUBLIC HOTEL PROFILE
+
+Create a professional public hotel profile visible in the Customer App.
+
+Include:
+
+- hotel name
+- property type
+- logo
+- cover image
+- photo gallery
+- description
+- location
+- map/location information
+- amenities
+- room types
+- starting price
+- available offers
+- ratings
+- reviews
+- check-in time
+- check-out time
+- policies
+- cancellation policy
+- contact options
+- Buzz posts
+- verification indicator where appropriate
+
+The profile should be designed for discovery and booking.
+
+---
+
+# 6. HOTEL MEDIA GALLERY
+
+Build a proper media system.
+
+Hotel partners should be able to upload real:
+
+- property photos
+- rooms
+- bathrooms
+- reception
+- lobby
+- swimming pool
+- restaurant
+- gym
+- parking
+- facilities
+- surroundings
+- views
+- event spaces
+- room-specific photos
+- promotional videos where supported
+
+Support:
+
+- upload
+- preview
+- reorder
+- cover image
+- captions
+- categories
+- delete
+- replace
+- featured image
+
+Optimize:
+
+- compression
+- thumbnails
+- responsive images
+- upload progress
+- retry
+- lazy loading
+
+Do NOT fabricate hotel imagery.
+
+---
+
+# 7. HOTEL HOME DASHBOARD
+
+The Hotel Home page should answer:
+
+**"What is happening at my property right now?"**
+
+Show:
+
+- today's arrivals
+- today's departures
+- current guests
+- rooms occupied
+- rooms available
+- rooms needing cleaning
+- rooms under maintenance
+- upcoming reservations
+- new bookings
+- cancellation requests
+- pending payments
+- today's revenue
+- occupancy
+- alerts
+- unread notifications
+
+Prioritize operational actions.
+
+Do not make the dashboard just a collection of decorative statistics.
+
+---
+
+# 8. PROPERTY STATUS
+
+Allow the hotel to control:
+
+- Open
+- Temporarily unavailable
+- Not accepting new reservations
+- Fully booked
+- Maintenance mode
+
+The Customer App must reflect availability correctly.
+
+Do not allow a hotel to receive bookings when it is configured as unavailable.
+
+---
+
+# 9. ROOM TYPE MANAGEMENT
+
+Build a complete room-type system.
+
+Examples:
+
+- Standard Room
+- Deluxe Room
+- Premium Room
+- Executive Room
+- Suite
+- Family Room
+- Villa
+- Dormitory
+- Custom Room Type
+
+Each room type should support:
+
+- room type name
+- description
+- photos
+- occupancy
+- adults allowed
+- children allowed
+- bed configuration
+- room size
+- amenities
+- bathroom type
+- view
+- accessibility features
+- smoking/non-smoking
+- number of rooms
+- pricing
+- availability
+- cancellation policy
+- extra guest charges
+- extra bed availability
+
+Do not assume every property uses the same room structure.
+
+---
+
+# 10. INDIVIDUAL ROOM MANAGEMENT
+
+Allow properties to create individual rooms under room types.
+
+For example:
+
+Deluxe Room:
+- 101
+- 102
+- 103
+- 104
+
+Each room can have:
+
+- room number/name
+- room type
+- floor
+- status
+- housekeeping status
+- maintenance status
+- current reservation
+- current guest
+- notes
+
+Room statuses:
+
+- Available
+- Reserved
+- Occupied
+- Cleaning
+- Ready
+- Maintenance
+- Blocked
+
+---
+
+# 11. ROOM AVAILABILITY
+
+Build live availability management.
+
+Availability must account for:
+
+- existing reservations
+- check-in/check-out dates
+- room status
+- blocked rooms
+- maintenance
+- cancellations
+- extensions
+- walk-ins where supported
+
+Prevent double booking.
+
+This must be enforced at the backend/database level.
+
+Do not rely only on frontend availability calculations.
+
+---
+
+# 12. HOTEL CALENDAR
+
+Create a powerful reservation calendar.
+
+Views:
+
+- day
+- week
+- month
+
+Show:
+
+- room type
+- room
+- guest
+- check-in
+- check-out
+- reservation status
+
+Use clear visual booking blocks.
+
+Allow authorized staff to:
+
+- view
+- create
+- modify
+- cancel
+- extend
+- reassign rooms
+
+Prevent invalid overlapping reservations.
+
+---
+
+# 13. CUSTOMER BOOKING FLOW
+
+Connect Hotel Mode directly with the Click Customer App.
+
+Customer flow:
+
+**Search → Hotel → Property → Room Type → Dates → Guests → Availability → Room Selection → Guest Details → Add-ons → Checkout → Confirmation → Stay → Check-out → Review**
+
+The system must support:
+
+- one-night stays
+- multiple nights
+- multiple rooms
+- multiple guests
+- adult/child counts
+- special requests
+- eligible add-ons
+- pricing breakdown
+- taxes/fees where applicable
+- cancellation policy
+- payment
+- confirmation
+
+---
+
+# 14. SEARCH + DISCOVERY
+
+Hotels must be discoverable by:
+
+- location
+- property name
+- destination
+- dates
+- guest count
+- room type
+- price
+- rating
+- amenities
+- property type
+- availability
+- offers
+
+Customer App search must use real availability.
+
+Do not show a room as bookable if it cannot actually be reserved.
+
+---
+
+# 15. LIVE INVENTORY
+
+Hotel inventory must be synchronized across:
+
+- Customer App
+- Partner App
+- Business OS
+
+When a reservation is created:
+
+- validate availability
+- reserve inventory
+- prevent double booking
+- update availability
+- release inventory when a reservation is cancelled according to the reservation rules
+
+Use concurrency-safe backend/database logic.
+
+---
+
+# 16. PRICING ENGINE
+
+Do not build only one fixed room price.
+
+Support:
+
+- base price
+- weekday price
+- weekend price
+- seasonal price
+- holiday price
+- occupancy-based pricing where supported
+- extra guest fee
+- child pricing
+- extra bed charge
+- special offers
+- taxes
+- service charges
+- discounts
+
+Prepare architecture for:
+
+- dynamic pricing
+- demand-based pricing
+- advance booking discounts
+- last-minute offers
+- long-stay discounts
+- corporate pricing
+- membership pricing
+
+All pricing calculations must be validated server-side.
+
+---
+
+# 17. RATE PLANS
+
+Allow hotels to create different rate plans.
+
+Examples:
+
+### Room Only
+No meals included.
+
+### Breakfast Included
+Includes breakfast.
+
+### Half Board
+Configured meal inclusion.
+
+### Full Board
+Configured meal inclusion.
+
+### Non-refundable
+Lower price with stricter cancellation policy.
+
+### Flexible
+Higher price with flexible cancellation.
+
+Make rate plans configurable instead of hard-coding them.
+
+---
+
+# 18. ADD-ONS
+
+Allow hotels to sell optional services during booking.
+
+Examples:
+
+- breakfast
+- extra bed
+- airport transfer
+- early check-in
+- late checkout
+- parking
+- meals
+- laundry
+- spa
+- activities
+- event services
+
+Add-ons should have:
+
+- name
+- description
+- price
+- availability
+- quantity limits
+- booking rules
+
+---
+
+# 19. RESERVATION MANAGEMENT
+
+Create a dedicated Reservations page.
+
+Tabs:
+
+- All
+- New
+- Confirmed
+- Upcoming
+- Checked In
+- Checked Out
+- Cancelled
+- No Show
+- Pending Payment
+- Refunds
+
+Search by:
+
+- booking ID
+- guest name
+- phone
+- room
+- date
+
+Filter by:
+
+- date
+- status
+- room type
+- payment
+- source
+
+---
+
+# 20. RESERVATION DETAIL
+
+Reservation details should include:
+
+- booking ID
+- guest details
+- room
+- room type
+- check-in
+- check-out
+- number of guests
+- price breakdown
+- taxes
+- discounts
+- add-ons
+- payment status
+- reservation status
+- cancellation policy
+- special requests
+- notes
+- booking source
+- activity/history
+
+Actions:
+
+- confirm
+- assign room
+- modify
+- reschedule where supported
+- cancel
+- check in
+- check out
+- extend stay
+- add charges
+- issue invoice
+- contact customer
+
+Maintain an audit trail.
+
+---
+
+# 21. GUEST MANAGEMENT
+
+Create a Guest Management system.
+
+Show:
+
+- current guests
+- upcoming guests
+- previous guests
+- reservation history
+- stay history
+- special requests
+- notes
+- communication history where permitted
+
+Do not expose unnecessary personal data.
+
+Protect guest information.
+
+---
+
+# 22. CHECK-IN
+
+Build a proper check-in workflow.
+
+When guest arrives:
+
+1. Find reservation.
+2. Verify reservation.
+3. Verify required guest information/documents according to applicable requirements.
+4. Confirm room.
+5. Confirm payment/deposit status where applicable.
+6. Check in guest.
+7. Mark room occupied.
+8. Update Customer App reservation status.
+9. Generate appropriate confirmation/receipt.
+
+Do not hard-code document requirements that vary by jurisdiction.
+
+---
+
+# 23. CHECK-OUT
+
+Build a complete check-out workflow.
+
+Include:
+
+- room confirmation
+- additional charges
+- add-ons
+- outstanding amount
+- payment
+- invoice
+- check-out confirmation
+- room status → Cleaning
+- housekeeping notification
+
+After cleaning:
+
+**Cleaning → Ready**
+
+---
+
+# 24. EARLY CHECK-IN / LATE CHECK-OUT
+
+Support configurable:
+
+- early check-in
+- late check-out
+
+Rules should allow:
+
+- free
+- paid
+- request required
+- subject to availability
+
+Do not automatically promise early check-in/late checkout before availability is confirmed.
+
+---
+
+# 25. HOUSEKEEPING
+
+This is an important Hotel feature.
+
+Create a Housekeeping workflow.
+
+Room states:
+
+- Dirty
+- Cleaning
+- Clean
+- Inspected
+- Ready
+
+Allow authorized staff to:
+
+- assign cleaning
+- mark cleaning started
+- mark cleaned
+- mark inspected
+- add notes
+- report maintenance issue
+
+Show housekeeping dashboard:
+
+- rooms requiring cleaning
+- rooms in progress
+- rooms ready
+- priority rooms
+- checkout rooms
+
+---
+
+# 26. MAINTENANCE
+
+Create room/property maintenance management.
+
+Staff can report:
+
+- AC problem
+- plumbing
+- electricity
+- Wi-Fi
+- furniture
+- appliance
+- bathroom issue
+- structural issue
+- other
+
+Workflow:
+
+**Reported → Assigned → In Progress → Resolved → Verified**
+
+Allow:
+
+- photos
+- notes
+- priority
+- room
+- assigned staff
+- timestamps
+
+A room with critical maintenance should be blockable from booking.
+
+---
+
+# 27. STAFF MANAGEMENT
+
+Prepare for hotel staff accounts.
+
+Roles:
+
+- Owner
+- Manager
+- Front Desk
+- Housekeeping
+- Maintenance
+- Finance
+- Staff
+
+Permissions should control:
+
+- reservations
+- guests
+- rooms
+- housekeeping
+- maintenance
+- payments
+- analytics
+- settings
+
+Sensitive guest/payment information must be restricted.
+
+---
+
+# 28. HOTEL POLICIES
+
+Allow the hotel to configure:
+
+- check-in time
+- check-out time
+- cancellation policy
+- child policy
+- extra bed policy
+- pet policy
+- smoking policy
+- identification requirements where applicable
+- payment policy
+- deposit policy
+- no-show policy
+- minimum stay
+- maximum stay
+- house rules
+
+Policies should be clearly shown to customers before checkout.
+
+---
+
+# 29. CANCELLATIONS + REFUNDS
+
+Build proper cancellation workflows.
+
+Support:
+
+- customer cancellation
+- hotel cancellation where permitted
+- partial refund
+- full refund
+- non-refundable booking
+- cancellation fee
+- refund pending
+- refund completed
+
+Do not calculate refunds only on the frontend.
+
+Store the applicable policy used for the reservation.
+
+---
+
+# 30. NO-SHOW MANAGEMENT
+
+Allow hotel staff to mark eligible reservations as:
+
+**No Show**
+
+The system should apply the configured policy and calculate applicable charges/refunds according to the reservation rules.
+
+Record:
+
+- who marked it
+- when
+- reason
+- financial result
+
+---
+
+# 31. EXTENDING A STAY
+
+Allow authorized staff to extend a guest's stay.
+
+Before confirming:
+
+- check room availability
+- check future reservations
+- calculate additional nights
+- calculate additional taxes/fees
+- update reservation
+- update inventory
+- update Customer App
+
+Prevent conflicts with future bookings.
+
+---
+
+# 32. ROOM REASSIGNMENT
+
+Allow authorized staff to move a reservation to another eligible room.
+
+Examples:
+
+- maintenance issue
+- guest upgrade
+- operational requirement
+
+Show:
+
+- old room
+- new room
+- reason
+- staff member
+- timestamp
+
+Update all connected systems.
+
+---
+
+# 33. HOTEL OFFERS
+
+Allow hotels to create:
+
+- percentage discounts
+- fixed discounts
+- weekend offers
+- seasonal offers
+- early booking offers
+- last-minute offers
+- long-stay offers
+- room-specific offers
+- package offers
+- add-on offers
+
+Support:
+
+- validity dates
+- minimum stay
+- maximum usage
+- eligible room types
+- eligibility rules
+
+Backend must validate offers.
+
+---
+
+# 34. HOTEL PACKAGES
+
+Allow hotels to create packages.
+
+Examples:
+
+- Stay + Breakfast
+- Stay + Dinner
+- Romantic Stay
+- Family Package
+- Weekend Package
+- Airport Package
+- Business Stay
+
+Each package should support:
+
+- rooms
+- nights
+- included services
+- add-ons
+- pricing
+- availability
+- terms
+
+---
+
+# 35. BUZZ
+
+Integrate Click Buzz.
+
+Hotels can create posts about:
+
+- new rooms
+- offers
+- events
+- property updates
+- food
+- amenities
+- seasonal promotions
+- nearby experiences
+- travel inspiration
+- special packages
+
+Support:
+
+- image
+- video
+- caption
+- hashtags
+- publish
+- edit
+- delete
+- archive
+
+Customers should be able to discover hotels through Buzz.
+
+Do not expose guest information.
+
+---
+
+# 36. REVIEWS + RATINGS
+
+After completed stays, allow customers to review:
+
+- hotel
+- room
+- cleanliness
+- service
+- facilities
+- overall experience
+
+Hotel should see:
+
+- ratings
+- reviews
+- trends
+- review date
+- reservation reference where appropriate
+
+Allow appropriate responses.
+
+Include reporting/moderation mechanisms.
+
+Do not allow hotels to manipulate reviews.
+
+---
+
+# 37. GUEST COMMUNICATION
+
+Support controlled booking/stay communication.
+
+Examples:
+
+- booking confirmation
+- check-in instructions
+- property directions
+- special request clarification
+- check-in reminder
+- checkout reminder
+- hotel message
+- issue resolution
+
+Keep communication inside Click where possible.
+
+Do not unnecessarily expose personal phone numbers.
+
+---
+
+# 38. HOTEL EARNINGS
+
+Create Hotel Earnings.
+
+Show:
+
+- room revenue
+- add-on revenue
+- package revenue
+- gross bookings
+- Click fees/commission
+- refunds
+- adjustments
+- taxes where applicable
+- net settlement
+- pending settlement
+- completed settlement
+
+Allow statements and transaction history.
+
+Connect financial records with Business OS.
+
+---
+
+# 39. HOTEL ANALYTICS
+
+Create useful hotel analytics.
+
+### Occupancy
+
+- occupancy rate
+- available rooms
+- occupied rooms
+- upcoming occupancy
+- room-type occupancy
+
+### Revenue
+
+- revenue
+- average daily rate
+- revenue per available room where applicable
+- average booking value
+- add-on revenue
+
+### Reservations
+
+- bookings
+- cancellations
+- no-shows
+- average stay length
+- advance booking window
+
+### Customers
+
+- new guests
+- repeat guests
+- repeat booking rate
+
+### Operations
+
+- average check-in time
+- room turnaround
+- housekeeping completion
+- maintenance incidents
+
+### Reviews
+
+- rating
+- review volume
+- rating trends
+
+Make analytics actionable rather than decorative.
+
+---
+
+# 40. AI HOTEL ASSISTANT
+
+Use Click's existing AI infrastructure if available.
+
+AI can assist with:
+
+- occupancy summaries
+- revenue summaries
+- booking trends
+- pricing insights
+- low-occupancy alerts
+- room availability analysis
+- review summaries
+- housekeeping workload insights
+- maintenance patterns
+- offer suggestions
+- property description assistance
+- marketing content
+- operational recommendations
+
+AI must not make unauthorized financial, legal, safety, or guest decisions.
+
+Keep final operational control with authorized hotel staff.
+
+---
+
+# 41. HOTEL MEDIA + AI
+
+AI may help generate:
+
+- captions
+- descriptions
+- promotional copy
+- room descriptions
+- Buzz content
+- offer copy
+
+AI must NOT:
+
+- fabricate property features
+- invent amenities
+- modify real property photos to falsely represent rooms
+- create misleading room images
+- claim unavailable services
+
+Uploaded real media remains the source of truth.
+
+---
+
+# 42. CUSTOMER APP BOOKING EXPERIENCE
+
+Customer should be able to:
+
+1. Search destination.
+2. Select dates.
+3. Select guests.
+4. View available properties.
+5. Open hotel profile.
+6. View gallery.
+7. Compare room types.
+8. Select room.
+9. Select rate plan.
+10. Add extras.
+11. Review policies.
+12. Enter guest information.
+13. Pay.
+14. Receive booking confirmation.
+15. View booking in Orders/Bookings.
+16. Receive reminders.
+17. Check in where supported.
+18. Check out.
+19. Receive invoice.
+20. Review hotel.
+
+Make the booking flow clear and trustworthy.
+
+---
+
+# 43. BOOKING CONFIRMATION
+
+After successful booking generate:
+
+- Click booking ID
+- hotel details
+- guest details
+- room
+- dates
+- number of guests
+- rate plan
+- add-ons
+- total
+- payment status
+- cancellation policy
+- check-in/out
+- confirmation status
+
+Make it accessible from the Customer App.
+
+---
+
+# 44. INVOICES
+
+Support hotel invoices/receipts.
+
+Include:
+
+- Click booking ID
+- hotel/business details
+- guest details where appropriate
+- room
+- dates
+- nights
+- rate
+- add-ons
+- taxes
+- discounts
+- total
+- payment status
+- date
+
+Customer should be able to access eligible invoices from the Click Customer App.
+
+Hotel should have access to transaction records.
+
+---
+
+# 45. NOTIFICATIONS
+
+Hotel notifications:
+
+- new reservation
+- cancellation
+- modification
+- upcoming arrival
+- upcoming departure
+- payment update
+- refund
+- new review
+- housekeeping task
+- maintenance issue
+- staff task
+- offer performance
+- verification update
+- support response
+- settlement update
+
+Use existing Click notification infrastructure.
+
+---
+
+# 46. CUSTOMER APP ↔ HOTEL REAL-TIME SYNCHRONIZATION
+
+Synchronize important changes:
+
+Customer booking
+↓
+Hotel receives reservation
+↓
+Room inventory updates
+↓
+Hotel confirms
+↓
+Customer receives confirmation
+↓
+Check-in
+↓
+Stay
+↓
+Checkout
+↓
+Invoice
+↓
+Review
+↓
+Settlement
+
+Do not create disconnected systems.
+
+---
+
+# 47. BUSINESS OS CONNECTION
+
+Business OS should manage:
+
+- hotel accounts
+- verification
+- properties
+- branches
+- rooms
+- room types
+- pricing
+- reservations
+- guests
+- staff
+- housekeeping
+- maintenance
+- offers
+- packages
+- reviews
+- Buzz
+- earnings
+- settlements
+- analytics
+- support
+- documents
+- audit logs
+
+Partner App handles daily hotel operations.
+
+Business OS handles centralized management and control.
+
+---
+
+# 48. MULTI-PROPERTY / MULTI-BRANCH ARCHITECTURE
+
+Do not design the database around one property forever.
+
+Prepare for:
+
+**Hotel Brand → Properties → Buildings → Floors → Room Types → Rooms**
+
+A partner may eventually operate multiple properties.
+
+Each property can have:
+
+- separate address
+- rooms
+- pricing
+- availability
+- staff
+- reservations
+- policies
+- media
+- analytics
+
+The Customer App should be able to distinguish properties correctly.
+
+---
+
+# 49. MULTI-CURRENCY / LOCALIZATION READINESS
+
+Do not hard-code currency or date formats.
+
+Prepare the architecture for:
+
+- INR initially
+- future currencies
+- local date formats
+- timezone-aware booking dates
+- multilingual hotel descriptions
+
+The property's timezone should be used for operational dates/times.
+
+---
+
+# 50. SAFETY CENTER
+
+Create a Hotel Safety Center.
+
+Include configurable operational areas such as:
+
+- guest safety
+- emergency procedures
+- staff safety
+- property incidents
+- maintenance hazards
+- suspicious activity reporting
+- emergency contacts
+- incident records
+
+Allow authorized staff to report incidents.
+
+Do not expose sensitive incident information publicly.
+
+---
+
+# 51. SUPPORT
+
+Hotel Help & Support categories:
+
+- Reservations
+- Guests
+- Rooms
+- Payments
+- Refunds
+- Housekeeping
+- Maintenance
+- Customer issue
+- Verification
+- Offers
+- Buzz
+- Account
+- Technical issue
+- Safety
+
+Support:
+
+- search
+- FAQ
+- ticket
+- ticket status
+- history
+- escalation
+
+---
+
+# 52. SECURITY + DATA ISOLATION
+
+A hotel partner must only access:
+
+- their properties
+- their rooms
+- their reservations
+- their guests
+- their staff
+- their financial data
+- their media
+- their documents
+
+Use backend authorization.
+
+Do not trust frontend role checks.
+
+Protect guest information and payment information.
+
+Sensitive documents must never be publicly accessible.
+
+Maintain audit logs for important actions.
+
+---
+
+# 53. CONCURRENCY + DOUBLE BOOKING PROTECTION
+
+This is critical.
+
+When two customers attempt to reserve the same room simultaneously:
+
+- backend must validate availability
+- transaction must reserve inventory safely
+- only valid reservation should succeed
+- other request must receive appropriate availability response
+
+Never depend solely on frontend calendar state.
+
+Test race conditions.
+
+---
+
+# 54. PERFORMANCE
+
+Optimize:
+
+- hotel search
+- availability queries
+- calendar
+- room inventory
+- image gallery
+- reservation lists
+- analytics
+- customer booking flow
+
+Use:
+
+- pagination
+- indexes
+- caching
+- lazy loading
+- optimized media
+- efficient queries
+
+Do not load an entire hotel database unnecessarily.
+
+---
+
+# 55. RESPONSIVE DESIGN
+
+Hotel Partner Mode must work on:
+
+- mobile
+- tablet
+- desktop
+
+Mobile should prioritize:
+
+- arrivals
+- departures
+- reservations
+- guest actions
+- housekeeping
+- notifications
+
+Desktop should provide richer:
+
+- reservation calendar
+- room grid
+- analytics
+- guest management
+- housekeeping dashboard
+
+Do not simply stretch mobile UI to desktop.
+
+---
+
+# 56. ERROR / EMPTY / LOADING STATES
+
+Every important screen must have:
+
+- loading
+- empty
+- error
+- retry
+- success
+- validation
+
+Examples:
+
+"No reservations today"
+
+"No rooms available"
+
+"Reservation could not be confirmed"
+
+"Room is already reserved"
+
+"Payment verification pending"
+
+Do not leave blank screens.
+
+---
+
+# 57. HOTEL-SPECIFIC DIFFERENTIATION
+
+Click Hotel should not feel like a basic hotel listing website.
+
+The operating model should be:
+
+**Property**
+↓
+**Room Types**
+↓
+**Rooms**
+↓
+**Availability**
+↓
+**Pricing**
+↓
+**Reservation**
+↓
+**Guest**
+↓
+**Check-in**
+↓
+**Stay**
+↓
+**Housekeeping / Maintenance**
+↓
+**Check-out**
+↓
+**Invoice**
+↓
+**Review**
+↓
+**Settlement**
+↓
+**Business OS**
+
+This is the core of Hotel Partner Mode.
+
+---
+
+# 58. FUTURE-READY FEATURES
+
+Design the architecture to support future capabilities such as:
+
+- multiple hotel branches
+- chain management
+- direct booking
+- corporate bookings
+- group bookings
+- event halls
+- conference rooms
+- meeting rooms
+- restaurant reservations
+- spa bookings
+- activity bookings
+- airport transfers
+- loyalty
+- memberships
+- digital check-in
+- smart room integrations
+- QR-based guest services
+- housekeeping automation
+- channel management integrations
+- advanced revenue management
+- dynamic pricing
+- corporate accounts
+
+Do not implement fake integrations.
+
+Build extensible foundations.
+
+---
+
+# 59. DATA MODEL
+
+Use existing database architecture where possible.
+
+The model should support at minimum:
+
+- Partner
+- Hotel
+- Property
+- Branch
+- Building
+- Floor
+- RoomType
+- Room
+- Amenity
+- RatePlan
+- Availability
+- PricingRule
+- Reservation
+- Guest
+- GuestStay
+- AddOn
+- Package
+- Payment
+- Refund
+- Invoice
+- HousekeepingTask
+- MaintenanceTicket
+- Staff
+- Offer
+- BuzzPost
+- Review
+- Earnings
+- Settlement
+- Document
+- Notification
+- SupportTicket
+- AuditLog
+
+Use proper relationships and indexes.
+
+---
+
+# 60. TESTING
+
+Test the complete Hotel Mode.
+
+### Partner
+
+- Firebase OTP
+- Partner Type
+- onboarding
+- verification
+- profile
+- media
+- documents
+
+### Property
+
+- create property
+- edit property
+- property status
+- amenities
+- policies
+
+### Rooms
+
+- room type
+- rooms
+- availability
+- pricing
+- room status
+
+### Reservations
+
+- customer booking
+- payment
+- confirmation
+- cancellation
+- modification
+- room assignment
+- check-in
+- check-out
+- extension
+- no-show
+- refund
+
+### Housekeeping
+
+- cleaning
+- inspection
+- ready
+- maintenance
+
+### Customer App
+
+- hotel discovery
+- search
+- date selection
+- availability
+- room selection
+- checkout
+- booking
+- invoice
+- review
+
+### Delivery/Services
+
+Verify that future add-on/service integrations do not break the existing ecosystem.
+
+### Business OS
+
+Verify:
+
+- hotel visibility
+- rooms
+- reservations
+- earnings
+- verification
+- analytics
+- staff
+- audit logs
+
+### Security
+
+Verify:
+
+- Hotel A cannot access Hotel B
+- unauthorized staff cannot access restricted data
+- customers cannot access partner administration
+- sensitive documents are protected
+- frontend manipulation cannot bypass backend authorization
+- double booking cannot occur
+
+---
+
+# 61. DEFINITION OF DONE
+
+Do not say Hotel Mode is complete just because pages exist.
+
+It is complete only when:
+
+- Hotel Partner Type works
+- onboarding works
+- verification works
+- property profile works
+- media gallery works
+- room types work
+- individual rooms work
+- availability works
+- calendar works
+- pricing works
+- rate plans work
+- add-ons work
+- packages work
+- reservations work
+- guest management works
+- check-in works
+- check-out works
+- housekeeping works
+- maintenance works
+- staff permissions work
+- cancellations/refunds work
+- no-show workflow works
+- room reassignment works
+- Customer App booking works
+- live inventory synchronization works
+- double-booking protection works
+- Buzz works
+- offers work
+- reviews work
+- invoices work
+- earnings work
+- analytics work
+- notifications work
+- support works
+- Safety Center works
+- Business OS integration works
+- backend authorization works
+- sensitive data is protected
+- responsive UI works
+- loading/error/empty states work
+- existing Partner Modes remain functional
+- tests pass
+- build passes
+- no critical runtime/console errors remain
+
+---
+
+# 62. FINAL IMPLEMENTATION REQUIREMENT
+
+After implementation:
+
+1. Run tests.
+2. Run lint/type checks if configured.
+3. Build the application.
+4. Fix actual errors.
+5. Verify API/database integration.
+6. Verify Firebase OTP.
+7. Verify Customer App ↔ Hotel synchronization.
+8. Verify Hotel ↔ Business OS synchronization.
+9. Verify reservation concurrency protection.
+10. Verify guest-data security.
+11. Verify responsive layouts.
+12. Test complete booking → stay → checkout flow.
+
+Do not use fake production data.
+
+If seed data is required for development/testing, isolate it clearly as development/test data.
+
+At the end, provide a concise implementation report:
+
+- files changed
+- pages/routes added
+- components added/updated
+- database changes
+- API changes
+- integrations completed
+- tests run
+- build result
+- remaining issues
+
+Do not claim a feature is implemented unless it actually works.
+
+Build this as a **production-ready Click Hotel / Stay Partner Mode**, not a visual mockup.

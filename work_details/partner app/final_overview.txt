@@ -1,0 +1,1622 @@
+# CLICK PARTNER APP — FINAL MASTER BUILD PROMPT
+
+You are building the **Click Partner App**, the partner/business-side application of the Click ecosystem.
+
+This is NOT a small MVP, demo, prototype, or simple CRUD dashboard.
+
+Build it as a **production-ready, scalable partner platform** that can support many different partner types and business models while keeping the architecture clean, modular, secure, responsive, and ready for future integration with the Click Customer App, Click Business OS, shared backend, database, payments, notifications, maps, AI, and other Click services.
+
+---
+
+# 1. FIRST: UNDERSTAND WHAT CLICK IS
+
+Click is a **multi-service marketplace and technology platform/mediator**.
+
+Click connects:
+
+- Customers
+- Partners/businesses
+- Drivers/delivery personnel
+- Service providers
+- Other operational participants
+
+IMPORTANT BUSINESS RULE:
+
+**CLICK IS THE MEDIATOR / PLATFORM. CLICK IS NOT THE SUPPLIER OF THE PARTNER'S PRODUCTS OR SERVICES.**
+
+For example:
+
+- A restaurant supplies food.
+- A shop supplies products.
+- A hotel supplies rooms.
+- A pharmacy supplies medicines subject to applicable requirements.
+- A driver provides transportation.
+- A service provider provides the service.
+- A cinema provides movie tickets.
+- A travel partner provides travel inventory.
+- A parcel partner provides parcel-related services.
+
+Click provides the technology, marketplace, customer connection, discovery, booking/order infrastructure, payment infrastructure, communication, promotion, analytics, support, trust/safety systems, and other platform capabilities.
+
+Do not design the Partner App as though Click owns every partner's inventory.
+
+---
+
+# 2. BEFORE WRITING CODE — INSPECT EVERYTHING
+
+Before changing or creating code:
+
+1. Inspect the complete existing repository.
+2. Identify the existing:
+   - frontend
+   - routing
+   - authentication
+   - Firebase configuration
+   - backend
+   - database
+   - APIs
+   - shared components
+   - layouts
+   - services
+   - uploads/media
+   - notifications
+   - state management
+   - validation
+   - error handling
+   - responsive system
+   - existing partner pages
+3. Identify what is already working.
+4. Reuse existing architecture wherever appropriate.
+5. Do NOT unnecessarily rebuild working functionality.
+6. Do NOT create duplicate APIs.
+7. Do NOT create duplicate components.
+8. Do NOT leave dead CSS, dead routes, duplicate dialogs, unused files, or conflicting implementations.
+9. Preserve working functionality unless a change is necessary for the final architecture.
+10. Fix architectural problems properly rather than hiding them with temporary code.
+
+The final implementation must be a **complete Partner App**, not merely a visual frontend.
+
+---
+
+# 3. PARTNER APP PURPOSE
+
+The Partner App allows a partner to:
+
+- Register
+- Verify identity/business information
+- Select their partner type
+- Complete onboarding
+- Create/manage their business profile
+- Add products/services/inventory
+- Manage prices
+- Manage availability
+- Receive orders
+- Receive bookings
+- Manage customers
+- Manage staff where applicable
+- Manage locations
+- Manage operating hours
+- Manage promotions
+- Publish promotional media
+- Communicate with customers where permitted
+- Manage payments/payout information
+- View earnings
+- View commissions
+- Manage invoices
+- View analytics
+- Manage reviews
+- Respond to reviews
+- Manage notifications
+- Manage documents
+- Manage compliance information
+- Access partner support
+- Track operational performance
+- Use Click AI assistance where appropriate
+
+The exact capabilities must depend on the partner type.
+
+---
+
+# 4. PARTNER TYPES
+
+The architecture must support multiple partner categories without creating a completely separate application for every type.
+
+Partners should select their business/partner type during onboarding.
+
+Initial supported partner types should include:
+
+## A. RESTAURANT / FOOD PARTNER
+
+Examples:
+
+- Restaurants
+- Cafes
+- Bakeries
+- Cloud kitchens
+- Food outlets
+- Takeaway businesses
+
+Capabilities:
+
+- Menu management
+- Categories
+- Food items
+- Add-ons
+- Variants
+- Pricing
+- Preparation time
+- Availability
+- Kitchen status
+- Orders
+- Order acceptance/rejection
+- Order status
+- Offers
+- Coupons
+- Food photos/videos
+- Customer reviews
+- Business analytics
+
+---
+
+# 5. SHOP / RETAIL PARTNER
+
+Examples:
+
+- Grocery
+- Supermarket
+- Clothing
+- Electronics
+- General retail
+- Local stores
+- Specialty stores
+
+Capabilities:
+
+- Product catalog
+- Categories
+- Variants
+- SKU
+- Inventory
+- Pricing
+- Discounts
+- Product images/videos
+- Orders
+- Stock alerts
+- Returns/refunds workflow where applicable
+- Reviews
+- Promotions
+- Analytics
+
+---
+
+# 6. DRIVER / RIDER PARTNER
+
+Capabilities:
+
+- Driver profile
+- Vehicle information
+- Availability
+- Online/offline status
+- Ride requests
+- Accept/reject
+- Navigation
+- Trip status
+- Earnings
+- Incentives
+- Documents
+- Safety
+- Ratings
+- Support
+- Trip history
+
+---
+
+# 7. SERVICES PARTNER
+
+Examples:
+
+- Cleaning
+- Repair
+- Beauty
+- Home services
+- Professional services
+- Maintenance
+- Skilled workers
+- Local service providers
+
+Capabilities:
+
+- Service catalog
+- Service description
+- Pricing
+- Duration
+- Service area
+- Availability
+- Staff assignment
+- Booking management
+- Customer information
+- Reviews
+- Promotions
+- Media
+- Analytics
+
+---
+
+# 8. HOTEL / STAY PARTNER
+
+Capabilities:
+
+- Property profile
+- Rooms
+- Room types
+- Pricing
+- Availability
+- Amenities
+- Photos/videos
+- Booking calendar
+- Reservations
+- Check-in/check-out information
+- Guest information
+- Offers
+- Reviews
+- Analytics
+
+---
+
+# 9. PHARMACY PARTNER
+
+Capabilities:
+
+- Store profile
+- Product catalog
+- Stock
+- Pricing
+- Prescription-related workflow where legally applicable
+- Order management
+- Customer information required for the transaction
+- Documents
+- Compliance
+- Delivery coordination
+- Reviews
+- Promotions where legally permitted
+
+Do not implement prohibited medical claims or bypass applicable prescription/regulatory requirements.
+
+---
+
+# 10. CINEMA / SHOW PARTNER
+
+Capabilities:
+
+- Cinema profile
+- Screens
+- Movies/events
+- Show schedules
+- Seat layouts
+- Seat availability
+- Ticket pricing
+- Bookings
+- Cancellations where applicable
+- Offers
+- Promotions
+- Analytics
+
+---
+
+# 11. TRAVEL PARTNER
+
+Examples:
+
+- Travel agencies
+- Tour operators
+- Activity providers
+- Ticketing partners
+- Local travel providers
+
+Capabilities:
+
+- Travel packages
+- Destinations
+- Activities
+- Schedules
+- Availability
+- Pricing
+- Media
+- Booking management
+- Customer information
+- Reviews
+- Promotions
+- Analytics
+
+Allow appropriate image/media uploads for destinations, packages, activities, vehicles, rooms, etc.
+
+---
+
+# 12. PARCEL / LOGISTICS PARTNER
+
+Capabilities:
+
+- Parcel service profile
+- Service areas
+- Pickup/drop locations
+- Pricing rules
+- Parcel requests
+- Shipment status
+- Tracking
+- Staff/driver assignment where applicable
+- Proof of delivery
+- Customer communication
+- Analytics
+
+---
+
+# 13. MANPOWER / WORKFORCE PARTNER
+
+Examples:
+
+- Staffing providers
+- Labour providers
+- Workforce agencies
+- Temporary staffing businesses
+
+Capabilities:
+
+- Workforce profiles
+- Skills
+- Availability
+- Service areas
+- Pricing
+- Job requests
+- Assignment
+- Attendance/status where applicable
+- Customer/job information
+- Performance
+- Compliance documents
+
+---
+
+# 14. OTHER PARTNER TYPES
+
+Do not hard-code the system so that only the above categories can ever exist.
+
+Create a scalable partner-type architecture allowing future categories such as:
+
+- Events
+- Education
+- Fitness
+- Entertainment
+- Automotive
+- Healthcare services
+- Agriculture-related services
+- Professional consulting
+- Local businesses
+- Experiences
+- Subscription businesses
+- B2B services
+
+Partner capabilities should be driven by configuration/permissions/modules wherever practical.
+
+---
+
+# 15. PARTNER ONBOARDING
+
+Create a complete onboarding flow.
+
+Partner selects:
+
+**Individual / Business / Organization**
+
+Then:
+
+1. Mobile/email verification
+2. Partner type selection
+3. Business/partner name
+4. Owner/contact information
+5. Business address
+6. Service location/coverage
+7. Business category
+8. Required documents
+9. Bank/payout information
+10. Tax/business information where applicable
+11. Operating hours
+12. Business description
+13. Logo
+14. Cover image
+15. Required category-specific information
+16. Terms and platform agreements
+17. Verification/submission
+18. Approval/review status
+
+Show clear states:
+
+- Draft
+- Submitted
+- Under Review
+- Approved
+- Rejected
+- Needs Correction
+- Suspended
+- Temporarily Closed
+
+Do not expose sensitive information unnecessarily.
+
+---
+
+# 16. PARTNER LOGIN
+
+Support secure authentication.
+
+Use the project's existing authentication architecture if already implemented.
+
+The system should be prepared for:
+
+- Phone OTP
+- Email verification
+- Session management
+- Device/session management
+- Secure logout
+- Account recovery
+- Multi-user business accounts
+
+Do not create fake authentication.
+
+---
+
+# 17. MULTI-USER PARTNER ACCOUNT
+
+A business may have multiple people working on the same partner account.
+
+Support:
+
+- Owner
+- Admin
+- Manager
+- Staff
+- Accountant
+- Operations
+- Marketing
+- Inventory manager
+- Branch manager
+- Custom roles
+
+Permissions should determine what each person can see and do.
+
+Example:
+
+Marketing staff may manage:
+
+- Buzz
+- Promotions
+- Media
+- Campaigns
+
+but should not automatically receive access to:
+
+- Bank details
+- Payout settings
+- Financial reports
+
+---
+
+# 18. PARTNER HOME / DASHBOARD
+
+Create a useful operational dashboard.
+
+Show:
+
+- Today's orders
+- Today's bookings
+- Pending actions
+- Revenue
+- Earnings
+- Commission
+- Pending payouts
+- Active promotions
+- Low-stock items
+- Unavailable items
+- New reviews
+- Customer activity
+- Performance summary
+- Notifications
+- Important alerts
+- Verification/compliance alerts
+
+Dashboard should be dynamic according to partner type.
+
+For example:
+
+Restaurant:
+
+Orders → Kitchen → Preparation → Ready
+
+Hotel:
+
+Bookings → Occupancy → Check-ins → Check-outs
+
+Driver:
+
+Trips → Online status → Earnings
+
+Shop:
+
+Orders → Inventory → Low stock
+
+Service:
+
+Bookings → Staff → Schedule
+
+---
+
+# 19. BUSINESS PROFILE
+
+Partner should be able to manage:
+
+- Business name
+- Logo
+- Cover image
+- Description
+- Category
+- Contact information
+- Address
+- Service areas
+- Operating hours
+- Holiday/closure settings
+- Amenities
+- Languages
+- Social links where appropriate
+- Gallery
+- Verification status
+
+Preview how customers see the profile.
+
+---
+
+# 20. PRODUCTS / SERVICES / INVENTORY
+
+Create a flexible catalog architecture.
+
+Depending on partner type:
+
+- Products
+- Services
+- Menu items
+- Rooms
+- Tickets
+- Packages
+- Activities
+- Rides
+- Workforce
+- Other inventory
+
+Support:
+
+- Name
+- Description
+- Category
+- Price
+- Discount
+- Tax where applicable
+- Images
+- Videos
+- Variants
+- Options
+- Availability
+- Quantity
+- SKU/reference
+- Status
+- Tags
+- Search metadata
+
+Allow bulk operations where useful.
+
+---
+
+# 21. ORDERS / BOOKINGS
+
+Create a unified operational system but allow category-specific workflows.
+
+Statuses may include:
+
+- New
+- Accepted
+- Preparing
+- Ready
+- Assigned
+- Picked Up
+- In Progress
+- Completed
+- Cancelled
+- Rejected
+- Refunded
+- Failed
+
+Do not force every partner type to use every status.
+
+Use appropriate workflow configuration.
+
+---
+
+# 22. CUSTOMER INFORMATION
+
+Partners should see only the customer information necessary for fulfilling the order/service/booking.
+
+Support:
+
+- Customer name
+- Relevant contact information
+- Order/booking history relevant to the partner
+- Delivery/service address when required
+- Notes
+- Special instructions
+- Ratings/reviews
+
+Respect privacy and access controls.
+
+---
+
+# 23. CLICK BUZZ — PARTNER PROMOTION / MEDIA
+
+This is an important feature.
+
+Partners should be able to promote their business through **Click Buzz**.
+
+Allow partners to create promotional content such as:
+
+- Images
+- Short videos
+- Business updates
+- New product announcements
+- Offers
+- Discounts
+- Seasonal promotions
+- New menu items
+- New services
+- Events
+- Limited-time campaigns
+- Behind-the-scenes content
+- Store/restaurant updates
+
+Partner can:
+
+1. Create Buzz
+2. Upload media
+3. Add caption
+4. Select relevant category
+5. Add CTA
+6. Select promotion/offer if applicable
+7. Choose publishing duration
+8. Submit/publish according to permissions
+9. Track performance
+
+Examples of CTA:
+
+- Order Now
+- Book Now
+- View Menu
+- Shop Now
+- Call
+- Visit
+- Explore
+- Get Offer
+
+Media must be optimized for appropriate formats and sizes.
+
+Do not create a random social network detached from Click's marketplace.
+
+Buzz should connect promotional content to the partner's actual Click profile, products, services, offers, bookings, or other legitimate business actions.
+
+---
+
+# 24. PROMOTIONS
+
+Create a complete promotion system.
+
+Support:
+
+- Discount
+- Percentage discount
+- Flat discount
+- Buy-one/get-one where appropriate
+- Limited-time offers
+- First-order offers
+- Category-specific offers
+- Product-specific offers
+- Booking offers
+- Seasonal campaigns
+- Coupon codes
+- Minimum order conditions
+- Usage limits
+- Start/end date
+- Target audience where permitted
+
+Show estimated impact and performance.
+
+---
+
+# 25. ADVERTISING / SPONSORED VISIBILITY
+
+Allow partners to request/promote:
+
+- Sponsored listings
+- Featured placement
+- Campaigns
+- Buzz promotion
+- Offer promotion
+
+But make it clear that:
+
+**Paid promotion does not guarantee orders or rankings.**
+
+Create proper campaign status:
+
+- Draft
+- Submitted
+- Active
+- Paused
+- Completed
+- Rejected
+
+Campaign reporting should show:
+
+- Impressions
+- Clicks
+- Engagement
+- Conversions where measurable
+- Spend
+- Campaign period
+
+---
+
+# 26. REVIEWS & RATINGS
+
+Partners can:
+
+- View reviews
+- Filter reviews
+- Respond where permitted
+- Report inappropriate reviews
+- Track rating trends
+
+Do not allow partners to secretly delete legitimate customer reviews.
+
+---
+
+# 27. PAYMENTS / EARNINGS / COMMISSIONS
+
+Partner financial area should clearly separate:
+
+**Customer transaction amount**
+
+from:
+
+**Click platform commission/fees**
+
+from:
+
+**Partner earnings**
+
+from:
+
+**Adjustments/refunds/taxes where applicable**
+
+Show:
+
+- Gross sales
+- Click commission
+- Other applicable fees
+- Refunds
+- Net earnings
+- Pending payouts
+- Completed payouts
+- Statements
+- Transaction history
+- Invoices
+
+Do not hard-code commission percentages.
+
+Commission rules must be configurable through the backend/Business OS.
+
+---
+
+# 28. INVOICES
+
+Allow partners to view/download appropriate:
+
+- Customer transaction invoices where applicable
+- Platform invoices
+- Commission statements
+- Payout statements
+- Financial reports
+
+Do not expose internal financial information to unauthorized staff.
+
+---
+
+# 29. ANALYTICS
+
+Create meaningful analytics.
+
+Examples:
+
+- Revenue
+- Orders
+- Bookings
+- Average order value
+- Conversion
+- Customers
+- Repeat customers
+- Product performance
+- Service performance
+- Promotion performance
+- Buzz performance
+- Reviews
+- Cancellation rate
+- Fulfillment performance
+- Peak hours
+- Branch performance
+
+Use charts and tables appropriately.
+
+Avoid fake analytics once real backend data is connected.
+
+---
+
+# 30. BRANCH MANAGEMENT
+
+Businesses with multiple locations should be able to manage:
+
+- Branches
+- Addresses
+- Operating hours
+- Inventory
+- Staff
+- Orders
+- Bookings
+- Promotions
+- Performance
+
+A branch manager should only access authorized branch data.
+
+---
+
+# 31. STAFF MANAGEMENT
+
+Allow authorized business owners/managers to:
+
+- Add staff
+- Invite staff
+- Assign roles
+- Set permissions
+- Assign branches
+- Activate/deactivate staff
+- Review activity
+
+Use role-based access control.
+
+---
+
+# 32. NOTIFICATIONS
+
+Create notification center for:
+
+- New orders
+- New bookings
+- Customer messages
+- Reviews
+- Payments
+- Payouts
+- Promotions
+- Campaign status
+- Inventory alerts
+- Compliance
+- Account changes
+- Support
+- System announcements
+
+Support appropriate push/in-app/email/SMS architecture where the backend provides it.
+
+---
+
+# 33. COMMUNICATION
+
+Where appropriate, provide partner/customer communication.
+
+Support:
+
+- Order-related communication
+- Booking-related communication
+- Service-related communication
+- Support communication
+
+Do not expose private personal information unnecessarily.
+
+Add abuse/report/block/escalation mechanisms where appropriate.
+
+---
+
+# 34. DOCUMENTS & COMPLIANCE
+
+Create a secure document area.
+
+Possible documents:
+
+- Business registration
+- Identity verification
+- Tax documents
+- Licenses
+- Insurance
+- Vehicle documents
+- Food-related licenses
+- Pharmacy-related documents
+- Hotel/property documents
+- Service certifications
+
+Requirements must be partner-type specific.
+
+Show expiry alerts.
+
+Never expose sensitive documents to unauthorized users.
+
+---
+
+# 35. PARTNER SUPPORT
+
+Create a dedicated Partner Help & Support area.
+
+Include:
+
+- Help center
+- Search
+- FAQs
+- Tutorials
+- Contact support
+- Create ticket
+- Ticket status
+- Ticket history
+- Category
+- Priority
+- Attachments
+- Resolution
+- Escalation
+
+Support should be separate from the customer support experience.
+
+---
+
+# 36. SAFETY / TRUST / FRAUD
+
+Include partner-side mechanisms for:
+
+- Suspicious activity
+- Fraud reporting
+- Fake orders
+- Abuse
+- Customer disputes
+- Payment issues
+- Account security
+- Login/device activity
+- Document verification
+- Account suspension status
+
+Important actions should be logged.
+
+---
+
+# 37. PARTNER SETTINGS
+
+Include:
+
+### Business Settings
+- Profile
+- Business details
+- Locations
+- Operating hours
+
+### Account Settings
+- Personal information
+- Security
+- Sessions
+- Devices
+
+### Team Settings
+- Staff
+- Roles
+- Permissions
+
+### Financial Settings
+- Bank/payout details
+- Tax details
+- Statements
+
+### Notification Settings
+
+### Privacy Settings
+
+### Communication Settings
+
+### Integration Settings
+
+### Platform Settings
+
+---
+
+# 38. CLICK AI ASSISTANT
+
+Prepare the Partner App for Click AI.
+
+AI may assist with:
+
+- Business insights
+- Sales summaries
+- Promotion suggestions
+- Buzz caption generation
+- Product descriptions
+- Customer trend analysis
+- Inventory alerts
+- Operational recommendations
+- FAQ assistance
+- Support guidance
+- Performance explanations
+
+Example:
+
+"Your restaurant received 32% more orders on weekends this month. Your breakfast category has the highest repeat-order rate."
+
+AI must use actual authorized business data.
+
+Do NOT fabricate analytics, customers, sales, weather, inventory, or other facts.
+
+AI must respect partner permissions.
+
+---
+
+# 39. GLOBAL SEARCH
+
+Create partner-side global search.
+
+Search across authorized:
+
+- Orders
+- Bookings
+- Products
+- Services
+- Customers
+- Staff
+- Branches
+- Promotions
+- Buzz
+- Reviews
+- Transactions
+- Support tickets
+- Documents
+
+Use permission-aware search.
+
+---
+
+# 40. ACTIVITY / AUDIT LOG
+
+Track important actions:
+
+- Login
+- Profile changes
+- Product changes
+- Price changes
+- Inventory changes
+- Order actions
+- Booking actions
+- Promotion changes
+- Staff changes
+- Permission changes
+- Financial changes
+- Document changes
+
+Show authorized users a useful activity history.
+
+---
+
+# 41. RESPONSIVE DESIGN
+
+The Partner App must work properly on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Do not simply shrink the desktop interface.
+
+Create appropriate responsive layouts.
+
+Important operational actions should remain easy to access on mobile.
+
+---
+
+# 42. UI / UX
+
+The application should feel like a serious modern business platform.
+
+Use:
+
+- Clean navigation
+- Clear hierarchy
+- Cards where appropriate
+- Tables where appropriate
+- Filters
+- Search
+- Tabs
+- Drawers
+- Modals
+- Confirmation dialogs
+- Empty states
+- Loading states
+- Error states
+- Success states
+- Skeleton loading where useful
+- Helpful validation
+- Accessible controls
+
+Do not overload every page with unnecessary cards.
+
+Use the correct interface for the job.
+
+---
+
+# 43. PARTNER APP NAVIGATION
+
+Use a scalable navigation structure similar to:
+
+## HOME
+- Dashboard
+- Today's activity
+- Alerts
+- Quick actions
+
+## BUSINESS
+- Business Profile
+- Products / Services
+- Inventory
+- Branches
+- Staff
+
+## ORDERS & BOOKINGS
+- Orders
+- Bookings
+- Calendar
+- Customers
+
+## PROMOTE
+- Click Buzz
+- Promotions
+- Campaigns
+- Sponsored visibility
+- Analytics
+
+## FINANCE
+- Earnings
+- Transactions
+- Commissions
+- Payouts
+- Invoices
+- Statements
+
+## INSIGHTS
+- Analytics
+- Performance
+- Customer insights
+- Product/service insights
+
+## REVIEWS
+- Ratings
+- Reviews
+- Responses
+
+## COMMUNICATION
+- Messages
+- Notifications
+
+## COMPLIANCE
+- Documents
+- Verification
+- Licenses
+- Expiry alerts
+
+## SUPPORT
+- Help Center
+- Tickets
+- Contact Support
+
+## SETTINGS
+- Account
+- Business
+- Team
+- Permissions
+- Security
+- Notifications
+- Integrations
+
+Navigation must dynamically adapt to partner type and permissions.
+
+---
+
+# 44. PARTNER-TYPE CUSTOMIZATION
+
+Do NOT show irrelevant modules.
+
+Example:
+
+Restaurant should see:
+
+- Menu
+- Kitchen/orders
+- Food promotions
+
+Hotel should see:
+
+- Rooms
+- Reservations
+- Availability
+- Check-in/check-out
+
+Driver should see:
+
+- Trips
+- Vehicle
+- Availability
+- Earnings
+
+Shop should see:
+
+- Products
+- Inventory
+- Orders
+
+Service provider should see:
+
+- Services
+- Staff
+- Schedule
+- Bookings
+
+Use a shared architecture with configurable modules.
+
+---
+
+# 45. SHARED CLICK ECOSYSTEM
+
+The Partner App must be designed to connect to:
+
+**Click Customer App**
+
+**Click Partner App**
+
+**Click Business OS**
+
+through shared backend/API infrastructure.
+
+Do not duplicate business logic unnecessarily between applications.
+
+The final architecture should support:
+
+- Shared database where appropriate
+- Shared authentication identity
+- Shared APIs
+- Shared partner records
+- Shared product/service records
+- Shared order/booking records
+- Shared payment records
+- Shared notification infrastructure
+- Shared media storage
+- Shared analytics/event infrastructure
+- Shared AI infrastructure
+
+Use proper access boundaries.
+
+---
+
+# 46. DATA OWNERSHIP / SECURITY
+
+Every partner must only access data they are authorized to access.
+
+Implement:
+
+- Partner ID
+- Business ID
+- Branch ID
+- Staff ID
+- Role
+- Permission
+- Customer/order relationship checks
+
+Never rely only on frontend hiding.
+
+Authorization must be enforced server-side.
+
+---
+
+# 47. MEDIA MANAGEMENT
+
+Build a proper media system for:
+
+- Logos
+- Cover images
+- Product images
+- Product videos
+- Service images
+- Service videos
+- Buzz posts
+- Campaign creatives
+- Documents where appropriate
+
+Support:
+
+- Upload
+- Preview
+- Replace
+- Delete
+- Compression/optimization
+- File validation
+- Size limits
+- Type validation
+- Storage references
+
+Do not store large media directly inside the database unless architecturally justified.
+
+---
+
+# 48. REAL DATA READY
+
+Do not permanently hard-code mock data.
+
+During development, seed realistic development data where useful, but architect everything for real database/API integration.
+
+Every major entity should have proper identifiers and relationships.
+
+Examples:
+
+- partner_id
+- business_id
+- branch_id
+- staff_id
+- product_id
+- service_id
+- order_id
+- booking_id
+- promotion_id
+- buzz_id
+- campaign_id
+- transaction_id
+- payout_id
+- review_id
+- support_ticket_id
+
+---
+
+# 49. EMPTY / ERROR / LOADING STATES
+
+Every major page must handle:
+
+- Loading
+- Empty
+- Error
+- Unauthorized
+- Offline/network failure
+- Partial data
+- No search results
+- No permissions
+
+Do not leave blank screens.
+
+---
+
+# 50. PERFORMANCE
+
+Build for scale.
+
+Avoid:
+
+- unnecessary API calls
+- duplicated queries
+- excessive re-renders
+- loading entire datasets unnecessarily
+- huge media payloads
+- inefficient database queries
+
+Use:
+
+- pagination
+- filtering
+- caching where appropriate
+- lazy loading
+- optimized media
+- efficient queries
+
+---
+
+# 51. FUTURE-READY FEATURES
+
+Architect the system so future Click features can be added without rewriting the entire Partner App.
+
+Potential future modules:
+
+- Partner subscriptions
+- Loyalty participation
+- Gift cards
+- Advanced CRM
+- Automated marketing
+- AI marketing
+- Business financing integrations
+- Insurance integrations
+- Advanced workforce management
+- Advanced supply chain
+- B2B marketplace
+- Partner API
+- Webhooks
+- Third-party integrations
+
+Do not implement fake functionality merely to show buttons.
+
+---
+
+# 52. IMPORTANT BUSINESS RULES
+
+Always remember:
+
+1. Click is a platform/mediator.
+2. Partners provide the actual products/services.
+3. Partner inventory belongs to the partner/business relationship.
+4. Click facilitates discovery, transactions, communication, and platform services.
+5. Commission and fees must be configurable.
+6. Partner permissions must be granular.
+7. Customer data must be protected.
+8. Financial data must be protected.
+9. Compliance requirements depend on partner type.
+10. Different partner types need different workflows.
+11. The architecture should remain unified rather than creating unnecessary separate apps.
+12. Real backend authorization must protect data.
+
+---
+
+# 53. DEVELOPMENT APPROACH
+
+Build this in a logical order:
+
+### PHASE 1
+- Existing architecture inspection
+- Authentication
+- Partner onboarding
+- Partner type selection
+- Business profile
+- Core layout/navigation
+
+### PHASE 2
+- Partner dashboard
+- Products/services
+- Inventory
+- Orders/bookings
+- Customers
+- Branches
+- Staff
+
+### PHASE 3
+- Click Buzz
+- Promotions
+- Campaigns
+- Reviews
+- Notifications
+- Communication
+
+### PHASE 4
+- Finance
+- Commissions
+- Payouts
+- Invoices
+- Statements
+
+### PHASE 5
+- Analytics
+- AI
+- Documents
+- Compliance
+- Support
+- Trust & safety
+
+### PHASE 6
+- Integrations
+- Performance optimization
+- Security hardening
+- Responsive refinement
+- Testing
+- Production readiness
+
+Do not stop after Phase 1 and call the project complete.
+
+---
+
+# 54. TESTING
+
+Test:
+
+- Authentication
+- Registration
+- OTP
+- Role permissions
+- Partner-type workflows
+- Product creation
+- Inventory
+- Orders
+- Bookings
+- Promotions
+- Buzz
+- Media upload
+- Reviews
+- Payments
+- Payouts
+- Staff permissions
+- Branch permissions
+- Notifications
+- Search
+- Support
+- Mobile responsiveness
+- Error states
+- Security boundaries
+
+Test both positive and negative cases.
+
+---
+
+# 55. FINAL QUALITY REQUIREMENT
+
+The final result must feel like a real **multi-business partner operating platform**, not a generic admin panel.
+
+It should be:
+
+- scalable
+- modular
+- secure
+- responsive
+- maintainable
+- production-ready
+- API-ready
+- database-ready
+- payment-ready
+- notification-ready
+- AI-ready
+- multi-partner-type
+- multi-branch ready
+- multi-user ready
+- permission-aware
+
+Do not use temporary shortcuts just to make the UI appear complete.
+
+If something is not yet connected to a real backend service, structure it cleanly so the real integration can be added without redesigning the frontend.
+
+---
+
+# 56. FINAL INSTRUCTION TO CLAUDE
+
+Before implementation:
+
+**Inspect → Understand → Plan → Reuse → Build → Integrate → Test → Fix → Polish.**
+
+Do not blindly start generating pages.
+
+First understand the current Click ecosystem and existing code.
+
+Then create the Partner App as a proper component of the larger Click platform.
+
+At the end:
+
+1. Verify every route.
+2. Verify every major feature.
+3. Verify authentication.
+4. Verify permissions.
+5. Verify partner-type behavior.
+6. Verify responsive layouts.
+7. Verify database/API boundaries.
+8. Remove duplicates/dead code.
+9. Fix console/runtime errors.
+10. Run available tests/build checks.
+11. Confirm the application is ready for connection to the shared Click backend and Business OS.
+
+Build the **full Click Partner App**, not an MVP.

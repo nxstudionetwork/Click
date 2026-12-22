@@ -31,3 +31,16 @@ def test_ticket_cannot_reference_other_customers_order_and_is_isolated(api, cust
 def test_ticket_validation(auth_api):
     r = auth_api.post("/api/v1/customer/support/tickets", {"category": "bogus", "subject": "", "message": ""})
     assert r.status_code == 400 and {"category", "subject", "message"} <= set(r.json()["error"]["details"])
+
+
+def test_help_contact_shows_only_configured_details(api, settings):
+    settings.CLICK_SUPPORT_PHONE, settings.CLICK_SUPPORT_WHATSAPP = "9089xxxxx", ""  # placeholder: never shown as a number
+    settings.CLICK_GRIEVANCE_OFFICER = settings.CLICK_GRIEVANCE_EMAIL = settings.CLICK_SUPPORT_ADDRESS = ""
+    c = api.get("/api/v1/support/help").json()["contact"]
+    assert c["phone"] is None and c["phoneCallable"] is False and c["whatsapp"] is None and c["grievance"] is None and c["address"] is None
+    assert c["emergency"] == "112"
+    settings.CLICK_SUPPORT_PHONE, settings.CLICK_SUPPORT_WHATSAPP = "+91 98765 43210", "+91 98765 43211"
+    settings.CLICK_SUPPORT_ADDRESS, settings.CLICK_GRIEVANCE_OFFICER, settings.CLICK_GRIEVANCE_EMAIL = "1 MG Road, Bengaluru", "A. Officer", "grievance@click.test"
+    c = api.get("/api/v1/support/help").json()["contact"]
+    assert c["phoneDial"] == "+919876543210" and c["whatsappLink"] == "https://wa.me/919876543211"
+    assert c["address"] == "1 MG Road, Bengaluru" and c["grievance"] == {"name": "A. Officer", "email": "grievance@click.test", "phone": None}

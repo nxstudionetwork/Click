@@ -1,0 +1,1805 @@
+# CLICK PARTNER APP — RESTAURANT MODE
+## Complete Restaurant Partner Experience
+### Customer App ↔ Restaurant Partner App ↔ Click Backend ↔ Business OS
+
+You are implementing the **RESTAURANT MODE** of the **CLICK PARTNER APP**.
+
+This is NOT the Click Customer App.
+
+This is NOT a generic Partner dashboard.
+
+This is the dedicated operational environment that becomes active when a Partner selects:
+
+**Partner Type → Restaurant**
+
+The selected Partner Type must remain connected to the Partner's account and must control the Partner App experience.
+
+The Restaurant Partner should be able to run their Click restaurant operations from one place:
+
+**Orders → Kitchen → Menu → Availability → Customers → Offers → Buzz → Earnings → Performance → Support**
+
+The experience should take inspiration from the operational quality of mature food-delivery platforms, but **do not copy another company's branding, UI, terminology, or proprietary design**.
+
+Click must have its own identity and additional ecosystem features.
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING PROJECT
+
+Before implementing anything:
+
+Inspect the existing project completely.
+
+Understand:
+
+- Firebase authentication
+- Partner UID
+- Partner ID
+- Partner Type
+- Restaurant onboarding
+- database
+- backend/API
+- routing
+- navigation
+- shared components
+- state management
+- notifications
+- file/image uploads
+- location
+- Customer App
+- Business OS
+- existing Home
+- existing Buzz
+- existing Offers
+- existing Earnings/Wallet
+- existing Support
+
+Reuse the existing architecture.
+
+Do NOT create:
+
+- duplicate Partner models
+- duplicate authentication
+- duplicate APIs
+- duplicate navigation
+- duplicate notification systems
+- duplicate Buzz systems
+- duplicate offer systems
+- duplicate earnings systems
+
+If a reusable system already exists from Driver Mode, extend it for Restaurant Mode instead of creating another version.
+
+---
+
+# 2. RESTAURANT MODE IS ISOLATED
+
+When:
+
+**Partner Type = Restaurant**
+
+the Partner App enters Restaurant Mode.
+
+The Partner must see restaurant-specific functionality.
+
+Do NOT show:
+
+- Driver ride requests
+- Driver navigation
+- Vehicle management
+- Hotel room management
+- Cinema show management
+- unrelated partner functionality
+
+Restaurant Mode should contain:
+
+- Restaurant Home
+- Orders
+- Kitchen
+- Menu
+- Availability
+- Customers/order information
+- Offers
+- Buzz
+- Earnings
+- Analytics/Insights
+- Restaurant Profile
+- Restaurant Settings
+- Support
+- Notifications
+
+---
+
+# 3. RESTAURANT ONBOARDING
+
+After selecting Restaurant, collect restaurant-specific information.
+
+### Restaurant identity
+
+- Restaurant/business name
+- Logo
+- Cover image
+- Description
+- Contact information
+- Business location
+- Service area
+
+### Restaurant operations
+
+- Cuisine/category
+- Opening hours
+- Operating days
+- preparation time
+- pickup availability
+- delivery availability
+- dine-in availability if supported
+
+### Menu
+
+- categories
+- items
+- prices
+- variants
+- add-ons
+- availability
+- images
+- item descriptions
+
+### Verification
+
+Collect the required business/food-service verification information according to Click's actual requirements.
+
+Do not ask unrelated driver/hotel information.
+
+---
+
+# 4. RESTAURANT VERIFICATION
+
+Use real verification status.
+
+Possible states:
+
+- Pending
+- Under Review
+- Verified
+- Rejected
+- Suspended
+- Expired where applicable
+
+The restaurant should clearly see what is missing.
+
+Example:
+
+**Restaurant verification incomplete**
+
+Missing:
+- Required document
+- Business information
+
+[Complete Verification]
+
+Business OS must be able to review and manage restaurant verification.
+
+Do not show a fake verified badge.
+
+---
+
+# 5. RESTAURANT HOME
+
+The Restaurant Home should answer:
+
+> **What is happening in my restaurant right now, what orders need attention, and how is my business performing today?**
+
+Prioritize operational work over decorative analytics.
+
+Recommended structure:
+
+### Header
+- restaurant logo
+- restaurant name
+- Partner ID
+- verification status
+- notifications
+- profile
+
+### Restaurant Status
+- Open
+- Closed
+- Temporarily unavailable
+
+### Action Required
+- new orders
+- delayed orders
+- items unavailable
+- pending actions
+
+### Today's Overview
+- orders
+- sales
+- completed
+- cancelled/refunded where applicable
+
+### Active Orders
+- preparing
+- ready
+- awaiting pickup
+
+### Earnings/Sales
+- today's sales
+- earnings
+- pending amounts where applicable
+
+### Quick Actions
+- Orders
+- Menu
+- Kitchen
+- Offers
+- Inventory/availability
+
+### Performance
+- rating
+- preparation performance
+- order completion
+- customer feedback
+
+---
+
+# 6. RESTAURANT OPEN / CLOSED STATUS
+
+The restaurant must be able to control operational availability.
+
+States may include:
+
+**OPEN**
+
+**CLOSED**
+
+**TEMPORARILY UNAVAILABLE**
+
+The exact states should follow the backend model.
+
+When closed:
+
+- new customer orders should not be accepted unless Click explicitly supports scheduled orders
+- Customer App should reflect the correct availability
+- existing orders must remain manageable
+
+Do not merely change a frontend label.
+
+Persist status through the backend.
+
+---
+
+# 7. TEMPORARY CLOSURE
+
+Allow appropriate temporary operational states.
+
+Examples:
+
+**Busy right now**
+
+**Kitchen temporarily unavailable**
+
+**Closing soon**
+
+**Temporarily closed**
+
+The restaurant should be able to specify a duration where supported.
+
+Customer App should receive the correct availability state.
+
+---
+
+# 8. CUSTOMER APP → RESTAURANT ORDER FLOW
+
+The fundamental workflow must be real:
+
+```text
+CUSTOMER APP
+      ↓
+Browse Restaurant
+      ↓
+View Menu
+      ↓
+Add items
+      ↓
+Checkout
+      ↓
+Place Order
+      ↓
+CLICK BACKEND
+      ↓
+Restaurant Partner
+      ↓
+New Order
+      ↓
+Accept / Reject
+      ↓
+Preparing
+      ↓
+Ready
+      ↓
+Pickup / Delivery
+      ↓
+Completed
+      ↓
+Customer Rating
+      ↓
+Restaurant Analytics / Earnings
+      ↓
+Business OS
+```
+
+The Customer App and Restaurant Partner App must share the same transaction state.
+
+---
+
+# 9. NEW ORDER SCREEN
+
+When a new order arrives, show a clear high-priority order card.
+
+Example:
+
+**NEW ORDER**
+
+Order #CLK-XXXX
+
+Items:
+- Item 1 × 2
+- Item 2 × 1
+
+Customer instructions:
+[if applicable]
+
+Order type:
+Delivery / Pickup / Dine-in
+
+Estimated preparation time:
+XX min
+
+Actions:
+
+**Accept**
+
+**Reject**
+
+The information shown must respect privacy.
+
+Do not expose unnecessary customer information.
+
+---
+
+# 10. ORDER ACCEPTANCE
+
+When the restaurant accepts:
+
+Backend updates the order.
+
+Customer App receives:
+
+**Restaurant accepted your order.**
+
+Restaurant receives:
+
+**Order accepted**
+
+Then the restaurant moves the order into the preparation workflow.
+
+Never show success if the backend operation failed.
+
+---
+
+# 11. ORDER REJECTION
+
+If the restaurant rejects an order:
+
+Require an appropriate reason where necessary.
+
+Examples:
+
+- Item unavailable
+- Kitchen unavailable
+- Restaurant closing
+- Operational issue
+
+Update:
+
+Restaurant Partner App
+→ Backend
+→ Customer App
+→ Business OS
+
+The cancellation/rejection must be recorded.
+
+---
+
+# 12. KITCHEN WORKFLOW
+
+Create a dedicated **Kitchen** workspace.
+
+This should be one of the most important Restaurant Partner features.
+
+Use operational stages such as:
+
+**New**
+
+→ **Accepted**
+
+→ **Preparing**
+
+→ **Ready**
+
+→ **Picked Up / Completed**
+
+The exact states must match the backend order lifecycle.
+
+Use a kitchen-friendly interface.
+
+Cards should be easy to scan quickly.
+
+---
+
+# 13. KITCHEN ORDER CARD
+
+Show:
+
+- order number
+- order time
+- items
+- quantities
+- modifiers/add-ons
+- customer instructions where appropriate
+- preparation deadline/target
+- order type
+- status
+
+Actions:
+
+**Start Preparing**
+
+**Mark Ready**
+
+and other valid transitions.
+
+Do not require unnecessary navigation between screens.
+
+---
+
+# 14. PREPARATION TIME
+
+Restaurant should be able to define or adjust preparation time where Click's rules allow.
+
+Example:
+
+**Estimated preparation: 25 min**
+
+If the restaurant is unusually busy, allow an appropriate operational update.
+
+Customer should receive meaningful status updates.
+
+Do not allow restaurants to arbitrarily manipulate estimated delivery time if delivery is controlled by another system.
+
+---
+
+# 15. ORDER STATUS TO CUSTOMER
+
+Customer should receive real status updates:
+
+**Order placed**
+
+↓
+
+**Restaurant accepted**
+
+↓
+
+**Preparing your order**
+
+↓
+
+**Ready**
+
+↓
+
+**Picked up**
+
+↓
+
+**Out for delivery**
+
+↓
+
+**Delivered**
+
+or:
+
+**Ready for pickup**
+
+↓
+
+**Picked up**
+
+The exact lifecycle should depend on the order type.
+
+---
+
+# 16. PICKUP / DELIVERY
+
+Restaurant Mode must support:
+
+### Pickup
+
+Restaurant prepares order.
+
+↓
+
+Customer/authorized pickup partner arrives.
+
+↓
+
+Order handed over.
+
+↓
+
+Status completed.
+
+### Delivery
+
+Restaurant prepares order.
+
+↓
+
+Order becomes ready.
+
+↓
+
+Delivery partner is assigned.
+
+↓
+
+Restaurant hands over order.
+
+↓
+
+Delivery partner updates delivery.
+
+The Restaurant should not need to manage driver navigation.
+
+The shared backend connects the systems.
+
+---
+
+# 17. DELIVERY PARTNER CONNECTION
+
+If Click has a separate delivery/driver workflow:
+
+```text
+Restaurant
+   ↓
+Order Ready
+   ↓
+Click Backend
+   ↓
+Eligible Delivery Partner
+   ↓
+Pickup
+   ↓
+Customer
+```
+
+Restaurant should be able to see relevant delivery state:
+
+- waiting for assignment
+- driver assigned
+- driver arriving
+- picked up
+
+Do not expose unnecessary driver private information.
+
+---
+
+# 18. CUSTOMER ORDER INFORMATION
+
+Restaurant should be able to see necessary customer order information such as:
+
+- order identifier
+- ordered items
+- relevant instructions
+- delivery/pickup information
+- permitted contact/support channel
+
+Do not expose:
+
+- private customer data not required for fulfillment
+- unnecessary personal information
+
+Use privacy-preserving communication where possible.
+
+---
+
+# 19. MENU MANAGEMENT
+
+Create a complete **Menu** module.
+
+Restaurant should be able to manage:
+
+### Categories
+
+Examples:
+
+- Starters
+- Main Course
+- Biryani
+- Pizza
+- Burgers
+- Desserts
+- Beverages
+
+### Items
+
+Each item can include:
+
+- name
+- description
+- image
+- price
+- category
+- variants
+- add-ons
+- availability
+- preparation information
+- dietary labels where supported
+
+---
+
+# 20. ADD MENU ITEM
+
+Provide a clean workflow:
+
+**Add Item**
+
+Fields:
+
+- item name
+- description
+- category
+- price
+- image
+- variants
+- add-ons
+- availability
+
+Validate prices and required fields.
+
+Do not allow invalid production records.
+
+---
+
+# 21. ITEM AVAILABILITY
+
+Restaurant should be able to quickly toggle:
+
+**Available**
+
+or
+
+**Unavailable**
+
+If an item becomes unavailable:
+
+Customer App should update appropriately.
+
+Do not allow customers to continue ordering an unavailable item.
+
+This should update through the backend.
+
+---
+
+# 22. MENU ORGANIZATION
+
+Support:
+
+- reorder categories
+- reorder items
+- hide/show items
+- mark featured items where supported
+- manage variants
+- manage add-ons
+
+Do not make restaurant owners perform complicated admin work for simple changes.
+
+---
+
+# 23. RESTAURANT PROFILE
+
+Restaurant should manage:
+
+- logo
+- cover image
+- restaurant name
+- description
+- cuisine
+- location
+- operating hours
+- contact/support information
+- customer-facing information
+
+Customer App should receive only approved public information.
+
+---
+
+# 24. RESTAURANT CUSTOMER-FACING PROFILE
+
+Customer should be able to discover:
+
+- restaurant name
+- rating
+- cuisine
+- images
+- menu
+- opening status
+- estimated preparation information
+- offers
+- public Buzz posts
+- relevant service information
+
+This should be connected to the Partner profile.
+
+---
+
+# 25. RESTAURANT BUZZ
+
+Use the same Click **Buzz** ecosystem established for Driver Mode, but adapt it for restaurants.
+
+Restaurant should be able to:
+
+**Create Post**
+
+Examples:
+
+> "New special biryani available today."
+
+> "Weekend family combo now available."
+
+> "We just added 5 new desserts."
+
+> "Today's kitchen special."
+
+Allow:
+
+- text
+- photos
+- short videos
+- restaurant announcements
+- new item announcements
+- approved promotions/offers
+
+Posts must go through the appropriate moderation/visibility rules.
+
+---
+
+# 26. RESTAURANT BUZZ FEED
+
+Restaurant can see posts from:
+
+- other restaurants
+- relevant Click Partners
+- Click official accounts
+- community content
+
+Use Buzz as a useful partner community, not just entertainment.
+
+Possible content:
+
+- food business tips
+- Click announcements
+- partner achievements
+- new features
+- operational information
+- community posts
+
+---
+
+# 27. CUSTOMER DISCOVERY THROUGH BUZZ
+
+Approved restaurant posts can appear in customer-facing Click discovery/Buzz.
+
+Flow:
+
+```text
+Restaurant creates post
+        ↓
+Validation / moderation
+        ↓
+Approved
+        ↓
+Customer sees post
+        ↓
+Customer views restaurant
+        ↓
+Customer can open menu
+        ↓
+Customer orders through Click
+```
+
+Do NOT allow customers to bypass Click's ordering/payment system through Buzz.
+
+---
+
+# 28. RESTAURANT OFFERS
+
+Allow restaurants to create approved offers.
+
+Examples:
+
+**20% OFF**
+
+**Buy 1 Get 1**
+
+**₹100 OFF**
+
+**Weekend Special**
+
+**Lunch Combo**
+
+Offer fields:
+
+- title
+- description
+- discount/value
+- minimum order where applicable
+- applicable items/categories
+- start date
+- end date
+- usage limits
+- terms
+- status
+
+The backend must validate every offer.
+
+Never trust a frontend discount value.
+
+---
+
+# 29. OFFERS → CUSTOMER APP
+
+Flow:
+
+```text
+Restaurant
+   ↓
+Create Offer
+   ↓
+Backend validation
+   ↓
+Approved
+   ↓
+Customer App
+   ↓
+Customer applies offer
+   ↓
+Backend validates
+   ↓
+Order
+   ↓
+Restaurant sees valid order
+```
+
+Business OS should be able to manage and monitor offers.
+
+---
+
+# 30. RESTAURANT EARNINGS / SALES
+
+Restaurant should have a financial overview.
+
+Home:
+
+**Today's Sales**
+
+₹XX,XXX
+
+Then detailed Earnings/Finance page:
+
+- gross sales
+- discounts
+- refunds
+- commissions/platform fees where applicable
+- taxes where applicable
+- net earnings
+- pending settlement
+- completed settlement
+- payout history
+
+Do not mix restaurant sales with a generic Partner wallet.
+
+If Click already has a Wallet system, integrate it properly.
+
+---
+
+# 31. RESTAURANT ANALYTICS
+
+Provide useful insights.
+
+Possible metrics:
+
+### Sales
+- today
+- week
+- month
+
+### Orders
+- total
+- completed
+- cancelled
+- average order value
+
+### Menu
+- best-selling items
+- low-performing items
+- unavailable items
+
+### Operations
+- preparation time
+- order completion
+- cancellation rate
+
+### Customers
+- ratings
+- repeat customers where privacy rules allow
+- feedback
+
+Do not overwhelm the main Home page.
+
+Home shows a summary.
+
+Insights page shows detail.
+
+---
+
+# 32. RESTAURANT PERFORMANCE
+
+Display useful performance indicators:
+
+- rating
+- order acceptance
+- completion
+- preparation performance
+- cancellation
+- customer feedback
+
+Only calculate metrics that actually exist in the backend.
+
+No fake analytics.
+
+---
+
+# 33. INVENTORY / INGREDIENT SIGNALS
+
+Add a practical restaurant feature:
+
+**Stock / Availability Signals**
+
+This does NOT need to become a full enterprise inventory system initially.
+
+At minimum allow restaurant to indicate:
+
+- item available
+- item unavailable
+- low stock where supported
+
+Later, this can expand to:
+
+- ingredients
+- stock quantities
+- purchase records
+- suppliers
+- wastage
+- inventory analytics
+
+Do not build a giant inventory system if the current backend does not support it.
+
+Build the foundation correctly.
+
+---
+
+# 34. KITCHEN STAFF / OPERATIONS
+
+Design the architecture so restaurants can eventually have staff roles.
+
+Possible roles:
+
+- Owner
+- Manager
+- Kitchen
+- Cashier
+- Order Manager
+
+But do not automatically create multiple login accounts unless the current Click architecture supports it.
+
+Business OS should eventually manage partner staff/permissions.
+
+---
+
+# 35. RESTAURANT NOTIFICATIONS
+
+Notifications:
+
+- new order
+- order cancellation
+- order status
+- payment
+- offer
+- review
+- Buzz activity
+- verification
+- support
+- platform announcements
+- menu/availability warnings
+
+Use the existing Click notification architecture.
+
+---
+
+# 36. CUSTOMER COMMUNICATION
+
+Where necessary, restaurant should have appropriate communication options.
+
+Examples:
+
+- order issue
+- customer clarification
+- support escalation
+
+Do not expose personal phone numbers unnecessarily.
+
+Use Click-controlled communication where possible.
+
+---
+
+# 37. RESTAURANT SUPPORT
+
+Restaurant-specific support categories:
+
+- Order issue
+- Customer issue
+- Payment/settlement
+- Menu
+- Delivery
+- Verification
+- Account
+- Technical issue
+- Safety
+- Policy
+
+Restaurant should be able to:
+
+- search help
+- create support request
+- view ticket status
+- respond
+- view history
+
+---
+
+# 38. RESTAURANT NAVIGATION
+
+Use a dedicated Restaurant navigation structure.
+
+Recommended:
+
+**Home | Orders | Menu | Buzz | Earnings | More**
+
+If the existing mobile navigation has a strict limit, prioritize:
+
+**Home | Orders | Menu | Buzz | Earnings**
+
+Then place:
+
+- Profile
+- Kitchen
+- Analytics
+- Offers
+- Settings
+- Support
+
+inside appropriate pages or More.
+
+Do not overcrowd the bottom navigation.
+
+---
+
+# 39. RESTAURANT HOME PRIORITY
+
+The Home page must change according to operational state.
+
+### Restaurant Closed
+
+Show:
+
+**Restaurant Closed**
+
+[Open Restaurant]
+
+Then:
+- today's sales
+- upcoming/scheduled information
+- Buzz
+- offers
+- performance
+
+### Restaurant Open
+
+Show:
+
+**Restaurant Open**
+
+Then:
+
+**New Orders**
+
+**Preparing**
+
+**Ready**
+
+**Today's Sales**
+
+### High Activity
+
+Show:
+
+**Busy right now**
+
+and prioritize:
+
+- new orders
+- delayed orders
+- kitchen workload
+- item availability
+
+### No Orders
+
+Show:
+
+**No new orders right now**
+
+and useful secondary content:
+
+- sales
+- menu
+- offers
+- Buzz
+- insights
+
+Do not fill empty space with fake orders.
+
+---
+
+# 40. ACTIVE ORDER PRIORITY
+
+If an order requires immediate action, it must appear prominently.
+
+Example:
+
+**ORDER #1048**
+
+12:42 PM
+
+3 items
+
+**Action Required**
+
+[Accept]
+
+or:
+
+**Preparing**
+
+Target ready time:
+1:10 PM
+
+or:
+
+**Ready**
+
+Awaiting pickup
+
+The operational status must be visually unmistakable.
+
+---
+
+# 41. ORDER QUEUE
+
+Restaurant should have a proper Orders page with sections such as:
+
+- New
+- Accepted
+- Preparing
+- Ready
+- Completed
+- Cancelled
+
+Allow filtering/search where useful.
+
+Do not make the restaurant scroll through hundreds of unrelated orders.
+
+Use pagination/infinite loading appropriately.
+
+---
+
+# 42. ORDER SEARCH
+
+Allow search by:
+
+- order ID
+- date
+- status
+
+Do not allow search to expose unrelated restaurants' data.
+
+---
+
+# 43. CUSTOMER APP RESTAURANT DISCOVERY
+
+The restaurant's public profile must integrate into Customer App discovery.
+
+Customer can:
+
+1. Discover restaurant
+2. Open restaurant
+3. View menu
+4. See offers
+5. See rating
+6. See public Buzz content
+7. Add items
+8. Place order
+9. Track status
+
+The Partner App should update the backend that powers this experience.
+
+---
+
+# 44. BUSINESS OS CONNECTION
+
+Business OS must eventually manage:
+
+- restaurants
+- verification
+- restaurant status
+- menus
+- products/items
+- orders
+- customers
+- delivery relationships
+- offers
+- Buzz
+- commissions
+- settlements
+- refunds
+- ratings
+- support
+- performance
+- policy violations
+- suspensions
+
+Do not build a separate restaurant database disconnected from Click.
+
+---
+
+# 45. SECURITY
+
+Every backend request must verify:
+
+- Firebase UID
+- Partner record
+- Partner Type
+- restaurant ownership
+- permissions
+- resource ownership
+
+Restaurant A must never access:
+
+- Restaurant B orders
+- Restaurant B menu
+- Restaurant B earnings
+- Restaurant B customers
+- Restaurant B offers
+- Restaurant B analytics
+
+Frontend hiding is not sufficient.
+
+Enforce authorization on the backend.
+
+---
+
+# 46. DATA MODEL
+
+Use the existing Click architecture.
+
+Conceptually:
+
+```text
+Partner
+   ↓
+Partner Type = RESTAURANT
+   ↓
+Restaurant Profile
+   ↓
+Menu
+   ↓
+Menu Categories
+   ↓
+Menu Items
+   ↓
+Orders
+   ↓
+Order Items
+   ↓
+Order Status
+   ↓
+Payment
+   ↓
+Earnings
+```
+
+And:
+
+```text
+Restaurant
+   ↓
+Buzz
+   ↓
+Offers
+   ↓
+Customer Discovery
+```
+
+Use existing models where available.
+
+Do not create duplicates.
+
+---
+
+# 47. REAL-TIME DATA
+
+Restaurant needs near-real-time updates for:
+
+- new orders
+- order acceptance
+- cancellations
+- kitchen status
+- pickup status
+- payment/settlement updates where appropriate
+- notifications
+
+Do not force restaurant staff to refresh manually.
+
+Use the existing realtime architecture.
+
+---
+
+# 48. NETWORK FAILURE
+
+Handle:
+
+- poor network
+- backend timeout
+- duplicate order actions
+- failed status updates
+- reconnect
+
+Especially protect against:
+
+**double accepting**
+
+**double marking ready**
+
+**duplicate menu changes**
+
+**duplicate offer creation**
+
+Use idempotency/backend validation where appropriate.
+
+---
+
+# 49. PERFORMANCE
+
+Restaurant Home must load quickly.
+
+Do not fetch:
+
+- every historical order
+- every menu item
+- every Buzz post
+- every analytics record
+
+just to render Home.
+
+Use:
+
+- efficient APIs
+- pagination
+- caching
+- lazy loading
+- optimized images
+- optimized videos
+- appropriate realtime subscriptions
+
+---
+
+# 50. VISUAL DESIGN
+
+Restaurant Mode should feel:
+
+- premium
+- energetic
+- professional
+- food-business oriented
+- easy to operate during busy periods
+
+Use Click branding with restaurant-specific visual cues.
+
+Good visual elements:
+
+- food imagery where useful
+- clean order cards
+- kitchen status indicators
+- menu item images
+- subtle animations
+- clear preparation states
+
+Do NOT turn the Partner App into a food-delivery customer storefront.
+
+This is an operational application.
+
+---
+
+# 51. MOBILE FIRST
+
+Restaurant staff may use a phone while working.
+
+Therefore:
+
+- large touch targets
+- quick status changes
+- easy order scanning
+- readable item names
+- minimal typing
+- clear notifications
+- one-handed usability where possible
+
+Tablet/desktop should provide expanded kitchen/order views where useful.
+
+---
+
+# 52. KITCHEN DISPLAY POSSIBILITY
+
+Design the architecture so a future **Kitchen Display Mode** can be supported.
+
+For example:
+
+```text
+Kitchen Display
+--------------------------
+NEW
+Order #1048
+3 items
+
+PREPARING
+Order #1047
+2 items
+
+READY
+Order #1042
+4 items
+```
+
+This could later run on:
+
+- tablet
+- kitchen screen
+- dedicated restaurant display
+
+Do not necessarily build a separate hardware system now, but do not make the architecture incompatible with it.
+
+---
+
+# 53. RESTAURANT-SPECIFIC BUZZ IDEAS
+
+Add useful restaurant community content:
+
+- new dishes
+- chef specials
+- behind-the-scenes
+- restaurant achievements
+- offers
+- events
+- new branches
+- seasonal menus
+
+Customers can discover restaurants through approved content.
+
+Partner community can share useful restaurant-business content.
+
+---
+
+# 54. RESTAURANT OFFERS SHOULD NOT BREAK PRICING
+
+This is critical.
+
+A restaurant may create offers, but:
+
+- Click pricing rules remain authoritative
+- discount limits are enforced
+- eligibility is backend validated
+- taxes/fees are handled correctly
+- customer sees final price clearly
+- restaurant sees financial impact clearly
+
+Never calculate final payable amount only on the frontend.
+
+---
+
+# 55. RESTAURANT CUSTOMER RATINGS
+
+After completed orders:
+
+Customer can rate:
+
+- restaurant
+- food/order experience
+
+Restaurant can view aggregate ratings and permitted feedback.
+
+Do not expose private customer information.
+
+---
+
+# 56. RESTAURANT PROFILE DISCOVERY
+
+The customer-facing restaurant profile should eventually include:
+
+- name
+- logo
+- cover
+- cuisine
+- rating
+- menu
+- offers
+- opening status
+- location
+- estimated preparation information
+- Buzz posts
+- relevant badges
+
+This should all come from approved Partner data.
+
+---
+
+# 57. FUTURE RESTAURANT CAPABILITIES
+
+Keep architecture extensible for:
+
+- multiple branches
+- multiple menus
+- scheduled orders
+- dine-in
+- table reservations
+- QR ordering
+- kitchen display
+- staff accounts
+- inventory
+- supplier management
+- promotions
+- loyalty
+- customer insights
+
+Do not implement every future feature now unless already required.
+
+Build today's system so future expansion does not require rebuilding the foundation.
+
+---
+
+# 58. DO NOT CREATE FAKE DATA
+
+Never hard-code:
+
+- fake orders
+- fake customers
+- fake sales
+- fake earnings
+- fake reviews
+- fake offers
+- fake menu items
+- fake Buzz activity
+
+If development seed data is required, keep it isolated from production and clearly identifiable.
+
+---
+
+# 59. COMPLETE RESTAURANT MODE TESTING
+
+Test:
+
+### Partner Type
+- Restaurant selected
+- Restaurant type persisted
+- Restaurant Mode remains active after reload
+
+### Authentication
+- Firebase UID correctly linked
+- unauthorized users blocked
+
+### Restaurant
+- profile
+- status
+- hours
+- verification
+
+### Menu
+- add
+- edit
+- delete/archive
+- availability
+- categories
+- variants
+- images
+
+### Orders
+- new
+- accept
+- reject
+- prepare
+- ready
+- pickup
+- complete
+- cancellation
+
+### Customer App
+- restaurant appears correctly
+- menu appears correctly
+- item availability updates
+- customer can order
+- customer receives status updates
+
+### Delivery
+- delivery assignment
+- pickup
+- delivery status
+
+### Buzz
+- create post
+- view feed
+- customer visibility
+- report/moderation
+
+### Offers
+- create
+- validate
+- display
+- redeem
+- expire
+
+### Earnings
+- transaction connected
+- settlement state
+- history
+
+### Security
+- Restaurant A cannot access Restaurant B
+
+### Business OS
+- restaurant visible
+- orders visible
+- verification manageable
+- offers manageable
+- Buzz moderation possible
+- analytics available
+
+### Responsive
+- mobile
+- tablet
+- desktop
+
+### Performance
+- no unnecessary requests
+- optimized media
+- no major console/runtime errors
+
+---
+
+# 60. FINAL RESTAURANT MODE ARCHITECTURE
+
+The final architecture should conceptually be:
+
+```text
+                    CLICK RESTAURANT
+                           │
+                    Firebase Auth
+                           │
+                      Partner ID
+                           │
+                  Partner Type
+                    = RESTAURANT
+                           │
+                  Restaurant Profile
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+       ORDERS            MENU             BUZZ
+          │                │                │
+       KITCHEN          OFFERS          DISCOVERY
+          │                │                │
+          └────────────────┼────────────────┘
+                           │
+                    CLICK BACKEND
+                           │
+              ┌────────────┴────────────┐
+              │                         │
+        CUSTOMER APP              BUSINESS OS
+              │                         │
+         Browse Restaurant         Management
+         View Menu                 Verification
+         Place Order               Orders
+         Track Order               Menu
+         Rate                      Offers
+         Discover Buzz             Earnings
+                                   Analytics
+                                   Support
+                                   Moderation
+```
+
+---
+
+# 61. DEFINITION OF DONE
+
+Restaurant Mode is complete only when:
+
+- Restaurant Type selection persists
+- Restaurant Mode is isolated
+- Restaurant onboarding works
+- verification works
+- restaurant profile works
+- Open/Closed status works
+- menu management works
+- item availability works
+- orders work
+- kitchen workflow works
+- customer order status updates work
+- pickup/delivery connection works
+- earnings connect to real transactions
+- restaurant performance works
+- offers work
+- Buzz works
+- restaurant posts can reach customers where approved
+- customer can discover restaurant
+- customer can open menu
+- customer can order
+- customer can track order
+- ratings work
+- support works
+- Business OS can manage the restaurant
+- partner data isolation is enforced
+- no fake production data exists
+- responsive design works
+- no major runtime/console errors remain
+
+At the end, provide an implementation report:
+
+1. Restaurant Mode architecture
+2. Files created
+3. Files modified
+4. Backend/API changes
+5. Database/model changes
+6. Customer App integration
+7. Business OS integration
+8. Menu implementation
+9. Order lifecycle
+10. Kitchen implementation
+11. Buzz implementation
+12. Offers implementation
+13. Earnings implementation
+14. Security implemented
+15. Tests performed
+16. Remaining genuine blockers
+
+Only report functionality that was actually implemented and verified.

@@ -36,12 +36,15 @@ export async function renderCardImage(data: CardData, scale = 2): Promise<Blob> 
   for (let r = 120; r < 420; r += 60) { ctx.beginPath(); ctx.arc(W + 20, H + 40, r, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
 
-  // Click logo mark (fixed brand colours) + product label.
-  roundRect(ctx, 32, 30, 34, 34, 10);
-  ctx.fillStyle = CLICK_BRAND.mark;
-  ctx.fill();
-  ctx.beginPath(); ctx.arc(49, 47, 8, 0, Math.PI * 2); ctx.strokeStyle = CLICK_BRAND.ring; ctx.lineWidth = 3.2; ctx.stroke();
-  ctx.beginPath(); ctx.arc(49, 47, 2.8, 0, Math.PI * 2); ctx.fillStyle = CLICK_BRAND.dot; ctx.fill();
+  // The official Click app icon (never redrawn) + product label.
+  const icon = await loadImage(CLICK_BRAND.icon).catch(() => null);
+  if (icon) {
+    ctx.save();
+    roundRect(ctx, 32, 30, 34, 34, 8);
+    ctx.clip();
+    ctx.drawImage(icon, 32, 30, 34, 34);
+    ctx.restore();
+  }
   ctx.fillStyle = '#fff';
   ctx.font = font(800, 15);
   ctx.textBaseline = 'middle';
@@ -82,6 +85,15 @@ export async function renderCardImage(data: CardData, scale = 2): Promise<Blob> 
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not create image.'))), 'image/png'));
+}
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('icon'));
+    img.src = src;
+  });
 }
 
 function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {

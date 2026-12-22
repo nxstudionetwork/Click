@@ -1,0 +1,2550 @@
+Implement and complete the **Click. Customer App → Travel** page as a production-quality, fully functional **long-distance transportation booking platform**.
+
+Travel is a major Click. service and must be treated as a complete booking ecosystem, not a simple search form.
+
+The Travel experience should functionally cover use cases similar to platforms such as redBus, AbhiBus, IRCTC-style train booking, airline booking platforms and modern travel aggregators, BUT **do not copy their UI, branding, layout, wording, or visual structure**.
+
+Click. Travel must have its own premium identity, information architecture and booking experience.
+
+---
+
+# 1. CORE DEFINITION
+
+### Travel = long-distance transportation.
+
+Customers should be able to discover and book:
+
+- Buses
+- Trains
+- Flights
+- Other supported long-distance transportation in the future
+
+Examples:
+
+**Hyderabad → Delhi**
+
+→ Search buses / trains / flights
+
+**Chennai → Odisha**
+
+→ Search available long-distance transport
+
+**Vijayawada → Hyderabad**
+
+→ Search bus/train/flight where applicable
+
+**Bengaluru → Mumbai**
+
+→ Search available options
+
+Travel should support:
+
+- one-way trips
+- return trips where the transport provider supports it
+- multi-city trips where the backend/provider supports it
+- passenger selection
+- seat/class selection
+- date selection
+- search/filter/sort
+- fare comparison
+- schedule comparison
+- boarding/drop points
+- passenger details
+- booking
+- payment
+- ticket generation
+- booking management
+- cancellation
+- refunds
+- notifications
+- support
+
+Do not claim availability unless real provider/backend data exists.
+
+---
+
+# 2. VERY IMPORTANT FEATURE SEPARATION
+
+Keep these Click. services separate:
+
+### Ride
+
+Local/on-demand transportation:
+
+- bike
+- auto
+- cab
+- local rides
+- immediate/scheduled local pickup
+
+### Travel
+
+Long-distance transportation:
+
+- bus
+- train
+- flight
+- intercity/interstate transportation
+
+### Hotels
+
+Accommodation:
+
+- hotels
+- resorts
+- villas
+- apartments
+- hostels
+- homestays
+
+### Shows
+
+Entertainment ticket booking.
+
+### Events
+
+Event discovery and event planning.
+
+### Bookings
+
+Central booking management for completed/upcoming bookings.
+
+Travel must NOT become a replacement for Hotels or Ride.
+
+---
+
+# 3. FIRST: INSPECT EXISTING PROJECT
+
+Before implementation:
+
+1. Inspect the complete Click. customer app.
+2. Inspect routing.
+3. Inspect global header.
+4. Inspect bottom navbar.
+5. Inspect existing search components.
+6. Inspect location/address architecture.
+7. Inspect payment system.
+8. Inspect Wallet.
+9. Inspect Notifications.
+10. Inspect Activity.
+11. Inspect Bookings.
+12. Inspect Help & Support.
+13. Inspect Wishlist.
+14. Inspect Buddy.
+15. Inspect backend/API architecture.
+16. Inspect PostgreSQL models.
+17. Inspect partner architecture.
+18. Inspect existing Travel route/components if present.
+
+Reuse existing architecture.
+
+Do not create duplicate:
+
+- headers
+- search systems
+- booking systems
+- payment systems
+- passenger models
+- notification systems
+- wishlist
+- support
+- APIs
+- components
+- CSS
+
+If a Travel implementation already exists, improve it rather than rebuilding it blindly.
+
+---
+
+# 4. TRAVEL PAGE IDENTITY
+
+Travel should have its own visual identity.
+
+Page title:
+
+**Travel**
+
+Tagline:
+
+**Go farther. Book smarter.**
+
+Alternative supporting line:
+
+**Buses, trains and flights — all in one journey.**
+
+The page should visually communicate:
+
+**distance + movement + journey + discovery**
+
+Use:
+
+- deep graphite
+- charcoal
+- dark slate
+- blue
+- cyan
+- teal
+- subtle indigo
+- occasional warm accent for premium travel
+
+Do not make it look like a normal e-commerce page.
+
+Do not copy redBus, AbhiBus or airline websites.
+
+---
+
+# 5. GLOBAL HEADER
+
+Reuse the existing Click. global customer header.
+
+Header must remain fixed/sticky according to the existing Click. architecture.
+
+Do NOT create a duplicate Click. header.
+
+The global location selected on Home should NOT automatically become the Travel origin.
+
+Travel has its own journey search.
+
+For example:
+
+Customer's active Home location:
+
+**Vijayawada**
+
+Travel search:
+
+**Hyderabad → Delhi**
+
+That is completely valid.
+
+Do not force the customer to use their Home location as origin.
+
+---
+
+# 6. BOTTOM NAVBAR
+
+Use the existing:
+
+**Home | Ride | Food | Shop | Explore**
+
+Do not replace it.
+
+Travel should be accessible through:
+
+- Home Travel feature
+- Explore
+- relevant discovery sections
+- Buddy
+- direct route
+
+Explore must use the existing central feature registry.
+
+Do not create a duplicate Travel feature definition.
+
+---
+
+# 7. TRAVEL LANDING EXPERIENCE
+
+The Travel landing page should NOT immediately look like a giant form.
+
+Create a premium travel discovery layout.
+
+Suggested structure:
+
+### HERO
+
+**Where are you going?**
+
+Supporting line:
+
+**Plan your next long-distance journey with Click.**
+
+### TRANSPORT SWITCHER
+
+**Bus | Train | Flight**
+
+Use compact premium tabs.
+
+Do not show unsupported transport types as functional.
+
+### SEARCH JOURNEY CARD
+
+Origin
+
+Destination
+
+Date
+
+Passengers
+
+Search
+
+Then discovery content.
+
+---
+
+# 8. TRANSPORT TYPE SELECTOR
+
+At the top of the search card:
+
+### Bus
+
+For intercity/interstate bus travel.
+
+### Train
+
+For railway journeys.
+
+### Flight
+
+For domestic/international flights where supported.
+
+Each mode should change the search fields and filters appropriately.
+
+Do not force identical fields across all three.
+
+---
+
+# 9. BUS SEARCH
+
+When Bus is selected:
+
+Fields:
+
+### From
+
+Example:
+
+Hyderabad
+
+### To
+
+Example:
+
+Delhi
+
+### Departure
+
+Date
+
+### Passengers
+
+Adults / children where provider rules support it.
+
+### Search Buses
+
+Optional:
+
+**Return journey**
+
+where supported.
+
+Do NOT ask for irrelevant fields.
+
+---
+
+# 10. BUS SEARCH UX
+
+Add a swap button:
+
+**From ↔ To**
+
+Example:
+
+Hyderabad
+
+↓ swap
+
+Delhi
+
+The swap must actually exchange the fields.
+
+Origin and destination validation:
+
+- cannot be identical
+- must be valid supported locations
+- required fields cannot be empty
+
+Date validation:
+
+- cannot select invalid past departure dates
+- return date cannot precede departure date
+
+---
+
+# 11. BUS RESULTS
+
+After search:
+
+Display a premium results page.
+
+Header:
+
+**Hyderabad → Delhi**
+
+Date
+
+Passenger count
+
+Edit Search
+
+Transport selector
+
+### Result cards
+
+Each bus card should show:
+
+- operator name
+- operator logo/image
+- bus type
+- departure time
+- arrival time
+- duration
+- boarding point
+- drop point
+- available seats if real
+- rating/reviews if legitimate
+- amenities
+- cancellation policy
+- fare
+- taxes/fees where applicable
+- total price
+- View Seats
+
+Example:
+
+**Click Travels / Provider Name**
+
+AC Sleeper
+
+10:30 PM
+
+→
+
+08:15 AM
+
+9h 45m
+
+₹1,299
+
+**View Seats**
+
+Do not fabricate operators, availability or prices in production.
+
+---
+
+# 12. BUS FILTERS
+
+Provide:
+
+### Price
+
+Minimum/maximum
+
+### Bus Type
+
+- AC
+- Non-AC
+- Sleeper
+- Seater
+- Semi-Sleeper
+- Volvo / premium where supported
+
+### Departure
+
+- Morning
+- Afternoon
+- Evening
+- Night
+
+### Arrival
+
+Time range
+
+### Amenities
+
+- Wi-Fi
+- Charging
+- Water
+- Blanket
+- Entertainment
+- Washroom
+- etc., only if provider data supports it.
+
+### Boarding Point
+
+### Dropping Point
+
+### Operator
+
+### Rating
+
+### Cancellation
+
+- Free cancellation
+- Partial refund
+- Non-refundable
+
+### Sort
+
+- Recommended
+- Cheapest
+- Earliest departure
+- Earliest arrival
+- Shortest duration
+- Highest rated
+
+Use mobile filter bottom sheet.
+
+---
+
+# 13. BUS SEAT SELECTION
+
+Selecting a bus:
+
+→ Bus Details
+
+Then:
+
+**Choose Your Seat**
+
+Display an accurate seat layout received from the backend/provider.
+
+Seat states:
+
+- Available
+- Selected
+- Occupied
+- Female-reserved if provider rules require
+- Male-reserved if provider rules require
+- Restricted
+- Unavailable
+
+Do NOT create a fake seat map that implies real availability.
+
+Seat pricing must come from actual provider/backend data.
+
+Allow customer to select the number of seats permitted by booking rules.
+
+---
+
+# 14. BUS BOARDING / DROPPING
+
+Show:
+
+### Boarding points
+
+- location
+- address
+- boarding time
+- landmark where available
+
+### Dropping points
+
+- location
+- address
+- arrival time
+
+Allow customer to select.
+
+Do not make the customer manually enter a boarding location when the provider supplies valid points.
+
+---
+
+# 15. TRAIN SEARCH
+
+When Train is selected:
+
+Fields:
+
+### From
+
+Station/city
+
+### To
+
+Station/city
+
+### Date
+
+Journey date
+
+### Passengers
+
+Passenger count
+
+### Class
+
+Optional based on supported provider:
+
+- Sleeper
+- 3A
+- 2A
+- 1A
+- Chair Car
+- Executive
+- etc.
+
+### Quota
+
+Only if supported.
+
+### Search Trains
+
+---
+
+# 16. TRAIN SEARCH RESULTS
+
+Display:
+
+### Train
+
+Train name
+
+Train number
+
+Departure
+
+Arrival
+
+Duration
+
+Running days
+
+Class availability
+
+Fare
+
+Availability status
+
+Examples of legitimate statuses:
+
+- Available
+- RAC
+- Waitlist
+- Not Available
+
+Do not invent availability.
+
+Results should support:
+
+- train number search
+- train name
+- departure time
+- arrival time
+- duration
+- class
+- fare
+- route/stations
+- availability
+
+---
+
+# 17. TRAIN RESULT FILTERS
+
+Support where data exists:
+
+### Departure time
+
+### Arrival time
+
+### Duration
+
+### Train type
+
+### Class
+
+### Price
+
+### Availability
+
+### Running days
+
+### Station
+
+### Sort
+
+- Recommended
+- Earliest departure
+- Earliest arrival
+- Shortest duration
+- Cheapest
+
+---
+
+# 18. TRAIN DETAILS
+
+Show:
+
+- train name
+- train number
+- route
+- departure
+- arrival
+- duration
+- intermediate stations
+- class
+- amenities where available
+- fare
+- availability
+- cancellation/refund policy
+- provider/booking source
+
+Use a clean journey timeline.
+
+Do not clutter the page.
+
+---
+
+# 19. TRAIN PASSENGER DETAILS
+
+Collect only the information required by the actual booking provider.
+
+Potentially:
+
+- name
+- age
+- gender
+- ID information if legitimately required
+- berth preference where supported
+
+Do not collect unnecessary sensitive information.
+
+Validate according to provider rules.
+
+---
+
+# 20. FLIGHT SEARCH
+
+When Flight is selected:
+
+Fields:
+
+### From
+
+Airport/city
+
+### To
+
+Airport/city
+
+### Departure
+
+Date
+
+### Return
+
+Date for round trip
+
+### Trip Type
+
+- One Way
+- Round Trip
+- Multi City if supported
+
+### Passengers
+
+- Adults
+- Children
+- Infants
+
+### Cabin
+
+- Economy
+- Premium Economy
+- Business
+- First
+
+only where supported.
+
+### Search Flights
+
+---
+
+# 21. FLIGHT SEARCH RESULTS
+
+Display:
+
+- airline
+- flight number
+- logo
+- departure airport
+- departure time
+- arrival airport
+- arrival time
+- duration
+- stops
+- baggage allowance
+- fare type
+- cancellation/change rules
+- price
+- taxes/fees
+- total price
+
+Example:
+
+**Airline**
+
+HYD
+
+06:20
+
+→
+
+DEL
+
+08:35
+
+2h 15m
+
+Non-stop
+
+₹5,499
+
+**Select**
+
+Do not show fake airline availability or prices.
+
+---
+
+# 22. FLIGHT FILTERS
+
+Support:
+
+### Price
+
+### Airlines
+
+### Stops
+
+- Non-stop
+- 1 stop
+- 2+ stops
+
+### Departure time
+
+### Arrival time
+
+### Duration
+
+### Cabin class
+
+### Baggage
+
+### Refundability
+
+### Sort
+
+- Recommended
+- Cheapest
+- Fastest
+- Earliest departure
+- Earliest arrival
+
+---
+
+# 23. FLIGHT DETAILS
+
+Show:
+
+- airline
+- flight number
+- aircraft where legitimately available
+- departure
+- arrival
+- duration
+- stops
+- baggage
+- cabin
+- fare rules
+- cancellation/change rules
+- included services
+- total price
+
+Use a visual flight journey timeline.
+
+---
+
+# 24. SEARCH RESULTS — DIFFERENT LAYOUT
+
+Travel should have a unique results architecture.
+
+Instead of a generic vertical e-commerce list, use:
+
+### Journey summary bar
+
+Origin → Destination
+
+Date
+
+Passengers
+
+Edit
+
+### Smart comparison strip
+
+Cheapest
+
+Fastest
+
+Best Value
+
+### Results
+
+Transport-specific cards.
+
+### Floating/Sticky comparison area
+
+If customer selects multiple options where comparison is supported:
+
+**Compare 2–3**
+
+Do not allow comparison across incompatible transport types unless intentionally designed.
+
+---
+
+# 25. "BEST VALUE" ENGINE
+
+Create a recommendation label where legitimate.
+
+Examples:
+
+**Best Value**
+
+**Cheapest**
+
+**Fastest**
+
+**Best Departure**
+
+These must be calculated from actual result data.
+
+Do not use fake ranking claims.
+
+---
+
+# 26. JOURNEY COMPARISON
+
+Allow customers to compare options.
+
+For buses:
+
+- operator
+- departure
+- arrival
+- duration
+- bus type
+- amenities
+- cancellation
+- price
+
+For trains:
+
+- train
+- class
+- departure
+- arrival
+- duration
+- availability
+- price
+
+For flights:
+
+- airline
+- stops
+- departure
+- arrival
+- duration
+- baggage
+- fare rules
+- price
+
+Comparison should be easy to understand.
+
+---
+
+# 27. TRAVEL SEARCH HISTORY
+
+Provide:
+
+**Recent Searches**
+
+Examples:
+
+Hyderabad → Delhi
+
+Chennai → Bhubaneswar
+
+Vijayawada → Bengaluru
+
+Clicking a recent search should restore the search form.
+
+Do not store sensitive passenger data unnecessarily.
+
+Allow:
+
+**Clear search history**
+
+where supported.
+
+---
+
+# 28. POPULAR JOURNEYS
+
+On the Travel landing page:
+
+Show real/popular routes based on legitimate aggregated data where available.
+
+Examples may be used only as development seed data.
+
+Sections:
+
+### Popular from your location
+
+### Weekend escapes
+
+### Long-distance routes
+
+### Popular bus routes
+
+### Popular train routes
+
+### Popular flight routes
+
+Do not claim “most booked” unless supported by real data.
+
+---
+
+# 29. TRAVEL DISCOVERY
+
+Create visually distinct discovery sections:
+
+### Weekend Trips
+
+### Long Journeys
+
+### Business Travel
+
+### Family Travel
+
+### Budget Travel
+
+### Premium Travel
+
+These can help discovery but must not create fake transport availability.
+
+---
+
+# 30. TRIP PLANNER
+
+Add a differentiated Click. feature:
+
+## Plan Your Journey
+
+Allow customers to combine:
+
+**Travel + Hotels + Shows + Events**
+
+Example:
+
+Hyderabad
+→ Delhi
+
+Travel
+
+↓
+
+Hotel
+
+↓
+
+Shows
+
+↓
+
+Events
+
+This should link to existing services rather than duplicate their booking systems.
+
+Example:
+
+**Plan Delhi Trip**
+
+Choose:
+
+- Travel
+- Hotel
+- Shows
+- Events
+
+Then create a trip plan/itinerary.
+
+Do not automatically book anything without customer confirmation.
+
+---
+
+# 31. UPCOMING JOURNEY CARD
+
+On Travel home:
+
+If the customer has upcoming Travel bookings, show:
+
+**Your Next Journey**
+
+Example:
+
+Hyderabad → Delhi
+
+18 Nov
+
+Bus
+
+10:30 PM
+
+**View Journey**
+
+If no booking exists:
+
+show discovery instead.
+
+Never fabricate an upcoming journey.
+
+---
+
+# 32. TRAVEL BOOKINGS
+
+Travel must integrate with the central:
+
+**Bookings**
+
+system.
+
+Booking types:
+
+- BUS
+- TRAIN
+- FLIGHT
+
+When a Travel booking is completed:
+
+→ create the appropriate central booking record.
+
+Travel should not create a completely separate disconnected booking history.
+
+---
+
+# 33. TRAVEL BOOKING DETAILS
+
+After successful booking:
+
+Show:
+
+### Booking Confirmed
+
+Travel type
+
+Booking ID
+
+Passenger(s)
+
+Origin
+
+Destination
+
+Date
+
+Departure
+
+Arrival
+
+Provider
+
+Seat/class
+
+Fare
+
+Payment
+
+Cancellation policy
+
+Ticket/PNR/reference where applicable
+
+### Actions
+
+**View Ticket**
+
+**Download Ticket**
+
+**Share**
+
+**Add to Calendar**
+
+**Manage Booking**
+
+**Cancel**
+
+**Contact Support**
+
+Only enable actions supported by the provider/backend.
+
+---
+
+# 34. DIGITAL TICKET
+
+Generate a proper digital ticket/booking document where supported.
+
+For example:
+
+### Bus
+
+Ticket ID
+
+Operator
+
+Seat
+
+Boarding point
+
+Drop point
+
+Passenger
+
+QR/barcode if legitimately issued
+
+### Train
+
+PNR/reference
+
+Train
+
+Class
+
+Passenger
+
+Berth/status
+
+### Flight
+
+Booking reference/PNR
+
+Flight
+
+Passenger
+
+Cabin
+
+Baggage
+
+Boarding information
+
+Do not generate fake official-looking tickets for unsupported bookings.
+
+---
+
+# 35. PAYMENT
+
+Integrate with existing Click. Payments.
+
+Travel checkout must support:
+
+- supported payment methods
+- Click. Wallet where enabled
+- applicable offers
+- applicable rewards
+- final fare
+- taxes/fees
+- total
+
+Do not duplicate payment infrastructure.
+
+Before payment:
+
+**Review Journey**
+
+Show:
+
+- transport
+- passenger details
+- journey
+- fare
+- taxes
+- fees
+- discount
+- wallet contribution
+- total
+
+Then:
+
+**Pay & Book**
+
+Do not change the price on the frontend.
+
+Backend must validate final pricing.
+
+---
+
+# 36. PAYMENT FAILURE
+
+If payment fails:
+
+Do not create a successful booking.
+
+Show:
+
+**Payment wasn't completed**
+
+Options:
+
+**Try Again**
+
+**Choose another payment method**
+
+**Back to Booking**
+
+Do not duplicate bookings if the customer retries.
+
+Use idempotency.
+
+---
+
+# 37. BOOKING CONFIRMATION
+
+After successful provider/backend confirmation:
+
+Show:
+
+**You're booked**
+
+Then:
+
+- booking ID
+- journey details
+- passenger details
+- ticket
+- payment
+- next steps
+
+Create:
+
+- notification
+- activity event
+- central booking record
+
+only after the relevant action actually succeeds.
+
+---
+
+# 38. CANCELLATION
+
+Implement provider-aware cancellation.
+
+Show:
+
+**Cancel Journey**
+
+Before confirmation:
+
+- cancellation policy
+- estimated refund
+- cancellation fee
+- amount to be refunded
+- destination of refund
+
+Then:
+
+**Confirm Cancellation**
+
+Do not promise a full refund unless the actual policy allows it.
+
+---
+
+# 39. REFUNDS
+
+Connect to Payments.
+
+Show:
+
+- refund initiated
+- refund processing
+- refund completed
+- refund failed
+
+Do not invent refund dates.
+
+Payment/refund status must come from backend/provider data.
+
+---
+
+# 40. TRAVEL ALERTS
+
+Travel should integrate with Notifications.
+
+Examples:
+
+**Your bus booking is confirmed**
+
+**Your train ticket is ready**
+
+**Your flight is tomorrow**
+
+**Your departure time has changed**
+
+**Your platform/boarding information was updated**
+
+**Your booking was cancelled**
+
+Only generate alerts from actual events.
+
+---
+
+# 41. TRAVEL ACTIVITY
+
+Travel actions can integrate with Activity:
+
+- search
+- booking
+- cancellation
+- payment
+- ticket access
+
+But do not duplicate the entire booking record inside Activity.
+
+Activity should link to Travel Booking Details.
+
+---
+
+# 42. WISHLIST / SAVED TRIPS
+
+Allow customers to save:
+
+- routes
+- operators
+- airlines
+- trains
+- travel options
+
+where supported.
+
+Do not duplicate the global Wishlist system.
+
+Use the existing Wishlist architecture.
+
+---
+
+# 43. PRICE ALERTS
+
+Add a future-ready but real feature:
+
+**Price Alerts**
+
+Allow customer to follow a journey:
+
+Hyderabad → Delhi
+
+Then notify when the relevant tracked fare changes.
+
+Important:
+
+Do not create fake price alerts.
+
+If backend/provider price monitoring is not implemented, either implement it properly or keep the UI as a clearly inactive/future feature outside production.
+
+---
+
+# 44. TRAVEL BUDGET
+
+Optional useful feature:
+
+**Budget**
+
+Allow customer to set:
+
+₹2,000–₹5,000
+
+and prioritize matching travel options.
+
+This should be a search/filter preference, not a fake guarantee.
+
+---
+
+# 45. FLEXIBLE DATES
+
+Add:
+
+**Flexible Dates**
+
+where provider data supports it.
+
+Show:
+
+- selected date
+- nearby dates
+- lowest available fare
+
+Example:
+
+17 Nov — ₹1,299
+
+18 Nov — ₹1,099
+
+19 Nov — ₹1,399
+
+Only show actual provider prices.
+
+Do not invent date prices.
+
+---
+
+# 46. MULTI-CITY
+
+For flights and supported transport:
+
+Allow:
+
+**Multi-City**
+
+Example:
+
+Hyderabad → Delhi
+
+Delhi → Mumbai
+
+Mumbai → Chennai
+
+Create separate journey segments.
+
+Do not implement this for a transport type unless the backend/provider supports it.
+
+---
+
+# 47. PASSENGER PROFILES
+
+Create:
+
+**Saved Passengers**
+
+Allow customer to save frequently used passenger profiles where legally and operationally appropriate.
+
+Examples:
+
+- Name
+- age/date of birth where required
+- gender where required
+- ID information only when legitimately required
+
+Security:
+
+Sensitive identity information must be securely stored.
+
+Do not store unnecessary identity information.
+
+Allow:
+
+**Add Passenger**
+
+**Edit**
+
+**Remove**
+
+Use proper authorization.
+
+---
+
+# 48. TRAVEL PREFERENCES
+
+Allow optional preferences:
+
+### Bus
+
+- Sleeper
+- Seater
+- AC
+- Preferred boarding time
+
+### Train
+
+- Preferred class
+- Preferred berth where supported
+
+### Flight
+
+- Preferred cabin
+- Preferred airline
+- Non-stop preference
+
+Use these for search/recommendation where supported.
+
+Do not guarantee seat/airline availability.
+
+---
+
+# 49. TRAVEL SUPPORT
+
+Provide direct support actions.
+
+From a Travel booking:
+
+**Need help with this journey?**
+
+→ Help & Support
+
+Automatically attach:
+
+- Travel booking
+- booking ID
+- provider
+- journey
+
+Do not make the customer re-enter information.
+
+---
+
+# 50. BUDDY INTEGRATION
+
+Buddy should be able to assist with Travel.
+
+Examples:
+
+**“Find me a bus from Hyderabad to Delhi tomorrow.”**
+
+Buddy:
+
+→ opens/uses Travel search
+
+**“Find the cheapest train from Chennai to Odisha.”**
+
+Buddy:
+
+→ performs legitimate search
+
+**“Which is faster, this bus or that flight?”**
+
+Buddy:
+
+→ compares actual results
+
+**“Book this train.”**
+
+Buddy:
+
+→ prepares booking
+
+→ shows complete review
+
+→ asks for required customer confirmation/payment
+
+Buddy must never silently purchase a ticket.
+
+---
+
+# 51. TRAVEL SEARCH THROUGH BUDDY
+
+Buddy should use the same Travel APIs/data as the Travel UI.
+
+Do not create a separate AI-only transport database.
+
+If Buddy says:
+
+**“There are 5 buses available.”**
+
+that must come from actual current search data.
+
+Do not hallucinate availability, fares, seats or schedules.
+
+---
+
+# 52. REAL DATA ARCHITECTURE
+
+Travel should be provider/data-source driven.
+
+Conceptually:
+
+### TransportProvider
+
+- id
+- type
+- name
+- logo
+- contact
+- status
+
+### Route
+
+- origin
+- destination
+- stops
+
+### Journey
+
+- provider
+- transport_type
+- departure
+- arrival
+- duration
+- availability
+
+### Fare
+
+- base fare
+- taxes
+- fees
+- total
+- currency
+
+### Seat/Inventory
+
+- seat/class
+- availability
+- price
+
+### Passenger
+
+- customer
+- details
+
+### TravelBooking
+
+- customer
+- transport_type
+- provider
+- journey
+- passengers
+- status
+- reference
+
+### TravelBookingSegment
+
+for multi-city where supported.
+
+### TravelTicket
+
+- booking
+- ticket/reference
+- document
+
+### Cancellation
+
+- booking
+- policy
+- fee
+- refund
+
+### TravelStatusEvent
+
+- booking
+- status
+- timestamp
+
+Reuse existing models where equivalents exist.
+
+---
+
+# 53. API ARCHITECTURE
+
+Use existing Click. API conventions.
+
+Conceptually:
+
+`GET /api/travel/search`
+
+Parameters:
+
+- type
+- origin
+- destination
+- departure_date
+- return_date
+- passengers
+- filters
+- sort
+
+Bus-specific:
+
+`GET /api/travel/buses`
+
+Train-specific:
+
+`GET /api/travel/trains`
+
+Flight-specific:
+
+`GET /api/travel/flights`
+
+Details:
+
+`GET /api/travel/journeys/{id}`
+
+Availability:
+
+`GET /api/travel/journeys/{id}/availability`
+
+Booking:
+
+`POST /api/travel/bookings`
+
+Details:
+
+`GET /api/travel/bookings/{id}`
+
+Cancellation:
+
+`POST /api/travel/bookings/{id}/cancel`
+
+Ticket:
+
+`GET /api/travel/bookings/{id}/ticket`
+
+But if the existing architecture uses different conventions, follow the existing architecture instead of blindly creating these endpoints.
+
+---
+
+# 54. PROVIDER INTEGRATION
+
+Do not hardcode transport inventory into the frontend.
+
+The architecture should support:
+
+- direct provider APIs
+- aggregator APIs
+- Click. partner inventory
+- future providers
+
+Provider credentials must stay server-side.
+
+Never expose provider API secrets in React.
+
+Do not claim live availability unless the provider/backend supplies it.
+
+---
+
+# 55. MOCK / DEVELOPMENT DATA
+
+For development only:
+
+You may seed realistic sample:
+
+- buses
+- trains
+- flights
+- routes
+- schedules
+- fares
+- seat layouts
+
+Use the same shape as real API responses.
+
+Keep development seed data isolated.
+
+Do not label it “DEMO” in the customer UI if the UI is being tested for production design.
+
+Never let seed data leak into production.
+
+---
+
+# 56. ERROR HANDLING
+
+If no results:
+
+**No journeys found**
+
+Try:
+
+- another date
+- nearby station
+- nearby airport
+- different transport type
+
+Do not show fake alternatives.
+
+If provider unavailable:
+
+**Travel options are temporarily unavailable**
+
+**Try Again**
+
+If a provider result expires:
+
+**This journey is no longer available**
+
+Refresh results.
+
+---
+
+# 57. PRICE / AVAILABILITY EXPIRATION
+
+Travel inventory can change.
+
+Before final payment:
+
+Backend must revalidate:
+
+- fare
+- availability
+- passenger rules
+- seat
+- booking status
+
+If price changes:
+
+Show:
+
+**Fare updated**
+
+Previous:
+
+₹4,999
+
+Current:
+
+₹5,299
+
+Require customer confirmation before proceeding.
+
+Do not silently charge the new amount.
+
+---
+
+# 58. CONCURRENCY / DOUBLE BOOKING
+
+Prevent:
+
+- duplicate booking
+- duplicate payment
+- duplicate ticket generation
+- stale seat selection
+
+Use:
+
+- server-side inventory validation
+- transaction boundaries
+- idempotency keys
+- provider booking references
+- timeout handling
+
+Do not trust frontend seat availability.
+
+---
+
+# 59. SECURITY
+
+Use:
+
+Firebase authentication
+→ Firebase UID/token
+→ Django
+→ PostgreSQL
+
+Customer ownership must be enforced.
+
+Customer A cannot access Customer B's:
+
+- bookings
+- tickets
+- passengers
+- payment records
+- travel history
+
+Sensitive passenger/identity data must be protected.
+
+---
+
+# 60. PERFORMANCE
+
+Travel search can involve large result sets.
+
+Implement:
+
+- pagination
+- efficient filtering
+- caching where safe
+- provider request timeouts
+- parallel provider queries where appropriate
+- deduplication
+- sorting
+- database indexes
+
+Do not block the entire UI while unrelated provider searches complete.
+
+Show partial results only if the UX clearly communicates their status and the architecture supports it.
+
+---
+
+# 61. RESPONSIVE DESIGN
+
+Support:
+
+**320px mobile → tablet → laptop → desktop**
+
+Mobile:
+
+- compact search card
+- horizontal transport tabs
+- sticky search summary
+- filter bottom sheet
+- readable result cards
+- sticky booking CTA where useful
+
+Desktop:
+
+- wider search panel
+- filter sidebar where appropriate
+- results + comparison layout
+- journey timeline
+- comfortable spacing
+
+No horizontal overflow.
+
+---
+
+# 62. ACCESSIBILITY
+
+Implement:
+
+- keyboard navigation
+- screen-reader labels
+- accessible date picker
+- accessible passenger controls
+- accessible seat selection
+- clear focus states
+- sufficient contrast
+- touch-friendly controls
+- reduced-motion support
+
+Do not rely only on color for seat availability/status.
+
+---
+
+# 63. PAGE STRUCTURE
+
+Final Travel experience should roughly follow:
+
+### TRAVEL HOME
+
+Global Header
+
+↓
+
+Travel
+
+**Go farther. Book smarter.**
+
+↓
+
+Bus | Train | Flight
+
+↓
+
+Journey Search Card
+
+From
+
+Swap
+
+To
+
+Date
+
+Passengers
+
+Search
+
+↓
+
+Recent Searches
+
+↓
+
+Upcoming Journey
+
+↓
+
+Popular Routes
+
+↓
+
+Travel Discovery
+
+Weekend / Long Distance / Business / Family / Budget / Premium
+
+↓
+
+Plan Your Journey
+
+Travel + Hotels + Shows + Events
+
+---
+
+# 64. SEARCH FLOW
+
+Customer:
+
+Travel
+
+→ choose Bus/Train/Flight
+
+→ From
+
+→ To
+
+→ Date
+
+→ Passengers
+
+→ Search
+
+→ Results
+
+→ Filter/Sort
+
+→ Select Journey
+
+→ Details
+
+→ Seat/Class selection
+
+→ Passenger details
+
+→ Review
+
+→ Payment
+
+→ Provider confirmation
+
+→ Booking Confirmed
+
+→ Ticket
+
+→ Bookings
+
+→ Notifications
+
+→ Activity
+
+This complete flow must work.
+
+---
+
+# 65. BACK NAVIGATION
+
+Every Travel subpage must have correct navigation.
+
+Example:
+
+Travel
+
+→ Results
+
+→ Bus Details
+
+→ Seat Selection
+
+→ Passenger Details
+
+→ Review
+
+→ Payment
+
+→ Confirmation
+
+Back should return to the actual previous step without losing valid search state unnecessarily.
+
+Do not hardcode every Back button to Travel Home.
+
+---
+
+# 66. SEARCH STATE
+
+When customer returns from details to results:
+
+preserve:
+
+- origin
+- destination
+- date
+- passengers
+- transport type
+- filters
+- sort
+
+Do not force a new search unnecessarily.
+
+---
+
+# 67. TRAVEL HOME LOCATION
+
+Do NOT automatically replace:
+
+From
+
+with the customer's Home active location.
+
+Instead:
+
+If useful, provide:
+
+**Use my current location**
+
+or
+
+**Use saved address**
+
+But customer must be able to manually choose any city/station/airport.
+
+---
+
+# 68. SMART ORIGIN / DESTINATION SEARCH
+
+Search should support:
+
+- cities
+- stations
+- airports
+- supported boarding points
+
+Autocomplete should clearly identify:
+
+**Hyderabad — City**
+
+**Hyderabad — Airport (HYD)**
+
+**Hyderabad — Bus Station**
+
+This avoids ambiguity.
+
+Do not select an airport when the customer intended a city.
+
+---
+
+# 69. RECENT / SAVED ROUTES
+
+Allow:
+
+**Save Route**
+
+Example:
+
+Hyderabad → Delhi
+
+Then:
+
+**My Routes**
+
+Clicking it opens Travel search with route prefilled.
+
+Use account-level storage.
+
+---
+
+# 70. TRAVEL OFFERS
+
+Integrate with the existing Offers system.
+
+Examples:
+
+- bus discount
+- flight offer
+- travel cashback
+- partner promotion
+
+Do not duplicate the Offers system.
+
+Only show offers that are actually applicable.
+
+At checkout:
+
+validate offer server-side.
+
+---
+
+# 71. REWARDS
+
+Integrate with Click. Rewards.
+
+Show:
+
+**You can earn 120 Click. Rewards points**
+
+only when calculated from actual booking rules.
+
+Do not invent rewards values.
+
+---
+
+# 72. WALLET
+
+If Wallet is enabled for Travel:
+
+show it as a payment option.
+
+Do not duplicate wallet balance logic.
+
+Wallet balance must come from the Wallet system.
+
+---
+
+# 73. NOTIFICATIONS
+
+Travel events should trigger relevant notifications:
+
+- booking confirmed
+- ticket issued
+- journey reminder
+- schedule change
+- cancellation
+- refund
+- boarding information
+
+Only actual backend events.
+
+---
+
+# 74. ACTIVITY
+
+Meaningful Travel actions should appear in Activity:
+
+- Travel booking
+- payment
+- cancellation
+- ticket access where appropriate
+
+Activity cards should link back to the correct Travel Booking Details.
+
+---
+
+# 75. HELP & SUPPORT
+
+Travel booking pages must have:
+
+**Need help with this journey?**
+
+→ Help & Support
+
+Automatically attach the relevant Travel booking.
+
+---
+
+# 76. FINAL TESTING
+
+Test all three transport modes.
+
+### BUS
+
+Search
+
+→ Results
+
+→ Filters
+
+→ Bus Details
+
+→ Seat Selection
+
+→ Passenger
+
+→ Review
+
+→ Payment
+
+→ Confirmation
+
+→ Ticket
+
+### TRAIN
+
+Search
+
+→ Results
+
+→ Availability
+
+→ Class
+
+→ Passenger
+
+→ Review
+
+→ Payment
+
+→ Confirmation
+
+### FLIGHT
+
+Search
+
+→ Results
+
+→ Filters
+
+→ Flight Details
+
+→ Passenger
+
+→ Fare
+
+→ Review
+
+→ Payment
+
+→ Confirmation
+
+Test:
+
+- invalid origin
+- same origin/destination
+- past date
+- invalid return date
+- no results
+- provider failure
+- fare change
+- availability change
+- payment failure
+- duplicate payment
+- duplicate booking
+- cancellation
+- refund
+- back navigation
+- refresh
+- logout/login
+- ownership
+- responsive layouts
+
+---
+
+# 77. SECURITY TESTING
+
+Verify:
+
+- authenticated customer required
+- customer ownership
+- passenger data protection
+- provider credentials never exposed
+- payment integrity
+- booking idempotency
+- seat availability server-side
+- fare validation server-side
+- cancellation authorization
+- ticket authorization
+
+Customer must never be able to manipulate:
+
+- fare
+- seat price
+- booking status
+- payment status
+- refund status
+- ticket status
+
+through frontend requests.
+
+---
+
+# 78. FINAL DEFINITION OF DONE
+
+Travel is complete only when:
+
+- [ ] Travel landing page
+- [ ] Bus / Train / Flight selector
+- [ ] Bus search
+- [ ] Train search
+- [ ] Flight search
+- [ ] Origin/destination autocomplete
+- [ ] Date selection
+- [ ] Passenger selection
+- [ ] Search validation
+- [ ] Results
+- [ ] Filters
+- [ ] Sorting
+- [ ] Journey comparison
+- [ ] Journey details
+- [ ] Seat/class selection where supported
+- [ ] Passenger details
+- [ ] Fare breakdown
+- [ ] Checkout
+- [ ] Payment integration
+- [ ] Booking confirmation
+- [ ] Digital ticket
+- [ ] Booking management
+- [ ] Cancellation
+- [ ] Refund integration
+- [ ] Upcoming journey
+- [ ] Recent searches
+- [ ] Saved routes
+- [ ] Travel preferences
+- [ ] Travel offers
+- [ ] Rewards integration
+- [ ] Wallet integration
+- [ ] Notifications integration
+- [ ] Activity integration
+- [ ] Help & Support integration
+- [ ] Buddy integration
+- [ ] Central Bookings integration
+- [ ] Backend/API
+- [ ] PostgreSQL
+- [ ] Authentication
+- [ ] Authorization
+- [ ] Provider architecture
+- [ ] Fare revalidation
+- [ ] Availability revalidation
+- [ ] Idempotency
+- [ ] Loading states
+- [ ] Empty states
+- [ ] Error states
+- [ ] Responsive design
+- [ ] Accessibility
+- [ ] Tests
+
+---
+
+# 79. FINAL CODEBASE REVIEW
+
+After implementation, inspect the entire Travel feature again.
+
+Verify:
+
+1. Travel is clearly different from Ride.
+2. Travel is clearly different from Hotels.
+3. Travel is clearly different from Bookings.
+4. Travel uses the existing Click. header.
+5. Travel uses the existing bottom navbar.
+6. Bus works.
+7. Train works.
+8. Flight works.
+9. Search validation works.
+10. Results are backend/provider driven.
+11. Filters work.
+12. Sorting works.
+13. Seat/class availability is real.
+14. Passenger data is secure.
+15. Fare is validated server-side.
+16. Availability is validated server-side.
+17. Payment is real/integrated.
+18. Duplicate booking is prevented.
+19. Ticket is generated only after successful booking.
+20. Cancellation uses actual policy.
+21. Refund status is real.
+22. Notifications are generated from real events.
+23. Activity is generated correctly.
+24. Bookings receives the correct Travel booking.
+25. Support receives the correct booking context.
+26. Buddy uses the same Travel data.
+27. No fake live schedules/prices/availability are presented as real.
+28. No duplicate APIs/components were created.
+29. No dead CSS remains.
+30. Existing Click. features remain intact.
+
+Then report:
+
+- files changed
+- routes added/updated
+- backend/API changes
+- database models/migrations
+- transport types implemented
+- provider/data architecture
+- booking flow
+- payment integration
+- cancellation/refund architecture
+- authentication/authorization
+- tests executed
+- remaining limitations
+
+Do not claim Travel is production-ready if live provider integration, booking confirmation, payment, availability or ticketing is still mocked.

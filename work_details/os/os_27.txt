@@ -1,0 +1,2755 @@
+Build the **Strategy & Performance** module for Click Business OS as a complete enterprise-grade strategy, execution, performance-management, and decision-support system.
+
+This must NOT be a simple KPI dashboard, employee performance page, or presentation-style strategy page.
+
+The module must connect:
+
+**VISION → STRATEGY → OBJECTIVES → GOALS → OKRs → INITIATIVES → PROJECTS → TARGETS → EXECUTION → PERFORMANCE → REVIEW → CORRECTIVE ACTION → OUTCOME → STRATEGIC LEARNING**
+
+---
+
+# 1. FIRST: INSPECT THE EXISTING CLICK BUSINESS OS
+
+Before writing or changing code, thoroughly inspect the existing project.
+
+Inspect:
+
+- frontend architecture
+- backend architecture
+- database/schema
+- routing
+- authentication
+- identity system
+- organization hierarchy
+- roles
+- permissions
+- approval engine
+- workflow engine
+- notifications
+- audit system
+- search
+- analytics
+- AI
+- automation
+- projects/work management
+- finance
+- HR
+- operations
+- sales & commerce
+- CRM
+- marketing
+- procurement
+- inventory
+- supply chain
+- partners & suppliers
+- locations & branches
+- risk/compliance
+- quality management
+- legal/contracts
+- administration
+- documents/knowledge
+- reusable components
+- design system
+- API architecture
+- state management
+- existing dashboards
+- charts
+- tables
+- filters
+- exports
+- reporting infrastructure
+- configuration
+- environment variables
+- seed/demo data
+
+Do NOT rebuild systems that already exist.
+
+Reuse the existing:
+
+- authentication
+- authorization
+- organization context
+- permission system
+- approval engine
+- workflow engine
+- notification system
+- audit system
+- search
+- analytics infrastructure
+- AI infrastructure
+- document system
+- user/employee records
+- project system
+- shared layouts
+- design system
+- API layer
+- database patterns
+
+Do not create duplicate users, duplicate organizations, duplicate roles, duplicate permissions, duplicate projects, duplicate financial records, or duplicate KPI infrastructure where an existing governed system can be reused.
+
+---
+
+# 2. MODULE PURPOSE
+
+Strategy & Performance is the enterprise system for answering:
+
+- Where is Click going?
+- What are we trying to achieve?
+- Why are we trying to achieve it?
+- What are the strategic priorities?
+- What measurable outcomes define success?
+- Who owns each objective?
+- Which initiatives support the strategy?
+- Which projects execute the strategy?
+- Are teams on track?
+- Are targets being achieved?
+- Where are we underperforming?
+- Why are we underperforming?
+- What corrective action is required?
+- What strategic risks threaten execution?
+- Which initiatives should continue, change, pause, or stop?
+- What outcomes were actually achieved?
+- What did the organization learn?
+
+This module should connect **strategic planning with execution and measurable performance**.
+
+---
+
+# 3. IMPORTANT SOURCE-OF-TRUTH BOUNDARY
+
+Strategy & Performance must NOT become the source of truth for every business record.
+
+It owns:
+
+- strategy
+- strategic priorities
+- strategic plans
+- objectives
+- OKRs
+- organizational goals
+- targets
+- scorecards
+- strategic initiatives
+- performance frameworks
+- performance reviews
+- strategic milestones
+- strategic progress
+- strategic dependencies
+- strategic corrective actions
+- strategy reviews
+- performance reviews
+- strategic decisions
+- strategic outcomes
+- benefits realization
+- performance commentary
+- strategic scenarios
+- strategic planning assumptions
+
+Other modules remain authoritative for their own records.
+
+Examples:
+
+**Finance**
+- accounting
+- actual financial transactions
+- official budgets
+- ledger
+- AP
+- AR
+- cash
+- financial close
+
+**Projects & Work Management**
+- project execution
+- tasks
+- milestones
+- workstreams
+- dependencies
+- project resources
+
+**HR**
+- employee records
+- employment lifecycle
+- compensation
+- attendance
+- leave
+- HR performance records where applicable
+
+**Sales & Commerce**
+- commercial transactions
+- orders
+- pricing
+- sales pipeline
+
+**CRM**
+- customer relationships
+- customer lifecycle
+- customer health
+
+**Marketing**
+- campaigns
+- campaign execution
+- marketing spend
+
+**Operations**
+- operational execution
+
+**Inventory**
+- stock
+
+**Supply Chain**
+- logistics and shipments
+
+**Partners & Suppliers**
+- external organization relationships
+
+**Risk / Compliance / Security**
+- enterprise risk
+- compliance controls
+- security controls and incidents
+
+**Analytics & BI**
+- analytical models
+- certified enterprise metrics
+- governed dashboards
+- reporting infrastructure
+
+Strategy & Performance consumes these authoritative records and converts them into strategic performance views.
+
+---
+
+# 4. MAIN NAVIGATION
+
+Create a professional Strategy & Performance workspace with:
+
+### Strategy
+- Strategy Home
+- Vision & Mission
+- Strategic Framework
+- Strategic Priorities
+- Strategic Plans
+- Strategic Themes
+- Strategic Objectives
+- Strategic Goals
+
+### Goals & OKRs
+- OKRs
+- Company Goals
+- Business Unit Goals
+- Department Goals
+- Team Goals
+- Individual Goals
+- Goal Alignment
+- Key Results
+- Goal Progress
+
+### Performance
+- Performance Home
+- Organizational Scorecard
+- Business Unit Performance
+- Department Performance
+- Team Performance
+- Individual Performance
+- KPI Performance
+- Target Tracking
+- Performance Reviews
+
+### Execution
+- Strategic Initiatives
+- Strategic Programs
+- Strategic Projects
+- Milestones
+- Dependencies
+- Strategic Actions
+- Corrective Actions
+
+### Planning
+- Annual Planning
+- Quarterly Planning
+- Operating Plans
+- Strategic Roadmaps
+- Resource Planning
+- Scenario Planning
+- What-If Analysis
+- Strategic Assumptions
+
+### Reviews
+- Monthly Business Review
+- Quarterly Business Review
+- Annual Strategy Review
+- Executive Review
+- Business Unit Review
+- Performance Review
+- Strategy Health Review
+
+### Insights
+- Performance Insights
+- Variance Analysis
+- Trends
+- Opportunities
+- Risks
+- Bottlenecks
+- Underperformance
+- Strategic Recommendations
+
+### Analytics
+- Strategy Dashboard
+- Performance Dashboard
+- Goal Analytics
+- OKR Analytics
+- Initiative Analytics
+- Target Analytics
+- Executive Scorecard
+- Historical Performance
+
+### Administration
+- Strategy Templates
+- Goal Frameworks
+- OKR Configuration
+- Performance Frameworks
+- Scorecards
+- Target Types
+- Review Cycles
+- Scoring Rules
+- Performance Settings
+- Permissions
+- Workflows
+- Audit
+
+---
+
+# 5. STRATEGY HOME
+
+Build a high-quality Strategy Home.
+
+It should immediately show:
+
+### Strategic Direction
+- Vision
+- Mission
+- Strategic themes
+- Strategic priorities
+- strategic horizon
+- current strategy cycle
+
+### Strategy Health
+- overall strategy health
+- objectives on track
+- objectives at risk
+- objectives off track
+- delayed initiatives
+- missed targets
+- strategic risks
+- unresolved dependencies
+
+### Performance Pulse
+- revenue performance
+- transaction performance
+- customer growth
+- partner growth
+- operational performance
+- financial performance
+- marketing performance
+- service performance
+- project execution
+- quality performance
+- employee/workforce performance
+
+Where metrics exist, retrieve them from the appropriate source-of-truth module.
+
+Do not create fake duplicate metrics.
+
+### Executive Attention
+Show:
+
+- critical underperformance
+- major target variance
+- strategic risks
+- delayed strategic initiatives
+- overdue corrective actions
+- decisions awaiting approval
+- dependencies blocking strategy
+- emerging opportunities
+
+### My Strategy Work
+For the current user:
+
+- objectives
+- key results
+- initiatives
+- actions
+- reviews
+- approvals
+- upcoming deadlines
+
+---
+
+# 6. VISION & MISSION
+
+Create a structured strategy foundation.
+
+Support:
+
+- vision
+- mission
+- purpose
+- values
+- strategic principles
+- long-term ambitions
+- strategic positioning
+- strategic themes
+
+Each item should support:
+
+- owner
+- effective date
+- review date
+- status
+- version
+- approval
+- supporting documents
+- change history
+
+Never silently overwrite historical strategy versions.
+
+Maintain:
+
+**Current Strategy**
+
+and
+
+**Historical Strategy Versions**
+
+---
+
+# 7. STRATEGIC PLANNING
+
+Create a full strategic planning system.
+
+Support:
+
+- annual strategy
+- multi-year strategy
+- quarterly strategy
+- business-unit strategy
+- departmental strategy
+- geographic strategy
+- product/service strategy
+- growth strategy
+- operational strategy
+- transformation strategy
+
+Strategic plans should include:
+
+- strategic horizon
+- assumptions
+- priorities
+- objectives
+- targets
+- initiatives
+- resources
+- dependencies
+- risks
+- expected outcomes
+- success criteria
+- review cadence
+
+---
+
+# 8. STRATEGIC PRIORITIES
+
+Create Strategic Priorities.
+
+Examples:
+
+- Market Expansion
+- Customer Growth
+- Revenue Growth
+- Profitability
+- Operational Excellence
+- Technology Transformation
+- Partner Network Expansion
+- Service Quality
+- Brand Growth
+- Innovation
+- Cost Optimization
+- Geographic Expansion
+
+Each priority should support:
+
+- priority name
+- description
+- strategic rationale
+- owner
+- executive sponsor
+- timeframe
+- weight
+- objectives
+- initiatives
+- KPIs
+- risks
+- dependencies
+- expected outcome
+- status
+
+Support priority ranking.
+
+Not every initiative should automatically become a strategic priority.
+
+---
+
+# 9. STRATEGIC OBJECTIVES
+
+Create measurable strategic objectives.
+
+Each objective should contain:
+
+- Objective ID
+- Objective name
+- description
+- strategic theme
+- strategic priority
+- owner
+- sponsor
+- organization
+- business unit
+- department
+- location where applicable
+- start date
+- target date
+- status
+- priority
+- weight
+- baseline
+- target
+- current value
+- expected value
+- progress
+- confidence
+- linked KPIs
+- linked OKRs
+- linked initiatives
+- linked projects
+- risks
+- dependencies
+- corrective actions
+
+Objective lifecycle:
+
+**Draft → Proposed → Under Review → Approved → Active → At Risk → Off Track → Achieved → Partially Achieved → Closed → Archived**
+
+---
+
+# 10. GOALS & OKRs
+
+Build a complete OKR system.
+
+Support:
+
+### Objective
+
+What are we trying to achieve?
+
+### Key Result
+
+How will we know we achieved it?
+
+### Initiative
+
+What work will help achieve it?
+
+Example:
+
+Objective:
+Increase customer adoption.
+
+Key Results:
+
+- Increase active customers from X to Y
+- Increase repeat purchase rate
+- Improve retention
+- Increase service adoption
+
+Initiatives:
+
+- Launch new service
+- Improve onboarding
+- Expand partner network
+
+Projects:
+
+- Customer onboarding project
+- Partner expansion project
+
+Tasks:
+
+- Specific execution work
+
+The system must visually show this relationship.
+
+---
+
+# 11. GOAL CASCADING
+
+Support:
+
+**Company → Business Unit → Region → Location → Department → Team → Individual**
+
+Goals should be able to align upward and downward.
+
+Example:
+
+Company Objective
+
+↓ 
+
+Business Unit Objective
+
+↓
+
+Department Objective
+
+↓
+
+Team Objective
+
+↓
+
+Individual Objective
+
+The system should identify:
+
+- aligned goals
+- orphan goals
+- conflicting goals
+- duplicated goals
+- unsupported goals
+- goals with no measurable key results
+
+Do NOT force every individual goal to be directly linked if the business model does not require it.
+
+---
+
+# 12. GOAL ALIGNMENT MAP
+
+Create a visual strategy alignment map.
+
+Example:
+
+**Company Strategy**
+
+↓
+
+**Strategic Priority**
+
+↓
+
+**Objective**
+
+↓
+
+**OKR**
+
+↓
+
+**Initiative**
+
+↓
+
+**Program**
+
+↓
+
+**Project**
+
+↓
+
+**Milestone**
+
+↓
+
+**Deliverable**
+
+↓
+
+**Outcome**
+
+This should allow users to drill down from executive strategy to actual execution.
+
+---
+
+# 13. KEY RESULTS
+
+Each Key Result should support:
+
+- baseline
+- target
+- current value
+- unit
+- direction
+- measurement frequency
+- source system
+- data owner
+- target date
+- progress
+- confidence
+- status
+- commentary
+- evidence
+- owner
+
+Support different target types:
+
+- numeric
+- percentage
+- currency
+- ratio
+- count
+- score
+- milestone
+- binary
+- completion percentage
+- time-based
+- quality-based
+
+Support:
+
+- increase
+- decrease
+- maintain
+- achieve threshold
+
+Do not assume every KPI should increase.
+
+---
+
+# 14. PERFORMANCE SCORECARD
+
+Create an enterprise performance scorecard.
+
+Support dimensions such as:
+
+### Financial
+- revenue
+- margin
+- cost
+- cash
+- profitability
+- budget variance
+
+### Customer
+- acquisition
+- retention
+- satisfaction
+- churn
+- customer value
+- service adoption
+
+### Operations
+- productivity
+- SLA
+- quality
+- throughput
+- cycle time
+- utilization
+
+### People
+- workforce
+- hiring
+- retention
+- productivity
+- learning
+- engagement
+
+### Growth
+- market expansion
+- partner growth
+- geographic growth
+- new services
+
+### Innovation
+- new products
+- new services
+- experiments
+- technology adoption
+
+### Risk
+- strategic risks
+- compliance exposure
+- operational risks
+- security risks
+
+Allow organization-specific scorecards.
+
+---
+
+# 15. KPI / TARGET INTEGRATION
+
+Do not create a second KPI-definition system if Analytics already provides the governed KPI catalog.
+
+Strategy & Performance should reference certified KPIs.
+
+For each strategic KPI show:
+
+- KPI
+- definition
+- owner
+- baseline
+- target
+- actual
+- variance
+- trend
+- status
+- source
+- refresh date
+- target date
+
+If the KPI definition is governed by Analytics, link to it rather than copying it.
+
+---
+
+# 16. TARGET MANAGEMENT
+
+Create Target Management.
+
+Support:
+
+- annual targets
+- quarterly targets
+- monthly targets
+- departmental targets
+- team targets
+- individual targets
+- financial targets
+- operational targets
+- customer targets
+- growth targets
+- quality targets
+- service targets
+
+Target states:
+
+- Draft
+- Proposed
+- Under Review
+- Approved
+- Active
+- Revised
+- Achieved
+- Missed
+- Closed
+
+Target changes must preserve history.
+
+---
+
+# 17. PERFORMANCE TRACKING
+
+Show actual performance against:
+
+- target
+- baseline
+- previous period
+- previous year
+- forecast
+- benchmark
+
+Calculate:
+
+- absolute variance
+- percentage variance
+- achievement %
+- trend
+- forecast variance
+- confidence
+- status
+
+Avoid misleading metrics.
+
+For example:
+
+If a target is to reduce cost, lower is better.
+
+If a target is to increase revenue, higher is better.
+
+The target direction must be configurable.
+
+---
+
+# 18. PERFORMANCE STATUS
+
+Support:
+
+- On Track
+- At Risk
+- Off Track
+- Achieved
+- Exceeded
+- Missed
+- Not Started
+- Blocked
+- Pending Data
+- Not Applicable
+
+Status should be explainable.
+
+Do not allow users to arbitrarily mark a KPI "green" without appropriate permissions or evidence where governance requires it.
+
+---
+
+# 19. STRATEGIC INITIATIVES
+
+Create Strategic Initiatives.
+
+An initiative should contain:
+
+- Initiative ID
+- name
+- strategic purpose
+- owner
+- sponsor
+- priority
+- expected outcome
+- start date
+- target date
+- budget reference
+- resource requirements
+- linked objectives
+- linked OKRs
+- linked projects
+- dependencies
+- risks
+- expected benefits
+- actual benefits
+- status
+- health
+- progress
+
+Lifecycle:
+
+**Idea → Proposed → Evaluated → Approved → Planned → Active → At Risk → Paused → Completed → Benefits Review → Closed**
+
+---
+
+# 20. STRATEGIC PROJECT INTEGRATION
+
+Do not duplicate project records.
+
+Link strategic initiatives to the existing Projects & Work Management module.
+
+Show:
+
+- project status
+- milestone status
+- schedule health
+- budget health
+- resource health
+- risks
+- issues
+- deliverables
+
+But Projects & Work Management remains the source of truth for actual project execution.
+
+---
+
+# 21. STRATEGIC PROGRAMS
+
+Support Programs containing multiple related projects.
+
+Example:
+
+Strategic Priority:
+
+**Geographic Expansion**
+
+Program:
+
+**Andhra Pradesh Expansion**
+
+Projects:
+
+- New Branch Setup
+- Partner Onboarding
+- Marketing Launch
+- Technology Deployment
+- Operations Setup
+
+Show consolidated:
+
+- progress
+- cost
+- risk
+- benefits
+- dependencies
+- strategic contribution
+
+---
+
+# 22. STRATEGIC DEPENDENCIES
+
+Create dependency management.
+
+Dependencies may exist between:
+
+- objectives
+- goals
+- initiatives
+- projects
+- departments
+- business units
+- locations
+- partners
+- technology
+- resources
+- approvals
+
+Dependency statuses:
+
+- Open
+- In Progress
+- At Risk
+- Blocked
+- Resolved
+
+Show dependency impact.
+
+Example:
+
+Project delay → Initiative delay → Objective risk → Strategic target risk.
+
+---
+
+# 23. STRATEGIC RISKS
+
+Integrate with Risk Management.
+
+Do NOT duplicate enterprise risk records.
+
+Display:
+
+- risk
+- probability
+- impact
+- exposure
+- mitigation
+- owner
+- linked objective
+- linked initiative
+- status
+
+Strategy & Performance should highlight strategic risks that threaten objectives.
+
+Risk & Compliance remains the source of truth for formal enterprise risk records.
+
+---
+
+# 24. STRATEGIC ASSUMPTIONS
+
+Create a Strategic Assumptions register.
+
+Track:
+
+- assumption
+- rationale
+- owner
+- date
+- confidence
+- evidence
+- dependency
+- impact if false
+- status
+
+Statuses:
+
+- Validated
+- Uncertain
+- Invalidated
+- Under Review
+
+This is important for strategy quality.
+
+---
+
+# 25. SCENARIO PLANNING
+
+Create scenario planning.
+
+Support:
+
+- Base Case
+- Conservative
+- Aggressive
+- Best Case
+- Worst Case
+- Custom Scenario
+
+Each scenario can contain:
+
+- assumptions
+- expected demand
+- expected customers
+- expected revenue
+- cost assumptions
+- staffing assumptions
+- partner assumptions
+- geographic assumptions
+- investment assumptions
+- operational capacity
+
+Allow users to compare scenarios.
+
+Do not automatically change official Finance records from a scenario.
+
+Scenario values are planning values until formally approved and transferred to the relevant source-of-truth systems.
+
+---
+
+# 26. WHAT-IF ANALYSIS
+
+Allow controlled what-if analysis.
+
+Examples:
+
+"What happens if customer growth is 20% lower?"
+
+"What happens if partner acquisition increases?"
+
+"What happens if a strategic project is delayed?"
+
+"What happens if operating cost increases?"
+
+Show potential impact on:
+
+- objectives
+- KPIs
+- projects
+- resources
+- revenue
+- cost
+- customer growth
+- capacity
+- risks
+- strategic outcomes
+
+Clearly label modeled values as:
+
+**Scenario / Forecast / Actual**
+
+Never mix them.
+
+---
+
+# 27. ANNUAL / QUARTERLY PLANNING
+
+Create planning cycles.
+
+Example:
+
+### Annual Strategy Cycle
+
+1. Strategy review
+2. Market/business assessment
+3. Prior-year performance
+4. Lessons learned
+5. Strategic assumptions
+6. Strategic priorities
+7. Objectives
+8. Targets
+9. Initiatives
+10. Resource planning
+11. Budget coordination
+12. Approval
+13. Execution
+14. Quarterly reviews
+
+### Quarterly Cycle
+
+- performance review
+- variance analysis
+- objective review
+- initiative review
+- target review
+- risk review
+- resource review
+- corrective action
+- next-quarter planning
+
+---
+
+# 28. STRATEGY REVIEW MEETINGS
+
+Create structured strategy reviews.
+
+Support:
+
+- agenda
+- participants
+- pre-read
+- performance snapshot
+- KPI review
+- objective review
+- initiative review
+- risks
+- decisions
+- actions
+- owners
+- deadlines
+- follow-up
+
+Do not create a separate meeting system if the existing Communications/Meetings system can be reused.
+
+Strategy Review should reference existing meeting records.
+
+---
+
+# 29. MONTHLY BUSINESS REVIEW
+
+Create a structured Monthly Business Review workspace.
+
+Include:
+
+- business performance
+- financial performance
+- customer performance
+- sales
+- marketing
+- operations
+- quality
+- people
+- partners
+- projects
+- risks
+- strategic initiatives
+- target variance
+- corrective actions
+
+Allow executives to move from summary → problem → underlying metric → source record.
+
+---
+
+# 30. QUARTERLY BUSINESS REVIEW
+
+Create a QBR framework.
+
+Include:
+
+- quarter performance
+- strategic objectives
+- OKRs
+- KPI performance
+- initiatives
+- projects
+- risks
+- financial performance
+- customer performance
+- operational performance
+- major wins
+- failures
+- lessons learned
+- decisions
+- next-quarter priorities
+
+Generate a structured QBR report.
+
+---
+
+# 31. PERFORMANCE REVIEWS
+
+Create organizational performance reviews.
+
+These are NOT necessarily employee HR performance reviews.
+
+This module should support:
+
+- organization performance review
+- business unit review
+- department review
+- team review
+- initiative review
+- project strategic review
+- objective review
+- KPI review
+
+Employee performance reviews remain governed by HR unless the organization intentionally integrates the records.
+
+---
+
+# 32. PERFORMANCE COMMENTARY
+
+Every major performance result should support commentary.
+
+Examples:
+
+- What happened?
+- Why did it happen?
+- What changed?
+- What caused the variance?
+- What action is being taken?
+- Who owns the action?
+- When should improvement happen?
+- What evidence supports the explanation?
+
+This prevents the system from becoming a collection of unexplained numbers.
+
+---
+
+# 33. ROOT-CAUSE / VARIANCE ANALYSIS
+
+For underperformance, provide:
+
+**Metric → Variance → Contributing Factors → Root Cause → Action → Owner → Deadline → Expected Recovery**
+
+Examples:
+
+Revenue below target
+
+↓
+
+Customer acquisition below target
+
+↓
+
+Marketing conversion below target
+
+↓
+
+Campaign performance issue
+
+↓
+
+Corrective action
+
+↓
+
+Expected recovery
+
+This should link to actual source systems rather than creating fake causes.
+
+---
+
+# 34. CORRECTIVE ACTIONS
+
+Create Strategic Corrective Actions.
+
+Each action:
+
+- action ID
+- problem
+- root cause
+- owner
+- priority
+- deadline
+- expected outcome
+- linked KPI
+- linked objective
+- linked initiative
+- status
+- evidence
+- completion date
+- effectiveness review
+
+Statuses:
+
+- Open
+- Assigned
+- In Progress
+- Blocked
+- Completed
+- Effectiveness Review
+- Verified
+- Closed
+
+Completing an action does not automatically mean the performance issue is resolved.
+
+---
+
+# 35. BENEFITS REALIZATION
+
+Create Benefits Management.
+
+For each initiative/project:
+
+- expected benefit
+- benefit type
+- baseline
+- target
+- expected realization date
+- actual realization
+- owner
+- measurement method
+- evidence
+- status
+
+Benefit types:
+
+- revenue
+- cost reduction
+- productivity
+- customer growth
+- retention
+- quality
+- risk reduction
+- capacity
+- time savings
+- strategic positioning
+- market expansion
+
+This is critical because completing a project does not necessarily mean the strategic benefit was achieved.
+
+---
+
+# 36. STRATEGIC PORTFOLIO MANAGEMENT
+
+Create a portfolio view of:
+
+- strategic priorities
+- initiatives
+- programs
+- projects
+- investment
+- expected benefits
+- actual benefits
+- risk
+- strategic contribution
+- resource demand
+
+Support portfolio decisions:
+
+- Continue
+- Accelerate
+- Reduce
+- Pause
+- Stop
+- Reprioritize
+- Merge
+- Re-scope
+
+Any high-impact decision should use the centralized approval engine where required.
+
+---
+
+# 37. RESOURCE / CAPACITY ALIGNMENT
+
+Show whether strategic priorities have sufficient:
+
+- people
+- budget
+- technology
+- locations
+- partners
+- operational capacity
+- project capacity
+
+Identify:
+
+- overallocated teams
+- underfunded initiatives
+- critical skill shortages
+- bottlenecks
+- strategic priorities without resources
+
+HR owns employee data.
+
+Finance owns official financial data.
+
+Projects owns detailed project resource allocation.
+
+Strategy & Performance provides strategic-level resource alignment.
+
+---
+
+# 38. PERFORMANCE HEATMAP
+
+Create a visual performance heatmap.
+
+Dimensions may include:
+
+- business unit
+- region
+- branch
+- department
+- objective
+- KPI
+- initiative
+- project
+
+Show:
+
+- on track
+- at risk
+- off track
+- achieved
+- blocked
+
+Allow drill-down.
+
+Do not expose data outside the user's permission scope.
+
+---
+
+# 39. STRATEGIC PRIORITY MATRIX
+
+Create a strategic priority matrix using configurable dimensions such as:
+
+- strategic impact
+- urgency
+- investment
+- complexity
+- risk
+- expected benefit
+- confidence
+
+This should support prioritization.
+
+Do not automatically approve or reject initiatives based solely on AI or scoring.
+
+---
+
+# 40. PERFORMANCE ANALYTICS
+
+Provide:
+
+- target achievement
+- variance
+- trend
+- growth rate
+- historical comparison
+- forecast
+- objective health
+- OKR completion
+- initiative completion
+- project contribution
+- benefit realization
+- strategic risk exposure
+- resource alignment
+- portfolio performance
+
+Support:
+
+- daily
+- weekly
+- monthly
+- quarterly
+- annual
+- custom periods
+
+---
+
+# 41. EXECUTIVE SCORECARD
+
+Create an executive scorecard containing:
+
+### Financial
+- revenue
+- margin
+- cost
+- cash
+- profitability
+
+### Customer
+- customer growth
+- retention
+- churn
+- satisfaction
+- customer value
+
+### Market
+- partner growth
+- market expansion
+- service adoption
+
+### Operations
+- productivity
+- SLA
+- quality
+- capacity
+
+### People
+- workforce
+- retention
+- hiring
+- capability
+
+### Strategic Execution
+- objective health
+- OKR health
+- initiative health
+- project health
+- benefit realization
+
+### Risk
+- strategic risk
+- compliance exposure
+- security exposure
+
+Every metric must identify:
+
+- actual
+- target
+- variance
+- trend
+- source
+- freshness
+
+---
+
+# 42. STRATEGY MAP
+
+Create a visual strategy map.
+
+Support:
+
+- strategic themes
+- objectives
+- relationships
+- dependencies
+- initiatives
+- expected outcomes
+
+Allow users to understand how individual execution contributes to organizational strategy.
+
+---
+
+# 43. STRATEGIC DECISIONS
+
+Create a Strategic Decision Log.
+
+Each decision should include:
+
+- decision ID
+- topic
+- decision
+- context
+- alternatives
+- rationale
+- expected outcome
+- owner
+- decision authority
+- date
+- linked objective
+- linked initiative
+- linked risk
+- evidence
+- review date
+
+Support decision status:
+
+- Proposed
+- Under Review
+- Approved
+- Rejected
+- Deferred
+- Implemented
+- Reviewed
+
+---
+
+# 44. STRATEGIC CHANGE MANAGEMENT
+
+Strategy changes must be controlled.
+
+If a user changes:
+
+- strategic priority
+- objective
+- target
+- KPI
+- initiative
+- strategic timeline
+- major assumption
+
+show potential downstream impact.
+
+Example:
+
+Changing an objective target may affect:
+
+- OKRs
+- initiatives
+- projects
+- budgets
+- resource plans
+- KPIs
+- reports
+
+Require confirmation and appropriate approval.
+
+Maintain complete change history.
+
+---
+
+# 45. AI STRATEGY ASSISTANT
+
+Build AI assistance into Strategy & Performance.
+
+AI may:
+
+- summarize strategy
+- summarize performance
+- identify trends
+- explain variance using available evidence
+- identify objectives at risk
+- identify dependencies
+- identify underperforming initiatives
+- suggest corrective actions
+- suggest strategic questions
+- compare scenarios
+- identify conflicting goals
+- identify orphan initiatives
+- detect duplicate objectives
+- summarize QBRs
+- draft strategy-review reports
+- generate executive briefings
+- identify potential resource bottlenecks
+- analyze benefit realization
+- suggest areas for investigation
+- generate "what changed?" summaries
+
+But AI MUST NOT independently:
+
+- approve strategy
+- approve budgets
+- change objectives
+- change targets
+- change financial records
+- approve projects
+- change permissions
+- change employee records
+- modify official KPIs
+- override risk controls
+- approve strategic decisions
+- hide poor performance
+- manipulate performance scores
+- fabricate explanations
+- invent business results
+
+Clearly label AI-generated content.
+
+AI recommendation ≠ approval.
+
+---
+
+# 46. AI PERFORMANCE BRIEFING
+
+Provide:
+
+### "Executive Brief"
+
+- What is going well?
+- What is underperforming?
+- What changed?
+- Why does it matter?
+- What is at risk?
+- What needs attention?
+- What decisions are pending?
+- What actions are overdue?
+- What should executives investigate?
+
+Every important statement should link back to underlying evidence where possible.
+
+---
+
+# 47. APPROVALS
+
+Use the existing centralized approval engine.
+
+Approval examples:
+
+- strategy approval
+- annual plan approval
+- strategic priority changes
+- major objective changes
+- target changes
+- major initiative approval
+- portfolio changes
+- strategic investment requests
+- major resource reallocations
+- strategic plan revision
+
+Approval authority must be based on:
+
+- organization
+- role
+- scope
+- amount
+- risk
+- business unit
+- decision type
+
+Do not hard-code one approval hierarchy.
+
+---
+
+# 48. PERMISSIONS
+
+Enforce:
+
+**Module → Resource → Action → Scope**
+
+Actions:
+
+- View
+- Create
+- Edit
+- Delete
+- Approve
+- Reject
+- Publish
+- Review
+- Export
+- Configure
+- Assign
+- Close
+- Reopen
+
+Scopes:
+
+- Organization
+- Business Unit
+- Region
+- State
+- City
+- Branch
+- Department
+- Team
+- Own Records
+
+Strategic information may be highly confidential.
+
+Restrict:
+
+- executive strategy
+- strategic investments
+- confidential targets
+- sensitive performance
+- executive commentary
+- strategic decisions
+- acquisition/expansion plans
+- competitive information
+
+Test access through:
+
+- UI
+- direct URL
+- API
+- search
+- notifications
+- exports
+- saved reports
+- AI
+- dashboards
+- drill-down
+
+---
+
+# 49. SEGREGATION OF DUTIES
+
+Support separation between:
+
+- strategy creator
+- strategy reviewer
+- strategy approver
+- performance data owner
+- performance reviewer
+- initiative owner
+- finance approver
+- project owner
+- executive approver
+
+A user should not automatically receive all powers simply because they are an administrator.
+
+---
+
+# 50. AUDIT
+
+Every material change must be auditable.
+
+Track:
+
+- who
+- what
+- previous value
+- new value
+- timestamp
+- organization
+- reason
+- approval
+- source
+- IP/device where supported
+
+Audit:
+
+- strategy changes
+- objective changes
+- target changes
+- KPI linkage changes
+- OKR changes
+- initiative changes
+- status changes
+- performance overrides
+- comments
+- approvals
+- rejections
+- exports
+- AI-assisted actions
+- configuration changes
+
+Never silently delete historical strategic records.
+
+---
+
+# 51. NOTIFICATIONS
+
+Integrate with the existing notification system.
+
+Notify about:
+
+- target approaching
+- target missed
+- objective at risk
+- initiative delayed
+- strategic dependency blocked
+- review due
+- corrective action overdue
+- approval pending
+- strategic decision pending
+- performance significantly changed
+- data freshness problem
+- benefit realization review due
+
+Avoid notification spam.
+
+Support:
+
+- in-app
+- email
+- push
+- configurable preferences
+
+---
+
+# 52. GLOBAL SEARCH
+
+Search:
+
+- strategies
+- priorities
+- objectives
+- OKRs
+- key results
+- KPIs
+- targets
+- initiatives
+- programs
+- strategic projects
+- reviews
+- decisions
+- actions
+- risks
+- assumptions
+- benefits
+
+Search results must respect permissions.
+
+---
+
+# 53. DOCUMENTS
+
+Integrate with the central Documents & Knowledge system.
+
+Documents may include:
+
+- strategy documents
+- annual plans
+- business plans
+- strategy presentations
+- review packs
+- meeting documents
+- supporting analysis
+- decision papers
+- evidence
+
+Do not create a second document-storage architecture.
+
+---
+
+# 54. INTEGRATIONS
+
+Integrate with:
+
+### Finance
+Financial performance and approved financial data.
+
+### Analytics & BI
+Certified KPIs, metrics, dashboards, trends and analytical models.
+
+### Projects & Work Management
+Strategic initiatives and project execution.
+
+### HR
+Workforce and organizational information.
+
+### Sales & Commerce
+Sales/commercial performance.
+
+### CRM
+Customer performance.
+
+### Marketing
+Marketing performance.
+
+### Operations
+Operational performance.
+
+### Inventory
+Inventory performance.
+
+### Supply Chain
+Supply-chain performance.
+
+### Partners & Suppliers
+Partner network performance.
+
+### Quality
+Quality performance.
+
+### Risk / Compliance / Security
+Strategic risks and controls.
+
+### Locations & Branches
+Geographic/branch performance.
+
+### Legal & Contracts
+Strategic contracts and obligations where relevant.
+
+### Audit
+Audit findings affecting strategic objectives.
+
+### Administration
+Global configuration and governance.
+
+---
+
+# 55. PERFORMANCE DATA FRESHNESS
+
+Every connected metric should indicate:
+
+- source
+- last updated
+- refresh frequency
+- data status
+- data quality
+- stale indicator
+
+Do not present stale data as current.
+
+If source data is unavailable, clearly show:
+
+**Data unavailable / stale / pending refresh**
+
+Do not invent values.
+
+---
+
+# 56. STRATEGIC PERFORMANCE OVERRIDES
+
+If manual performance adjustments are allowed:
+
+Require:
+
+- authorized role
+- reason
+- evidence
+- timestamp
+- previous value
+- new value
+- approval where required
+
+Never allow silent manipulation of official performance results.
+
+---
+
+# 57. VERSION CONTROL
+
+Version:
+
+- strategy
+- strategic priorities
+- objectives
+- targets
+- OKRs
+- scorecards
+- strategic plans
+- strategic assumptions
+- performance frameworks
+
+Maintain historical versions.
+
+Allow users to compare:
+
+**Previous Strategy vs Current Strategy**
+
+and
+
+**Previous Target vs Current Target**
+
+---
+
+# 58. STRATEGIC ARCHIVE
+
+Archived strategy records must remain searchable for authorized users.
+
+Do not delete historical strategy simply because a strategy cycle ended.
+
+Support:
+
+- active
+- historical
+- archived
+- superseded
+
+---
+
+# 59. DATA MODEL
+
+Design proper relationships rather than isolated pages.
+
+Core entities may include:
+
+- Strategy
+- StrategyVersion
+- StrategicTheme
+- StrategicPriority
+- StrategicObjective
+- Goal
+- OKR
+- KeyResult
+- KPIReference
+- Target
+- Scorecard
+- StrategicInitiative
+- StrategicProgram
+- StrategicDependency
+- StrategicRiskReference
+- StrategicAssumption
+- StrategicAction
+- PerformanceReview
+- StrategyReview
+- StrategicDecision
+- Scenario
+- ScenarioAssumption
+- Benefit
+- BenefitRealization
+- StrategyChange
+- PerformanceCommentary
+
+Reuse existing IDs and entities wherever possible.
+
+Every major object should have:
+
+- unique ID
+- organization ID
+- owner
+- status
+- created timestamp
+- updated timestamp
+- created by
+- updated by
+- effective date
+- version where relevant
+
+---
+
+# 60. MULTI-ORGANIZATION SUPPORT
+
+If Click supports multiple organizations/business entities:
+
+Every strategic object must respect organization boundaries.
+
+Support:
+
+- organization strategy
+- business-unit strategy
+- regional strategy
+- branch strategy
+- department strategy
+
+Do not leak strategic information between organizations.
+
+---
+
+# 61. CLICK-SPECIFIC STRATEGY
+
+Because Click is a platform/ecosystem, support strategy across:
+
+- Customer App
+- Partner App
+- Business OS
+- marketplace
+- services
+- food
+- ride
+- parcel
+- travel
+- hotels
+- shows
+- pharmacy
+- shopping
+- other future business categories
+
+However, do not hard-code today's categories into the architecture.
+
+Use configurable business units, services, categories, and strategic dimensions.
+
+Click may act as:
+
+- marketplace
+- mediator
+- technology platform
+- commission-based platform
+- service operator
+- Click-owned business
+- other approved commercial model
+
+Strategy & Performance must allow these business models to be represented without assuming Click owns every transaction or service.
+
+---
+
+# 62. STRATEGIC PERFORMANCE FOR CLICK
+
+Support ecosystem-level strategic metrics such as:
+
+- total transaction value
+- Click revenue
+- partner earnings
+- commission
+- platform fees
+- customer growth
+- active customers
+- partner growth
+- active partners
+- service adoption
+- order/service volume
+- repeat usage
+- retention
+- geographic expansion
+- operational reliability
+- quality
+- customer satisfaction
+- contribution by business category
+
+Important:
+
+Do NOT treat:
+
+**Transaction Value = Click Revenue**
+
+unless the relevant commercial/accounting model explicitly says so.
+
+Finance remains the accounting source of truth.
+
+---
+
+# 63. PORTFOLIO DECISION FRAMEWORK
+
+Provide a structured portfolio decision screen.
+
+For every major strategic initiative show:
+
+- strategic alignment
+- expected benefit
+- actual benefit
+- cost
+- resource demand
+- risk
+- dependency
+- confidence
+- timeline
+- performance
+- customer impact
+- financial impact
+- operational impact
+
+Recommended actions:
+
+- Accelerate
+- Continue
+- Monitor
+- Re-scope
+- Pause
+- Stop
+- Replace
+- Merge
+
+These are recommendations until authorized.
+
+---
+
+# 64. STRATEGIC HEALTH SCORE
+
+Create a configurable strategic health model.
+
+Possible dimensions:
+
+- objective performance
+- target achievement
+- initiative health
+- project health
+- financial alignment
+- resource availability
+- strategic risk
+- dependency health
+- benefit realization
+- confidence
+
+Do not create a misleading single score without explaining its components.
+
+Always allow users to drill into why the score exists.
+
+---
+
+# 65. PERFORMANCE REVIEW WORKFLOW
+
+Use:
+
+**Prepare → Collect Data → Review → Explain Variance → Identify Risks → Define Actions → Approve Decisions → Execute → Recheck → Close**
+
+Do not allow a review to be marked complete if required evidence or approvals are missing.
+
+---
+
+# 66. STRATEGY CYCLE WORKFLOW
+
+Implement:
+
+**Assess → Analyze → Define Direction → Set Priorities → Define Objectives → Set Targets → Define Initiatives → Allocate Resources → Approve → Execute → Monitor → Review → Correct → Learn → Update Strategy**
+
+This should become the core operating rhythm.
+
+---
+
+# 67. AUTOMATION
+
+Use existing workflow/automation infrastructure.
+
+Possible automations:
+
+- quarterly review reminders
+- target deadline reminders
+- objective health recalculation
+- initiative risk alerts
+- overdue action escalation
+- benefit realization reminders
+- stale KPI warnings
+- performance report generation
+- strategy review preparation
+- recurring review creation
+- notification escalation
+
+Do not create a second automation engine.
+
+---
+
+# 68. RESPONSIVE DESIGN
+
+The module must work across:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+Complex strategy maps and analytics should remain usable on smaller screens through:
+
+- responsive tables
+- horizontal scrolling where appropriate
+- collapsible sections
+- drill-down views
+- mobile-friendly cards
+
+---
+
+# 69. UI / UX
+
+Use the existing Click Business OS design system.
+
+The interface should feel:
+
+- enterprise-grade
+- clean
+- professional
+- information-dense but readable
+- executive-friendly
+- action-oriented
+
+Avoid:
+
+- excessive decoration
+- meaningless charts
+- giant cards everywhere
+- duplicate information
+- unnecessary pages
+- fake dashboards
+- excessive animations
+
+Prioritize decision-making.
+
+---
+
+# 70. REQUIRED STATES
+
+Every page must handle:
+
+### Loading
+Use proper skeleton/loading states.
+
+### Empty
+Explain what is missing and provide a useful action.
+
+### Error
+Show actionable errors.
+
+### No Permission
+Clearly explain restricted access without exposing sensitive data.
+
+### Stale Data
+Clearly indicate stale or unavailable source data.
+
+### Offline / Poor Connectivity
+Where applicable, preserve safe local state and prevent duplicate submissions.
+
+---
+
+# 71. PERFORMANCE
+
+Optimize:
+
+- dashboard loading
+- large strategy maps
+- large OKR lists
+- performance tables
+- historical data
+- filters
+- search
+- reports
+- exports
+- drill-downs
+
+Use:
+
+- pagination
+- lazy loading
+- caching
+- server-side filtering
+- indexed queries
+- aggregation
+- efficient APIs
+
+Do not load the entire enterprise strategy dataset into the browser.
+
+---
+
+# 72. SECURITY
+
+Implement:
+
+- server-side authorization
+- role-based access
+- scope-based access
+- field-level restrictions where required
+- tenant isolation
+- secure APIs
+- audit logging
+- export controls
+- session security
+- rate limiting
+- input validation
+- output encoding
+- protection against unauthorized direct API access
+
+Never trust frontend permission checks alone.
+
+---
+
+# 73. TESTING
+
+Create tests for:
+
+### Strategy
+- strategy creation
+- versioning
+- approval
+- archival
+- access control
+
+### Goals
+- goal creation
+- alignment
+- cascading
+- conflict detection
+
+### OKRs
+- objective
+- key result
+- progress
+- target direction
+- review
+
+### Initiatives
+- creation
+- approval
+- project linkage
+- dependency
+- risk
+
+### Performance
+- actual vs target
+- variance
+- stale data
+- manual override
+- audit
+
+### Portfolio
+- scoring
+- filtering
+- recommendations
+
+### Security
+Test unauthorized access through:
+
+- UI
+- URL
+- API
+- search
+- exports
+- notifications
+- AI
+- dashboards
+
+### Regression
+Ensure existing Business OS modules still work.
+
+---
+
+# 74. SEED / DEMO DATA
+
+Create realistic seed data for development/testing.
+
+Include:
+
+- multiple organizations
+- strategic plans
+- strategic priorities
+- objectives
+- OKRs
+- key results
+- KPIs
+- targets
+- initiatives
+- programs
+- projects
+- risks
+- dependencies
+- assumptions
+- corrective actions
+- benefits
+- strategy reviews
+- decisions
+
+Use realistic relationships.
+
+Do not use random disconnected records.
+
+---
+
+# 75. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- strategy can be defined
+- strategy can be versioned
+- priorities can be created
+- objectives can be created
+- goals can cascade
+- OKRs can be managed
+- key results can be measured
+- targets can be tracked
+- KPIs can be referenced from Analytics
+- initiatives can be created
+- initiatives can connect to projects
+- dependencies can be tracked
+- strategic risks can be referenced
+- scenarios can be modeled
+- performance can be reviewed
+- variance can be explained
+- corrective actions can be tracked
+- benefits can be measured
+- strategy reviews can be conducted
+- decisions can be recorded
+- portfolio decisions can be supported
+- executive scorecards work
+- permissions work
+- approvals work
+- audit works
+- notifications work
+- search works
+- AI respects permissions and approval boundaries
+- historical records remain traceable
+- multi-organization isolation works
+- responsive design works
+- loading/empty/error states work
+- existing modules are not broken
+
+---
+
+# 76. FINAL SOURCE-OF-TRUTH RULE
+
+Implement this clearly throughout the UI, API, database relationships, documentation and code:
+
+**Strategy & Performance owns strategic direction, objectives, goals, OKRs, targets, strategic initiatives, performance governance, strategic reviews, strategic decisions and benefits realization.**
+
+It does NOT replace:
+
+- Finance
+- HR
+- Analytics & BI
+- Projects
+- Operations
+- Sales & Commerce
+- CRM
+- Marketing
+- Inventory
+- Supply Chain
+- Partners & Suppliers
+- Risk & Compliance
+- Quality
+- Legal
+- Audit
+
+It is the layer that connects those systems into a coherent strategic execution model.
+
+---
+
+# 77. FINAL BUSINESS RULES
+
+Enforce these rules:
+
+1. Strategy ≠ dashboard.
+2. KPI definition belongs to the governed analytics system where applicable.
+3. Actual operational records remain in their source systems.
+4. Strategy references source data instead of duplicating it.
+5. Goal ≠ KPI.
+6. KPI ≠ objective.
+7. Objective ≠ initiative.
+8. Initiative ≠ project.
+9. Project execution remains in Projects & Work Management.
+10. Employee performance records remain governed by HR.
+11. Financial accounting remains governed by Finance.
+12. Scenario values are not actual values.
+13. Forecast values are not actual values.
+14. AI recommendation ≠ approval.
+15. Completing a project ≠ realizing the strategic benefit.
+16. Completing a corrective action ≠ resolving the underlying performance problem.
+17. Changing a strategic target must preserve history.
+18. Strategic performance must be explainable.
+19. Manual performance overrides must be auditable.
+20. Confidential strategy must be permission-controlled.
+21. Historical strategy must remain traceable.
+22. Strategic changes must show downstream impact where possible.
+23. No module may silently overwrite another module's source-of-truth data.
+24. No AI system may manipulate or hide poor performance.
+25. Click's transaction value must not automatically be classified as Click revenue.
+26. Partner earnings must not automatically be classified as Click revenue.
+27. Strategic recommendations must not automatically become approved business decisions.
+
+---
+
+# 78. FINAL STRATEGY & PERFORMANCE MODEL
+
+The completed module should represent:
+
+**VISION**
+
+↓
+
+**MISSION**
+
+↓
+
+**STRATEGIC THEMES**
+
+↓
+
+**STRATEGIC PRIORITIES**
+
+↓
+
+**STRATEGIC OBJECTIVES**
+
+↓
+
+**GOALS / OKRs**
+
+↓
+
+**KEY RESULTS / KPIs**
+
+↓
+
+**TARGETS**
+
+↓
+
+**STRATEGIC INITIATIVES**
+
+↓
+
+**PROGRAMS**
+
+↓
+
+**PROJECTS**
+
+↓
+
+**WORK / EXECUTION**
+
+↓
+
+**PERFORMANCE**
+
+↓
+
+**VARIANCE**
+
+↓
+
+**ROOT CAUSE**
+
+↓
+
+**CORRECTIVE ACTION**
+
+↓
+
+**BENEFIT REALIZATION**
+
+↓
+
+**STRATEGIC REVIEW**
+
+↓
+
+**DECISION**
+
+↓
+
+**LEARNING**
+
+↓
+
+**STRATEGY UPDATE**
+
+The goal is to make Strategy & Performance the **strategic operating layer of Click Business OS**, connecting leadership direction with measurable execution without duplicating the source-of-truth responsibilities of other Business OS modules.
+
+Build this as a **production-ready enterprise module**, not an MVP, prototype, static dashboard, or collection of disconnected pages.

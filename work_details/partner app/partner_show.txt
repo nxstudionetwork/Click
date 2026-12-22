@@ -1,0 +1,1304 @@
+# CLICK PARTNER APP — SHOW / CINEMA HALL MODE
+
+## ROLE
+
+You are building the **Show / Cinema Hall Partner Mode** inside the existing **Click Partner App**.
+
+This is NOT a separate standalone cinema app.
+
+It is one partner mode inside the Click Partner App, connected to:
+
+**Click Customer App ↔ Click Backend/API ↔ Click Partner App ↔ Click Business OS**
+
+The partner type/category is:
+
+**SHOW / CINEMA HALL**
+
+Use the existing Click Partner App architecture, authentication, backend, database, navigation, notifications, Buzz, Offers, Earnings, Support, and shared components wherever possible.
+
+Do NOT create duplicate systems when an existing shared system can be extended.
+
+---
+
+# 1. FIRST — INSPECT THE EXISTING PROJECT
+
+Before writing or changing code:
+
+1. Inspect the complete existing Partner App.
+2. Inspect authentication and Firebase OTP integration.
+3. Inspect partner-type selection.
+4. Inspect routing/navigation.
+5. Inspect backend/API structure.
+6. Inspect database models and relationships.
+7. Inspect existing Driver Mode.
+8. Inspect existing Restaurant Mode.
+9. Inspect shared Buzz.
+10. Inspect Offers.
+11. Inspect Earnings/Payments.
+12. Inspect Notifications.
+13. Inspect Support.
+14. Inspect Customer App integration.
+15. Inspect Business OS integration.
+16. Inspect reusable UI components.
+17. Inspect responsive behavior.
+18. Inspect existing API services and state management.
+
+Then determine what can be reused.
+
+### IMPORTANT
+
+Do NOT rebuild the whole application.
+
+Do NOT create duplicate APIs.
+
+Do NOT create duplicate authentication.
+
+Do NOT create duplicate notification systems.
+
+Do NOT create duplicate Buzz systems.
+
+Do NOT create duplicate earnings systems.
+
+Do NOT create duplicate offer systems.
+
+Extend the existing architecture properly.
+
+---
+
+# 2. PARTNER TYPE ISOLATION
+
+When the partner selects:
+
+**SHOW / CINEMA HALL**
+
+the Partner App must permanently understand that this account operates as a cinema/show partner.
+
+The experience must be different from:
+
+- Driver
+- Restaurant
+- Hotel
+- Travel
+- Parcel
+
+A cinema partner must NOT see irrelevant driver or restaurant controls.
+
+The backend must also enforce partner-type authorization.
+
+Do not rely only on frontend hiding.
+
+---
+
+# 3. CINEMA PARTNER ONBOARDING
+
+Create a professional cinema onboarding flow.
+
+Collect appropriate information such as:
+
+### Cinema Information
+
+- Cinema/Hall name
+- Business/brand name
+- Owner/business contact
+- Phone
+- Email
+- Address
+- City
+- State
+- PIN code
+- Location
+- Cinema description
+- Cinema logo
+- Cover image
+- Photos
+- Facilities
+
+### Business Details
+
+- Business registration information
+- Tax/GST information where applicable
+- Settlement information
+- Required verification documents
+
+### Cinema Configuration
+
+Allow the partner to configure:
+
+- Number of screens
+- Screen names
+- Screen types
+- Seating capacity
+- Seat categories
+- Ticket categories
+- Facilities
+- Parking information
+- Food/snacks availability
+- Accessibility facilities
+
+Do not assume every cinema has the same configuration.
+
+---
+
+# 4. VERIFICATION SYSTEM
+
+Use a proper partner verification lifecycle:
+
+**Draft → Submitted → Under Review → Verified / Rejected → Active**
+
+Show clearly:
+
+- What is verified
+- What is pending
+- Missing documents
+- Rejection reason
+- Required action
+
+Only verified/active cinemas should be allowed to publish bookable shows.
+
+---
+
+# 5. CINEMA HOME DASHBOARD
+
+The Cinema Home page should answer:
+
+> **What is happening at my cinema right now?**
+
+It should not simply be a collection of cards.
+
+Show important real-time information such as:
+
+### Today
+
+- Today's shows
+- Today's bookings
+- Tickets sold
+- Available seats
+- Revenue
+- Upcoming show
+- Currently running show
+- Next show
+- Cancelled shows
+- Pending actions
+
+### Quick Actions
+
+- Add Movie
+- Create Show
+- Manage Screens
+- Manage Seats
+- View Bookings
+- Create Offer
+- Create Buzz Post
+- View Earnings
+
+### Operational Alerts
+
+Examples:
+
+- Show starting soon
+- Low ticket availability
+- Screen unavailable
+- Booking issue
+- Pending cancellation/refund
+- Missing movie information
+- Expiring offer
+
+Prioritize urgent operational information.
+
+---
+
+# 6. MOVIE MANAGEMENT
+
+Create a proper movie/content management system.
+
+Partners should be able to manage movies that they are authorized to screen.
+
+Movie information can include:
+
+- Movie title
+- Poster
+- Banner
+- Description
+- Language
+- Genre
+- Duration
+- Certification
+- Release date
+- Cast
+- Director
+- Trailer URL
+- Movie status
+
+Do not allow random invalid production content.
+
+Where appropriate, movie information should be sourced from the Click backend/admin system or approved partner data.
+
+---
+
+# 7. SCREEN MANAGEMENT
+
+Cinema partners need a dedicated Screen Management area.
+
+Allow them to manage:
+
+- Screen name
+- Screen number
+- Screen type
+- Capacity
+- Seating layout
+- Seat categories
+- Facilities
+- Screen status
+
+Example:
+
+**Screen 1**
+- Standard
+- Premium
+- Recliner
+
+**Screen 2**
+- Standard
+- Premium
+
+The system must support different configurations per screen.
+
+---
+
+# 8. SEAT LAYOUT MANAGEMENT
+
+Create a proper seat configuration system.
+
+Allow the cinema to define:
+
+- Rows
+- Seat numbers
+- Seat categories
+- Premium seats
+- Recliners
+- Accessible seats
+- Blocked seats
+- Maintenance/unavailable seats
+
+The seat layout must be reusable when creating shows.
+
+Do not hard-code one seating arrangement.
+
+---
+
+# 9. SHOW CREATION
+
+This is one of the most important features.
+
+Allow partners to create shows using:
+
+**Movie + Screen + Date + Start Time + End Time + Pricing**
+
+Example:
+
+Movie:
+**Movie A**
+
+Screen:
+**Screen 2**
+
+Date:
+**15 November**
+
+Time:
+**7:30 PM**
+
+Duration:
+**2h 20m**
+
+Then configure ticket pricing.
+
+The system must automatically detect scheduling conflicts.
+
+Do not allow two shows to occupy the same screen at overlapping times.
+
+---
+
+# 10. SHOW SCHEDULE
+
+Create a powerful schedule/calendar.
+
+Views:
+
+- Today
+- Tomorrow
+- Week
+- Date selection
+
+Display:
+
+- Movie
+- Screen
+- Time
+- Status
+- Seats sold
+- Available seats
+- Revenue
+
+Use clear visual states:
+
+**Scheduled**
+**Selling**
+**Almost Full**
+**Full**
+**Running**
+**Completed**
+**Cancelled**
+
+---
+
+# 11. TICKET PRICING
+
+Allow flexible pricing.
+
+Examples:
+
+- Standard
+- Premium
+- Recliner
+- Couple
+- VIP
+
+Support:
+
+- Base ticket price
+- Taxes/fees where applicable
+- Different prices by seat category
+- Promotional pricing
+- Offers
+- Time/date-based pricing where supported
+
+Pricing must be calculated by the backend.
+
+Never trust frontend prices.
+
+---
+
+# 12. CUSTOMER BOOKING FLOW
+
+The Customer App should be able to:
+
+**Discover Cinema → Select Movie → Select Cinema → Select Date → Select Show → Select Seats → Apply Offer → Pay → Receive Booking Confirmation**
+
+The Partner App must receive the resulting booking in real time.
+
+Partner should see:
+
+- Booking ID
+- Customer information permitted by privacy rules
+- Movie
+- Screen
+- Show
+- Seats
+- Amount
+- Payment status
+- Booking status
+
+Do not expose unnecessary customer private information.
+
+---
+
+# 13. LIVE SEAT INVENTORY
+
+Seat availability must be synchronized between Customer App and Partner App.
+
+When a customer selects seats:
+
+- Temporarily hold seats
+- Prevent double booking
+- Confirm payment
+- Confirm booking
+- Release seats when the hold expires
+
+The backend must be authoritative.
+
+Two customers must never successfully purchase the same seat.
+
+Handle:
+
+- Payment failure
+- Timeout
+- Network failure
+- Duplicate requests
+- Booking retry
+
+properly.
+
+---
+
+# 14. BOOKING MANAGEMENT
+
+Create a dedicated **Bookings** page.
+
+Filters:
+
+- Today
+- Upcoming
+- Completed
+- Cancelled
+- Refunded
+- Failed
+
+Search by:
+
+- Booking ID
+- Customer
+- Movie
+- Show
+- Screen
+- Seat
+
+Booking details should show the complete lifecycle.
+
+---
+
+# 15. TICKET VALIDATION / ENTRY
+
+Add a proper ticket verification workflow.
+
+Cinema staff should be able to scan or enter a booking/ticket code.
+
+Example:
+
+**Scan QR → Validate → Show Booking Details → Confirm Entry**
+
+Prevent:
+
+- Duplicate entry
+- Expired ticket
+- Cancelled ticket
+- Refunded ticket
+- Wrong show
+
+Show a clear result:
+
+**VALID**
+or
+**INVALID**
+
+Record the entry timestamp.
+
+---
+
+# 16. SHOW OPERATIONS
+
+For each active show, provide an operational page.
+
+Display:
+
+- Movie
+- Screen
+- Start time
+- End time
+- Tickets sold
+- Available seats
+- Checked-in customers
+- Revenue
+- Booking status
+
+Show important actions:
+
+- View bookings
+- Validate tickets
+- Contact support
+- Manage show status
+
+Do not allow partners to arbitrarily manipulate completed bookings.
+
+---
+
+# 17. CANCELLATION / REFUND MANAGEMENT
+
+Create controlled cancellation workflows.
+
+Support:
+
+- Partner cancellation
+- Customer cancellation where policy allows
+- Refund status
+- Failed refund
+- Partial refund where supported
+
+Always display:
+
+- Cancellation reason
+- Refund amount
+- Refund status
+- Timestamp
+
+Business rules must be enforced by backend.
+
+---
+
+# 18. CINEMA PROFILE
+
+Create a public cinema profile that customers can discover.
+
+Display:
+
+- Cinema name
+- Logo
+- Cover image
+- Location
+- Photos
+- Description
+- Screens
+- Facilities
+- Current movies
+- Upcoming shows
+- Offers
+- Buzz posts
+- Ratings/reviews where supported
+
+Customer should be able to go from this profile directly to:
+
+**Select Movie → Select Show → Book**
+
+---
+
+# 19. CLICK BUZZ FOR CINEMA PARTNERS
+
+Reuse the existing Click Buzz architecture.
+
+Cinema partners should be able to create posts such as:
+
+- New movie announcement
+- Upcoming release
+- Special screening
+- Weekend shows
+- New offers
+- Festival promotions
+- Food combos
+- Special events
+- Behind-the-scenes content
+- Cinema updates
+
+Support:
+
+- Image
+- Video
+- Text
+- Promotional content
+- Offer attachment
+
+Customers should be able to discover cinema partners through Buzz.
+
+But Buzz must remain connected to actual Click functionality.
+
+For example:
+
+**"Weekend special show" → View Show → Book Tickets**
+
+Do not make Buzz just a social feed with no business connection.
+
+---
+
+# 20. CINEMA OFFERS
+
+Create cinema-specific offers.
+
+Examples:
+
+- Weekend offer
+- First booking offer
+- Student offer
+- Couple offer
+- Food combo offer
+- Special screening offer
+- Festival offer
+- Promotional coupon
+
+Offer configuration should include:
+
+- Name
+- Code
+- Discount
+- Validity
+- Eligible shows
+- Eligible movies
+- Minimum booking value
+- Usage limits
+- Customer eligibility
+
+Validate offers on the backend.
+
+Do not allow expired or invalid offers to be applied.
+
+---
+
+# 21. FOOD & COMBOS
+
+If the cinema supports food/snacks, provide an optional cinema food system.
+
+Partners can manage:
+
+- Popcorn
+- Drinks
+- Snacks
+- Combos
+- Pricing
+- Availability
+
+Where supported by Click's Customer App, customers can add food/combos during booking.
+
+Do not force this feature on cinemas that do not offer it.
+
+---
+
+# 22. EARNINGS
+
+Create a dedicated cinema earnings area.
+
+Show:
+
+- Gross sales
+- Tickets sold
+- Food sales
+- Discounts
+- Refunds
+- Platform fees
+- Taxes/charges where applicable
+- Net settlement
+- Pending settlement
+- Completed settlement
+
+Include:
+
+- Daily
+- Weekly
+- Monthly
+- Custom date range
+
+Show transaction details and settlement history.
+
+---
+
+# 23. ANALYTICS
+
+Create useful cinema analytics.
+
+Examples:
+
+### Sales
+
+- Tickets sold
+- Revenue
+- Average booking value
+
+### Movie Performance
+
+- Best-performing movie
+- Weak-performing movie
+- Occupancy rate
+
+### Show Performance
+
+- Best show time
+- Lowest occupancy
+- Most popular screen
+
+### Customer Behavior
+
+- Repeat customers
+- Popular booking periods
+- Popular seat categories
+
+### Offers
+
+- Offer usage
+- Revenue generated
+- Conversion
+
+Do not create meaningless analytics just to fill the screen.
+
+---
+
+# 24. OCCUPANCY INSIGHTS
+
+Show cinema occupancy clearly.
+
+Example:
+
+**Screen 1 — 82% occupied**
+
+**Screen 2 — 46% occupied**
+
+**Screen 3 — 91% occupied**
+
+Use this to help partners make business decisions.
+
+Potential future support:
+
+- Recommend additional shows
+- Suggest better show timings
+- Identify low-demand slots
+- Recommend promotional campaigns
+
+AI recommendations must be based on actual available data.
+
+Never invent business insights from nonexistent data.
+
+---
+
+# 25. CUSTOMER REVIEWS
+
+If Click supports reviews, provide a cinema review area.
+
+Show:
+
+- Rating
+- Reviews
+- Recent feedback
+- Common complaints
+- Positive feedback
+
+Allow partners to respond professionally.
+
+Do not allow partners to manipulate or delete legitimate reviews without appropriate permissions.
+
+---
+
+# 26. CINEMA PROMOTIONS
+
+Create a promotional campaign area.
+
+Partners can promote:
+
+- New movies
+- Special screenings
+- Weekend shows
+- Discounts
+- Food combos
+- Events
+
+Campaigns should connect with:
+
+- Customer App
+- Buzz
+- Offers
+- Cinema profile
+- Notifications where permitted
+
+---
+
+# 27. NOTIFICATIONS
+
+Cinema partners should receive useful notifications.
+
+Examples:
+
+- New booking
+- Booking cancellation
+- Payment confirmation
+- Refund update
+- Show starting soon
+- Low occupancy
+- Offer expiring
+- Customer review
+- Support update
+- Verification update
+
+Do not spam partners with unnecessary notifications.
+
+---
+
+# 28. STAFF / ROLE SUPPORT
+
+Design the system so future staff accounts can be added.
+
+Potential roles:
+
+- Owner
+- Manager
+- Booking staff
+- Ticket validator
+- Finance
+- Marketing
+- Screen operator
+
+Permissions should be role-based.
+
+A ticket validation employee should not automatically have access to earnings or business settings.
+
+Build the architecture so this can scale later.
+
+---
+
+# 29. BUSINESS OS CONNECTION
+
+Everything important should be available to the Click Business OS.
+
+Business OS should be able to manage/monitor:
+
+- Cinema partners
+- Verification
+- Movies
+- Screens
+- Shows
+- Bookings
+- Customers
+- Offers
+- Buzz
+- Earnings
+- Settlements
+- Complaints
+- Performance
+- Reports
+
+The Partner App is for operating the cinema.
+
+The Business OS is for managing the overall Click business.
+
+Do not duplicate the same management responsibility unnecessarily.
+
+---
+
+# 30. CUSTOMER APP CONNECTION
+
+The entire system must connect properly to the Click Customer App.
+
+Customer discovers:
+
+**Cinema → Movie → Show → Seats → Booking**
+
+Partner manages:
+
+**Movie → Screen → Show → Booking → Entry**
+
+Business OS manages:
+
+**Partner → Operations → Business → Analytics → Platform**
+
+All three layers must use the same authoritative backend data.
+
+Do NOT create separate disconnected databases.
+
+---
+
+# 31. SEARCH & DISCOVERY
+
+Customers should be able to discover cinemas using:
+
+- Cinema name
+- Location
+- Movie
+- Language
+- Genre
+- Date
+- Show time
+
+Partner profile should appear correctly in Customer App discovery.
+
+Search results must use real backend data.
+
+---
+
+# 32. LOCATION
+
+Cinema location should support:
+
+- Address
+- Map coordinates
+- Distance
+- Directions
+
+Customer should be able to navigate to the cinema.
+
+Do not expose unnecessary private business information.
+
+---
+
+# 33. SUPPORT
+
+Create cinema-specific support options.
+
+Examples:
+
+- Booking issue
+- Payment issue
+- Show issue
+- Ticket validation issue
+- Refund issue
+- Technical issue
+- Account issue
+
+Connect to the existing Click Support system.
+
+Do not create a separate support backend.
+
+---
+
+# 34. SECURITY
+
+Implement proper authorization.
+
+A cinema partner must only access:
+
+- Their cinema
+- Their screens
+- Their shows
+- Their bookings
+- Their earnings
+- Their offers
+- Their Buzz content
+- Their business data
+
+They must never access another partner's private data.
+
+Enforce this at the backend/database/API level.
+
+Do not rely only on frontend route protection.
+
+---
+
+# 35. REAL-TIME BEHAVIOR
+
+Use real-time updates where appropriate.
+
+Examples:
+
+- New booking
+- Seat availability
+- Cancellation
+- Ticket validation
+- Show status
+- Payment status
+
+Do not refresh the entire application unnecessarily.
+
+Use efficient data synchronization.
+
+---
+
+# 36. ERROR & NETWORK HANDLING
+
+Every important action must handle:
+
+- Loading
+- Success
+- Empty state
+- Error
+- Retry
+- Offline/network failure
+- Duplicate action
+- Expired session
+
+Never leave the user with a broken screen or unexplained spinner.
+
+For booking-critical operations, backend confirmation is required.
+
+---
+
+# 37. UI / UX
+
+The Show Partner experience should feel like a professional cinema business operating system.
+
+Design direction:
+
+- Premium
+- Modern
+- Professional
+- Fast
+- Clean
+- Cinematic without becoming childish
+- Strong visual hierarchy
+- Useful dashboards
+- Clear status indicators
+- Smooth animations
+- Proper icons
+- Responsive layouts
+
+Use cinema-related visual language subtly.
+
+Do not make every screen black/red just because it is cinema.
+
+Keep Click's overall brand identity.
+
+Use real, relevant imagery where imagery is appropriate.
+
+Do not use random AI-generated images as production assets.
+
+---
+
+# 38. RESPONSIVE DESIGN
+
+Must work properly on:
+
+- Mobile
+- Tablet
+- Desktop
+
+Cinema operators may use phones for quick operations and larger screens for management.
+
+Do not simply stretch the mobile layout onto desktop.
+
+Create appropriate responsive layouts.
+
+---
+
+# 39. NAVIGATION
+
+Use a clean cinema-specific navigation structure.
+
+Recommended:
+
+**Home**
+**Shows**
+**Bookings**
+**Screens**
+**Buzz**
+**Earnings**
+**More**
+
+Inside More:
+
+- Movies
+- Offers
+- Cinema Profile
+- Food & Combos
+- Analytics
+- Reviews
+- Staff
+- Documents
+- Support
+- Settings
+
+If the existing Click Partner navigation system is different, extend it rather than replacing it unnecessarily.
+
+---
+
+# 40. AI FEATURES
+
+Because Click has a shared AI layer, prepare useful AI capabilities for cinema partners.
+
+Examples:
+
+### AI Business Assistant
+
+Partner can ask:
+
+> "Which movie performed best this week?"
+
+> "Which shows have the lowest occupancy?"
+
+> "How much did we earn yesterday?"
+
+> "Which offer generated the most bookings?"
+
+> "Which show timings should I promote?"
+
+AI must answer from actual authorized backend data.
+
+Never fabricate numbers.
+
+### AI Marketing Assistant
+
+Help generate:
+
+- Buzz post drafts
+- Promotional copy
+- Offer descriptions
+- Movie announcements
+
+Partner must review before publishing.
+
+---
+
+# 41. FUTURE-READY ARCHITECTURE
+
+Do not overbuild unavailable features now, but structure the system so future Click can support:
+
+- Multiple cinema branches
+- Multiple screens
+- Large cinema chains
+- Premium experiences
+- IMAX/large-format screens
+- Events
+- Live shows
+- Concerts
+- Theatre
+- Stand-up comedy
+- Special screenings
+- Private screenings
+- Food pre-ordering
+- Memberships
+- Loyalty
+- Subscription passes
+- Dynamic pricing
+- Corporate bookings
+
+The current implementation should not block these future capabilities.
+
+---
+
+# 42. DATA MODEL
+
+Use proper relationships rather than storing everything in one large object.
+
+Conceptually support entities such as:
+
+- Partner
+- Cinema
+- CinemaBranch
+- Screen
+- Seat
+- SeatCategory
+- Movie
+- Show
+- ShowSeatInventory
+- Booking
+- Ticket
+- TicketEntry
+- Offer
+- BuzzPost
+- FoodItem
+- FoodOrder
+- Settlement
+- Review
+- StaffMember
+- Notification
+
+Use the existing project's database conventions instead of blindly creating new models.
+
+---
+
+# 43. DO NOT USE FAKE PRODUCTION DATA
+
+Do not fill the production interface with fake cinema businesses, fake bookings, fake revenue, or fake customers.
+
+If development seed data is necessary:
+
+- clearly isolate it as development/test data
+- make it easy to remove
+- never treat it as real production data
+
+Production screens must correctly handle empty states.
+
+---
+
+# 44. TESTING
+
+Test the complete flow:
+
+### Partner
+
+Register/login → Select Show/Cinema Hall → Onboarding → Verification → Create Cinema → Configure Screen → Add Movie → Create Show → Publish → Manage Bookings → Validate Ticket → View Earnings.
+
+### Customer
+
+Discover Cinema → Select Movie → Select Show → Select Seats → Payment → Booking → Ticket → Entry.
+
+### Integration
+
+Customer booking must appear in Partner App.
+
+Seat availability must update correctly.
+
+Cancellation must update correctly.
+
+Refund status must synchronize.
+
+Buzz posts must appear in Customer App.
+
+Offers must work correctly.
+
+Business OS must receive the correct data.
+
+---
+
+# 45. IMPORTANT IMPLEMENTATION RULES
+
+Do not:
+
+- rebuild existing architecture
+- create duplicate APIs
+- create duplicate Firebase auth
+- create disconnected databases
+- hard-code production data
+- create fake analytics
+- expose private customer information
+- allow double booking
+- allow unauthorized partner access
+- use fake booking confirmation
+- use frontend-only security
+- create unrelated features just for visual appearance
+
+Do:
+
+- reuse shared Click systems
+- use Firebase OTP authentication already implemented
+- connect Firebase UID to the Click backend partner identity
+- use the Click backend as the business-data source of truth
+- maintain strict partner data isolation
+- make booking operations reliable
+- make seat inventory transactional
+- connect Customer App, Partner App and Business OS
+- maintain responsive design
+- handle loading/error/empty states
+- write maintainable production-quality code
+- test real workflows
+
+---
+
+# 46. DEFINITION OF DONE
+
+Do not consider this complete merely because the screens exist.
+
+It is complete only when:
+
+- Show/Cinema Hall partner mode works
+- onboarding works
+- verification works
+- cinema profile works
+- screens work
+- seat layouts work
+- movies work
+- shows work
+- scheduling conflicts are prevented
+- ticket pricing works
+- Customer App discovery works
+- seat inventory is synchronized
+- bookings work
+- ticket validation works
+- cancellations/refunds work
+- Buzz works
+- Offers work
+- earnings work
+- analytics work
+- notifications work
+- support works
+- Business OS integration works
+- authorization works
+- partner data isolation works
+- responsive layouts work
+- error/loading/empty states work
+- real backend data is used
+- no critical console/API/database errors remain.
+
+---
+
+# 47. FINAL IMPLEMENTATION REPORT
+
+After implementation, report:
+
+1. What you inspected.
+2. What existing systems you reused.
+3. What files/components you changed.
+4. What backend/API changes were made.
+5. What database changes were made.
+6. What pages were created.
+7. What Customer App integrations were created.
+8. What Business OS integrations were created.
+9. What security/authorization was added.
+10. What tests were performed.
+11. Any remaining issues.
+12. Exact commands required to run/test the application.
+
+Do not claim something is implemented if it is only visually mocked.
+
+Build the **complete functional Show / Cinema Hall Partner Mode**, not an MVP and not a collection of static pages.
