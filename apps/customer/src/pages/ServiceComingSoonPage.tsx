@@ -13,7 +13,7 @@ export function ServiceComingSoonPage({ serviceId }: { serviceId: string }) {
   const service = serviceById(serviceId)!;
   return (
     <div className="stack">
-      <PageHeader band title={service.name} subtitle={`${service.tagline}. Coming to Click soon.`} back={{ to: '/', label: 'Home' }}
+      <PageHeader band title={service.name} subtitle={`${service.tagline}. Coming to Click soon.`} back={{ to: '/', get label() { return tr('nav.home'); } }}
         actions={<span className="badge" style={{ background: 'rgb(255 255 255 / 20%)', color: '#fff' }}>{tr('s.not_live_yet')}</span>} />
       {service.upcoming && (
         <section className="card card--pad stack" style={{ gap: 'var(--s-3)' }}>

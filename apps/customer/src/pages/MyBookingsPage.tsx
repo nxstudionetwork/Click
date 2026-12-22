@@ -30,7 +30,7 @@ export function MyBookingsPage() {
       <div className="bk-chips" aria-label={tr('s.type')}>{KINDS.map(([k, l]) => <button key={k} type="button" aria-pressed={kind === k} className={kind === k ? 'is-on' : ''} onClick={() => set('kind', k)}>{l}</button>)}</div>
       {q.data && q.data.unavailable.length > 0 && <p className="bk-alert small">Some bookings ({q.data.unavailable.join(', ')}) couldn’t load right now. <button type="button" className="bk-link" onClick={() => q.refetch()}>{tr('s.retry')}</button></p>}
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={200} radius={18} /> : q.data.results.length === 0 ? (
-        <EmptyState icon="ticket" title={group === 'upcoming' ? 'Nothing coming up' : 'No bookings here yet'} message={tr('s.temples_attractions_journeys_stays_s')}
+        <EmptyState icon="ticket" title={group === 'upcoming' ? tr('s.p_nothing_coming_up') : tr('s.p_no_bookings_here_yet')} message={tr('s.temples_attractions_journeys_stays_s')}
           action={<Link to="/bookings" className="bk-btn">{tr('s.find_something_to_book')}</Link>} />
       ) : (
         <ul className="bk-resv">{q.data.results.map((r) => (
@@ -38,7 +38,7 @@ export function MyBookingsPage() {
             <span className="bk-resv__icon"><Icon name={KIND_ICON[r.kind]} size={18} /></span>
             <span><strong>{r.title}</strong><span className="small bk-muted">{r.kindLabel} · {r.subtitle}</span>
               <span className="small bk-muted">{r.when ? fmtDay(r.when, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : ''} · {r.reference}</span></span>
-            <span className="bk-resv__end"><span className="small">{r.statusLabel}</span>{r.amount != null && <strong className="small">{Number(r.amount) ? formatMoney(r.amount) : 'Free'}</strong>}</span>
+            <span className="bk-resv__end"><span className="small">{r.statusLabel}</span>{r.amount != null && <strong className="small">{Number(r.amount) ? formatMoney(r.amount) : tr('s.p_free')}</strong>}</span>
           </Link></li>
         ))}</ul>
       )}

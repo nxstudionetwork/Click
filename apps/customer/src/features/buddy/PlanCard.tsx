@@ -66,7 +66,7 @@ function Item({ it, act, busy }: { it: BuddyPlanItem; act: Act; busy: boolean })
         {locked && it.live && <Link to={it.live.path} className="bd-chip">Open {it.live.number} <Icon name="right" size={12} /></Link>}
         {it.state === 'checkout' && it.result.path && <button type="button" className="bd-chip bd-chip--primary" onClick={() => nav(it.result.path!)}>{tr('s.finish_in_checkout')} <Icon name="right" size={12} /></button>}
         {!locked && it.options.length > 1 && (
-          <button type="button" className="bd-chip" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? 'Hide options' : `${it.options.length} options`}</button>
+          <button type="button" className="bd-chip" aria-expanded={open} onClick={() => setOpen((v) => !v)}>{open ? tr('s.p_hide_options') : `${it.options.length} options`}</button>
         )}
         {!locked && o && <button type="button" className="bd-chip" disabled={busy} onClick={() => act('plan_include', { itemId: it.id, include: false }, `Leave out ${it.title}`)}>{tr('s.leave_out')}</button>}
         {o && !locked && <Link to={o.path} className="bd-link small">{tr('s.details')}</Link>}

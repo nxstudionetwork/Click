@@ -24,7 +24,7 @@ export function StoreCard({ store }: { store: Store }) {
         <div className="store-card__meta">
           {store.distanceKm != null && <span className="store-card__dist">{store.distanceKm < 1 ? `${Math.round(store.distanceKm * 1000)} m` : `${store.distanceKm.toFixed(1)} km`}</span>}
           <span className={store.distanceKm != null ? 'dot-sep' : undefined}>{etaLabel(store.deliveryTimeMin, store.deliveryTimeMax)}</span>
-          <span className="dot-sep">{Number(store.deliveryFee) ? `${formatMoney(store.deliveryFee, store.currency)} delivery` : 'Free delivery'}</span>
+          <span className="dot-sep">{Number(store.deliveryFee) ? `${formatMoney(store.deliveryFee, store.currency)} delivery` : tr('s.p_free_delivery')}</span>
           <span className="dot-sep">{priceLevelLabel(store.priceLevel)}</span>
         </div>
         <span className="muted small">{store.categories.map((c) => c.name).join(', ')}</span>

@@ -93,7 +93,7 @@ export function TravelJourneyPage() {
 
       {o.mode !== 'bus' && (
         <section className="tv-sec" aria-labelledby="tv-cls">
-          <h2 className="tv-h2" id="tv-cls">{o.mode === 'train' ? 'Class & availability' : 'Fare'}</h2>
+          <h2 className="tv-h2" id="tv-cls">{o.mode === 'train' ? tr('s.p_class_availability') : tr('s.fare')}</h2>
           <div className="tv-fares" role="radiogroup" aria-labelledby="tv-cls">
             {o.classes.map((c) => (
               <label key={c.code} className={`tv-fare${cls === c.code ? ' is-on' : ''}${c.bookable ? '' : ' is-off'}`}>
@@ -102,8 +102,8 @@ export function TravelJourneyPage() {
                 <strong className="tv-fare__price">{formatMoney(c.perPerson)}<span className="small tv-muted"> /person</span></strong>
                 <span className="small tv-muted">Fare {formatMoney(c.fare)}{Number(c.fees) ? ` + charges ${formatMoney(c.fees)}` : ''}{Number(c.tax) ? ` + GST ${formatMoney(c.tax)}` : ''}</span>
                 <ul className="tv-fare__rules small">
-                  <li>{c.refundable ? 'Refundable under the cancellation rules' : 'Non-refundable'}</li>
-                  {o.mode === 'flight' && <li>{c.changeFee == null ? 'Date change not allowed' : Number(c.changeFee) ? `Date change fee ${formatMoney(c.changeFee)} + fare difference` : 'Free date change (fare difference applies)'}</li>}
+                  <li>{c.refundable ? tr('s.p_refundable_under_the_cancellation_rules') : 'Non-refundable'}</li>
+                  {o.mode === 'flight' && <li>{c.changeFee == null ? tr('s.p_date_change_not_allowed') : Number(c.changeFee) ? `Date change fee ${formatMoney(c.changeFee)} + fare difference` : tr('s.p_free_date_change_fare_difference_applies')}</li>}
                   {c.meal && <li>{c.meal}</li>}
                   {o.mode === 'flight' && o.service.baggage && <li>Baggage: {o.service.baggage.cabin} cabin{o.service.baggage.checkIn ? ` · ${o.service.baggage.checkIn} check-in` : ''}</li>}
                   {c.infantFare && <li>Infant on lap {formatMoney(c.infantFare)}</li>}

@@ -9,11 +9,12 @@ import { evIcon, fmtDate } from '../features/events/parts';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 import { useDeliveryLocation } from '../location/LocationProvider';
+import { addressLabel } from '../location/addressLabel';
 
 const STEPS = ['Event', 'Date', 'Location', 'Guests', 'Budget', 'Services', 'Details', 'Review'] as const;
 const BUDGETS: { label: string; min: number | null; max: number | null }[] = [
-  { label: 'Under ₹25,000', min: null, max: 25000 }, { label: '₹25,000 – ₹75,000', min: 25000, max: 75000 }, { label: '₹75,000 – ₹2 lakh', min: 75000, max: 200000 },
-  { label: '₹2 – 5 lakh', min: 200000, max: 500000 }, { label: '₹5 – 15 lakh', min: 500000, max: 1500000 }, { label: 'Above ₹15 lakh', min: 1500000, max: null },
+  { get label() { return tr('s.k_under_rs25_000'); }, min: null, max: 25000 }, { label: '₹25,000 – ₹75,000', min: 25000, max: 75000 }, { label: '₹75,000 – ₹2 lakh', min: 75000, max: 200000 },
+  { label: '₹2 – 5 lakh', min: 200000, max: 500000 }, { label: '₹5 – 15 lakh', min: 500000, max: 1500000 }, { get label() { return tr('s.k_above_rs15_lakh'); }, min: 1500000, max: null },
 ];
 const MAX_PHOTOS = 6;
 
@@ -70,7 +71,7 @@ export function EventPlanFlowPage() {
   const upload = useMutation({
     mutationFn: (f: File) => api.eventHub.upload(f),
     onSuccess: (r) => setPhotos((ps) => [...ps, { id: r.id, thumb: r.thumb }]),
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t upload that photo.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_upload_that_photo'), 'error'),
   });
   const b = typeof budget === 'number' ? BUDGETS[budget]! : null;
   const submit = useMutation({
@@ -88,7 +89,7 @@ export function EventPlanFlowPage() {
       if (packageId) navigate(`/events/book?package=${packageId}&plan=${plan.id}`, { replace: true });
       else navigate(`/events/plans/${plan.id}${providerId ? '' : '?tab=teams'}`, { replace: true, state: { created: true } });
     },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save your plan.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save_your_plan'), 'error'),
   });
   const typeOptions = useMemo(() => {
     const all = reg?.eventTypes ?? [];
@@ -98,14 +99,14 @@ export function EventPlanFlowPage() {
 
   if (registry.isError) return <div className="ev-page"><ErrorState error={registry.error} onRetry={() => registry.refetch()} /></div>;
   if (!reg) return <div className="ev-page"><Skeleton height={420} radius={24} /></div>;
-  const cta = packageId ? 'Continue to booking' : providerId ? `Send request to ${provider.data?.name ?? 'this team'}` : 'Find Event Teams';
+  const cta = packageId ? tr('s.p_continue_to_booking') : providerId ? `Send request to ${provider.data?.name ?? 'this team'}` : tr('s.p_find_event_teams');
 
   return (
     <div className="ev-page ev-flow" data-theme="events" ref={top}>
-      <Link to={providerId ? `/events/providers/${providerId}` : '/events'} className="ev-back"><Icon name="back" size={18} /> {providerId ? 'Back' : 'Events'}</Link>
+      <Link to={providerId ? `/events/providers/${providerId}` : '/events'} className="ev-back"><Icon name="back" size={18} /> {providerId ? tr('common.back') : tr('s.events')}</Link>
       <header className="ev-flow__head">
         <span className="ev-kicker">Plan your event · step {step + 1} of {STEPS.length}</span>
-        <h1>{['What are you planning?', 'When is it?', 'Where is it?', 'How many guests?', 'What’s your budget?', 'What do you need?', 'Anything else?', 'Review your request'][step]}</h1>
+        <h1>{['What are you planning?', tr('s.p_when_is_it'), tr('s.p_where_is_it'), tr('s.p_how_many_guests'), tr('s.p_whats_your_budget'), tr('s.what_do_you_need'), tr('s.p_anything_else'), tr('s.p_review_your_request')][step]}</h1>
         {provider.data && <p className="small ev-muted">For {provider.data.name}</p>}
         <div className="ev-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label={tr('s.progress')}>
           {STEPS.map((s, i) => <span key={s} className={i <= step ? 'is-on' : ''} />)}
@@ -153,7 +154,7 @@ export function EventPlanFlowPage() {
             <div className="ev-addrs" role="radiogroup" aria-label={tr('s.location')}>
               {addresses.map((a) => (
                 <button key={a.id} type="button" role="radio" aria-checked={a.id === addressId} className={`ev-addr${a.id === addressId ? ' is-on' : ''}`} onClick={() => setAddressId(a.id)}>
-                  <Icon name="pin" size={16} /><span><strong>{a.label}</strong><span className="small ev-muted">{[a.line1, a.line2, a.city].filter(Boolean).join(', ')}</span></span>
+                  <Icon name="pin" size={16} /><span><strong>{addressLabel(a.label)}</strong><span className="small ev-muted">{[a.line1, a.line2, a.city].filter(Boolean).join(', ')}</span></span>
                 </button>
               ))}
             </div>
@@ -206,7 +207,7 @@ export function EventPlanFlowPage() {
               ))}
               {photos.length < MAX_PHOTOS && (
                 <button type="button" className="ev-thumb ev-thumb--add" onClick={() => fileRef.current?.click()} disabled={upload.isPending}>
-                  <Icon name="camera" size={20} /><span className="small">{upload.isPending ? 'Uploading…' : 'Add reference'}</span>
+                  <Icon name="camera" size={20} /><span className="small">{upload.isPending ? tr('s.p_uploading') : tr('s.p_add_reference')}</span>
                 </button>
               )}
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload.mutate(f); e.target.value = ''; }} />
@@ -220,10 +221,10 @@ export function EventPlanFlowPage() {
             <dt>{tr('s.date')}</dt><dd>{flexible ? `Flexible${dateNote ? ` · ${dateNote}` : ''}` : `${fmtDate(date)}${time ? `, ${time}` : ''}`}</dd>
             <dt>{tr('s.location')}</dt><dd>{addresses.find((a) => a.id === addressId)?.line1}</dd>
             <dt>{tr('s.guests')}</dt><dd>{guestN}</dd>
-            <dt>{tr('s.budget')}</dt><dd>{b ? b.label : 'Flexible'}</dd>
+            <dt>{tr('s.budget')}</dt><dd>{b ? b.label : tr('s.flexible')}</dd>
             <dt>{tr('s.services')}</dt><dd>{services.map((s) => reg.services.find((x) => x.slug === s)?.name).join(', ')}</dd>
             <dt>{tr('s.requirements')}</dt><dd>{requirements.trim() || '—'}</dd>
-            <dt>{tr('s.attachments')}</dt><dd>{photos.length ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : 'None'}</dd>
+            <dt>{tr('s.attachments')}</dt><dd>{photos.length ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : tr('s.none')}</dd>
           </dl>
         )}
       </section>
@@ -231,10 +232,10 @@ export function EventPlanFlowPage() {
       <div className="ev-flow__nav">
         {step > 0 && <Button variant="secondary" onClick={() => setStep(step - 1)}>{tr('common.back')}</Button>}
         {step < STEPS.length - 1
-          ? <Button disabled={!valid[step]} onClick={() => setStep(step + 1)}>{step === 4 && budget === null ? 'Skip' : 'Next'}</Button>
+          ? <Button disabled={!valid[step]} onClick={() => setStep(step + 1)}>{step === 4 && budget === null ? tr('s.p_skip') : tr('orders.next')}</Button>
           : <Button loading={submit.isPending} onClick={() => submit.mutate()}>{cta}</Button>}
       </div>
-      {step === 7 && <p className="small ev-muted">Nothing is booked or charged now. {providerId ? 'The team replies with a quote you can accept, change or decline.' : 'Next you’ll see teams and venues that can take this event.'}</p>}
+      {step === 7 && <p className="small ev-muted">Nothing is booked or charged now. {providerId ? tr('s.p_the_team_replies_with_a_quote') : tr('s.p_next_youll_see_teams_and_venues')}</p>}
       {step === 4 && b && <p className="small ev-muted">Teams will see {b.min ? formatMoney(String(b.min)) : 'up to'} {b.max ? `– ${formatMoney(String(b.max))}` : '+'}.</p>}
     </div>
   );

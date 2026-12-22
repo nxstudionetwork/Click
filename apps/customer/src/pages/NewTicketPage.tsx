@@ -77,28 +77,28 @@ export function NewTicketPage() {
         nav(`/help/tickets/${(e.details as { id: string }).id}`, { replace: true });
         return;
       }
-      setErr(e instanceof ApiError ? e.message : 'Couldn’t send. Check your connection and try again.');
+      setErr(e instanceof ApiError ? e.message : tr('s.p_couldnt_send_check_your_connection_and'));
     },
   });
 
   const pickFile = (f: File | null) => {
     setErr('');
     if (!f) return setFile(null);
-    if (!TYPES.includes(f.type)) return setErr('Attach a JPEG, PNG or WebP image, or a PDF.');
-    if (f.size > MAX) return setErr('Attachments can be up to 5 MB.');
+    if (!TYPES.includes(f.type)) return setErr(tr('s.p_attach_a_jpeg_png_or_webp'));
+    if (f.size > MAX) return setErr(tr('s.p_attachments_can_be_up_to_5'));
     setFile(f);
   };
   const submit = () => {
-    if (!category) return setErr('Choose what it’s about.');
-    if (!issue && !subject.trim()) return setErr('Choose an issue or add a subject.');
-    if (message.trim().length < 10) return setErr('Tell us a little more (at least 10 characters).');
+    if (!category) return setErr(tr('s.p_choose_what_its_about'));
+    if (!issue && !subject.trim()) return setErr(tr('s.p_choose_an_issue_or_add_a'));
+    if (message.trim().length < 10) return setErr(tr('s.p_tell_us_a_little_more_at'));
     setErr('');
     create.mutate();
   };
 
   return (
     <div className="mn-page">
-      <MoneyHead title={safety ? 'Report a safety problem' : 'Contact support'} back={safety ? '/safety' : '/help'} />
+      <MoneyHead title={safety ? tr('s.p_report_a_safety_problem') : tr('wal.contact')} back={safety ? '/safety' : '/help'} />
       {!home.data ? <Skeleton height={300} /> : (
         <form className="mn-form mn-card" onSubmit={(e) => { e.preventDefault(); submit(); }}>
           <fieldset className="mn-field"><legend>{tr('s.what_s_it_about')}</legend>
@@ -149,7 +149,7 @@ export function NewTicketPage() {
               <p className="small mn-warn">{tr('s.in_immediate_danger_call_112_first')}</p>
             </>
           )}
-          <Button type="submit" block loading={create.isPending}>{safety ? 'Send safety report' : 'Send request'}</Button>
+          <Button type="submit" block loading={create.isPending}>{safety ? tr('s.p_send_safety_report') : tr('s.send_request')}</Button>
           <p className="small mn-muted">{tr('s.never_share_otps_upi_pins_card_numbe')}</p>
         </form>
       )}

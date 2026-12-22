@@ -21,7 +21,7 @@ export function TravelBookingsPage() {
       <h1 className="tv-title">{tr('s.my_journeys')}</h1>
       <div className="tv-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={120} radius={18} /> : q.data.results.length === 0
-        ? <EmptyState icon="bus" title={tab === 'upcoming' ? 'No upcoming journeys' : tab === 'past' ? 'No completed journeys yet' : 'Nothing cancelled'} action={<Link className="tv-btn" to="/travel">{tr('s.plan_a_journey')}</Link>} />
+        ? <EmptyState icon="bus" title={tab === 'upcoming' ? tr('s.p_no_upcoming_journeys') : tab === 'past' ? tr('s.p_no_completed_journeys_yet') : tr('s.p_nothing_cancelled')} action={<Link className="tv-btn" to="/travel">{tr('s.plan_a_journey')}</Link>} />
         : <ul className="tv-mylist">{q.data.results.map((b) => (
           <li key={b.id}><Link to={`/travel/bookings/${b.id}`} className="tv-myrow">
             <Icon name={modeOf(b.mode).icon} size={20} />
@@ -46,9 +46,9 @@ export function TravelComparePage() {
   if (ids.length < 2) return <div className="tv-page"><EmptyState icon="compare" title={tr('s.pick_2_or_3_options_to_compare')} action={<Link className="tv-btn" to={back}>{tr('s.back_to_results')}</Link>} /></div>;
   if (qs.some((x) => x.isError)) return <div className="tv-page"><ErrorState error={qs.find((x) => x.isError)!.error} /></div>;
   if (rows.length < ids.length) return <div className="tv-page"><Skeleton height={300} radius={22} /></div>;
-  const low = (o: (typeof rows)[number]) => (o.lowest ? formatMoney(o.lowest) : 'Sold out');
+  const low = (o: (typeof rows)[number]) => (o.lowest ? formatMoney(o.lowest) : tr('s.sold_out'));
   const fields: [string, (o: (typeof rows)[number]) => string][] = [
-    [s.mode === 'flight' ? 'Airline' : s.mode === 'train' ? 'Train' : 'Operator', (o) => `${o.operator.name}${s.mode !== 'bus' ? ` ${o.service.number}` : ''}${s.mode === 'train' ? ` ${o.service.name}` : ''}`],
+    [s.mode === 'flight' ? tr('s.p_airline') : s.mode === 'train' ? tr('s.train') : tr('s.operator'), (o) => `${o.operator.name}${s.mode !== 'bus' ? ` ${o.service.number}` : ''}${s.mode === 'train' ? ` ${o.service.name}` : ''}`],
     ['Departure', (o) => `${fmtTime(o.departsAt)} · ${o.from.name}`], ['Arrival', (o) => `${fmtTime(o.arrivesAt)}${o.daysLater ? ` (+${o.daysLater})` : ''} · ${o.to.name}`],
     ['Duration', (o) => fmtDur(o.durationMinutes)],
     ...(s.mode === 'bus' ? [['Bus type', (o) => `${o.service.ac ? 'AC' : 'Non-AC'} ${o.service.busTypeLabel}`], ['Amenities', (o) => o.service.amenities.join(', ') || '—']] as [string, (o: (typeof rows)[number]) => string][] : []),

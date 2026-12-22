@@ -32,18 +32,18 @@ export function ProfileBadges({ summary }: { summary: UseQueryResult<ProfileSumm
     <div className="pbadges">
       <Badge to="/activity" theme="activity" icon="history" title={tr('s.activity')}
         value={summary.isPending ? <Skel /> : s ? plural(s.activity.total, 'item', 'items') : '—'}
-        hint={s && s.activity.total === 0 ? 'Nothing yet' : 'View all'} />
+        hint={s && s.activity.total === 0 ? tr('s.nothing_yet') : tr('s.p_view_all')} />
       <Badge to="/wishlist" theme="offers" icon="heart" title={tr('quick.wishlist')}
         value={summary.isPending ? <Skel /> : s ? plural(s.wishlist, 'saved', 'saved') : '—'}
-        hint={s && s.wishlist === 0 ? 'Save things you love' : 'Open'} />
+        hint={s && s.wishlist === 0 ? tr('s.p_save_things_you_love') : tr('s.p_open')} />
       <Badge to="/rewards" theme="rewards" icon="star" title={tr('quick.rewards')}
         value={summary.isPending ? <Skel /> : s ? `${s.rewardsBalance.toLocaleString('en-IN')} pts` : '—'}
-        hint={s && s.rewardsBalance === 0 ? 'Start earning' : 'View rewards'} />
+        hint={s && s.rewardsBalance === 0 ? tr('s.p_start_earning') : tr('s.rail_view_rewards')} />
       <div className="pbadge-wrap">
         <Badge to="/wallet" theme="wallet" icon="wallet" title={tr('notif.g.wallet')}
           value={reveal ? (wallet.isPending ? <Skel /> : wallet.data ? formatMoney(wallet.data.balance, wallet.data.currency) : '—') : '₹ ••••'}
           hint={tr('s.open_wallet')} />
-        <button type="button" className="pbadge__reveal" aria-pressed={reveal} aria-label={reveal ? 'Hide wallet balance' : 'Show wallet balance'} onClick={() => setReveal((v) => !v)}>
+        <button type="button" className="pbadge__reveal" aria-pressed={reveal} aria-label={reveal ? tr('s.rail_hide_balance') : tr('s.rail_show_balance')} onClick={() => setReveal((v) => !v)}>
           <Icon name={reveal ? 'eyeOff' : 'eye'} size={14} />
         </button>
       </div>

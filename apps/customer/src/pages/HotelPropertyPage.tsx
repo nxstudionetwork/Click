@@ -38,7 +38,7 @@ export function HotelPropertyPage() {
     const url = window.location.href;
     try {
       if (navigator.share) await navigator.share({ title: h.name, url });
-      else { await navigator.clipboard.writeText(url); toast('Link copied'); }
+      else { await navigator.clipboard.writeText(url); toast(tr('s.p_link_copied')); }
     } catch { /* dismissed */ }
   };
   const pick = (room: RoomOption, rateId: string) => navigate(`/hotels/book?rate=${rateId}&property=${h.id}&${stayQs(stay)}`, { state: { room: room.name } });
@@ -96,14 +96,14 @@ export function HotelPropertyPage() {
             <table className="ht-cmptable">
               <thead><tr><th scope="col"><span className="sr-only">{tr('s.detail')}</span></th>{rooms.map((r) => <th key={r.id} scope="col">{r.name}</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">{tr('s.from')}</th>{rooms.map((r) => { const c = r.rates.find((x) => !x.problem); return <td key={r.id}>{c ? formatMoney(c.total) : 'Not available'}</td>; })}</tr>
+                <tr><th scope="row">{tr('s.from')}</th>{rooms.map((r) => { const c = r.rates.find((x) => !x.problem); return <td key={r.id}>{c ? formatMoney(c.total) : tr('s.p_not_available')}</td>; })}</tr>
                 <tr><th scope="row">{tr('s.size')}</th>{rooms.map((r) => <td key={r.id}>{r.sizeSqm ? `${r.sizeSqm} m²` : '—'}</td>)}</tr>
                 <tr><th scope="row">{tr('s.beds')}</th>{rooms.map((r) => <td key={r.id}>{r.beds}</td>)}</tr>
                 <tr><th scope="row">{tr('s.sleeps')}</th>{rooms.map((r) => <td key={r.id}>{r.maxAdults} adults{r.maxChildren ? ` + ${r.maxChildren} child` : ''}</td>)}</tr>
-                <tr><th scope="row">{tr('s.breakfast')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.mealPlan !== 'room_only') ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">{tr('s.free_cancellation')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.freeCancelUntil) ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">{tr('s.pay_at_property')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.payment !== 'pay_now') ? 'Option' : 'No'}</td>)}</tr>
-                <tr><th scope="row">{tr('s.fits_your_party')}</th>{rooms.map((r) => <td key={r.id}>{r.fits ? 'Yes' : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.breakfast')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.mealPlan !== 'room_only') ? tr('s.p_option') : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.free_cancellation')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.freeCancelUntil) ? tr('s.p_option') : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.pay_at_property')}</th>{rooms.map((r) => <td key={r.id}>{r.rates.some((x) => x.payment !== 'pay_now') ? tr('s.p_option') : 'No'}</td>)}</tr>
+                <tr><th scope="row">{tr('s.fits_your_party')}</th>{rooms.map((r) => <td key={r.id}>{r.fits ? tr('s.yes') : 'No'}</td>)}</tr>
               </tbody>
             </table>
           </div>

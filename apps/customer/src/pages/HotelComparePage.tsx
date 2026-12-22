@@ -30,8 +30,8 @@ export function HotelComparePage() {
             <tbody>
               <tr><th scope="row">{tr('s.type')}</th>{rows.map((r) => <td key={r.id}>{r.typeLabel}{r.starRating ? ` · ${r.starRating}★` : ''}</td>)}</tr>
               <tr><th scope="row">{tr('s.area')}</th>{rows.map((r) => <td key={r.id}>{r.area}</td>)}</tr>
-              <tr><th scope="row">{tr('s.guest_rating')}</th>{rows.map((r) => <td key={r.id}>{r.rating ? `${r.rating.average}/10 (${r.rating.count})` : 'New'}</td>)}</tr>
-              <tr><th scope="row">{tr('s.cheapest_room')}</th>{rows.map((r) => <td key={r.id}>{r.cheapest ? `${r.cheapest.room} · ${r.cheapest.meal}` : 'Not available'}</td>)}</tr>
+              <tr><th scope="row">{tr('s.guest_rating')}</th>{rows.map((r) => <td key={r.id}>{r.rating ? `${r.rating.average}/10 (${r.rating.count})` : tr('s.new')}</td>)}</tr>
+              <tr><th scope="row">{tr('s.cheapest_room')}</th>{rows.map((r) => <td key={r.id}>{r.cheapest ? `${r.cheapest.room} · ${r.cheapest.meal}` : tr('s.p_not_available')}</td>)}</tr>
               <tr><th scope="row">{tr('s.total_incl_tax')}</th>{rows.map((r) => <td key={r.id}><strong>{r.cheapest ? formatMoney(r.cheapest.total) : '—'}</strong></td>)}</tr>
               <tr><th scope="row">{tr('s.cancellation')}</th>{rows.map((r) => <td key={r.id} className="small">{r.cheapest?.policy ?? '—'}</td>)}</tr>
               <tr><th scope="row">{tr('order.payment')}</th>{rows.map((r) => <td key={r.id}>{r.cheapest?.payment ?? '—'}</td>)}</tr>

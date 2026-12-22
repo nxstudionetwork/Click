@@ -35,9 +35,9 @@ export function FilterPanel({ facets, params, update, hideCategories = false }: 
       )}
       <Group title={tr('s.price')}>
         <form className="shop-filters__price" onSubmit={(e) => { e.preventDefault(); update((p) => { if (min) p.set('min_price', min); else p.delete('min_price'); if (max) p.set('max_price', max); else p.delete('max_price'); }); }}>
-          <input inputMode="numeric" pattern="[0-9]*" aria-label={tr('s.minimum_price')} placeholder={facets.price.min ? `₹${Math.floor(Number(facets.price.min))}` : 'Min'} value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))} />
+          <input inputMode="numeric" pattern="[0-9]*" aria-label={tr('s.minimum_price')} placeholder={facets.price.min ? `₹${Math.floor(Number(facets.price.min))}` : tr('s.min')} value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))} />
           <span aria-hidden="true">–</span>
-          <input inputMode="numeric" pattern="[0-9]*" aria-label={tr('s.maximum_price')} placeholder={facets.price.max ? `₹${Math.ceil(Number(facets.price.max))}` : 'Max'} value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ''))} />
+          <input inputMode="numeric" pattern="[0-9]*" aria-label={tr('s.maximum_price')} placeholder={facets.price.max ? `₹${Math.ceil(Number(facets.price.max))}` : tr('s.max')} value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ''))} />
           <Button type="submit" size="sm" variant="secondary">{tr('s.go')}</Button>
         </form>
       </Group>

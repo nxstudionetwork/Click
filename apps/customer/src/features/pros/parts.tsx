@@ -9,7 +9,7 @@ import { api } from '../../lib/api';
 
 export const PRICING_HINT: Record<PricingModel, string> = {
   fixed: 'Fixed price', starting: 'Starting price · final after inspection, any increase needs your approval',
-  hourly: 'Hourly · never billed beyond the hours you book', quote: 'Quote after inspection · work starts only when you approve',
+  hourly: 'Hourly · never billed beyond the hours you book', get quote() { return tr('s.k_quote_after_inspection_work_starts_onl'); },
 };
 
 /** The professional's own uploaded photo, or a neutral monogram (never a generated or borrowed face). */
@@ -44,7 +44,7 @@ export function FavoriteButton({ id, favoriteId, name, onChange }: { id: string;
       toast(favoriteId ? `Removed ${name} from My Professionals` : `Saved ${name} to My Professionals`);
       onChange?.();
     },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
   if (status !== 'authenticated') return null;
   return (
@@ -92,9 +92,9 @@ const ICON: Record<string, IconName> = {};
 export const catIcon = (icon: string): IconName => (ICON[icon] ?? (icon as IconName)) || 'wrench';
 
 export const STATUS_STEPS: { status: ServiceBookingStatus; label: string }[] = [
-  { status: 'requested', label: 'Requested' }, { status: 'confirmed', label: 'Professional confirmed' }, { status: 'on_the_way', label: 'On the way' },
-  { status: 'arrived', label: 'Arrived' }, { status: 'in_progress', label: 'Work in progress' }, { status: 'completed', label: 'Work completed' },
-  { status: 'paid', label: 'Paid' },
+  { status: 'requested', get label() { return tr('s.k_requested'); } }, { status: 'confirmed', get label() { return tr('s.k_professional_confirmed'); } }, { status: 'on_the_way', get label() { return tr('s.k_on_the_way'); } },
+  { status: 'arrived', get label() { return tr('s.k_arrived'); } }, { status: 'in_progress', get label() { return tr('s.k_work_in_progress'); } }, { status: 'completed', get label() { return tr('s.work_completed'); } },
+  { status: 'paid', get label() { return tr('paystat.captured'); } },
 ];
 
 export function Section({ title, kicker, children, action }: { title: string; kicker?: string; children: ReactNode; action?: ReactNode }) {

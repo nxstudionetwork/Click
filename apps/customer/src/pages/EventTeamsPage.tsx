@@ -43,7 +43,7 @@ export function EventTeamsPage({ venues = false }: { venues?: boolean }) {
   return (
     <div className="ev-page" data-theme="events">
       <Link to="/events" className="ev-back"><Icon name="back" size={18} /> {tr('s.events')}</Link>
-      <h1 className="ev-title">{venues ? 'Venues' : view === 'packages' ? 'Event packages' : 'Event teams & specialists'}</h1>
+      <h1 className="ev-title">{venues ? tr('s.venues') : view === 'packages' ? tr('s.event_packages') : tr('s.p_event_teams_specialists')}</h1>
       {!venues && (
         <div className="ev-seg" role="tablist" aria-label={tr('s.browse')}>
           <button type="button" role="tab" aria-selected={view === 'teams'} onClick={() => set({ view: null })}>{tr('s.teams')}</button>
@@ -76,8 +76,8 @@ export function EventTeamsPage({ venues = false }: { venues?: boolean }) {
       ) : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : list.isPending ? (
         <div className="ev-grid">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={300} radius={22} />)}</div>
       ) : rows.length === 0 ? (
-        <EmptyState icon={venues ? 'hotel' : 'team'} title={active ? 'Nobody matches these filters' : venues ? 'No venues in this area yet' : 'No event teams in this area yet'}
-          message={active ? 'Clear a filter to see more.' : 'Start a plan and we’ll show you who can take it as teams join.'}
+        <EmptyState icon={venues ? 'hotel' : 'team'} title={active ? tr('s.p_nobody_matches_these_filters') : venues ? tr('s.p_no_venues_in_this_area_yet') : tr('s.p_no_event_teams_in_this_area')}
+          message={active ? tr('s.p_clear_a_filter_to_see_more') : tr('s.p_start_a_plan_and_well_show')}
           action={active ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTERS.map((k) => [k, null])))}>{tr('s.clear_filters')}</Button> : <Link to="/events/plan" className="btn btn--primary">{tr('s.start_planning_6df8')}</Link>} />
       ) : (
         <>

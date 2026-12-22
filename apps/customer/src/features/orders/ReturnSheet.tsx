@@ -6,8 +6,8 @@ import { Button, Icon, Sheet, TextArea, useToast } from '../../components/ui';
 import { api } from '../../lib/api';
 
 const REASONS: { id: ReturnReason; label: string }[] = [
-  { id: 'damaged', label: 'Arrived damaged' }, { id: 'wrong_item', label: 'Wrong item' }, { id: 'not_as_described', label: 'Not as described' },
-  { id: 'size_fit', label: 'Size or fit issue' }, { id: 'defective', label: 'Doesn’t work' }, { id: 'changed_mind', label: 'No longer needed' },
+  { id: 'damaged', get label() { return tr('s.k_arrived_damaged'); } }, { id: 'wrong_item', get label() { return tr('s.k_wrong_item'); } }, { id: 'not_as_described', get label() { return tr('s.k_not_as_described'); } },
+  { id: 'size_fit', get label() { return tr('s.k_size_or_fit_issue'); } }, { id: 'defective', get label() { return tr('s.k_doesn_t_work'); } }, { id: 'changed_mind', get label() { return tr('s.k_no_longer_needed'); } },
 ];
 
 /** Request a return or replacement for a delivered Shopping item. The seller/Click. reviews it; nothing is refunded automatically. */
@@ -21,8 +21,8 @@ export function ReturnSheet({ order, itemId, onClose, onDone }: { order: OrderDe
   useEffect(() => { if (item) { setKind(item.replacementOnly ? 'replacement' : 'return'); setReason(null); setQty(1); setDetails(''); } }, [item]);
   const send = useMutation({
     mutationFn: () => api.customer.orders.requestReturn(order.id, item!.id, { kind, reason: reason!, details, quantity: qty }),
-    onSuccess: (o) => { onDone(o); toast('Request sent. We’ll update you.'); onClose(); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t send the request.', 'error'),
+    onSuccess: (o) => { onDone(o); toast(tr('s.p_request_sent_well_update_you')); onClose(); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_send_the_request'), 'error'),
   });
   return (
     <Sheet open={!!item} onClose={onClose} label={tr('s.return_or_replace')}>
@@ -46,7 +46,7 @@ export function ReturnSheet({ order, itemId, onClose, onDone }: { order: OrderDe
               {Array.from({ length: item.quantity }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}</select></label>
           )}
           <TextArea label={tr('s.details_optional')} maxLength={500} value={details} onChange={(e) => setDetails(e.target.value)} />
-          <p className="small muted">{kind === 'return' ? 'Once approved, the amount you paid for it is refunded to your Click. Wallet.' : 'Once approved, the seller sends a replacement.'}</p>
+          <p className="small muted">{kind === 'return' ? tr('s.p_once_approved_the_amount_you_paid') : tr('s.p_once_approved_the_seller_sends_a')}</p>
           <Button type="submit" block disabled={!reason} loading={send.isPending}>{tr('s.send_request')}</Button>
         </form>
       )}

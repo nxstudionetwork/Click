@@ -59,7 +59,7 @@ export const toneOfPayment = (s: string): 'ok' | 'bad' | 'pending' | 'info' =>
   s === 'successful' ? 'ok' : s === 'failed' ? 'bad' : s === 'pending' ? 'pending' : 'info';
 
 /** A focused header for the money pages: back, title, an optional action. */
-export function MoneyHead({ title, back = '/account', backLabel = 'Back', action, sub }: { title: string; back?: string; backLabel?: string; action?: ReactNode; sub?: ReactNode }) {
+export function MoneyHead({ title, back = '/account', backLabel = tr('common.back'), action, sub }: { title: string; back?: string; backLabel?: string; action?: ReactNode; sub?: ReactNode }) {
   const nav = useNavigate();
   return (
     <header className="mn-head">

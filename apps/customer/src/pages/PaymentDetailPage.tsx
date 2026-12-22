@@ -53,7 +53,7 @@ export function PaymentDetailPage() {
         <Section title={tr('pay.wallet')} id="mn-we">
           <ul className="mn-list">{p.walletEntries.map((t) => (
             <li key={t.id}><Link to={`/wallet/activity/${t.id}`} className="mn-row"><span className="mn-row__icon"><Icon name="wallet" size={18} /></span>
-              <span className="mn-row__text"><strong>{t.kindLabel}</strong><span className="small mn-muted">{t.bucket === 'promo' ? 'Promo credit' : 'Wallet balance'}</span></span>
+              <span className="mn-row__text"><strong>{t.kindLabel}</strong><span className="small mn-muted">{t.bucket === 'promo' ? tr('wal.promo') : tr('wal.balanceAria')}</span></span>
               <strong className={Number(t.amount) > 0 ? 'mn-ok' : ''}>{signed(t.amount)}</strong></Link></li>
           ))}</ul>
         </Section>

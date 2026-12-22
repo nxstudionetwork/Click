@@ -21,15 +21,15 @@ type Act = (action: string, args: Record<string, unknown>, label: string) => Pro
 const readOnly: Act = async () => null;
 
 export const QUICK = [
-  { label: 'Find something', prompt: 'Find wireless earbuds under 2000', icon: 'search' },
-  { label: 'Order food', prompt: 'Find vegetarian food near me', icon: 'food' },
-  { label: 'Book a ride', prompt: 'Find a ride to the airport', icon: 'ride' },
-  { label: 'Shop', prompt: 'Open Shop', icon: 'shop' },
-  { label: 'Track parcel', prompt: 'Track my parcel', icon: 'parcel' },
-  { label: 'Find a service', prompt: 'Find a plumber near my home', icon: 'wrench' },
-  { label: 'Plan an event', prompt: 'Plan a birthday party for 30 people next Saturday', icon: 'gift' },
-  { label: 'Find a hotel', prompt: 'Find a hotel in Hyderabad this weekend with breakfast', icon: 'hotel' },
-  { label: 'Plan a trip', prompt: 'Plan me a trip to Chennai', icon: 'route' },
+  { get label() { return tr('s.k_find_something'); }, prompt: 'Find wireless earbuds under 2000', icon: 'search' },
+  { get label() { return tr('s.xb_discover_cta'); }, prompt: 'Find vegetarian food near me', icon: 'food' },
+  { get label() { return tr('s.book_a_ride'); }, prompt: 'Find a ride to the airport', icon: 'ride' },
+  { get label() { return tr('s.xb_everyday_eyebrow'); }, prompt: 'Open Shop', icon: 'shop' },
+  { get label() { return tr('s.track_parcel'); }, prompt: 'Track my parcel', icon: 'parcel' },
+  { get label() { return tr('s.k_find_a_service'); }, prompt: 'Find a plumber near my home', icon: 'wrench' },
+  { get label() { return tr('s.plan_an_event'); }, prompt: 'Plan a birthday party for 30 people next Saturday', icon: 'gift' },
+  { get label() { return tr('s.k_find_a_hotel'); }, prompt: 'Find a hotel in Hyderabad this weekend with breakfast', icon: 'hotel' },
+  { get label() { return tr('s.plan_a_trip'); }, prompt: 'Plan me a trip to Chennai', icon: 'route' },
 ] as const;
 
 function Cards({ cards, act = readOnly, busy = false }: { cards: BuddyCard[]; act?: Act; busy?: boolean }) {
@@ -53,7 +53,7 @@ function Cards({ cards, act = readOnly, busy = false }: { cards: BuddyCard[]; ac
             <button key={i} type="button" className="bd-hotel" onClick={() => nav(`/hotels/${h.id}`)}>
               <span className="bd-kicker">{h.typeLabel}{h.starRating ? ` · ${h.starRating}★` : ''} · {h.area}</span>
               <strong>{h.name}</strong>
-              <span className="small">{h.rating ? `${h.rating.average}/10 ${h.rating.label} (${h.rating.count})` : 'New on Click.'}</span>
+              <span className="small">{h.rating ? `${h.rating.average}/10 ${h.rating.label} (${h.rating.count})` : tr('s.new_on_click')}</span>
               <span className="bd-hotel__price"><strong>{formatMoney(h.price.perNight)}</strong><span className="small">/night · {formatMoney(h.price.total)} total incl. tax</span></span>
               <span className="small bd-muted">{h.freeCancellation ? 'Free cancellation · ' : ''}{h.mealLabel}</span>
             </button>
@@ -85,7 +85,7 @@ function Cards({ cards, act = readOnly, busy = false }: { cards: BuddyCard[]; ac
           return (
             <Link key={i} to={`/bookings/places/${a.slug}`} className="bd-hotel">
               <span className="bd-kicker">{a.kindLabel} · {a.city}</span><strong>{a.name}</strong>
-              <span className="small">{a.bookable ? `${a.bookingTypes.join(', ') || 'Tickets'}${a.fromPrice != null ? ` · ${Number(a.fromPrice) ? `from ${formatMoney(a.fromPrice)}` : 'free'}` : ''}` : 'Information only — booked through official channels'}</span>
+              <span className="small">{a.bookable ? `${a.bookingTypes.join(', ') || 'Tickets'}${a.fromPrice != null ? ` · ${Number(a.fromPrice) ? `from ${formatMoney(a.fromPrice)}` : 'free'}` : ''}` : tr('s.p_information_only_booked_through_official_channels')}</span>
               {a.rating && <span className="small bd-muted">★ {a.rating.average} ({a.rating.count} verified visits)</span>}
             </Link>
           );
@@ -153,8 +153,8 @@ export function MessageView({ m, onPrompt, onAction, acting, act }: {
 }
 
 const REASONS: { key: BuddyFeedbackReason; label: string }[] = [
-  { key: 'misunderstood', label: 'Didn’t understand me' }, { key: 'wrong_info', label: 'Wrong information' },
-  { key: 'not_helpful', label: 'Not helpful' }, { key: 'too_long', label: 'Too long' },
+  { key: 'misunderstood', get label() { return tr('s.k_didn_t_understand_me'); } }, { key: 'wrong_info', get label() { return tr('s.k_wrong_information'); } },
+  { key: 'not_helpful', get label() { return tr('s.not_helpful'); } }, { key: 'too_long', get label() { return tr('s.k_too_long'); } },
 ];
 const SERVER_ID = /^[0-9a-f-]{36}$/i;
 
@@ -184,7 +184,7 @@ export function Feedback({ messageId, initial }: { messageId: string; initial: B
         aria-label={tr('s.not_helpful')} title={tr('s.not_helpful')} onClick={() => setAsking((a) => !a)}>👎</button>
       {fb?.helpful === true && <span className="small bd-muted">{tr('s.thanks')}</span>}
       {fb?.helpful === false && !asking && (
-        <span className="small bd-muted">{fb.reason === 'misunderstood' ? 'Got it — say it another way and I’ll learn it.' : 'Thanks — noted.'}</span>
+        <span className="small bd-muted">{fb.reason === 'misunderstood' ? tr('s.p_got_it_say_it_another_way') : tr('s.p_thanks_noted')}</span>
       )}
       {asking && (
         <div className="bd-feedback__why" role="group" aria-label={tr('s.what_went_wrong')}>

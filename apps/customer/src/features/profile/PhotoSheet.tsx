@@ -11,8 +11,8 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 /** Client-side checks mirror the server's (which re-validates and re-encodes): JPG/PNG/WebP up to 5 MB. */
 export function validatePhoto(file: File): string | null {
-  if (!TYPES.includes(file.type)) return 'Use a JPG, PNG or WebP image.';
-  if (file.size > MAX_BYTES) return 'Images must be 5 MB or smaller.';
+  if (!TYPES.includes(file.type)) return tr('s.p_use_a_jpg_png_or_webp');
+  if (file.size > MAX_BYTES) return tr('s.p_images_must_be_5_mb_or');
   return null;
 }
 
@@ -31,15 +31,15 @@ export function PhotoSheet({ open, onClose, onBusy }: { open: boolean; onClose: 
   const upload = useMutation({
     mutationFn: api.auth.uploadAvatar,
     onMutate: () => onBusy(true),
-    onSuccess: (u) => { refreshUser(u); toast('Profile photo updated'); },
-    onError: (e) => toast(e instanceof ApiError && e.code.startsWith('image_') ? e.message : 'Couldn’t update your photo. Try again.', 'error'),
+    onSuccess: (u) => { refreshUser(u); toast(tr('s.p_profile_photo_updated')); },
+    onError: (e) => toast(e instanceof ApiError && e.code.startsWith('image_') ? e.message : tr('s.p_couldnt_update_your_photo_try_again'), 'error'),
     onSettled: () => onBusy(false),
   });
   const remove = useMutation({
     mutationFn: api.auth.removeAvatar,
     onMutate: () => onBusy(true),
-    onSuccess: (u) => { refreshUser(u); toast('Profile photo removed'); },
-    onError: () => toast('Couldn’t remove your photo. Try again.', 'error'),
+    onSuccess: (u) => { refreshUser(u); toast(tr('s.p_profile_photo_removed')); },
+    onError: () => toast(tr('s.p_couldnt_remove_your_photo_try_again'), 'error'),
     onSettled: () => onBusy(false),
   });
 

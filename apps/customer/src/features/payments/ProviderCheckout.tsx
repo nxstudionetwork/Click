@@ -20,8 +20,8 @@ function loadRazorpay(): Promise<RazorpayCtor> {
     const s = document.createElement('script');
     s.src = RAZORPAY_JS;
     s.async = true;
-    s.onload = () => (w.Razorpay ? resolve(w.Razorpay) : reject(new Error('Razorpay unavailable')));
-    s.onerror = () => reject(new Error('Razorpay unavailable'));
+    s.onload = () => (w.Razorpay ? resolve(w.Razorpay) : reject(new Error(tr('s.p_razorpay_unavailable'))));
+    s.onerror = () => reject(new Error(tr('s.p_razorpay_unavailable')));
     document.head.appendChild(s);
   });
 }

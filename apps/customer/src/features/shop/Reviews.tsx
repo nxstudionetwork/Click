@@ -69,13 +69,13 @@ function MyReviewActions({ product, onEdit }: { product: ShopProductDetail; onEd
   const confirm = useConfirm();
   const toast = useToast();
   const refresh = useRefresh(product.id);
-  const remove = useMutation({ mutationFn: () => api.shop.review.remove(product.id), onSuccess: () => { toast('Review deleted'); refresh(); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t delete the review.', 'error') });
+  const remove = useMutation({ mutationFn: () => api.shop.review.remove(product.id), onSuccess: () => { toast(tr('s.p_review_deleted')); refresh(); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_delete_the_review'), 'error') });
   return (
     <div className="row">
       <Button variant="ghost" size="sm" onClick={onEdit}>{tr('common.edit')}</Button>
       <Button variant="ghost" size="sm" loading={remove.isPending}
-        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating will be removed from this product.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
+        onClick={async () => { if (await confirm({ get title() { return tr('s.k_delete_your_review'); }, message: tr('s.p_your_rating_will_be_removed_from'), confirmLabel: tr('s.delete'), danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
     </div>
   );
 }
@@ -88,12 +88,12 @@ function ReviewForm({ product, existing, onDone }: { product: ShopProductDetail;
   const refresh = useRefresh(product.id);
   const save = useMutation({
     mutationFn: () => (existing ? api.shop.review.update : api.shop.review.create)(product.id, { rating, title, body }),
-    onSuccess: () => { toast(existing ? 'Review updated' : 'Thanks for your review'); refresh(); onDone(); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save your review.', 'error'),
+    onSuccess: () => { toast(existing ? tr('s.p_review_updated') : tr('s.p_thanks_for_your_review')); refresh(); onDone(); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save_your_review'), 'error'),
   });
   return (
     <form className="stack" style={{ gap: 'var(--s-2)' }} onSubmit={(e) => { e.preventDefault(); if (rating) save.mutate(); }}>
-      <strong className="small">{existing ? 'Edit your review' : 'You bought this. How is it?'}</strong>
+      <strong className="small">{existing ? tr('s.p_edit_your_review') : tr('s.p_you_bought_this_how_is_it')}</strong>
       <div className="stars-input" role="radiogroup" aria-label={tr('s.your_rating')}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= rating ? 'is-lit' : ''} onClick={() => setRating(n)}>
@@ -104,7 +104,7 @@ function ReviewForm({ product, existing, onDone }: { product: ShopProductDetail;
       <TextField label={tr('s.title_optional')} maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)} />
       <TextArea label={tr('s.review_optional')} maxLength={2000} value={body} onChange={(e) => setBody(e.target.value)} />
       <div className="row">
-        <Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? 'Save changes' : 'Submit review'}</Button>
+        <Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? tr('s.p_save_changes') : tr('s.submit_review')}</Button>
         {existing && <Button type="button" variant="ghost" size="sm" onClick={onDone}>{tr('common.cancel')}</Button>}
       </div>
     </form>

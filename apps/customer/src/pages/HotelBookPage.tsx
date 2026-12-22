@@ -52,7 +52,7 @@ export function HotelBookPage() {
     },
     onError: (e) => {
       if (e instanceof ApiError && ['price_changed', 'room_unavailable', 'not_bookable'].includes(e.code)) { qc.invalidateQueries({ queryKey: ['hotels', 'review'] }); idem.current = newKey(); }
-      toast(e instanceof ApiError ? e.message : 'Couldn’t book.', 'error');
+      toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_book'), 'error');
     },
   });
   const balance = wallet.data ? Number(wallet.data.balance) : null;
@@ -61,21 +61,21 @@ export function HotelBookPage() {
   const toReview = (e: FormEvent) => {
     e.preventDefault();
     const err: Record<string, string> = {};
-    if (g.name.trim().length < 2) err.name = 'Enter the guest’s full name.';
-    if (!/^\+?[0-9 ]{8,16}$/.test(g.phone.trim())) err.phone = 'Enter a valid phone number.';
-    if (g.email && !/^\S+@\S+\.\S+$/.test(g.email.trim())) err.email = 'Enter a valid email or leave it empty.';
+    if (g.name.trim().length < 2) err.name = tr('s.k_enter_the_guest_s_full_name');
+    if (!/^\+?[0-9 ]{8,16}$/.test(g.phone.trim())) err.phone = tr('s.p_enter_a_valid_phone_number');
+    if (g.email && !/^\S+@\S+\.\S+$/.test(g.email.trim())) err.email = tr('s.p_enter_a_valid_email_or_leave');
     setErrors(err);
     if (!Object.keys(err).length) setStep('review');
   };
 
-  if (!rateId) return <div className="ht-page"><ErrorState error={new Error('Choose a room first.')} /></div>;
+  if (!rateId) return <div className="ht-page"><ErrorState error={new Error(tr('s.p_choose_a_room_first'))} /></div>;
   const back = propertyId ? `/hotels/${propertyId}?${stayQs(stay)}#rooms` : '/hotels';
 
   return (
     <div className="ht-page ht-bookflow" data-theme="hotels">
       <Link to={back} className="ht-back"><Icon name="back" size={18} /> {tr('s.rooms')}</Link>
       <ol className="ht-steps" aria-label={tr('s.booking_steps')}>
-        {['Room', 'Guest details', 'Review', 'Payment'].map((s, i) => <li key={s} className={i < (step === 'guest' ? 1 : 2) ? 'is-done' : i === (step === 'guest' ? 1 : 2) ? 'is-now' : ''}>{s}</li>)}
+        {['Room', tr('s.p_guest_details'), tr('s.review'), tr('order.payment')].map((s, i) => <li key={s} className={i < (step === 'guest' ? 1 : 2) ? 'is-done' : i === (step === 'guest' ? 1 : 2) ? 'is-now' : ''}>{s}</li>)}
       </ol>
 
       {review.isError ? <ErrorState error={review.error} onRetry={() => review.refetch()} /> : !r ? <Skeleton height={300} radius={22} /> : (
@@ -143,10 +143,10 @@ export function HotelBookPage() {
                 <h2 className="ht-h2">{tr('order.payment')}</h2>
                 <div className="ht-paygrid" role="radiogroup" aria-label={tr('s.payment_method')}>
                   <button type="button" role="radio" aria-checked={payMode === 'pay_now'} disabled={r.payment === 'at_property'} className={`ht-payopt${payMode === 'pay_now' ? ' is-on' : ''}`} onClick={() => setMode('pay_now')}>
-                    <Icon name="card" size={18} /><span><strong>{tr('s.pay_now')}</strong><span className="small ht-muted">{r.payment === 'at_property' ? 'Not offered on this rate' : 'Wallet, UPI, card or net banking'}</span></span>
+                    <Icon name="card" size={18} /><span><strong>{tr('s.pay_now')}</strong><span className="small ht-muted">{r.payment === 'at_property' ? tr('s.p_not_offered_on_this_rate') : tr('s.p_wallet_upi_card_or_net_banking')}</span></span>
                   </button>
                   <button type="button" role="radio" aria-checked={payMode === 'at_property'} disabled={r.payment === 'pay_now'} className={`ht-payopt${payMode === 'at_property' ? ' is-on' : ''}`} onClick={() => setMode('at_property')}>
-                    <Icon name="hotel" size={18} /><span><strong>{tr('s.pay_at_the_property')}</strong><span className="small ht-muted">{r.payment === 'pay_now' ? 'Not offered on this rate' : 'Nothing charged online'}</span></span>
+                    <Icon name="hotel" size={18} /><span><strong>{tr('s.pay_at_the_property')}</strong><span className="small ht-muted">{r.payment === 'pay_now' ? tr('s.p_not_offered_on_this_rate') : tr('s.p_nothing_charged_online')}</span></span>
                   </button>
                 </div>
                 {payMode === 'pay_now' && <PayMethodPicker total={r.total} value={method} onChange={setMethod} />}

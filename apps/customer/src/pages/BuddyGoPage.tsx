@@ -103,18 +103,18 @@ export function BuddyGoPage() {
       </header>
 
       <main className="go-main">
-        <p className="go-prompt">{state === 'off' ? 'This browser can’t listen. Type what you need below.' : last ? '' : 'What can I do for you?'}</p>
+        <p className="go-prompt">{state === 'off' ? tr('s.p_this_browser_cant_listen_type_what') : last ? '' : tr('s.p_what_can_i_do_for_you')}</p>
         <button type="button" className="go-orb" onClick={tap} disabled={state === 'off' || transcribe.isPending} style={{ ['--lvl' as string]: rec.level }}
-          aria-label={state === 'listening' ? 'Stop listening' : state === 'speaking' ? 'Stop speaking' : state === 'thinking' ? 'Stop' : 'Tap and speak'}>
+          aria-label={state === 'listening' ? tr('s.p_stop_listening') : state === 'speaking' ? tr('s.p_stop_speaking') : state === 'thinking' ? tr('s.stop') : tr('s.p_tap_and_speak')}>
           <span className="go-orb__ring" /><span className="go-orb__ring go-orb__ring--2" /><span className="go-orb__core"><Icon name={state === 'speaking' ? 'play' : 'mic'} size={34} /></span>
         </button>
         <p className="go-state" role="status" aria-live="assertive">{LABEL[state]}</p>
         {speech.state === 'listening' && speech.interim ? <p className="go-heard">“{speech.interim}”</p> : heard && <p className="go-heard">“{heard}”</p>}
         {state === 'error' && (
-          <p className="go-note">{rec.state === 'denied' || speech.state === 'denied' ? 'Microphone access is blocked. Allow it in your browser settings and try again.'
-            : speech.state === 'nomatch' ? 'I didn’t catch that. Tap and try again.'
-            : rec.state === 'unsupported' ? 'This browser can’t record audio.' : transcribe.isError ? 'I couldn’t hear that clearly. Tap and try again.'
-              : chat.error?.message ?? 'Try again.'}
+          <p className="go-note">{rec.state === 'denied' || speech.state === 'denied' ? tr('s.p_microphone_access_is_blocked_allow_it')
+            : speech.state === 'nomatch' ? tr('s.p_i_didnt_catch_that_tap_and')
+            : rec.state === 'unsupported' ? tr('s.p_this_browser_cant_record_audio') : transcribe.isError ? tr('s.p_i_couldnt_hear_that_clearly_tap')
+              : chat.error?.message ?? tr('s.p_try_again')}
             {chat.error?.text && <button type="button" className="bd-chip" onClick={() => chat.retry()}>{tr('s.retry')}</button>}</p>
         )}
         {last && (
@@ -125,7 +125,7 @@ export function BuddyGoPage() {
             ))}</div>}
           </section>
         )}
-        {chat.pending && <ConfirmCard p={chat.pending} busy={chat.acting} onDecide={(d) => chat.decide(d).then((r) => r && speak(d === 'confirm' ? (r.result.message || 'Done.') : 'Okay, I didn’t do it.'))} />}
+        {chat.pending && <ConfirmCard p={chat.pending} busy={chat.acting} onDecide={(d) => chat.decide(d).then((r) => r && speak(d === 'confirm' ? (r.result.message || 'Done.') : tr('s.p_okay_i_didnt_do_it')))} />}
         {!last && state !== 'off' && <ul className="go-examples" aria-label={tr('s.try_saying')}>{EXAMPLES.map((x) => <li key={x}>“{x}”</li>)}</ul>}
         {(
           <form className="go-type" onSubmit={sendTyped}>

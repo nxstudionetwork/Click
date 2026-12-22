@@ -37,7 +37,7 @@ export function ServiceNearby({ config }: { config: ServicePageConfig }) {
     return (
       <HomeSection id="svc-near" title={`${config.title} near you`} icon="pin" theme={theme}>
         <SectionEmpty icon="pin" title={`Add a delivery location to discover ${config.title.toLowerCase()} near you.`}
-          action={<Link to={status === 'authenticated' ? '/account/addresses' : '/login'} className="btn btn--primary btn--sm">{status === 'authenticated' ? 'Add location' : 'Sign in'}</Link>} />
+          action={<Link to={status === 'authenticated' ? '/account/addresses' : '/login'} className="btn btn--primary btn--sm">{status === 'authenticated' ? tr('s.p_add_location') : tr('common.signIn')}</Link>} />
       </HomeSection>
     );
   }
@@ -56,7 +56,7 @@ export function ServicePopular({ config }: { config: ServicePageConfig }) {
   const theme = serviceForStoreType(config.storeType).theme;
   const query: StoreQuery = point ? { type: config.storeType, sort: 'popular', lat: point.lat, lng: point.lng, radius: 10 } : { type: config.storeType, sort: 'popular' };
   return (
-    <HomeSection id="svc-popular" title={point ? 'Popular near you' : `Popular on Click. ${config.title}`} subtitle={tr('s.most_rated_by_click_customers')} icon="star" theme={theme}>
+    <HomeSection id="svc-popular" title={point ? tr('s.popular_near_you') : `Popular on Click. ${config.title}`} subtitle={tr('s.most_rated_by_click_customers')} icon="star" theme={theme}>
       <StoreRail query={query} label={tr('hp.popular')} emptyText={tr('s.nothing_popular_yet')} />
     </HomeSection>
   );

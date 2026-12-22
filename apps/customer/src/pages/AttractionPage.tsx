@@ -61,14 +61,14 @@ export function AttractionPage() {
           <h1 className="bk-title">{a.name}</h1>
           <p className="bk-muted"><Icon name="pin" size={14} /> {a.address || `${a.area ? `${a.area}, ` : ''}${a.city}, ${a.region}`}</p>
           <div className="bk-tags">
-            <span className={a.bookable ? 'bk-pill bk-pill--book' : 'bk-pill bk-pill--info'}>{a.bookable ? 'Bookable through Click.' : 'Information available'}</span>
+            <span className={a.bookable ? 'bk-pill bk-pill--book' : 'bk-pill bk-pill--info'}>{a.bookable ? tr('s.p_bookable_through_click') : tr('s.p_information_available')}</span>
             {a.rating && <span>★ {a.rating.average} · {a.rating.count} verified visits</span>}
             {a.verified && <span className="bk-ok"><Icon name="shield" size={12} /> Verified provider{a.provider ? ` · ${a.provider}` : ''}</span>}
             {a.instant && <span>{tr('s.instant_confirmation')}</span>}
           </div>
           <div className="bk-dhead__acts">
             <SavePlace id={a.id} favoriteId={a.favoriteId} name={a.name} />
-            <button type="button" className="bk-ghostbtn" onClick={async () => { try { if (navigator.share) await navigator.share({ title: a.name, url: location.href }); else { await navigator.clipboard.writeText(location.href); toast('Link copied'); } } catch { /* dismissed */ } }}><Icon name="share" size={16} /> {tr('s.share')}</button>
+            <button type="button" className="bk-ghostbtn" onClick={async () => { try { if (navigator.share) await navigator.share({ title: a.name, url: location.href }); else { await navigator.clipboard.writeText(location.href); toast(tr('s.p_link_copied')); } } catch { /* dismissed */ } }}><Icon name="share" size={16} /> {tr('s.share')}</button>
             {a.latitude != null && <a className="bk-ghostbtn" href={osm(a.latitude, a.longitude!)} target="_blank" rel="noreferrer"><Icon name="compass" size={16} /> {tr('s.map')}</a>}
           </div>
         </div>
@@ -78,7 +78,7 @@ export function AttractionPage() {
 
       {a.bookable && o ? (
         <section className="bk-sec bk-book" aria-labelledby="bk-book">
-          <h2 className="bk-h2" id="bk-book">{a.group === 'spiritual' ? 'Book darshan & sevas' : 'Book tickets'}</h2>
+          <h2 className="bk-h2" id="bk-book">{a.group === 'spiritual' ? tr('s.p_book_darshan_sevas') : tr('s.book_tickets')}</h2>
           {a.offerings.length > 1 && (
             <div className="bk-chips" role="tablist" aria-label={tr('s.what_to_book')}>{a.offerings.map((x) => (
               <button key={x.id} type="button" role="tab" aria-selected={x.id === o.id} className={x.id === o.id ? 'is-on' : ''} onClick={() => setOid(x.id)}>{x.name}</button>))}</div>
@@ -94,7 +94,7 @@ export function AttractionPage() {
             <button key={d.date} type="button" role="radio" aria-checked={date === d.date} disabled={d.status !== 'available'} className={date === d.date ? 'is-on' : ''}
               aria-label={`${fmtDay(d.date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${DAY_STATE[d.status]}`} onClick={() => { setDate(d.date); setSlot(null); }}>
               <span className="small">{fmtDay(d.date, { weekday: 'short' })}</span><strong>{fmtDay(d.date, { day: 'numeric' })}</strong>
-              <span className="small">{d.status === 'available' ? (d.left <= 20 ? `${d.left} left` : 'Open') : DAY_STATE[d.status]}</span>
+              <span className="small">{d.status === 'available' ? (d.left <= 20 ? `${d.left} left` : tr('s.p_open')) : DAY_STATE[d.status]}</span>
             </button>))}</div>
           {!firstOpen && <p className="bk-alert small">Nothing is available in the next two weeks for {o.name}.</p>}
           {date && o.bookingModel === 'slot' && (
@@ -108,7 +108,7 @@ export function AttractionPage() {
             </>
           )}
           {date && o.bookingModel === 'ticket' && av.data && av.data.slots[0] && <p className="small bk-muted">Valid any time {fmtDay(date)}{a.opening?.open ? ` · ${a.opening.open}–${a.opening.close}` : ''} · {av.data.slots[0].label}</p>}
-          <h3 className="bk-h3">{o.bookingModel === 'slot' ? '3.' : '2.'} {a.group === 'spiritual' ? 'Devotees' : 'Tickets'}</h3>
+          <h3 className="bk-h3">{o.bookingModel === 'slot' ? '3.' : '2.'} {a.group === 'spiritual' ? tr('s.p_devotees') : tr('s.tickets')}</h3>
           {o.prices.map((p) => (
             <Stepper key={p.visitor} label={p.label} note={p.note} price={p.amount} value={tickets[p.visitor] ?? 0}
               max={p.units ? Math.floor(Math.max(0, Math.min(o.maxPerBooking, left || o.maxPerBooking) - units + (tickets[p.visitor] ?? 0) * p.units) / p.units) : 4}

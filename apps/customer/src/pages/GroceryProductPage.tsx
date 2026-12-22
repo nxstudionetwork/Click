@@ -22,8 +22,8 @@ export function GroceryProductPage() {
   const q = useQuery({ queryKey: ['groceries', 'product', id, key, status], queryFn: () => api.groceries.product(id, at) });
   const notify = useMutation({
     mutationFn: () => api.groceries.alert({ productId: id }),
-    onSuccess: () => { toast('We’ll notify you when it’s back in stock.'); qc.invalidateQueries({ queryKey: ['groceries', 'product', id] }); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t set the reminder.', 'error'),
+    onSuccess: () => { toast(tr('s.p_well_notify_you_when_its_back')); qc.invalidateQueries({ queryKey: ['groceries', 'product', id] }); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.c_reminder_fail'), 'error'),
   });
 
   if (q.isError) {
@@ -88,7 +88,7 @@ export function GroceryProductPage() {
               <Link key={c.id} to={`/groceries/p/${c.id}`} className={`gr-compare__row${c.id === p.id ? ' is-current' : ''}`}>
                 <strong>{c.store.name}</strong>
                 <span className="small muted">{c.distanceKm != null ? `${c.distanceKm.toFixed(1)} km` : ''}{c.store.etaLabel ? ` · ${c.store.etaLabel}` : ''}</span>
-                <span>{c.inStock ? formatMoney(c.price) : 'Out of stock'}</span>
+                <span>{c.inStock ? formatMoney(c.price) : tr('s.out_of_stock')}</span>
               </Link>
             ))}
           </div>

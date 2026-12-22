@@ -3,6 +3,7 @@ import type { OfferWithStore } from '@click/api';
 import { Icon, SmartImage } from '../../components/ui';
 import { formatDateTime } from '../../lib/format';
 import { serviceForStoreType } from '../../config/services';
+import { tr } from '../../i18n';
 
 export function OfferCard({ offer }: { offer: OfferWithStore }) {
   return (
@@ -13,7 +14,7 @@ export function OfferCard({ offer }: { offer: OfferWithStore }) {
         {offer.description && <span className="small muted">{offer.description}</span>}
         <span className="small">{offer.store.name} · {serviceForStoreType(offer.store.storeType).name}</span>
         <span className="small muted">
-          {!offer.store.isOpen ? 'Store closed right now' : offer.endsAt ? `Ends ${formatDateTime(offer.endsAt)}` : 'Ongoing'}
+          {!offer.store.isOpen ? tr('s.c_store_closed_now') : offer.endsAt ? tr('s.c_ends', { when: formatDateTime(offer.endsAt) }) : tr('s.c_ongoing')}
         </span>
       </div>
     </Link>

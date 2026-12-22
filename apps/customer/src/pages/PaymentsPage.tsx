@@ -7,7 +7,7 @@ import { Button, EmptyState, ErrorState, Icon, Skeleton, useToast } from '../com
 import { MoneyHead, Pill, Section, dateOf, groupByDay, iconFor, money, timeOf, toneOfPayment } from '../features/money/parts';
 import { api } from '../lib/api';
 
-const TABS = [{ id: 'all', label: 'Payments' }, { id: 'refunds', label: 'Refunds' }, { id: 'methods', label: 'Methods' }] as const;
+const TABS = [{ id: 'all', get label() { return tr('wal.payments'); } }, { id: 'refunds', get label() { return tr('wal.refunds'); } }, { id: 'methods', get label() { return tr('s.k_methods'); } }] as const;
 const STATUSES = [['', 'Any status'], ['successful', 'Successful'], ['pending', 'Pending'], ['pay_later', 'Pay later'], ['failed', 'Failed'], ['refunded', 'Refunded'], ['cancelled', 'Cancelled']];
 const SERVICES = [['', 'All services'], ['food', 'Food'], ['groceries', 'Groceries'], ['shop', 'Shop'], ['ride', 'Ride'], ['parcel', 'Parcel'], ['services', 'Services'],
   ['shows', 'Shows'], ['events', 'Events'], ['hotels', 'Hotels'], ['travel', 'Travel'], ['bookings', 'Bookings'], ['wallet', 'Wallet top-ups']];
@@ -60,7 +60,7 @@ function PaymentList() {
         <select value={period} onChange={(e) => set('period', e.target.value)} aria-label={tr('s.period')}>{PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
       </div>
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={240} /> : rows.length === 0 ? (
-        <EmptyState icon="card" title={filtered ? 'No payments match' : 'No payments yet'} message={filtered ? 'Try clearing a filter.' : 'Payments for your orders, rides and bookings appear here.'}
+        <EmptyState icon="card" title={filtered ? tr('s.p_no_payments_match') : tr('s.p_no_payments_yet')} message={filtered ? tr('s.p_try_clearing_a_filter') : tr('s.p_payments_for_your_orders_rides_and')}
           action={filtered ? <button type="button" className="btn btn--outline" onClick={() => setParams({}, { replace: true })}>{tr('s.clear_filters')}</button> : undefined} />
       ) : (
         <>
@@ -97,7 +97,7 @@ function Refunds() {
       <ul className="mn-list">{rows.map((r) => (
         <li key={r.id}><Link to={r.payment ? `/account/payments/${r.payment.id}` : '/wallet'} className="mn-row">
           <span className="mn-row__icon mn-row__icon--ok"><Icon name="history" size={18} /></span>
-          <span className="mn-row__text"><strong className="truncate">{r.payment ? `${r.payment.label} · ${r.payment.orderReference}` : 'Refund'}</strong>
+          <span className="mn-row__text"><strong className="truncate">{r.payment ? `${r.payment.label} · ${r.payment.orderReference}` : tr('s.refund')}</strong>
             <span className="small mn-muted truncate">To {r.to} · {dateOf(r.creditedAt)}{r.refundReference ? ` · ${r.refundReference}` : ''}</span></span>
           <span className="mn-row__end"><strong className="mn-ok">+{money(r.amount)}</strong><Pill tone="ok">{r.statusLabel}</Pill></span>
         </Link></li>
@@ -113,8 +113,8 @@ function Methods() {
   const ov = useQuery({ queryKey: ['payments', 'overview'], queryFn: api.money.payments.overview });
   const setDefault = useMutation({
     mutationFn: api.money.payments.setDefault,
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['payments', 'overview'] }); toast('Default payment method saved'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save.', 'error'),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['payments', 'overview'] }); toast(tr('s.p_default_payment_method_saved')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save'), 'error'),
   });
   if (ov.isError) return <ErrorState error={ov.error} onRetry={() => ov.refetch()} />;
   if (!ov.data) return <Skeleton height={240} />;

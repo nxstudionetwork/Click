@@ -17,8 +17,8 @@ export function CheckoutRewards({ subtotal }: { subtotal: string | number }) {
   return (
     <section className="card card--pad stack" aria-labelledby="rw-h">
       <h3 id="rw-h"><Icon name="star" size={16} /> {tr('quick.rewards')}</h3>
-      <p className="small">{tr('s.you_ll_earn_about')} <strong>{earn.toLocaleString('en-IN')} points</strong> when this is delivered ({r.tier.name}, {r.tier.multiplier}×).</p>
-      <p className="small muted">You have {r.balance.toLocaleString('en-IN')} points.{redeemable ? ` Redeem ${redeemable.pointsCost.toLocaleString('en-IN')} for ${redeemable.title} and pay with Click. Wallet.` : ''}</p>
+      <p className="small">{tr('s.you_ll_earn_about')} <strong>{tr('s.c_n_points', { n: earn.toLocaleString('en-IN') })}</strong> {tr('s.c_when_delivered', { tier: r.tier.name, mult: r.tier.multiplier })}</p>
+      <p className="small muted">{tr('s.c_you_have_points', { n: r.balance.toLocaleString('en-IN') })}{redeemable ? ` ${tr('s.c_redeem_for', { cost: redeemable.pointsCost.toLocaleString('en-IN'), title: redeemable.title })}` : ''}</p>
       {redeemable && <Link to="/rewards?tab=redeem" className="small" style={{ color: 'var(--c-brand)', fontWeight: 600 }}>{tr('s.redeem_points')}</Link>}
     </section>
   );

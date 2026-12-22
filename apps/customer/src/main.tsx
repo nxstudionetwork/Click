@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ApiError } from '@click/api';
 import { App } from './App';
+import { PageBoundary } from './components/layout/PageBoundary';
 import { AuthProvider } from './auth/AuthProvider';
 import { ConfirmProvider, ToastProvider } from './components/ui';
 import { LocationProvider } from './location/LocationProvider';
@@ -56,7 +57,7 @@ createRoot(document.getElementById('root')!).render(
           <LocationProvider>
             <ToastProvider>
               <ConfirmProvider>
-                <App />
+                <PageBoundary><App /></PageBoundary>
               </ConfirmProvider>
             </ToastProvider>
           </LocationProvider>

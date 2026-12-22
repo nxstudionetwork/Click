@@ -54,8 +54,8 @@ export function ActivityPage() {
       </div>
 
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={300} /> : rows.length === 0 && !list.hasNextPage ? (
-        <EmptyState icon="history" title={filtered ? 'Nothing matches' : 'No activity yet'}
-          message={filtered ? 'Try another search or filter.' : category ? `Nothing in ${LABEL[category] ?? category} yet.` : 'Your orders, rides, bookings, payments and rewards appear here.'}
+        <EmptyState icon="history" title={filtered ? tr('wal.noMatch') : tr('s.p_no_activity_yet')}
+          message={filtered ? tr('s.p_try_another_search_or_filter') : category ? `Nothing in ${LABEL[category] ?? category} yet.` : tr('s.p_your_orders_rides_bookings_payments_and')}
           action={!filtered && START[category] ? <Link to={START[category]![0]} className="btn btn--primary">{START[category]![1]}</Link> : undefined} />
       ) : (
         <>
@@ -72,7 +72,7 @@ export function ActivityPage() {
             </div>
           ))}
           {rows.length === 0 && <p className="small mn-muted">{tr('s.no_matches_in_recent_activity')}</p>}
-          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{filtered && rows.length < 5 ? 'Search older activity' : 'Load more'}</Button>}
+          {list.hasNextPage && <Button variant="secondary" block loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{filtered && rows.length < 5 ? tr('s.p_search_older_activity') : tr('wal.more')}</Button>}
         </>
       )}
     </div>

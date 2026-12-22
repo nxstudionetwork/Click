@@ -14,6 +14,7 @@ import { Icon, type IconName } from '../ui';
 import { Logo } from './Logo';
 import { useT, tr } from '../../i18n';
 import type { Key } from '../../i18n/en';
+import { PageBoundary } from './PageBoundary';
 
 /**
  * Primary navigation. Each destination carries its own service colour (inactive: subtle, active: strong).
@@ -78,11 +79,11 @@ export function AppShell() {
             {showSearch ? <div className="header__search"><GlobalSearch /></div> : <div className="header__spacer" />}
             <div className="header__actions">
               <BuddySelector />
-              <Link to="/notifications" className="icon-btn" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}>
+              <Link to="/notifications" className="icon-btn" aria-label={unread ? tr('s.hdr_notifications_unread', { n: unread }) : tr('s.hdr_notifications')}>
                 <Icon name="bell" />
                 {status === 'authenticated' && unread > 0 && <span className="icon-btn__count">{unread > 99 ? '99+' : unread}</span>}
               </Link>
-              <Link to="/cart" className="icon-btn" aria-label={count > 0 ? `Cart, ${count} item${count === 1 ? '' : 's'}` : 'Cart, empty'}>
+              <Link to="/cart" className="icon-btn" aria-label={count > 0 ? tr('s.hdr_cart_items', { n: count }) : tr('s.hdr_cart_empty')}>
                 <Icon name="bag" />
                 {count > 0 && <span key={count} className="icon-btn__count icon-btn__count--pop">{count > 99 ? '99+' : count}</span>}
               </Link>
@@ -104,7 +105,7 @@ export function AppShell() {
         {!online && <div className="offline-bar" role="status">{t('common.offline')}</div>}
         <main className="main" id="main">
           <div key={pathname} className="route">
-            <Suspense fallback={<PageLoading />}><Outlet /></Suspense>
+            <PageBoundary key={pathname}><Suspense fallback={<PageLoading />}><Outlet /></Suspense></PageBoundary>
           </div>
         </main>
 

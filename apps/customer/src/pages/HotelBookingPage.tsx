@@ -37,7 +37,7 @@ export function HotelBookingPage() {
       qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['hotels'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
       if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
     },
-    onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
+    onError: (e) => { toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong'), 'error'); q.refetch(); },
   });
 
   if (q.isError) return <div className="ht-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
@@ -59,7 +59,7 @@ export function HotelBookingPage() {
       {b.canPay && b.holdExpiresAt && (
         <HeldBookingPayment what="stay" total={b.total} holdExpiresAt={b.holdExpiresAt} message={intent ? undefined : st?.paymentError} intent={intent}
           paying={act.isPending} onSettled={() => q.refetch()}
-          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — booking confirmed' })} />
+          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: tr('s.p_paid_booking_confirmed') })} />
       )}
 
       <header className="ht-bkhead">
@@ -93,7 +93,7 @@ export function HotelBookingPage() {
           {b.nightly.map((n) => <li key={n.date}><span>{fmtDay(n.date)}{b.rooms > 1 ? ` × ${b.rooms}` : ''}</span><span>{formatMoney(String(Number(n.price) * b.rooms))}</span></li>)}
           {Number(b.discount) > 0 && <li className="ht-ok"><span>{b.offerTitle}</span><span>−{formatMoney(b.discount)}</span></li>}
           <li><span>{tr('s.taxes_gst')}</span><span>{formatMoney(b.tax)}</span></li>
-          <li className="ht-lines__total"><span>{b.paymentStatus === 'paid' ? 'Total paid' : 'Total'}</span><span>{formatMoney(b.total)}</span></li>
+          <li className="ht-lines__total"><span>{b.paymentStatus === 'paid' ? tr('s.p_total_paid') : tr('order.total')}</span><span>{formatMoney(b.total)}</span></li>
           {Number(b.refunded) > 0 && <li className="ht-ok"><span>{tr('s.refunded_to_click_wallet')}</span><span>{formatMoney(b.refunded)}</span></li>}
         </ul>
       </section>
@@ -103,7 +103,7 @@ export function HotelBookingPage() {
         <Button variant="secondary" onClick={() => window.print()}><Icon name="receipt" size={16} /> {tr('s.receipt')}</Button>
         <Button variant="secondary" onClick={async () => {
           const text = `${b.property.name}, ${fmtDay(b.checkIn)} – ${fmtDay(b.checkOut)} (${b.number})`;
-          try { if (navigator.share) await navigator.share({ title: 'My stay', text }); else { await navigator.clipboard.writeText(text); toast('Copied'); } } catch { /* dismissed */ }
+          try { if (navigator.share) await navigator.share({ get title() { return tr('s.k_my_stay'); }, text }); else { await navigator.clipboard.writeText(text); toast(tr('s.p_copied')); } } catch { /* dismissed */ }
         }}><Icon name="share" size={16} /> {tr('s.share')}</Button>
         <Link className="btn btn--secondary" to={`/hotels/${b.property.id}`}><Icon name="hotel" size={16} /> {tr('s.view_property')}</Link>
         <Link className="btn btn--ghost" to={`/help/new?hotelBookingId=${b.id}&category=other&subject=${encodeURIComponent(`${b.property.name} · ${b.number}`)}`}><Icon name="help" size={16} /> {tr('wal.contact')}</Link>
@@ -131,7 +131,7 @@ export function HotelBookingPage() {
                   <strong className="small">{rv[k]}</strong></label>
               ))}
               <textarea className="ht-textarea" rows={3} maxLength={3000} placeholder={tr('s.what_should_other_guests_know_option')} value={comment} onChange={(e) => setComment(e.target.value)} aria-label={tr('s.review')} />
-              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: { ...rv, comment }, done: 'Thanks for your review' })}>{tr('s.submit_review')}</Button>
+              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: { ...rv, comment }, done: tr('s.p_thanks_for_your_review') })}>{tr('s.submit_review')}</Button>
             </>
           )}
         </section>
@@ -144,11 +144,11 @@ export function HotelBookingPage() {
           <p className="small">{b.policy}</p>
           <dl className="ht-dl">
             <dt>{tr('s.cancellation_fee')}</dt><dd>{b.cancellation.fee != null ? formatMoney(b.cancellation.fee) : '—'}</dd>
-            <dt>{tr('s.refund')}</dt><dd>{b.cancellation.refund != null ? `${formatMoney(b.cancellation.refund)} to your Click. Wallet, immediately` : 'Nothing was charged online'}</dd>
+            <dt>{tr('s.refund')}</dt><dd>{b.cancellation.refund != null ? `${formatMoney(b.cancellation.refund)} to your Click. Wallet, immediately` : tr('s.p_nothing_was_charged_online')}</dd>
           </dl>
           <p className="small ht-muted">{b.cancellation.note}</p>
           <div role="radiogroup" aria-label={tr('s.reason')}>{REASONS.map((r) => <label key={r} className="ht-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}</div>
-          <Button block variant="danger" loading={act.isPending} disabled={!b.cancellation.allowed} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>{tr('s.cancel_booking')}</Button>
+          <Button block variant="danger" loading={act.isPending} disabled={!b.cancellation.allowed} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: tr('s.p_booking_cancelled') })}>{tr('s.cancel_booking')}</Button>
         </div>
       </Sheet>
     </div>

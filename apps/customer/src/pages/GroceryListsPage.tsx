@@ -28,7 +28,7 @@ export function GroceryListsPage() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = lists.data?.results.find((l) => l.id === activeId) ?? lists.data?.results[0] ?? null;
   const [text, setText] = useState('');
-  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : 'Something went wrong. Try again.', 'error');
+  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong_try_again'), 'error');
   const put = (l: ShoppingList) => qc.setQueryData(listsKey, (old: { results: ShoppingList[] } | undefined) =>
     ({ results: [l, ...(old?.results ?? []).filter((x) => x.id !== l.id)] }));
   const create = useMutation({ mutationFn: api.groceries.lists.create, onSuccess: (l) => { put(l); setActiveId(l.id); }, onError: fail });
@@ -48,7 +48,7 @@ export function GroceryListsPage() {
         <div className="gr-callout">
           <span>Start a list with: <strong>{preset.split(',').map((s) => s.trim()).filter(Boolean).join(', ')}</strong>?</span>
           <div className="row">
-            <Button size="sm" onClick={() => { create.mutate({ name: 'From Buddy', items: preset.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30) }); setParams({}, { replace: true }); }}>{tr('s.create_list')}</Button>
+            <Button size="sm" onClick={() => { create.mutate({ get name() { return tr('s.k_from_buddy'); }, items: preset.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 30) }); setParams({}, { replace: true }); }}>{tr('s.create_list')}</Button>
             <Button size="sm" variant="ghost" onClick={() => setParams({}, { replace: true })}>{tr('s.not_now')}</Button>
           </div>
         </div>
@@ -56,7 +56,7 @@ export function GroceryListsPage() {
 
       {lists.isError ? <ErrorState error={lists.error} onRetry={() => lists.refetch()} /> : lists.isPending ? <Skeleton height={200} /> : !active ? (
         <EmptyState icon="receipt" title={tr('s.no_lists_yet')} message={tr('s.make_a_list_like_milk_rice_tomatoes')}
-          action={<Button onClick={() => create.mutate({ name: 'My list' })} loading={create.isPending}>{tr('s.new_list')}</Button>} />
+          action={<Button onClick={() => create.mutate({ get name() { return tr('s.k_my_list'); } })} loading={create.isPending}>{tr('s.new_list')}</Button>} />
       ) : (
         <>
           {lists.data!.results.length > 1 && (
@@ -64,7 +64,7 @@ export function GroceryListsPage() {
               <button type="button" className="chip" onClick={() => create.mutate({ name: `List ${lists.data!.results.length + 1}` })}>+ New</button></div>
           )}
           <section className="card card--pad stack">
-            <div className="spread"><h2 className="gr-h3">{active.name}</h2>{lists.data!.results.length === 1 && <button type="button" className="link-btn small" onClick={() => create.mutate({ name: 'List 2' })}>+ New list</button>}</div>
+            <div className="spread"><h2 className="gr-h3">{active.name}</h2>{lists.data!.results.length === 1 && <button type="button" className="link-btn small" onClick={() => create.mutate({ get name() { return tr('s.k_list_2'); } })}>+ New list</button>}</div>
             <form className="gr-listadd" onSubmit={(e) => { e.preventDefault(); if (text.trim()) addItem.mutate(text.trim()); }}>
               <input value={text} onChange={(e) => setText(e.target.value)} placeholder={tr('s.add_an_item_e_g_tomatoes')} aria-label={tr('s.add_an_item_to_the_list')} maxLength={80} />
               <Button size="sm" type="submit" loading={addItem.isPending} disabled={!text.trim()}>{tr('s.add')}</Button>

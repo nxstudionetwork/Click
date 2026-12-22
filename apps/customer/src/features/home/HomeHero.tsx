@@ -5,11 +5,11 @@ import { Icon, type IconName } from '../../components/ui';
 import { greetingFor } from '../../config/home';
 
 const ORBIT: { icon: IconName; theme: string; label: string }[] = [
-  { icon: 'food', theme: 'food', label: 'Food' },
-  { icon: 'ride', theme: 'ride', label: 'Rides' },
-  { icon: 'shop', theme: 'shopping', label: 'Shop' },
+  { icon: 'food', theme: 'food', get label() { return tr('s.xb_discover_eyebrow'); } },
+  { icon: 'ride', theme: 'ride', get label() { return tr('quick.rides'); } },
+  { icon: 'shop', theme: 'shopping', get label() { return tr('s.xb_everyday_eyebrow'); } },
   { icon: 'ticket', theme: 'movies', label: 'Showtime' },
-  { icon: 'grocery', theme: 'grocery', label: 'Groceries' },
+  { icon: 'grocery', theme: 'grocery', get label() { return tr('s.k_groceries'); } },
 ];
 
 /** Personal greeting + the Click. promise, with the brand icon at the centre of its services. */

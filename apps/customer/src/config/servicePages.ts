@@ -5,6 +5,7 @@
  */
 import type { StoreType } from '@click/api';
 import type { IconName } from '../components/ui';
+import { tr } from '../i18n';
 
 export interface ServicePageConfig {
   storeType: StoreType;
@@ -25,24 +26,24 @@ export interface ServicePageConfig {
 
 export const SERVICE_PAGES: Record<StoreType, ServicePageConfig> = {
   restaurant: {
-    storeType: 'restaurant', title: 'Food', quote: 'Good food. Great moments. One Click. away.',
+    storeType: 'restaurant', get title() { return tr('s.xb_discover_eyebrow'); }, get quote() { return tr('s.k_good_food_great_moments_one_click_away'); },
     searchPlaceholder: 'Search restaurants, dishes & cuisines', categoriesLabel: 'Cuisines', plural: 'restaurants', vegFilter: true,
     categoryIcons: { cafe: 'coffee', bakery: 'cake', desserts: 'cake', healthy: 'heart', 'south-indian': 'food', biryani: 'food' },
     fallbackIcon: 'food', dishesLabel: 'Dishes',
   },
   grocery: {
-    storeType: 'grocery', title: 'Groceries', quote: 'Fresh essentials, delivered fast. One Click. away.',
+    storeType: 'grocery', get title() { return tr('s.k_groceries'); }, get quote() { return tr('s.k_fresh_essentials_delivered_fast_one_cl'); },
     searchPlaceholder: 'Search groceries, brands & stores', categoriesLabel: 'Categories', plural: 'stores', vegFilter: false,
     categoryIcons: {}, fallbackIcon: 'grocery', dishesLabel: 'Products',
   },
   retail: {
-    storeType: 'retail', title: 'Shop', quote: 'Find what you love. One Click. away.',
+    storeType: 'retail', get title() { return tr('s.xb_everyday_eyebrow'); }, get quote() { return tr('s.k_find_what_you_love_one_click_away'); },
     searchPlaceholder: 'Search products, brands & shops', categoriesLabel: 'Categories', plural: 'shops', vegFilter: false,
     categoryIcons: { electronics: 'device', fashion: 'shirt', 'home-kitchen': 'home', sports: 'ball', books: 'receipt' },
     fallbackIcon: 'shop', dishesLabel: 'Products',
   },
   pharmacy: {
-    storeType: 'pharmacy', title: 'Pharma', quote: 'Medicines and health essentials. One Click. away.',
+    storeType: 'pharmacy', get title() { return tr('s.k_pharma'); }, get quote() { return tr('s.medicines_and_health_essentials_one'); },
     searchPlaceholder: 'Search medicines, health products & pharmacies', categoriesLabel: 'Categories', plural: 'pharmacies', vegFilter: false,
     categoryIcons: {}, fallbackIcon: 'plus', dishesLabel: 'Products',
   },
@@ -50,10 +51,10 @@ export const SERVICE_PAGES: Record<StoreType, ServicePageConfig> = {
 
 export type ServiceSort = '' | 'rating' | 'eta' | 'price_low' | 'price_high' | 'distance';
 export const SORTS: { id: ServiceSort; label: string; needsLocation?: boolean }[] = [
-  { id: '', label: 'Recommended' },
-  { id: 'rating', label: 'Rating' },
-  { id: 'eta', label: 'Delivery time' },
-  { id: 'price_low', label: 'Price: low to high' },
-  { id: 'price_high', label: 'Price: high to low' },
-  { id: 'distance', label: 'Distance', needsLocation: true },
+  { id: '', get label() { return tr('s.recommended'); } },
+  { id: 'rating', get label() { return tr('s.rating'); } },
+  { id: 'eta', get label() { return tr('s.k_delivery_time'); } },
+  { id: 'price_low', get label() { return tr('s.price_low_to_high'); } },
+  { id: 'price_high', get label() { return tr('s.price_high_to_low'); } },
+  { id: 'distance', get label() { return tr('s.distance'); }, needsLocation: true },
 ];

@@ -30,7 +30,7 @@ export function WalletEntryPage() {
           <div><dt>{tr('s.from_to')}</dt><dd>{t.bucketLabel}</dd></div>
           <div><dt>{tr('s.balance_before')}</dt><dd>{money(t.balanceBefore)}</dd></div>
           <div><dt>{tr('s.balance_after')}</dt><dd>{money(t.balanceAfter)}</dd></div>
-          {t.expiresAt && <div><dt>{t.credit?.expired ? 'Expired on' : 'Valid till'}</dt><dd>{dateTimeOf(t.expiresAt)}</dd></div>}
+          {t.expiresAt && <div><dt>{t.credit?.expired ? tr('s.p_expired_on') : tr('s.valid_till')}</dt><dd>{dateTimeOf(t.expiresAt)}</dd></div>}
           {t.credit && <div><dt>{tr('s.credit_left')}</dt><dd>{money(t.credit.remaining)} <span className="small mn-muted">({money(t.credit.used)} used)</span></dd></div>}
           {t.fromCredit && <div><dt>{tr('s.paid_from')}</dt><dd><Link to={`/wallet/activity/${t.fromCredit.id}`} className="mn-link">{t.fromCredit.description}</Link></dd></div>}
           {t.topup && <div><dt>{tr('s.added_via')}</dt><dd>{t.topup.method.toUpperCase()} · <span className="mn-mono">{t.topup.providerReference}</span></dd></div>}

@@ -6,6 +6,7 @@
  */
 import type { StoreType } from '@click/api';
 import type { IconName } from '../components/ui';
+import { tr } from '../i18n';
 
 export type ServiceStatus = 'live' | 'soon';
 export type Theme = 'default' | 'food' | 'grocery' | 'shopping' | 'ride' | 'parcel' | 'movies' | 'services' | 'events' | 'hotels' | 'travel' | 'bookings' | 'rewards' | 'wallet' | 'buzz' | 'buddy' | 'explore' | 'profile' | 'activity' | 'offers' | 'pharma' | 'live';
@@ -27,22 +28,22 @@ export interface ClickService {
 }
 
 export const SERVICES: ClickService[] = [
-  { id: 'food', name: 'Food', tagline: 'Restaurants near you', icon: 'food', path: '/food', status: 'live', theme: 'food', storeType: 'restaurant' },
-  { id: 'groceries', name: 'Groceries', tagline: 'Daily essentials, fast', icon: 'grocery', path: '/groceries', status: 'live', theme: 'grocery', storeType: 'grocery' },
-  { id: 'shopping', name: 'Shop', short: 'Shop', tagline: 'Electronics, fashion, home', icon: 'shop', path: '/shopping', status: 'live', theme: 'shopping', storeType: 'retail' },
-  { id: 'rides', name: 'Rides', short: 'Ride', tagline: 'Bike, auto and cab rides', icon: 'ride', path: '/rides', status: 'live', theme: 'ride',
+  { id: 'food', get name() { return tr('s.xb_discover_eyebrow'); }, get tagline() { return tr('s.k_restaurants_near_you'); }, icon: 'food', path: '/food', status: 'live', theme: 'food', storeType: 'restaurant' },
+  { id: 'groceries', get name() { return tr('s.k_groceries'); }, get tagline() { return tr('s.k_daily_essentials_fast'); }, icon: 'grocery', path: '/groceries', status: 'live', theme: 'grocery', storeType: 'grocery' },
+  { id: 'shopping', get name() { return tr('s.xb_everyday_eyebrow'); }, get short() { return tr('s.xb_everyday_eyebrow'); }, get tagline() { return tr('s.k_electronics_fashion_home'); }, icon: 'shop', path: '/shopping', status: 'live', theme: 'shopping', storeType: 'retail' },
+  { id: 'rides', get name() { return tr('quick.rides'); }, get short() { return tr('nav.ride'); }, get tagline() { return tr('s.k_bike_auto_and_cab_rides'); }, icon: 'ride', path: '/rides', status: 'live', theme: 'ride',
     upcoming: ['Pickup and drop with saved places', 'Ride options with upfront fare estimates', 'Driver and vehicle details', 'Ride history and receipts'] },
-  { id: 'parcels', name: 'Parcel', short: 'Parcel', tagline: 'Send, receive and store pickup across town', icon: 'parcel', path: '/parcels', status: 'live', theme: 'parcel' },
-  { id: 'movies', name: 'Showtime', tagline: 'Cinema and live shows near you', icon: 'film', path: '/showtime', status: 'live', theme: 'movies' },
-  { id: 'events', name: 'Events', tagline: 'Plan events, find teams and venues', icon: 'gift', path: '/events', status: 'live', theme: 'events' },
-  { id: 'hotels', name: 'Hotels', tagline: 'Find a place. Compare it. Book it.', icon: 'hotel', path: '/hotels', status: 'live', theme: 'hotels' },
-  { id: 'live', name: 'Live', tagline: 'Series, episodes, films and live streams', icon: 'tv', path: '/live', status: 'live', theme: 'live' },
-  { id: 'liveshows', name: 'Live Shows', tagline: 'Concerts, comedy, theatre and more', icon: 'ticket', path: '/showtime/search?kind=event', status: 'live', theme: 'movies' },
-  { id: 'travel', name: 'Travel', tagline: 'Buses, trains and flights — all in one journey', icon: 'bus', path: '/travel', status: 'live', theme: 'travel' },
-  { id: 'bookings', name: 'Bookings', tagline: 'Temples, attractions, experiences — and all your bookings', icon: 'temple', path: '/bookings', status: 'live', theme: 'bookings' },
-  { id: 'pharma', name: 'Pharma', tagline: 'Medicines and health essentials from local pharmacies', icon: 'plus', path: '/pharma', status: 'live', theme: 'pharma', storeType: 'pharmacy' },
-  { id: 'services', name: 'Services', short: 'Services', tagline: 'Plumbers, electricians, cleaners and more', icon: 'wrench', path: '/services', status: 'live', theme: 'services' },
-  { id: 'buzz', name: 'Buzz', tagline: 'Instants you can act on', icon: 'play', path: '/buzz', status: 'live', theme: 'buzz' },
+  { id: 'parcels', get name() { return tr('s.parcel'); }, get short() { return tr('s.parcel'); }, get tagline() { return tr('s.k_send_receive_and_store_pickup_across_t'); }, icon: 'parcel', path: '/parcels', status: 'live', theme: 'parcel' },
+  { id: 'movies', name: 'Showtime', get tagline() { return tr('s.k_cinema_and_live_shows_near_you'); }, icon: 'film', path: '/showtime', status: 'live', theme: 'movies' },
+  { id: 'events', get name() { return tr('s.events'); }, get tagline() { return tr('s.k_plan_events_find_teams_and_venues'); }, icon: 'gift', path: '/events', status: 'live', theme: 'events' },
+  { id: 'hotels', get name() { return tr('s.hotels'); }, get tagline() { return tr('s.k_find_a_place_compare_it_book_it'); }, icon: 'hotel', path: '/hotels', status: 'live', theme: 'hotels' },
+  { id: 'live', name: 'Live', get tagline() { return tr('s.k_series_episodes_films_and_live_streams'); }, icon: 'tv', path: '/live', status: 'live', theme: 'live' },
+  { id: 'liveshows', get name() { return tr('s.k_live_shows'); }, get tagline() { return tr('s.k_concerts_comedy_theatre_and_more'); }, icon: 'ticket', path: '/showtime/search?kind=event', status: 'live', theme: 'movies' },
+  { id: 'travel', get name() { return tr('s.travel'); }, get tagline() { return tr('s.k_buses_trains_and_flights_all_in_one_jo'); }, icon: 'bus', path: '/travel', status: 'live', theme: 'travel' },
+  { id: 'bookings', get name() { return tr('quick.bookings'); }, get tagline() { return tr('s.k_temples_attractions_experiences_and_al'); }, icon: 'temple', path: '/bookings', status: 'live', theme: 'bookings' },
+  { id: 'pharma', get name() { return tr('s.k_pharma'); }, get tagline() { return tr('s.k_medicines_and_health_essentials_from_l'); }, icon: 'plus', path: '/pharma', status: 'live', theme: 'pharma', storeType: 'pharmacy' },
+  { id: 'services', get name() { return tr('s.services'); }, get short() { return tr('s.services'); }, get tagline() { return tr('s.k_plumbers_electricians_cleaners_and_mor'); }, icon: 'wrench', path: '/services', status: 'live', theme: 'services' },
+  { id: 'buzz', name: 'Buzz', get tagline() { return tr('s.k_instants_you_can_act_on'); }, icon: 'play', path: '/buzz', status: 'live', theme: 'buzz' },
 ];
 
 /**
@@ -50,19 +51,19 @@ export const SERVICES: ClickService[] = [
  * they need a signed-in customer and are always live.
  */
 export const PERSONAL_FEATURES: ClickService[] = [
-  { id: 'activity', name: 'Activity', tagline: 'Your orders and bookings', icon: 'history', path: '/activity', status: 'live', theme: 'activity' },
-  { id: 'buddy', name: 'Buddy', tagline: 'Your Click. assistant', icon: 'sparkle', path: '/buddy', status: 'live', theme: 'buddy' },
-  { id: 'offers', name: 'Offers', tagline: 'Live deals across Click.', icon: 'tag', path: '/offers', status: 'live', theme: 'offers' },
-  { id: 'rewards', name: 'Rewards', tagline: 'Click. points on every order', icon: 'star', path: '/rewards', status: 'live', theme: 'rewards' },
-  { id: 'wallet', name: 'Wallet', tagline: 'Balance, refunds and credits', icon: 'wallet', path: '/wallet', status: 'live', theme: 'wallet' },
-  { id: 'discover', name: 'Discover', tagline: 'New, popular and worth trying near you', icon: 'compass', path: '/discover', status: 'live', theme: 'explore' },
-  { id: 'referrals', name: 'Refer a friend', tagline: 'Invite friends, both get points', icon: 'gift', path: '/referrals', status: 'live', theme: 'rewards' },
-  { id: 'giftcards', name: 'Gift Cards', tagline: 'Give something they’ll love', icon: 'gift', path: '/gift-cards', status: 'live', theme: 'offers' },
-  { id: 'safety', name: 'Safety Center', tagline: 'Emergency help and reporting', icon: 'shield', path: '/safety', status: 'live', theme: 'ride' },
-  { id: 'invoices', name: 'Invoices', tagline: 'Invoices for orders and bookings', icon: 'receipt', path: '/account/invoices', status: 'live', theme: 'wallet' },
-  { id: 'reviews', name: 'Reviews', tagline: 'Rate what you bought and booked', icon: 'star', path: '/account/reviews', status: 'live', theme: 'rewards' },
-  { id: 'cart', name: 'Cart', tagline: 'Everything you picked, ready when you are', icon: 'bag', path: '/cart', status: 'live', theme: 'shopping' },
-  { id: 'search', name: 'Search', tagline: 'Search all of Click.', icon: 'search', path: '/search', status: 'live', theme: 'default' },
+  { id: 'activity', get name() { return tr('s.activity'); }, get tagline() { return tr('s.k_your_orders_and_bookings'); }, icon: 'history', path: '/activity', status: 'live', theme: 'activity' },
+  { id: 'buddy', name: 'Buddy', get tagline() { return tr('s.k_your_click_assistant'); }, icon: 'sparkle', path: '/buddy', status: 'live', theme: 'buddy' },
+  { id: 'offers', get name() { return tr('s.rail_offers'); }, get tagline() { return tr('s.k_live_deals_across_click'); }, icon: 'tag', path: '/offers', status: 'live', theme: 'offers' },
+  { id: 'rewards', get name() { return tr('s.rail_rewards'); }, get tagline() { return tr('s.k_click_points_on_every_order'); }, icon: 'star', path: '/rewards', status: 'live', theme: 'rewards' },
+  { id: 'wallet', get name() { return tr('s.rail_wallet'); }, get tagline() { return tr('s.k_balance_refunds_and_credits'); }, icon: 'wallet', path: '/wallet', status: 'live', theme: 'wallet' },
+  { id: 'discover', get name() { return tr('s.discover'); }, get tagline() { return tr('s.k_new_popular_and_worth_trying_near_you'); }, icon: 'compass', path: '/discover', status: 'live', theme: 'explore' },
+  { id: 'referrals', get name() { return tr('s.rail_refer'); }, get tagline() { return tr('s.k_invite_friends_both_get_points'); }, icon: 'gift', path: '/referrals', status: 'live', theme: 'rewards' },
+  { id: 'giftcards', get name() { return tr('s.gift_cards'); }, get tagline() { return tr('s.k_give_something_they_ll_love'); }, icon: 'gift', path: '/gift-cards', status: 'live', theme: 'offers' },
+  { id: 'safety', get name() { return tr('s.safety_center'); }, get tagline() { return tr('s.k_emergency_help_and_reporting'); }, icon: 'shield', path: '/safety', status: 'live', theme: 'ride' },
+  { id: 'invoices', get name() { return tr('quick.invoices'); }, get tagline() { return tr('s.k_invoices_for_orders_and_bookings'); }, icon: 'receipt', path: '/account/invoices', status: 'live', theme: 'wallet' },
+  { id: 'reviews', get name() { return tr('quick.reviews'); }, get tagline() { return tr('s.k_rate_what_you_bought_and_booked'); }, icon: 'star', path: '/account/reviews', status: 'live', theme: 'rewards' },
+  { id: 'cart', get name() { return tr('quick.cart'); }, get tagline() { return tr('s.k_everything_you_picked_ready_when_you_a'); }, icon: 'bag', path: '/cart', status: 'live', theme: 'shopping' },
+  { id: 'search', get name() { return tr('s.search'); }, get tagline() { return tr('s.k_search_all_of_click'); }, icon: 'search', path: '/search', status: 'live', theme: 'default' },
 ];
 
 /** Every Click. feature, alphabetically by its customer-facing name (computed, never hand-ordered). */

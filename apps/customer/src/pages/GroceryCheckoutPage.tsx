@@ -22,11 +22,12 @@ import { track } from '../lib/analytics';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 import { useDeliveryLocation } from '../location/LocationProvider';
+import { addressLabel } from '../location/addressLabel';
 
 const SUBS: { id: Substitution; label: string; hint: string }[] = [
-  { id: 'none', label: 'Don’t substitute', hint: 'Unavailable items are left out and not charged.' },
-  { id: 'similar', label: 'Substitute with a similar item', hint: 'Same kind and size; never a higher price than the original.' },
-  { id: 'store_choice', label: 'Let the store choose within my preference', hint: 'Tell the store what you’d accept below.' },
+  { id: 'none', get label() { return tr('s.k_don_t_substitute'); }, get hint() { return tr('s.k_unavailable_items_are_left_out_and_not'); } },
+  { id: 'similar', get label() { return tr('s.k_substitute_with_a_similar_item'); }, get hint() { return tr('s.k_same_kind_and_size_never_a_higher_pric'); } },
+  { id: 'store_choice', get label() { return tr('s.k_let_the_store_choose_within_my_prefere'); }, get hint() { return tr('s.k_tell_the_store_what_you_d_accept_below'); } },
 ];
 
 /** Grocery checkout: address → per-store delivery mode/slot → substitutions → offers → payment, priced by the server. */
@@ -106,7 +107,7 @@ export function GroceryCheckoutPage() {
                 {list.map((a) => (
                   <label key={a.id} className="option">
                     <input type="radio" name="address" checked={addressId === a.id} onChange={() => { setAddressId(a.id); select(a.id); setDelivery({}); }} />
-                    <div><strong style={{ textTransform: 'capitalize' }}>{a.label}</strong>
+                    <div><strong style={{ textTransform: 'capitalize' }}>{addressLabel(a.label)}</strong>
                       <div className="muted small">{[a.line1, a.line2, a.city, a.postalCode].filter(Boolean).join(', ')}</div>
                       {(!a.latitude || !a.longitude) && <div className="small gr-warn">{tr('s.no_map_pin_delivery_times_can_t_be_e')}</div>}
                     </div>
@@ -192,7 +193,7 @@ export function GroceryCheckoutPage() {
               <div key={s.storeId} className="stack" style={{ gap: 4 }}>
                 {c.groups.length > 1 && <strong className="small">{grp?.store.name}</strong>}
                 <div className="spread small"><span>{tr('order.items')}</span><span>{formatMoney(s.subtotal)}</span></div>
-                <div className="spread small"><span>{tr('s.delivery')}</span><span>{Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : 'Free'}</span></div>
+                <div className="spread small"><span>{tr('s.delivery')}</span><span>{Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : tr('s.p_free')}</span></div>
                 <div className="spread small"><span>{tr('cart.taxes')}</span><span>{formatMoney(s.tax)}</span></div>
                 {Number(s.discount) > 0 && <div className="spread small gr-save"><span>{s.offerTitle || 'Offer'}</span><span>−{formatMoney(s.discount)}</span></div>}
               </div>

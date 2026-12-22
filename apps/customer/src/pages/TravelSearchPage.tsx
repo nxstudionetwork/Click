@@ -73,13 +73,13 @@ export function TravelSearchPage() {
   const setSearch = (patch: Partial<typeof s>) => { nav(`/travel/search?${searchQs({ ...s, ...patch }, { sort: sp.get('sort') ?? '' })}`, { replace: true }); setPicked([]); };
   const saveRoute = useMutation({
     mutationFn: async () => { if (first?.savedRouteId) await api.customer.wishlist.remove(first.savedRouteId); else await api.travel.saveRoute(s.origin, s.destination); },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['travel'] }); toast(first?.savedRouteId ? 'Route removed from My routes' : 'Route saved to My routes and your Wishlist'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['travel'] }); toast(first?.savedRouteId ? tr('s.p_route_removed_from_my_routes') : tr('s.p_route_saved_to_my_routes_and')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
   const follow = useMutation({
     mutationFn: () => api.travel.addAlert({ origin: s.origin, destination: s.destination, mode: s.mode, date: s.date }),
-    onSuccess: (a) => toast(a.lastFare ? `Following the fare: lowest is ${formatMoney(a.lastFare)} now. We’ll notify you when it changes.` : 'Following this journey. We’ll notify you when fares appear or change.'),
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t follow this journey.', 'error'),
+    onSuccess: (a) => toast(a.lastFare ? `Following the fare: lowest is ${formatMoney(a.lastFare)} now. We’ll notify you when it changes.` : tr('s.p_following_this_journey_well_notify_you')),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_follow_this_journey'), 'error'),
   });
   const detailTo = (o: (typeof results)[number]) => `/travel/journey/${o.journeyId}/${o.fromStopId}/${o.toStopId}?${searchQs(s)}`;
   const activeCount = Object.keys(filters).filter((k) => k !== 'sort').length;
@@ -118,7 +118,7 @@ export function TravelSearchPage() {
       )}
 
       {q.isError ? (
-        err?.status === 503 ? <ErrorState error={new Error('Travel options are temporarily unavailable.')} onRetry={() => q.refetch()} />
+        err?.status === 503 ? <ErrorState error={new Error(tr('s.p_travel_options_are_temporarily_unavailable'))} onRetry={() => q.refetch()} />
           : err?.status === 400 ? <EmptyState icon="alert" title={tr('s.check_your_search')} message={err.message} action={<Link to="/travel" className="tv-btn">{tr('s.edit_search')}</Link>} />
             : <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : !first ? (
@@ -147,13 +147,13 @@ export function TravelSearchPage() {
                 </select></label>
               {status === 'authenticated' && <>
                 <button type="button" className="tv-ghostbtn" aria-pressed={!!first.savedRouteId} onClick={() => saveRoute.mutate()} disabled={saveRoute.isPending}>
-                  <Icon name="heart" size={16} /> {first.savedRouteId ? 'Saved route' : 'Save route'}</button>
+                  <Icon name="heart" size={16} /> {first.savedRouteId ? tr('s.p_saved_route') : tr('s.p_save_route')}</button>
                 <button type="button" className="tv-ghostbtn" onClick={() => follow.mutate()} disabled={follow.isPending}><Icon name="bell" size={16} /> {tr('s.fare_alert')}</button>
               </>}
             </div>
             {results.length === 0 ? (
-              <EmptyState icon="search" title={first.total ? 'No journeys match these filters' : 'No journeys found'}
-                message={first.total ? 'Clear a filter to see more.' : 'Try another date, a nearby station or airport, or a different transport type.'}
+              <EmptyState icon="search" title={first.total ? tr('s.p_no_journeys_match_these_filters') : tr('s.p_no_journeys_found')}
+                message={first.total ? tr('s.p_clear_a_filter_to_see_more') : tr('s.p_try_another_date_a_nearby_station')}
                 action={<div className="tv-alts">
                   {first.total > 0 && <Button variant="secondary" onClick={() => setSp(new URLSearchParams(searchQs(s, { prefs: '1' })), { replace: true })}>{tr('s.clear_filters')}</Button>}
                   {first.alternatives.map((a) => <Button key={a.mode} variant="secondary" onClick={() => setSearch({ mode: a.mode, travelClass: '' })}>
@@ -219,7 +219,7 @@ function FilterPanel({ s, f, sp, toggle, setParam, onReset }: {
       <Group title={tr('s.arrival')}>{f.departure.map((d) => box('arrival', d.code, d.label))}</Group>
       {s.mode === 'bus' && (f.boarding?.length ?? 0) > 0 && <Group title={tr('s.boarding_point')}>{f.boarding!.map((p) => box('boarding', p.id, p.name))}</Group>}
       {s.mode === 'bus' && (f.dropping?.length ?? 0) > 0 && <Group title={tr('s.dropping_point')}>{f.dropping!.map((p) => box('dropping', p.id, p.name))}</Group>}
-      {f.operators.length > 1 && <Group title={s.mode === 'flight' ? 'Airlines' : s.mode === 'train' ? 'Rail operator' : 'Operators'}>{f.operators.map((o) => box('operators', o.id, o.name))}</Group>}
+      {f.operators.length > 1 && <Group title={s.mode === 'flight' ? tr('s.p_airlines') : s.mode === 'train' ? tr('s.p_rail_operator') : tr('s.p_operators')}>{f.operators.map((o) => box('operators', o.id, o.name))}</Group>}
       {f.amenities.length > 0 && <Group title={tr('s.amenities')}>{f.amenities.map((a) => box('amenities', a, a))}</Group>}
       <Group title={tr('s.cancellation')}>{CANCEL.filter(([v]) => f.cancellation.includes(v!)).map(([v, l]) => box('cancellation', v!, l))}</Group>
       {s.mode !== 'train' && (
@@ -228,7 +228,7 @@ function FilterPanel({ s, f, sp, toggle, setParam, onReset }: {
         ))}{sp.get('min_rating') && <button type="button" className="tv-link small" onClick={() => setParam('min_rating', null)}>{tr('s.any_rating')}</button>}</Group>
       )}
       <Group title={tr('s.more')}>
-        <label className="tv-check"><input type="checkbox" checked={sp.get('available_only') === '1'} onChange={(e) => setParam('available_only', e.target.checked ? '1' : null)} /> {s.mode === 'train' ? 'Bookable now (incl. RAC / waitlist)' : 'Seats available'}</label>
+        <label className="tv-check"><input type="checkbox" checked={sp.get('available_only') === '1'} onChange={(e) => setParam('available_only', e.target.checked ? '1' : null)} /> {s.mode === 'train' ? tr('s.p_bookable_now_incl_rac_waitlist') : tr('s.p_seats_available')}</label>
         {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('refundable') === '1'} onChange={(e) => setParam('refundable', e.target.checked ? '1' : null)} /> {tr('s.refundable_fares')}</label>}
         {s.mode === 'flight' && <label className="tv-check"><input type="checkbox" checked={sp.get('checked_bag') === '1'} onChange={(e) => setParam('checked_bag', e.target.checked ? '1' : null)} /> {tr('s.checked_baggage_included')}</label>}
         <label className="tv-mini"><span className="small">{tr('s.max_duration_hours')}</span><input inputMode="numeric" defaultValue={sp.get('max_duration') ?? ''} onBlur={(e) => setParam('max_duration', e.target.value.replace(/\D/g, '') || null)} /></label>
@@ -258,8 +258,8 @@ function EditSheet({ open, onClose, s, first, onSearch }: {
         {error && <p className="tv-error small" role="alert">{error}</p>}
         <Button block onClick={() => {
           const o = from ?? first?.query.origin, d = to ?? first?.query.destination;
-          if (!o || !d) return setError('Choose From and To.');
-          if (o.citySlug === d.citySlug) return setError('From and To can’t be the same city.');
+          if (!o || !d) return setError(tr('s.p_choose_from_and_to'));
+          if (o.citySlug === d.citySlug) return setError(tr('s.p_from_and_to_cant_be_the'));
           onSearch({ origin: o.slug, destination: d.slug, date, ...pax });
         }}>{tr('s.search')}</Button>
       </div>

@@ -91,7 +91,7 @@ export function ServicePage({ storeType }: { storeType: StoreType }) {
           <FacetResults type={storeType} category={category} section={section} under={under} veg={filters.veg} label={selectedName ?? config.dishesLabel}
             onClear={() => patch({ section: '', under: '' })} />
           <StoreFeed query={query} plural={config.plural}
-            empty={{ title: `No ${config.plural} match`, message: 'Try removing a filter or choosing another category.', action: <button className="btn btn--outline" onClick={clearAll}>{tr('s.clear_filters')}</button> }} />
+            empty={{ title: `No ${config.plural} match`, message: tr('s.p_try_removing_a_filter_or_choosing'), action: <button className="btn btn--outline" onClick={clearAll}>{tr('s.clear_filters')}</button> }} />
         </section>
       ) : (
         <div className="svc-feed">
@@ -131,7 +131,7 @@ function SearchResults({ config, q, query, onClear }: { config: (typeof SERVICE_
       )}
       <h3>{config.plural[0]!.toUpperCase() + config.plural.slice(1)}</h3>
       <StoreFeed query={query} plural={config.plural} empty={{
-        title: products.length ? `No ${config.plural} by that name` : 'We couldn’t find that.',
+        title: products.length ? `No ${config.plural} by that name` : tr('s.p_we_couldnt_find_that'),
         message: `Try another ${config.storeType === 'restaurant' ? 'restaurant, dish or cuisine' : 'product, brand or store'}.`,
         action: <button className="btn btn--outline" onClick={onClear}>Browse {config.title}</button>,
       }} />

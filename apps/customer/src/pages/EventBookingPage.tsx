@@ -36,7 +36,7 @@ export function EventBookingPage() {
       qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
       if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
     },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong'), 'error'),
   });
 
   if (q.isError) return <div className="ev-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
@@ -49,7 +49,7 @@ export function EventBookingPage() {
     <div className="ev-page" data-theme="events" style={{ ['--ev-accent' as string]: b.provider.accent }}>
       <Link to="/events/mine" className="ev-back"><Icon name="back" size={18} /> {tr('s.my_events')}</Link>
       {(location.state as { justBooked?: boolean } | null)?.justBooked && (
-        <div className="ev-banner" role="status"><Icon name="check" size={18} /> {b.status === 'confirmed' ? 'Booking confirmed and paid.' : `Booking held. Pay by ${fmtDate(b.payBy)} to keep it.`}</div>
+        <div className="ev-banner" role="status"><Icon name="check" size={18} /> {b.status === 'confirmed' ? tr('s.p_booking_confirmed_and_paid') : `Booking held. Pay by ${fmtDate(b.payBy)} to keep it.`}</div>
       )}
       <header className="ev-planhead">
         <span className="ev-kicker">{b.number} · {b.plan.eventType}</span>
@@ -64,7 +64,7 @@ export function EventBookingPage() {
 
       <div className="ev-bookpro">
         <ProviderMark p={b.provider} size={52} />
-        <div><strong>{b.provider.name}</strong><span className="small ev-muted">{b.provider.verified ? 'Verified · ' : ''}{b.teamNote ? `Team: ${b.teamNote}` : 'Team details appear when assigned'}</span></div>
+        <div><strong>{b.provider.name}</strong><span className="small ev-muted">{b.provider.verified ? 'Verified · ' : ''}{b.teamNote ? `Team: ${b.teamNote}` : tr('s.p_team_details_appear_when_assigned')}</span></div>
         <Link to={`/events/providers/${b.provider.id}`} className="ev-link small">{tr('account.profile')}</Link>
       </div>
 
@@ -75,7 +75,7 @@ export function EventBookingPage() {
           {intent && <PayOnline intent={intent} what="event booking" onSettled={() => q.refetch()} />}
           {(!intent || intent.status !== 'pending') && <>
             <PayMethodPicker total={b.total} value={payWith} onChange={setPayWith} name="ev-pay-method" />
-            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: 'Paid — booking confirmed' })}>Pay {formatMoney(b.total)}</Button>
+            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: tr('s.p_paid_booking_confirmed') })}>Pay {formatMoney(b.total)}</Button>
           </>}
         </section>
       )}
@@ -107,7 +107,7 @@ export function EventBookingPage() {
           {Number(b.discount) > 0 && <li><span>{tr('cart.discount')}</span><span>−{formatMoney(b.discount)}</span></li>}
           <li><span>{tr('s.tax')}</span><span>{formatMoney(b.tax)}</span></li>
           <li className="ev-lines__total"><span>{tr('order.total')}</span><span>{formatMoney(b.total)}</span></li>
-          <li><span>{tr('order.payment')}</span><span>{b.paymentStatusLabel}{b.payment ? ` · ${b.payment.method === 'wallet' ? 'Click. Wallet' : b.payment.method}` : ''}</span></li>
+          <li><span>{tr('order.payment')}</span><span>{b.paymentStatusLabel}{b.payment ? ` · ${b.payment.method === 'wallet' ? tr('s.p_click_wallet') : b.payment.method}` : ''}</span></li>
           {Number(b.refunded) > 0 && <li><span>{tr('paystat.refunded')}</span><span>{formatMoney(b.refunded)}</span></li>}
         </ul>
         {b.package && <p className="small ev-muted">Package: {b.package}</p>}
@@ -131,7 +131,7 @@ export function EventBookingPage() {
             <>
               {ASPECTS.map(([k, l]) => <div key={k} className="ev-aspectrow"><span className="small">{l}</span><Stars label={l} value={review[k]} onChange={(n) => setReview((r) => ({ ...r, [k]: n }))} /></div>)}
               <textarea className="ev-textarea" rows={3} maxLength={1500} placeholder={tr('s.how_was_it_optional')} value={review.comment} onChange={(e) => setReview((r) => ({ ...r, comment: e.target.value }))} aria-label={tr('s.review')} />
-              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: 'Thanks for your review' })}>{tr('s.submit_review')}</Button>
+              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: tr('s.p_thanks_for_your_review') })}>{tr('s.submit_review')}</Button>
               <p className="small ev-muted">Shown with a “Verified booking” label. Photo reviews aren’t supported yet.</p>
             </>
           )}
@@ -151,7 +151,7 @@ export function EventBookingPage() {
           <h2>{tr('s.cancel_this_booking')}</h2>
           <p className="small">{b.cancellation.note}</p>
           <div role="radiogroup" aria-label={tr('s.reason')}>{REASONS.map((r) => <label key={r} className="ev-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}</div>
-          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>{tr('s.cancel_booking')}</Button>
+          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: tr('s.p_booking_cancelled') })}>{tr('s.cancel_booking')}</Button>
         </div>
       </Sheet>
     </div>

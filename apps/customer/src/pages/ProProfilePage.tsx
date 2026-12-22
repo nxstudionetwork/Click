@@ -54,7 +54,7 @@ export function ProProfilePage() {
 
       <div className="sv-cta">
         <Link to={book(job)} className={`sv-btn sv-btn--big${p.servesLocation === false ? ' is-disabled' : ''}`} aria-disabled={p.servesLocation === false}>
-          {p.availability === 'now' ? 'Book now' : 'Book a time'}
+          {p.availability === 'now' ? tr('s.book_now') : tr('s.p_book_a_time')}
         </Link>
       </div>
 
@@ -90,15 +90,15 @@ export function ProProfilePage() {
         {p.hours.length === 0 ? <p className="small sv-muted">{tr('s.no_hours_set')}</p> : (
           <ul className="sv-hours">{DAYS.map((d, i) => {
             const w = p.hours.filter((h) => h.weekday === i);
-            return <li key={d}><span>{d}</span><span className={w.length ? '' : 'sv-muted'}>{w.length ? w.map((h) => `${t12(h.starts)} – ${t12(h.ends)}`).join(', ') : 'Off'}</span></li>;
+            return <li key={d}><span>{d}</span><span className={w.length ? '' : 'sv-muted'}>{w.length ? w.map((h) => `${t12(h.starts)} – ${t12(h.ends)}`).join(', ') : tr('s.p_off')}</span></li>;
           })}</ul>
         )}
       </Section>
 
-      <Section title={tr('quick.reviews')} kicker={p.rating ? `${p.rating.average} from ${p.rating.count} customers` : 'Verified customers only'}>
+      <Section title={tr('quick.reviews')} kicker={p.rating ? `${p.rating.average} from ${p.rating.count} customers` : tr('s.p_verified_customers_only')}>
         {(p.aspects.quality || p.aspects.behaviour || p.aspects.timeliness) && (
           <div className="sv-aspects">
-            {([['quality', 'Work quality'], ['behaviour', 'Behaviour'], ['timeliness', 'On time']] as const).map(([k, l]) => p.aspects[k] != null && (
+            {([['quality', tr('s.p_work_quality')], ['behaviour', tr('s.p_behaviour')], ['timeliness', tr('s.k_on_time')]] as const).map(([k, l]) => p.aspects[k] != null && (
               <div key={k}><span className="small">{l}</span><span className="sv-bar"><span style={{ width: `${(p.aspects[k]! / 5) * 100}%` }} /></span><strong className="small">{p.aspects[k]}</strong></div>
             ))}
           </div>

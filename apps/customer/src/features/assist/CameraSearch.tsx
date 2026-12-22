@@ -80,15 +80,15 @@ export function CameraSearch({ onDone }: { onDone: () => void }) {
         <div className="camera__view">
           <video ref={video} playsInline muted aria-label={tr('s.camera_preview')} />
           <span className="camera__frame" aria-hidden="true" />
-          <p className="camera__hint" role="status">{state === 'starting' ? 'Starting camera…' : 'Point at a QR code or a product barcode'}</p>
+          <p className="camera__hint" role="status">{state === 'starting' ? tr('s.p_starting_camera') : tr('s.p_point_at_a_qr_code_or')}</p>
         </div>
       )}
       {state === 'found' && (
         <div className="state">
           <div className="state__icon"><Icon name="check" /></div>
-          <h3>{/^\d{8,14}$/.test(found.trim()) ? 'Barcode scanned' : 'Code scanned'}</h3>
+          <h3>{/^\d{8,14}$/.test(found.trim()) ? tr('s.p_barcode_scanned') : tr('s.p_code_scanned')}</h3>
           <p className="truncate" style={{ maxWidth: '100%' }}>{found}</p>
-          <Button onClick={() => open(resolveScan(found))}>{/^\d{8,14}$/.test(found.trim()) ? 'Find this product' : 'Open in Click.'}</Button>
+          <Button onClick={() => open(resolveScan(found))}>{/^\d{8,14}$/.test(found.trim()) ? tr('s.p_find_this_product') : tr('s.p_open_in_click')}</Button>
         </div>
       )}
       {state === 'unsupported' && <Note icon="camera" title={tr('s.camera_not_available')} text="This browser can’t open the camera. Search by typing instead." />}

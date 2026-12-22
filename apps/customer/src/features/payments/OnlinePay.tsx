@@ -70,7 +70,7 @@ export function PayOnline({ intent, onSettled, what = 'order' }: { intent: Payme
       {p.client?.provider === 'sandbox' ? (
         <>
           <p className="small pay-online__test"><Icon name="alert" size={14} /> {p.client.instructions}</p>
-          {decide.isError && <p className="small" role="alert">{decide.error instanceof ApiError ? decide.error.message : 'The payment provider didn’t respond. Try again.'}</p>}
+          {decide.isError && <p className="small" role="alert">{decide.error instanceof ApiError ? decide.error.message : tr('s.p_the_payment_provider_didnt_respond_try')}</p>}
           <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
             <Button variant="secondary" loading={decide.isPending && decide.variables === 'failed'} onClick={() => decide.mutate('failed')}>{t('payon.decline')}</Button>
             <Button loading={decide.isPending && decide.variables === 'succeeded'} onClick={() => decide.mutate('succeeded')}>{t('payon.approve')}</Button>

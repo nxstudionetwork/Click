@@ -305,3 +305,14 @@ details.faq p { margin-top: var(--s-2); color: var(--c-ink-2); font-size: var(--
 .dtips { display: flex; flex-wrap: wrap; gap: 8px; }
 .dtips__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--c-line-strong); background: var(--c-surface); color: var(--c-ink-2); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
 .dtips__chip.is-on { border-color: var(--c-brand); background: var(--c-brand-soft); color: var(--c-brand); }
+
+/* ---- Delivery and payment options: long addresses, names and store lists wrap inside the card ---- */
+.option > div, .option > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.option strong { display: block; }
+.option { transition: border-color .18s ease, box-shadow .18s ease, transform .12s ease; }
+.option:active { transform: scale(.995); }
+.seller-group .spread > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.seller-group .spread > span:last-child { flex: none; white-space: nowrap; }
+.seller-group__head > * { min-width: 0; overflow-wrap: anywhere; }
+.dtips__chip { max-width: 100%; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .option { transition: none; } }

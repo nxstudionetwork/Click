@@ -14,7 +14,7 @@ const remember = (q: string) => {
   try { localStorage.setItem(KEY, JSON.stringify([q, ...recent().filter((r) => r.toLowerCase() !== q.toLowerCase())].slice(0, 6))); } catch { /* storage unavailable */ }
 };
 const KIND: Record<string, { icon: IconName; label: string }> = {
-  title: { icon: 'film', label: 'Show' }, title_language: { icon: 'film', label: 'Language' }, cinema: { icon: 'pin', label: 'Cinema' }, person: { icon: 'user', label: 'Cast & crew' },
+  title: { icon: 'film', get label() { return tr('wal.showL'); } }, title_language: { icon: 'film', get label() { return tr('settings.language'); } }, cinema: { icon: 'pin', get label() { return tr('s.k_cinema'); } }, person: { icon: 'user', get label() { return tr('s.cast_crew'); } },
 };
 
 export function ShowtimeSearchField({ initial = '' }: { initial?: string }) {

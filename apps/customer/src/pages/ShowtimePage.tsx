@@ -56,8 +56,8 @@ export function ShowtimePage() {
 
           {d!.cinemas.length > 0 && (
             <section className="st-sec" aria-label={tr('s.cinemas_near_you')}>
-              <SectionHead title={d!.locationUsed ? 'Cinemas Near You' : 'Cinemas'}
-                subtitle={d!.locationUsed ? 'Nearest first, from your selected location.' : 'Choose a location on Home to see distances.'} />
+              <SectionHead title={d!.locationUsed ? tr('s.p_cinemas_near_you') : tr('s.cinemas')}
+                subtitle={d!.locationUsed ? tr('s.p_nearest_first_from_your_selected_location') : tr('s.p_choose_a_location_on_home_to')} />
               <div className="st-cinemas">
                 {d!.cinemas.slice(0, 6).map((c) => (
                   <Link key={c.id} to={`/showtime/search?q=${encodeURIComponent(c.name)}`} className="st-cinema">
@@ -113,7 +113,7 @@ function Featured({ f, onTrailer }: { f: NonNullable<import('@click/api').Showti
       <div className="st-hero__body">
         <div className="st-hero__poster"><Poster t={f} eager /></div>
         <div>
-          <span className="st-hero__eyebrow">{f.headline || (f.status === 'coming_soon' ? 'Coming soon' : 'Featured')}</span>
+          <span className="st-hero__eyebrow">{f.headline || (f.status === 'coming_soon' ? tr('s.p_coming_soon') : tr('s.featured'))}</span>
           <h2 className="st-hero__title">{f.title}</h2>
           <div className="st-meta">
             {f.genres.slice(0, 2).join(' • ')}

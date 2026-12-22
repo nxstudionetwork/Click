@@ -20,7 +20,7 @@ export function DiscoverTile({ c, onHidden }: { c: DiscoverCard; onHidden?: () =
   const toast = useToast();
   const ref = useRef<HTMLDivElement>(null);
   const [why, setWhy] = useState(false);
-  const hide = useMutation({ mutationFn: () => api.money.discover.hide(c.campaign!), onSuccess: () => { toast('You won’t see this ad again'); onHidden?.(); } });
+  const hide = useMutation({ mutationFn: () => api.money.discover.hide(c.campaign!), onSuccess: () => { toast(tr('s.p_you_wont_see_this_ad_again')); onHidden?.(); } });
   useEffect(() => {
     if (!c.sponsored || !c.token || !ref.current || typeof IntersectionObserver === 'undefined') return;
     let timer: ReturnType<typeof setTimeout> | undefined;

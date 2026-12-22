@@ -5,10 +5,10 @@ import { Icon, type IconName } from '../../components/ui';
 import type { Theme } from '../../config/services';
 
 export const CART_SERVICES: { type: StoreType; label: string; icon: IconName; theme: Theme; browse: string; cta: string }[] = [
-  { type: 'restaurant', label: 'Food', icon: 'food', theme: 'food', browse: '/food', cta: 'Order food' },
-  { type: 'grocery', label: 'Groceries', icon: 'grocery', theme: 'grocery', browse: '/groceries', cta: 'Shop groceries' },
-  { type: 'retail', label: 'Shop', icon: 'shop', theme: 'shopping', browse: '/shopping', cta: 'Browse Shop' },
-  { type: 'pharmacy', label: 'Pharma', icon: 'plus', theme: 'pharma', browse: '/pharma', cta: 'Find medicines' },
+  { type: 'restaurant', get label() { return tr('s.xb_discover_eyebrow'); }, icon: 'food', theme: 'food', browse: '/food', get cta() { return tr('s.xb_discover_cta'); } },
+  { type: 'grocery', get label() { return tr('s.k_groceries'); }, icon: 'grocery', theme: 'grocery', browse: '/groceries', get cta() { return tr('s.k_shop_groceries'); } },
+  { type: 'retail', get label() { return tr('s.xb_everyday_eyebrow'); }, icon: 'shop', theme: 'shopping', browse: '/shopping', get cta() { return tr('s.k_browse_shop'); } },
+  { type: 'pharmacy', get label() { return tr('s.k_pharma'); }, icon: 'plus', theme: 'pharma', browse: '/pharma', get cta() { return tr('s.k_find_medicines'); } },
 ];
 
 /**

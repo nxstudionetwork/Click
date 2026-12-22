@@ -32,8 +32,8 @@ export function ParcelDetailPage() {
   const [showPins, setShowPins] = useState(false);
   const cancel = useMutation({
     mutationFn: () => api.parcels.cancel(id, reason),
-    onSuccess: (p) => { qc.setQueryData(key, p); qc.invalidateQueries({ queryKey: ['customer', 'parcels'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast('Parcel cancelled'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t cancel.', 'error'),
+    onSuccess: (p) => { qc.setQueryData(key, p); qc.invalidateQueries({ queryKey: ['customer', 'parcels'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false); toast(tr('s.p_parcel_cancelled')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('order.cancelFail'), 'error'),
   });
   const share = useMutation({
     mutationFn: () => api.parcels.share(id),
@@ -42,10 +42,10 @@ export function ParcelDetailPage() {
       const text = `Track parcel ${q.data?.number} on Click.`;
       try {
         if (navigator.share) await navigator.share({ title: text, url });
-        else { await navigator.clipboard.writeText(url); toast('Tracking link copied (valid 7 days, shows status only)'); }
+        else { await navigator.clipboard.writeText(url); toast(tr('s.p_tracking_link_copied_valid_7_days')); }
       } catch { /* share sheet dismissed */ }
     },
-    onError: () => toast('Couldn’t create a tracking link.', 'error'),
+    onError: () => toast(tr('s.p_couldnt_create_a_tracking_link'), 'error'),
   });
 
   if (q.isError) {
@@ -57,7 +57,7 @@ export function ParcelDetailPage() {
   const p = q.data;
   const just = (location.state as { justBooked?: boolean } | null)?.justBooked && p.status !== 'unpaid';
   const pos = p.partner?.position;
-  const ONLINE: Record<string, string> = { upi: 'UPI', card: 'Card', netbanking: 'Net banking' };
+  const ONLINE: Record<string, string> = { upi: 'UPI', card: tr('s.p_card'), netbanking: tr('s.p_net_banking') };
   const payLabel = ONLINE[p.payment.method] ? `${ONLINE[p.payment.method]} · ${p.payment.refunded ? 'refunded to wallet' : p.status === 'unpaid' ? 'waiting for payment' : 'paid'}`
     : p.payment.method === 'wallet' ? `Click Wallet · ${p.payment.refunded ? 'refunded' : p.payment.status === 'captured' ? 'paid' : p.payment.status}`
     : `Cash to partner at pickup · ${p.payment.status === 'captured' ? 'collected' : p.payment.status === 'cancelled' ? 'not charged' : 'to pay at pickup'}`;
@@ -74,7 +74,7 @@ export function ParcelDetailPage() {
         <section className="pc-booked" role="status">
           <span className="pc-booked__check" aria-hidden="true"><Icon name="check" size={28} /></span>
           <h1>{tr('s.parcel_booked')}</h1>
-          <p>{p.status === 'scheduled' ? `Pickup scheduled for ${when(p.scheduledFor)}.` : 'We’re offering it to delivery partners nearby. You’ll be notified as it moves.'}</p>
+          <p>{p.status === 'scheduled' ? `Pickup scheduled for ${when(p.scheduledFor)}.` : tr('s.p_were_offering_it_to_delivery_partners')}</p>
           <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="#pc-track" className="btn btn--primary btn--sm">{tr('s.track_parcel')}</a>
             <Button size="sm" variant="outline" loading={share.isPending} onClick={() => share.mutate()}>{tr('s.share_tracking')}</Button>
@@ -96,7 +96,7 @@ export function ParcelDetailPage() {
         <div className="pc-dmain">
           <section className="pc-card" id="pc-track" aria-label={tr('s.tracking')}>
             <RouteLine from={p.pickup.label} to={p.drop.label} stops={p.stops.length} />
-            {p.deliverBy && p.isActive && <p className="small"><Icon name="clock" size={14} /> {p.service.code === 'express' ? 'Estimated delivery' : 'Delivery by'} {when(p.deliverBy)}</p>}
+            {p.deliverBy && p.isActive && <p className="small"><Icon name="clock" size={14} /> {p.service.code === 'express' ? tr('s.p_estimated_delivery') : tr('s.p_delivery_by')} {when(p.deliverBy)}</p>}
             <Timeline steps={p.timeline} />
             {p.partner ? (
               <div className="pc-partner">
@@ -118,12 +118,12 @@ export function ParcelDetailPage() {
           {(p.pins.pickup || p.pins.delivery) && (
             <section className="pc-card pc-pins" aria-label={tr('s.pins')}>
               <div className="spread"><h2 className="pc-h3">{tr('s.verification_pins')}</h2>
-                <button type="button" className="link-btn small" onClick={() => setShowPins((v) => !v)} aria-pressed={showPins}>{showPins ? 'Hide' : 'Show'}</button></div>
+                <button type="button" className="link-btn small" onClick={() => setShowPins((v) => !v)} aria-pressed={showPins}>{showPins ? tr('wal.hideL') : tr('wal.showL')}</button></div>
               <div className="pc-pins__row">
                 {p.pins.pickup && <div><span className="pc-kicker">{tr('s.pickup_pin')}</span><strong className="pc-pin">{showPins ? p.pins.pickup : '••••'}</strong>
-                  <span className="small muted">{p.mode === 'send' ? 'Give it to the partner when you hand over.' : 'Share it with the sender for the handover.'}</span></div>}
+                  <span className="small muted">{p.mode === 'send' ? tr('s.p_give_it_to_the_partner_when') : tr('s.p_share_it_with_the_sender_for')}</span></div>}
                 {p.pins.delivery && <div><span className="pc-kicker">{tr('s.delivery_pin')}</span><strong className="pc-pin">{showPins ? p.pins.delivery : '••••'}</strong>
-                  <span className="small muted">{p.mode === 'send' ? 'Share it only with the recipient.' : 'Give it to the partner when you receive it.'}</span></div>}
+                  <span className="small muted">{p.mode === 'send' ? tr('s.p_share_it_only_with_the_recipient') : tr('s.p_give_it_to_the_partner_when_2')}</span></div>}
               </div>
             </section>
           )}
@@ -142,7 +142,7 @@ export function ParcelDetailPage() {
             </dl>
             {p.proofs.length > 0 && (
               <div className="pc-proofs"><strong className="small">{tr('s.proof')}</strong>
-                {p.proofs.map((x, i) => <span key={i} className="small"><Icon name="check" size={13} /> {x.kindLabel}: {x.method === 'pin' ? 'PIN verified' : 'confirmed by partner'} at {when(x.at)}{x.located ? ' · partner location recorded' : ''}</span>)}
+                {p.proofs.map((x, i) => <span key={i} className="small"><Icon name="check" size={13} /> {x.kindLabel}: {x.method === 'pin' ? tr('s.p_pin_verified') : 'confirmed by partner'} at {when(x.at)}{x.located ? ' · partner location recorded' : ''}</span>)}
               </div>
             )}
           </section>
@@ -168,7 +168,7 @@ export function ParcelDetailPage() {
             {p.cancellation.allowed && <Button variant="danger" size="sm" onClick={() => setCancelOpen(true)}>{tr('s.cancel_parcel')}</Button>}
             {!p.cancellation.allowed && p.cancellation.note && <p className="small muted">{p.cancellation.note}</p>}
             {!p.isActive && <Button size="sm" variant="secondary" onClick={() => navigate(`/parcels?repeat=${p.id}`)}>{tr('s.repeat_this_delivery')}</Button>}
-            <Button size="sm" variant={p.supportRequired ? 'primary' : 'outline'} onClick={() => setHelpOpen(true)}>{p.supportRequired ? 'Support needed · get help' : 'Get help'}</Button>
+            <Button size="sm" variant={p.supportRequired ? 'primary' : 'outline'} onClick={() => setHelpOpen(true)}>{p.supportRequired ? tr('s.p_support_needed_get_help') : tr('order.help')}</Button>
             {p.tickets.map((t) => <Link key={t.id} to={`/help/tickets/${t.id}`} className="small">Request {t.reference} · {t.status.replace('_', ' ')}</Link>)}
           </section>
         </aside>
@@ -205,7 +205,7 @@ function UnpaidParcel({ parcel, initial, onPaid, onSettled }: { parcel: ParcelDe
   const pay = useMutation({
     mutationFn: () => api.parcels.pay(parcel.id, method),
     onSuccess: (d) => { onPaid(d); if (d.onlinePayment) setIntent(d.onlinePayment); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t start the payment.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_start_the_payment'), 'error'),
   });
   return (
     <section className="heldpay" aria-labelledby="pc-unpaid-h">
@@ -221,7 +221,7 @@ function UnpaidParcel({ parcel, initial, onPaid, onSettled }: { parcel: ParcelDe
             <label key={m} className={`paypick__opt${method === m ? ' is-on' : ''}`}>
               <input type="radio" name="pc-unpaid-method" checked={method === m} onChange={() => setMethod(m)} />
               <span className="paypick__icon"><Icon name={m === 'upi' ? 'phone' : m === 'card' ? 'card' : 'building'} size={18} /></span>
-              <span className="paypick__text"><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong></span>
+              <span className="paypick__text"><strong>{{ upi: 'UPI', card: tr('s.p_card'), netbanking: tr('s.p_net_banking') }[m]}</strong></span>
             </label>
           ))}
         </div>

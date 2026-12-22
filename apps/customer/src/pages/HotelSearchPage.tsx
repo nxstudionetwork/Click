@@ -64,7 +64,7 @@ export function HotelSearchPage() {
       <div className="ht-toolbar">
         <label className="ht-select"><Icon name="sort" size={16} /><span className="sr-only">{tr('s.sort')}</span>
           <select value={sp.get('sort') ?? 'recommended'} onChange={(e) => set({ sort: e.target.value === 'recommended' ? null : e.target.value })}>
-            {(f?.sorts ?? [{ value: 'recommended', label: 'Recommended' }]).map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+            {(f?.sorts ?? [{ value: 'recommended', get label() { return tr('s.recommended'); } }]).map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
         </label>
         <button type="button" className={`ht-chipbtn${sp.get('free_cancellation') ? ' is-on' : ''}`} aria-pressed={!!sp.get('free_cancellation')}
@@ -82,7 +82,7 @@ export function HotelSearchPage() {
           <EmptyState icon="pin" title={`Click. doesn’t have stays in “${destination}” yet`} message={tr('s.try_one_of_the_destinations_on_the_h')}
             action={<Link to="/hotels" className="btn btn--primary">{tr('s.see_destinations')}</Link>} />
         ) : rows.length === 0 ? (
-          <EmptyState icon="hotel" title={tr('s.no_stays_match')} message={active ? 'Loosen a filter or try other dates.' : 'Everything is booked for these dates. Try other dates.'}
+          <EmptyState icon="hotel" title={tr('s.no_stays_match')} message={active ? tr('s.p_loosen_a_filter_or_try_other') : tr('s.p_everything_is_booked_for_these_dates')}
             action={active ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{tr('s.clear_filters')}</Button> : undefined} />
         ) : (
           <>
@@ -152,7 +152,7 @@ export function HotelSearchPage() {
             {f?.roomClasses.map((r) => <button key={r.value} type="button" aria-pressed={(draft.room_class || '').split(',').includes(r.value)} className={`ht-chipbtn${(draft.room_class || '').split(',').includes(r.value) ? ' is-on' : ''}`} onClick={() => toggleList('room_class', r.value)}>{r.label}</button>)}
           </div></fieldset>
           <fieldset className="ht-fs"><legend>{tr('s.booking_flexibility')}</legend>
-            {([['free_cancellation', 'Free cancellation'], ['pay_at_property', 'Pay at the property'], ['breakfast', 'Breakfast included']] as const).map(([k, l]) => (
+            {([['free_cancellation', tr('s.free_cancellation')], ['pay_at_property', tr('s.pay_at_the_property')], ['breakfast', tr('s.breakfast_included')]] as const).map(([k, l]) => (
               <label key={k} className="ht-check"><input type="checkbox" checked={draft[k] === 'true'} onChange={(e) => setDraft({ ...draft, [k]: e.target.checked ? 'true' : '' })} /> {l}</label>
             ))}
           </fieldset>

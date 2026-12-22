@@ -9,6 +9,7 @@ import { catIcon, PRICING_HINT, ProAvatar, Rating } from '../features/pros/parts
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 import { useDeliveryLocation } from '../location/LocationProvider';
+import { addressLabel } from '../location/addressLabel';
 
 const MAX_PHOTOS = 5;
 const newKey = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -83,7 +84,7 @@ export function ServiceBookPage() {
   const upload = useMutation({
     mutationFn: (f: File) => api.services.upload(f),
     onSuccess: (r) => setPhotos((ps) => [...ps, { id: r.id, thumb: r.thumb }]),
-    onError: (err) => toast(err instanceof ApiError ? err.message : 'Couldn’t upload that photo.', 'error'),
+    onError: (err) => toast(err instanceof ApiError ? err.message : tr('s.p_couldnt_upload_that_photo'), 'error'),
   });
   const removePhoto = (id: string) => { setPhotos((ps) => ps.filter((p) => p.id !== id)); api.services.removeUpload(id).catch(() => undefined); };
 
@@ -99,7 +100,7 @@ export function ServiceBookPage() {
         qc.invalidateQueries({ queryKey: ['services', 'estimate'] });
         idem.current = newKey();
       }
-      toast(err instanceof ApiError ? err.message : 'Couldn’t book.', 'error');
+      toast(err instanceof ApiError ? err.message : tr('s.p_couldnt_book'), 'error');
     },
   });
 
@@ -111,7 +112,7 @@ export function ServiceBookPage() {
   return (
     <div className="sv-page sv-book" data-theme="services">
       <Link to={effectivePro ? `/services/pro/${effectivePro}` : category ? `/services/${category}` : '/services'} className="sv-back"><Icon name="back" size={18} /> {tr('common.back')}</Link>
-      <h1 className="sv-title">{rebookOf ? 'Book again' : mode === 'now' && !jobId ? 'Get help now' : 'Book a professional'}</h1>
+      <h1 className="sv-title">{rebookOf ? tr('s.book_again') : mode === 'now' && !jobId ? tr('s.get_help_now_0705') : tr('s.p_book_a_professional')}</h1>
 
       {pro.data && (
         <div className="sv-bookpro">
@@ -164,7 +165,7 @@ export function ServiceBookPage() {
               ))}
               {photos.length < MAX_PHOTOS && (
                 <button type="button" className="sv-thumb sv-thumb--add" onClick={() => fileRef.current?.click()} disabled={upload.isPending}>
-                  <Icon name="camera" size={20} /><span className="small">{upload.isPending ? 'Uploading…' : 'Add photo'}</span>
+                  <Icon name="camera" size={20} /><span className="small">{upload.isPending ? tr('s.p_uploading') : tr('s.p_add_photo')}</span>
                 </button>
               )}
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(ev) => { const f = ev.target.files?.[0]; if (f) upload.mutate(f); ev.target.value = ''; }} />
@@ -179,7 +180,7 @@ export function ServiceBookPage() {
               <div className="sv-addrs" role="radiogroup" aria-label={tr('s.service_address')}>
                 {addresses.map((a) => (
                   <button key={a.id} type="button" role="radio" aria-checked={a.id === addressId} className={`sv-addr${a.id === addressId ? ' is-on' : ''}`} onClick={() => { setAddressId(a.id); setStart(null); }}>
-                    <Icon name="pin" size={16} /><span><strong>{a.label}</strong><span className="small sv-muted">{[a.line1, a.city].filter(Boolean).join(', ')}</span></span>
+                    <Icon name="pin" size={16} /><span><strong>{addressLabel(a.label)}</strong><span className="small sv-muted">{[a.line1, a.city].filter(Boolean).join(', ')}</span></span>
                   </button>
                 ))}
               </div>
@@ -222,12 +223,12 @@ export function ServiceBookPage() {
         <div className="sv-bookbar">
           <div>
             <strong>{e.estimatedTotal ? formatMoney(e.estimatedTotal) : e.priceLabel}</strong>
-            <span className="small sv-muted">{e.estimatedTotal ? (job.pricing === 'starting' ? 'Estimated, incl. tax · may change only with your approval' : 'Estimated, incl. tax · pay after the work') : 'Quote after inspection'}</span>
+            <span className="small sv-muted">{e.estimatedTotal ? (job.pricing === 'starting' ? tr('s.p_estimated_incl_tax_may_change_only') : tr('s.p_estimated_incl_tax_pay_after_the')) : tr('s.p_quote_after_inspection')}</span>
           </div>
-          <Button disabled={!e.bookable || est.isFetching} onClick={() => setSummaryOpen(true)}>{e.bookable ? 'Review booking' : mode === 'scheduled' && !start && !e.problem ? 'Pick a time' : 'Unavailable'}</Button>
+          <Button disabled={!e.bookable || est.isFetching} onClick={() => setSummaryOpen(true)}>{e.bookable ? tr('s.p_review_booking') : mode === 'scheduled' && !start && !e.problem ? tr('s.p_pick_a_time') : tr('s.p_unavailable')}</Button>
         </div>
       )}
-      {job && e && !e.bookable && e.problem && <p className="sv-note" role="status"><Icon name="alert" size={14} /> {e.problem}{e.problem.startsWith('No professional') && <> <Link to="/services/request">{tr('s.tell_click_what_you_need')}</Link>.</>}</p>}
+      {job && e && !e.bookable && e.problem && <p className="sv-note" role="status"><Icon name="alert" size={14} /> {e.problem}{e.problem.startsWith(tr('s.p_no_professional')) && <> <Link to="/services/request">{tr('s.tell_click_what_you_need')}</Link>.</>}</p>}
       {est.isError && <ErrorState error={est.error} onRetry={() => est.refetch()} />}
 
       <Sheet open={summaryOpen && !!e} onClose={() => setSummaryOpen(false)} label={tr('s.booking_summary')}>

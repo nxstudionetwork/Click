@@ -33,7 +33,7 @@ export function EventsMinePage() {
               <Link to={`/events/plans/${p.id}`} className="ev-row-link">
                 <span className="ev-type__icon ev-type__icon--sm"><Icon name={evIcon(p.eventType.icon)} size={18} /></span>
                 <span className="ev-row-link__main"><strong>{p.title}</strong>
-                  <span className="small ev-muted">{p.dateFlexible ? 'Flexible date' : fmtDate(p.date)} · {p.guests} guests · {p.number}</span>
+                  <span className="small ev-muted">{p.dateFlexible ? tr('s.p_flexible_date') : fmtDate(p.date)} · {p.guests} guests · {p.number}</span>
                   <span className="small">{p.statusLabel}{p.quotesWaiting ? ` · ${p.quotesWaiting} quote${p.quotesWaiting > 1 ? 's' : ''} waiting` : ''}{p.bookings ? ` · ${p.bookings} booking${p.bookings > 1 ? 's' : ''}` : ''}</span></span>
                 <Icon name="chevron" size={16} />
               </Link>
@@ -48,7 +48,7 @@ export function EventsMinePage() {
           </>
         )
       ) : bookings.data!.results.length === 0 ? (
-        <EmptyState icon="ticket" title={tab === 'upcoming' ? 'No upcoming bookings' : 'No past bookings'} action={<Link to="/events/plan" className="btn btn--primary">{tr('s.plan_an_event')}</Link>} />
+        <EmptyState icon="ticket" title={tab === 'upcoming' ? tr('s.p_no_upcoming_bookings') : tr('s.p_no_past_bookings')} action={<Link to="/events/plan" className="btn btn--primary">{tr('s.plan_an_event')}</Link>} />
       ) : (
         <ul className="ev-list">{bookings.data!.results.map((b) => (
           <li key={b.id} style={{ ['--ev-accent' as string]: b.provider.accent }}>

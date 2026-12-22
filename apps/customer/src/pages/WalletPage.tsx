@@ -224,12 +224,12 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
   const start = useMutation({
     mutationFn: () => api.money.wallet.startTopUp({ amount: value.toFixed(2), method, idempotencyKey: key }),
     onSuccess: (t) => { setTopup(t); setStep('provider'); },
-    onError: (e) => setErr(e instanceof ApiError ? e.message : 'Couldn’t start the payment. Nothing was charged.'),
+    onError: (e) => setErr(e instanceof ApiError ? e.message : tr('s.p_couldnt_start_the_payment_nothing_was')),
   });
   const decide = useMutation({
     mutationFn: (outcome: 'succeeded' | 'failed') => api.money.wallet.sandbox(topup!.id, outcome),
     onSuccess: (t) => { setTopup(t); setStep('result'); },
-    onError: (e) => setErr(e instanceof ApiError ? e.message : 'The payment provider didn’t respond. We’ll update this as soon as it does.'),
+    onError: (e) => setErr(e instanceof ApiError ? e.message : tr('s.p_the_payment_provider_didnt_respond_well')),
   });
   // While a top-up is waiting for the provider, read its status from the server (never assume success).
   const status = useQuery({
@@ -242,7 +242,7 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
   }, [current?.status, qc]);
 
   const validAmount = () => {
-    if (!value || Number.isNaN(value)) return 'Enter an amount.';
+    if (!value || Number.isNaN(value)) return tr('s.p_enter_an_amount');
     if (value < min) return `The minimum is ${money(min)}.`;
     if (value > max) return `The maximum per top-up is ${money(max)}.`;
     if (after > Number(w.limits.maxBalance)) return `Your balance can’t go above ${money(w.limits.maxBalance)}.`;
@@ -250,7 +250,7 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
   };
 
   return (
-    <Sheet open onClose={() => { if (current?.status === 'succeeded') toast('Money added'); onClose(); }} label={tr('s.add_money_to_click_wallet')}>
+    <Sheet open onClose={() => { if (current?.status === 'succeeded') toast(tr('s.p_money_added')); onClose(); }} label={tr('s.add_money_to_click_wallet')}>
       <div className="mn-sheet">
         <div className="mn-steps" aria-label={tr('s.progress')}>{(['amount', 'method', 'review', 'provider', 'result'] as Step[]).map((s, i) => <span key={s} className={`mn-steps__dot ${s === step ? 'is-on' : ''}`} aria-current={s === step ? 'step' : undefined}>{i + 1}</span>)}</div>
 
@@ -334,7 +334,7 @@ function AddMoney({ w, onClose }: { w: Wallet; onClose: () => void }) {
               <><span className="mn-result__icon"><Icon name="clock" size={28} /></span><h2>{tr('s.waiting_for_confirmation')}</h2>
                 <p className="mn-muted">{tr('s.we_ll_credit_your_wallet_only_after')}</p></>
             )}
-            <Button block onClick={() => { if (current.status === 'succeeded') toast('Money added'); onClose(); }}>{tr('s.done')}</Button>
+            <Button block onClick={() => { if (current.status === 'succeeded') toast(tr('s.p_money_added')); onClose(); }}>{tr('s.done')}</Button>
           </div>
         )}
       </div>

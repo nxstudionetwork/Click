@@ -36,7 +36,7 @@ export function BuzzPage() {
         <button className="icon-btn icon-btn--glass" aria-label={tr('common.back')} onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}><Icon name="back" /></button>
         <h1><span>Click.</span> BUZZ</h1>
         <button type="button" className={`buzz-page__saved ${onlySaved ? 'is-on' : ''}`} aria-pressed={onlySaved} onClick={() => setOnlySaved((v) => !v)}>
-          <Icon name="bookmark" size={16} />{onlySaved ? 'All' : 'Saved'}{!onlySaved && savedIds.size > 0 && <b>{savedIds.size}</b>}
+          <Icon name="bookmark" size={16} />{onlySaved ? tr('orders.all') : tr('settings.saved')}{!onlySaved && savedIds.size > 0 && <b>{savedIds.size}</b>}
         </button>
       </header>
 

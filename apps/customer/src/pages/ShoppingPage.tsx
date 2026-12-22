@@ -90,8 +90,8 @@ function DiscoveryFeed({ onCompare, personalHint }: { onCompare: (p: { id: strin
   const items = feed.data?.pages.flatMap((p) => p.results) ?? [];
   return (
     <section className="shop-sec" aria-label={tr('s.product_feed')}>
-      <SectionHead title={personalHint ? 'More for You' : 'Discover More'}
-        subtitle={personalHint ? 'Ordered by what you browse, save and buy.' : 'Popular picks across Click. Shop.'} />
+      <SectionHead title={personalHint ? tr('s.p_more_for_you') : tr('s.p_discover_more')}
+        subtitle={personalHint ? tr('s.p_ordered_by_what_you_browse_save') : tr('s.p_popular_picks_across_click_shop')} />
       {feed.isError ? <ErrorState error={feed.error} onRetry={() => feed.refetch()} /> : (
         <div className="shop-grid">
           {items.map((p) => <ShopCard key={p.id} p={p} onCompare={onCompare} />)}

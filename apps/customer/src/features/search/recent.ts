@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 /** Recent searches: a per-device convenience (never sent anywhere). */
 const KEY = 'click.recentSearches';
 const MAX = 6;
@@ -24,10 +25,10 @@ export function clearRecentSearches() {
 
 /** Category hints shown before typing: each maps to a real Click. destination. */
 export const SEARCH_HINTS: { label: string; to: string; theme: string }[] = [
-  { label: 'Biryani', to: '/search?q=biryani', theme: 'food' },
-  { label: 'Pizza', to: '/search?q=pizza', theme: 'food' },
-  { label: 'Groceries', to: '/groceries', theme: 'grocery' },
-  { label: 'Earbuds', to: '/search?q=earbuds', theme: 'shopping' },
+  { get label() { return tr('s.k_biryani'); }, to: '/search?q=biryani', theme: 'food' },
+  { get label() { return tr('s.k_pizza'); }, to: '/search?q=pizza', theme: 'food' },
+  { get label() { return tr('s.k_groceries'); }, to: '/groceries', theme: 'grocery' },
+  { get label() { return tr('s.k_earbuds'); }, to: '/search?q=earbuds', theme: 'shopping' },
   { label: 'Showtime', to: '/showtime', theme: 'movies' },
-  { label: 'Offers', to: '/offers', theme: 'rewards' },
+  { get label() { return tr('s.rail_offers'); }, to: '/offers', theme: 'rewards' },
 ];

@@ -1,4 +1,5 @@
 import { tr } from '../i18n';
+import { addressLabel } from './addressLabel';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -31,19 +32,19 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
 
-  const label = status !== 'authenticated' ? 'Set location' : isLoading ? 'Locating…' : selected ? selected.label : 'Choose a location';
-  const detail = selected ? formatArea(selected) : status === 'authenticated' ? 'Pick or add an address' : 'Sign in to use your addresses';
+  const label = status !== 'authenticated' ? tr('s.loc_set') : isLoading ? tr('s.loc_locating') : selected ? addressLabel(selected.label) : tr('s.loc_choose');
+  const detail = selected ? formatArea(selected) : status === 'authenticated' ? tr('s.loc_pick_or_add') : tr('s.loc_sign_in_addresses');
 
   function useCurrent() {
-    if (!('geolocation' in navigator)) { setLocate({ state: 'error', message: 'This device can’t share its location. Add the address instead.' }); return; }
+    if (!('geolocation' in navigator)) { setLocate({ state: 'error', message: tr('s.loc_no_geo') }); return; }
     setLocate({ state: 'locating' });
     navigator.geolocation.getCurrentPosition(async (p) => {
       const at = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) };
       const r = await api.money.geo.reverse(at).catch(() => null);
       if (r?.place) setLocate({ state: 'found', place: r.place });
-      else setLocate({ state: 'error', message: 'We found you but couldn’t read the street address. Add it instead; it takes a few seconds.' });
+      else setLocate({ state: 'error', message: tr('s.loc_no_street') });
     }, (e) => setLocate({ state: 'error', message: e.code === e.PERMISSION_DENIED
-      ? 'Location access is blocked for Click. Allow it in your browser settings, or add the address.' : 'We couldn’t get your location. Try again or add the address.' }),
+      ? tr('s.loc_blocked') : tr('s.loc_failed') }),
     { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 });
   }
 
@@ -67,7 +68,7 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
       <button
         type="button" className={`location ${compact ? 'location--compact' : ''}`}
         onClick={() => (status === 'authenticated' ? setOpen(true) : navigate('/login'))}
-        aria-label={`Delivering to ${selected ? `${selected.label}, ${formatAddressLine(selected)}` : label}. Change location`}
+        aria-label={selected ? tr('s.loc_aria', { place: `${addressLabel(selected.label)}, ${formatAddressLine(selected)}` }) : `${label}. ${detail}. ${tr('s.loc_change')}`}
       >
         <span className="location__pin"><Icon name="pin" size={18} /></span>
         <span className="location__text">
@@ -87,7 +88,7 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
           <div className="loc-actions">
             <button type="button" className="loc-action loc-action--live" onClick={useCurrent} disabled={locate.state === 'locating' || save.isPending}>
               <span className="loc-action__icon"><Icon name="locate" size={18} /></span>
-              <span><strong>{locate.state === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><small>{tr('s.find_the_street_you_re_on')}</small></span>
+              <span><strong>{locate.state === 'locating' ? tr('s.loc_finding') : tr('s.loc_use_current')}</strong><small>{tr('s.find_the_street_you_re_on')}</small></span>
             </button>
             <Link to="/account/addresses?new=1" className="loc-action" onClick={close}>
               <span className="loc-action__icon"><Icon name="plus" size={18} /></span>
@@ -100,13 +101,13 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
               <span className="loc-option__icon"><Icon name="locate" size={18} /></span>
               <span className="loc-option__text"><strong>{locate.place.label}</strong><span className="small muted">{locate.place.address}</span></span>
               {incomplete || full ? (
-                <Link to="/account/addresses?new=1" className="btn btn--outline btn--sm" onClick={close}>{full ? 'Manage' : 'Complete'}</Link>
+                <Link to="/account/addresses?new=1" className="btn btn--outline btn--sm" onClick={close}>{full ? tr('s.loc_manage') : tr('s.loc_complete')}</Link>
               ) : (
-                <button type="button" className="btn btn--primary btn--sm" disabled={save.isPending} onClick={() => save.mutate(locate.place)}>{save.isPending ? 'Saving…' : 'Deliver here'}</button>
+                <button type="button" className="btn btn--primary btn--sm" disabled={save.isPending} onClick={() => save.mutate(locate.place)}>{save.isPending ? tr('s.loc_saving') : tr('s.loc_deliver_here')}</button>
               )}
               {full && <p className="small muted loc-found__note">{tr('s.you_have_5_saved_addresses_the_most')}</p>}
               {incomplete && !full && <p className="small muted loc-found__note">{tr('s.we_need_the_pin_code_and_city_to_del')}</p>}
-              {save.error && <p className="small loc-found__note" role="alert" style={{ color: 'var(--c-danger)' }}>{save.error instanceof ApiError ? save.error.message : 'Couldn’t save this place. Try again.'}</p>}
+              {save.error && <p className="small loc-found__note" role="alert" style={{ color: 'var(--c-danger)' }}>{save.error instanceof ApiError ? save.error.message : tr('s.loc_save_failed')}</p>}
             </div>
           )}
           {locate.state === 'error' && <p className="loc-warn" role="alert">{locate.message}</p>}
@@ -121,7 +122,7 @@ export function LocationSelector({ compact = false }: { compact?: boolean }) {
                   <input type="radio" name="loc" className="visually-hidden" checked={selected?.id === a.id} onChange={() => { select(a.id); close(); }} />
                   <span className="loc-option__icon"><Icon name={a.label === 'work' ? 'briefcase' : a.label === 'home' ? 'home' : 'pin'} size={18} /></span>
                   <span className="loc-option__text">
-                    <strong>{a.label}{a.isDefault && <span className="badge" style={{ marginLeft: 6 }}>{tr('s.default')}</span>}</strong>
+                    <strong>{addressLabel(a.label)}{a.isDefault && <span className="badge" style={{ marginLeft: 6 }}>{tr('s.default')}</span>}</strong>
                     <span className="small muted">{formatAddressLine(a)}</span>
                   </span>
                   {selected?.id === a.id && <Icon name="check" size={18} className="loc-option__check" />}

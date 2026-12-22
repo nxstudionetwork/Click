@@ -45,7 +45,7 @@ export function TravelPlanPage() {
     <div className="tv-page" data-theme="travel">
       <Link to="/travel" className="tv-backlink"><Icon name="back" size={18} /> {tr('s.travel')}</Link>
       <span className="tv-kicker">{tr('s.plan_your_journey')}</span>
-      <h1 className="tv-title">{to ? `Plan your ${to.city} trip` : 'Plan a trip'}</h1>
+      <h1 className="tv-title">{to ? `Plan your ${to.city} trip` : tr('s.plan_a_trip')}</h1>
       <p className="small tv-muted">{tr('s.travel_hotels_shows_events_from_what')}</p>
       <section className="tv-search tv-search--flat">
         <div className="tv-search__ends">
@@ -69,14 +69,14 @@ export function TravelPlanPage() {
             <h2 className="tv-h3"><Icon name="hotel" size={16} /> Stay · {nights} night{nights === 1 ? '' : 's'}</h2>
             {dest ? <label className="tv-plan-item"><input type="checkbox" checked={picks.includes('stay')} onChange={() => toggle('stay')} />
               <Link to={`/hotels/search?destination=${dest.value}&check_in=${start}&check_out=${end}&adults=1&rooms=1`}>Hotels in {to!.city} · {fmtDate(start, { day: 'numeric', month: 'short' })} – {fmtDate(end, { day: 'numeric', month: 'short' })}</Link></label>
-              : <p className="small tv-muted">{hotels.isFetching ? 'Checking stays…' : `No Click. Hotels in ${to!.city} yet.`}</p>}
+              : <p className="small tv-muted">{hotels.isFetching ? tr('s.p_checking_stays') : `No Click. Hotels in ${to!.city} yet.`}</p>}
           </li>
           <li className="tv-itin__step">
             <h2 className="tv-h3"><Icon name="temple" size={16} /> {tr('s.places_amp_experiences')}</h2>
             {places.data?.results.length ? places.data.results.slice(0, 5).map((a) => (
               <label key={a.id} className="tv-plan-item"><input type="checkbox" checked={picks.includes(`place:${a.slug}`)} onChange={() => toggle(`place:${a.slug}`)} />
                 <Link to={`/bookings/places/${a.slug}`}>{a.name}<span className="small tv-muted"> · {a.kindLabel}{a.fromPrice ? ` · from ${formatMoney(a.fromPrice)}` : ''}</span></Link></label>
-            )) : <p className="small tv-muted">{places.isFetching ? 'Looking…' : `Nothing bookable in ${to!.city} on Click. yet.`} <Link to={`/bookings/search?city=${encodeURIComponent(to!.city)}`}>{tr('s.see_places_to_visit')}</Link></p>}
+            )) : <p className="small tv-muted">{places.isFetching ? tr('s.p_looking') : `Nothing bookable in ${to!.city} on Click. yet.`} <Link to={`/bookings/search?city=${encodeURIComponent(to!.city)}`}>{tr('s.see_places_to_visit')}</Link></p>}
           </li>
           <li className="tv-itin__step">
             <h2 className="tv-h3"><Icon name="film" size={16} /> {tr('s.shows_amp_events')}</h2>

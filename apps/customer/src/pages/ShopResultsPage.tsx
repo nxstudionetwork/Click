@@ -13,9 +13,9 @@ import { useShopActions } from '../features/shop/useShopActions';
 import { api } from '../lib/api';
 
 const SORTS: { id: ShopSort; label: string }[] = [
-  { id: 'relevance', label: 'Relevance' }, { id: 'popular', label: 'Popularity' }, { id: 'price_asc', label: 'Price: low to high' },
-  { id: 'price_desc', label: 'Price: high to low' }, { id: 'rating', label: 'Customer rating' }, { id: 'newest', label: 'Newest' },
-  { id: 'discount', label: 'Biggest discount' },
+  { id: 'relevance', get label() { return tr('s.k_relevance'); } }, { id: 'popular', get label() { return tr('s.k_popularity'); } }, { id: 'price_asc', get label() { return tr('s.price_low_to_high'); } },
+  { id: 'price_desc', get label() { return tr('s.price_high_to_low'); } }, { id: 'rating', get label() { return tr('s.customer_rating'); } }, { id: 'newest', get label() { return tr('s.k_newest'); } },
+  { id: 'discount', get label() { return tr('s.k_biggest_discount'); } },
 ];
 
 /** Search results, a category page (/shopping/c/:slug) or a brand page (/shopping/brands/:slug). State lives in the URL. */
@@ -66,7 +66,7 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
   return (
     <div className="shop-results" data-theme="shopping">
       <Link to={mode === 'category' && category.data?.parent ? `/shopping/c/${category.data.parent.slug}` : '/shopping'} className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start', paddingLeft: 4 }}>
-        <Icon name="back" size={18} /> {mode === 'category' && category.data?.parent ? category.data.parent.name : 'Shop'}
+        <Icon name="back" size={18} /> {mode === 'category' && category.data?.parent ? category.data.parent.name : tr('s.xb_everyday_eyebrow')}
       </Link>
 
       {mode === 'category' && (category.isPending ? <Skeleton height={88} radius={22} /> : category.data && (
@@ -105,7 +105,7 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
           {!q && <h1>{tr('s.all_products')}</h1>}
         </div>
       )}
-      {mode === 'brand' && <div className="shop-results__head"><h1>{brandName ?? 'Brand'}</h1><p className="muted small">{tr('s.products_from_this_brand_sold_by_cli')}</p></div>}
+      {mode === 'brand' && <div className="shop-results__head"><h1>{brandName ?? tr('s.brand')}</h1><p className="muted small">{tr('s.products_from_this_brand_sold_by_cli')}</p></div>}
 
       {results.isError ? <ErrorState error={results.error} onRetry={() => results.refetch()} /> : (
         <div className="shop-results__body">
@@ -124,7 +124,7 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
             {results.isPending ? <div className="shop-grid"><CardSkeletons n={8} /></div>
               : items.length === 0 ? (
                 <EmptyState icon="search" title={tr('s.we_couldn_t_find_what_you_re_looking')}
-                  message={first?.correction ? undefined : 'Try fewer filters, another word, or browse the categories.'}
+                  message={first?.correction ? undefined : tr('s.p_try_fewer_filters_another_word_or')}
                   action={
                     <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
                       {first?.correction && <Link className="btn btn--primary" to={`/shopping/search?q=${encodeURIComponent(first.correction)}`}>Search “{first.correction}” instead</Link>}
@@ -149,7 +149,7 @@ export function ShopResultsPage({ mode }: { mode: 'search' | 'category' | 'brand
           <div className="spread"><h2>{tr('s.filters')}</h2><button className="icon-btn" aria-label={tr('common.close')} onClick={() => setFiltersOpen(false)}><Icon name="close" /></button></div>
           {first && <FilterPanel facets={first.facets} params={params} update={update} hideCategories={mode === 'category'} />}
           <Button block onClick={() => setFiltersOpen(false)} data-theme="shopping">
-            {results.isFetching ? 'Updating…' : `Show ${(first?.count ?? 0).toLocaleString('en-IN')} result${first?.count === 1 ? '' : 's'}`}
+            {results.isFetching ? tr('s.p_updating') : `Show ${(first?.count ?? 0).toLocaleString('en-IN')} result${first?.count === 1 ? '' : 's'}`}
           </Button>
         </div>
       </Sheet>

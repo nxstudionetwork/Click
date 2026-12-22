@@ -11,7 +11,7 @@ import { formatMoney } from '../../lib/format';
 export const evIcon = (name: string): IconName => (name || 'sparkle') as IconName;
 
 export const fmtDate = (iso: string | null, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }) =>
-  iso ? new Date(`${iso.length === 10 ? `${iso}T00:00:00` : iso}`).toLocaleDateString('en-IN', opts) : 'Flexible date';
+  iso ? new Date(`${iso.length === 10 ? `${iso}T00:00:00` : iso}`).toLocaleDateString('en-IN', opts) : tr('s.p_flexible_date');
 
 /** The provider's own logo, or a monogram — never a generated or borrowed image. */
 export function ProviderMark({ p, size = 56 }: { p: { name: string; logoUrl: string; accent: string }; size?: number }) {
@@ -51,7 +51,7 @@ export function SaveButton({ target, favoriteId, name }: { target: FavTarget; fa
       qc.invalidateQueries({ queryKey: ['customer', 'wishlist'] });
       toast(favoriteId ? `Removed ${name} from your saved list` : `Saved ${name}`);
     },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
   if (status !== 'authenticated') return null;
   return (
@@ -90,7 +90,7 @@ export function ProviderCardView({ p, query = '', extra, compact = false }: { p:
           {p.response && <span className="small ev-muted"><Icon name="clock" size={12} /> {p.response}</span>}
           <div className="ev-card__foot">
             {p.availability ? <span className={`ev-avail ev-avail--${p.availability.state}`}>{p.availability.label}</span> : <span />}
-            <span className="ev-price">{p.priceFrom ? p.priceFrom.label : 'Quote on request'}</span>
+            <span className="ev-price">{p.priceFrom ? p.priceFrom.label : tr('s.k_quote_on_request')}</span>
           </div>
         </div>
       </Link>
@@ -136,8 +136,8 @@ export function LiveEventCard({ e }: { e: LiveEvent }) {
 }
 
 export const BOOKING_STEPS = [
-  { status: 'payment_pending', label: 'Booking made' }, { status: 'confirmed', label: 'Confirmed & paid' }, { status: 'preparing', label: 'Team preparing' },
-  { status: 'in_progress', label: 'Event in progress' }, { status: 'completed', label: 'Completed' },
+  { status: 'payment_pending', get label() { return tr('s.k_booking_made'); } }, { status: 'confirmed', get label() { return tr('s.k_confirmed_paid'); } }, { status: 'preparing', get label() { return tr('s.k_team_preparing'); } },
+  { status: 'in_progress', get label() { return tr('s.k_event_in_progress'); } }, { status: 'completed', get label() { return tr('s.k_completed'); } },
 ] as const;
 
 export function Stars({ value, onChange, label }: { value: number; onChange: (n: number) => void; label: string }) {

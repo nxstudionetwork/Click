@@ -19,12 +19,12 @@ export function GroceryImage({ l, large = false }: { l: Pick<GroceryListing, 'im
     return (
       <figure className={`gr-img${large ? ' gr-img--large' : ''}`}>
         <img src={l.imageUrl} alt={l.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-        {large && l.imageCredit && <figcaption>Photo: {l.imageCredit}</figcaption>}
+        {large && l.imageCredit && <figcaption>{tr('s.c_photo', { credit: l.imageCredit })}</figcaption>}
       </figure>
     );
   }
   return (
-    <div className={`gr-img gr-img--none${large ? ' gr-img--large' : ''}`} role="img" aria-label={`${l.name} (no photo yet)`}>
+    <div className={`gr-img gr-img--none${large ? ' gr-img--large' : ''}`} role="img" aria-label={tr('s.c_no_photo', { name: l.name })}>
       <Icon name={categoryIcon(l.category.slug)} size={large ? 44 : 28} />
       {l.brand && <span>{l.brand}</span>}
     </div>
@@ -57,7 +57,7 @@ export function AddControl({ l, compact = false }: { l: GroceryListing; compact?
   }
   const max = l.stockLeft ?? 50;
   return (
-    <div className="gr-qty" role="group" aria-label={`Quantity of ${l.name}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+    <div className="gr-qty" role="group" aria-label={tr('s.c_qty_of', { name: l.name })} onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
       <button type="button" aria-label={`Remove one ${l.name}`} disabled={busy} onClick={() => setQuantity(l.id, line.quantity - 1)}>−</button>
       <span aria-live="polite">{line.quantity}</span>
       <button type="button" aria-label={`Add one more ${l.name}`} disabled={busy || line.quantity >= max} onClick={() => setQuantity(l.id, line.quantity + 1)}>+</button>
@@ -101,7 +101,7 @@ export function ProductCard({ l, showStore = true }: { l: GroceryListing; showSt
 }
 
 export function StoreCard({ s, wide = false }: { s: GroceryStoreCard; wide?: boolean }) {
-  const fee = s.deliveryFee != null ? (Number(s.deliveryFee) === 0 ? 'Free delivery' : `Delivery ${formatMoney(s.deliveryFee, s.currency)}`) : '';
+  const fee = s.deliveryFee != null ? (Number(s.deliveryFee) === 0 ? tr('s.p_free_delivery') : `Delivery ${formatMoney(s.deliveryFee, s.currency)}`) : '';
   return (
     <Link to={`/groceries/store/${s.slug}`} className={`gr-store${wide ? ' gr-store--wide' : ''}${s.status.state === 'unavailable' || !s.deliverable ? ' gr-store--muted' : ''}`}>
       <div className="gr-store__top">
@@ -118,7 +118,7 @@ export function StoreCard({ s, wide = false }: { s: GroceryStoreCard; wide?: boo
         {s.etaLabel && <span><Icon name="clock" size={13} /> {s.etaLabel}</span>}
         {s.distanceKm != null && <span>{s.distanceKm.toFixed(1)} km</span>}
         {fee && <span>{fee}</span>}
-        {s.minOrder && <span>Min {formatMoney(s.minOrder, s.currency)}</span>}
+        {s.minOrder && <span>{tr('s.c_min_amount', { amount: formatMoney(s.minOrder, s.currency) })}</span>}
       </div>
       {!s.deliverable && s.reason && <span className="small muted">{s.reason}</span>}
       {s.offer && <span className="gr-store__offer"><Icon name="tag" size={13} /> {s.offer}</span>}

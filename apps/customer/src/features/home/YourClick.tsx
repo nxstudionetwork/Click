@@ -25,7 +25,7 @@ export function RecentActivity() {
     }),
     ...(bookings.data?.results ?? []).map((b): ActivityRow => ({
       key: `b${b.id}`, at: b.createdAt, to: `/bookings/${b.id}`, theme: 'movies', icon: b.event.kind === 'movie' ? 'film' : 'ticket',
-      title: b.event.title, meta: `${b.event.kind === 'movie' ? 'Movie' : 'Event'} booking · ${formatDateTime(b.show.startsAt)}`, status: label(b.status),
+      title: b.event.title, meta: `${b.event.kind === 'movie' ? tr('s.p_movie') : tr('s.event')} booking · ${formatDateTime(b.show.startsAt)}`, status: label(b.status),
     })),
   ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4);
 
@@ -63,12 +63,12 @@ export function MoneyCards() {
       <Link to="/rewards" className="money__card" data-theme="rewards">
         <span className="money__top"><span className="money__icon"><Icon name="star" size={18} /></span>{tr('s.click_rewards')}</span>
         <span className="money__value">{rewards.isPending ? <span className="skeleton" style={{ display: 'inline-block', width: 90, height: 28 }} /> : rewards.isError ? '—' : `${rewards.data.balance.toLocaleString('en-IN')}`}<small> points</small></span>
-        <span className="money__cta">{rewards.isError ? 'Couldn’t load. Open Rewards' : 'View rewards'} <Icon name="right" size={14} /></span>
+        <span className="money__cta">{rewards.isError ? tr('s.p_couldnt_load_open_rewards') : tr('s.rail_view_rewards')} <Icon name="right" size={14} /></span>
       </Link>
       <Link to="/wallet" className="money__card" data-theme="wallet">
         <span className="money__top"><span className="money__icon"><Icon name="wallet" size={18} /></span>{tr('pay.wallet')}</span>
         <span className="money__value"><small>{tr('s.available')} </small>{wallet.isPending ? <span className="skeleton" style={{ display: 'inline-block', width: 110, height: 28 }} /> : wallet.isError ? '—' : formatMoney(wallet.data.balance, wallet.data.currency)}</span>
-        <span className="money__cta">{wallet.isError ? 'Couldn’t load. Open Wallet' : 'Open wallet'} <Icon name="right" size={14} /></span>
+        <span className="money__cta">{wallet.isError ? tr('s.p_couldnt_load_open_wallet') : tr('s.open_wallet')} <Icon name="right" size={14} /></span>
       </Link>
     </div>
   );

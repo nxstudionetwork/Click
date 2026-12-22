@@ -9,8 +9,8 @@ import { Button, Icon, Sheet, useToast } from '../../components/ui';
 import { api } from '../../lib/api';
 
 const REASONS: { value: BuzzReportReason; label: string }[] = [
-  { value: 'misleading', label: 'Misleading or false offer' }, { value: 'spam', label: 'Spam' },
-  { value: 'offensive', label: 'Offensive or harassing' }, { value: 'illegal', label: 'Illegal or unsafe' }, { value: 'other', label: 'Something else' },
+  { value: 'misleading', get label() { return tr('s.k_misleading_or_false_offer'); } }, { value: 'spam', get label() { return tr('s.k_spam'); } },
+  { value: 'offensive', get label() { return tr('s.k_offensive_or_harassing'); } }, { value: 'illegal', get label() { return tr('s.k_illegal_or_unsafe'); } }, { value: 'other', get label() { return tr('s.k_something_else'); } },
 ];
 
 export const postId = (item: BuzzItem) => (item.kind === 'post' ? item.id.slice('post:'.length) : null);
@@ -38,9 +38,9 @@ export async function shareBuzz(item: BuzzItem, toast: (m: string, t?: 'error') 
   try {
     if (navigator.share) { await navigator.share({ title: 'Click. Buzz', text, url }); return; }
     await navigator.clipboard.writeText(`${text} ${url}`);
-    toast('Link copied');
+    toast(tr('s.p_link_copied'));
   } catch (e) {
-    if ((e as Error)?.name !== 'AbortError') toast('Couldn’t share right now.', 'error');
+    if ((e as Error)?.name !== 'AbortError') toast(tr('s.p_couldnt_share_right_now'), 'error');
   }
 }
 
@@ -72,11 +72,11 @@ export function PostEngage({ item, onSavedChange }: { item: BuzzItem; onSavedCha
     else setSaved(!saved);
     try {
       const r = id ? await (kind === 'like' ? api.buzz.like(id) : api.buzz.save(id)) : await api.buzz.itemReact(item.id, kind);
-      if (kind === 'like') { setLiked(r.on); setLikes(r.count); } else { setSaved(r.on); onSavedChange?.(r.on); toast(r.on ? 'Saved to your Buzz' : 'Removed from saved'); }
+      if (kind === 'like') { setLiked(r.on); setLikes(r.count); } else { setSaved(r.on); onSavedChange?.(r.on); toast(r.on ? tr('s.p_saved_to_your_buzz') : tr('s.p_removed_from_saved')); }
       void qc.invalidateQueries({ queryKey: ['buzz'] });
     } catch {
       if (kind === 'like') { setLiked(liked); setLikes(likes); } else setSaved(saved);
-      toast('Couldn’t update that. Try again.', 'error');
+      toast(tr('s.p_couldnt_update_that_try_again'), 'error');
     }
   }
 
@@ -85,10 +85,10 @@ export function PostEngage({ item, onSavedChange }: { item: BuzzItem; onSavedCha
     setBusy(true);
     try {
       await api.buzz.report(id, reason);
-      toast('Thanks. Click will review this post.');
+      toast(tr('s.p_thanks_click_will_review_this_post'));
       setReporting(false);
     } catch {
-      toast('Couldn’t send the report. Try again.', 'error');
+      toast(tr('s.p_couldnt_send_the_report_try_again'), 'error');
     } finally {
       setBusy(false);
     }
@@ -97,10 +97,10 @@ export function PostEngage({ item, onSavedChange }: { item: BuzzItem; onSavedCha
   return (
     <div className="buzz-engage">
       <button type="button" className={`buzz-engage__btn ${liked ? 'is-on' : ''} ${pop ? 'is-pop' : ''}`} aria-pressed={liked} aria-label={`${liked ? "Unlike" : "Like"}, ${likes} ${likes === 1 ? "like" : "likes"}`} onClick={() => void toggle('like')}>
-        <Icon name="heart" size={26} /><span>{likes > 0 ? likes.toLocaleString('en-IN') : 'Like'}</span>
+        <Icon name="heart" size={26} /><span>{likes > 0 ? likes.toLocaleString('en-IN') : tr('s.p_like')}</span>
       </button>
-      <button type="button" className={`buzz-engage__btn ${saved ? 'is-on is-saved' : ''}`} aria-pressed={saved} aria-label={saved ? 'Remove from saved' : 'Save'} onClick={() => void toggle('save')}>
-        <Icon name="bookmark" size={26} /><span>{saved ? 'Saved' : 'Save'}</span>
+      <button type="button" className={`buzz-engage__btn ${saved ? 'is-on is-saved' : ''}`} aria-pressed={saved} aria-label={saved ? tr('s.p_remove_from_saved') : tr('common.save')} onClick={() => void toggle('save')}>
+        <Icon name="bookmark" size={26} /><span>{saved ? tr('settings.saved') : tr('common.save')}</span>
       </button>
       <button type="button" className="buzz-engage__btn" aria-label={tr('s.share')} onClick={() => void shareBuzz(item, toast)}>
         <Icon name="share" size={26} /><span>{tr('s.share')}</span>

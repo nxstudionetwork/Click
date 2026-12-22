@@ -14,18 +14,18 @@ export function OfferPicker({ cart }: { cart: Cart }) {
   const sellers = new Map(cart.groups.map((g) => [g.store.id, g.store.name]));
   const multi = cart.groups.length > 1;
   const onSuccess = (c: Cart) => qc.setQueryData(cartKey, c);
-  const onError = (e: unknown) => toast(e instanceof ApiError ? e.message : 'Couldn’t update the offer. Try again.', 'error');
-  const apply = useMutation({ mutationFn: api.customer.cart.applyOffer, onSuccess: (c) => { onSuccess(c); toast('Offer applied'); }, onError });
+  const onError = (e: unknown) => toast(e instanceof ApiError ? e.message : tr('s.c_offer_fail'), 'error');
+  const apply = useMutation({ mutationFn: api.customer.cart.applyOffer, onSuccess: (c) => { onSuccess(c); toast(tr('s.c_offer_applied')); }, onError });
   const remove = useMutation({ mutationFn: api.customer.cart.removeOffer, onSuccess, onError });
   const applied = cart.offer;
 
   if (!applied && cart.offers.length === 0) {
-    return <p className="small muted">No offers from {multi ? 'these sellers' : cart.groups[0]?.store.name ?? 'this store'} right now.</p>;
+    return <p className="small muted">{multi || !cart.groups[0] ? tr('s.c_no_offers_sellers') : tr('s.c_no_offers_store', { store: cart.groups[0].store.name })}</p>;
   }
   return (
     <div className="offer-pick">
       {applied?.problem && (
-        <p className="offer-pick__warn" role="alert"><Icon name="alert" size={16} />“{applied.title}” no longer applies: {applied.problem}</p>
+        <p className="offer-pick__warn" role="alert"><Icon name="alert" size={16} />{tr('s.c_offer_no_longer', { title: applied.title, problem: applied.problem ?? '' })}</p>
       )}
       {cart.offers.map((o) => {
         const on = applied?.id === o.id && !applied.problem;
@@ -34,7 +34,7 @@ export function OfferPicker({ cart }: { cart: Cart }) {
             <span className="offer-pick__icon"><Icon name="tag" size={18} /></span>
             <span className="offer-pick__text">
               <strong>{o.title}{multi && <span className="muted" style={{ fontWeight: 400 }}> · {sellers.get(o.storeId)}</span>}</strong>
-              <span>{on ? `Applied · you save ${formatMoney(cart.totals.discount, currency)}` : o.problem ?? (o.saving ? `Save ${formatMoney(o.saving, currency)} on this order` : o.description)}</span>
+              <span>{on ? tr('s.c_applied_save', { amount: formatMoney(cart.totals.discount, currency) }) : o.problem ?? (o.saving ? tr('s.c_save_on_order', { amount: formatMoney(o.saving, currency) }) : o.description)}</span>
             </span>
             {on ? (
               <Button size="sm" variant="ghost" loading={remove.isPending} onClick={() => remove.mutate()}>{tr('s.remove')}</Button>

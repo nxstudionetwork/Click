@@ -99,7 +99,7 @@ function BuySheet({ d, onClose }: { d: GiftDesign; onClose: () => void }) {
     mutationFn: () => api.money.giftCards.buy({ designId: d.id, amount: Number(amount).toFixed(2), recipientName: name.trim(), recipientPhone: delivery === 'click' ? phone.replace(/\s/g, '') : '',
       message: message.trim(), delivery, deliverOn: later || null, paymentMethod: method, idempotencyKey: key }),
     onSuccess: (card) => { qc.invalidateQueries({ queryKey: ['giftcards'] }); qc.invalidateQueries({ queryKey: ['customer', 'wallet'] }); if (card.paymentIntent) setStep('pay'); else nav(`/gift-cards/mine/${card.id}`, { state: { bought: true } }); },
-    onError: (e) => setErr(e instanceof ApiError ? e.message : 'Couldn’t buy the gift card. Nothing was charged.'),
+    onError: (e) => setErr(e instanceof ApiError ? e.message : tr('s.p_couldnt_buy_the_gift_card_nothing')),
   });
   const v = Number(amount);
   const amountErr = !v || v < Number(d.minAmount) || v > Number(d.maxAmount) ? `Choose between ${money(d.minAmount)} and ${money(d.maxAmount)}.` : '';
@@ -122,7 +122,7 @@ function BuySheet({ d, onClose }: { d: GiftDesign; onClose: () => void }) {
           </>
         )}
         {step === 'recipient' && (
-          <form className="mn-form" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return setErr('Add the recipient’s name.'); if (delivery === 'click' && !/^\+[1-9]\d{7,14}$/.test(phone.replace(/\s/g, ''))) return setErr('Add their mobile number with the country code, e.g. +91 98765 43210.'); setErr(''); setStep('review'); }}>
+          <form className="mn-form" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return setErr(tr('s.p_add_the_recipients_name')); if (delivery === 'click' && !/^\+[1-9]\d{7,14}$/.test(phone.replace(/\s/g, ''))) return setErr(tr('s.p_add_their_mobile_number_with_the')); setErr(''); setStep('review'); }}>
             <h2>{tr('s.who_is_it_for')}</h2>
             <label className="mn-field"><span>{tr('s.their_name')}</span><input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
             <fieldset className="mn-field"><legend>{tr('s.delivery')}</legend>
@@ -142,7 +142,7 @@ function BuySheet({ d, onClose }: { d: GiftDesign; onClose: () => void }) {
             <dl className="mn-dl">
               <div><dt>{tr('s.gift_card')}</dt><dd>{d.title}</dd></div><div><dt>{tr('s.value')}</dt><dd>{money(v)}</dd></div>
               <div><dt>{tr('s.for')}</dt><dd>{name}{delivery === 'click' ? ` · ${phone}` : ''}</dd></div>
-              <div><dt>{tr('s.delivery')}</dt><dd>{delivery === 'click' ? 'Their Click. account' : 'Code for you to share'}{later ? ` on ${dateOf(later)}` : ', right away'}</dd></div>
+              <div><dt>{tr('s.delivery')}</dt><dd>{delivery === 'click' ? tr('s.p_their_click_account') : tr('s.p_code_for_you_to_share')}{later ? ` on ${dateOf(later)}` : ', right away'}</dd></div>
               <div><dt>{tr('s.usable_on')}</dt><dd>{d.services.map((s) => s.label).join(', ')}</dd></div><div><dt>{tr('s.valid_for')}</dt><dd>{Math.round(d.validityDays / 30)} months</dd></div>
             </dl>
             <fieldset className="mn-field"><legend>{tr('s.pay_with')}</legend>
@@ -180,7 +180,7 @@ export function MyGiftCardsPage() {
       <form className="mn-card gc-redeem" onSubmit={(e) => { e.preventDefault(); if (code.trim()) redeem.mutate(); }}>
         <label className="mn-field"><span>{tr('s.redeem_a_gift_card')}</span><input value={code} autoFocus={params.get('redeem') === '1'} placeholder="XXXX-XXXX-XXXX-XXXX" maxLength={19} autoCapitalize="characters"
           onChange={(e) => setCode(e.target.value.toUpperCase())} aria-label={tr('s.gift_card_code')} /></label>
-        {redeem.isError && <p className="mn-error small" role="alert">{redeem.error instanceof ApiError ? redeem.error.message : 'Couldn’t redeem.'}</p>}
+        {redeem.isError && <p className="mn-error small" role="alert">{redeem.error instanceof ApiError ? redeem.error.message : tr('s.p_couldnt_redeem')}</p>}
         <Button type="submit" loading={redeem.isPending} disabled={code.replace(/[^A-Z0-9]/g, '').length < 16}>{tr('s.redeem')}</Button>
       </form>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : !q.data ? <Skeleton height={240} /> : (
@@ -199,7 +199,7 @@ export function MyGiftCardsPage() {
               <ul className="mn-list">{q.data.sent.map((c) => (
                 <li key={c.id}><Link to={`/gift-cards/mine/${c.id}`} className="mn-row"><span className="mn-row__icon"><Icon name="gift" size={18} /></span>
                   <span className="mn-row__text"><strong className="truncate">{c.design.title} for {c.recipientName}</strong>
-                    <span className="small mn-muted">{money(c.amount)} · {c.redeemed ? 'Redeemed' : c.statusLabel}{c.deliverOn && !c.deliveredAt ? ` · delivers ${dateOf(c.deliverOn)}` : ''}</span></span>
+                    <span className="small mn-muted">{money(c.amount)} · {c.redeemed ? tr('s.p_redeemed') : c.statusLabel}{c.deliverOn && !c.deliveredAt ? ` · delivers ${dateOf(c.deliverOn)}` : ''}</span></span>
                   <Icon name="right" size={16} /></Link></li>
               ))}</ul>
             )}
@@ -219,7 +219,7 @@ export function GiftCardDetailPage() {
   const c = q.data;
   const share = async () => {
     const text = `${c.fromName ? '' : ''}A Click. gift card for you: ${money(c.amount)}. Redeem code ${c.code} in Click. → Gift Cards.${c.message ? ` “${c.message}”` : ''}`;
-    try { if (navigator.share) await navigator.share({ title: 'Click. gift card', text }); else { await navigator.clipboard.writeText(text); toast('Copied — paste it to them'); } } catch { /* cancelled */ }
+    try { if (navigator.share) await navigator.share({ get title() { return tr('s.k_click_gift_card'); }, text }); else { await navigator.clipboard.writeText(text); toast(tr('s.p_copied_paste_it_to_them')); } } catch { /* cancelled */ }
   };
   const canShare = c.role === 'buyer' && !c.redeemed && !c.code.startsWith('••••');
   return (
@@ -231,7 +231,7 @@ export function GiftCardDetailPage() {
         <dl className="mn-dl">
           <div><dt>{tr('s.status')}</dt><dd><Pill tone={c.status === 'active' ? 'ok' : c.status === 'awaiting_payment' ? 'pending' : 'info'}>{c.statusLabel}</Pill></dd></div>
           {c.role === 'holder' && <div><dt>{tr('s.balance')}</dt><dd><strong>{money(c.balance)}</strong> of {money(c.amount)}</dd></div>}
-          <div><dt>{c.role === 'holder' ? 'From' : 'For'}</dt><dd>{c.role === 'holder' ? c.fromName || 'A friend' : c.recipientName}</dd></div>
+          <div><dt>{c.role === 'holder' ? tr('s.from') : tr('s.for')}</dt><dd>{c.role === 'holder' ? c.fromName || 'A friend' : c.recipientName}</dd></div>
           <div><dt>{tr('s.code')}</dt><dd className="mn-mono">{c.code}</dd></div>
           <div><dt>{tr('s.delivery')}</dt><dd>{c.deliveryLabel}{c.deliverOn ? ` · ${dateOf(c.deliverOn)}` : ''}</dd></div>
           {c.expiresAt && <div><dt>{tr('s.valid_till')}</dt><dd>{dateOf(c.expiresAt)}</dd></div>}

@@ -13,7 +13,7 @@ import { speechSupported, useSpeech } from './useSpeech';
  * recogniser (no keys, works signed in or out). Live words appear as the customer speaks; typing always works too.
  * It never pretends to have listened: unsupported browsers and blocked microphones say so plainly.
  */
-export function VoiceInput({ onText, placeholder, listeningLabel = 'Listening…', busy = false, autoStart = true }: {
+export function VoiceInput({ onText, placeholder, listeningLabel = tr('s.p_listening'), busy = false, autoStart = true }: {
   onText: (text: string) => void; placeholder: string; listeningLabel?: string; busy?: boolean; autoStart?: boolean;
 }) {
   const { status } = useAuth();
@@ -49,10 +49,10 @@ export function VoiceInput({ onText, placeholder, listeningLabel = 'Listening…
 
   let note: string | null = null;
   const st = useServer ? rec.state : speech.state;
-  if (!available) note = 'This browser can’t take voice input. Type instead, or try Chrome, Edge or Safari.';
-  else if (st === 'denied') note = 'Microphone access is blocked. Allow it in your browser settings, or type instead.';
-  else if (st === 'nomatch') note = 'Didn’t catch that. Tap the mic and try again.';
-  else if (st === 'error' || transcribe.isError) note = 'Couldn’t hear that clearly. Try again or type instead.';
+  if (!available) note = tr('s.k_this_browser_can_t_take_voice_input_ty');
+  else if (st === 'denied') note = tr('s.k_microphone_access_is_blocked_allow_it');
+  else if (st === 'nomatch') note = tr('s.k_didn_t_catch_that_tap_the_mic_and_try');
+  else if (st === 'error' || transcribe.isError) note = tr('s.k_couldn_t_hear_that_clearly_try_again_o');
 
   return (
     <div className="voice">
@@ -60,13 +60,13 @@ export function VoiceInput({ onText, placeholder, listeningLabel = 'Listening…
         type="button" className={`voice__orb ${listening ? 'voice__orb--live' : ''} ${available ? '' : 'voice__orb--off'}`}
         style={{ ['--lvl' as string]: useServer ? rec.level : listening ? 0.35 : 0 }}
         disabled={!available || transcribe.isPending || busy} aria-pressed={listening}
-        aria-label={listening ? 'Stop listening' : available ? 'Start speaking' : 'Voice unavailable'}
+        aria-label={listening ? tr('s.p_stop_listening') : available ? tr('s.p_start_speaking') : tr('s.p_voice_unavailable')}
         onClick={toggle}
       >
         <Icon name="mic" size={30} />
       </button>
       <p className="voice__status" role="status" aria-live="polite">
-        {transcribe.isPending ? 'Understanding…' : listening ? (speech.interim ? `“${speech.interim}”` : listeningLabel) : available ? 'Tap to speak' : ''}
+        {transcribe.isPending ? tr('s.p_understanding') : listening ? (speech.interim ? `“${speech.interim}”` : listeningLabel) : available ? tr('s.p_tap_to_speak') : ''}
       </p>
       {note && <p className="voice__note">{note}</p>}
       <form className="voice__type" onSubmit={submit}>

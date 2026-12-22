@@ -34,7 +34,7 @@ export function BookingsSearchPage() {
   const rows = q.data?.pages.flatMap((p) => p.results) ?? [];
   const set = (k: string, v: string | null) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); setSp(n, { replace: true }); };
   const [text, setText] = useState(sp.get('q') ?? '');
-  const title = sp.get('city') ? `In ${sp.get('city')}` : sp.get('group') ? GROUPS.find(([g]) => g === sp.get('group'))?.[1] : sp.get('q') ? `“${sp.get('q')}”` : 'Places & experiences';
+  const title = sp.get('city') ? `In ${sp.get('city')}` : sp.get('group') ? GROUPS.find(([g]) => g === sp.get('group'))?.[1] : sp.get('q') ? `“${sp.get('q')}”` : tr('s.places_amp_experiences');
 
   const panel = (
     <div className="bk-filters">
@@ -43,14 +43,14 @@ export function BookingsSearchPage() {
         <span className="small bk-muted">{tr('s.shows_only_places_with_places_left_t')}</span></fieldset>
       <fieldset className="bk-fgroup"><legend>{tr('wal.showL')}</legend>{FLAGS.map(([k, l]) => (
         <label key={k} className="bk-check"><input type="checkbox" checked={sp.get(k!) === '1'} onChange={(e) => set(k!, e.target.checked ? '1' : null)} /> {l}</label>))}</fieldset>
-      <fieldset className="bk-fgroup"><legend>{tr('s.setting')}</legend>{[['', 'Any'], ['indoor', 'Indoor'], ['outdoor', 'Outdoor']].map(([v, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.setting')}</legend>{[['', tr('s.any')], ['indoor', tr('s.p_indoor')], ['outdoor', tr('s.p_outdoor')]].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="setting" checked={(sp.get('setting') ?? '') === v} onChange={() => set('setting', v || null)} /> {l}</label>))}</fieldset>
-      <fieldset className="bk-fgroup"><legend>{tr('s.rating')}</legend>{[['', 'Any'], ['4', '4.0+'], ['4.5', '4.5+']].map(([v, l]) => (
+      <fieldset className="bk-fgroup"><legend>{tr('s.rating')}</legend>{[['', tr('s.any')], ['4', '4.0+'], ['4.5', '4.5+']].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="rating" checked={(sp.get('min_rating') ?? '') === v} onChange={() => set('min_rating', v || null)} /> {l}{v ? ' (3+ verified visits)' : ''}</label>))}</fieldset>
       <fieldset className="bk-fgroup"><legend>{tr('s.price_from')}</legend>
         <div className="bk-row2"><input inputMode="numeric" placeholder="Min ₹" defaultValue={sp.get('min_price') ?? ''} onBlur={(e) => set('min_price', e.target.value.replace(/\D/g, '') || null)} aria-label={tr('s.minimum_price')} />
           <input inputMode="numeric" placeholder="Max ₹" defaultValue={sp.get('max_price') ?? ''} onBlur={(e) => set('max_price', e.target.value.replace(/\D/g, '') || null)} aria-label={tr('s.maximum_price')} /></div></fieldset>
-      {point && <fieldset className="bk-fgroup"><legend>{tr('s.distance')}</legend>{[['', 'Any'], ['10', 'Within 10 km'], ['30', 'Within 30 km']].map(([v, l]) => (
+      {point && <fieldset className="bk-fgroup"><legend>{tr('s.distance')}</legend>{[['', tr('s.any')], ['10', tr('s.within_10_km')], ['30', tr('s.p_within_30_km')]].map(([v, l]) => (
         <label key={v} className="bk-check"><input type="radio" name="km" checked={(sp.get('max_km') ?? '') === v} onChange={() => set('max_km', v || null)} /> {l}</label>))}</fieldset>}
       <button type="button" className="bk-link small" onClick={() => setSp(new URLSearchParams(sp.get('q') ? { q: sp.get('q')! } : {}), { replace: true })}>{tr('s.reset_filters')}</button>
     </div>
@@ -83,7 +83,7 @@ export function BookingsSearchPage() {
               {(first.elsewhere.length ?? 0) > 0 && (
                 <div className="bk-elsewhere"><span className="small bk-muted">Also on Click.:</span>{first.elsewhere.map((e) => <Link key={e.link} to={e.link} className="bk-chip">{e.title}</Link>)}</div>
               )}
-              {rows.length === 0 ? <EmptyState icon="search" title={tr('s.nothing_available_for_these_choices')} message={sp.get('date') ? 'Try another date or remove a filter.' : 'Try another place or category.'}
+              {rows.length === 0 ? <EmptyState icon="search" title={tr('s.nothing_available_for_these_choices')} message={sp.get('date') ? tr('s.p_try_another_date_or_remove_a') : tr('s.p_try_another_place_or_category')}
                 action={<Link to="/bookings" className="bk-btn">{tr('s.explore_bookings')}</Link>} /> : (
                 <div className="bk-grid">{rows.map((a) => <PlaceCard key={a.id} a={a} />)}</div>
               )}

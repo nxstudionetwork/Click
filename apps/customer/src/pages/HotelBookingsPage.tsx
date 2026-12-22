@@ -38,7 +38,7 @@ export function HotelBookingsPage() {
           ))}</div>
         )
       ) : list.data!.results.length === 0 ? (
-        <EmptyState icon="hotel" title={tab === 'upcoming' ? 'No upcoming stays' : 'No past stays'} action={<Link to="/hotels" className="btn btn--primary">{tr('s.find_a_stay')}</Link>} />
+        <EmptyState icon="hotel" title={tab === 'upcoming' ? tr('s.p_no_upcoming_stays') : tr('s.p_no_past_stays')} action={<Link to="/hotels" className="btn btn--primary">{tr('s.find_a_stay')}</Link>} />
       ) : (
         <ul className="ht-blist">{list.data!.results.map((b) => (
           <li key={b.id}>

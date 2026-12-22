@@ -22,7 +22,7 @@ function useAdd() {
   return (p: PharmaProduct) => add.mutate({ productId: p.id, quantity: 1 }, {
     onSuccess: () => toast(`${p.name} added`),
     onError: async (e) => {
-      if (isStoreConflict(e) && await confirm({ title: 'Start a new cart?', message: 'Your cart has items from another store. Clear it to add this?', confirmLabel: 'Clear and add' })) {
+      if (isStoreConflict(e) && await confirm({ get title() { return tr('s.k_start_a_new_cart'); }, message: tr('s.p_your_cart_has_items_from_another'), confirmLabel: tr('s.p_clear_and_add') })) {
         clear.mutate(undefined, { onSuccess: () => add.mutate({ productId: p.id, quantity: 1 }, { onSuccess: () => toast(`${p.name} added`) }) });
       } else if (e instanceof ApiError && !isStoreConflict(e)) toast(e.message, 'error');
       else if (!(e instanceof ApiError)) nav('/login?next=/pharma');
@@ -45,7 +45,7 @@ export function PharmaProductCard({ p }: { p: PharmaProduct }) {
       <div className="ph-card__foot">
         <strong>{money(p.price)}</strong>
         <Button size="sm" variant="secondary" disabled={!p.available || !p.pharmacy.open} onClick={() => (status === 'authenticated' ? add(p) : nav('/login?next=/pharma'))}>
-          {p.available && p.pharmacy.open ? 'Add' : 'Unavailable'}</Button>
+          {p.available && p.pharmacy.open ? tr('s.add') : tr('s.p_unavailable')}</Button>
       </div>
     </div>
   );
@@ -86,7 +86,7 @@ export function PharmaPage() {
         </ul>
       </section>
       {(cat || term) ? (
-        <Section title={term ? `Results for “${term}”` : h?.categories.find((c) => c.code === cat)?.label ?? 'Products'} id="ph-list">
+        <Section title={term ? `Results for “${term}”` : h?.categories.find((c) => c.code === cat)?.label ?? tr('s.products')} id="ph-list">
           <button type="button" className="mn-link small" onClick={() => { setQ(''); setParams({}); }}>← All of Pharma</button>
           {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : !list.data ? <Skeleton height={240} /> : list.data.results.length === 0
             ? <EmptyState icon="search" title={tr('s.no_products_found')} message={tr('s.try_the_medicine_s_salt_name_or_anot')} />
@@ -126,7 +126,7 @@ function UploadSheet({ onClose, pharmacies, defaultPharmacy }: { onClose: () => 
   const ref = useRef<HTMLInputElement>(null);
   const send = useMutation({
     mutationFn: () => api.money.pharma.upload(file!, pharmacy, note),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['pharma'] }); toast('Prescription sent for review'); onClose(); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['pharma'] }); toast(tr('s.p_prescription_sent_for_review')); onClose(); },
   });
   const bad = file && (!['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(file.type) || file.size > 10 * 1024 * 1024);
   return (
@@ -145,7 +145,7 @@ function UploadSheet({ onClose, pharmacies, defaultPharmacy }: { onClose: () => 
           : <button type="button" className="btn btn--outline" onClick={() => ref.current?.click()}><Icon name="camera" size={16} /> {tr('s.take_a_photo_or_choose_a_file')}</button>}
         {bad && <p className="mn-error small">{tr('s.use_a_jpeg_png_or_webp_photo_or_a_pd')}</p>}
         <label className="mn-field"><span>{tr('s.note_for_the_pharmacist')} <span className="mn-muted small">(optional)</span></span><textarea rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        {send.isError && <p className="mn-error small" role="alert">{send.error instanceof ApiError ? send.error.message : 'Couldn’t upload. Try again.'}</p>}
+        {send.isError && <p className="mn-error small" role="alert">{send.error instanceof ApiError ? send.error.message : tr('s.p_couldnt_upload_try_again')}</p>}
         <Button block disabled={!file || !!bad || !pharmacy} loading={send.isPending} onClick={() => send.mutate()}>{tr('s.send_for_review')}</Button>
       </div>
     </Sheet>
@@ -181,7 +181,7 @@ export function PharmaProductPage() {
           <div><dt>{tr('cart.soldBy')}</dt><dd><Link to={`/stores/${p.pharmacy.slug}`} className="mn-link">{p.pharmacy.name}</Link></dd></div>
         </dl>
         {p.requiresPrescription && <p className="small ph-rxnote">This is a prescription-only medicine. Add it to your cart, then attach a prescription {p.pharmacy.name} has verified before checkout.</p>}
-        <Button block disabled={!p.available || !p.pharmacy.open} onClick={() => (status === 'authenticated' ? add(p) : nav(`/login?next=/pharma/p/${p.id}`))}>{p.available ? 'Add to cart' : 'Currently unavailable'}</Button>
+        <Button block disabled={!p.available || !p.pharmacy.open} onClick={() => (status === 'authenticated' ? add(p) : nav(`/login?next=/pharma/p/${p.id}`))}>{p.available ? tr('s.add_to_cart') : tr('s.p_currently_unavailable')}</Button>
       </section>
       {p.sameComposition.length > 0 && (
         <Section title={tr('s.same_composition_at_other_pharmacies')} id="ph-same">
@@ -211,7 +211,7 @@ export function PrescriptionsPage() {
   const stop = useMutation({ mutationFn: api.money.pharma.removeRefill, onSuccess: () => qc.invalidateQueries({ queryKey: ['pharma', 'refills'] }) });
   const open = async (id: string, name: string) => {
     try { const b = await api.money.pharma.file(id); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60_000); }
-    catch { toast('Couldn’t open the file.', 'error'); }
+    catch { toast(tr('s.p_couldnt_open_the_file'), 'error'); }
   };
   const tone = (s: string) => (s === 'verified' || s === 'partial' ? 'ok' : s === 'rejected' ? 'bad' : s === 'clarification' || s === 'under_review' ? 'pending' : 'info') as 'ok' | 'bad' | 'pending' | 'info';
   return (
@@ -254,8 +254,8 @@ export function CartPrescription({ required, attached, available, pharmacyId }: 
   const toast = useToast();
   const [upload, setUpload] = useState(false);
   const home = useQuery({ queryKey: ['pharma', 'home', 'authenticated'], queryFn: api.money.pharma.home, enabled: upload });
-  const attach = useMutation({ mutationFn: (id: string) => api.money.pharma.attach(id), onSuccess: () => { qc.invalidateQueries({ queryKey: cartKey }); toast('Prescription attached'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t attach it.', 'error') });
+  const attach = useMutation({ mutationFn: (id: string) => api.money.pharma.attach(id), onSuccess: () => { qc.invalidateQueries({ queryKey: cartKey }); toast(tr('s.p_prescription_attached')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_attach_it'), 'error') });
   if (!required) return null;
   return (
     <section className="card card--pad stack ph-cartrx" data-theme="pharma" aria-labelledby="rx-h">

@@ -62,7 +62,7 @@ export function StorePage() {
   const changeQty = (productId: string, next: number) => {
     const item = qtyFor(productId);
     if (!item) return;
-    const onError = (e: unknown) => toast(e instanceof Error ? e.message : 'Could not update cart.', 'error');
+    const onError = (e: unknown) => toast(e instanceof Error ? e.message : tr('s.c_could_not_update_cart'), 'error');
     if (next <= 0) remove.mutate(item.id, { onError });
     else update.mutate({ id: item.id, quantity: next }, { onError });
   };
@@ -79,9 +79,9 @@ export function StorePage() {
           </div>
           {!s.isOpen && <div className="badge badge--danger" style={{ alignSelf: 'flex-start', padding: '6px 12px' }}>{tr('s.closed_not_accepting_orders_right_no')}</div>}
           <div className="store-facts">
-            <div><strong><Rating value={s.ratingAverage} /></strong><span>{s.ratingCount.toLocaleString('en-IN')} ratings</span></div>
+            <div><strong><Rating value={s.ratingAverage} /></strong><span>{tr('s.c_ratings', { n: s.ratingCount.toLocaleString('en-IN') })}</span></div>
             <div><strong>{etaLabel(s.deliveryTimeMin, s.deliveryTimeMax)}</strong><span>{tr('s.delivery')}</span></div>
-            <div><strong>{priceLevelLabel(s.priceLevel)}</strong><span>{Number(s.minOrderAmount) ? `Min ${formatMoney(s.minOrderAmount, s.currency)}` : "No minimum"}</span></div>
+            <div><strong>{priceLevelLabel(s.priceLevel)}</strong><span>{Number(s.minOrderAmount) ? tr('s.c_min_amount', { amount: formatMoney(s.minOrderAmount, s.currency) }) : tr('s.c_no_minimum')}</span></div>
           </div>
           {s.offers.length > 0 && (
             <div className="row" style={{ flexWrap: 'wrap' }}>
@@ -96,12 +96,12 @@ export function StorePage() {
       ) : menu.isPending ? (
         <div className="stack" style={{ marginTop: 24 }}>{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} height={96} />)}</div>
       ) : menu.data.categories.length === 0 ? (
-        <EmptyState title={isRestaurant ? 'Menu coming soon' : 'No products yet'} message={tr('s.this_store_hasn_t_published_its_cata')} />
+        <EmptyState title={isRestaurant ? tr('s.c_menu_soon') : tr('s.c_no_products')} message={tr('s.this_store_hasn_t_published_its_cata')} />
       ) : (
         <>
           <div className="search" role="search" style={{ marginTop: 'var(--s-5)' }}>
             <Icon name="search" />
-            <input value={menuQuery} onChange={(e) => setMenuQuery(e.target.value)} placeholder={`Search in ${s.name}`} aria-label={`Search in ${s.name}`} />
+            <input value={menuQuery} onChange={(e) => setMenuQuery(e.target.value)} placeholder={tr('s.c_search_in', { name: s.name })} aria-label={tr('s.c_search_in', { name: s.name })} />
           </div>
           <nav className="menu-nav chips" aria-label={tr('s.menu_sections')}>
             {categories.map((c) => (

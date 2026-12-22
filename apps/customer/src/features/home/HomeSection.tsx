@@ -5,7 +5,7 @@ import { Icon, type IconName } from '../../components/ui';
 import type { Theme } from '../../config/services';
 
 /** A Home section: heading with optional subtitle and "see all", in the section's service colour. */
-export function HomeSection({ id, title, subtitle, to, linkLabel = 'See all', icon, theme, children, className = '' }: {
+export function HomeSection({ id, title, subtitle, to, linkLabel = tr('common.seeAll'), icon, theme, children, className = '' }: {
   id: string; title: ReactNode; subtitle?: ReactNode; to?: string; linkLabel?: string; icon?: IconName; theme?: Theme; children: ReactNode; className?: string;
 }) {
   return (

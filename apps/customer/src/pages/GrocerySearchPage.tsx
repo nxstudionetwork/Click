@@ -10,8 +10,8 @@ import { useGroceryAt } from '../features/groceries/useGroceries';
 import { api } from '../lib/api';
 
 const SORTS = [
-  { id: 'relevance', label: 'Relevance' }, { id: 'price_low', label: 'Price: low to high' }, { id: 'price_high', label: 'Price: high to low' },
-  { id: 'rating', label: 'Rating' }, { id: 'fastest', label: 'Fastest delivery' }, { id: 'popular', label: 'Popular' }, { id: 'new', label: 'New' },
+  { id: 'relevance', get label() { return tr('s.k_relevance'); } }, { id: 'price_low', get label() { return tr('s.price_low_to_high'); } }, { id: 'price_high', get label() { return tr('s.price_high_to_low'); } },
+  { id: 'rating', get label() { return tr('s.rating'); } }, { id: 'fastest', get label() { return tr('s.k_fastest_delivery'); } }, { id: 'popular', get label() { return tr('hp.popular'); } }, { id: 'new', get label() { return tr('s.new'); } },
 ];
 const FILTER_KEYS = ['category', 'brand', 'store', 'in_stock', 'offers', 'dietary', 'min_rating', 'max_eta', 'min_price', 'max_price', 'section'];
 
@@ -90,7 +90,7 @@ export function GrocerySearchPage() {
           ) : (
             <div className="gr-grid">{d.results.map((l) => <ProductCard key={l.id} l={l} />)}</div>
           )}
-          {d.hasMore && <button type="button" className="btn btn--outline" onClick={() => setPage((p) => p + 1)} disabled={res.isFetching}>{res.isFetching ? 'Loading…' : 'Next page'}</button>}
+          {d.hasMore && <button type="button" className="btn btn--outline" onClick={() => setPage((p) => p + 1)} disabled={res.isFetching}>{res.isFetching ? tr('common.loading') : tr('s.p_next_page')}</button>}
           {page > 1 && <button type="button" className="link-btn small" onClick={() => setPage((p) => p - 1)}>{tr('s.previous_page')}</button>}
         </>
       )}

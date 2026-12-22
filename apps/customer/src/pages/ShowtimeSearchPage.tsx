@@ -8,7 +8,7 @@ import { ShowtimeSearchField } from '../features/showtime/ShowtimeSearch';
 import { api } from '../lib/api';
 import { useDeliveryLocation } from '../location/LocationProvider';
 
-const WHEN = [{ id: 'today', label: 'Today' }, { id: 'tonight', label: 'Tonight' }, { id: 'tomorrow', label: 'Tomorrow' }, { id: 'weekend', label: 'This weekend' }];
+const WHEN = [{ id: 'today', get label() { return tr('day.today'); } }, { id: 'tonight', get label() { return tr('s.k_tonight'); } }, { id: 'tomorrow', get label() { return tr('s.k_tomorrow'); } }, { id: 'weekend', get label() { return tr('s.k_this_weekend'); } }];
 
 /** Showtime search and browse (filters live in the URL). Shows what the search understood. */
 export function ShowtimeSearchPage() {
@@ -27,8 +27,8 @@ export function ShowtimeSearchPage() {
   const q = params.get('q') ?? '';
   const d = res.data;
   const filters = home.data?.filters;
-  const heading = q ? `Results for “${q}”` : params.get('kind') === 'event' ? 'Live shows' : params.get('status') === 'now_showing' ? 'Now Showing'
-    : params.get('when') === 'tonight' ? 'Tonight' : 'Browse shows';
+  const heading = q ? `Results for “${q}”` : params.get('kind') === 'event' ? tr('s.p_live_shows') : params.get('status') === 'now_showing' ? tr('s.p_now_showing_2')
+    : params.get('when') === 'tonight' ? tr('s.k_tonight') : tr('s.p_browse_shows');
 
   return (
     <div className="st-page" data-theme="movies">

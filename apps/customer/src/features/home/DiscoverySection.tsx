@@ -22,14 +22,14 @@ export function DiscoverySection() {
 
   const tiles: Tile[] = [];
   const m = movies.data?.results[0];
-  if (m) tiles.push({ key: m.id, to: `/showtime/${m.slug}`, theme: 'movies', tag: 'Now showing', title: m.title, text: m.tagline || m.genres.join(' · '), icon: 'film', cta: 'Book seats', photo: true });
+  if (m) tiles.push({ key: m.id, to: `/showtime/${m.slug}`, theme: 'movies', tag: tr('s.p_now_showing'), title: m.title, text: m.tagline || m.genres.join(' · '), icon: 'film', get cta() { return tr('s.k_book_seats'); }, photo: true });
   const e = live.data?.results[0];
-  if (e) tiles.push({ key: e.id, to: `/showtime/${e.slug}`, theme: 'movies', tag: 'Live event', title: e.title, text: e.tagline || e.genres.join(' · '), icon: 'ticket', cta: 'Get tickets', photo: true });
+  if (e) tiles.push({ key: e.id, to: `/showtime/${e.slug}`, theme: 'movies', tag: tr('s.p_live_event'), title: e.title, text: e.tagline || e.genres.join(' · '), icon: 'ticket', get cta() { return tr('s.k_get_tickets'); }, photo: true });
   for (const s of (fresh.data?.results ?? []).slice(0, 2)) {
     const svc = serviceForStoreType(s.storeType);
-    tiles.push({ key: s.id, to: `/stores/${s.slug}`, theme: svc.theme, tag: 'New on Click.', title: s.name, text: `${s.categories.map((c) => c.name).slice(0, 2).join(', ')} · ${s.locality || s.city}`, icon: svc.icon, cta: svc.id === 'food' ? 'Order now' : 'Shop now' });
+    tiles.push({ key: s.id, to: `/stores/${s.slug}`, theme: svc.theme, tag: tr('s.new_on_click'), title: s.name, text: `${s.categories.map((c) => c.name).slice(0, 2).join(', ')} · ${s.locality || s.city}`, icon: svc.icon, cta: svc.id === 'food' ? tr('s.p_order_now') : tr('s.p_shop_now') });
   }
-  tiles.push({ key: 'explore', to: '/explore', theme: 'explore', tag: 'All of Click.', title: 'Explore every service', text: 'Rides, parcels, services and what’s launching next', icon: 'compass', cta: 'Explore' });
+  tiles.push({ key: 'explore', to: '/explore', theme: 'explore', tag: tr('s.p_all_of_click'), get title() { return tr('s.k_explore_every_service'); }, get text() { return tr('s.k_rides_parcels_services_and_what_s_laun'); }, icon: 'compass', get cta() { return tr('nav.explore'); } });
 
   return (
     <HomeSection id="discover" title={tr('s.discover_something_new')} subtitle={tr('s.shows_events_and_new_places_on_click')} icon="compass" theme="explore">

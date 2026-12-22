@@ -24,13 +24,13 @@ export function TravelMePage() {
   const rq = useQuery({ queryKey: ['travel', 'routes'], queryFn: () => api.travel.routes() });
   const [form, setForm] = useState<typeof blank & { id?: string }>(blank);
   const [err, setErr] = useState('');
-  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : 'Couldn’t save.', 'error');
+  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save'), 'error');
   const saveT = useMutation({
     mutationFn: () => (form.id ? api.travel.updateTraveller(form.id, form) : api.travel.addTraveller(form)),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['travel', 'travellers'] }); setForm(blank); toast('Traveller saved'); }, onError: fail,
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['travel', 'travellers'] }); setForm(blank); toast(tr('s.p_traveller_saved')); }, onError: fail,
   });
   const delT = useMutation({ mutationFn: (id: string) => api.travel.removeTraveller(id), onSuccess: () => qc.invalidateQueries({ queryKey: ['travel', 'travellers'] }), onError: fail });
-  const savePrefs = useMutation({ mutationFn: (p: Partial<TravelPreferences>) => api.travel.savePreferences(p), onSuccess: (p) => { qc.setQueryData(['travel', 'prefs'], p); toast('Preferences saved'); }, onError: fail });
+  const savePrefs = useMutation({ mutationFn: (p: Partial<TravelPreferences>) => api.travel.savePreferences(p), onSuccess: (p) => { qc.setQueryData(['travel', 'prefs'], p); toast(tr('s.p_preferences_saved')); }, onError: fail });
   const delA = useMutation({ mutationFn: (id: string) => api.travel.removeAlert(id), onSuccess: () => qc.invalidateQueries({ queryKey: ['travel', 'alerts'] }), onError: fail });
   const delR = useMutation({ mutationFn: (id: string) => api.customer.wishlist.remove(id), onSuccess: () => qc.invalidateQueries({ queryKey: ['travel'] }), onError: fail });
   const p = pq.data;
@@ -51,8 +51,8 @@ export function TravelMePage() {
                 <button type="button" className="tv-link small" onClick={() => delT.mutate(t.id)}>{tr('s.remove')}</button></span></li>
           ))}</ul>
         )}
-        <form className="tv-form tv-form--inline" onSubmit={(e) => { e.preventDefault(); if (!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(form.name.trim())) return setErr('Enter a name (letters only).'); setErr(''); saveT.mutate(); }}>
-          <h3 className="tv-h3">{form.id ? 'Edit traveller' : 'Add passenger'}</h3>
+        <form className="tv-form tv-form--inline" onSubmit={(e) => { e.preventDefault(); if (!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(form.name.trim())) return setErr(tr('s.p_enter_a_name_letters_only')); setErr(''); saveT.mutate(); }}>
+          <h3 className="tv-h3">{form.id ? tr('s.p_edit_traveller') : tr('s.p_add_passenger')}</h3>
           <label className="tv-field"><span className="tv-field__label">{tr('s.name')}</span><input className="tv-field__input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <div className="tv-row3">
             <label className="tv-field"><span className="tv-field__label">{tr('s.age')}</span><input className="tv-field__input" inputMode="numeric" value={form.age || ''} onChange={(e) => setForm({ ...form, age: Number(e.target.value.replace(/\D/g, '')) || 0 })} /></label>
@@ -60,7 +60,7 @@ export function TravelMePage() {
             <label className="tv-field"><span className="tv-field__label">{tr('s.berth')}</span><select className="tv-field__input" value={form.berthPreference} onChange={(e) => setForm({ ...form, berthPreference: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           </div>
           {err && <p className="tv-error small">{err}</p>}
-          <div className="tv-row2"><Button type="submit" loading={saveT.isPending}>{form.id ? 'Save changes' : 'Add passenger'}</Button>{form.id && <Button variant="secondary" onClick={() => setForm(blank)}>{tr('common.cancel')}</Button>}</div>
+          <div className="tv-row2"><Button type="submit" loading={saveT.isPending}>{form.id ? tr('s.p_save_changes') : tr('s.p_add_passenger')}</Button>{form.id && <Button variant="secondary" onClick={() => setForm(blank)}>{tr('common.cancel')}</Button>}</div>
         </form>
       </section>
 
@@ -69,17 +69,17 @@ export function TravelMePage() {
         <p className="small tv-muted">{tr('s.used_to_pre_select_filters_they_neve')}</p>
         {!p ? <Skeleton height={120} /> : (
           <div className="tv-prefs">
-            <fieldset className="tv-fgroup"><legend>{tr('s.bus')}</legend>{[['sleeper', 'Sleeper'], ['seater', 'Seater'], ['ac', 'AC']].map(([v, l]) => (
+            <fieldset className="tv-fgroup"><legend>{tr('s.bus')}</legend>{[['sleeper', tr('s.p_sleeper')], ['seater', tr('s.p_seater')], ['ac', 'AC']].map(([v, l]) => (
               <label key={v} className="tv-check"><input type="checkbox" checked={p.busTypes.includes(v!)} onChange={() => toggleBus(v!)} /> {l}</label>))}
               <label className="tv-mini"><span className="small">{tr('s.preferred_departure')}</span><select value={p.busDeparture} onChange={(e) => savePrefs.mutate({ busDeparture: e.target.value })}>
-                {[['', 'Any time'], ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['night', 'Night']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
+                {[['', tr('s.p_any_time')], ['morning', tr('s.p_morning')], ['afternoon', tr('s.p_afternoon')], ['evening', tr('s.p_evening')], ['night', tr('s.p_night')]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
             <fieldset className="tv-fgroup"><legend>{tr('s.train')}</legend>
               <label className="tv-mini"><span className="small">{tr('s.class')}</span><select value={p.trainClass} onChange={(e) => savePrefs.mutate({ trainClass: e.target.value })}>
-                {[['', 'Any'], ['SL', 'Sleeper'], ['3A', 'AC 3 Tier'], ['2A', 'AC 2 Tier'], ['1A', 'First AC'], ['CC', 'Chair Car'], ['EC', 'Executive']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+                {[['', tr('s.any')], ['SL', tr('s.p_sleeper')], ['3A', tr('s.p_ac_3_tier')], ['2A', tr('s.p_ac_2_tier')], ['1A', tr('s.p_first_ac')], ['CC', tr('s.p_chair_car')], ['EC', tr('s.p_executive')]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
               <label className="tv-mini"><span className="small">{tr('s.berth')}</span><select value={p.berth} onChange={(e) => savePrefs.mutate({ berth: e.target.value })}>{BERTH.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label></fieldset>
             <fieldset className="tv-fgroup"><legend>{tr('s.flight')}</legend>
               <label className="tv-mini"><span className="small">{tr('s.cabin')}</span><select value={p.flightCabin} onChange={(e) => savePrefs.mutate({ flightCabin: e.target.value })}>
-                {[['', 'Any'], ['economy', 'Economy'], ['premium_economy', 'Premium Economy'], ['business', 'Business']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+                {[['', tr('s.any')], ['economy', tr('s.p_economy')], ['premium_economy', tr('s.p_premium_economy')], ['business', tr('s.p_business')]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
               <label className="tv-check"><input type="checkbox" checked={p.nonstop} onChange={(e) => savePrefs.mutate({ nonstop: e.target.checked })} /> {tr('s.prefer_non_stop')}</label>
               {p.airlineOptions.map((a) => <label key={a.id} className="tv-check"><input type="checkbox" checked={p.airlines.includes(a.id)}
                 onChange={() => savePrefs.mutate({ airlines: p.airlines.includes(a.id) ? p.airlines.filter((x) => x !== a.id) : [...p.airlines, a.id] })} /> {a.name}</label>)}</fieldset>

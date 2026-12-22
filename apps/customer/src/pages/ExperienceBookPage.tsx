@@ -44,7 +44,7 @@ export function ExperienceBookPage() {
     },
     onError: (e) => {
       if (e instanceof ApiError && ['price_changed', 'not_available'].includes(e.code)) { qc.invalidateQueries({ queryKey: ['bookings', 'review'] }); idem.current = newKey(); }
-      toast(e instanceof ApiError ? (e.code === 'price_changed' ? 'The price changed — check the new total below and confirm again.' : e.message) : 'Couldn’t book.', 'error');
+      toast(e instanceof ApiError ? (e.code === 'price_changed' ? tr('s.p_the_price_changed_check_the_new') : e.message) : tr('s.p_couldnt_book'), 'error');
     },
   });
   const r = review.data;
@@ -53,9 +53,9 @@ export function ExperienceBookPage() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const err: Record<string, string> = {};
-    if (lead.name.trim().length < 2) err.name = 'Enter the lead visitor’s name.';
-    if (!/^\+?[0-9 ]{8,16}$/.test(lead.phone.trim())) err.phone = 'Enter a valid phone number.';
-    if (lead.email && !/^\S+@\S+\.\S+$/.test(lead.email.trim())) err.email = 'Enter a valid email or leave it empty.';
+    if (lead.name.trim().length < 2) err.name = tr('s.k_enter_the_lead_visitor_s_name');
+    if (!/^\+?[0-9 ]{8,16}$/.test(lead.phone.trim())) err.phone = tr('s.p_enter_a_valid_phone_number');
+    if (lead.email && !/^\S+@\S+\.\S+$/.test(lead.email.trim())) err.email = tr('s.p_enter_a_valid_email_or_leave');
     setErrors(err);
     if (!Object.keys(err).length) book.mutate();
   };
@@ -64,7 +64,7 @@ export function ExperienceBookPage() {
   return (
     <div className="bk-page bk-bookflow" data-theme="bookings">
       <Link to={back} className="bk-back"><Icon name="back" size={18} /> {tr('s.change_date_or_tickets')}</Link>
-      <ol className="bk-steps" aria-label={tr('s.booking_steps')}>{['Date & tickets', 'Details', 'Payment'].map((s, i) => <li key={s} className={i === 0 ? 'is-done' : i === 1 ? 'is-now' : ''}>{s}</li>)}</ol>
+      <ol className="bk-steps" aria-label={tr('s.booking_steps')}>{['Date & tickets', tr('s.details'), tr('order.payment')].map((s, i) => <li key={s} className={i === 0 ? 'is-done' : i === 1 ? 'is-now' : ''}>{s}</li>)}</ol>
       {review.isError ? <ErrorState error={review.error} onRetry={() => review.refetch()} /> : !r ? <Skeleton height={300} radius={22} /> : (
         <form onSubmit={submit} noValidate className="bk-form">
           <section className="bk-sec bk-summary" style={{ ['--bk-accent' as string]: r.attraction.accent }}>
@@ -75,13 +75,13 @@ export function ExperienceBookPage() {
               <dt>{tr('s.date')}</dt><dd>{fmtDay(r.visitDate, { weekday: 'long', day: 'numeric', month: 'long' })}</dd>
               <dt>{tr('s.time')}</dt><dd>{fmtSlot(r.slotTime)}</dd>
               {r.pickupPoint && <><dt>{tr('s.pickup')}</dt><dd>{r.pickupPoint}</dd></>}
-              <dt>{r.attraction.kind === 'temple' ? 'Devotees' : 'Visitors'}</dt><dd>{r.visitors}</dd>
+              <dt>{r.attraction.kind === 'temple' ? tr('s.p_devotees') : tr('s.p_visitors')}</dt><dd>{r.visitors}</dd>
             </dl>
             <ul className="bk-lines">
-              {r.lines.map((l) => <li key={l.visitor}><span>{l.label} × {l.qty}</span><span>{Number(l.amount) ? formatMoney(l.amount) : 'Free'}</span></li>)}
+              {r.lines.map((l) => <li key={l.visitor}><span>{l.label} × {l.qty}</span><span>{Number(l.amount) ? formatMoney(l.amount) : tr('s.p_free')}</span></li>)}
               {Number(r.discount) > 0 && <li className="bk-ok"><span>{r.offer}</span><span>−{formatMoney(r.discount)}</span></li>}
               {Number(r.tax) > 0 && <li><span>{tr('s.taxes_gst')}</span><span>{formatMoney(r.tax)}</span></li>}
-              <li className="bk-lines__total"><span>{tr('order.total')}</span><span>{Number(r.total) ? formatMoney(r.total) : 'Free'}</span></li>
+              <li className="bk-lines__total"><span>{tr('order.total')}</span><span>{Number(r.total) ? formatMoney(r.total) : tr('s.p_free')}</span></li>
             </ul>
             <p className="small bk-muted">{r.policy}</p>
             {r.points > 0 && <p className="small"><Icon name="star" size={12} /> You’ll earn {r.points} Click. Rewards points after your visit.</p>}
@@ -114,8 +114,8 @@ export function ExperienceBookPage() {
             </section>
           )}
           <div className="bk-cta">
-            <div><strong>{Number(r.total) ? formatMoney(r.total) : 'Free'}</strong></div>
-            <button type="submit" className="bk-btn" disabled={!r.bookable || book.isPending}>{book.isPending ? 'Booking…' : Number(r.total) ? 'Pay & book' : 'Confirm booking'}</button>
+            <div><strong>{Number(r.total) ? formatMoney(r.total) : tr('s.p_free')}</strong></div>
+            <button type="submit" className="bk-btn" disabled={!r.bookable || book.isPending}>{book.isPending ? tr('s.p_booking') : Number(r.total) ? tr('s.p_pay_book') : tr('s.confirm_booking')}</button>
           </div>
         </form>
       )}

@@ -8,6 +8,7 @@
  */
 import type { IconName } from '../components/ui';
 import type { Theme } from './services';
+import { tr } from '../i18n';
 
 export interface ExploreBanner {
   id: string;
@@ -25,12 +26,12 @@ export interface ExploreBanner {
 }
 
 export const EXPLORE_BANNERS: ExploreBanner[] = [
-  { id: 'everything', eyebrow: 'Click.', title: 'Everything you need.', titleAccent: 'One Click. away.', subtitle: 'Food. Rides. Shop. Entertainment. Services. More.', theme: 'default', visual: 'brand', icons: ['food', 'ride', 'shop', 'film', 'wrench'] },
-  { id: 'discover', eyebrow: 'Food', title: 'Discover more.', titleAccent: 'Do more.', subtitle: 'Kitchens near you, from breakfast dosas to late-night desserts.', theme: 'food', visual: 'food', action: { label: 'Order food', to: '/food' } },
-  { id: 'everyday', eyebrow: 'Shop', title: 'Food. Rides.', titleAccent: 'Shop. More.', subtitle: 'Gadgets, fashion and home, delivered by Click.', theme: 'shopping', visual: 'shopping', action: { label: 'Start shopping', to: '/shopping' } },
-  { id: 'connected', eyebrow: 'Click. Buzz', title: 'Your world.', titleAccent: 'Connected by Click.', subtitle: 'Instants from places and shows near you, each one a tap from done.', theme: 'buzz', visual: 'market', action: { label: 'Watch Buzz', to: '/buzz' } },
-  { id: 'new', eyebrow: 'Showtime', title: 'There’s always', titleAccent: 'something new on Click.', subtitle: 'Pick a show, choose your seats, and you’re in.', theme: 'movies', visual: 'entertainment', action: { label: 'Book a show', to: '/showtime' } },
-  { id: 'possibilities', eyebrow: 'Offers', title: 'One app.', titleAccent: 'Countless possibilities.', subtitle: 'Live offers from stores and kitchens across Click.', theme: 'offers', visual: 'groceries', action: { label: 'See offers', to: '/offers' } },
+  { id: 'everything', eyebrow: 'Click.', get title() { return tr('s.everything_you_need'); }, titleAccent: 'One Click. away.', get subtitle() { return tr('s.xb_everything_sub'); }, theme: 'default', visual: 'brand', icons: ['food', 'ride', 'shop', 'film', 'wrench'] },
+  { id: 'discover', get eyebrow() { return tr('s.xb_discover_eyebrow'); }, get title() { return tr('s.xb_discover_title'); }, titleAccent: 'Do more.', get subtitle() { return tr('s.xb_discover_sub'); }, theme: 'food', visual: 'food', action: { get label() { return tr('s.xb_discover_cta'); }, to: '/food' } },
+  { id: 'everyday', get eyebrow() { return tr('s.xb_everyday_eyebrow'); }, get title() { return tr('s.xb_everyday_title'); }, titleAccent: 'Shop. More.', get subtitle() { return tr('s.xb_everyday_sub'); }, theme: 'shopping', visual: 'shopping', action: { get label() { return tr('s.xb_everyday_cta'); }, to: '/shopping' } },
+  { id: 'connected', eyebrow: 'Click. Buzz', get title() { return tr('s.xb_connected_title'); }, titleAccent: 'Connected by Click.', get subtitle() { return tr('s.xb_connected_sub'); }, theme: 'buzz', visual: 'market', action: { get label() { return tr('s.xb_connected_cta'); }, to: '/buzz' } },
+  { id: 'new', eyebrow: 'Showtime', get title() { return tr('s.xb_new_title'); }, titleAccent: 'something new on Click.', get subtitle() { return tr('s.xb_new_sub'); }, theme: 'movies', visual: 'entertainment', action: { get label() { return tr('s.book_a_show'); }, to: '/showtime' } },
+  { id: 'possibilities', get eyebrow() { return tr('s.rail_offers'); }, get title() { return tr('s.xb_possibilities_title'); }, titleAccent: 'Countless possibilities.', get subtitle() { return tr('s.xb_possibilities_sub'); }, theme: 'offers', visual: 'groceries', action: { get label() { return tr('s.rail_see_offers'); }, to: '/offers' } },
 ];
 
 const KEY = 'click.exploreBanner';

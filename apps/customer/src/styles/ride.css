@@ -190,9 +190,6 @@
 
 /* ---- Header location: never overflows ---- */
 .location { max-width: 100%; }
-.location__text { flex: 1; }
-.location__label { display: block; max-width: 100%; }
-.location__name { text-transform: capitalize; }
 .header__mobile-location .location { width: 100%; }
 
 @media (prefers-reduced-motion: reduce) { .rmap-pin--pickup .rmap-pin__dot, .ride-radar span { animation: none !important; } }

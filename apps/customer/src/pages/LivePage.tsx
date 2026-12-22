@@ -65,7 +65,7 @@ export function LivePage() {
                     <Link key={c.slug} to={`/live/watch/${c.episode.id}`} className="lv-cw" style={{ ['--acc' as string]: c.accent }}>
                       <span className="lv-cw__art"><Icon name="play" size={26} /></span>
                       <strong>{c.title}</strong>
-                      <span className="small">{c.kind === 'film' ? 'Film' : `S${c.episode.season} E${c.episode.number} · ${c.episode.name}`}</span>
+                      <span className="small">{c.kind === 'film' ? tr('s.p_film') : `S${c.episode.season} E${c.episode.number} · ${c.episode.name}`}</span>
                       <span className="lv-bar"><span style={{ width: `${c.percent}%` }} /></span>
                     </Link>
                   ))}</div>
@@ -121,7 +121,7 @@ export function LiveTitlePage() {
   const [season, setSeason] = useState(1);
   const save = useMutation({
     mutationFn: () => api.live.watchlist(slug),
-    onSuccess: (r) => { toast(r.inWatchlist ? 'Added to your watchlist' : 'Removed from your watchlist'); void qc.invalidateQueries({ queryKey: ['live'] }); },
+    onSuccess: (r) => { toast(r.inWatchlist ? tr('s.p_added_to_your_watchlist') : tr('s.p_removed_from_your_watchlist')); void qc.invalidateQueries({ queryKey: ['live'] }); },
   });
   if (t.isError) return <ErrorState error={t.error} onRetry={() => t.refetch()} />;
   if (!t.data) return <Skeleton height={420} radius={26} />;
@@ -138,10 +138,10 @@ export function LiveTitlePage() {
         <p>{d.synopsis}</p>
         <div className="lv-actions">
           {next && <Link to={`/live/watch/${next.id}`} className="btn lv-play"><Icon name="play" size={18} />
-            {next.progress && !next.progress.finished ? 'Resume' : d.kind === 'film' ? 'Watch film' : `Play S${next.season} E${next.number}`}</Link>}
+            {next.progress && !next.progress.finished ? tr('s.p_resume') : d.kind === 'film' ? tr('s.p_watch_film') : `Play S${next.season} E${next.number}`}</Link>}
           <button type="button" className={`btn lv-ghost ${d.inWatchlist ? 'is-on' : ''}`} aria-pressed={d.inWatchlist}
             onClick={() => (status === 'authenticated' ? save.mutate() : navigate(`/login?next=/live/t/${slug}`))}>
-            <Icon name={d.inWatchlist ? 'check' : 'plus'} size={18} /> {d.inWatchlist ? 'In watchlist' : 'Watchlist'}
+            <Icon name={d.inWatchlist ? 'check' : 'plus'} size={18} /> {d.inWatchlist ? tr('s.p_in_watchlist') : tr('s.p_watchlist')}
           </button>
         </div>
         {d.credits && <p className="lv-credits small">{d.credits}</p>}
@@ -243,13 +243,13 @@ export function LiveWatchPage() {
         {failed && <div className="lv-player__err" role="alert"><Icon name="alert" size={22} /><span>{tr('s.this_video_can_t_play_right_now_chec')}</span></div>}
       </div>
       <section className="lv-now">
-        <span className="lv-kicker">{p.title.kind === 'film' ? 'Film' : `Season ${p.episode.season} · Episode ${p.episode.number}`}</span>
+        <span className="lv-kicker">{p.title.kind === 'film' ? tr('s.p_film') : `Season ${p.episode.season} · Episode ${p.episode.number}`}</span>
         <h1>{p.episode.name}</h1>
         {p.episode.synopsis && <p>{p.episode.synopsis}</p>}
         {p.resumeAt > 0 && <p className="small muted">Resumed from {mins(p.resumeAt)}.</p>}
         {p.next && (
           <button type="button" className={`lv-next ${ended ? 'is-ready' : ''}`} onClick={() => navigate(`/live/watch/${p.next!.id}`)}>
-            <span className="small">{ended ? 'Up next' : 'Next episode'}</span><strong>E{p.next.number} · {p.next.name}</strong><Icon name="right" size={18} />
+            <span className="small">{ended ? tr('s.p_up_next') : tr('s.p_next_episode')}</span><strong>E{p.next.number} · {p.next.name}</strong><Icon name="right" size={18} />
           </button>
         )}
         {p.credits && <p className="lv-credits small muted">{p.credits}</p>}

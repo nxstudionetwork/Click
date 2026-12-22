@@ -46,16 +46,16 @@ export function ShowtimeTitlePage() {
         <div className="st-title-hero__body">
           <div className="st-title-hero__poster"><Poster t={t} eager /></div>
           <div className="stack" style={{ gap: 8 }}>
-            <span className="st-hero__eyebrow">{t.kind === 'event' ? 'Live show' : t.status === 'coming_soon' ? 'Coming soon' : 'Now showing'}</span>
+            <span className="st-hero__eyebrow">{t.kind === 'event' ? tr('s.p_live_show') : t.status === 'coming_soon' ? tr('s.p_coming_soon') : tr('s.p_now_showing')}</span>
             <h1>{t.title}</h1>
             <div className="st-meta">
               {t.rating !== null ? <span className="st-rating"><Icon name="star" size={13} /> {t.rating.toFixed(1)} <span className="muted" style={{ fontWeight: 400 }}>({t.ratingCount})</span></span>
-                : <span className="muted">{t.ratingCount ? `${t.ratingCount} review${t.ratingCount === 1 ? '' : 's'}, not rated yet` : 'Not rated yet'}</span>}
+                : <span className="muted">{t.ratingCount ? `${t.ratingCount} review${t.ratingCount === 1 ? '' : 's'}, not rated yet` : tr('s.p_not_rated_yet')}</span>}
               {t.certification && <span className="st-cert">{t.certification}</span>}
               {t.durationMinutes ? <span>{runtime(t.durationMinutes)}</span> : null}
             </div>
             <div className="st-meta">{[t.languages.join(', '), t.genres.join(' • ')].filter(Boolean).join(' · ')}</div>
-            {t.releaseDate && <div className="st-meta">{t.status === 'coming_soon' ? 'Releases' : 'Released'} {releaseLabel(t.releaseDate)}</div>}
+            {t.releaseDate && <div className="st-meta">{t.status === 'coming_soon' ? tr('s.p_releases') : tr('s.p_released')} {releaseLabel(t.releaseDate)}</div>}
             <div className="st-hero__ctas">
               {t.trailerUrl && <button type="button" className="st-btn st-btn--ghost" onClick={() => setTrailer(true)}><Icon name="play" size={16} /> {tr('s.watch_trailer')}</button>}
               {t.bookable && <a href="#times" className="st-btn st-btn--book"><Icon name="ticket" size={16} /> {tr('s.book_tickets')}</a>}
@@ -83,7 +83,7 @@ export function ShowtimeTitlePage() {
               <div className="st-cast">{t.credits.map((c) => (
                 <Link key={`${c.role}-${c.name}`} to={`/showtime/search?q=${encodeURIComponent(c.name)}`} className="st-person">
                   <span className="st-person__avatar" aria-hidden="true">{c.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
-                  <strong>{c.name}</strong><span>{c.part || (c.role === 'cast' ? 'Cast' : 'Crew')}</span>
+                  <strong>{c.name}</strong><span>{c.part || (c.role === 'cast' ? tr('s.p_cast') : tr('s.p_crew'))}</span>
                 </Link>))}</div>
             </section>
           )}
@@ -91,9 +91,9 @@ export function ShowtimeTitlePage() {
         </div>
 
         <section className="st-sec" id="times" aria-label={tr('s.showtimes')} style={{ scrollMarginTop: 'calc(var(--header-total, 64px) + 12px)' }}>
-          <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t.bookable ? 'Book tickets' : 'Showtimes'}</h2>
+          <h2 style={{ fontSize: 'var(--fs-lg)' }}>{t.bookable ? tr('s.book_tickets') : tr('s.showtimes')}</h2>
           {t.dates.length === 0 ? (
-            <p className="small muted">{t.status === 'coming_soon' ? 'Booking hasn’t opened yet. Tap “I’m interested” and we’ll tell you when it does.' : 'No upcoming showtimes right now.'}</p>
+            <p className="small muted">{t.status === 'coming_soon' ? tr('s.p_booking_hasnt_opened_yet_tap_im') : tr('s.p_no_upcoming_showtimes_right_now')}</p>
           ) : (
             <>
               <div className="st-dates" role="group" aria-label={tr('s.choose_a_date')}>
@@ -129,7 +129,7 @@ export function ShowtimeTitlePage() {
                           <Link key={x.showId} to={`/shows/${x.showId}`} className={`st-time st-time--${x.status}`} aria-disabled={x.status === 'sold_out'}
                             aria-label={`${timeOf(x.startsAt)}, ${x.status === 'sold_out' ? 'sold out' : x.status === 'filling_fast' ? 'filling fast' : 'available'}, ${formatMoney(x.priceFrom, x.currency)} to ${formatMoney(x.priceTo, x.currency)}`}>
                             <strong>{timeOf(x.startsAt)}</strong>
-                            <span>{x.status === 'sold_out' ? 'Sold out' : x.status === 'filling_fast' ? 'Filling fast' : `${formatMoney(x.priceFrom, x.currency).replace('.00', '')}+`}</span>
+                            <span>{x.status === 'sold_out' ? tr('s.sold_out') : x.status === 'filling_fast' ? tr('s.p_filling_fast') : `${formatMoney(x.priceFrom, x.currency).replace('.00', '')}+`}</span>
                           </Link>
                         ))}
                       </div>
@@ -195,12 +195,12 @@ function MyReviewActions({ slug, onEdit }: { slug: string; onEdit: () => void })
   const confirm = useConfirm();
   const toast = useToast();
   const refresh = useRefresh();
-  const remove = useMutation({ mutationFn: () => api.showtime.review.remove(slug), onSuccess: () => { toast('Review deleted'); refresh(); } });
+  const remove = useMutation({ mutationFn: () => api.showtime.review.remove(slug), onSuccess: () => { toast(tr('s.p_review_deleted')); refresh(); } });
   return (
     <div className="row">
       <Button size="sm" variant="ghost" onClick={onEdit}>{tr('common.edit')}</Button>
       <Button size="sm" variant="ghost" loading={remove.isPending}
-        onClick={async () => { if (await confirm({ title: 'Delete your review?', message: 'Your rating is removed from this show.', confirmLabel: 'Delete', danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
+        onClick={async () => { if (await confirm({ get title() { return tr('s.k_delete_your_review'); }, message: tr('s.p_your_rating_is_removed_from_this'), confirmLabel: tr('s.delete'), danger: true })) remove.mutate(); }}>{tr('s.delete')}</Button>
     </div>
   );
 }
@@ -212,17 +212,17 @@ function ReviewForm({ slug, existing, onDone }: { slug: string; existing: { rati
   const refresh = useRefresh();
   const save = useMutation({
     mutationFn: () => (existing ? api.showtime.review.update : api.showtime.review.create)(slug, { rating, body }),
-    onSuccess: () => { toast(existing ? 'Review updated' : 'Thanks for your review'); refresh(); onDone(); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save your review.', 'error'),
+    onSuccess: () => { toast(existing ? tr('s.p_review_updated') : tr('s.p_thanks_for_your_review')); refresh(); onDone(); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save_your_review'), 'error'),
   });
   return (
     <form className="st-box" onSubmit={(e) => { e.preventDefault(); if (rating) save.mutate(); }}>
-      <strong>{existing ? 'Edit your review' : 'You watched this. How was it?'}</strong>
+      <strong>{existing ? tr('s.p_edit_your_review') : tr('s.p_you_watched_this_how_was_it')}</strong>
       <div className="stars-input" role="radiogroup" aria-label={tr('s.your_rating')}>
         {[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= rating ? 'is-lit' : ''} onClick={() => setRating(n)}><Icon name="star" size={26} /></button>)}
       </div>
       <TextArea label={tr('s.review_optional')} maxLength={1500} value={body} onChange={(e) => setBody(e.target.value)} />
-      <div className="row"><Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? 'Save' : 'Submit review'}</Button>
+      <div className="row"><Button type="submit" size="sm" disabled={!rating} loading={save.isPending}>{existing ? tr('common.save') : tr('s.submit_review')}</Button>
         {existing && <Button type="button" size="sm" variant="ghost" onClick={onDone}>{tr('common.cancel')}</Button>}</div>
     </form>
   );

@@ -55,7 +55,7 @@ export function EventBookPage() {
     onSuccess: (b) => { qc.invalidateQueries({ queryKey: ['eventhub'] }); qc.invalidateQueries({ queryKey: walletKey }); navigate(`/events/bookings/${b.id}`, { replace: true, state: { justBooked: true, onlinePayment: b.onlinePayment } }); },
     onError: (err) => {
       if (err instanceof ApiError && ['price_changed', 'not_bookable'].includes(err.code)) { qc.invalidateQueries({ queryKey: ['eventhub', 'estimate'] }); idem.current = newKey(); }
-      toast(err instanceof ApiError ? err.message : 'Couldn’t book.', 'error');
+      toast(err instanceof ApiError ? err.message : tr('s.p_couldnt_book'), 'error');
     },
   });
   const balance = wallet.data ? Number(wallet.data.balance) : null;
@@ -87,7 +87,7 @@ export function EventBookPage() {
             {usable.map((p) => (
               <button key={p.id} type="button" role="radio" aria-checked={p.id === planId} className={`ev-addr${p.id === planId ? ' is-on' : ''}`} disabled={!!quoteId && p.id !== planId}
                 onClick={() => { setPlanId(p.id); setGuests(null); }}>
-                <Icon name="gift" size={16} /><span><strong>{p.title}</strong><span className="small ev-muted">{p.dateFlexible ? 'Flexible date' : fmtDate(p.date)} · {p.guests} guests · {p.address.line2 || p.address.line1}</span></span>
+                <Icon name="gift" size={16} /><span><strong>{p.title}</strong><span className="small ev-muted">{p.dateFlexible ? tr('s.p_flexible_date') : fmtDate(p.date)} · {p.guests} guests · {p.address.line2 || p.address.line1}</span></span>
               </button>
             ))}
             {packageId && <Link to={`/events/plan?package=${packageId}${pkg?.provider ? `&provider=${pkg.provider.id}` : ''}`} className="ev-link small">+ Plan a new event for this package</Link>}
@@ -124,7 +124,7 @@ export function EventBookPage() {
               <dt>{tr('s.event')}</dt><dd>{e.plan.eventType} · {e.plan.number}</dd>
               <dt>{tr('s.provider')}</dt><dd>{e.provider.name}</dd>
               <dt>{tr('s.date')}</dt><dd>{fmtDate(e.plan.date)}</dd>
-              <dt>{tr('s.time')}</dt><dd>{e.plan.startTime ?? 'To agree with the team'}</dd>
+              <dt>{tr('s.time')}</dt><dd>{e.plan.startTime ?? tr('s.p_to_agree_with_the_team')}</dd>
               <dt>{tr('s.location')}</dt><dd>{[e.plan.address.line1, e.plan.address.city].filter(Boolean).join(', ')}</dd>
               <dt>{tr('s.guests')}</dt><dd>{e.guests}</dd>
               <dt>{tr('s.services')}</dt><dd>{e.services.join(', ') || '—'}</dd>
@@ -144,7 +144,7 @@ export function EventBookPage() {
                 <Icon name="card" size={16} /><span><strong>{tr('s.pay_now')}</strong><span className="small ev-muted">Wallet, UPI, card or net banking · confirmed right away</span></span>
               </button>
               <button type="button" role="radio" aria-checked={method === 'pay_later'} disabled={!e.payLaterAllowed} className={`ev-addr${method === 'pay_later' ? ' is-on' : ''}`} onClick={() => setMethod('pay_later')}>
-                <Icon name="clock" size={16} /><span><strong>{tr('s.hold_now_pay_later')}</strong><span className="small ev-muted">{e.payLaterAllowed ? 'Pay from your wallet up to 2 days before the event, or the date is released' : 'Not available this close to the event'}</span></span>
+                <Icon name="clock" size={16} /><span><strong>{tr('s.hold_now_pay_later')}</strong><span className="small ev-muted">{e.payLaterAllowed ? tr('s.p_pay_from_your_wallet_up_to') : tr('s.p_not_available_this_close_to_the')}</span></span>
               </button>
             </div>
             {method === 'wallet' && <PayMethodPicker total={e.total} value={payWith} onChange={setPayWith} />}

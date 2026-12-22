@@ -72,7 +72,7 @@ function ReviewSheet({ item, onClose }: { item: PendingReview; onClose: () => vo
   const [better, setBetter] = useState('');
   const send = useMutation({
     mutationFn: () => api.money.reviews.submit({ kind: item.kind, targetId: item.targetId, rating, liked, better, aspects }),
-    onSuccess: (d) => { qc.setQueryData(['reviews'], d); toast('Thanks for your review'); onClose(); },
+    onSuccess: (d) => { qc.setQueryData(['reviews'], d); toast(tr('s.p_thanks_for_your_review')); onClose(); },
   });
   return (
     <Sheet open onClose={onClose} label={`Rate ${item.title}`}>
@@ -94,7 +94,7 @@ function ReviewSheet({ item, onClose }: { item: PendingReview; onClose: () => vo
               <textarea rows={2} maxLength={500} value={better} onChange={(e) => setBetter(e.target.value)} /></label>
           </>
         )}
-        {send.isError && <p className="mn-error small" role="alert">{send.error instanceof ApiError ? send.error.message : 'Couldn’t send your review.'}</p>}
+        {send.isError && <p className="mn-error small" role="alert">{send.error instanceof ApiError ? send.error.message : tr('s.p_couldnt_send_your_review')}</p>}
         <Button block disabled={!rating} loading={send.isPending} onClick={() => send.mutate()}>{tr('s.submit_review')}</Button>
         <p className="small mn-muted">{tr('s.your_review_is_shown_with_your_first')}</p>
       </div>

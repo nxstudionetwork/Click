@@ -36,7 +36,7 @@ export function RatingBadge({ r, big = false }: { r: HotelRating | { average: st
   return (
     <span className={`ht-score${big ? ' ht-score--big' : ''}`}>
       <span className="ht-score__n">{r.average}</span>
-      <span className="ht-score__t"><strong>{'label' in r && r.label ? r.label : 'Rated'}</strong><span>{r.count} verified stay{r.count === 1 ? '' : 's'}</span></span>
+      <span className="ht-score__t"><strong>{'label' in r && r.label ? r.label : tr('s.k_rated')}</strong><span>{r.count} verified stay{r.count === 1 ? '' : 's'}</span></span>
     </span>
   );
 }
@@ -60,7 +60,7 @@ export function SaveHotel({ id, favoriteId, name }: { id: string; favoriteId?: s
   const m = useMutation({
     mutationFn: async () => (favoriteId ? api.customer.wishlist.remove(favoriteId) : api.customer.wishlist.add({ hotelId: id })),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['hotels'] }); qc.invalidateQueries({ queryKey: ['customer', 'wishlist'] }); toast(favoriteId ? `Removed ${name}` : `Saved ${name} to your wishlist`); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
   if (status !== 'authenticated') return null;
   return (
@@ -136,9 +136,9 @@ export function GuestsPicker({ value, onChange, children }: { value: StayQuery; 
       <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.guests_and_rooms')}>
         <div className="ht-sheet">
           <h2>{tr('s.guests_amp_rooms')}</h2>
-          {row('adults', 'Adults', '18 and over', Math.max(1, d.rooms), 48)}
-          {row('children', 'Children', '0–17', 0, 24)}
-          {row('rooms', 'Rooms', 'Each room needs an adult', 1, Math.min(8, d.adults))}
+          {row('adults', tr('s.p_adults'), '18 and over', Math.max(1, d.rooms), 48)}
+          {row('children', tr('s.p_children'), '0–17', 0, 24)}
+          {row('rooms', tr('s.rooms'), tr('s.p_each_room_needs_an_adult'), 1, Math.min(8, d.adults))}
           <Button block onClick={() => { onChange(d); setOpen(false); }}>{tr('s.done')}</Button>
         </div>
       </Sheet>

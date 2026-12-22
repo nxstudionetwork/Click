@@ -6,6 +6,7 @@ import { useConfirm, useToast } from '../../components/ui';
 import { api } from '../../lib/api';
 import { useDeliveryLocation } from '../../location/LocationProvider';
 import { cartKey, isStoreConflict, useCart } from '../cart/useCart';
+import { tr } from '../../i18n';
 
 export const groceryKey = ['groceries'] as const;
 export const basketKey = ['customer', 'groceries', 'basket'] as const;
@@ -58,7 +59,7 @@ export function useBasketActions() {
     } catch (e) {
       if (!isStoreConflict(e)) { fail(e); return false; }
       const ok = await confirm({
-        title: 'Start a grocery basket?',
+        get title() { return tr('s.k_start_a_grocery_basket'); },
         message: `${e instanceof ApiError ? e.message.replace(/ Clear it to add this (item|product)\.$/, '') : 'Your cart has other items.'} Food, Shop and Groceries are checked out separately. Clear the cart and add ${l.name}?`,
         confirmLabel: 'Clear cart and add', cancelLabel: 'Keep my cart',
       });

@@ -33,8 +33,8 @@ export function GroceryStorePage() {
   });
   const notify = useMutation({
     mutationFn: () => api.groceries.alert({ storeId: store.data!.id }),
-    onSuccess: () => { toast('We’ll notify you when this store takes orders again.'); qc.invalidateQueries({ queryKey: ['groceries', 'store', slug] }); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t set the reminder.', 'error'),
+    onSuccess: () => { toast(tr('s.c_notify_reopen')); qc.invalidateQueries({ queryKey: ['groceries', 'store', slug] }); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.c_reminder_fail'), 'error'),
   });
 
   if (store.isError) {
@@ -65,11 +65,11 @@ export function GroceryStorePage() {
           <Badges badges={s.badges} />
           <div className="gr-storehero__facts">
             <StatusPill status={s.status} />
-            {s.rating ? <span><Icon name="star" size={14} /> {s.rating.average} ({s.rating.count} ratings)</span> : <span className="muted">{tr('s.no_ratings_yet')}</span>}
+            {s.rating ? <span><Icon name="star" size={14} /> {s.rating.average} ({tr('s.c_ratings', { n: s.rating.count })})</span> : <span className="muted">{tr('s.no_ratings_yet')}</span>}
             {s.etaLabel && <span><Icon name="clock" size={14} /> {s.etaLabel}</span>}
             {s.distanceKm != null && <span><Icon name="pin" size={14} /> {s.distanceKm.toFixed(1)} km</span>}
-            {s.minOrder && <span>Minimum order {formatMoney(s.minOrder, s.currency)}</span>}
-            {s.freeDeliveryAbove && <span>Free delivery over {formatMoney(s.freeDeliveryAbove, s.currency)}</span>}
+            {s.minOrder && <span>{tr('s.c_min_order', { amount: formatMoney(s.minOrder, s.currency) })}</span>}
+            {s.freeDeliveryAbove && <span>{tr('s.c_free_over', { amount: formatMoney(s.freeDeliveryAbove, s.currency) })}</span>}
           </div>
           {!s.deliverable && s.reason && <p className="small gr-note">{s.reason}</p>}
           {unavailable && (
@@ -81,7 +81,7 @@ export function GroceryStorePage() {
               </div>
             </div>
           )}
-          {s.status.state === 'closed' && <p className="small gr-note">Closed now · {s.status.detail}. You can still schedule a delivery for when it opens.</p>}
+          {s.status.state === 'closed' && <p className="small gr-note">{tr('s.c_closed_schedule', { detail: s.status.detail })}</p>}
         </div>
       </section>
 
@@ -102,11 +102,11 @@ export function GroceryStorePage() {
 
       <div className="gr-search__field gr-search__field--store" role="search">
         <Icon name="search" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${s.name}`} aria-label={`Search in ${s.name}`} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.c_search_name', { name: s.name })} aria-label={tr('s.c_search_in', { name: s.name })} />
       </div>
 
       <div className="gr-catbar">
-        <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat('')}>All ({s.productCount})</button>
+        <button type="button" className="chip" aria-pressed={!cat} onClick={() => setCat('')}>{tr('s.c_all_n', { n: s.productCount })}</button>
         {s.categories.map((c) => <button key={c.slug} type="button" className="chip" aria-pressed={cat === c.slug} onClick={() => setCat(cat === c.slug ? '' : c.slug)}>{c.name} ({c.count})</button>)}
         <label className="gr-select">
           <span className="sr-only">{tr('s.sort')}</span>
@@ -123,17 +123,17 @@ export function GroceryStorePage() {
       {products.isError ? <ErrorState error={products.error} onRetry={() => products.refetch()} /> : !products.data ? (
         <div className="gr-grid">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} height={250} radius={18} />)}</div>
       ) : products.data.results.length === 0 ? (
-        <EmptyState icon="grocery" title={debounced ? 'No matching products' : 'Nothing here yet'} message={debounced ? 'Try another word.' : 'This store hasn’t added products in this category yet.'} />
+        <EmptyState icon="grocery" title={debounced ? tr('s.c_no_matching') : tr('s.c_nothing_yet')} message={debounced ? tr('s.c_try_another') : tr('s.c_no_cat_products')} />
       ) : (
-        <Section title={cat ? s.categories.find((c) => c.slug === cat)?.name ?? 'Products' : 'All products'} subtitle={`${products.data.count} products from ${s.name}`}>
+        <Section title={cat ? s.categories.find((c) => c.slug === cat)?.name ?? tr('s.c_products') : tr('s.c_all_products')} subtitle={tr('s.c_n_products_from', { n: products.data.count, name: s.name })}>
           <div className="gr-grid">{products.data.results.map((l) => <ProductCard key={l.id} l={l} showStore={false} />)}</div>
         </Section>
       )}
 
       <section className="gr-about card card--pad">
-        <h2 className="gr-h3">About {s.name}</h2>
+        <h2 className="gr-h3">{tr('s.c_about', { name: s.name })}</h2>
         {s.about && <p className="small">{s.about}</p>}
-        <p className="small muted"><Icon name="pin" size={14} /> {s.address}{s.verified ? ' · Verified by Click.' : ' · Verification pending'}</p>
+        <p className="small muted"><Icon name="pin" size={14} /> {s.address}{' · '}{s.verified ? tr('s.c_verified') : tr('s.c_verification_pending')}</p>
         {s.hours.length > 0 && (
           <div className="gr-hours">
             {s.hours.map((h, i) => <span key={i} className="small"><strong>{h.day}</strong> {h.opens} – {h.closes}</span>)}

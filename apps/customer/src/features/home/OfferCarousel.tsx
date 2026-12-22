@@ -42,7 +42,7 @@ export function OfferCarouselFor({ type, title, subtitle, hideWhenEmpty = false 
   return (
     <HomeSection id={`offers-${type ?? 'all'}`} title={title} subtitle={subtitle} to="/offers" icon="tag" theme="rewards">
       {offers.isPending ? <RailSkeleton variant="wide" count={3} /> : offers.isError ? <SectionError onRetry={() => offers.refetch()} /> :
-        offers.data.results.length === 0 ? <SectionEmpty icon="tag" title={tr('s.no_offers_right_now')} text="New deals from stores near you will show up here." /> : (
+        offers.data.results.length === 0 ? <SectionEmpty icon="tag" title={tr('s.no_offers_right_now')} text={tr('s.c_new_deals')} /> : (
           <Rail label={tr('quick.offers')} variant="wide">
             {interleaveOffers(offers.data.results).slice(0, 10).map((o) => <RailItem key={o.id}><OfferTile offer={o} onOpen={() => setOpen(o)} /></RailItem>)}
           </Rail>
@@ -57,7 +57,7 @@ function OfferTile({ offer, onOpen }: { offer: OfferWithStore; onOpen: () => voi
   const photo = servicePhoto(svc.theme);
   const { big, rest } = offerHeadline(offer.title);
   return (
-    <button className={`offer ${offer.store.isOpen ? '' : 'offer--closed'}`} data-theme={svc.theme} onClick={onOpen} aria-label={`${offer.title} at ${offer.store.name}. View offer`}>
+    <button className={`offer ${offer.store.isOpen ? '' : 'offer--closed'}`} data-theme={svc.theme} onClick={onOpen} aria-label={tr('s.c_offer_at', { title: offer.title, store: offer.store.name })}>
       {photo && <img className="offer__photo" src={photo.src} srcSet={photo.srcSet} sizes="320px" alt="" loading="lazy" decoding="async" />}
       <span className="offer__shade" aria-hidden="true" />
       <span className="offer__body">
@@ -87,12 +87,12 @@ function OfferSheet({ offer, onClose }: { offer: OfferWithStore | null; onClose:
           {offer.description && <p>{offer.description}</p>}
           <dl className="offer-sheet__terms">
             <div><dt>{tr('s.where')}</dt><dd>{offer.store.name} on Click. {svc.name}</dd></div>
-            <div><dt>{tr('s.valid')}</dt><dd>{offer.endsAt ? `Until ${formatDateTime(offer.endsAt)}` : 'While the store runs it'}</dd></div>
-            <div><dt>{tr('s.status')}</dt><dd>{offer.store.isOpen ? 'Store is open now' : 'Store is closed right now'}</dd></div>
+            <div><dt>{tr('s.valid')}</dt><dd>{offer.endsAt ? tr('s.c_until', { when: formatDateTime(offer.endsAt) }) : tr('s.c_while_store')}</dd></div>
+            <div><dt>{tr('s.status')}</dt><dd>{offer.store.isOpen ? tr('s.c_store_open') : tr('s.c_store_closed')}</dd></div>
           </dl>
           <p className="small muted">{tr('s.offers_are_set_by_the_store_your_bil')}</p>
           <Link to={`/stores/${offer.store.slug}`} className="btn btn--primary btn--block" onClick={onClose}>
-            {offer.store.isOpen ? (svc.id === 'food' ? 'Order from this store' : 'Shop this store') : 'View store'}
+            {offer.store.isOpen ? (svc.id === 'food' ? tr('s.c_order_from_store') : tr('s.c_shop_store')) : tr('s.c_view_store')}
           </Link>
         </div>
       </div>

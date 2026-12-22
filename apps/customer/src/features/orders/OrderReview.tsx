@@ -13,8 +13,8 @@ export function OrderReview({ order }: { order: OrderDetail }) {
   const [comment, setComment] = useState('');
   const send = useMutation({
     mutationFn: () => api.customer.orders.review(order.id, { rating, comment }),
-    onSuccess: (o) => { qc.setQueryData(['customer', 'orders', 'detail', order.id], o); toast('Thanks for rating your order'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t send your rating. Try again.', 'error'),
+    onSuccess: (o) => { qc.setQueryData(['customer', 'orders', 'detail', order.id], o); toast(tr('s.p_thanks_for_rating_your_order')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_send_your_rating_try_again'), 'error'),
   });
 
   if (order.review) {

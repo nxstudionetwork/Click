@@ -44,7 +44,7 @@ export function OrderPage() {
       toast(notes.length ? notes.join('. ') : `Added ${r.added.length} item${r.added.length === 1 ? '' : 's'} at today’s prices`);
       navigate('/groceries/basket');
     },
-    onError: (e) => toast(e instanceof Error ? e.message : 'Could not reorder.', 'error'),
+    onError: (e) => toast(e instanceof Error ? e.message : tr('s.p_could_not_reorder'), 'error'),
   });
   const reorder = useMutation({
     mutationFn: () => api.customer.orders.reorder(id),
@@ -175,8 +175,8 @@ export function OrderPage() {
               </div>
               {retail && (
                 <div className="row small" style={{ flexWrap: 'wrap', gap: 8 }}>
-                  <span className="muted">{i.returnDays ? `${i.returnDays}-day ${i.replacementOnly ? 'replacement' : 'return'}${i.returnUntil ? ` · until ${day(i.returnUntil)}` : ''}` : 'Not returnable'}</span>
-                  {i.canReturn && <Button size="sm" variant="outline" onClick={() => setReturning(i.id)}>{i.replacementOnly ? 'Request replacement' : 'Return or replace'}</Button>}
+                  <span className="muted">{i.returnDays ? `${i.returnDays}-day ${i.replacementOnly ? 'replacement' : 'return'}${i.returnUntil ? ` · until ${day(i.returnUntil)}` : ''}` : tr('s.p_not_returnable')}</span>
+                  {i.canReturn && <Button size="sm" variant="outline" onClick={() => setReturning(i.id)}>{i.replacementOnly ? tr('s.p_request_replacement') : tr('s.return_or_replace')}</Button>}
                   {!i.canReturn && i.returnNote && o.status === 'delivered' && i.returns.length === 0 && <span className="muted">{i.returnNote}</span>}
                 </div>
               )}

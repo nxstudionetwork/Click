@@ -48,7 +48,7 @@ export function TravelBookPage() {
   const check = useMutation({
     mutationFn: () => api.travel.review({ ...base, passengers: pax.map((p) => ({ ...p, name: p.name.trim() })) }),
     onSuccess: (r) => { setReview(r); idem.current = newKey(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t check the journey.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_check_the_journey'), 'error'),
   });
   const [method, setMethod] = useState<PayMethod>('wallet');
   const book = useMutation({
@@ -70,22 +70,22 @@ export function TravelBookPage() {
         if (d?.review) setReview(d.review);
         idem.current = newKey();
       }
-      toast(e instanceof ApiError ? e.message : 'Couldn’t book.', 'error');
+      toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_book'), 'error');
     },
   });
 
-  if (!journeyId || !cls) return <div className="tv-page"><ErrorState error={new Error('Choose a journey first.')} /></div>;
+  if (!journeyId || !cls) return <div className="tv-page"><ErrorState error={new Error(tr('s.p_choose_a_journey_first'))} /></div>;
   const back = `/travel/journey/${journeyId}/${fromStop}/${toStop}?${searchQs(s)}`;
   const set = (i: number, patch: Partial<TravelPassengerInput>) => setPax((p) => p.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const toReview = (e: FormEvent) => {
     e.preventDefault();
     const err: Record<string, string> = {};
     pax.forEach((p, i) => {
-      if (!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(p.name.trim())) err[`n${i}`] = 'Enter the name as on a photo ID (letters only).';
-      if (!(p.age >= 0 && p.age <= 110) || (i < s.adults && p.age < 12)) err[`a${i}`] = i < s.adults ? 'Adults are 12 or older.' : 'Enter the age.';
+      if (!/^[A-Za-z][A-Za-z .'-]{1,79}$/.test(p.name.trim())) err[`n${i}`] = tr('s.p_enter_the_name_as_on_a');
+      if (!(p.age >= 0 && p.age <= 110) || (i < s.adults && p.age < 12)) err[`a${i}`] = i < s.adults ? tr('s.p_adults_are_12_or_older') : tr('s.p_enter_the_age');
     });
-    if (!/^\+?[0-9 ]{8,16}$/.test(contact.phone.trim())) err.phone = 'Enter a phone number for journey updates.';
-    if (contact.email && !/^\S+@\S+\.\S+$/.test(contact.email.trim())) err.email = 'Enter a valid email or leave it empty.';
+    if (!/^\+?[0-9 ]{8,16}$/.test(contact.phone.trim())) err.phone = tr('s.p_enter_a_phone_number_for_journey');
+    if (contact.email && !/^\S+@\S+\.\S+$/.test(contact.email.trim())) err.email = tr('s.p_enter_a_valid_email_or_leave');
     setErrors(err);
     if (!Object.keys(err).length) check.mutate();
   };
@@ -96,9 +96,9 @@ export function TravelBookPage() {
   return (
     <div className="tv-page tv-bookflow" data-theme="travel">
       {r ? <button type="button" className="tv-backlink" onClick={() => setReview(null)}><Icon name="back" size={18} /> {tr('s.passenger_details')}</button>
-        : <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> {s.mode === 'bus' ? 'Seats' : 'Journey'}</Link>}
+        : <Link to={back} className="tv-backlink"><Icon name="back" size={18} /> {s.mode === 'bus' ? tr('s.seats') : tr('s.journey')}</Link>}
       <ol className="tv-steps" aria-label={tr('s.booking_steps')}>
-        {[s.mode === 'bus' ? 'Seats' : 'Class', 'Passengers', 'Review', 'Payment'].map((x, i) => <li key={x} className={i < (r ? 2 : 1) ? 'is-done' : i === (r ? 2 : 1) ? 'is-now' : ''}>{x}</li>)}
+        {[s.mode === 'bus' ? tr('s.seats') : tr('s.class'), tr('s.passengers'), tr('s.review'), tr('order.payment')].map((x, i) => <li key={x} className={i < (r ? 2 : 1) ? 'is-done' : i === (r ? 2 : 1) ? 'is-now' : ''}>{x}</li>)}
       </ol>
 
       {!r ? (
@@ -206,7 +206,7 @@ function ReviewPanel({ r, short, busy, method, setMethod, onPay }: { r: TravelRe
       {!r.bookable && <p className="tv-alert tv-alert--bad" role="alert"><Icon name="alert" size={14} /> {r.problem}</p>}
       <div className="tv-cta">
         <div><strong>{formatMoney(r.total)}</strong><span className="small tv-muted"> total</span></div>
-        <button type="button" className="tv-btn" disabled={!r.bookable || busy} onClick={onPay}>{busy ? 'Booking…' : 'Pay & book'}</button>
+        <button type="button" className="tv-btn" disabled={!r.bookable || busy} onClick={onPay}>{busy ? tr('s.p_booking') : tr('s.p_pay_book')}</button>
       </div>
     </div>
   );

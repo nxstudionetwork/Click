@@ -58,7 +58,7 @@ export function ServiceBookingPage() {
       setPayOpen(false);
       toast(v.done);
     },
-    onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
+    onError: (e) => { toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong'), 'error'); q.refetch(); },
   });
 
   if (q.isError) return <div className="sv-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
@@ -76,14 +76,14 @@ export function ServiceBookingPage() {
     <div className="sv-page" data-theme="services" style={{ ['--sv-accent' as string]: b.category.accent }}>
       <Link to="/services/bookings" className="sv-back"><Icon name="back" size={18} /> {tr('s.service_bookings')}</Link>
       {(location.state as { justBooked?: boolean } | null)?.justBooked && b.status === 'requested' && (
-        <div className="sv-banner" role="status"><Icon name="check" size={18} /> Request sent. {b.requestedProvider ? `Waiting for ${b.requestedProvider.name.split(' ')[0]} to accept.` : 'Nearby professionals are being asked — the first to accept gets the job.'}</div>
+        <div className="sv-banner" role="status"><Icon name="check" size={18} /> Request sent. {b.requestedProvider ? `Waiting for ${b.requestedProvider.name.split(' ')[0]} to accept.` : tr('s.p_nearby_professionals_are_being_asked_the')}</div>
       )}
 
       <header className="sv-bkhead">
         <span className="sv-kicker">{b.number} · {b.category.name}</span>
         <h1>{b.job.name}</h1>
         <p className={`sv-status sv-status--${b.status}`}>{b.statusLabel}</p>
-        <p className="small sv-muted">{b.mode === 'now' ? 'As soon as possible' : b.scheduledStart ? when(b.scheduledStart) : ''} · {b.addressLabel}</p>
+        <p className="small sv-muted">{b.mode === 'now' ? tr('s.p_as_soon_as_possible') : b.scheduledStart ? when(b.scheduledStart) : ''} · {b.addressLabel}</p>
         {b.etaMinutes != null && ['confirmed', 'on_the_way'].includes(b.status) && <p className="small">Estimated arrival about {b.etaMinutes} min (from their last known distance; live location isn’t shared).</p>}
       </header>
 
@@ -93,17 +93,17 @@ export function ServiceBookingPage() {
           <div><strong>{b.provider.name}</strong><span className="small sv-muted">{b.provider.profession}{b.provider.verified ? ' · Verified' : ''}</span><Rating r={b.provider.rating} compact /></div>
           <Link to={`/services/pro/${b.provider.id}`} className="sv-link small">{tr('account.profile')}</Link>
         </div>
-      ) : !ended && <p className="sv-note"><Icon name="clock" size={14} /> {b.requestedProvider ? <>{tr('s.waiting_for')} <Link to={`/services/pro/${b.requestedProvider.id}`}>{b.requestedProvider.name}</Link> to accept.</> : 'Finding a professional.'} If nobody accepts in time, the request closes and nothing is charged.</p>}
+      ) : !ended && <p className="sv-note"><Icon name="clock" size={14} /> {b.requestedProvider ? <>{tr('s.waiting_for')} <Link to={`/services/pro/${b.requestedProvider.id}`}>{b.requestedProvider.name}</Link> to accept.</> : tr('s.p_finding_a_professional')} If nobody accepts in time, the request closes and nothing is charged.</p>}
 
       {pending && (
         <section className="sv-quote" aria-labelledby="sv-q">
           <h2 id="sv-q">{tr('s.approve_the_quote')}</h2>
           <p className="sv-quote__amt">{formatMoney(pending.amount)}<span className="small sv-muted"> + 18% tax</span></p>
           {pending.note && <p className="small">“{pending.note}”</p>}
-          <p className="small sv-muted">{b.agreedAmount ? `Your booking was ${formatMoney(b.agreedAmount)}. Decline to keep that price.` : b.inspectionFee ? `If you decline, only the visit fee of ${formatMoney(b.inspectionFee)} is charged.` : 'If you decline, the job ends without work.'}</p>
+          <p className="small sv-muted">{b.agreedAmount ? `Your booking was ${formatMoney(b.agreedAmount)}. Decline to keep that price.` : b.inspectionFee ? `If you decline, only the visit fee of ${formatMoney(b.inspectionFee)} is charged.` : tr('s.p_if_you_decline_the_job_ends')}</p>
           <div className="sv-row">
-            <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: false }, done: 'Quote declined' })}>{tr('payon.decline')}</Button>
-            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: true }, done: 'Quote approved — work can start' })}>{tr('s.approve')}</Button>
+            <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: false }, done: tr('s.p_quote_declined') })}>{tr('payon.decline')}</Button>
+            <Button loading={act.isPending} onClick={() => act.mutate({ action: 'quote', body: { approve: true }, done: tr('s.p_quote_approved_work_can_start') })}>{tr('s.approve')}</Button>
           </div>
         </section>
       )}
@@ -120,7 +120,7 @@ export function ServiceBookingPage() {
       <section className="sv-sec">
         <h2 className="sv-h2">{tr('s.status')}</h2>
         {ended ? (
-          <p className="sv-note">{b.status === 'cancelled' ? 'This booking was cancelled.' : 'No professional accepted in time. Nothing was charged.'}</p>
+          <p className="sv-note">{b.status === 'cancelled' ? tr('s.p_this_booking_was_cancelled') : tr('s.p_no_professional_accepted_in_time_nothing')}</p>
         ) : (
           <ol className="sv-timeline">{steps.map((s, i) => {
             const t = [...b.timeline].reverse().find((x) => x.to === s.status);
@@ -140,7 +140,7 @@ export function ServiceBookingPage() {
           {b.agreedAmount && <><dt>{tr('s.agreed')}</dt><dd>{formatMoney(b.agreedAmount)}</dd></>}
           {Number(b.discount) > 0 && <><dt>{b.offerTitle || 'Offer'}</dt><dd>−{formatMoney(b.discount)}</dd></>}
           {b.total && <><dt>{tr('s.tax')}</dt><dd>{formatMoney(b.tax)}</dd><dt><strong>{tr('order.total')}</strong></dt><dd><strong>{formatMoney(b.total)}</strong></dd></>}
-          {b.payment && <><dt>{tr('order.payment')}</dt><dd>{b.payment.method === 'wallet' ? 'Click. Wallet' : 'Cash'} · {b.payment.status === 'captured' ? 'paid' : b.payment.status}</dd></>}
+          {b.payment && <><dt>{tr('order.payment')}</dt><dd>{b.payment.method === 'wallet' ? tr('s.p_click_wallet') : tr('s.cash')} · {b.payment.status === 'captured' ? 'paid' : b.payment.status}</dd></>}
         </dl>
         {!b.total && !ended && <p className="small sv-muted">{tr('s.the_final_bill_appears_when_the_work')}</p>}
         {b.quotes.filter((x) => x.status !== 'pending').map((x) => <p key={x.id} className="small sv-muted">Quote {formatMoney(x.amount)} · {x.status}</p>)}
@@ -163,7 +163,7 @@ export function ServiceBookingPage() {
               {ASPECTS.map(([k, l]) => <div key={k} className="sv-aspectrow"><span className="small">{l}</span><Stars label={l} value={review[k]} onChange={(n) => setReview((r) => ({ ...r, [k]: n }))} /></div>)}
               <textarea className="sv-textarea" rows={3} maxLength={1000} placeholder={tr('s.anything_others_should_know_optional')} value={review.comment}
                 onChange={(e) => setReview((r) => ({ ...r, comment: e.target.value }))} aria-label={tr('s.comment')} />
-              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: 'Thanks for your review' })}>{tr('s.submit_review')}</Button>
+              <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: review, done: tr('s.p_thanks_for_your_review') })}>{tr('s.submit_review')}</Button>
             </>
           )}
         </section>
@@ -185,7 +185,7 @@ export function ServiceBookingPage() {
           <div className="sv-reasons" role="radiogroup" aria-label={tr('s.reason')}>
             {REASONS.map((r) => <label key={r} className="sv-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}
           </div>
-          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>{tr('s.cancel_booking')}</Button>
+          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: tr('s.p_booking_cancelled') })}>{tr('s.cancel_booking')}</Button>
         </div>
       </Sheet>
 
@@ -196,11 +196,11 @@ export function ServiceBookingPage() {
           {(!intent || intent.status !== 'pending') && b.total && <>
             <PayMethodPicker total={b.total} value={payWith} onChange={setPayWith} name="sv-pay-method" />
             <Button block disabled={payWith === 'wallet' && shortOfWallet} loading={act.isPending}
-              onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: payWith === 'wallet' ? 'Paid from Click. Wallet' : 'Payment started' })}>
+              onClick={() => act.mutate({ action: 'pay', body: { method: payWith }, done: payWith === 'wallet' ? tr('s.p_paid_from_click_wallet') : tr('s.p_payment_started') })}>
               Pay {formatMoney(b.total)}
             </Button>
             {payWith === 'wallet' && shortOfWallet && <p className="small">Not enough balance.{wallet.data?.topUpAvailable ? <> <Link to="/wallet">{tr('wal.add')}</Link>, pay another way or in cash.</> : ' Pay another way or in cash.'}</p>}
-            <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: 'Pay the professional in cash' })}>{tr('s.pay_in_cash')}</Button>
+            <Button block variant="secondary" loading={act.isPending} onClick={() => act.mutate({ action: 'pay', body: { method: 'cash' }, done: tr('s.p_pay_the_professional_in_cash') })}>{tr('s.pay_in_cash')}</Button>
           </>}
         </div>
       </Sheet>

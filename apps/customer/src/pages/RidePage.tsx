@@ -78,7 +78,7 @@ export function RidePage() {
     onSuccess: (ride) => { qc.invalidateQueries({ queryKey: walletKey }); qc.invalidateQueries({ queryKey: ['customer', 'rides'] }); navigate(`/rides/${ride.id}`); },
     onError: (e) => { if (e instanceof ApiError && e.status !== 0) idempotencyKey.current = crypto.randomUUID(); },
   });
-  const err = book.error instanceof ApiError ? book.error : book.error ? new Error('Couldn’t book. Check your connection and try again.') : null;
+  const err = book.error instanceof ApiError ? book.error : book.error ? new Error(tr('s.p_couldnt_book_check_your_connection_and')) : null;
 
   // The spot under the centre pin, resolved to a readable address (no raw coordinates shown to customers).
   const pinned = mapPick?.point ?? null;
@@ -87,7 +87,7 @@ export function RidePage() {
     queryFn: () => api.money.geo.reverse(pinned!), enabled: !!pinned, staleTime: 10 * 60_000, placeholderData: (prev) => prev,
   });
   const pinPlace = (): RidePlace | null => pinned && {
-    label: pinAddress.data?.place?.label ?? 'Pinned spot', address: pinAddress.data?.place?.address ?? 'Exact spot chosen on the map', ...pinned,
+    label: pinAddress.data?.place?.label ?? tr('s.p_pinned_spot'), address: pinAddress.data?.place?.address ?? tr('s.p_exact_spot_chosen_on_the_map'), ...pinned,
   };
 
   const setTarget = (t: Target, p: RidePlace) => {
@@ -119,7 +119,7 @@ export function RidePage() {
             <div className="ride__pickbar" role="status">
               <span className="ride__pickbar-text">
                 <small>Move the map to place the pin at the {mapPick.target === 'pickup' ? 'pickup' : mapPick.target === 'drop' ? 'drop' : 'stop'}</small>
-                <strong>{!pinned ? 'Finding the spot…' : pinAddress.isFetching && !pinAddress.data ? 'Getting the address…' : pinPlace()?.label}</strong>
+                <strong>{!pinned ? tr('s.p_finding_the_spot') : pinAddress.isFetching && !pinAddress.data ? tr('s.p_getting_the_address') : pinPlace()?.label}</strong>
                 {pinned && pinAddress.data?.place?.address && <span>{pinAddress.data.place.address}</span>}
               </span>
               <div className="row">
@@ -190,7 +190,7 @@ export function RidePage() {
           ) : quote.isError ? (
             <div className="hstate" role="alert">
               <span className="hstate__icon hstate__icon--error"><Icon name="alert" size={18} /></span>
-              <div><strong>{quote.error instanceof ApiError && quote.error.status === 400 ? quote.error.message : 'We couldn’t get fares right now.'}</strong><span>{tr('s.change_a_location_or_try_again')}</span></div>
+              <div><strong>{quote.error instanceof ApiError && quote.error.status === 400 ? quote.error.message : tr('s.p_we_couldnt_get_fares_right_now')}</strong><span>{tr('s.change_a_location_or_try_again')}</span></div>
               <button className="btn btn--outline btn--sm" onClick={() => quote.refetch()}>{tr('s.retry')}</button>
             </div>
           ) : (
@@ -204,7 +204,7 @@ export function RidePage() {
                       className={`ride-option ${chosen?.rideType.code === o.rideType.code ? 'is-on' : ''}`} onClick={() => setRideType(o.rideType.code)}>
                       <span className="ride-option__icon"><Icon name={RIDE_ICON[o.rideType.icon] ?? 'car'} size={24} /></span>
                       <span className="ride-option__name">{o.rideType.name}<small><Icon name="user" size={11} />{o.rideType.seats}</small></span>
-                      <span className="ride-option__eta">{o.available ? `${o.pickupEtaMinutes} min away` : 'No drivers nearby'}</span>
+                      <span className="ride-option__eta">{o.available ? `${o.pickupEtaMinutes} min away` : tr('s.p_no_drivers_nearby')}</span>
                       <span className="ride-option__fare">
                         {Number(o.fare.discount) > 0 && <s>{formatMoney(o.fare.subtotal, 'INR')}</s>}
                         {formatMoney(o.fare.total, 'INR')}
@@ -224,8 +224,8 @@ export function RidePage() {
                         const problem = on ? chosen.offerProblem : null;
                         return (
                           <button key={o.id} type="button" className={`ride-offer ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => setOfferId(on ? null : o.id)}>
-                            <Icon name="tag" size={16} /><span><strong>{o.title}</strong><small>{problem ?? (on ? 'Applied · fare updated' : o.description)}</small></span>
-                            <span className="ride-offer__cta">{on ? 'Remove' : 'Apply'}</span>
+                            <Icon name="tag" size={16} /><span><strong>{o.title}</strong><small>{problem ?? (on ? tr('s.p_applied_fare_updated') : o.description)}</small></span>
+                            <span className="ride-offer__cta">{on ? tr('s.remove') : tr('s.apply')}</span>
                           </button>
                         );
                       })}
@@ -237,7 +237,7 @@ export function RidePage() {
                       <Icon name="wallet" size={18} /><span><strong>{tr('s.cash')}</strong><small>{tr('s.pay_the_driver_at_the_end')}</small></span>
                     </button>
                     <button type="button" role="radio" aria-checked={payment === 'wallet'} className={`ride-pay__opt ${payment === 'wallet' ? 'is-on' : ''}`} onClick={() => setPayment('wallet')}>
-                      <Icon name="card" size={18} /><span><strong>{tr('pay.wallet')}</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : 'Charged when you book; refunded if cancelled'}</small></span>
+                      <Icon name="card" size={18} /><span><strong>{tr('pay.wallet')}</strong><small>{wallet.data ? `Balance ${formatMoney(wallet.data.balance, wallet.data.currency)}` : tr('s.p_charged_when_you_book_refunded_if')}</small></span>
                     </button>
                     {online?.available && (
                       <button type="button" role="radio" aria-checked={payment === 'online'} className={`ride-pay__opt ${payment === 'online' ? 'is-on' : ''}`} onClick={() => setPayment('online')}>
@@ -245,7 +245,7 @@ export function RidePage() {
                       </button>
                     )}
                   </div>
-                  {walletShort && <p className="loc-warn" role="status">Your wallet balance is lower than this fare. {wallet.data?.topUpAvailable ? 'Choose cash or add money to your wallet.' : 'Choose cash instead.'}</p>}
+                  {walletShort && <p className="loc-warn" role="status">Your wallet balance is lower than this fare. {wallet.data?.topUpAvailable ? tr('s.p_choose_cash_or_add_money_to') : tr('s.p_choose_cash_instead')}</p>}
                 </section>
               )}
             </>
@@ -260,11 +260,11 @@ export function RidePage() {
                 </p>
               )}
               <div className="ride-confirm__sum">
-                <span>{chosen.rideType.name} · {payment === 'cash' ? 'Cash' : payment === 'wallet' ? 'Wallet' : 'UPI / card after the ride'}{schedule ? ` · ${new Date(schedule).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</span>
+                <span>{chosen.rideType.name} · {payment === 'cash' ? tr('s.cash') : payment === 'wallet' ? tr('s.rail_wallet') : tr('s.p_upi_card_after_the_ride')}{schedule ? ` · ${new Date(schedule).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</span>
                 <strong>{formatMoney(chosen.fare.total, 'INR')}</strong>
               </div>
               <Button block loading={book.isPending} disabled={!!walletShort || (passenger !== null && (!passenger.name.trim() || !INDIA.pattern.test(passenger.phone)))} onClick={() => book.mutate()}>
-                {schedule ? 'Confirm schedule' : 'Confirm Ride'}
+                {schedule ? tr('s.p_confirm_schedule') : tr('s.p_confirm_ride')}
               </Button>
               <small className="ride-confirm__note">{tr('s.upfront_fare_calculated_by_click_bef')}</small>
             </div>
@@ -274,7 +274,7 @@ export function RidePage() {
 
       <LocationPicker
         open={picker !== null && !mapPick}
-        title={picker === 'pickup' ? 'Choose pickup location' : picker === 'drop' ? 'Where are you going?' : 'Choose a stop'}
+        title={picker === 'pickup' ? tr('s.choose_pickup_location') : picker === 'drop' ? tr('s.where_are_you_going') : tr('s.p_choose_a_stop')}
         allowCurrent={picker === 'pickup'}
         near={pickup ?? point}
         initialQuery={picker === 'drop' ? toQuery ?? '' : ''}

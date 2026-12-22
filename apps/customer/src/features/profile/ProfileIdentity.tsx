@@ -12,9 +12,9 @@ export const displayPhone = (phone: string) => maskPhone(phone.replace(/[^\d+]/g
 /** Name rules (mirrors the server): 2–150 characters, letters required. */
 export function validateName(name: string): string | null {
   const n = name.trim();
-  if (n.length < 2) return 'Enter at least 2 characters.';
-  if (n.length > 150) return 'Keep it under 150 characters.';
-  if (!/\p{L}/u.test(n)) return 'Use letters in your name.';
+  if (n.length < 2) return tr('s.p_enter_at_least_2_characters');
+  if (n.length > 150) return tr('s.p_keep_it_under_150_characters');
+  if (!/\p{L}/u.test(n)) return tr('s.p_use_letters_in_your_name');
   return null;
 }
 
@@ -35,7 +35,7 @@ export function ProfileIdentity() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      toast('Couldn’t copy. Select the ID to copy it.', 'error');
+      toast(tr('s.p_couldnt_copy_select_the_id_to'), 'error');
     }
   }
 
@@ -43,7 +43,7 @@ export function ProfileIdentity() {
     <section className="pid" aria-label={tr('s.your_click_identity')}>
       <div className="pid__avatar-wrap">
         <button type="button" className={`pid__avatar ${uploading ? 'is-busy' : ''}`} onClick={() => setPhotoOpen(true)}
-          aria-label={user.avatarUrl ? 'Change profile photo' : 'Add a profile photo'} disabled={uploading}>
+          aria-label={user.avatarUrl ? tr('s.change_profile_photo') : tr('s.p_add_a_profile_photo')} disabled={uploading}>
           {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <span aria-hidden="true">{initial}</span>}
           {uploading && <span className="pid__uploading" role="status">Uploading…</span>}
         </button>
@@ -59,8 +59,8 @@ export function ProfileIdentity() {
         <div className="pid__id">
           <span className="pid__id-label">Click. ID</span>
           <code>{user.customerCode}</code>
-          <button type="button" className="pid__copy" onClick={copyId} aria-label={copied ? 'Click. ID copied' : 'Copy your Click. ID'}>
-            <Icon name={copied ? 'check' : 'copy'} size={14} />{copied ? 'Copied' : 'Copy'}
+          <button type="button" className="pid__copy" onClick={copyId} aria-label={copied ? tr('s.p_click_id_copied') : tr('s.p_copy_your_click_id')}>
+            <Icon name={copied ? 'check' : 'copy'} size={14} />{copied ? tr('s.p_copied') : tr('s.copy')}
           </button>
         </div>
       )}
@@ -93,10 +93,10 @@ function NameSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     setSaving(true);
     try {
       refreshUser(await api.auth.updateMe({ fullName: name.trim() }));
-      toast('Name updated');
+      toast(tr('settings.nameSaved'));
       onClose();
     } catch (err) {
-      setError(err instanceof ApiError ? err.fieldErrors().fullName ?? err.message : 'Couldn’t save. Try again.');
+      setError(err instanceof ApiError ? err.fieldErrors().fullName ?? err.message : tr('s.p_couldnt_save_try_again'));
     } finally {
       setSaving(false);
     }

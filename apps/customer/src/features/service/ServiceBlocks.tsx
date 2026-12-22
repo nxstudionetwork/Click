@@ -54,9 +54,9 @@ export function ServiceSearch({ config, value, onChange }: { config: ServicePage
         <button type="button" className="gsearch__tool" aria-label={tr('s.search_by_voice')} onClick={() => setPanel('voice')}><Icon name="mic" size={18} /></button>
         <button type="button" className="gsearch__tool" aria-label={tr('s.search_with_camera')} onClick={() => setPanel('camera')}><Icon name="camera" size={18} /></button>
       </div>
-      <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? 'Voice search' : 'Scan with camera'}>
+      <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? tr('s.p_voice_search') : tr('s.p_scan_with_camera')}>
         <div className="stack" style={{ padding: 'var(--s-5)' }}>
-          <div className="spread"><h2>{panel === 'voice' ? `Search ${config.title}` : 'Scan with camera'}</h2>
+          <div className="spread"><h2>{panel === 'voice' ? `Search ${config.title}` : tr('s.p_scan_with_camera')}</h2>
             <button className="icon-btn" aria-label={tr('common.close')} onClick={() => setPanel(null)}><Icon name="close" /></button></div>
           {panel === 'voice' && <VoiceInput onText={(t) => { setPanel(null); onChange(t); }} placeholder={config.searchPlaceholder} />}
           {panel === 'camera' && <CameraSearch onDone={() => setPanel(null)} />}
@@ -73,11 +73,11 @@ export function FilterBar({ config, filters, onChange, hasLocation }: {
   config: ServicePageConfig; filters: ServiceFilters; onChange: (patch: Partial<ServiceFilters>) => void; hasLocation: boolean;
 }) {
   const chips: { key: keyof ServiceFilters; label: string; show: boolean }[] = [
-    { key: 'veg', label: 'Pure veg', show: config.vegFilter },
-    { key: 'rating', label: 'Rating 4.0+', show: true },
-    { key: 'offers', label: 'Offers', show: true },
-    { key: 'open', label: 'Open now', show: true },
-    { key: 'budget', label: 'Budget (₹–₹₹)', show: true },
+    { key: 'veg', get label() { return tr('s.k_pure_veg'); }, show: config.vegFilter },
+    { key: 'rating', get label() { return tr('s.k_rating_4_0'); }, show: true },
+    { key: 'offers', get label() { return tr('s.rail_offers'); }, show: true },
+    { key: 'open', get label() { return tr('s.k_open_now'); }, show: true },
+    { key: 'budget', get label() { return tr('s.k_budget_rs_rsrs'); }, show: true },
   ];
   return (
     <div className="svc-filters">

@@ -73,9 +73,9 @@ export function GlobalSearch({ compact = false }: { compact?: boolean }) {
         </div>
       )}
 
-      <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? 'Voice search' : 'Camera search'}>
+      <Sheet open={panel !== null} onClose={() => setPanel(null)} label={panel === 'voice' ? tr('s.p_voice_search') : tr('s.p_camera_search')}>
         <div className="stack" style={{ padding: 'var(--s-5)' }}>
-          <div className="spread"><h2>{panel === 'voice' ? 'Voice search' : 'Scan with camera'}</h2>
+          <div className="spread"><h2>{panel === 'voice' ? tr('s.p_voice_search') : tr('s.p_scan_with_camera')}</h2>
             <button className="icon-btn" aria-label={tr('common.close')} onClick={() => setPanel(null)}><Icon name="close" /></button></div>
           {panel === 'voice' && <VoiceInput onText={(t) => { setPanel(null); search(t); }} placeholder={tr('s.type_your_search')} />}
           {panel === 'camera' && <CameraSearch onDone={() => setPanel(null)} />}

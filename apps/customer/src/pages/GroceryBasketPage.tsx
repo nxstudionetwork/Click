@@ -27,7 +27,7 @@ export function GroceryBasketPage() {
   const ack = useMutation({
     mutationFn: () => api.groceries.acknowledgePrices(selected?.id),
     onSuccess: (b) => { qc.setQueryData([...basketKey, selected?.id ?? null], b); qc.invalidateQueries({ queryKey: cartKey }); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update prices.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update_prices'), 'error'),
   });
 
   if (basket.isError) return <ErrorState error={basket.error} onRetry={() => basket.refetch()} />;
@@ -36,8 +36,8 @@ export function GroceryBasketPage() {
   if (cart.mode !== 'basket' || cart.items.length === 0 || !g) {
     return (
       <div className="gr-page" data-theme="grocery">
-        <EmptyState icon="grocery" title={tr('s.your_basket_is_waiting')} message={cart.items.length ? 'Your cart has Food or Shop items. They check out separately.' : 'Add groceries from stores near you.'}
-          action={<Link to={cart.items.length ? '/cart' : '/groceries'} className="btn btn--primary">{cart.items.length ? 'Open cart' : 'Browse Groceries'}</Link>} />
+        <EmptyState icon="grocery" title={tr('s.your_basket_is_waiting')} message={cart.items.length ? tr('s.p_your_cart_has_food_or_shop') : tr('s.p_add_groceries_from_stores_near_you')}
+          action={<Link to={cart.items.length ? '/cart' : '/groceries'} className="btn btn--primary">{cart.items.length ? tr('s.p_open_cart') : tr('s.browse_groceries')}</Link>} />
       </div>
     );
   }
@@ -107,7 +107,7 @@ export function GroceryBasketPage() {
                 {s.minimumRemaining && <p className="small gr-warn">Add {formatMoney(s.minimumRemaining)} more to place this order (minimum order at {grp.store.name}).</p>}
                 {!s.minimumRemaining && <FreeDeliveryBar subtotal={s.subtotal} remaining={s.freeDeliveryRemaining} store={grp.store.name} />}
                 <div className="spread small"><span>{tr('order.items')}</span><span>{formatMoney(s.subtotal)}</span></div>
-                <div className="spread small"><span>Delivery {s.choice ? `(${s.choice.mode})` : ''}</span><span>{s.problem ? s.problem : Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : 'Free'}</span></div>
+                <div className="spread small"><span>Delivery {s.choice ? `(${s.choice.mode})` : ''}</span><span>{s.problem ? s.problem : Number(s.deliveryFee) ? formatMoney(s.deliveryFee) : tr('s.p_free')}</span></div>
               </footer>
             )}
           </section>

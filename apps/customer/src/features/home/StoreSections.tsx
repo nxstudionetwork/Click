@@ -24,7 +24,7 @@ function StoreRail({ query, label, empty }: { query: StoreQuery; label: string; 
 }
 
 const NEAR_FILTERS: { id: StoreType | 'all'; label: string }[] = [
-  { id: 'all', label: 'All' }, { id: 'restaurant', label: 'Food' }, { id: 'grocery', label: 'Groceries' }, { id: 'retail', label: 'Shops' },
+  { id: 'all', get label() { return tr('orders.all'); } }, { id: 'restaurant', get label() { return tr('s.xb_discover_eyebrow'); } }, { id: 'grocery', get label() { return tr('s.k_groceries'); } }, { id: 'retail', get label() { return tr('s.k_shops'); } },
 ];
 
 /** Places around the selected location. Distance is shown only when the location has real coordinates. */
@@ -57,7 +57,7 @@ export function NearbySection() {
   return (
     <HomeSection
       id="near" icon="pin"
-      title={located ? 'Near you' : `Around ${selected.city}`}
+      title={located ? tr('s.near_you') : `Around ${selected.city}`}
       subtitle={located ? `Within ${NEAR_RADIUS_KM} km of ${selected.label}` : `Pin ${selected.label} on the map to sort by distance`}
       to={type === 'grocery' ? '/groceries' : type === 'retail' ? '/shopping' : '/food'}
     >
@@ -66,7 +66,7 @@ export function NearbySection() {
       </div>
       <StoreRail
         query={query} label={tr('s.places_near_you')}
-        empty={<SectionEmpty icon="pin" title={located ? 'Nothing nearby yet' : `No places in ${selected.city} yet`} text="Try another category or change your location." />}
+        empty={<SectionEmpty icon="pin" title={located ? tr('s.p_nothing_nearby_yet') : `No places in ${selected.city} yet`} text="Try another category or change your location." />}
       />
     </HomeSection>
   );

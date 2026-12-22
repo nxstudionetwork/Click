@@ -33,7 +33,7 @@ export function ServiceHistoryPage() {
               <span className="sv-cat__icon sv-cat__icon--sm"><Icon name={catIcon(b.category.icon)} size={18} /></span>
               <span className="sv-hrow__main">
                 <strong>{b.job.name}</strong>
-                <span className="small sv-muted">{b.provider?.name ?? (b.requestedProvider ? `Asked ${b.requestedProvider.name}` : 'Finding a professional')} · {new Date(b.scheduledStart ?? b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                <span className="small sv-muted">{b.provider?.name ?? (b.requestedProvider ? `Asked ${b.requestedProvider.name}` : tr('s.p_finding_a_professional_2'))} · {new Date(b.scheduledStart ?? b.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                 <span className={`sv-status sv-status--${b.status} small`}>{b.statusLabel}</span>
               </span>
               <span className="sv-hrow__end">{b.total ? formatMoney(b.total) : b.agreedAmount ? formatMoney(b.agreedAmount) : ''}</span>

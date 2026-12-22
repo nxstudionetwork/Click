@@ -70,10 +70,10 @@ export function ShopSearchPanel({ open, onClose, initial = '' }: { open: boolean
   const voiceOn = status === 'authenticated' && caps.data?.voice === true;
   const visualOn = status === 'authenticated' && caps.data?.visualSearch === true;
   const transcribe = useMutation({ mutationFn: (audio: Blob) => api.customer.assistant.transcribe(audio), onSuccess: (r) => r.text && go(r.text),
-    onError: () => setNote('Couldn’t hear that clearly. Try again or type instead.') });
+    onError: () => setNote(tr('s.k_couldn_t_hear_that_clearly_try_again_o')) });
   const rec = useRecorder((audio) => transcribe.mutate(audio));
   const visual = useMutation({ mutationFn: (f: File) => api.shop.visualSearch(f), onSuccess: (r) => go(r.query),
-    onError: (e) => setNote(e instanceof ApiError ? e.message : 'Image search didn’t work. Search by text instead.') });
+    onError: (e) => setNote(e instanceof ApiError ? e.message : tr('s.p_image_search_didnt_work_search_by')) });
 
   return (
     <Sheet open={open} onClose={onClose} label={tr('s.search_shop')} variant="full">
@@ -83,7 +83,7 @@ export function ShopSearchPanel({ open, onClose, initial = '' }: { open: boolean
           <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('s.search_products_brands_categories')} aria-label={tr('s.search_shop')} enterKeyHint="search" />
           {q && <button type="button" className="shop-search__tool" aria-label={tr('s.clear')} onClick={() => setQ('')}><Icon name="close" size={16} /></button>}
           {voiceOn && (
-            <button type="button" className="shop-search__tool" aria-label={rec.state === 'listening' ? 'Stop listening' : 'Search by voice'} aria-pressed={rec.state === 'listening'}
+            <button type="button" className="shop-search__tool" aria-label={rec.state === 'listening' ? tr('s.p_stop_listening') : tr('s.search_by_voice')} aria-pressed={rec.state === 'listening'}
               onClick={() => (rec.state === 'listening' ? rec.stop() : rec.start())}><Icon name="mic" size={18} /></button>
           )}
           {visualOn && (
@@ -107,7 +107,7 @@ export function ShopSearchPanel({ open, onClose, initial = '' }: { open: boolean
               {(sugg.data?.suggestions ?? []).map((s) => (
                 <button key={`${s.kind}-${s.text}`} type="button" className="ssearch__row"
                   onClick={() => { if (s.path) { onClose(); navigate(s.path); } else go(s.text); }}>
-                  <Icon name={KIND_ICON[s.kind] ?? 'search'} size={16} /> {s.text} <span className="muted">{s.kind === 'product' ? '' : s.kind === 'brand' ? 'Brand' : 'Category'}</span>
+                  <Icon name={KIND_ICON[s.kind] ?? 'search'} size={16} /> {s.text} <span className="muted">{s.kind === 'product' ? '' : s.kind === 'brand' ? tr('s.brand') : tr('s.category')}</span>
                 </button>
               ))}
             </div>

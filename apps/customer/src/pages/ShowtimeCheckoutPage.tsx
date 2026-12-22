@@ -139,12 +139,12 @@ export function ShowtimeCheckoutPage() {
           <label><input type="radio" name="pay" checked={payment === 'pay_at_venue'} onChange={() => setPayment('pay_at_venue')} />
             <span><strong>{tr('s.pay_at_the_cinema')}</strong><br /><span className="small muted">{tr('s.pay_at_the_box_office_before_the_sho')}</span></span></label>
           <label style={walletShort ? { opacity: 0.6 } : undefined}><input type="radio" name="pay" checked={payment === 'wallet'} disabled={walletShort} onChange={() => setPayment('wallet')} />
-            <span><strong>{tr('pay.wallet')}</strong><br /><span className="small muted">{wallet.isPending ? 'Checking balance…' : `Balance ${formatMoney(balance, q.currency)}${walletShort ? ' · not enough for this booking' : ' · paid now, refunded if you cancel in time'}`}</span></span></label>
+            <span><strong>{tr('pay.wallet')}</strong><br /><span className="small muted">{wallet.isPending ? tr('s.c_checking_balance') : `Balance ${formatMoney(balance, q.currency)}${walletShort ? ' · not enough for this booking' : ' · paid now, refunded if you cancel in time'}`}</span></span></label>
           {online?.available && online.methods.map((m) => (
             <label key={m.code}><input type="radio" name="pay" checked={payment === m.code} onChange={() => setPayment(m.code as typeof payment)} />
               <span><strong>{m.label}</strong><br /><span className="small muted">{tr('s.paid_now_your_ticket_is_issued_as_so')}</span></span></label>
           ))}
-          <span className="small muted"><Icon name="shield" size={13} /> {online?.available ? 'Click. never sees card numbers, CVVs or UPI PINs.' : online?.note ?? ''}</span>
+          <span className="small muted"><Icon name="shield" size={13} /> {online?.available ? tr('s.p_click_never_sees_card_numbers_cvvs') : online?.note ?? ''}</span>
         </section>
       </div>
 
@@ -175,7 +175,7 @@ export function ShowtimeCheckoutPage() {
         {(!intent || intent.status !== 'pending') && (
           <button type="button" className="st-btn st-btn--book" style={{ justifyContent: 'center', width: '100%' }} disabled={expired || pay.isPending || quote.isFetching}
             onClick={() => pay.mutate()}>
-            {pay.isPending ? 'Booking…' : payment === 'pay_at_venue' ? `Confirm booking · ${formatMoney(q.lines.total, q.currency)}` : `Pay ${formatMoney(q.lines.total, q.currency)}`}
+            {pay.isPending ? tr('s.p_booking') : payment === 'pay_at_venue' ? `Confirm booking · ${formatMoney(q.lines.total, q.currency)}` : `Pay ${formatMoney(q.lines.total, q.currency)}`}
           </button>
         )}
         <span className="small muted">Cancel up to {m?.cancellationHours ?? 2} hours before the show for a full refund of wallet payments.</span>

@@ -28,26 +28,26 @@ export function ProfilePage() {
 
   // Everything the customer has ordered or booked, by service.
   const activity: Row[] = [
-    { to: '/orders', title: 'Orders', hint: 'Food, Groceries, Shop and Pharma', icon: 'bag', theme: 'food' },
-    { to: '/activity?category=ride', title: 'Rides', hint: 'Trips and receipts', icon: 'ride', theme: 'ride' },
-    { to: '/parcels/history', title: 'Parcels', hint: 'Sent, received and store pickups', icon: 'parcel', theme: 'parcel' },
-    { to: '/bookings/mine', title: 'Bookings', hint: 'Shows, places and experiences', icon: 'ticket', theme: 'bookings' },
-    { to: '/hotels/bookings', title: 'Hotel stays', hint: 'Upcoming and past stays', icon: 'hotel', theme: 'hotels' },
-    { to: '/travel/bookings', title: 'Trips', hint: 'Bus, train and flight tickets', icon: 'bus', theme: 'travel' },
-    { to: '/services/bookings', title: 'Service bookings', hint: 'Professionals you booked', icon: 'wrench', theme: 'services' },
-    { to: '/events/mine', title: 'Events', hint: 'Plans, quotes and bookings', icon: 'gift', theme: 'events' },
+    { to: '/orders', get title() { return tr('quick.orders'); }, get hint() { return tr('s.k_food_groceries_shop_and_pharma'); }, icon: 'bag', theme: 'food' },
+    { to: '/activity?category=ride', get title() { return tr('quick.rides'); }, get hint() { return tr('s.k_trips_and_receipts'); }, icon: 'ride', theme: 'ride' },
+    { to: '/parcels/history', get title() { return tr('quick.parcels'); }, get hint() { return tr('s.k_sent_received_and_store_pickups'); }, icon: 'parcel', theme: 'parcel' },
+    { to: '/bookings/mine', get title() { return tr('quick.bookings'); }, get hint() { return tr('s.k_shows_places_and_experiences'); }, icon: 'ticket', theme: 'bookings' },
+    { to: '/hotels/bookings', get title() { return tr('s.k_hotel_stays'); }, get hint() { return tr('s.k_upcoming_and_past_stays'); }, icon: 'hotel', theme: 'hotels' },
+    { to: '/travel/bookings', get title() { return tr('s.k_trips'); }, get hint() { return tr('s.k_bus_train_and_flight_tickets'); }, icon: 'bus', theme: 'travel' },
+    { to: '/services/bookings', get title() { return tr('s.service_bookings'); }, get hint() { return tr('s.k_professionals_you_booked'); }, icon: 'wrench', theme: 'services' },
+    { to: '/events/mine', get title() { return tr('s.events'); }, get hint() { return tr('s.k_plans_quotes_and_bookings'); }, icon: 'gift', theme: 'events' },
   ];
   const account: Row[] = [
-    { to: '/account/card', title: 'My Click. ID Card', hint: 'Your digital Click. identity', icon: 'card', theme: 'default' },
-    { to: '/account/addresses', title: 'Addresses', hint: summary.data ? `${summary.data.addresses} saved` : 'Home, work and other places', icon: 'pin', theme: 'grocery' },
-    { to: '/account/payments', title: 'Payments', hint: 'Payment methods and history', icon: 'card', theme: 'wallet' },
-    { to: '/account/invoices', title: 'Invoices', hint: 'Invoices for your orders and bookings', icon: 'receipt', theme: 'wallet' },
-    { to: '/account/reviews', title: 'Reviews & ratings', hint: 'Rate what you bought and booked', icon: 'star', theme: 'rewards' },
-    { to: '/gift-cards/mine', title: 'Gift Cards', hint: 'Cards you received and sent', icon: 'gift', theme: 'offers' },
-    { to: '/safety', title: 'Safety Center', hint: 'Emergency help, reports and account safety', icon: 'shield', theme: 'ride' },
-    { to: '/notifications', title: 'Notifications', hint: 'Updates about orders and rewards', icon: 'bell', theme: 'parcel', badge: summary.data?.unreadNotifications },
-    { to: '/settings', title: 'Settings', hint: 'Profile, appearance and privacy', icon: 'settings', theme: 'profile' },
-    { to: '/help', title: 'Help & Support', hint: 'FAQs and support requests', icon: 'help', theme: 'services' },
+    { to: '/account/card', get title() { return tr('s.k_my_click_id_card'); }, get hint() { return tr('s.k_your_digital_click_identity'); }, icon: 'card', theme: 'default' },
+    { to: '/account/addresses', get title() { return tr('s.addresses'); }, hint: summary.data ? `${summary.data.addresses} saved` : tr('account.addressesHint'), icon: 'pin', theme: 'grocery' },
+    { to: '/account/payments', get title() { return tr('wal.payments'); }, get hint() { return tr('s.k_payment_methods_and_history'); }, icon: 'card', theme: 'wallet' },
+    { to: '/account/invoices', get title() { return tr('quick.invoices'); }, get hint() { return tr('s.k_invoices_for_your_orders_and_bookings'); }, icon: 'receipt', theme: 'wallet' },
+    { to: '/account/reviews', get title() { return tr('s.reviews_ratings'); }, get hint() { return tr('s.k_rate_what_you_bought_and_booked'); }, icon: 'star', theme: 'rewards' },
+    { to: '/gift-cards/mine', get title() { return tr('s.gift_cards'); }, get hint() { return tr('s.k_cards_you_received_and_sent'); }, icon: 'gift', theme: 'offers' },
+    { to: '/safety', get title() { return tr('s.safety_center'); }, get hint() { return tr('s.k_emergency_help_reports_and_account_saf'); }, icon: 'shield', theme: 'ride' },
+    { to: '/notifications', get title() { return tr('account.notifications'); }, get hint() { return tr('s.k_updates_about_orders_and_rewards'); }, icon: 'bell', theme: 'parcel', badge: summary.data?.unreadNotifications },
+    { to: '/settings', get title() { return tr('settings.title'); }, get hint() { return tr('s.k_profile_appearance_and_privacy'); }, icon: 'settings', theme: 'profile' },
+    { to: '/help', get title() { return tr('s.help_amp_support'); }, get hint() { return tr('s.k_faqs_and_support_requests'); }, icon: 'help', theme: 'services' },
   ];
 
   // Completeness counts only things the customer can actually do in the app and that genuinely help.
@@ -69,7 +69,7 @@ export function ProfilePage() {
         {summary.isSuccess && complete < 100 && (
           <div className="pcomplete">
             <span className="pcomplete__text"><strong>Profile {complete}% complete</strong>
-              <span>{!user?.avatarUrl ? 'Tap your photo above to add one, so partners recognise you.' : 'Add an address for faster checkout.'}</span></span>
+              <span>{!user?.avatarUrl ? tr('s.p_tap_your_photo_above_to_add') : tr('s.p_add_an_address_for_faster_checkout')}</span></span>
             <span className="pcomplete__bar" role="progressbar" aria-valuenow={complete} aria-valuemin={0} aria-valuemax={100} aria-label={tr('s.profile_completeness')}><span style={{ width: `${complete}%` }} /></span>
             {needsAddress && <Link to="/account/addresses" className="btn btn--secondary btn--sm">{tr('s.add_address')}</Link>}
           </div>

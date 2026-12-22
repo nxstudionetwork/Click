@@ -23,11 +23,11 @@ export function DeleteAccount({ onDone }: { onDone?: () => void }) {
   const del = useMutation({
     mutationFn: async () => { const cred = await pending!.confirm(code); return api.money.account.delete(cred.token, reason); },
     onSuccess: async () => { await logout().catch(() => undefined); onDone?.(); nav('/login', { replace: true }); },
-    onError: (e) => setErr(e instanceof ApiError || e instanceof PhoneAuthError ? e.message : 'Couldn’t delete the account. Nothing was changed.'),
+    onError: (e) => setErr(e instanceof ApiError || e instanceof PhoneAuthError ? e.message : tr('s.p_couldnt_delete_the_account_nothing_was')),
   });
   const send = async () => {
     setErr('');
-    try { setPending(await phoneAuth.start(info.data!.phone)); } catch (e) { setErr(e instanceof PhoneAuthError ? e.message : 'Couldn’t send the code.'); }
+    try { setPending(await phoneAuth.start(info.data!.phone)); } catch (e) { setErr(e instanceof PhoneAuthError ? e.message : tr('s.p_couldnt_send_the_code')); }
   };
   const blocked = (info.data?.blockers.length ?? 0) > 0;
   return (

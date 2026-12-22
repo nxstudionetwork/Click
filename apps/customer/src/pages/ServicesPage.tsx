@@ -46,14 +46,14 @@ export function ServicesPage() {
         </div>
       </header>
 
-      <div className="sv-where"><LocationNote verb="Professionals near" /></div>
+      <div className="sv-where"><LocationNote verb={tr('s.loc_note_pros')} /></div>
 
       <section className="sv-now" aria-labelledby="sv-now-h">
         <div>
           <h2 id="sv-now-h">{tr('s.need_help_now')}</h2>
           <p>{tr('s.find_an_available_professional_near')}</p>
           {d && <p className="small sv-now__live">{d.availableNow.length ? `${d.availableNow.length} professional${d.availableNow.length > 1 ? 's are' : ' is'} available near you right now.`
-            : d.hasLocation ? 'Nobody is free right now. You can still schedule a time.' : 'Choose a saved address to check who is free near you.'}</p>}
+            : d.hasLocation ? tr('s.p_nobody_is_free_right_now_you') : tr('s.p_choose_a_saved_address_to_check')}</p>}
         </div>
         <Link to="/services/book?mode=now" className="sv-btn sv-btn--big"><Icon name="sparkle" size={18} /> {tr('s.get_help_now')}</Link>
       </section>
@@ -99,7 +99,7 @@ export function ServicesPage() {
               <div className="sv-mine">{mine.slice(0, 3).map((b) => (
                 <Link key={b.id} to={`/services/bookings/${b.id}`} className="sv-minecard" style={{ ['--sv-accent' as string]: b.category.accent }}>
                   <span className="sv-kicker">{b.number}</span><strong>{b.job.name}</strong>
-                  <span className="small">{b.provider ? b.provider.name : b.requestedProvider ? `Asked ${b.requestedProvider.name}` : 'Finding a professional'} · {b.statusLabel}</span>
+                  <span className="small">{b.provider ? b.provider.name : b.requestedProvider ? `Asked ${b.requestedProvider.name}` : tr('s.p_finding_a_professional_2')} · {b.statusLabel}</span>
                 </Link>
               ))}</div>
             </Section>

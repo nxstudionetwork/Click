@@ -6,7 +6,7 @@ import { Icon, Sheet, type IconName } from '../../components/ui';
 import { api } from '../../lib/api';
 
 const KIND: Record<RidePlaceResult['kind'], { icon: IconName; label: string }> = {
-  saved: { icon: 'pin', label: 'Saved' }, recent: { icon: 'history', label: 'Recent' }, place: { icon: 'store', label: 'On Click.' },
+  saved: { icon: 'pin', get label() { return tr('settings.saved'); } }, recent: { icon: 'history', get label() { return tr('s.recent'); } }, place: { icon: 'store', get label() { return tr('s.k_on_click'); } },
   search: { icon: 'compass', label: '' },
 };
 
@@ -40,7 +40,7 @@ export function LocationPicker({ open, title, allowCurrent, initialQuery = '', n
         // Turn the position into a street address the driver can read; the exact coordinates are kept either way.
         const found = await api.money.geo.reverse(at).then((r) => r.place).catch(() => null);
         setGeo('idle');
-        onSelect({ label: found?.label ?? 'Current location', address: found?.address ?? `Your location (within about ${Math.round(p.coords.accuracy)} m)`, ...at });
+        onSelect({ label: found?.label ?? tr('s.p_current_location'), address: found?.address ?? `Your location (within about ${Math.round(p.coords.accuracy)} m)`, ...at });
       },
       (e) => setGeo(e.code === e.PERMISSION_DENIED ? 'denied' : 'unavailable'),
       { enableHighAccuracy: true, timeout: 12_000, maximumAge: 30_000 },
@@ -61,7 +61,7 @@ export function LocationPicker({ open, title, allowCurrent, initialQuery = '', n
           {allowCurrent && (
             <button type="button" className="lpick__action" onClick={current} disabled={geo === 'locating'}>
               <span className="lpick__icon lpick__icon--live"><Icon name="locate" size={18} /></span>
-              <span><strong>{geo === 'locating' ? 'Finding you…' : 'Use my current location'}</strong><span>{tr('s.uses_your_device_s_location')}</span></span>
+              <span><strong>{geo === 'locating' ? tr('s.loc_finding') : tr('s.loc_use_current')}</strong><span>{tr('s.uses_your_device_s_location')}</span></span>
             </button>
           )}
           <button type="button" className="lpick__action" onClick={onPickOnMap}>
@@ -75,7 +75,7 @@ export function LocationPicker({ open, title, allowCurrent, initialQuery = '', n
           {places.isPending && Array.from({ length: 3 }, (_, i) => <li key={i}><span className="skeleton" style={{ display: 'block', height: 52, borderRadius: 12 }} /></li>)}
           {places.isError && <li className="muted small">{tr('s.couldn_t_load_places')} <button className="btn btn--ghost btn--sm" onClick={() => places.refetch()}>{tr('s.retry')}</button></li>}
           {places.isSuccess && results.length === 0 && (
-            <li className="muted small">{debounced ? (debounced.length < 3 ? 'Keep typing to search every address in India.' : 'No matching places. Try another spelling, a nearby landmark, or place a pin on the map.') : 'Your saved addresses and recent ride places appear here. Type to search any address, landmark or area.'}</li>
+            <li className="muted small">{debounced ? (debounced.length < 3 ? tr('s.p_keep_typing_to_search_every_address') : tr('s.p_no_matching_places_try_another_spelling')) : tr('s.p_your_saved_addresses_and_recent_ride')}</li>
           )}
           {results.map((r) => (
             <li key={`${r.kind}-${r.lat}-${r.lng}`}>

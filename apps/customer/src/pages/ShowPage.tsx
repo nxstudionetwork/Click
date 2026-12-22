@@ -37,7 +37,7 @@ export function ShowPage() {
     mutationFn: () => api.showtime.hold(id, picked),
     onSuccess: (h) => navigate(`/showtime/checkout/${h.id}`),
     onError: (e) => {
-      toast(e instanceof ApiError ? e.message : 'Couldn’t hold those seats. Try again.', 'error');
+      toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_hold_those_seats_try_again'), 'error');
       map.refetch();
     },
   });
@@ -100,12 +100,12 @@ export function ShowPage() {
 
       <div className="st-bar" role="region" aria-label={tr('s.selection')}>
         <div className="st-bar__info">
-          <strong>{picked.length ? formatMoney(total, m.currency) : 'Choose seats'}</strong>
-          <span>{picked.length ? `${picked.length} seat${picked.length > 1 ? 's' : ''}: ${picked.join(', ')}` : 'Tap seats on the map'}</span>
+          <strong>{picked.length ? formatMoney(total, m.currency) : tr('s.p_choose_seats')}</strong>
+          <span>{picked.length ? `${picked.length} seat${picked.length > 1 ? 's' : ''}: ${picked.join(', ')}` : tr('s.p_tap_seats_on_the_map')}</span>
         </div>
         <button type="button" className="st-btn st-btn--book" disabled={!picked.length || hold.isPending}
           onClick={() => (status === 'authenticated' ? hold.mutate() : navigate(`/login?next=${encodeURIComponent(location.pathname)}`))}>
-          {hold.isPending ? 'Holding…' : 'Continue'}
+          {hold.isPending ? tr('s.p_holding') : tr('s.p_continue')}
         </button>
       </div>
     </div>

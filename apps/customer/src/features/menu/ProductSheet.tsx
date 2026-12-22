@@ -14,7 +14,7 @@ export function ProductSheet({ product, currency, canOrder, busy, onClose, onAdd
   onAdd: (product: Product, quantity: number, note: string, optionIds: string[]) => void;
 }) {
   return (
-    <Sheet open={!!product} onClose={onClose} label={product?.name ?? 'Item'}>
+    <Sheet open={!!product} onClose={onClose} label={product?.name ?? tr('s.item')}>
       {product && <Body key={product.id} {...{ product, currency, canOrder, busy, onClose, onAdd }} />}
     </Sheet>
   );
@@ -50,7 +50,7 @@ function Body({ product, currency, canOrder, busy, onClose, onAdd }: {
         <div className="spread">
           <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, n))} label={product.name} />
           <Button onClick={() => onAdd(product, qty, note, selection.optionIds)} loading={busy} disabled={!orderable || selection.missing.length > 0} style={{ flex: 1 }}>
-            {!product.isAvailable ? 'Sold out' : !canOrder ? 'Store is closed' : `Add item · ${formatMoney(total, currency)}`}
+            {!product.isAvailable ? tr('s.sold_out') : !canOrder ? tr('s.p_store_is_closed') : `Add item · ${formatMoney(total, currency)}`}
           </Button>
         </div>
       </div>

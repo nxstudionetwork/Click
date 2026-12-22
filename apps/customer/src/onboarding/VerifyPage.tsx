@@ -12,6 +12,7 @@ import { useT } from '../i18n';
 import { withParts } from '../i18n/parts';
 import { rememberPhone, safeNext } from './LoginPage';
 import { nationalDigits } from '@click/phone-auth';
+import { tr } from '../i18n';
 
 const RESEND_AFTER = 30;
 type Phase = 'enter' | 'verifying' | 'linking' | 'success';
@@ -47,7 +48,7 @@ export function VerifyPage() {
       credential = await pending!.confirm(value);
     } catch (err) {
       setPhase('enter'); setCode('');
-      setError(err instanceof PhoneAuthError ? err.message : 'That code isn’t correct. Please try again.');
+      setError(err instanceof PhoneAuthError ? err.message : tr('s.p_that_code_isnt_correct_please_try'));
       return;
     }
     setPhase('linking'); // the backend verifies the code here
@@ -69,8 +70,8 @@ export function VerifyPage() {
       setPhase('enter'); setCode('');
       // The code is checked by the Click backend during this step, so its answer (wrong / expired code) is shown as is.
       setError(err instanceof ApiError && ['invalid_code', 'code_expired', 'too_many_attempts'].includes(err.code) ? err.message
-        : err instanceof ApiError && err.code === 'network_error' ? 'We couldn’t reach Click. Check your connection and try again.'
-          : 'We couldn’t sign you in. Please request a new code and try again.');
+        : err instanceof ApiError && err.code === 'network_error' ? tr('s.p_we_couldnt_reach_click_check_your')
+          : tr('s.p_we_couldnt_sign_you_in_please'));
     }
   }
 
@@ -80,7 +81,7 @@ export function VerifyPage() {
       const p = await phoneAuth.start(phone, undefined, channel ? { channel } : undefined);
       onboarding.setPending(p); setPending(p); setCode(''); setWait(RESEND_AFTER);
     } catch (err) {
-      setError(err instanceof PhoneAuthError ? err.message : 'Couldn’t resend the code. Please try again.');
+      setError(err instanceof PhoneAuthError ? err.message : tr('s.p_couldnt_resend_the_code_please_try'));
     } finally {
       setResending(false);
     }
@@ -88,7 +89,7 @@ export function VerifyPage() {
 
   const busy = phase !== 'enter';
   return (
-    <AuthLayout back={{ to: '/login', label: 'Change number', onClick: () => { void phoneAuth.reset(); onboarding.setPending(null); } }}>
+    <AuthLayout back={{ to: '/login', get label() { return tr('s.k_change_number'); }, onClick: () => { void phoneAuth.reset(); onboarding.setPending(null); } }}>
       <div className="auth-intro">
         <h1>{t('verify.title')}</h1>
         <p>{withParts(t(pending.channel === 'whatsapp' ? 'verify.sentWa' : 'verify.sentSms'), { phone: <strong>{maskPhone(phone)}</strong> })}{' '}

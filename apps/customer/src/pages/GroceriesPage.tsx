@@ -41,7 +41,7 @@ export function GroceriesPage() {
       </header>
 
       <div className="gr-where">
-        <LocationNote verb="Stores delivering to" />
+        <LocationNote verb={tr('s.loc_note_stores')} />
         {status === 'authenticated' && !home.isPending && d && !d.hasLocation && (
           <p className="small gr-note"><Icon name="pin" size={14} /> Add a map pin to this address (Profile → Addresses) so we can check which stores deliver to you and how fast.</p>
         )}
@@ -57,13 +57,13 @@ export function GroceriesPage() {
         </>
       ) : d!.stores.length === 0 ? (
         <EmptyState icon="store" title={tr('s.no_grocery_stores_deliver_here_yet')}
-          message={d!.hasLocation ? 'No grocery stores are available for this location yet. Try another saved address.' : 'Choose a delivery location to see stores near you.'}
+          message={d!.hasLocation ? tr('s.p_no_grocery_stores_are_available_for') : tr('s.p_choose_a_delivery_location_to_see')}
           action={<Link to="/account/addresses" className="btn btn--outline">{tr('s.manage_addresses')}</Link>} />
       ) : (
         <>
           <CategoryRail cats={d!.categories} to={(slug) => `/groceries/search?category=${slug}`} />
 
-          <Section title={tr('s.stores_near_you')} subtitle={d!.hasLocation ? 'Local stores that deliver to your address, nearest first.' : 'Set a delivery location to see delivery times and fees.'}>
+          <Section title={tr('s.stores_near_you')} subtitle={d!.hasLocation ? tr('s.p_local_stores_that_deliver_to_your') : tr('s.p_set_a_delivery_location_to_see')}>
             <div className="gr-stores">{d!.stores.slice(0, 6).map((s) => <StoreCard key={s.id} s={s} />)}</div>
           </Section>
 
@@ -84,7 +84,7 @@ export function GroceriesPage() {
             </Section>
           )}
 
-          {sec('fresh', d!.freshToday ? `${d!.freshToday} store${d!.freshToday > 1 ? 's' : ''} restocked produce today.` : 'Vegetables, fruit and greens from stores nearby.')}
+          {sec('fresh', d!.freshToday ? `${d!.freshToday} store${d!.freshToday > 1 ? 's' : ''} restocked produce today.` : tr('s.p_vegetables_fruit_and_greens_from_stores'))}
 
           {(d!.offers.length > 0 || d!.deals.length > 0) && (
             <Section title={tr('s.deals_from_local_stores')} subtitle={tr('s.offers_set_by_each_store_applied_at')}>
@@ -102,8 +102,8 @@ export function GroceriesPage() {
             </Section>
           )}
 
-          {sec('essentials', 'Rice, atta, dal, oil and spices.')}
-          {sec('dairy', 'Milk, curd, eggs, bread and breakfast.')}
+          {sec('essentials', tr('s.p_rice_atta_dal_oil_and_spices'))}
+          {sec('dairy', tr('s.p_milk_curd_eggs_bread_and_breakfast'))}
 
           {d!.fast.length > 0 && (
             <Section title={tr('s.need_it_fast')} subtitle={tr('s.estimated_from_each_store_s_packing')}>
@@ -125,10 +125,10 @@ export function GroceriesPage() {
             </Section>
           )}
 
-          {sec('snacks', 'Biscuits, chips, chocolate, juices and more.')}
-          {sec('home', 'Cleaning, laundry and household supplies.')}
-          {sec('personal', 'Soap, shampoo, toothpaste and hygiene.')}
-          {sec('more', 'Baby care, pet care and specialty.')}
+          {sec('snacks', tr('s.p_biscuits_chips_chocolate_juices_and_more'))}
+          {sec('home', tr('s.p_cleaning_laundry_and_household_supplies'))}
+          {sec('personal', tr('s.p_soap_shampoo_toothpaste_and_hygiene'))}
+          {sec('more', tr('s.p_baby_care_pet_care_and_specialty'))}
 
           <div className="gr-tools">
             <Link to="/groceries/lists" className="gr-tool">

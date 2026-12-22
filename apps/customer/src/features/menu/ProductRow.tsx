@@ -40,11 +40,11 @@ export function ProductRow({ product, currency, quantity, canOrder, busy, onOpen
         {orderable && (
           <div className="product__action" onClick={(e) => e.stopPropagation()}>
             {custom ? (
-              <Button size="sm" onClick={onOpen} disabled={busy} aria-label={`Customise and add ${product.name}`}>ADD +</Button>
+              <Button size="sm" onClick={onOpen} disabled={busy} aria-label={tr('s.c_customise_add', { name: product.name })}>{tr('s.c_add_plus')}</Button>
             ) : quantity > 0 ? (
               <QuantityStepper value={quantity} onChange={onChangeQuantity} busy={busy} label={product.name} />
             ) : (
-              <Button size="sm" onClick={onAdd} disabled={busy} aria-label={`Add ${product.name}`}>ADD</Button>
+              <Button size="sm" onClick={onAdd} disabled={busy} aria-label={tr('s.c_add_name', { name: product.name })}>{tr('s.c_add')}</Button>
             )}
           </div>
         )}

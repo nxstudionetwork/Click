@@ -34,7 +34,7 @@ export function ExperienceBookingPage() {
       qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: ['bookings'] }); qc.invalidateQueries({ queryKey: walletKey }); setCancelOpen(false);
       if (b.onlinePayment) setIntent(b.onlinePayment); else toast(v.done);
     },
-    onError: (e) => { toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error'); q.refetch(); },
+    onError: (e) => { toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong'), 'error'); q.refetch(); },
   });
   if (q.isError) return <div className="bk-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
   if (!q.data) return <div className="bk-page"><Skeleton height={240} radius={22} /><Skeleton height={280} radius={22} /></div>;
@@ -51,7 +51,7 @@ export function ExperienceBookingPage() {
       {b.canPay && b.holdExpiresAt && (
         <HeldBookingPayment total={b.total} holdExpiresAt={b.holdExpiresAt} intent={intent} paying={act.isPending} onSettled={() => q.refetch()}
           message={intent ? undefined : st?.paymentError}
-          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: 'Paid — booking confirmed' })} />
+          onPay={(method: PayMethod) => act.mutate({ action: 'pay', body: { method }, done: tr('s.p_paid_booking_confirmed') })} />
       )}
       {b.status === 'failed' && <p className="bk-alert"><Icon name="alert" size={14} /> {tr('s.payment_wasn_t_completed_in_time_so_7c46')}</p>}
 
@@ -83,10 +83,10 @@ export function ExperienceBookingPage() {
           {b.refund && <><dt>{tr('s.refund')}</dt><dd className="bk-ok">{formatMoney(b.refund.amount)} · {b.refund.label}</dd></>}
         </dl>
         <ul className="bk-lines">
-          {b.lines.map((l) => <li key={l.visitor}><span>{l.label} × {l.qty}</span><span>{Number(l.amount) ? formatMoney(l.amount) : 'Free'}</span></li>)}
+          {b.lines.map((l) => <li key={l.visitor}><span>{l.label} × {l.qty}</span><span>{Number(l.amount) ? formatMoney(l.amount) : tr('s.p_free')}</span></li>)}
           {Number(b.discount) > 0 && <li className="bk-ok"><span>{b.offerTitle}</span><span>−{formatMoney(b.discount)}</span></li>}
           {Number(b.tax) > 0 && <li><span>{tr('s.taxes_gst')}</span><span>{formatMoney(b.tax)}</span></li>}
-          <li className="bk-lines__total"><span>{tr('order.total')}</span><span>{Number(b.total) ? formatMoney(b.total) : 'Free'}</span></li>
+          <li className="bk-lines__total"><span>{tr('order.total')}</span><span>{Number(b.total) ? formatMoney(b.total) : tr('s.p_free')}</span></li>
         </ul>
       </section>
       {(b.requirements || b.dressCode || b.rules.length > 0) && (
@@ -99,7 +99,7 @@ export function ExperienceBookingPage() {
         <Button variant="secondary" onClick={() => window.print()}><Icon name="download" size={16} /> {tr('s.download')}</Button>
         <Button variant="secondary" onClick={async () => {
           const text = `${b.title}, ${fmtDay(b.visitDate)} ${b.slotTime ? fmtSlot(b.slotTime) : ''} (${b.number})`;
-          try { if (navigator.share) await navigator.share({ title: 'My booking', text }); else { await navigator.clipboard.writeText(text); toast('Copied'); } } catch { /* dismissed */ }
+          try { if (navigator.share) await navigator.share({ get title() { return tr('s.k_my_booking'); }, text }); else { await navigator.clipboard.writeText(text); toast(tr('s.p_copied')); } } catch { /* dismissed */ }
         }}><Icon name="share" size={16} /> {tr('s.share')}</Button>
         <Link className="btn btn--ghost" to={`/help/new?experienceBookingId=${b.id}&category=other&subject=${encodeURIComponent(`${b.title} · ${b.number}`)}`}><Icon name="help" size={16} /> {tr('wal.contact')}</Link>
       </div>
@@ -110,7 +110,7 @@ export function ExperienceBookingPage() {
           <div className="bk-stars" role="radiogroup" aria-label={tr('s.rating')}>{[1, 2, 3, 4, 5].map((n) => (
             <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={n <= stars ? 'is-on' : ''} onClick={() => setStars(n)}><Icon name="star" size={22} /></button>))}</div>
           {stars > 0 && <><textarea className="bk-textarea" rows={3} maxLength={2000} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={tr('s.tips_for_other_visitors_optional')} aria-label={tr('s.review')} />
-            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: { rating: stars, comment }, done: 'Thanks for your review' })}>{tr('s.submit_review')}</Button></>}
+            <Button block loading={act.isPending} onClick={() => act.mutate({ action: 'review', body: { rating: stars, comment }, done: tr('s.p_thanks_for_your_review') })}>{tr('s.submit_review')}</Button></>}
         </section>
       )}
       {b.review && <p className="bk-note small"><Icon name="star" size={14} /> You rated this visit {b.review.rating}/5.</p>}
@@ -121,10 +121,10 @@ export function ExperienceBookingPage() {
         <div className="bk-sheet">
           <h2>{tr('s.cancel_this_booking')}</h2><p className="small">{b.policy}</p>
           <dl className="bk-dl"><dt>{tr('s.cancellation_fee')}</dt><dd>{b.cancellation.fee != null ? formatMoney(b.cancellation.fee) : '—'}</dd>
-            <dt>{tr('s.refund')}</dt><dd>{b.cancellation.refund != null && Number(b.cancellation.refund) > 0 ? `${formatMoney(b.cancellation.refund)} to your Click. Wallet, immediately` : 'No refund'}</dd></dl>
+            <dt>{tr('s.refund')}</dt><dd>{b.cancellation.refund != null && Number(b.cancellation.refund) > 0 ? `${formatMoney(b.cancellation.refund)} to your Click. Wallet, immediately` : tr('s.p_no_refund')}</dd></dl>
           <p className="small bk-muted">{b.cancellation.note}</p>
           <div role="radiogroup" aria-label={tr('s.reason')}>{REASONS.map((r) => <label key={r} className="bk-check"><input type="radio" name="reason" checked={reason === r} onChange={() => setReason(r)} /> {r}</label>)}</div>
-          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: 'Booking cancelled' })}>{tr('s.confirm_cancellation')}</Button>
+          <Button block variant="danger" loading={act.isPending} onClick={() => act.mutate({ action: 'cancel', body: { reason }, done: tr('s.p_booking_cancelled') })}>{tr('s.confirm_cancellation')}</Button>
         </div>
       </Sheet>
     </div>

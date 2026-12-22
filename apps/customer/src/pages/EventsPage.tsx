@@ -50,7 +50,7 @@ export function EventsPage() {
         </div>
       </header>
 
-      <div className="ev-where"><LocationNote verb="Planning around" /></div>
+      <div className="ev-where"><LocationNote verb={tr('s.loc_note_planning')} /></div>
 
       <div className="ev-search" role="search">
         <Icon name="search" />
@@ -108,7 +108,7 @@ export function EventsPage() {
             ))}
             {openPlans.slice(0, 2).map((p) => (
               <Link key={p.id} to={`/events/plans/${p.id}`} className="ev-minecard" style={{ ['--ev-accent' as string]: p.eventType.accent }}>
-                <span className="ev-kicker">{p.dateFlexible ? 'Flexible date' : fmtDate(p.date)} · Plan</span><strong>{p.title}</strong>
+                <span className="ev-kicker">{p.dateFlexible ? tr('s.p_flexible_date') : fmtDate(p.date)} · Plan</span><strong>{p.title}</strong>
                 <span className="small ev-muted">{p.guests} guests{p.quotesWaiting ? ` · ${p.quotesWaiting} quote${p.quotesWaiting > 1 ? 's' : ''} waiting` : ''}</span>
               </Link>
             ))}
@@ -129,7 +129,7 @@ export function EventsPage() {
             <EmptyState icon="gift" title={tr('s.no_event_teams_serve_this_area_yet')} message={tr('s.start_a_plan_anyway_we_ll_show_teams')} action={<Link to="/events/plan" className="btn btn--primary">{tr('s.start_planning_6df8')}</Link>} />
           ) : (
             <>
-              <Section title={tr('s.event_teams')} kicker={d.featured.length ? 'Featured and top rated' : 'Near you'} action={<Link to="/events/teams" className="ev-more">All {d.counts.teams}</Link>}>
+              <Section title={tr('s.event_teams')} kicker={d.featured.length ? tr('s.p_featured_and_top_rated') : tr('s.near_you')} action={<Link to="/events/teams" className="ev-more">All {d.counts.teams}</Link>}>
                 <div className="ev-rail">{[...d.featured, ...d.teams.filter((t) => !t.featured)].slice(0, 10).map((p) => <ProviderCardView key={p.id} p={p} />)}</div>
               </Section>
               {d.packages.length > 0 && (

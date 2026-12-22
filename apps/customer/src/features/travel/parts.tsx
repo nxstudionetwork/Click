@@ -18,8 +18,8 @@ export const fmtDate = (at: string, opts: Intl.DateTimeFormatOptions = { weekday
 export const fmtDur = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
 
 export const MODES: { id: TravelMode; label: string; icon: IconName; noun: string }[] = [
-  { id: 'bus', label: 'Bus', icon: 'bus', noun: 'buses' }, { id: 'train', label: 'Train', icon: 'train', noun: 'trains' },
-  { id: 'flight', label: 'Flight', icon: 'plane', noun: 'flights' },
+  { id: 'bus', get label() { return tr('s.bus'); }, icon: 'bus', noun: 'buses' }, { id: 'train', get label() { return tr('s.train'); }, icon: 'train', noun: 'trains' },
+  { id: 'flight', get label() { return tr('s.flight'); }, icon: 'plane', noun: 'flights' },
 ];
 export const modeOf = (m: TravelMode) => MODES.find((x) => x.id === m)!;
 export const STATUS_TONE: Record<string, string> = { confirmed: 'ok', completed: 'ok', pending_payment: 'warn', cancelled: 'bad', failed: 'bad' };
@@ -84,7 +84,7 @@ export function PlaceField({ label, mode, value, onPick, autoFocus }: {
             <li key={p.id} id={`${id}-${i}`} role="option" aria-selected={i === active} className={i === active ? 'is-active' : ''}
               onMouseDown={(e) => e.preventDefault()} onClick={() => pick(p)}>
               <Icon name={p.kind === 'airport' ? 'plane' : p.kind === 'station' ? 'train' : p.kind === 'bus_stop' ? 'bus' : 'pin'} size={16} />
-              <span><strong>{p.name}</strong> <span className="tv-muted">— {p.kind === 'city' ? 'City' : `${p.kindLabel}${p.code ? ` (${p.code})` : ''}`}</span>
+              <span><strong>{p.name}</strong> <span className="tv-muted">— {p.kind === 'city' ? tr('s.city') : `${p.kindLabel}${p.code ? ` (${p.code})` : ''}`}</span>
                 <span className="tv-suggest__sub">{p.kind === 'city' ? p.state : p.city}</span></span>
             </li>
           ))}
@@ -130,9 +130,9 @@ export function PaxPicker({ mode, value, max, onChange }: {
       <Sheet open={open} onClose={() => setOpen(false)} label={tr('s.passengers')}>
         <div className="tv-sheet">
           <h2>{tr('s.passengers')}</h2>
-          {row('adults', 'Adults', '12 and over', 1, max - d.children)}
-          {row('children', 'Children', mode === 'flight' ? '2–11, own seat' : mode === 'train' ? '5–11, own berth' : '3–11, own seat', 0, max - d.adults)}
-          {mode === 'flight' && row('infants', 'Infants', 'Under 2, on a lap', 0, d.adults)}
+          {row('adults', tr('s.p_adults'), '12 and over', 1, max - d.children)}
+          {row('children', tr('s.p_children'), mode === 'flight' ? '2–11, own seat' : mode === 'train' ? '5–11, own berth' : '3–11, own seat', 0, max - d.adults)}
+          {mode === 'flight' && row('infants', tr('s.p_infants'), tr('s.p_under_2_on_a_lap'), 0, d.adults)}
           <p className="small tv-muted">Up to {max} passengers per booking{mode !== 'flight' ? '; younger children travel on an adult’s seat' : ''}.</p>
           <Button block disabled={seats < 1} onClick={() => { onChange(mode === 'flight' ? d : { ...d, infants: 0 }); setOpen(false); }}>{tr('s.done')}</Button>
         </div>
@@ -184,18 +184,18 @@ export function JourneyCard({ o, to, compare, onCompare }: { o: TravelOption; to
         {o.mode === 'bus' && <span>{o.service.ac ? 'AC' : 'Non-AC'} · {o.service.busTypeLabel}</span>}
         {o.mode === 'flight' && o.service.baggage?.checkIn && <span><Icon name="bag" size={12} /> {o.service.baggage.checkIn} check-in</span>}
         {o.service.amenities.slice(0, 3).map((a) => <span key={a}>{a}</span>)}
-        <span className={o.cancellation === 'non_refundable' ? 'tv-bad' : 'tv-ok'}>{o.cancellation === 'free' ? 'Free cancellation window' : o.cancellation === 'partial' ? 'Partly refundable' : 'Non-refundable'}</span>
+        <span className={o.cancellation === 'non_refundable' ? 'tv-bad' : 'tv-ok'}>{o.cancellation === 'free' ? tr('s.p_free_cancellation_window') : o.cancellation === 'partial' ? tr('s.p_partly_refundable') : 'Non-refundable'}</span>
       </div>
       <footer className="tv-card__foot">
         <div className="tv-price">
-          {o.lowest ? <><span className="small tv-muted">{avail.length ? 'from' : 'Sold out'}</span><strong>{formatMoney(o.lowest)}</strong><span className="small tv-muted">per person incl. GST</span></>
+          {o.lowest ? <><span className="small tv-muted">{avail.length ? 'from' : tr('s.sold_out')}</span><strong>{formatMoney(o.lowest)}</strong><span className="small tv-muted">per person incl. GST</span></>
             : <strong>—</strong>}
-          {o.mode === 'bus' && o.seatsLeft != null && <span className={`small ${o.seatsLeft <= 5 ? 'tv-warn' : 'tv-muted'}`}>{o.seatsLeft ? `${o.seatsLeft} seats left` : 'No seats left'}</span>}
+          {o.mode === 'bus' && o.seatsLeft != null && <span className={`small ${o.seatsLeft <= 5 ? 'tv-warn' : 'tv-muted'}`}>{o.seatsLeft ? `${o.seatsLeft} seats left` : tr('s.p_no_seats_left')}</span>}
           {o.mode === 'flight' && avail[0]?.availability.label.includes('left') && <span className="small tv-warn">{avail[0].availability.label}</span>}
         </div>
         <div className="tv-card__cta">
           {onCompare && <label className="tv-cmp small"><input type="checkbox" checked={!!compare} onChange={onCompare} /> {tr('s.compare')}</label>}
-          <Link to={to} className={`tv-btn${o.available ? '' : ' tv-btn--ghost'}`}>{o.mode === 'bus' ? 'View seats' : o.mode === 'train' ? 'Choose class' : 'Select'}</Link>
+          <Link to={to} className={`tv-btn${o.available ? '' : ' tv-btn--ghost'}`}>{o.mode === 'bus' ? tr('s.p_view_seats') : o.mode === 'train' ? tr('s.p_choose_class') : tr('s.p_select')}</Link>
         </div>
       </footer>
     </article>
@@ -224,7 +224,7 @@ export function SeatMap({ map, picked, max, onToggle }: {
   map: NonNullable<TravelOptionDetail['seatMap']>; picked: string[]; max: number; onToggle: (seat: string) => void;
 }) {
   const label = (k: string, s: SeatInfo) =>
-    `${s.kind === 'sleeper' ? 'Berth' : 'Seat'} ${k}, ${formatMoney(s.fare)}, ${s.status === 'sold' ? 'booked' : s.status === 'blocked' ? 'not for sale' : picked.includes(k) ? 'selected' : 'available'}${s.ladies ? ', reserved for women' : ''}${s.gents ? ', reserved for men' : ''}`;
+    `${s.kind === 'sleeper' ? tr('s.berth') : tr('s.p_seat')} ${k}, ${formatMoney(s.fare)}, ${s.status === 'sold' ? 'booked' : s.status === 'blocked' ? 'not for sale' : picked.includes(k) ? 'selected' : 'available'}${s.ladies ? ', reserved for women' : ''}${s.gents ? ', reserved for men' : ''}`;
   return (
     <div className="tv-seatmap">
       <ul className="tv-legend small" aria-label={tr('s.legend')}>

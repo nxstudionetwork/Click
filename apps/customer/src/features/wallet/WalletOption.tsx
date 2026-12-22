@@ -13,8 +13,8 @@ export function WalletOption({ total, currency, checked, onSelect }: { total: st
       <div>
         <strong>{tr('s.click_wallet')}</strong>
         <div className="muted small">
-          {wallet.isPending ? 'Checking balance…' : wallet.isError ? 'Wallet unavailable right now'
-            : `Balance ${formatMoney(balance, currency)}${enough ? ' · paid instantly' : ' · not enough for this payment'}`}
+          {wallet.isPending ? tr('s.c_checking_balance') : wallet.isError ? tr('s.c_wallet_unavailable')
+            : tr(enough ? 's.c_balance_paid' : 's.c_balance_short', { amount: formatMoney(balance, currency) })}
         </div>
       </div>
     </label>

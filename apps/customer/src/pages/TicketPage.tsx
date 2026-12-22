@@ -28,12 +28,12 @@ export function TicketPage() {
   const send = useMutation({
     mutationFn: () => api.money.support.send(id, body.trim(), file),
     onSuccess: () => { setBody(''); setFile(null); if (fileRef.current) fileRef.current.value = ''; refresh(); },
-    onError: (e) => setErr(e instanceof ApiError ? e.message : 'Couldn’t send. Try again.'),
+    onError: (e) => setErr(e instanceof ApiError ? e.message : tr('s.p_couldnt_send_try_again')),
   });
   const act = useMutation({
     mutationFn: (a: 'close' | 'reopen') => api.money.support.action(id, a),
-    onSuccess: (_, a) => { refresh(); toast(a === 'close' ? 'Request closed' : 'Request reopened'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onSuccess: (_, a) => { refresh(); toast(a === 'close' ? tr('s.p_request_closed') : tr('s.p_request_reopened')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
 
   if (t.isError) {
@@ -48,8 +48,8 @@ export function TicketPage() {
   const pickFile = (f: File | null) => {
     setErr('');
     if (!f) return setFile(null);
-    if (!TYPES.includes(f.type)) return setErr('Attach a JPEG, PNG or WebP image, or a PDF.');
-    if (f.size > MAX) return setErr('Attachments can be up to 5 MB.');
+    if (!TYPES.includes(f.type)) return setErr(tr('s.p_attach_a_jpeg_png_or_webp'));
+    if (f.size > MAX) return setErr(tr('s.p_attachments_can_be_up_to_5'));
     setFile(f);
   };
 
@@ -77,7 +77,7 @@ export function TicketPage() {
         <div className="mn-card mn-center"><p className="mn-muted">{tr('s.this_request_is_closed')}</p>
           <Button variant="secondary" loading={act.isPending} onClick={() => act.mutate('reopen')}>{tr('s.reopen_request')}</Button></div>
       ) : (
-        <form className="mn-compose" onSubmit={(e) => { e.preventDefault(); if (!body.trim() && !file) return setErr('Write a message or attach a file.'); send.mutate(); }}>
+        <form className="mn-compose" onSubmit={(e) => { e.preventDefault(); if (!body.trim() && !file) return setErr(tr('s.p_write_a_message_or_attach_a')); send.mutate(); }}>
           {x.status === 'awaiting_customer' && <p className="small mn-warn">{tr('s.click_support_is_waiting_for_your_re')}</p>}
           <textarea rows={2} value={body} onChange={(e) => setBody(e.target.value.slice(0, 4000))} placeholder={tr('s.write_a_reply')} aria-label={tr('s.reply')} />
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
@@ -91,7 +91,7 @@ export function TicketPage() {
       )}
       <div className="mn-row2">
         {done && !closed && <Button variant="secondary" loading={act.isPending && act.variables === 'reopen'} onClick={() => act.mutate('reopen')}>{tr('s.still_a_problem_reopen')}</Button>}
-        {!closed && <button type="button" className="mn-link small" onClick={async () => { if (await confirm({ title: 'Close this request?', message: 'You can reopen it later if you need to.', confirmLabel: 'Close request' })) act.mutate('close'); }}>{tr('s.close_request')}</button>}
+        {!closed && <button type="button" className="mn-link small" onClick={async () => { if (await confirm({ get title() { return tr('s.k_close_this_request'); }, message: tr('s.p_you_can_reopen_it_later_if'), confirmLabel: tr('s.close_request') })) act.mutate('close'); }}>{tr('s.close_request')}</button>}
       </div>
     </div>
   );
@@ -118,7 +118,7 @@ function Message({ m }: { m: SupportMessage }) {
       {m.body && <p>{m.body}</p>}
       {m.attachment && <button type="button" className="mn-file" onClick={open} disabled={busy}><Icon name={m.attachment.type === 'application/pdf' ? 'receipt' : 'camera'} size={16} />
         <span className="truncate">{m.attachment.name}</span><span className="small mn-muted">{Math.ceil(m.attachment.size / 1024)} KB</span></button>}
-      <span className="small mn-muted">{m.sender === 'customer' ? 'You' : m.senderLabel} · {timeOf(m.createdAt)}</span>
+      <span className="small mn-muted">{m.sender === 'customer' ? tr('s.p_you') : m.senderLabel} · {timeOf(m.createdAt)}</span>
     </li>
   );
 }

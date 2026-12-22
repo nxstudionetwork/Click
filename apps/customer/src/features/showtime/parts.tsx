@@ -15,7 +15,7 @@ export function dateParts(ymd: string) {
   const today = new Date();
   const isToday = d.toDateString() === today.toDateString();
   const tomorrow = new Date(today.getTime() + 864e5).toDateString() === d.toDateString();
-  return { top: isToday ? 'Today' : tomorrow ? 'Tmrw' : d.toLocaleDateString('en-IN', { weekday: 'short' }), day: d.getDate(), month: d.toLocaleDateString('en-IN', { month: 'short' }) };
+  return { top: isToday ? tr('day.today') : tomorrow ? tr('s.p_tmrw') : d.toLocaleDateString('en-IN', { weekday: 'short' }), day: d.getDate(), month: d.toLocaleDateString('en-IN', { month: 'short' }) };
 }
 export const releaseLabel = (ymd: string | null) => (ymd ? new Date(`${ymd}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 
@@ -63,7 +63,7 @@ export function TitleCard({ t, mode = 'default', onPlay }: { t: ShowtimeTitle & 
       <span className="tcard__meta">{meta}{t.durationMinutes ? ` · ${runtime(t.durationMinutes)}` : ''}</span>
       {mode === 'tonight' && t.tonightFirst ? (
         <span className="tcard__meta"><strong>From {timeOf(t.tonightFirst)}</strong> · {t.tonightCount} show{t.tonightCount === 1 ? '' : 's'}{t.nearestKm != null ? ` · ${t.nearestKm} km` : ''}</span>
-      ) : mode === 'coming' ? <span className="tcard__meta">{t.bookable ? 'Booking open' : 'Coming soon'}</span> : <Formats formats={t.formats} />}
+      ) : mode === 'coming' ? <span className="tcard__meta">{t.bookable ? tr('s.p_booking_open') : tr('s.p_coming_soon')}</span> : <Formats formats={t.formats} />}
     </>
   );
   if (mode === 'trailer' && onPlay) {
@@ -76,7 +76,7 @@ export function TitleCard({ t, mode = 'default', onPlay }: { t: ShowtimeTitle & 
 /** Plays a title's licensed trailer (an MP4/WebM file). Credit/licence shown under the video. */
 export function TrailerSheet({ t, onClose }: { t: Pick<ShowtimeTitle, 'title' | 'trailerUrl' | 'mediaCredit' | 'slug'> | null; onClose: () => void }) {
   return (
-    <Sheet open={!!t} onClose={onClose} label={t ? `Trailer: ${t.title}` : 'Trailer'}>
+    <Sheet open={!!t} onClose={onClose} label={t ? `Trailer: ${t.title}` : tr('s.p_trailer')}>
       {t && (
         <div className="stack st-trailer" data-theme="movies">
           <div className="spread"><h2>{t.title}</h2><button className="icon-btn" aria-label={tr('s.close_trailer')} onClick={onClose}><Icon name="close" /></button></div>
@@ -101,20 +101,20 @@ export function InterestButton({ t, onChange }: { t: Pick<ShowtimeTitle, 'slug' 
     mutationFn: (next: boolean) => api.showtime.interest(t.slug, next),
     onSuccess: (r) => {
       setOn(r.interested); onChange?.(r.interested);
-      toast(r.interested ? `We’ll tell you when booking opens for ${t.title}` : 'Removed from your interests');
+      toast(r.interested ? `We’ll tell you when booking opens for ${t.title}` : tr('s.p_removed_from_your_interests'));
       qc.invalidateQueries({ queryKey: ['showtime'] });
     },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update that.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update_that'), 'error'),
   });
   return (
     <button type="button" className={`st-btn ${on ? 'st-btn--book' : 'st-btn--ghost'}`} aria-pressed={on} disabled={m.isPending}
       onClick={() => (status === 'authenticated' ? m.mutate(!on) : navigate(`/login?next=${encodeURIComponent(location.pathname)}`))}>
-      <Icon name={on ? 'check' : 'bell'} size={16} /> {on ? 'Interested' : 'I’m interested'}
+      <Icon name={on ? 'check' : 'bell'} size={16} /> {on ? tr('s.p_interested') : tr('s.p_im_interested')}
     </button>
   );
 }
 
-export function SectionHead({ title, subtitle, link, linkLabel = 'See all' }: { title: string; subtitle?: string | null; link?: string | null; linkLabel?: string }) {
+export function SectionHead({ title, subtitle, link, linkLabel = tr('common.seeAll') }: { title: string; subtitle?: string | null; link?: string | null; linkLabel?: string }) {
   return (
     <div className="st-sec__head">
       <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>

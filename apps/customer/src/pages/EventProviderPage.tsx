@@ -28,7 +28,7 @@ export function EventProviderPage() {
 
   return (
     <div className="ev-page" data-theme="events" style={{ ['--ev-accent' as string]: p.accent }}>
-      <Link to={p.kind === 'venue' ? '/events/venues' : '/events/teams'} className="ev-back"><Icon name="back" size={18} /> {p.kind === 'venue' ? 'Venues' : 'Event teams'}</Link>
+      <Link to={p.kind === 'venue' ? '/events/venues' : '/events/teams'} className="ev-back"><Icon name="back" size={18} /> {p.kind === 'venue' ? tr('s.venues') : tr('s.event_teams')}</Link>
       <header className="ev-profile">
         <div className="ev-profile__cover">{p.coverUrl ? <img src={p.coverUrl} alt="" /> : <span className="ev-card__pattern" aria-hidden="true" />}</div>
         <div className="ev-profile__id">
@@ -64,7 +64,7 @@ export function EventProviderPage() {
 
       {p.about && <Section title={tr('s.about')}><p className="ev-about">{p.about}</p>{p.languages.length > 0 && <p className="small ev-muted">Speaks {p.languages.join(', ')}</p>}</Section>}
 
-      <Section title={v ? 'What’s available' : 'Services'}>
+      <Section title={v ? tr('s.p_whats_available') : tr('s.services')}>
         <div className="ev-chips">{p.services.map((s) => <span key={s.slug} className="ev-chip ev-chip--lg">{s.name}</span>)}</div>
         {p.eventTypes.length > 0 && <p className="small ev-muted">Event types: {p.eventTypes.join(', ')}</p>}
         <p className="small ev-muted">Takes {p.guestsRange[0] ?? 1}–{p.guestsRange[1] ?? 'any number of'} guests · {p.minNoticeDays} days’ notice · up to {p.maxEventsPerDay} event{p.maxEventsPerDay > 1 ? 's' : ''} a day</p>
@@ -74,7 +74,7 @@ export function EventProviderPage() {
         <Section title={tr('s.venue_details')}>
           <dl className="ev-dl">
             <dt>{tr('s.address')}</dt><dd>{v.address}</dd>
-            <dt>{tr('s.space')}</dt><dd>{[v.indoor && 'Indoor', v.outdoor && 'Outdoor'].filter(Boolean).join(' + ')} · {v.spaceType}</dd>
+            <dt>{tr('s.space')}</dt><dd>{[v.indoor && tr('s.p_indoor'), v.outdoor && tr('s.p_outdoor')].filter(Boolean).join(' + ')} · {v.spaceType}</dd>
             <dt>{tr('s.capacity')}</dt><dd>{v.seated} seated · {v.floating} floating</dd>
             {v.hours && <><dt>{tr('help.hours')}</dt><dd>{v.hours}</dd></>}
             {v.parking && <><dt>{tr('s.parking')}</dt><dd>{v.parking}</dd></>}
@@ -85,7 +85,7 @@ export function EventProviderPage() {
         </Section>
       )}
 
-      <Section id="packages" title={tr('s.packages')} kicker={p.packages.length ? 'Prices set by the provider' : undefined}>
+      <Section id="packages" title={tr('s.packages')} kicker={p.packages.length ? tr('s.p_prices_set_by_the_provider') : undefined}>
         {p.packages.length === 0 ? <p className="small ev-muted">{tr('s.no_fixed_packages_request_a_quote_fo')}</p> : (
           <div className="ev-grid">{p.packages.map((pkg) => <PackageCardView key={pkg.id} pkg={pkg} action={<Link to={`/events/book?package=${pkg.id}`} className="ev-btn ev-btn--sm">{tr('s.book')}</Link>} />)}</div>
         )}
@@ -104,9 +104,9 @@ export function EventProviderPage() {
         )}
       </Section>
 
-      <Section title={tr('quick.reviews')} kicker={p.rating ? `${p.rating.average} from ${p.rating.count} verified bookings` : 'From customers who booked through Click.'}>
+      <Section title={tr('quick.reviews')} kicker={p.rating ? `${p.rating.average} from ${p.rating.count} verified bookings` : tr('s.p_from_customers_who_booked_through_click')}>
         {Object.keys(p.aspects).length > 0 && (
-          <div className="ev-aspects">{([['quality', 'Quality'], ['communication', 'Communication'], ['value', 'Value']] as const).map(([k, l]) => p.aspects[k] != null && (
+          <div className="ev-aspects">{([['quality', tr('s.p_quality')], ['communication', tr('s.p_communication')], ['value', tr('s.value')]] as const).map(([k, l]) => p.aspects[k] != null && (
             <div key={k}><span className="small">{l}</span><span className="ev-bar"><span style={{ width: `${(p.aspects[k]! / 5) * 100}%` }} /></span><strong className="small">{p.aspects[k]}</strong></div>
           ))}</div>
         )}

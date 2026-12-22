@@ -26,8 +26,8 @@ export function BookingPage() {
   const booking = useQuery({ queryKey: key, queryFn: () => api.customer.bookings.get(id) });
   const cancel = useMutation({
     mutationFn: () => api.customer.bookings.cancel(id),
-    onSuccess: (b) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: walletKey }); qc.invalidateQueries({ queryKey: ['customer', 'bookings'] }); toast('Booking cancelled'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t cancel.', 'error'),
+    onSuccess: (b) => { qc.setQueryData(key, b); qc.invalidateQueries({ queryKey: walletKey }); qc.invalidateQueries({ queryKey: ['customer', 'bookings'] }); toast(tr('s.p_booking_cancelled')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('order.cancelFail'), 'error'),
   });
 
   if (booking.isError) {
@@ -66,7 +66,7 @@ export function BookingPage() {
           <div><dt>{tr('s.seats')}</dt><dd>{b.seats.map((x) => x.label).join(', ')}</dd></div>
           <div><dt>{tr('s.booking_id')}</dt><dd>{b.reference}</dd></div>
           <div><dt>{tr('s.name')}</dt><dd>{user?.fullName || '—'}</dd></div>
-          <div><dt>{tr('order.payment')}</dt><dd>{pay ? `${pay.method === 'wallet' ? 'Click. Wallet' : 'At the cinema'} · ${PAYMENT_LABEL[pay.status]}` : '—'}</dd></div>
+          <div><dt>{tr('order.payment')}</dt><dd>{pay ? `${pay.method === 'wallet' ? tr('s.p_click_wallet') : tr('s.p_at_the_cinema')} · ${PAYMENT_LABEL[pay.status]}` : '—'}</dd></div>
           <div><dt>{tr('order.total')}</dt><dd>{formatMoney(b.total, b.currency)}</dd></div>
         </dl>
         {b.concessions.length > 0 && (
@@ -103,8 +103,8 @@ export function BookingPage() {
             Refund: {Number(b.cancellation.refundAmount) > 0 ? `${formatMoney(b.cancellation.refundAmount, b.currency)} to your ${b.cancellation.refundMethod}` : b.cancellation.refundMethod}.</span>
           {b.cancellation.allowed ? (
             <button type="button" className="st-btn st-btn--ghost" disabled={cancel.isPending} style={{ justifySelf: 'start' }}
-              onClick={async () => { if (await confirm({ title: 'Cancel this booking?', danger: true, confirmLabel: 'Cancel booking', cancelLabel: 'Keep it',
-                message: Number(b.cancellation!.refundAmount) > 0 ? `${formatMoney(b.cancellation!.refundAmount, b.currency)} goes back to your Click. Wallet. Seats are released.` : 'Your seats are released. Nothing was charged.' })) cancel.mutate(); }}>
+              onClick={async () => { if (await confirm({ get title() { return tr('s.cancel_this_booking'); }, danger: true, confirmLabel: tr('s.cancel_booking'), cancelLabel: tr('s.keep_it'),
+                message: Number(b.cancellation!.refundAmount) > 0 ? `${formatMoney(b.cancellation!.refundAmount, b.currency)} goes back to your Click. Wallet. Seats are released.` : tr('s.p_your_seats_are_released_nothing_was') })) cancel.mutate(); }}>
               {tr('s.cancel_booking')}</button>
           ) : <span className="small">{tr('s.cancellation_has_closed_for_this_sho')}</span>}
         </section>
@@ -120,7 +120,7 @@ function TicketQr({ code, checkedIn }: { code: string; checkedIn: string | null 
   return (
     <div className="ticket__qr">
       {src ? <img src={src} alt={tr('s.ticket_qr_code_show_it_at_the_entran')} /> : <Skeleton width={180} height={180} />}
-      <small>{checkedIn ? `Checked in at ${timeOf(checkedIn)}` : 'Show this at the entrance. The cinema scans it to check you in.'}</small>
+      <small>{checkedIn ? `Checked in at ${timeOf(checkedIn)}` : tr('s.p_show_this_at_the_entrance_the')}</small>
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function CategoryTiles({ categories, current }: { categories: ShopCategor
   );
 }
 
-export function SectionHead({ title, subtitle, link, linkLabel = 'See all' }: { title: string; subtitle?: string | null; link?: string | null; linkLabel?: string }) {
+export function SectionHead({ title, subtitle, link, linkLabel = tr('common.seeAll') }: { title: string; subtitle?: string | null; link?: string | null; linkLabel?: string }) {
   return (
     <div className="shop-sec__head">
       <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>

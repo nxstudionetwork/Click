@@ -75,7 +75,7 @@ export function ServiceCategoryPage() {
 
       <section className="sv-sec">
         <header className="sv-sec__head">
-          <div><span className="sv-kicker">{c.hasLocation ? 'Serving your address' : 'Choose an address to see who serves it'}</span><h2>{c.profession}s</h2></div>
+          <div><span className="sv-kicker">{c.hasLocation ? tr('s.p_serving_your_address') : tr('s.p_choose_an_address_to_see_who')}</span><h2>{c.profession}s</h2></div>
         </header>
         <div className="sv-toolbar">
           <label className="sv-select"><Icon name="sort" size={16} /><span className="sr-only">{tr('s.sort')}</span>
@@ -90,8 +90,8 @@ export function ServiceCategoryPage() {
           <button type="button" className="sv-chipbtn" onClick={openFilters}><Icon name="filter" size={14} /> Filters{activeFilters ? ` (${activeFilters})` : ''}</button>
         </div>
         {c.professionals.length === 0 ? (
-          <EmptyState icon="user" title={activeFilters ? 'No professional matches these filters' : `No ${c.profession.toLowerCase()} serves this address yet`}
-            message={activeFilters ? 'Clear a filter to see more.' : 'Tell Click what you need and we’ll look for someone.'}
+          <EmptyState icon="user" title={activeFilters ? tr('s.p_no_professional_matches_these_filters') : `No ${c.profession.toLowerCase()} serves this address yet`}
+            message={activeFilters ? tr('s.p_clear_a_filter_to_see_more') : tr('s.p_tell_click_what_you_need_and')}
             action={activeFilters ? <Button variant="secondary" onClick={() => set(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>{tr('s.clear_filters')}</Button>
               : <Link to="/services/request" className="btn btn--primary">{tr('s.tell_click_what_you_need')}</Link>} />
         ) : (

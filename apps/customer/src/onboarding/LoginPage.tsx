@@ -38,8 +38,8 @@ export function LoginPage() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     const digits = nationalDigits(number);
-    if (digits.length < 10) { setError('Enter your 10-digit mobile number.'); return; }
-    if (!INDIA.pattern.test(digits)) { setError('Indian mobile numbers start with 6, 7, 8 or 9.'); return; }
+    if (digits.length < 10) { setError(tr('s.p_enter_your_10digit_mobile_number')); return; }
+    if (!INDIA.pattern.test(digits)) { setError(tr('s.indian_mobile_numbers_start_with_6_7')); return; }
     setError(''); setSending(true);
     try {
       const pending = await phoneAuth.start(toE164(INDIA, digits));
@@ -47,8 +47,8 @@ export function LoginPage() {
       navigate(`/login/verify${next !== '/' ? `?next=${encodeURIComponent(next)}` : ''}`, { state: { iso: 'IN', phone: digits } });
     } catch (err) {
       setError(err instanceof PhoneAuthError ? err.message
-        : err instanceof ApiError && err.code === 'network_error' ? 'We couldn’t reach Click. Check your connection and try again.'
-          : err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');
+        : err instanceof ApiError && err.code === 'network_error' ? tr('s.p_we_couldnt_reach_click_check_your')
+          : err instanceof ApiError ? err.message : tr('common.error'));
     } finally {
       setSending(false);
     }

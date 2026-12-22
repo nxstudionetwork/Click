@@ -21,6 +21,7 @@ import { CheckoutRewards } from '../features/payments/CheckoutRewards';
 import { WalletOption } from '../features/wallet/WalletOption';
 import { walletKey } from '../features/wallet/useWallet';
 import { formatMoney } from '../lib/format';
+import { addressLabel } from '../location/addressLabel';
 
 export function CheckoutPage() {
   const { user } = useAuth();
@@ -123,7 +124,7 @@ export function CheckoutPage() {
                 <label key={a.id} className="option">
                   <input type="radio" name="address" checked={addressId === a.id} onChange={() => { setAddressId(a.id); selectLocation(a.id); }} />
                   <div>
-                    <strong style={{ textTransform: 'capitalize' }}>{a.label}</strong>
+                    <strong style={{ textTransform: 'capitalize' }}>{addressLabel(a.label)}</strong>
                     <div className="small">{a.recipientName} · {a.phone}</div>
                     <div className="muted small">{[a.line1, a.line2, a.landmark, a.city, a.postalCode].filter(Boolean).join(', ')}</div>
                   </div>

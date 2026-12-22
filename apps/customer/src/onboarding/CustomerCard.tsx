@@ -31,7 +31,7 @@ export function CustomerCard({ user }: { user: User }) {
       </div>
       <footer className="ccard__foot">
         <div className="ccard__meta">
-          <span><Icon name="shield" size={14} /> {user.phone ? maskPhone(user.phone) : 'Phone not added'}</span>
+          <span><Icon name="shield" size={14} /> {user.phone ? maskPhone(user.phone) : tr('s.p_phone_not_added')}</span>
           {user.email && <span>{maskEmail(user.email)}</span>}
         </div>
         {qr && <img className="ccard__qr" src={qr} alt={`QR code for Click ID ${user.customerCode}`} />}

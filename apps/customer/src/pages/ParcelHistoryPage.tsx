@@ -18,10 +18,10 @@ export function ParcelHistoryPage() {
       <h1 className="pc-title">{tr('s.your_parcels')}</h1>
       <div className="pc-tabs" role="tablist">
         {(['active', 'past'] as const).map((w) => <button key={w} role="tab" type="button" className="chip" aria-selected={when === w} aria-pressed={when === w}
-          onClick={() => setParams(w === 'past' ? {} : { when: w }, { replace: true })}>{w === 'active' ? 'Active' : 'Past'}</button>)}
+          onClick={() => setParams(w === 'past' ? {} : { when: w }, { replace: true })}>{w === 'active' ? tr('s.p_active') : tr('s.p_past')}</button>)}
       </div>
       {q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.isPending ? <Skeleton height={200} /> : q.data.results.length === 0 ? (
-        <EmptyState icon="parcel" title={when === 'active' ? 'No active parcels' : 'No recent deliveries'} action={<Link to="/parcels" className="btn btn--primary">{tr('s.send_a_parcel')}</Link>} />
+        <EmptyState icon="parcel" title={when === 'active' ? tr('s.p_no_active_parcels') : tr('s.p_no_recent_deliveries')} action={<Link to="/parcels" className="btn btn--primary">{tr('s.send_a_parcel')}</Link>} />
       ) : (
         <div className="pc-rows">{q.data.results.map((p) => <ParcelRow key={p.id} p={p} actions={<Link to={`/parcels/${p.id}`} className="btn btn--ghost btn--sm">{tr('s.view')}</Link>} />)}</div>
       )}

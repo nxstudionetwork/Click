@@ -23,7 +23,7 @@ export function ServiceRequestPage() {
   useEffect(() => { if (!touched && !addressId && selected) setAddressId(selected.id); }, [selected, addressId, touched]);
   const m = useMutation({
     mutationFn: () => api.services.need({ text: text.trim(), addressId: addressId || null, preferredTime: time.trim() }),
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t send.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_send'), 'error'),
   });
 
   if (m.isSuccess) {

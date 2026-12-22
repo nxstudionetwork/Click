@@ -83,7 +83,7 @@ export function BuddyPage() {
     if (e.key === 'Enter' && !e.shiftKey && desktopEnter()) { e.preventDefault(); submit(); }
   };
   const newChat = async () => {
-    if ((draft.trim() || chat.pending) && !(await confirm({ title: 'Start a new chat?', message: chat.pending ? 'The action waiting for your OK will be dropped.' : 'Your unsent message will be cleared.', confirmLabel: 'New chat' }))) return;
+    if ((draft.trim() || chat.pending) && !(await confirm({ get title() { return tr('s.k_start_a_new_chat'); }, message: chat.pending ? tr('s.p_the_action_waiting_for_your_ok') : tr('s.p_your_unsent_message_will_be_cleared'), confirmLabel: tr('s.new_chat') }))) return;
     chat.reset(); setDraft(''); setAttachment(null); setSp({}, { replace: true }); inputRef.current?.focus();
   };
   const open = (c: BuddyConversation) => { setHistoryOpen(false); setSp({ c: c.id }, { replace: true }); chat.load(c.id); };
@@ -142,16 +142,16 @@ export function BuddyPage() {
       <form className="bd-input" onSubmit={submit}>
         {attachment && <div className="bd-attached small"><Icon name="pin" size={12} /> {attachment.label}<button type="button" aria-label={tr('s.remove_attachment')} onClick={() => setAttachment(null)}><Icon name="close" size={12} /></button></div>}
         {(rec.state === 'denied' || speech.state === 'denied' || rec.state === 'unsupported' || transcribe.isError || speech.state === 'nomatch' || speech.state === 'error') && (
-          <p className="bd-voicenote small" role="status">{rec.state === 'denied' || speech.state === 'denied' ? 'Microphone access is blocked. Allow it in your browser, or type.' : rec.state === 'unsupported' ? 'This browser can’t record audio.' : speech.state === 'nomatch' ? 'Didn’t catch that. Tap the mic and try again.' : 'Couldn’t hear that clearly. Try again.'}</p>
+          <p className="bd-voicenote small" role="status">{rec.state === 'denied' || speech.state === 'denied' ? tr('s.p_microphone_access_is_blocked_allow_it_2') : rec.state === 'unsupported' ? tr('s.p_this_browser_cant_record_audio') : speech.state === 'nomatch' ? tr('s.k_didn_t_catch_that_tap_the_mic_and_try') : tr('s.p_couldnt_hear_that_clearly_try_again')}</p>
         )}
         <div className="bd-input__bar">
           <button type="button" className="bd-icon" aria-label={tr('s.attach_click_context')} onClick={() => setAttachOpen(true)}><Icon name="pin" size={20} /></button>
-          <textarea ref={inputRef} rows={1} value={draft} maxLength={2000} placeholder={listening ? (speech.interim || 'Listening…') : transcribe.isPending ? 'Understanding…' : 'Ask Buddy anything…'}
+          <textarea ref={inputRef} rows={1} value={draft} maxLength={2000} placeholder={listening ? (speech.interim || 'Listening…') : transcribe.isPending ? tr('s.p_understanding') : tr('s.p_ask_buddy_anything')}
             aria-label={tr('s.ask_buddy_anything')} onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey} />
           <button type="button" className={`bd-icon bd-mic${listening ? ' is-live' : ''}`} style={{ ['--lvl' as string]: serverVoice ? rec.level : listening ? 0.35 : 0 }}
             disabled={!voiceOn || transcribe.isPending || chat.busy} aria-pressed={listening}
-            aria-label={!voiceOn ? 'Voice isn’t available in this browser' : listening ? 'Stop listening' : 'Speak to Buddy'}
-            title={!voiceOn ? 'This browser can’t take voice input' : undefined}
+            aria-label={!voiceOn ? tr('s.p_voice_isnt_available_in_this_browser') : listening ? tr('s.p_stop_listening') : tr('s.p_speak_to_buddy')}
+            title={!voiceOn ? tr('s.p_this_browser_cant_take_voice_input') : undefined}
             onClick={() => {
               if (rec.state === 'listening') rec.stop(); else if (speech.state === 'listening') speech.stop();
               else { api.buddy.track('voice_started'); if (serverVoice) rec.start(); else speech.start(); }
@@ -194,7 +194,7 @@ function AttachSheet({ open, onClose, onPick, imageOn }: { open: boolean; onClos
               <Icon name={it.icon as never} size={18} /><span><strong>{it.label}</strong><span className="small bd-muted">{it.detail}</span></span></button></li>
           ))}</ul>
         )}
-        <div className="bd-attach-off small"><Icon name="camera" size={16} /> {imageOn ? 'Photo search lives in Click. search.' : 'Photos and documents: image understanding isn’t switched on for Click. yet.'}</div>
+        <div className="bd-attach-off small"><Icon name="camera" size={16} /> {imageOn ? tr('s.p_photo_search_lives_in_click_search') : tr('s.p_photos_and_documents_image_understanding_isnt')}</div>
       </div>
     </Sheet>
   );
@@ -221,9 +221,9 @@ function HistoryPanel({ open, onClose, onOpen, currentId, onDeleted }: {
     <Sheet open={open} onClose={onClose} label={tr('s.recent_chats')} variant="full">
       <div className="bd-sheet bd-history">
         <div className="bd-history__head"><h2>{tr('s.recent_chats')}</h2>
-          <button type="button" className="bd-chip" aria-pressed={archived} onClick={() => setArchived(!archived)}>{archived ? 'Show recent' : 'Show archived'}</button></div>
-        {list.isError ? <p className="small">{list.error instanceof ApiError ? list.error.message : 'Couldn’t load chats.'} <button type="button" className="bd-link" onClick={() => list.refetch()}>{tr('s.retry')}</button></p>
-          : list.isPending ? <Skeleton height={200} /> : rows.length === 0 ? <p className="small bd-muted">{archived ? 'No archived chats.' : 'Your chats will appear here.'}</p> : (
+          <button type="button" className="bd-chip" aria-pressed={archived} onClick={() => setArchived(!archived)}>{archived ? tr('s.p_show_recent') : tr('s.p_show_archived')}</button></div>
+        {list.isError ? <p className="small">{list.error instanceof ApiError ? list.error.message : tr('s.p_couldnt_load_chats')} <button type="button" className="bd-link" onClick={() => list.refetch()}>{tr('s.retry')}</button></p>
+          : list.isPending ? <Skeleton height={200} /> : rows.length === 0 ? <p className="small bd-muted">{archived ? tr('s.p_no_archived_chats') : tr('s.p_your_chats_will_appear_here')}</p> : (
             <ul className="bd-convs">{rows.map((c) => (
               <li key={c.id} className={c.id === currentId ? 'is-current' : ''}>
                 {renaming?.id === c.id ? (
@@ -240,8 +240,8 @@ function HistoryPanel({ open, onClose, onOpen, currentId, onDeleted }: {
                 {renaming?.id !== c.id && (
                   <div className="bd-conv__acts">
                     <button type="button" className="bd-x" aria-label={`Rename ${c.title}`} onClick={() => setRenaming({ id: c.id, title: c.title })}><Icon name="edit" size={14} /></button>
-                    <button type="button" className="bd-x" aria-label={`${archived ? 'Unarchive' : 'Archive'} ${c.title}`} onClick={() => edit.mutate({ id: c.id, body: { archived: !archived } })}><Icon name="download" size={14} /></button>
-                    <button type="button" className="bd-x" aria-label={`Delete ${c.title}`} onClick={async () => { if (await confirm({ title: 'Delete this chat?', message: 'It can’t be restored.', confirmLabel: 'Delete', danger: true })) del.mutate(c.id); }}><Icon name="close" size={14} /></button>
+                    <button type="button" className="bd-x" aria-label={`${archived ? tr('s.p_unarchive') : tr('s.p_archive')} ${c.title}`} onClick={() => edit.mutate({ id: c.id, body: { archived: !archived } })}><Icon name="download" size={14} /></button>
+                    <button type="button" className="bd-x" aria-label={`Delete ${c.title}`} onClick={async () => { if (await confirm({ get title() { return tr('s.k_delete_this_chat'); }, message: tr('s.p_it_cant_be_restored'), confirmLabel: tr('s.delete'), danger: true })) del.mutate(c.id); }}><Icon name="close" size={14} /></button>
                   </div>
                 )}
               </li>

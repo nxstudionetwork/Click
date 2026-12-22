@@ -36,20 +36,20 @@ export function useShopActions() {
       await add.mutateAsync(input);
     } catch (e) {
       if (!isStoreConflict(e)) {
-        toast(e instanceof ApiError ? e.message : 'Couldn’t add this to your cart.', 'error');
+        toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_add_this_to_your_cart'), 'error');
         return false;
       }
       const ok = await confirm({
-        title: 'Start a new cart?',
+        get title() { return tr('s.k_start_a_new_cart'); },
         message: `${(e as ApiError).message.replace(/ Clear it to add this (item|product)\.$/, '')} Shop orders are checked out separately. Clear the cart and add ${p.name}?`,
-        confirmLabel: 'Clear cart and add', cancelLabel: 'Keep my cart',
+        confirmLabel: tr('s.p_clear_cart_and_add'), cancelLabel: tr('s.p_keep_my_cart'),
       });
       if (!ok) return false;
       try {
         await clear.mutateAsync();
         await add.mutateAsync(input);
       } catch (err) {
-        toast(err instanceof ApiError ? err.message : 'Couldn’t add this to your cart.', 'error');
+        toast(err instanceof ApiError ? err.message : tr('s.p_couldnt_add_this_to_your_cart'), 'error');
         return false;
       }
     }
@@ -64,10 +64,10 @@ export function useShopActions() {
   async function toggleCompare(item: CompareItem) {
     if (compareStore.has(item.id)) { compareStore.remove(item.id); return; }
     const r = compareStore.add(item);
-    if (r === 'full') toast('You can compare up to 4 products at a time.', 'error');
+    if (r === 'full') toast(tr('s.p_you_can_compare_up_to_4'), 'error');
     if (r === 'other_category') {
-      const ok = await confirm({ title: 'Compare a different category?', message: 'Products are compared within one category. Start a new comparison with this product?',
-        confirmLabel: 'Start new comparison', cancelLabel: 'Keep current' });
+      const ok = await confirm({ get title() { return tr('s.k_compare_a_different_category'); }, message: tr('s.p_products_are_compared_within_one_category'),
+        confirmLabel: tr('s.p_start_new_comparison'), cancelLabel: tr('s.p_keep_current') });
       if (ok) compareStore.replaceWith(item);
     }
   }

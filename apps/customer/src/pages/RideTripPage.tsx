@@ -13,13 +13,13 @@ import { formatDateTime, formatMoney, formatTime } from '../lib/format';
 
 const ACTIVE: RideStatus[] = ['searching', 'driver_assigned', 'driver_arrived', 'in_progress'];
 const STEPS: { status: RideStatus; label: string }[] = [
-  { status: 'searching', label: 'Finding your ride' },
-  { status: 'driver_assigned', label: 'Driver on the way' },
-  { status: 'driver_arrived', label: 'Driver has arrived' },
-  { status: 'in_progress', label: 'Trip in progress' },
-  { status: 'completed', label: 'Completed' },
+  { status: 'searching', get label() { return tr('s.finding_your_ride'); } },
+  { status: 'driver_assigned', get label() { return tr('s.k_driver_on_the_way'); } },
+  { status: 'driver_arrived', get label() { return tr('s.k_driver_has_arrived'); } },
+  { status: 'in_progress', get label() { return tr('s.k_trip_in_progress'); } },
+  { status: 'completed', get label() { return tr('s.k_completed'); } },
 ];
-const COMPLIMENTS = [{ id: 'safe_driving', label: 'Safe driving' }, { id: 'clean_vehicle', label: 'Clean vehicle' }, { id: 'on_time', label: 'On time' }, { id: 'friendly', label: 'Friendly' }];
+const COMPLIMENTS = [{ id: 'safe_driving', get label() { return tr('s.k_safe_driving'); } }, { id: 'clean_vehicle', get label() { return tr('s.k_clean_vehicle'); } }, { id: 'on_time', get label() { return tr('s.k_on_time'); } }, { id: 'friendly', get label() { return tr('s.k_friendly'); } }];
 
 /** A ride's live status (server-controlled; polled while active), driver identity, safety tools, receipt and rating. */
 export function RideTripPage() {
@@ -41,7 +41,7 @@ export function RideTripPage() {
   const cancel = useMutation({
     mutationFn: () => api.customer.rides.cancel(id),
     onSuccess: (r) => { qc.setQueryData(key, r); qc.invalidateQueries({ queryKey: walletKey }); toast('Ride cancelled'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t cancel. Try again.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_cancel_try_again'), 'error'),
   });
 
   if (ride.isError) {
@@ -53,7 +53,7 @@ export function RideTripPage() {
   const r = ride.data;
   const stepIdx = STEPS.findIndex((s) => s.status === r.status);
   const askCancel = async () => {
-    if (await confirm({ title: 'Cancel this ride?', message: r.paymentMethod === 'wallet' ? 'Your wallet payment will be refunded.' : 'No charge applies before the trip starts.', confirmLabel: 'Cancel ride', cancelLabel: 'Keep ride', danger: true })) cancel.mutate();
+    if (await confirm({ get title() { return tr('s.k_cancel_this_ride'); }, message: r.paymentMethod === 'wallet' ? tr('s.p_your_wallet_payment_will_be_refunded') : tr('s.p_no_charge_applies_before_the_trip'), confirmLabel: tr('s.cancel_ride'), cancelLabel: tr('s.p_keep_ride'), danger: true })) cancel.mutate();
   };
 
   return (
@@ -62,7 +62,7 @@ export function RideTripPage() {
         <div className="ride__map-wrap">
           <RideMap pickup={r.pickup} drop={r.drop} stops={r.stops} driver={r.driver?.location ?? null} route={road.data?.route?.geometry} className="ride__map" />
           {r.driver?.location && (
-            <span className="ride__estimate">{r.driver.location.live ? 'Driver location · live' : `Driver location from ${formatTime(r.driver.location.reportedAt)}`}</span>
+            <span className="ride__estimate">{r.driver.location.live ? tr('s.p_driver_location_live') : `Driver location from ${formatTime(r.driver.location.reportedAt)}`}</span>
           )}
         </div>
 
@@ -86,7 +86,7 @@ export function RideTripPage() {
           <section className="ride-receipt" aria-label={tr('s.fare')}>
             <div className="spread"><span>{r.rideType.name} · {r.distanceKm} km · ~{r.durationMinutes} min</span><strong>{formatMoney(r.fare.total, r.currency)}</strong></div>
             {Number(r.fare.discount) > 0 && <div className="spread small"><span>{r.offerTitle || 'Offer'}</span><span className="totals__saving">−{formatMoney(r.fare.discount, r.currency)}</span></div>}
-            <div className="spread small muted"><span>{r.paymentMethod === 'cash' ? 'Cash' : 'Click. Wallet'}</span><span>{paymentLabel(r)}</span></div>
+            <div className="spread small muted"><span>{r.paymentMethod === 'cash' ? tr('s.cash') : tr('s.p_click_wallet')}</span><span>{paymentLabel(r)}</span></div>
             <div className="spread small muted"><span>{tr('s.ride_id')}</span><span>{r.number}</span></div>
             {r.passengerName && <div className="spread small muted"><span>{tr('s.passenger')}</span><span>{r.passengerName}</span></div>}
           </section>
@@ -95,7 +95,7 @@ export function RideTripPage() {
             {ACTIVE.includes(r.status) && r.status !== 'searching' && <Button variant="secondary" size="sm" onClick={() => setSafety(true)}><Icon name="shield" size={16} /> {tr('s.safety')}</Button>}
             {r.canCancel && <Button variant="danger" size="sm" loading={cancel.isPending} onClick={askCancel}>{tr('s.cancel_ride')}</Button>}
             {(r.status === 'no_driver' || r.status === 'cancelled' || r.status === 'completed') && (
-              <Button size="sm" onClick={() => navigate(`/rides?again=${r.id}`)}>{r.status === 'completed' ? 'Ride again' : 'Try again'}</Button>
+              <Button size="sm" onClick={() => navigate(`/rides?again=${r.id}`)}>{r.status === 'completed' ? tr('s.p_ride_again') : tr('common.retry')}</Button>
             )}
             <Link to={`/help/new?category=ride`} className="btn btn--outline btn--sm">{tr('order.help')}</Link>
           </div>
@@ -111,8 +111,8 @@ export function RideTripPage() {
 
 function paymentLabel(r: Ride) {
   const s = r.payment?.status;
-  if (r.paymentMethod === 'cash') return s === 'captured' ? 'Paid to driver' : s === 'cancelled' ? 'Not charged' : 'Pay the driver at the end';
-  return s === 'captured' ? 'Paid' : s === 'refunded' ? 'Refunded to wallet' : s ?? '';
+  if (r.paymentMethod === 'cash') return s === 'captured' ? tr('s.p_paid_to_driver') : s === 'cancelled' ? tr('s.p_not_charged') : tr('s.pay_the_driver_at_the_end');
+  return s === 'captured' ? tr('paystat.captured') : s === 'refunded' ? tr('s.p_refunded_to_wallet') : s ?? '';
 }
 
 function StatusHeader({ ride: r }: { ride: Ride }) {
@@ -126,12 +126,12 @@ function StatusHeader({ ride: r }: { ride: Ride }) {
   }
   const copy: Partial<Record<RideStatus, [string, string]>> = {
     scheduled: ['Ride scheduled', r.scheduledFor ? `Pickup ${formatDateTime(r.scheduledFor)}. We’ll start finding a driver shortly before.` : ''],
-    driver_assigned: ['Your driver is on the way', 'Meet at your pickup point. Check the plate before you get in.'],
-    driver_arrived: ['Your driver has arrived', 'Match the vehicle and plate below before getting in.'],
+    driver_assigned: ['Your driver is on the way', tr('s.p_meet_at_your_pickup_point_check')],
+    driver_arrived: ['Your driver has arrived', tr('s.p_match_the_vehicle_and_plate_below')],
     in_progress: ['Trip in progress', `Heading to ${r.drop.label}.`],
     completed: ['Ride completed', r.completedAt ? `Arrived ${formatTime(r.completedAt)}${r.startedAt && r.completedAt ? ` · ${Math.max(1, Math.round((+new Date(r.completedAt) - +new Date(r.startedAt)) / 60000))} min trip` : ''}` : ''],
-    cancelled: ['Ride cancelled', r.paymentMethod === 'wallet' ? 'Your wallet payment has been refunded.' : 'You haven’t been charged.'],
-    no_driver: ['No rides available right now', 'No driver was free near your pickup. You haven’t been charged. Try another ride type or pickup point.'],
+    cancelled: ['Ride cancelled', r.paymentMethod === 'wallet' ? tr('s.p_your_wallet_payment_has_been_refunded') : tr('s.p_you_havent_been_charged')],
+    no_driver: ['No rides available right now', tr('s.p_no_driver_was_free_near_your')],
   };
   const [title, text] = copy[r.status] ?? [r.statusLabel, ''];
   return (
@@ -149,7 +149,7 @@ function DriverCard({ ride: r }: { ride: Ride }) {
       <span className="driver-card__avatar" aria-hidden="true">{d.name[0]}</span>
       <div className="driver-card__who">
         <strong>{d.name}</strong>
-        <span>{d.rating ? <><Icon name="star" size={13} /> {d.rating.toFixed(1)} · {d.ratingCount} {d.ratingCount === 1 ? 'rating' : 'ratings'}</> : 'New driver'}</span>
+        <span>{d.rating ? <><Icon name="star" size={13} /> {d.rating.toFixed(1)} · {d.ratingCount} {d.ratingCount === 1 ? 'rating' : 'ratings'}</> : tr('s.p_new_driver')}</span>
       </div>
       <div className="driver-card__vehicle">
         <span className="driver-card__plate">{d.plate}</span>
@@ -166,10 +166,10 @@ function SafetySheet({ open, ride: r, onClose }: { open: boolean; ride: Ride; on
   async function share() {
     const text = `I'm on a Click. ride (${r.number}) from ${r.pickup.label} to ${r.drop.label}.${r.driver ? ` Driver ${r.driver.name}, ${[r.driver.vehicleColor, r.driver.vehicleModel].filter(Boolean).join(' ')}, plate ${r.driver.plate}.` : ''}`;
     try {
-      if (navigator.share) await navigator.share({ title: 'My Click. ride', text });
-      else { await navigator.clipboard.writeText(text); toast('Trip details copied. Paste them to someone you trust.'); }
+      if (navigator.share) await navigator.share({ get title() { return tr('s.k_my_click_ride'); }, text });
+      else { await navigator.clipboard.writeText(text); toast(tr('s.p_trip_details_copied_paste_them_to')); }
       log('share');
-    } catch (e) { if ((e as Error).name !== 'AbortError') toast('Sharing isn’t available here.', 'error'); }
+    } catch (e) { if ((e as Error).name !== 'AbortError') toast(tr('s.p_sharing_isnt_available_here'), 'error'); }
   }
   return (
     <Sheet open={open} onClose={onClose} label={tr('s.ride_safety')}>
@@ -182,7 +182,7 @@ function SafetySheet({ open, ride: r, onClose }: { open: boolean; ride: Ride; on
         {r.driver && <p className="small muted">Driver {r.driver.name} · {[r.driver.vehicleColor, r.driver.vehicleModel].filter(Boolean).join(' ')} · {r.driver.plate}</p>}
         <TextArea label={tr('s.report_a_safety_issue')} maxLength={500} value={report} onChange={(e) => setReport(e.target.value)} />
         <div className="row">
-          <Button variant="outline" disabled={!report.trim()} onClick={async () => { await log('report', report); setReport(''); toast('Reported. Our safety team will review it.'); }}>{tr('s.send_report')}</Button>
+          <Button variant="outline" disabled={!report.trim()} onClick={async () => { await log('report', report); setReport(''); toast(tr('s.p_reported_our_safety_team_will_review')); }}>{tr('s.send_report')}</Button>
           <Link to="/help/new?category=ride" className="btn btn--ghost" onClick={onClose}>{tr('wal.contact')}</Link>
         </div>
       </div>
@@ -198,8 +198,8 @@ function RateRide({ ride: r }: { ride: Ride }) {
   const [compliment, setCompliment] = useState('');
   const send = useMutation({
     mutationFn: () => api.customer.rides.rate(r.id, { stars, comment, compliment }),
-    onSuccess: (x) => { qc.setQueryData(['customer', 'rides', r.id], x); toast('Thanks for rating your ride'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t send your rating.', 'error'),
+    onSuccess: (x) => { qc.setQueryData(['customer', 'rides', r.id], x); toast(tr('s.p_thanks_for_rating_your_ride')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_send_your_rating'), 'error'),
   });
   if (r.rating) {
     return <section className="card card--pad stack"><h3>{tr('s.your_rating')}</h3><div className="stars">{[1, 2, 3, 4, 5].map((n) => <Icon key={n} name="star" size={20} className={n <= r.rating!.stars ? 'on' : ''} />)}</div>{r.rating.comment && <p className="muted">“{r.rating.comment}”</p>}</section>;
@@ -225,7 +225,7 @@ function PayRide({ ride, onDone }: { ride: Ride; onDone: () => void }) {
   const pay = useMutation({
     mutationFn: () => api.customer.rides.pay(ride.id, method),
     onSuccess: (r) => { if (r.onlinePayment) setIntent(r.onlinePayment); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t start the payment.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_start_the_payment'), 'error'),
   });
   return (
     <section className="heldpay" aria-labelledby="ride-pay-now-h">
@@ -240,7 +240,7 @@ function PayRide({ ride, onDone }: { ride: Ride; onDone: () => void }) {
             <label key={m} className={`paypick__opt${method === m ? ' is-on' : ''}`}>
               <input type="radio" name="ride-pay-method" checked={method === m} onChange={() => setMethod(m)} />
               <span className="paypick__icon"><Icon name={m === 'upi' ? 'phone' : m === 'card' ? 'card' : 'building'} size={18} /></span>
-              <span className="paypick__text"><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong></span>
+              <span className="paypick__text"><strong>{{ upi: 'UPI', card: tr('s.p_card'), netbanking: tr('s.p_net_banking') }[m]}</strong></span>
             </label>
           ))}
         </div>

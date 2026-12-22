@@ -48,7 +48,7 @@ export function ShopComparePage() {
                     </Link>
                     <span className="pcard__brand">{p.brand}</span>
                     <Link to={`/products/${p.id}`} className="pcard__name">{p.name}</Link>
-                    <Button size="sm" onClick={() => addToCart(p)} disabled={!p.inStock}>{p.hasVariants ? 'Choose options' : p.inStock ? 'Add to cart' : 'Out of stock'}</Button>
+                    <Button size="sm" onClick={() => addToCart(p)} disabled={!p.inStock}>{p.hasVariants ? tr('s.p_choose_options') : p.inStock ? tr('s.add_to_cart') : tr('s.out_of_stock')}</Button>
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => remove(p.id)}>{tr('s.remove')}</button>
                   </div>
                 </td>

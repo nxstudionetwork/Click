@@ -53,7 +53,7 @@ export function InvoicesPage() {
               {c.number && <div><dt>{tr('s.invoice')}</dt><dd className="mn-mono">{c.number}</dd></div>}
             </dl>
             {c.refunded && <span className="small mn-ok">Refunded {money(c.refunded)}</span>}
-            <span className="inv-card__cta small">{c.id ? 'View invoice' : 'View order / booking'} <Icon name="right" size={14} /></span>
+            <span className="inv-card__cta small">{c.id ? tr('s.p_view_invoice') : tr('s.p_view_order_booking')} <Icon name="right" size={14} /></span>
           </>);
           return c.id ? <Link key={c.paymentId} to={`/account/invoices/${c.id}`} className="inv-card" data-theme={THEME[c.service]}>{body}</Link>
             : <Link key={c.paymentId} to={c.link} className="inv-card inv-card--muted" data-theme={THEME[c.service]}>{body}</Link>;
@@ -80,11 +80,11 @@ export function InvoicePage() {
       const a = document.createElement('a');
       a.href = url; a.download = `${d.number}.html`; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch { toast('Couldn’t download the invoice. Try again.', 'error'); } finally { setBusy(false); }
+    } catch { toast(tr('s.p_couldnt_download_the_invoice_try_again'), 'error'); } finally { setBusy(false); }
   };
   const share = async () => {
     const text = `${d.title} ${d.number} · ${d.label} ${d.reference} · ${money(t.total)}`;
-    try { if (navigator.share) await navigator.share({ title: d.number, text }); else { await navigator.clipboard.writeText(text); toast('Invoice details copied'); } } catch { /* cancelled */ }
+    try { if (navigator.share) await navigator.share({ title: d.number, text }); else { await navigator.clipboard.writeText(text); toast(tr('s.p_invoice_details_copied')); } } catch { /* cancelled */ }
   };
   return (
     <div className="mn-page">

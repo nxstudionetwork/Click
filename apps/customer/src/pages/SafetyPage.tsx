@@ -27,7 +27,7 @@ export function SafetyPage() {
   const confirm = useConfirm();
   const signOut = useMutation({
     mutationFn: api.money.safety.signOutOthers,
-    onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['safety'] }); toast(r.signedOut ? `Signed out of ${r.signedOut} other sign-in${r.signedOut > 1 ? 's' : ''}` : 'No other sign-ins'); },
+    onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['safety'] }); toast(r.signedOut ? `Signed out of ${r.signedOut} other sign-in${r.signedOut > 1 ? 's' : ''}` : tr('s.p_no_other_signins')); },
   });
   if (q.isError) return <div className="mn-page sf-page"><MoneyHead title={tr('s.safety_center')} /><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
   if (!q.data) return <div className="mn-page sf-page"><MoneyHead title={tr('s.safety_center')} /><Skeleton height={380} /></div>;
@@ -72,7 +72,7 @@ export function SafetyPage() {
         <h2 id="sf-svc">{tr('s.services_safety')}</h2>
         {a.services.map((b) => (
           <div key={b.id} className="sf-live"><Pill tone="info">{b.status}</Pill><strong>{b.title}{b.professional ? ` · ${b.professional}` : ''}</strong>
-            {b.professional && <span className="small">{b.verified ? 'Verified Click. partner' : 'Verification pending'}{b.rating ? ` · ★ ${b.rating}` : ''}{b.jobs ? ` · ${b.jobs} jobs` : ''}</span>}
+            {b.professional && <span className="small">{b.verified ? tr('s.p_verified_click_partner') : tr('s.c_verification_pending')}{b.rating ? ` · ★ ${b.rating}` : ''}{b.jobs ? ` · ${b.jobs} jobs` : ''}</span>}
             <div className="mn-row2"><Link to={b.link} className="btn btn--sm btn--outline">{tr('s.booking')}</Link><Link to={report('service', `service_booking:${b.id}`, 'Unsafe behaviour')} className="btn btn--sm btn--outline">{tr('s.report')}</Link></div></div>
         ))}
         <Row to={report('service', undefined, 'Inappropriate conduct')} icon="user" title={tr('s.report_inappropriate_conduct')} />
@@ -86,7 +86,7 @@ export function SafetyPage() {
         <Row to={report('wallet', undefined, 'Transaction I don’t recognise')} icon="wallet" title={tr('s.a_wallet_transaction_i_don_t_recogni')} />
         <div className="sf-live"><strong>{s.sessions.active} active sign-in{s.sessions.active === 1 ? '' : 's'}</strong>
           <span className="small">{tr('s.signed_in_somewhere_you_don_t_recogn')}</span>
-          <Button size="sm" variant="secondary" loading={signOut.isPending} onClick={async () => { if (await confirm({ title: 'Sign out of other devices?', message: 'You stay signed in here.', confirmLabel: 'Sign out others' })) signOut.mutate(); }}>{tr('s.sign_out_other_devices')}</Button></div>
+          <Button size="sm" variant="secondary" loading={signOut.isPending} onClick={async () => { if (await confirm({ get title() { return tr('s.k_sign_out_of_other_devices'); }, message: tr('s.p_you_stay_signed_in_here'), confirmLabel: tr('s.p_sign_out_others') })) signOut.mutate(); }}>{tr('s.sign_out_other_devices')}</Button></div>
         {s.sessions.recent.length > 0 && (
           <div className="sf-signins">
             <h3 className="small">{tr('s.recent_sign_ins')}</h3>

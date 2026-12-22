@@ -23,14 +23,14 @@ export interface AddressFormProps {
   submitLabel?: string;
 }
 
-export function AddressForm({ onSaved, onCancel, defaultName = '', defaultPhone = '', initial, pinAccuracy, submitLabel = 'Save address' }: AddressFormProps) {
+export function AddressForm({ onSaved, onCancel, defaultName = '', defaultPhone = '', initial, pinAccuracy, submitLabel = tr('s.p_save_address') }: AddressFormProps) {
   const [form, setForm] = useState<AddressInput>({ ...EMPTY, recipientName: defaultName, phone: defaultPhone, ...initial });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const qc = useQueryClient();
   const save = useMutation({
     mutationFn: api.customer.addresses.create,
     onSuccess: (a) => { qc.invalidateQueries({ queryKey: addressesKey }); onSaved(a); },
-    onError: (e) => setErrors(e instanceof ApiError ? { ...e.fieldErrors(), _: e.code === 'validation_error' ? '' : e.message } : { _: 'Could not save address.' }),
+    onError: (e) => setErrors(e instanceof ApiError ? { ...e.fieldErrors(), _: e.code === 'validation_error' ? '' : e.message } : { _: tr('s.p_could_not_save_address') }),
   });
 
   const set = (k: keyof AddressInput) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -39,7 +39,7 @@ export function AddressForm({ onSaved, onCancel, defaultName = '', defaultPhone 
   function submit(e: FormEvent) {
     e.preventDefault();
     const required: (keyof AddressInput)[] = ['recipientName', 'phone', 'line1', 'city', 'postalCode'];
-    const missing = Object.fromEntries(required.filter((k) => !String(form[k] ?? '').trim()).map((k) => [k, 'Required']));
+    const missing = Object.fromEntries(required.filter((k) => !String(form[k] ?? '').trim()).map((k) => [k, tr('s.p_required')]));
     setErrors(missing);
     if (Object.keys(missing).length === 0) save.mutate(form);
   }

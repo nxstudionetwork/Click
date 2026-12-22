@@ -12,6 +12,7 @@ import { PHONE, useParcelDraft } from '../features/parcels/useParcelDraft';
 import { api } from '../lib/api';
 import { LocationNote } from '../location/LocationNote';
 import { useDeliveryLocation } from '../location/LocationProvider';
+import { addressLabel } from '../location/addressLabel';
 
 const recipientsKey = ['customer', 'parcels', 'recipients'] as const;
 
@@ -54,8 +55,8 @@ export function ParcelPage() {
     if (r) { d.applyRecipient(r); params.delete('recipient'); setParams(params, { replace: true }); goMission(); }
   }, [recipients.data]); // eslint-disable-line react-hooks/exhaustive-deps
   const startRepeat = (id: string) => api.parcels.repeat(id)
-    .then((draft) => { d.loadDraft(draft); toast('Loaded your previous parcel. Check the details; the price is quoted again.'); goMission(); })
-    .catch(() => toast('Couldn’t load that parcel.', 'error'));
+    .then((draft) => { d.loadDraft(draft); toast(tr('s.p_loaded_your_previous_parcel_check_the')); goMission(); })
+    .catch(() => toast(tr('s.p_couldnt_load_that_parcel'), 'error'));
   useEffect(() => {
     const id = params.get('repeat');
     if (!id || !authed) return;
@@ -66,7 +67,7 @@ export function ParcelPage() {
   const track = useMutation({
     mutationFn: () => api.parcels.track(trackRef),
     onSuccess: (r) => navigate(`/parcels/${r.id}`),
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t look that up.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_look_that_up'), 'error'),
   });
   const removeRecipient = useMutation({
     mutationFn: api.parcels.recipients.remove,
@@ -74,20 +75,20 @@ export function ParcelPage() {
   });
   const saveRecipient = useMutation({
     mutationFn: (r: SavedRecipient) => api.parcels.recipients.update(r.id, { name: r.name, phone: r.phone, altPhone: r.altPhone, label: r.label, instructions: r.instructions }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: recipientsKey }); setEditing(null); toast('Recipient saved'); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t save.', 'error'),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: recipientsKey }); setEditing(null); toast(tr('s.p_recipient_saved')); },
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_save'), 'error'),
   });
 
   const now = active.data?.results[0];
   const lastDone = past.data?.results.find((p) => p.status === 'delivered');
   const cov = options.data?.coverage;
   const quick = [
-    { label: 'Send', icon: 'send' as const, run: () => { d.setMode('send'); goMission(); } },
-    { label: 'Receive', icon: 'download' as const, run: () => { d.setMode('receive'); goMission(); } },
-    { label: 'Store pickup', icon: 'store' as const, run: () => { d.setMode('store_pickup'); goMission(); } },
-    { label: 'Schedule', icon: 'clock' as const, run: () => { d.setService('scheduled'); goMission(); } },
-    { label: 'Track', icon: 'locate' as const, run: () => document.getElementById('pc-track-input')?.focus() },
-    { label: 'Repeat', icon: 'history' as const, run: () => (lastDone ? void startRepeat(lastDone.id) : toast('Your delivered parcels will appear here to repeat.')) },
+    { get label() { return tr('s.send'); }, icon: 'send' as const, run: () => { d.setMode('send'); goMission(); } },
+    { get label() { return tr('s.k_receive'); }, icon: 'download' as const, run: () => { d.setMode('receive'); goMission(); } },
+    { get label() { return tr('s.k_store_pickup'); }, icon: 'store' as const, run: () => { d.setMode('store_pickup'); goMission(); } },
+    { get label() { return tr('s.schedule'); }, icon: 'clock' as const, run: () => { d.setService('scheduled'); goMission(); } },
+    { get label() { return tr('s.track'); }, icon: 'locate' as const, run: () => document.getElementById('pc-track-input')?.focus() },
+    { get label() { return tr('s.repeat'); }, icon: 'history' as const, run: () => (lastDone ? void startRepeat(lastDone.id) : toast(tr('s.p_your_delivered_parcels_will_appear_here'))) },
   ];
 
   return (
@@ -110,7 +111,7 @@ export function ParcelPage() {
       </header>
 
       <div className="pc-where">
-        <LocationNote verb="Your location:" />
+        <LocationNote verb={tr('s.loc_note_yours')} />
         {cov?.checked && !cov.available && <p className="pc-note pc-note--warn" role="status"><Icon name="alert" size={14} /> {tr('s.click_parcel_doesn_t_deliver_around')}</p>}
         {cov?.checked && cov.available && <p className="pc-note"><Icon name="check" size={14} /> Click. Parcel operates in {cov.area}.</p>}
         {authed && !point && addresses.length > 0 && <p className="pc-note"><Icon name="pin" size={14} /> {tr('s.your_selected_address_has_no_map_pin_2fff')}</p>}
@@ -145,7 +146,7 @@ export function ParcelPage() {
             <input id="pc-track-input" value={trackRef} onChange={(e) => setTrackRef(e.target.value.toUpperCase())} placeholder="PCL-XXXXXXXX" maxLength={16} autoCapitalize="characters" />
             <Button type="submit" size="sm" loading={track.isPending} disabled={!authed || !trackRef.trim()}>{tr('s.track')}</Button>
           </form>
-          <p className="small muted">{authed ? 'Parcels in your account. Someone shared a link with you? Open the link directly.' : 'Sign in to track your parcels.'}</p>
+          <p className="small muted">{authed ? tr('s.p_parcels_in_your_account_someone_shared') : tr('s.p_sign_in_to_track_your_parcels')}</p>
         </Panel>
 
         <Panel title={tr('s.recent_parcels')} kicker="History" id="pc-recent" aside={past.data?.results.length ? <Link to="/parcels/history" className="pc-more">{tr('notif.all')}</Link> : undefined}>
@@ -173,7 +174,7 @@ export function ParcelPage() {
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setMode('send'); d.applyRecipient(r); goMission(); }}>{tr('s.use')}</button>
                     <button type="button" className="icon-btn" aria-label={`Edit ${r.name}`} onClick={() => setEditing(r)}><Icon name="edit" size={16} /></button>
                     <button type="button" className="icon-btn" aria-label={`Remove ${r.name}`}
-                      onClick={async () => { if (await confirm({ title: `Remove ${r.name}?`, confirmLabel: 'Remove', danger: true })) removeRecipient.mutate(r.id); }}><Icon name="close" size={16} /></button>
+                      onClick={async () => { if (await confirm({ title: `Remove ${r.name}?`, confirmLabel: tr('s.remove'), danger: true })) removeRecipient.mutate(r.id); }}><Icon name="close" size={16} /></button>
                   </li>
                 ))}
               </ul>
@@ -188,7 +189,7 @@ export function ParcelPage() {
                 return (
                   <li key={a.id}>
                     <Icon name={a.label === 'work' ? 'briefcase' : a.label === 'home' ? 'home' : 'pin'} size={16} />
-                    <span className="pc-people__txt"><strong style={{ textTransform: 'capitalize' }}>{a.label}</strong><span className="small muted">{a.line2 || a.city}</span></span>
+                    <span className="pc-people__txt"><strong style={{ textTransform: 'capitalize' }}>{addressLabel(a.label)}</strong><span className="small muted">{a.line2 || a.city}</span></span>
                     {spot ? <>
                       <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setPickup(spot); goMission(); }}>{tr('s.pickup')}</button>
                       <button type="button" className="btn btn--ghost btn--sm" onClick={() => { d.setDrop(spot); goMission(); }}>{tr('s.drop')}</button>
@@ -220,7 +221,7 @@ export function ParcelPage() {
 
       <Panel title={tr('s.sending_often')} kicker="Frequent senders" id="pc-often">
         <div className="pc-often">
-          <button type="button" className="pc-oftencard" onClick={() => (lastDone ? void startRepeat(lastDone.id) : toast('Repeat appears after your first delivered parcel.'))}>
+          <button type="button" className="pc-oftencard" onClick={() => (lastDone ? void startRepeat(lastDone.id) : toast(tr('s.p_repeat_appears_after_your_first_delivered')))}>
             <Icon name="history" size={20} /><strong>{tr('s.repeat_a_delivery')}</strong><span className="small muted">{tr('s.same_route_and_package_re_quoted')}</span></button>
           <button type="button" className="pc-oftencard" onClick={() => { d.setMode('send'); goMission(); }}>
             <Icon name="parcel" size={20} /><strong>{tr('s.multiple_drops')}</strong><span className="small muted">{tr('s.add_up_to_3_stops_on_one_trip_where')}</span></button>
@@ -239,7 +240,7 @@ export function ParcelPage() {
           <form className="pc-review" onSubmit={(e) => { e.preventDefault(); if (PHONE.test(editing.phone.trim())) saveRecipient.mutate(editing); }}>
             <h2>{tr('s.edit_recipient')}</h2>
             {(['label', 'name', 'phone', 'altPhone', 'instructions'] as const).map((k) => (
-              <label key={k} className="pc-field pc-field--wide"><span>{{ label: 'Place name', name: 'Name', phone: 'Phone', altPhone: 'Alternate phone', instructions: 'Instructions' }[k]}</span>
+              <label key={k} className="pc-field pc-field--wide"><span>{{ get label() { return tr('s.k_place_name'); }, get name() { return tr('s.name'); }, phone: tr('s.p_phone'), altPhone: tr('s.p_alternate_phone'), instructions: tr('s.p_instructions') }[k]}</span>
                 <input value={editing[k] ?? ''} onChange={(e) => setEditing({ ...editing, [k]: e.target.value })} aria-invalid={k === 'phone' && !PHONE.test(editing.phone.trim())} /></label>
             ))}
             <Button type="submit" block loading={saveRecipient.isPending}>{tr('common.save')}</Button>

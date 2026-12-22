@@ -35,8 +35,8 @@ export function HotelsPage() {
   const go = (destination: string, extra = '') => navigate(`/hotels/search?destination=${encodeURIComponent(destination)}&${stayQs(stay)}${extra ? `&${extra}` : ''}`);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!dest.trim()) return setError('Where do you want to stay?');
-    if (stay.checkOut <= stay.checkIn) return setError('Check-out must be after check-in.');
+    if (!dest.trim()) return setError(tr('s.where_do_you_want_to_stay'));
+    if (stay.checkOut <= stay.checkIn) return setError(tr('s.p_checkout_must_be_after_checkin'));
     setError('');
     if (picked?.kind === 'property') return navigate(`/hotels/${picked.value}?${stayQs(stay)}`);
     go(picked?.value ?? dest.trim());
@@ -129,7 +129,7 @@ export function HotelsPage() {
               <header className="ht-sec__head"><div><span className="ht-kicker">{tr('s.applied_automatically_when_your_stay')}</span><h2>{tr('quick.offers')}</h2></div></header>
               <div className="ht-offers">{d.offers.map((o) => (
                 <div key={o.id} className="ht-offer"><span className="ht-offer__pct">{o.percent}%</span>
-                  <span><strong>{o.title}</strong><span className="small ht-muted">{o.property ?? 'All stays'}{o.conditions ? ` · ${o.conditions}` : ''}</span></span></div>
+                  <span><strong>{o.title}</strong><span className="small ht-muted">{o.property ?? tr('s.all_stays')}{o.conditions ? ` · ${o.conditions}` : ''}</span></span></div>
               ))}</div>
             </section>
           )}

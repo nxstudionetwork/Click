@@ -7,7 +7,7 @@ import { Poster, dayOf, timeOf } from '../features/showtime/parts';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
 
-const TABS = [{ id: 'upcoming', label: 'Upcoming' }, { id: 'completed', label: 'Completed' }, { id: 'cancelled', label: 'Cancelled' }] as const;
+const TABS = [{ id: 'upcoming', get label() { return tr('s.upcoming'); } }, { id: 'completed', get label() { return tr('s.k_completed'); } }, { id: 'cancelled', get label() { return tr('order.status.cancelled'); } }] as const;
 
 /** My Tickets: Showtime bookings by state (the same bookings appear in Profile → Activity). */
 export function BookingsPage() {
@@ -25,7 +25,7 @@ export function BookingsPage() {
       {list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
         : list.isPending ? <Skeleton height={120} radius={18} />
         : list.data.results.length === 0 ? (
-          <EmptyState icon="ticket" title={when === 'upcoming' ? 'No upcoming shows' : when === 'completed' ? 'No completed shows yet' : 'No cancelled bookings'}
+          <EmptyState icon="ticket" title={when === 'upcoming' ? tr('s.p_no_upcoming_shows') : when === 'completed' ? tr('s.p_no_completed_shows_yet') : tr('s.p_no_cancelled_bookings')}
             action={<Link to="/showtime" className="btn btn--primary">{tr('s.find_a_show')}</Link>} />
         ) : (
           <div className="stack" style={{ gap: 'var(--s-3)' }}>

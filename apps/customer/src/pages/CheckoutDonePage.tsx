@@ -30,13 +30,13 @@ export function CheckoutDonePage() {
       <section className="placed" role="status" aria-labelledby="done-h">
         <span className="placed__check" aria-hidden="true"><Icon name="check" size={30} /></span>
         <h2 id="done-h">{orders.length} orders placed</h2>
-        <p>{grocery ? 'Each store packs and delivers its part separately. We’ll update you as each store progresses.' : 'Each seller packs and ships their part separately. We’ll update you on every order.'}</p>
+        <p>{grocery ? tr('s.p_each_store_packs_and_delivers_its') : tr('s.p_each_seller_packs_and_ships_their')}</p>
         <dl className="placed__facts">
           <div><dt>{tr('checkout.title')}</dt><dd>{checkout.number}</dd></div>
           <div><dt>{tr('order.total')}</dt><dd>{formatMoney(checkout.total, checkout.currency)}</dd></div>
         </dl>
         <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Link to={grocery ? '/groceries' : '/shopping'} className="btn btn--glass btn--sm">{grocery ? 'Continue Groceries' : 'Continue in Shop'}</Link>
+          <Link to={grocery ? '/groceries' : '/shopping'} className="btn btn--glass btn--sm">{grocery ? tr('s.p_continue_groceries') : tr('s.p_continue_in_shop')}</Link>
           <Link to="/activity" className="btn btn--glass btn--sm">{tr('s.activity')}</Link>
         </div>
       </section>

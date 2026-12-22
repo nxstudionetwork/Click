@@ -36,11 +36,11 @@ export function EventPlanPage() {
   const [thread, setThread] = useState<EventEnquiry | null>(null);
   const [reply, setReply] = useState('');
   const setPlan = (p: EventPlanDetail) => qc.setQueryData(key, p);
-  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : 'Something went wrong.', 'error');
+  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : tr('s.p_something_went_wrong'), 'error');
 
   const send = useMutation({
     mutationFn: () => api.eventHub.enquire(id, picked, message.trim()),
-    onSuccess: (p) => { setPlan(p); setPicked([]); setMessage(''); qc.invalidateQueries({ queryKey: ['eventhub', 'matches', id] }); setSp({ tab: 'quotes' }, { replace: true }); toast('Quote requests sent'); },
+    onSuccess: (p) => { setPlan(p); setPicked([]); setMessage(''); qc.invalidateQueries({ queryKey: ['eventhub', 'matches', id] }); setSp({ tab: 'quotes' }, { replace: true }); toast(tr('s.p_quote_requests_sent')); },
     onError: fail,
   });
   const enquiryAct = useMutation({
@@ -48,7 +48,7 @@ export function EventPlanPage() {
     onSuccess: (e, v) => {
       qc.setQueryData<EventPlanDetail>(key, (p) => (p ? { ...p, enquiries: p.enquiries.map((x) => (x.id === e.id ? e : x)) } : p));
       if (v.action === 'message') { setReply(''); setThread(e); } else { setChanges(null); setChangeNote(''); }
-      toast({ reject: 'Quote declined', changes: 'Change request sent', message: 'Message sent', withdraw: 'Request withdrawn' }[v.action]);
+      toast({ reject: tr('s.p_quote_declined'), changes: tr('s.p_change_request_sent'), message: tr('s.p_message_sent'), withdraw: tr('s.p_request_withdrawn') }[v.action]);
     },
     onError: fail,
   });
@@ -58,7 +58,7 @@ export function EventPlanPage() {
     onSuccess: (p, a) => { setPlan(p); if (a.kind === 'add') setTask(''); },
     onError: fail,
   });
-  const cancelPlan = useMutation({ mutationFn: () => api.eventHub.cancelPlan(id), onSuccess: (p) => { setPlan(p); toast('Plan cancelled'); }, onError: fail });
+  const cancelPlan = useMutation({ mutationFn: () => api.eventHub.cancelPlan(id), onSuccess: (p) => { setPlan(p); toast(tr('s.p_plan_cancelled')); }, onError: fail });
 
   if (q.isError) return <div className="ev-page"><ErrorState error={q.error} onRetry={() => q.refetch()} /></div>;
   if (!plan) return <div className="ev-page"><Skeleton height={180} radius={24} /><Skeleton height={320} radius={22} /></div>;
@@ -69,7 +69,7 @@ export function EventPlanPage() {
     <div className="ev-page" data-theme="events" style={{ ['--ev-accent' as string]: plan.eventType.accent }}>
       <Link to="/events/mine" className="ev-back"><Icon name="back" size={18} /> {tr('s.my_events')}</Link>
       {(location.state as { created?: boolean } | null)?.created && (
-        <div className="ev-banner" role="status"><Icon name="check" size={18} /> Plan saved. {plan.enquiries.length ? 'Your request was sent — you’ll be notified when the quote arrives.' : 'Pick up to 5 teams below to ask for quotes.'}</div>
+        <div className="ev-banner" role="status"><Icon name="check" size={18} /> Plan saved. {plan.enquiries.length ? tr('s.p_your_request_was_sent_youll_be') : tr('s.p_pick_up_to_5_teams_below')}</div>
       )}
       <header className="ev-planhead">
         <span className="ev-kicker">{plan.number} · {plan.statusLabel}</span>
@@ -78,7 +78,7 @@ export function EventPlanPage() {
           <span><Icon name="ticket" size={14} /> {plan.dateFlexible ? `Flexible${plan.dateNote ? ` · ${plan.dateNote}` : ''}` : `${fmtDate(plan.date)}${plan.startTime ? `, ${plan.startTime}` : ''}`}</span>
           <span><Icon name="team" size={14} /> {plan.guests} guests</span>
           <span><Icon name="pin" size={14} /> {plan.address.line2 || plan.address.line1}</span>
-          <span><Icon name="wallet" size={14} /> {plan.budget.max ? `Up to ${formatMoney(plan.budget.max)}` : plan.budget.min ? `${formatMoney(plan.budget.min)}+` : 'Flexible budget'}</span>
+          <span><Icon name="wallet" size={14} /> {plan.budget.max ? `Up to ${formatMoney(plan.budget.max)}` : plan.budget.min ? `${formatMoney(plan.budget.min)}+` : tr('s.p_flexible_budget')}</span>
         </div>
         <div className="ev-chips">{plan.services.map((s) => <span key={s.slug} className="ev-chip">{s.name}</span>)}</div>
         {plan.requirements && <p className="small ev-req">“{plan.requirements}”</p>}
@@ -127,7 +127,7 @@ export function EventPlanPage() {
                     <div className="ev-row">
                       <Button onClick={() => navigate(`/events/book?plan=${plan.id}&quote=${qt.id}`)}>Accept & book{optional.length ? '…' : ''}</Button>
                       <Button variant="secondary" onClick={() => setChanges(e)}>{tr('s.request_changes')}</Button>
-                      <Button variant="ghost" onClick={async () => { if (await confirm({ title: `Decline ${e.provider.name}’s quote?`, confirmLabel: 'Decline' })) enquiryAct.mutate({ e, action: 'reject' }); }}>{tr('payon.decline')}</Button>
+                      <Button variant="ghost" onClick={async () => { if (await confirm({ title: `Decline ${e.provider.name}’s quote?`, confirmLabel: tr('s.p_decline') })) enquiryAct.mutate({ e, action: 'reject' }); }}>{tr('payon.decline')}</Button>
                     </div>
                   ) : qt.expired && qt.status === 'pending' ? <p className="small">{tr('s.this_quote_has_expired_message_the_t')}</p> : null}
                   {qt.customerNote && <p className="small ev-muted">You: {qt.customerNote}</p>}
@@ -149,7 +149,7 @@ export function EventPlanPage() {
       {tab === 'teams' && (closed ? <p className="ev-note">This plan is {plan.statusLabel.toLowerCase()}.</p> : (
         <>
           <div className="ev-toolbar">
-            {[['', 'All'], ['team', 'Event teams'], ['vendor', 'Specialists'], ['venue', 'Venues']].map(([k, l]) => (
+            {[['', tr('orders.all')], ['team', tr('s.event_teams')], ['vendor', tr('s.p_specialists')], ['venue', tr('s.venues')]].map(([k, l]) => (
               <button key={k} type="button" className={`ev-chipbtn${kind === k ? ' is-on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k!)}>{l}</button>
             ))}
           </div>
@@ -164,7 +164,7 @@ export function EventPlanPage() {
                   <p className="small ev-covers">Covers {m.covers.length} of {plan.services.length}: {m.covers.map((c) => plan.services.find((s) => s.slug === c)?.name).join(', ')}</p>
                   <ProviderCardView p={m} compact extra={m.contacted ? <span className="ev-chip">{tr('s.asked')}</span> : (
                     <button type="button" className={`ev-btn ev-btn--sm${on ? '' : ' ev-btn--ghost'}`} aria-pressed={on} disabled={!on && picked.length >= 5}
-                      onClick={() => setPicked((cur) => (cur.includes(m.id) ? cur.filter((x) => x !== m.id) : cur.length >= 5 ? cur : [...cur, m.id]))}>{on ? <><Icon name="check" size={14} /> {tr('s.selected')}</> : 'Select'}</button>
+                      onClick={() => setPicked((cur) => (cur.includes(m.id) ? cur.filter((x) => x !== m.id) : cur.length >= 5 ? cur : [...cur, m.id]))}>{on ? <><Icon name="check" size={14} /> {tr('s.selected')}</> : tr('s.p_select')}</button>
                   )} />
                 </div>
               );
@@ -198,7 +198,7 @@ export function EventPlanPage() {
 
       {!closed && plan.bookingList.every((b) => !b.isActive) && (
         <button type="button" className="ev-link small ev-muted" style={{ alignSelf: 'center' }}
-          onClick={async () => { if (await confirm({ title: 'Cancel this plan?', message: 'Open quote requests are withdrawn.', confirmLabel: 'Cancel plan' })) cancelPlan.mutate(); }}>{tr('s.cancel_this_plan')}</button>
+          onClick={async () => { if (await confirm({ get title() { return tr('s.k_cancel_this_plan'); }, message: tr('s.p_open_quote_requests_are_withdrawn'), confirmLabel: tr('s.p_cancel_plan') })) cancelPlan.mutate(); }}>{tr('s.cancel_this_plan')}</button>
       )}
 
       <Sheet open={!!changes} onClose={() => setChanges(null)} label={tr('s.request_changes')}>

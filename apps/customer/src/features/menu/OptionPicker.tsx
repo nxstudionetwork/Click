@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Product } from '@click/api';
 import { formatMoney } from '../../lib/format';
+import { tr } from '../../i18n';
 
 /** True when a product has choices the customer must make before it can go in the cart. */
 export const needsChoices = (p: Pick<Product, 'optionGroups'>) => (p.optionGroups ?? []).some((g) => g.minSelect > 0);
@@ -39,7 +40,7 @@ export function OptionPicker({ product, currency, selection }: {
     <div className="opts">
       {product.optionGroups.map((g) => {
         const single = g.maxSelect === 1;
-        const rule = g.minSelect > 0 ? (single ? 'Required · choose 1' : `Required · choose ${g.minSelect}–${g.maxSelect}`) : single ? 'Optional' : `Optional · up to ${g.maxSelect}`;
+        const rule = g.minSelect > 0 ? (single ? tr('s.p_required_choose_1') : `Required · choose ${g.minSelect}–${g.maxSelect}`) : single ? tr('s.optional') : `Optional · up to ${g.maxSelect}`;
         const picked = selection.chosen[g.id] ?? [];
         return (
           <fieldset key={g.id} className="opts__group">

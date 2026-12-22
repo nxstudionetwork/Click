@@ -12,7 +12,7 @@ export const todayIso = () => new Date().toLocaleDateString('en-CA', { timeZone:
 export const fmtDay = (d: string, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }) =>
   new Date(d.length === 10 ? `${d}T12:00:00` : d).toLocaleDateString('en-IN', { ...opts, timeZone: TZ });
 export const fmtSlot = (t: string | null) => {
-  if (!t) return 'Any time that day';
+  if (!t) return tr('s.p_any_time_that_day');
   const [h, m] = t.split(':').map(Number);
   return new Date(2000, 0, 1, h, m).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 };
@@ -40,7 +40,7 @@ export function SavePlace({ id, favoriteId, name }: { id: string; favoriteId?: s
   const m = useMutation({
     mutationFn: async () => (favoriteId ? api.customer.wishlist.remove(favoriteId) : api.customer.wishlist.add({ attractionId: id })),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['bookings'] }); qc.invalidateQueries({ queryKey: ['customer', 'wishlist'] }); toast(favoriteId ? `Removed ${name}` : `Saved ${name} to your wishlist`); },
-    onError: (e) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error'),
+    onError: (e) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error'),
   });
   if (status !== 'authenticated') return null;
   return (
@@ -56,7 +56,7 @@ export function PlaceCard({ a, wide }: { a: AttractionCard; wide?: boolean }) {
     <article className={`bk-card${wide ? ' bk-card--wide' : ''}`} style={{ ['--bk-accent' as string]: a.accent }}>
       <Link to={`/bookings/places/${a.slug}`} className="bk-card__media" tabIndex={-1} aria-hidden="true">
         <PlaceImage src={a.imageUrl} name={a.name} accent={a.accent} kind={a.kind} />
-        <span className={`bk-pill ${a.bookable ? 'bk-pill--book' : 'bk-pill--info'}`}>{a.bookable ? 'Bookable through Click.' : 'Information available'}</span>
+        <span className={`bk-pill ${a.bookable ? 'bk-pill--book' : 'bk-pill--info'}`}>{a.bookable ? tr('s.p_bookable_through_click') : tr('s.p_information_available')}</span>
       </Link>
       <div className="bk-card__body">
         <div className="bk-card__head">
@@ -90,7 +90,7 @@ export function Stepper({ label, note, price, value, min = 0, max, onChange }: {
 }) {
   return (
     <div className="bk-step">
-      <span><strong>{label}</strong><span className="small bk-muted">{note ? `${note} · ` : ''}{Number(price) === 0 ? 'Free' : formatMoney(price)}</span></span>
+      <span><strong>{label}</strong><span className="small bk-muted">{note ? `${note} · ` : ''}{Number(price) === 0 ? tr('s.p_free') : formatMoney(price)}</span></span>
       <span className="bk-step__ctl">
         <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
         <output aria-live="polite" aria-label={`${label}: ${value}`}>{value}</output>

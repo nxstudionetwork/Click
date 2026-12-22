@@ -58,10 +58,10 @@ export function TravelPage() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!from || !to) return setError('Choose where you’re leaving from and going to, from the suggestions.');
-    if (from.citySlug === to.citySlug) return setError('From and To can’t be the same city.');
-    if (date < todayIso()) return setError('Choose today or a later date.');
-    if (roundTrip && ret < date) return setError('The return date can’t be before departure.');
+    if (!from || !to) return setError(tr('s.p_choose_where_youre_leaving_from_and'));
+    if (from.citySlug === to.citySlug) return setError(tr('s.p_from_and_to_cant_be_the'));
+    if (date < todayIso()) return setError(tr('s.p_choose_today_or_a_later_date'));
+    if (roundTrip && ret < date) return setError(tr('s.p_the_return_date_cant_be_before'));
     setError('');
     go({ mode, origin: from.slug, destination: to.slug, date, returnDate: roundTrip && mode !== 'train' ? ret : null, ...pax,
       infants: mode === 'flight' ? pax.infants : 0, travelClass: cls });
@@ -90,7 +90,7 @@ export function TravelPage() {
         </div>
         {!from && selected?.city && <button type="button" className="tv-link small" onClick={useMyCity}><Icon name="locate" size={14} /> Leave from my city ({selected.city})</button>}
         <div className="tv-search__row">
-          <label className="tv-field"><span className="tv-field__label">{mode === 'train' ? 'Journey date' : 'Departure'}</span>
+          <label className="tv-field"><span className="tv-field__label">{mode === 'train' ? tr('s.p_journey_date') : tr('s.departure')}</span>
             <input className="tv-field__input" type="date" min={todayIso()} value={date} onChange={(e) => { setDate(e.target.value); if (ret < e.target.value) setRet(e.target.value); }} required /></label>
           {mode !== 'train' && (roundTrip
             ? <label className="tv-field"><span className="tv-field__label">{tr('s.return')}</span>
@@ -173,7 +173,7 @@ export function TravelPage() {
             <section className="tv-sec"><h2 className="tv-h2">{tr('s.travel_offers')}</h2>
               <div className="tv-offers">{home.data.offers.map((o) => (
                 <article key={o.id} className="tv-offer"><Icon name="tag" size={18} /><div><strong>{o.title}</strong>
-                  <span className="small tv-muted">{o.mode ? `${modeOf(o.mode).label} only` : 'All modes'}{o.minFare ? ` · fares from ₹${o.minFare}` : ''}{o.code ? ` · code ${o.code}` : ' · applied automatically'}
+                  <span className="small tv-muted">{o.mode ? `${modeOf(o.mode).label} only` : tr('s.p_all_modes')}{o.minFare ? ` · fares from ₹${o.minFare}` : ''}{o.code ? ` · code ${o.code}` : ' · applied automatically'}
                     {' · until '}{fmtDate(o.endsAt, { day: 'numeric', month: 'short' })}</span></div></article>
               ))}</div></section>
           )}

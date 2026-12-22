@@ -15,7 +15,7 @@ const BADGE: Record<string, string> = { click_offer: 'Click. offer', partner: 'P
 function endsLabel(iso: string | null) {
   if (!iso) return '';
   const h = (new Date(iso).getTime() - Date.now()) / 3_600_000;
-  if (h <= 0) return 'Ended';
+  if (h <= 0) return tr('s.p_ended');
   if (h < 24) return `Ends in ${Math.max(1, Math.round(h))} h`;
   if (h < 72) return `Ends in ${Math.round(h / 24)} days`;
   return `Valid till ${dateOf(iso)}`;
@@ -133,11 +133,11 @@ function OfferSheet({ offer, onClose }: { offer: Offer; onClose: () => void }) {
   const toast = useToast();
   const live = useQuery({ queryKey: ['offers', 'item', offer.id], queryFn: () => api.money.offers.get(offer.id), initialData: offer });
   const o = live.data;
-  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : 'Couldn’t update.', 'error');
+  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_update'), 'error');
   const done = () => { qc.invalidateQueries({ queryKey: ['offers'] }); };
-  const save = useMutation({ mutationFn: async () => { if (o.saved) await api.money.offers.unsave(o.id); else await api.money.offers.save(o.id); }, onSuccess: () => { done(); toast(o.saved ? 'Removed from saved' : 'Saved'); }, onError: fail });
+  const save = useMutation({ mutationFn: async () => { if (o.saved) await api.money.offers.unsave(o.id); else await api.money.offers.save(o.id); }, onSuccess: () => { done(); toast(o.saved ? tr('s.p_removed_from_saved') : tr('settings.saved')); }, onError: fail });
   const claim = useMutation({ mutationFn: () => api.money.offers.claim(o.id), onSuccess: (r) => { done(); toast(`${r.code} is on your account`); }, onError: fail });
-  const copy = async () => { try { await navigator.clipboard.writeText(o.code ?? ''); toast('Code copied'); } catch { toast('Couldn’t copy. The code is shown above.', 'error'); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(o.code ?? ''); toast(tr('refer.copied')); } catch { toast(tr('s.p_couldnt_copy_the_code_is_shown'), 'error'); } };
   return (
     <Sheet open onClose={onClose} label={o.title}>
       <div className="mn-sheet mn-form" data-theme={THEME[o.service]}>
@@ -150,7 +150,7 @@ function OfferSheet({ offer, onClose }: { offer: Offer; onClose: () => void }) {
           {o.minAmount && <div><dt>{tr('s.minimum_spend')}</dt><dd>{money(o.minAmount)}</dd></div>}
           {o.maxDiscount && <div><dt>{tr('s.maximum_discount')}</dt><dd>{money(o.maxDiscount)}</dd></div>}
           {o.startsAt && <div><dt>{tr('s.from')}</dt><dd>{dateOf(o.startsAt)}</dd></div>}
-          <div><dt>{tr('s.valid_till')}</dt><dd>{o.endsAt ? dateOf(o.endsAt) : 'Until withdrawn'}</dd></div>
+          <div><dt>{tr('s.valid_till')}</dt><dd>{o.endsAt ? dateOf(o.endsAt) : tr('s.p_until_withdrawn')}</dd></div>
         </dl>
         {o.conditions.length > 0 && <ul className="mn-bullets small">{o.conditions.map((c) => <li key={c}>{c}</li>)}</ul>}
         {o.terms && <p className="small mn-muted">{o.terms}</p>}
@@ -159,9 +159,9 @@ function OfferSheet({ offer, onClose }: { offer: Offer; onClose: () => void }) {
         )}
         {status === 'authenticated' ? (
           <div className="mn-row2">
-            <Button variant="secondary" loading={save.isPending} onClick={() => save.mutate()}><Icon name="heart" size={16} /> {o.saved ? 'Saved' : 'Save'}</Button>
+            <Button variant="secondary" loading={save.isPending} onClick={() => save.mutate()}><Icon name="heart" size={16} /> {o.saved ? tr('settings.saved') : tr('common.save')}</Button>
             {o.code && !o.claimed ? <Button loading={claim.isPending} onClick={() => claim.mutate()}>{tr('s.claim_code')}</Button>
-              : <Link to={o.link} className="btn btn--primary" onClick={onClose}>{o.kind === 'reward_boost' ? 'Start earning' : 'Use now'}</Link>}
+              : <Link to={o.link} className="btn btn--primary" onClick={onClose}>{o.kind === 'reward_boost' ? tr('s.p_start_earning') : tr('s.use_now')}</Link>}
           </div>
         ) : <Link to={o.link} className="btn btn--primary" onClick={onClose}>{tr('s.use_now')}</Link>}
         {o.claimed && <p className="small mn-ok">Claimed · it’s suggested at {o.serviceLabel} checkout.</p>}
@@ -197,7 +197,7 @@ function Mine({ onOpen }: { onOpen: (o: Offer) => void }) {
         {m.data.claimed.length === 0 ? <p className="small mn-muted">{tr('s.codes_you_claim_stay_here_and_are_su')}</p> : (
           <ul className="mn-list">{m.data.claimed.map((c) => (
             <li key={c.offer} className="mn-row mn-row--static"><span className="mn-row__icon"><Icon name={iconFor(c.service)} size={18} /></span>
-              <span className="mn-row__text"><strong>{c.title}</strong><span className="small mn-muted">{c.live ? 'Active' : 'Ended'}</span></span><span className="mn-code">{c.code}</span></li>
+              <span className="mn-row__text"><strong>{c.title}</strong><span className="small mn-muted">{c.live ? tr('s.p_active') : tr('s.p_ended')}</span></span><span className="mn-code">{c.code}</span></li>
           ))}</ul>
         )}
       </Section>

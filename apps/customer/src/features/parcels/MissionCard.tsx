@@ -16,9 +16,9 @@ import { PHONE, type ParcelDraftState, type Spot } from './useParcelDraft';
 const RideMap = lazy(() => import('../ride/RideMap').then((m) => ({ default: m.RideMap })));
 
 const MODES: { id: ParcelMode; label: string; hint: string; icon: 'send' | 'download' | 'store' }[] = [
-  { id: 'send', label: 'Send', hint: 'From you to someone', icon: 'send' },
-  { id: 'receive', label: 'Receive', hint: 'From someone to you', icon: 'download' },
-  { id: 'store_pickup', label: 'Store pickup', hint: 'From a store to you', icon: 'store' },
+  { id: 'send', get label() { return tr('s.send'); }, get hint() { return tr('s.k_from_you_to_someone'); }, icon: 'send' },
+  { id: 'receive', get label() { return tr('s.k_receive'); }, get hint() { return tr('s.k_from_someone_to_you'); }, icon: 'download' },
+  { id: 'store_pickup', get label() { return tr('s.k_store_pickup'); }, get hint() { return tr('s.k_from_a_store_to_you'); }, icon: 'store' },
 ];
 const WEIGHTS = ['0.5', '1', '3', '5', '10', '20'];
 type Target = 'pickup' | 'drop' | number;
@@ -90,8 +90,8 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
     },
     onError: (e) => {
       key.current = crypto.randomUUID();
-      if (e instanceof ApiError && e.code === 'price_changed') { d.quote.refetch(); toast('The price changed. Review the new estimate.', 'error'); setReview(false); return; }
-      toast(e instanceof ApiError ? e.message : 'Couldn’t book. Check your connection and try again.', 'error');
+      if (e instanceof ApiError && e.code === 'price_changed') { d.quote.refetch(); toast(tr('s.p_the_price_changed_review_the_new'), 'error'); setReview(false); return; }
+      toast(e instanceof ApiError ? e.message : tr('s.p_couldnt_book_check_your_connection_and'), 'error');
     },
   });
 
@@ -101,7 +101,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
       <span className="pc-stop__dot" aria-hidden="true" />
       <span className="pc-stop__text">
         <span className="pc-kicker">{label}</span>
-        <strong>{spot ? spot.label : 'Choose location'}</strong>
+        <strong>{spot ? spot.label : tr('s.k_choose_location')}</strong>
         <span className="small muted">{spot ? spot.address || `${spot.lat.toFixed(4)}, ${spot.lng.toFixed(4)}` : sub}</span>
       </span>
       <Icon name="edit" size={16} />
@@ -146,11 +146,11 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
                   </div>
                 </div>
               )
-            ) : placeRow('pickup', d.pickup, d.mode === 'send' ? 'Pickup · you' : 'Pickup · sender', 'Where should we collect it?')}
+            ) : placeRow('pickup', d.pickup, d.mode === 'send' ? tr('s.p_pickup_you') : tr('s.p_pickup_sender'), tr('s.p_where_should_we_collect_it'))}
             <span className="pc-route__line" aria-hidden="true"><span /></span>
             {d.stops.map((s, i) => (
               <div key={i} className="pc-route__mid">
-                {placeRow(i, s.lat ? s : null, `Stop ${i + 1}`, 'Choose the stop')}
+                {placeRow(i, s.lat ? s : null, `Stop ${i + 1}`, tr('s.p_choose_the_stop'))}
                 <div className="pc-route__tools">
                   <button type="button" className="icon-btn" aria-label={`Move stop ${i + 1} up`} disabled={i === 0}
                     onClick={() => d.setStops(d.stops.map((x, j) => (j === i - 1 ? d.stops[i]! : j === i ? d.stops[i - 1]! : x)))}><Icon name="chevron" size={16} className="pc-up" /></button>
@@ -161,7 +161,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
               </div>
             ))}
             {d.stops.length > 0 && <span className="pc-route__line" aria-hidden="true"><span /></span>}
-            {placeRow('drop', d.drop, d.mode === 'send' ? 'Drop · recipient' : 'Drop · you', 'Where should it go?')}
+            {placeRow('drop', d.drop, d.mode === 'send' ? tr('s.p_drop_recipient') : tr('s.p_drop_you'), tr('s.p_where_should_it_go'))}
           </div>
           {canStop && (
             <button type="button" className="link-btn small" onClick={() => { d.setStops([...d.stops, { label: '', address: '', lat: 0, lng: 0, name: '', phone: '' }]); setPicker(d.stops.length); }}>
@@ -231,10 +231,10 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
             </div>
           </div>
           <details className="pc-dims" open={d.pkg.size === 'custom'}>
-            <summary className="small">{d.pkg.size === 'custom' ? 'Dimensions (needed for custom size)' : 'Dimensions (optional)'}</summary>
+            <summary className="small">{d.pkg.size === 'custom' ? tr('s.p_dimensions_needed_for_custom_size') : tr('s.p_dimensions_optional')}</summary>
             <div className="pc-dims__row">
               {(['lengthCm', 'widthCm', 'heightCm'] as const).map((k) => (
-                <label key={k} className="pc-field"><span>{k === 'lengthCm' ? 'Length' : k === 'widthCm' ? 'Width' : 'Height'} (cm)</span>
+                <label key={k} className="pc-field"><span>{k === 'lengthCm' ? tr('s.p_length') : k === 'widthCm' ? tr('s.p_width') : tr('s.p_height')} (cm)</span>
                   <input type="number" min={1} max={600} inputMode="numeric" value={d.pkg[k] ?? ''}
                     onChange={(e) => d.setPkg((p) => ({ ...p, [k]: e.target.value ? Number(e.target.value) : null }))} /></label>
               ))}
@@ -266,7 +266,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
         <div className="pc-step__body">
           <h3>{tr('s.delivery_type_amp_vehicle')}</h3>
           {!d.placeReady ? <p className="small muted">{tr('s.choose_the_pickup_and_drop_to_see_wh')}</p>
-            : d.quote.isError ? <p className="pc-err" role="alert">{d.quote.error instanceof ApiError ? d.quote.error.message : 'Couldn’t get prices. Check your connection.'}</p>
+            : d.quote.isError ? <p className="pc-err" role="alert">{d.quote.error instanceof ApiError ? d.quote.error.message : tr('s.p_couldnt_get_prices_check_your_connection')}</p>
             : !q ? <p className="small muted">Checking what’s available…</p> : (
               <>
                 <div className="pc-services" role="radiogroup" aria-label={tr('s.delivery_type')}>
@@ -316,11 +316,11 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
           </dl>
           {veh.window && <p className="small">{veh.window}</p>}
           <Button block disabled={!ready} onClick={() => (status === 'authenticated' ? setReview(true) : navigate('/login?next=/parcels'))}>{tr('s.review_amp_continue_to_payment')}</Button>
-          {!ready && <p className="small muted">{q?.packageProblem ? q.packageProblem : !contactsOk ? 'Add names and valid phone numbers.' : !confirmed ? 'Confirm the package rules.' : needsTime ? 'Choose a pickup time.' : ''}</p>}
+          {!ready && <p className="small muted">{q?.packageProblem ? q.packageProblem : !contactsOk ? tr('s.p_add_names_and_valid_phone_numbers') : !confirmed ? tr('s.p_confirm_the_package_rules') : needsTime ? tr('s.p_choose_a_pickup_time') : ''}</p>}
         </div>
       )}
 
-      <LocationPicker open={picker !== null && !mapPick} title={picker === 'pickup' ? 'Pickup location' : picker === 'drop' ? 'Drop location' : 'Stop location'}
+      <LocationPicker open={picker !== null && !mapPick} title={picker === 'pickup' ? tr('s.p_pickup_location') : picker === 'drop' ? tr('s.p_drop_location') : tr('s.p_stop_location')}
         allowCurrent onClose={() => { if (typeof picker === 'number' && !d.stops[picker]?.lat) d.setStops(d.stops.filter((s) => s.lat)); setPicker(null); }}
         onSelect={(p) => picker !== null && setTarget(picker, p)}
         onPickOnMap={() => { if (picker !== null) setMapPick({ target: picker, point: null }); }} />
@@ -330,12 +330,12 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
           <div className="pc-mapsheet">
             <h2>Tap the map to set the {mapPick.target === 'pickup' ? 'pickup' : mapPick.target === 'drop' ? 'drop' : 'stop'}</h2>
             <Suspense fallback={<div className="pc-map pc-map--loading">Loading map…</div>}>
-              <RideMap className="pc-map" pickup={mapPick.target === 'pickup' && mapPick.point ? { label: 'Pin', address: '', ...mapPick.point } : d.pickup}
-                drop={mapPick.target === 'drop' && mapPick.point ? { label: 'Pin', address: '', ...mapPick.point } : d.drop}
+              <RideMap className="pc-map" pickup={mapPick.target === 'pickup' && mapPick.point ? { get label() { return tr('s.k_pin'); }, address: '', ...mapPick.point } : d.pickup}
+                drop={mapPick.target === 'drop' && mapPick.point ? { get label() { return tr('s.k_pin'); }, address: '', ...mapPick.point } : d.drop}
                 center={d.mine} onPick={(p) => setMapPick({ ...mapPick, point: p })} />
             </Suspense>
             <Button block disabled={!mapPick.point} onClick={() => mapPick.point && setTarget(mapPick.target, {
-              label: 'Pinned location', address: `${mapPick.point.lat.toFixed(5)}, ${mapPick.point.lng.toFixed(5)}`, ...mapPick.point })}>{tr('s.use_this_spot')}</Button>
+              get label() { return tr('s.k_pinned_location'); }, address: `${mapPick.point.lat.toFixed(5)}, ${mapPick.point.lng.toFixed(5)}`, ...mapPick.point })}>{tr('s.use_this_spot')}</Button>
           </div>
         )}
       </Sheet>
@@ -361,7 +361,7 @@ export function MissionCard({ d, options, recipients }: { d: ParcelDraftState; o
               )}
               {(['upi', 'card', 'netbanking'] as const).filter((m) => q.paymentMethods.includes(m)).map((m) => (
                 <label key={m} className="option"><input type="radio" name="pc-pay" checked={payment === m} onChange={() => setPayment(m)} />
-                  <div><strong>{{ upi: 'UPI', card: 'Card', netbanking: 'Net banking' }[m]}</strong><div className="small muted">{tr('s.pay_now_a_partner_is_found_once_the')}</div></div></label>
+                  <div><strong>{{ upi: 'UPI', card: tr('s.p_card'), netbanking: tr('s.p_net_banking') }[m]}</strong><div className="small muted">{tr('s.pay_now_a_partner_is_found_once_the')}</div></div></label>
               ))}
               <p className="small muted"><Icon name="shield" size={14} /> Click. never sees card numbers, CVVs or UPI PINs.{q.cancellationFee && Number(q.cancellationFee) > 0 ? ` Free cancellation until a partner is assigned; ₹${Number(q.cancellationFee).toFixed(0)} after that (prepaid parcels).` : ''}</p>
             </fieldset>

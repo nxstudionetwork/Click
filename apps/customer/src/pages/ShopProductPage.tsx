@@ -17,6 +17,7 @@ import { ShopImage } from '../features/shop/ShopImage';
 import { deliveryWindow, ESTIMATE_BASIS, timeLeft, useNow } from '../features/shop/time';
 import { useShopActions } from '../features/shop/useShopActions';
 import { WishlistButton } from '../features/wishlist/WishlistButton';
+import { addressLabel } from '../location/addressLabel';
 
 /** Click. Shopping product page (retail listings). Everything shown comes from the product, seller and review records. */
 export function ShopProductPage({ id }: { id: string }) {
@@ -31,7 +32,7 @@ export function ShopProductPage({ id }: { id: string }) {
       : <ErrorState error={product.error} onRetry={() => product.refetch()} />;
   }
   if (product.isPending) return <div className="spdp"><Skeleton height={360} radius={22} /><div className="stack"><Skeleton height={20} width="30%" /><Skeleton height={34} width="80%" /><Skeleton height={40} width="50%" /><Skeleton height={140} /></div></div>;
-  return <Detail key={product.data.id} p={product.data} addressLabel={selected ? `${selected.label[0]!.toUpperCase()}${selected.label.slice(1)} · ${selected.city}` : null} />;
+  return <Detail key={product.data.id} p={product.data} addressLabel={selected ? `${addressLabel(selected.label)} · ${selected.city}` : null} />;
 }
 
 function initialSelection(p: ShopProductDetail): Record<string, string> {
@@ -114,7 +115,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
 
           {p.axes.map((a) => (
             <div key={a.name} className="spdp__axis">
-              <h4>{a.name}: <span>{sel[a.name] ?? 'Choose'}</span></h4>
+              <h4>{a.name}: <span>{sel[a.name] ?? tr('s.choose')}</span></h4>
               <div className="vchips" role="radiogroup" aria-label={a.name}>
                 {a.values.map((v) => (
                   <button key={v} type="button" role="radio" className="vchip" aria-checked={sel[a.name] === v} disabled={!available(a.name, v)}
@@ -144,7 +145,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
               <div className="stack" style={{ gap: 4 }}>
                 <span><strong>Estimated {deliveryWindow(p.delivery)}</strong>{addressLabel && <span className="muted small"> · to {addressLabel}</span>}</span>
                 <span className="small muted">An estimate ({ESTIMATE_BASIS[p.delivery.basis]}), not a promise. The exact date is set when the seller ships.</span>
-                <span className="small">{Number(p.delivery.fee) === 0 ? 'Free delivery' : `Delivery ${formatMoney(p.delivery.fee)}`}
+                <span className="small">{Number(p.delivery.fee) === 0 ? tr('s.p_free_delivery') : `Delivery ${formatMoney(p.delivery.fee)}`}
                   {p.delivery.freeAbove && Number(p.delivery.fee) > 0 && ` · free on orders from ${p.seller.name} above ${formatMoney(p.delivery.freeAbove)}`}</span>
               </div>
             ) : (
@@ -162,10 +163,10 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
               </div>
             </div>
             <div className="trust">
-              <Trust icon="history" title={p.policies.returnDays ? `${p.policies.returnDays}-day ${p.policies.replacementOnly ? 'replacement' : 'returns'}` : 'Not returnable'}
+              <Trust icon="history" title={p.policies.returnDays ? `${p.policies.returnDays}-day ${p.policies.replacementOnly ? 'replacement' : 'returns'}` : tr('s.p_not_returnable')}
                 note={p.seller.returnPolicy || undefined} />
               {p.policies.warranty && <Trust icon="shield" title={p.policies.warranty} />}
-              <Trust icon="wallet" title={p.policies.codAvailable ? 'Cash on delivery available' : 'Prepaid only'} note={p.policies.codAvailable ? undefined : 'Pay with Click. Wallet'} />
+              <Trust icon="wallet" title={p.policies.codAvailable ? tr('s.p_cash_on_delivery_available') : tr('s.p_prepaid_only')} note={p.policies.codAvailable ? undefined : tr('s.p_pay_with_click_wallet')} />
               <Trust icon="key" title={tr('s.secure_payment')} note="Click. Wallet or cash; prices are checked by Click. at checkout" />
             </div>
           </section>
@@ -206,7 +207,7 @@ function Detail({ p, addressLabel }: { p: ShopProductDetail; addressLabel: strin
 
       <div className="spdp__bar" role="region" aria-label={tr('s.buy')}>
         <div className="spdp__bar-price"><strong>{formatMoney(shown.price)}</strong>{shown.referencePrice && <span className="small muted" style={{ textDecoration: 'line-through' }}>{formatMoney(shown.referencePrice)}</span>}</div>
-        <Button disabled={!purchasable} loading={isAdding} onClick={() => addToCart(p, action)}>{needsChoice ? 'Choose options' : 'Add to cart'}</Button>
+        <Button disabled={!purchasable} loading={isAdding} onClick={() => addToCart(p, action)}>{needsChoice ? tr('s.p_choose_options') : tr('s.add_to_cart')}</Button>
         <Button className="spdp__buy" disabled={!purchasable || isAdding} onClick={() => buyNow(p, action)}>{tr('s.buy_now')}</Button>
       </div>
       <CompareBar />
